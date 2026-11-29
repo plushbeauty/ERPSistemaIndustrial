@@ -1,3 +1,9 @@
+/*
+@REVISAO: REV-NFE-ENTRADA-20261129-04
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: usa a confirmação transacional testável, que valida e normaliza o payload antes do RPC.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
@@ -7,86 +13,14 @@
 import { ChangeEvent, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, FileUp, PackageCheck, Plus, Printer, RefreshCw, Trash2, XCircle } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
+import { confirmNfeReceipt } from '../lib/nfeReceipt'
+import { createNfeLotDrafts, parseNfeXml, type NfeHeader, type NfeItem, type NfeLotDraft } from '../lib/nfeXml'
 
-type NfeItem = { item_nfe:number; codigo_produto:string; descricao_produto:string; unidade:string; quantidade_total:number; valor_unitario:number; valor_total:number }
-type Lote = { id:string; item_nfe:number; lote_fabricante:string; lote_interno:string; data_validade:string; quantidade:number }
-type Header = { numero_nfe:string; serie:string; chave_acesso:string; data_emissao:string; cnpj_fornecedor:string; valor_total:string; xml_nome_arquivo:string; xml_hash:string }
+type Header = NfeHeader
+type Lote = NfeLotDraft
 
 const blankHeader = (): Header => ({ numero_nfe:'', serie:'', chave_acesso:'', data_emissao:new Date().toISOString().slice(0,10), cnpj_fornecedor:'', valor_total:'', xml_nome_arquivo:'manual', xml_hash:'' })
 const blankItem = (n:number): NfeItem => ({ item_nfe:n, codigo_produto:'', descricao_produto:'', unidade:'UN', quantidade_total:0, valor_unitario:0, valor_total:0 })
-const tag = (root:Element, name:string) => Array.from(root.getElementsByTagName('*')).find(x => x.localName === name)?.textContent?.trim() ?? ''
-const element = (root:Element, name:string) => Array.from(root.getElementsByTagName('*')).find(x => x.localName === name) ?? null
-const digits = (value:string) => value.replace(/\D/g,'')
-const validAccessKey = (value:string) => {
-  if (!/^\d{44}$/.test(value)) return false
-  let weight = 2
-  let sum = 0
-  for (let index = value.length - 2; index >= 0; index -= 1) {
-    sum += Number(value[index]) * weight
-    weight = weight === 9 ? 2 : weight + 1
-  }
-  const remainder = sum % 11
-  const checkDigit = remainder < 2 ? 0 : 11 - remainder
-  return checkDigit === Number(value[43])
-}
-const money = (v:number) => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v || 0)
-
-function parseNfe(xml:string): { header:Header; items:NfeItem[] } {
-  const doc = new DOMParser().parseFromString(xml,'application/xml')
-  if (doc.querySelector('parsererror')) throw new Error('O arquivo selecionado não é um XML válido.')
-  const inf = Array.from(doc.getElementsByTagName('*')).find(e => e.localName === 'infNFe')
-  if (!inf) throw new Error('O XML não possui a estrutura de uma NF-e.')
-  const ide = Array.from(inf.getElementsByTagName('*')).find(e => e.localName === 'ide') || inf
-  const emit = Array.from(inf.getElementsByTagName('*')).find(e => e.localName === 'emit') || inf
-  const total = Array.from(inf.getElementsByTagName('*')).find(e => e.localName === 'ICMSTot') || inf
-  const protocol = element(doc.documentElement,'infProt')
-  const key = (inf.getAttribute('Id') || '').replace(/^NFe/,'')
-  const protocolKey = protocol ? tag(protocol,'chNFe') : ''
-  const protocolStatus = protocol ? tag(protocol,'cStat') : ''
-  if (!validAccessKey(key)) throw new Error('A chave de acesso do XML está ausente ou inválida.')
-  if (!protocol || protocolKey !== key || !['100','150'].includes(protocolStatus) || !tag(protocol,'nProt')) {
-    throw new Error('O XML precisa conter protocolo autorizado compatível com a chave (cStat 100 ou 150). XML assinado sem protocolo não comprova autorização.')
-  }
-  const dets = Array.from(inf.getElementsByTagName('*')).filter(e => e.localName === 'det')
-  const header:Header = {
-    numero_nfe: tag(ide,'nNF'),
-    serie: tag(ide,'serie'),
-    chave_acesso: key,
-    data_emissao: tag(ide,'dhEmi') || tag(ide,'dEmi'),
-    cnpj_fornecedor: tag(emit,'CNPJ'),
-    valor_total: tag(total,'vNF'),
-    xml_nome_arquivo: '',
-    xml_hash: ''
-  }
-  const paddedSeries = /^\d{1,3}$/.test(header.serie) ? header.serie.padStart(3,'0') : ''
-  const paddedNumber = /^\d{1,9}$/.test(header.numero_nfe) ? header.numero_nfe.padStart(9,'0') : ''
-  if (key.slice(20,22) !== '55' || key.slice(22,25) !== paddedSeries || key.slice(25,34) !== paddedNumber ||
-      key.slice(6,20) !== digits(header.cnpj_fornecedor) || !header.valor_total.trim() ||
-      !Number.isFinite(Number(header.valor_total)) || !header.data_emissao ||
-      !Number.isFinite(new Date(header.data_emissao).getTime())) {
-    throw new Error('Os dados de emitente, modelo, série, número, data ou total não correspondem à chave e ao cabeçalho da NF-e.')
-  }
-  const items = dets.map((det,index) => {
-    const prod = Array.from(det.getElementsByTagName('*')).find(e => e.localName === 'prod') || det
-    return {
-      item_nfe:Number(det.getAttribute('nItem') || index + 1),
-      codigo_produto:tag(prod,'cProd'),
-      descricao_produto:tag(prod,'xProd'),
-      unidade:tag(prod,'uCom') || 'UN',
-      quantidade_total:Number(tag(prod,'qCom') || 0),
-      valor_unitario:Number(tag(prod,'vUnCom') || 0),
-      valor_total:Number(tag(prod,'vProd') || 0)
-    }
-  })
-  if (!items.length) throw new Error('A NF-e não contém itens.')
-  if (items.some(item => !item.codigo_produto || !item.descricao_produto || !item.unidade ||
-      !Number.isFinite(item.quantidade_total) || item.quantidade_total <= 0 ||
-      !Number.isFinite(item.valor_unitario) || item.valor_unitario < 0 ||
-      !Number.isFinite(item.valor_total) || item.valor_total < 0)) {
-    throw new Error('O XML contém item sem código, descrição, unidade ou quantidade/valores válidos.')
-  }
-  return { header, items }
-}
 
 export default function RecebimentoMateriais() {
   const [header,setHeader] = useState<Header>(blankHeader())
@@ -129,13 +63,13 @@ export default function RecebimentoMateriais() {
     setItems([blankItem(1)])
     setLotes([])
     Promise.all([file.text(), file.arrayBuffer()]).then(async ([text, bytes]) => {
-      const parsed = parseNfe(text)
+      const parsed = parseNfeXml(text)
       const digest = await crypto.subtle.digest('SHA-256', bytes)
       parsed.header.xml_hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('')
       parsed.header.xml_nome_arquivo = file.name
       setHeader(parsed.header)
       setItems(parsed.items)
-      setLotes(parsed.items.map(item => ({id:crypto.randomUUID(),item_nfe:item.item_nfe,lote_fabricante:'',lote_interno:'',data_validade:'',quantidade:item.quantidade_total})))
+      setLotes(createNfeLotDrafts(parsed.items, parsed.lots))
     }).catch(err => setFileError(err instanceof Error ? err.message : 'Falha ao ler o XML.'))
     event.target.value = ''
   }
@@ -149,16 +83,10 @@ export default function RecebimentoMateriais() {
   }
   const save = async () => {
     if (!ready) return
-    if (!validAccessKey(header.chave_acesso)) {
-      setError('Informe uma chave de acesso NF-e válida com 44 dígitos verificadores.')
-      return
-    }
     setSaving(true); setError(''); setSaved('')
     try {
-      const { data, error:rpcError } = await supabase.rpc('erp_confirmar_recebimento_nfe',{p_header:header,p_items:items,p_lotes:lotes})
-      if (rpcError) throw rpcError
-      if (!data) throw new Error('O banco não retornou o número do recebimento.')
-      setSaved('Recebimento ' + String(data) + ' confirmado e enviado ao estoque.')
+      const recebimentoId = await confirmNfeReceipt(supabase, { header, items, lots: lotes })
+      setSaved('Recebimento ' + recebimentoId + ' confirmado e enviado ao estoque.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Não foi possível confirmar o recebimento.')
     } finally {
@@ -217,3 +145,4 @@ export default function RecebimentoMateriais() {
     }</style>
   </div>
 }
+

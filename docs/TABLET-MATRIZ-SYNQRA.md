@@ -1,3 +1,9 @@
+<!--
+@REVISAO: REV-MATRIZ-TABLET-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: registra o sino global como componente da shell, sem inventar rota operacional própria.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+-->
 # Matriz do Tablet — referência SYNQRA
 
 Base visual: referência enviada pelo usuário em 03/10/2026.
@@ -30,7 +36,7 @@ Regra: não considerar módulo concluído apenas porque existe um card. O card s
 | 22 | FORNECEDORES | rota real: /fornecedores |
 | 23 | CLIENTES | rota real: /clientes |
 | 24 | SUPORTE | rota real: /ajuda |
-| 25 | NOTIFICAÇÕES | ainda sem rota operacional própria |
+| 25 | NOTIFICAÇÕES | painel global na shell autenticada; sem rota própria; validado localmente, runtime Supabase pendente |
 | 26 | AGENDA | ainda sem rota operacional própria |
 | 27 | APROVAÇÕES | ainda sem rota operacional própria |
 | 28 | AUDITORIAS | rota real: /qualidade/auditoria-5s |
@@ -47,3 +53,4 @@ Regra: não considerar módulo concluído apenas porque existe um card. O card s
 4. Onde faltar módulo, implementar a operação real antes de liberar o card.
 5. Nenhum botão ou card será considerado funcional por aparência.
 6. A próxima referência visual enviada será incorporada como segunda rodada de comparação, sem apagar o que já estiver correto.
+

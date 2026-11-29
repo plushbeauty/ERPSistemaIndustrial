@@ -1,3 +1,9 @@
+/*
+@REVISAO: REV-SCANNER-COMPARTILHADO-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: passa a reutilizar o parser único de metadados do RPC, mantendo o contrato existente do kiosk.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
 /**
  * @DATA_REVISAO_APROVACAO: 2026-10-20
  * @NOME_SISTEMA: SYSNQRA ERP & SGQ INDUSTRIAL
@@ -13,79 +19,12 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Barcode, Search, ShieldAlert, RefreshCw, Layers, X } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
-
-export type TracingNode = {
-  id: string
-  codigo_lote: string
-  tipo_componente: string
-  status_inspecao: 'APROVADO' | 'REJEITADO' | 'EM_SETUP'
-  quantidade: number
-}
-
-export type DadosConsultaResultado = {
-  id_registro: string
-  codigo_varrido: string
-  tipo_modulo: 'PCP' | 'QUALIDADE' | 'SUPRIMENTOS'
-  titulo_principal: string
-  subtitulo_detalhe: string
-  status_operacional: 'Online' | 'Offline' | 'Bloqueado' | 'Em Setup'
-  arvore_rastreabilidade: TracingNode[]
-}
+import { parseBarcodeMetadata, type DadosConsultaResultado } from '../lib/barcodeMetadata'
+export type { DadosConsultaResultado, TracingNode } from '../lib/barcodeMetadata'
 
 interface KioskProps {
   onRecordFound?: (data: DadosConsultaResultado) => void
   onCloseKiosk?: () => void
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function parseResult(value: unknown): DadosConsultaResultado | null {
-  const row = Array.isArray(value) ? value[0] : value
-  if (!isRecord(row)) return null
-
-  const validModules = ['PCP', 'QUALIDADE', 'SUPRIMENTOS']
-  const validStatuses = ['Online', 'Offline', 'Bloqueado', 'Em Setup']
-  if (
-    typeof row.id_registro !== 'string' ||
-    typeof row.codigo_varrido !== 'string' ||
-    typeof row.titulo_principal !== 'string' ||
-    typeof row.subtitulo_detalhe !== 'string' ||
-    !validModules.includes(String(row.tipo_modulo)) ||
-    !validStatuses.includes(String(row.status_operacional)) ||
-    !Array.isArray(row.arvore_rastreabilidade)
-  ) return null
-
-  const nodes: TracingNode[] = []
-  for (const item of row.arvore_rastreabilidade) {
-    if (
-      !isRecord(item) ||
-      typeof item.id !== 'string' ||
-      typeof item.codigo_lote !== 'string' ||
-      typeof item.tipo_componente !== 'string' ||
-      !['APROVADO', 'REJEITADO', 'EM_SETUP'].includes(String(item.status_inspecao)) ||
-      typeof item.quantidade !== 'number'
-    ) return null
-
-    nodes.push({
-      id: item.id,
-      codigo_lote: item.codigo_lote,
-      tipo_componente: item.tipo_componente,
-      status_inspecao: item.status_inspecao as TracingNode['status_inspecao'],
-      quantidade: item.quantidade,
-    })
-  }
-
-  return {
-    id_registro: row.id_registro,
-    codigo_varrido: row.codigo_varrido,
-    tipo_modulo: row.tipo_modulo as DadosConsultaResultado['tipo_modulo'],
-    titulo_principal: row.titulo_principal,
-    subtitulo_detalhe: row.subtitulo_detalhe,
-    status_operacional: row.status_operacional as DadosConsultaResultado['status_operacional'],
-    arvore_rastreabilidade: nodes,
-  }
 }
 
 export default function KioskConsultaRapida({ onRecordFound, onCloseKiosk }: KioskProps) {
@@ -121,7 +60,7 @@ export default function KioskConsultaRapida({ onRecordFound, onCloseKiosk }: Kio
       )
       if (rpcError) throw rpcError
 
-      const mapped = parseResult(data)
+      const mapped = parseBarcodeMetadata(data)
       if (!mapped) {
         setError('Nenhum registro válido encontrado para este código na empresa autenticada.')
         return
@@ -230,3 +169,4 @@ export default function KioskConsultaRapida({ onRecordFound, onCloseKiosk }: Kio
     </section>
   )
 }
+

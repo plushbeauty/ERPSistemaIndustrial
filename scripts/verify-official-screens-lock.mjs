@@ -1,3 +1,9 @@
+/*
+@REVISAO: REV-TELAS-OFICIAIS-LOCK-20261129-02
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: preserva o CSS público aprovado e atualiza somente os hashes autorizados das telas desta revisão.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -102,6 +108,8 @@ import path from 'node:path'
  * O Controle de Documentos perdeu o cabecalho branco duplicado e passou a usar o card navy unico do shell;
  * contadores, Atualizar, as 7 abas, consultas e RPCs continuam iguais. Hash atualizado apos revisao real
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
+ * Revisao 2026-11-29: a base remota restaurou o CSS público aprovado. Esta revisão mantém esse
+ * contrato e atualiza somente os hashes das telas operacionais autorizadas.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -336,3 +344,4 @@ if (falhas.length) {
 }
 const navegaveis = arquivosSrc.filter(f => TELAS.some(prefix => relOf(f).startsWith(prefix)))
 console.log(`CONTRATO DAS TELAS OFICIAIS (PRODUCAO) PASS — ${oficiais.length} telas travadas por hash, ${banidos.length} telas antigas banidas, ${navegaveis.length} telas alcancaveis.`)
+

@@ -1,4 +1,10 @@
 /*
+@REVISAO: REV-ESTOQUE-SCANNER-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: acrescenta o leiaute responsivo da consulta HID/câmera no escopo do estoque.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
+/*
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-02
  * @REVISAO: REV-ESTOQUE-REGUA-30PX-20261102-01 — régua de 30px na tela de Estoque e Almoxarifado
@@ -465,6 +471,109 @@
   [data-synqra-density='30px'] .stock-toolbar-split { grid-template-columns: minmax(0, 1fr); }
 }
 
+[data-synqra-density='30px'] .stock-scanner { max-width: 1180px; }
+
+[data-synqra-density='30px'] .stock-scanner-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 6px 0 0;
+  color: #647b85;
+  font-size: 10px !important;
+  line-height: 14px !important;
+}
+
+[data-synqra-density='30px'] .stock-scanner-camera {
+  margin-top: 10px;
+  border: 1px solid #d5e1e8;
+  border-radius: 2px;
+  background: #f4f8f9;
+  padding: 8px;
+}
+
+[data-synqra-density='30px'] .stock-scanner-camera-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+[data-synqra-density='30px'] .stock-scanner-camera video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  border-radius: 2px;
+  background: #123b50;
+  object-fit: contain;
+}
+
+[data-synqra-density='30px'] .stock-scanner-result {
+  margin-top: 12px;
+  border: 1px solid #d5e1e8;
+  border-radius: 2px;
+  background: #f8fafc;
+  padding: 10px;
+}
+
+[data-synqra-density='30px'] .stock-scanner-result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-synqra-density='30px'] .stock-scanner-result-head h3 { margin: 2px 0; }
+[data-synqra-density='30px'] .stock-scanner-result-head p { margin: 0; color: #647b85; }
+
+[data-synqra-density='30px'] .stock-scanner-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+[data-synqra-density='30px'] .stock-scanner-facts div {
+  border-left: 2px solid #2d8db8;
+  background: #fff;
+  padding: 5px 7px;
+}
+
+[data-synqra-density='30px'] .stock-scanner-facts dt {
+  color: #647b85;
+  font-size: 9px !important;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+[data-synqra-density='30px'] .stock-scanner-facts dd {
+  margin: 2px 0 0;
+  color: #123b50;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px !important;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+[data-synqra-density='30px'] .stock-scanner-code {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 0;
+  color: #647b85;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px !important;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  [data-synqra-density='30px'] .stock-card-head,
+  [data-synqra-density='30px'] .stock-scanner-result-head,
+  [data-synqra-density='30px'] .stock-scanner-camera-head { flex-direction: column; }
+}
+
 @media print {
   [data-synqra-density='30px'] .no-print { display: none !important; }
 }
+

@@ -1,9 +1,10 @@
-/**
- * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-CENTRAL-AJUDA-MERGE-20261108-01 — união do catálogo oficial de telas com a ajuda contextual por rota, sem perder busca, instruções operacionais nem rotas
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-04 ("todas as telas tem que explicar para que serve, como preencher e como usar") + ordem de integração main ↔ prod-telas-novas em 2026-11-08
- */
+/*
+@REVISAO: REV-AJUDA-CONTEXTUAL-CANONICA-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: usa o resolvedor canônico de ajuda por workspace, preserva rotas e expõe estado de orientação validada.
+@STATUS_APROVACAO: VALIDACAO LOCAL CONCLUIDA; RUNTIME AUTENTICADO PENDENTE
+@AUTOR: FernandoSch
+*/
 import { useMemo, useState } from 'react'
 import {
   ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleHelp, FileText,
@@ -12,7 +13,8 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom'
 import { listPageIntros } from '../components/layout/pageIntroCatalog'
 import type { PageIntro } from '../components/layout/PageIntroCard'
-import { contextualHelpRoutes, resolveContextualHelp } from '../help/contextualHelpCatalog'
+import { contextualHelpRoutes } from '../help/contextualHelpCatalog'
+import { resolveWorkspaceHelp, workspaceRouteFromIntroPath } from '../help/workspaceHelp'
 
 const pagePrincipalPrefix = '/pageprincipal'
 
@@ -20,11 +22,8 @@ type HelpEntry = {
   route: string
   path: string
   intro: PageIntro
-  contextual: ReturnType<typeof resolveContextualHelp>
-}
-
-function routeDaChave(path: string): string {
-  return path === '/' ? pagePrincipalPrefix : `${pagePrincipalPrefix}${path}`
+  contextual: ReturnType<typeof resolveWorkspaceHelp>['contextual']
+  verified: boolean
 }
 
 function chaveDaRota(route: string): string {
@@ -54,7 +53,7 @@ export default function CentralAjuda() {
   const { pathname } = useLocation()
   const [busca, setBusca] = useState('')
   const [aberto, setAberto] = useState('')
-  const current = resolveContextualHelp(pathname)
+  const current = resolveWorkspaceHelp(pathname).contextual
 
   // União dos dois catálogos: o verbete oficial fornece finalidade e instruções de
   // preenchimento/uso; a ajuda contextual complementa etapas, campos, botões e avisos.
@@ -62,17 +61,20 @@ export default function CentralAjuda() {
     const porRota = new Map<string, HelpEntry>()
 
     for (const { path, intro } of listPageIntros()) {
-      const route = routeDaChave(path)
-      porRota.set(route, { route, path, intro, contextual: resolveContextualHelp(route) })
+      const route = workspaceRouteFromIntroPath(path)
+      const help = resolveWorkspaceHelp(route)
+      porRota.set(route, { route, path, intro, contextual: help.contextual, verified: help.verified })
     }
 
     for (const route of contextualHelpRoutes) {
       if (porRota.has(route)) continue
-      const contextual = resolveContextualHelp(route)
+      const help = resolveWorkspaceHelp(route)
+      const contextual = help.contextual
       porRota.set(route, {
         route,
         path: chaveDaRota(route),
         contextual,
+        verified: help.verified,
         intro: {
           module: 'SYSNQRA ERP',
           title: contextual.title,
@@ -164,12 +166,13 @@ export default function CentralAjuda() {
             <span className="ml-auto rounded-[2px] bg-white px-1.5 py-0.5 text-[9px] font-black text-slate-600">{grupo.itens.length}</span>
           </h2>
           <div className="divide-y divide-[#CFE1E7]">
-            {grupo.itens.map(({ route, intro, contextual }) => {
+            {grupo.itens.map(({ route, intro, contextual, verified }) => {
               const expandido = aberto === route
-              const fill = intro.help?.fill ?? []
-              const use = intro.help?.use ?? []
+              const painelId = `ajuda-${route.replace(/[^a-zA-Z0-9]+/g, '-')}`
+              const fill = [...new Set([...(intro.help?.fill ?? []), ...contextual.fields])]
+              const use = [...new Set([...(intro.help?.use ?? []), ...contextual.steps])]
               const botoes = contextual.buttons ?? []
-              const dicas = contextual.tips ?? []
+              const dicas = [...new Set([intro.help?.watch ?? '', ...(contextual.tips ?? [])].filter(Boolean))]
               return (
                 <article key={route}>
                   <div className="flex items-start gap-2 px-4 py-3">
@@ -177,6 +180,7 @@ export default function CentralAjuda() {
                       type="button"
                       onClick={() => setAberto(expandido ? '' : route)}
                       aria-expanded={expandido}
+                      aria-controls={painelId}
                       className="flex min-w-0 flex-1 items-start gap-2 text-left"
                     >
                       {expandido ? <ChevronDown size={15} className="mt-0.5 shrink-0 text-[#176487]" /> : <ChevronRight size={15} className="mt-0.5 shrink-0 text-[#176487]" />}
@@ -185,7 +189,7 @@ export default function CentralAjuda() {
                         <span className="mt-1 block text-[10px] leading-4 text-slate-600"><strong className="font-bold text-[#176487]">Para que serve:</strong> {intro.description}</span>
                       </span>
                     </button>
-                    {contextual.verified
+                    {verified
                       ? <span className="mt-0.5 shrink-0 rounded-[2px] bg-[#EAF7EF] px-2 py-1 text-[9px] font-black uppercase text-[#1F7A4D]">Orientação cadastrada</span>
                       : <span className="mt-0.5 shrink-0 rounded-[2px] bg-[#FFF4DF] px-2 py-1 text-[9px] font-black uppercase text-[#9A5B08]">Validar conteúdo</span>}
                     <button type="button" onClick={() => navigate(route)} className="inline-flex h-8 shrink-0 items-center gap-1.5 border border-[#2D8DB8] bg-white px-2.5 text-[9px] font-black uppercase text-[#17617A] hover:bg-[#EAF6FA]">
@@ -193,7 +197,7 @@ export default function CentralAjuda() {
                     </button>
                   </div>
                   {expandido && (
-                    <div className="space-y-3 px-4 pb-4">
+                    <div id={painelId} role="region" aria-label={`Instruções de ${intro.title}`} className="space-y-3 px-4 pb-4">
                       {fill.length > 0 && (
                         <div className="border-l-2 border-[#2D8DB8] bg-[#F8FAFC] p-3">
                           <h3 className="text-[10px] font-black uppercase tracking-wide text-[#176487]">Como preencher</h3>
@@ -211,9 +215,6 @@ export default function CentralAjuda() {
                           <h3 className="text-[10px] font-black uppercase tracking-wide text-[#176487]">Botões e ações</h3>
                           <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[10px] leading-4 text-slate-700">{botoes.map((item) => <li key={item}>{item}</li>)}</ul>
                         </div>
-                      )}
-                      {intro.help?.watch && (
-                        <p className="border-l-2 border-[#E6A34A] bg-[#F8FAFC] p-3 text-[10px] leading-4 font-bold text-slate-700">{intro.help.watch}</p>
                       )}
                       {dicas.length > 0 && (
                         <p className="border-l-2 border-[#E6A34A] bg-[#F8FAFC] p-3 text-[10px] leading-4 text-slate-700">{dicas.join(' · ')}</p>
@@ -239,3 +240,4 @@ export default function CentralAjuda() {
     </div>
   </main>
 }
+

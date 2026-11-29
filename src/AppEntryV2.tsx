@@ -1,3 +1,15 @@
+/*
+@REVISAO: REV-NFE-ENTRADA-ROTA-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: registra recebimento-nfe como alias da implementação única de recebimento-materiais.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
+/*
+@REVISAO: REV-SHELL-HORIZONTAL-ESCOPADO-20261129-01
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: carrega a folha escopada da shell após o Padrão Ouro.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
 import { Suspense, lazy, type ComponentType, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ERPHorizontalShell from './components/layout/ERPHorizontalShell'
@@ -57,6 +69,7 @@ import './styles/erp-industrial-ds-20261108.css'
 import './styles/rh-employee-wireframe.css'
 // Padrão Ouro 2026: contrato visual global para controles, grids e superfícies.
 import './styles/synqra-padrao-ouro-2026.css'
+import './styles/erp-horizontal-shell-2026.css'
 
 const PagePrincipal = lazy(() => import('./pages/PagePrincipal'))
 const AppIndustrial = lazy(() => import('./AppIndustrialV7'))
@@ -542,6 +555,7 @@ export default function AppEntryV2() {
               <Route path="configuracoes-adm/*" element={<ConfiguracoesADMPage />} />
               <Route path="documentos-qualidade" element={<QualityPlanGate><DocumentosQualidadeControle /></QualityPlanGate>} />
               <Route path="recebimento-materiais" element={<RecebimentoMateriais />} />
+              <Route path="recebimento-nfe" element={<Navigate to="/pageprincipal/recebimento-materiais" replace />} />
               <Route path="manual-usuario" element={<ManualUsuario />} />
               <Route path="industrial/modulo-mestre" element={<QualityPlanGate><ModuloMestreIndustrial /></QualityPlanGate>} />
               <Route path="module-overview" element={<ModuleOverviewIndustrial module="erp" />} />
@@ -647,3 +661,4 @@ export default function AppEntryV2() {
     </Suspense>
   )
 }
+

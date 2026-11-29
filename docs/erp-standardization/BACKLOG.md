@@ -1,8 +1,36 @@
+<!--
+@REVISAO: REV-BACKLOG-20261129-03
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: registra o endurecimento comportamental dos testes NF-e e mantém emissão, cancelamento, tenant e runtime como pendências.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+-->
 # Backlog vivo — padronização de telas do ERP Industrial
 
 - Data: 2026-10-22
 - Revisão: UI-BACKLOG-R2
 - Este arquivo contém somente trabalho pendente. Retirar item apenas quando houver evidência e registrar em COMPLETED.md.
+
+## Evidência incremental — 2026-11-29 — sino, ajuda, estoque e NF-e
+
+- [x] Corrigir o sino único da shell com contexto validado de empresa/setor, filtro de período, expiração pelo relógio do servidor, paginação exata, Realtime restrito, atualização serializada e leitura confirmada antes da navegação.
+- [x] Cobrir o sino com 22 testes específicos e proteger respostas/erros de sessões antigas após troca de identidade.
+- [x] Unificar a ajuda da shell e da Central de Ajuda no resolvedor canônico por workspace, sem duplicar introdução de tela.
+- [x] Corrigir o dashboard: relógio vivo ancorado no servidor, recarga única na virada do dia, OEE bloqueado sem fuso empresarial validado, desempenho acima de 100% recusado e inspeções da fileira identificadas como recorte de sete dias UTC.
+- [x] Integrar consulta HID/câmera somente leitura ao estoque e expor `IMPORTAR NOTA FISCAL` para a implementação única de recebimento.
+- [x] Reutilizar validação testada da chave NF-e de 44 dígitos e normalizar o payload do RPC existente.
+- [x] Validação local executada: 63/63 testes; TypeScript sem erros; lint sem erros (77 avisos, incluindo o import `FichasProcesso` exigido pelo gate de alcançabilidade); build Vite e `verify:build` aprovados; gates de rotas, imports lazy, shells, ajuda, UI aprovada, migrations, NF-e, segurança, deploy, lockfile, CI, Vercel, telas oficiais e auditorias aplicáveis aprovados.
+- [ ] UI-110 — `[BLOQUEIO AMBIENTAL]` Validar o sino em navegador autenticado com Supabase real: usuário ativo, empresa/setor, RLS, Realtime, filtro, contador, confirmação de leitura, navegação, troca de sessão, desktop/tablet/mobile e WCAG 2.2 AA. Log exato do gate: `Mode: LOCAL` / `AVISO LOCAL/CI: variáveis reais não fornecidas; somente contrato estrutural será validado.` / `Public key configured: false`; o cliente lança `CRITICAL_ENV_ERROR: configure VITE_SUPABASE_URL e uma chave pública Supabase no ambiente.` Não foi criado ambiente fictício.
+- [ ] UI-111 — `[BLOQUEIO AMBIENTAL]` Validar recebimento NF-e ponta a ponta no Supabase, incluindo permissões, idempotência, lotes, estoque, custos e Contas a Pagar. O contrato estático e os testes locais não substituem a execução do RPC com dados reais.
+- [ ] UI-112 — Confirmar CI/Vercel Preview READY no SHA final e registrar a URL antes de declarar a entrega publicada.
+- [ ] UI-113 — Expandir a cobertura comportamental de NF-e para emissão, cancelamento, autorização, isolamento por empresa, certificado, tributos e persistência, sem alterar contratos Supabase. O recebimento já possui validação e teste do limite do RPC; a emissão ainda depende de extração segura das regras e da Edge Function.
+
+## Endurecimento dos testes NF-e — 2026-11-29
+
+- [x] Remover de `tests/nfe-receipt-entry.test.mjs` as asserções regex sobre `AppEntryV2.tsx`, `EstoqueAlmoxarifadoCompact.tsx` e `RecebimentoMateriais.tsx`.
+- [x] Criar `tests/nfe-receipt-submission.test.mjs` para exercitar a chamada real ao RPC, com validação prévia, chave normalizada, erro propagado e retorno vazio rejeitado.
+- [x] Executar 13 testes NF-e focados e 83/83 testes da suíte local; TypeScript e ESLint dos arquivos alterados sem erros.
+- [x] Validar `parseNfeXml` no navegador real com XML literal: entrada autorizada aceita; XML malformado, ausência de protocolo, saída e homologação rejeitados.
+- [x] Mutation Check executado com quatro mutações temporárias: nome errado do RPC, validação removida, erro do RPC ignorado e retorno vazio aceito; todas detectadas pelas falhas esperadas.
 
 ## P0 — Fundação e medição
 
@@ -264,3 +292,4 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+

@@ -1,0 +1,697 @@
+/*
+@REVISAO: REV-COCKPIT-INDUSTRIAL-OKLCH-20261129-02
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: ajusta precedência dos KPIs e substitui estilos inline do estoque por classes semânticas OKLCH.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) {
+  --ic-navy: oklch(0.32 0.05 235);
+  --ic-navy-deep: oklch(0.24 0.04 235);
+  --ic-teal: oklch(0.64 0.11 195);
+  --ic-green: oklch(0.58 0.13 155);
+  --ic-amber: oklch(0.72 0.14 75);
+  --ic-red: oklch(0.58 0.16 25);
+  --ic-canvas: oklch(0.97 0.01 220);
+  --ic-surface: oklch(1 0 0);
+  --ic-soft: oklch(0.96 0.012 220);
+  --ic-ink: oklch(0.24 0.02 235);
+  --ic-muted: oklch(0.52 0.02 220);
+  --ic-line: oklch(0.88 0.015 220);
+  --ic-focus: oklch(0.62 0.12 220);
+  --ic-green-soft: oklch(0.96 0.035 155);
+  --ic-amber-soft: oklch(0.96 0.04 75);
+  --ic-red-soft: oklch(0.96 0.025 25);
+  --ic-teal-soft: oklch(0.95 0.035 195);
+  --ic-radius: 2px;
+  --ic-control: 32px;
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  color: var(--ic-ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) *,
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) *::before,
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) *::after {
+  box-sizing: border-box;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) :is(h1, h2, h3, p) {
+  margin: 0;
+  color: var(--ic-ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-surface);
+  box-shadow: 0 1px 3px oklch(0.24 0.04 235 / 0.06);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-eyebrow {
+  color: var(--ic-teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-title {
+  margin-top: 3px;
+  color: var(--ic-navy-deep);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-subtitle {
+  margin-top: 4px;
+  color: var(--ic-muted);
+  font-size: 12px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-header-actions,
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-actions,
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch).stock-control-oklch :is(button, input, select, textarea),
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch).pcp-cockpit-oklch :is(button, input, select, textarea) {
+  min-height: var(--ic-control) !important;
+  border-radius: var(--ic-radius) !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) :is(input, select, textarea) {
+  width: 100%;
+  height: var(--ic-control);
+  padding: 0 9px;
+  border: 1px solid var(--ic-line);
+  outline: none;
+  background: var(--ic-surface);
+  color: var(--ic-ink);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) textarea {
+  min-height: 72px;
+  padding: 8px 9px;
+  line-height: 1.45 !important;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) :is(input, select, textarea):focus-visible {
+  border-color: var(--ic-focus) !important;
+  outline: 2px solid oklch(0.62 0.12 220 / 0.22) !important;
+  outline-offset: 1px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) :is(input, select, textarea):disabled {
+  cursor: not-allowed;
+  background: var(--ic-soft);
+  color: var(--ic-muted);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn {
+  display: inline-flex;
+  height: var(--ic-control);
+  min-height: var(--ic-control);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-surface);
+  color: var(--ic-navy-deep);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn:hover:not(:disabled) {
+  border-color: var(--ic-teal);
+  background: var(--ic-teal-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn:focus-visible {
+  outline: 2px solid var(--ic-focus);
+  outline-offset: 2px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--primary {
+  border-color: var(--ic-navy);
+  background: var(--ic-navy);
+  color: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--primary:hover:not(:disabled) {
+  border-color: var(--ic-navy-deep);
+  background: var(--ic-navy-deep);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--action {
+  border-color: var(--ic-teal);
+  background: var(--ic-teal);
+  color: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--action:hover:not(:disabled) {
+  border-color: oklch(0.56 0.11 195);
+  background: oklch(0.56 0.11 195);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--danger {
+  border-color: var(--ic-red);
+  color: var(--ic-red);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-btn--sm {
+  padding: 0 8px;
+  font-size: 11px !important;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-cockpit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-cockpit-grid .ic-panel {
+  margin-top: 0;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-cockpit-grid .ic-table {
+  min-width: 720px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ic-radius);
+  appearance: none;
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter::-webkit-progress-bar {
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter::-webkit-progress-value {
+  background: var(--ic-teal);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter::-moz-progress-bar {
+  background: var(--ic-teal);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter--warning::-webkit-progress-value {
+  background: var(--ic-amber);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter--warning::-moz-progress-bar {
+  background: var(--ic-amber);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter--danger::-webkit-progress-value {
+  background: var(--ic-red);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-meter--danger::-moz-progress-bar {
+  background: var(--ic-red);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge--neutral {
+  border-color: var(--ic-line);
+  background: var(--ic-soft);
+  color: var(--ic-muted);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-cell-strong {
+  color: var(--ic-navy-deep);
+  font-weight: 700;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpis--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ic-line);
+  border-top: 3px solid var(--ic-teal);
+  border-radius: var(--ic-radius);
+  background: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi--warning {
+  border-top-color: var(--ic-amber);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi--success {
+  border-top-color: var(--ic-green);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi-label {
+  color: var(--ic-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--ic-navy-deep);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi-value--text {
+  font-size: 18px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi-unit {
+  color: var(--ic-muted);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpi-note {
+  margin-top: 4px;
+  color: var(--ic-muted);
+  font-size: 11px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-panel {
+  margin-top: 12px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ic-line);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-panel-title {
+  color: var(--ic-navy-deep);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-panel-note {
+  margin-top: 2px;
+  color: var(--ic-muted);
+  font-size: 11px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(150px, 1fr) minmax(170px, 1fr) minmax(130px, 0.7fr) minmax(130px, 0.7fr);
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ic-line);
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-label {
+  color: var(--ic-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-search {
+  position: relative;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-search svg {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  color: var(--ic-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-search input {
+  padding-left: 30px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px !important;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table th {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ic-navy-deep);
+  background: var(--ic-navy) !important;
+  color: var(--ic-surface) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ic-line);
+  background: var(--ic-surface);
+  color: var(--ic-ink) !important;
+  font-size: 12px !important;
+  vertical-align: middle;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table tbody tr:nth-child(even) td {
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table tbody tr:hover td {
+  background: var(--ic-teal-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table .ic-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-code {
+  color: var(--ic-navy-deep);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-muted {
+  color: var(--ic-muted);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-soft);
+  color: var(--ic-muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge--ok {
+  border-color: oklch(0.82 0.08 155);
+  background: var(--ic-green-soft);
+  color: oklch(0.42 0.11 155);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge--warning {
+  border-color: oklch(0.84 0.09 75);
+  background: var(--ic-amber-soft);
+  color: oklch(0.48 0.11 75);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge--danger {
+  border-color: oklch(0.84 0.08 25);
+  background: var(--ic-red-soft);
+  color: oklch(0.46 0.14 25);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-badge--info {
+  border-color: oklch(0.82 0.07 195);
+  background: var(--ic-teal-soft);
+  color: oklch(0.44 0.09 195);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-product-option {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: var(--ic-control);
+  justify-content: flex-start;
+  margin-bottom: 4px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  text-align: left;
+  white-space: normal;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-tabs--spaced {
+  margin-top: 12px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-tab {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ic-muted);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-tab[aria-selected='true'] {
+  border-color: var(--ic-navy);
+  background: var(--ic-navy);
+  color: var(--ic-surface);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-soft);
+  color: var(--ic-ink);
+  font-size: 12px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-alert--error {
+  border-color: oklch(0.84 0.08 25);
+  background: var(--ic-red-soft);
+  color: oklch(0.46 0.14 25);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-alert--success {
+  border-color: oklch(0.82 0.08 155);
+  background: var(--ic-green-soft);
+  color: oklch(0.42 0.11 155);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-alert--warning {
+  border-color: oklch(0.84 0.09 75);
+  background: var(--ic-amber-soft);
+  color: oklch(0.48 0.11 75);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-empty {
+  padding: 28px 16px;
+  color: var(--ic-muted);
+  text-align: center;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--ic-line);
+  color: var(--ic-muted);
+  font-size: 11px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-span-2 {
+  grid-column: span 2;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-mobile-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--ic-line);
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 2px;
+  color: var(--ic-muted);
+  font-size: 11px;
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-help {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius);
+  background: var(--ic-soft);
+}
+
+.erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-help ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ic-muted);
+}
+
+@media (max-width: 1100px) {
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpis--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-cockpit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-header {
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-header-actions {
+    width: 100%;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpis,
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-kpis--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-span-2 {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-filters,
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-mobile-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) :is(.ic-header-actions, .ic-tabs, .ic-filters, .ic-mobile-actions, .ic-pagination, .no-print) {
+    display: none !important;
+  }
+
+  .erp-horizontal-workspace :is(.stock-control-oklch, .pcp-cockpit-oklch) .ic-table {
+    min-width: 0;
+  }
+}
+

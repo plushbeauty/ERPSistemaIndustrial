@@ -1,4 +1,5 @@
 /**
+ * @REVISAO: REV-AJUDA-CONTEXTUAL-CANONICA-20261129-01 — normaliza a chave relativa com barra inicial para que os verbetes curados sejam resolvidos nas rotas reais.
  * @DATA_REVISAO_APROVACAO: 2026-11-08
  * @REVISAO: REV-TELAS-CONSISTENTES-20261108-01 — verbetes de Dashboard de RNC/CAPA, Sala de RNC/RPNC e Controle de Processo da Injetora; as três telas passam a usar o card de abertura navy único do shell em vez de cabeçalho próprio.
  * @REVISAO: REV-CENTRAL-AJUDA-TELAS-20261104-01 — cada verbete ganhou bloco de ajuda (como preencher / como usar / atenção) exibido no card de abertura
@@ -607,7 +608,7 @@ export function normalizeWorkspacePath(pathname: string): string {
   const withoutPrefix = pathname.startsWith(pagePrincipalPrefix)
     ? pathname.slice(pagePrincipalPrefix.length)
     : pathname
-  const trimmed = withoutPrefix.replace(/\/+$/, '')
+  const trimmed = withoutPrefix.replace(/^\/+|\/+$/g, '')
   return trimmed === '' ? '/' : trimmed
 }
 
@@ -650,3 +651,4 @@ export function listPageIntros(): Array<{ path: string; intro: PageIntro }> {
     .map(([path, intro]) => ({ path: path === '' ? '/' : `/${path}`, intro }))
     .sort((a, b) => a.intro.title.localeCompare(b.intro.title, 'pt-BR'))
 }
+

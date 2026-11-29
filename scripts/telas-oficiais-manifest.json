@@ -397,11 +397,11 @@
     },
     {
       "path": "src/pages/CentralAjuda.tsx",
-      "sha": "2b44510353094bc31f2e48522cc2d0eaeb651e15",
+      "sha": "7263a178fa67cc959c063d45b3598f2ca93abbe6",
       "autor": "FernandoSch",
-      "revisao": "REV-CENTRAL-AJUDA-MERGE-20261108-01 — união do catálogo oficial de telas com a ajuda contextual por rota, sem perder busca, instruções operacionais nem rotas",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04 (\"todas as telas tem que explicar para que serve, como preencher e como usar\") + ordem de integração main ↔ prod-telas-novas em 2026-11-08"
+      "revisao": "REV-AJUDA-CONTEXTUAL-CANONICA-20261129-01 — resolvedor canônico por workspace, rotas preservadas e estado de orientação validada",
+      "aprovadaEm": "2026-11-29",
+      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-29; VALIDACAO LOCAL CONCLUIDA; RUNTIME AUTENTICADO PENDENTE"
     },
     {
       "path": "src/pages/CentralCustosIndustrial.tsx",
@@ -733,11 +733,11 @@
     },
     {
       "path": "src/pages/EstoqueAlmoxarifadoCompact.tsx",
-      "sha": "da49f7717c7bf47d985e8ae589211bd4048f8e90",
+      "sha": "eb3b07f443e3248caff9567af5a0a799739b2ccc",
       "autor": "FernandoSch",
-      "revisao": "REV-FORM-GRID-PROPORCAO-20261127-01 — alinhamento de campos e rastreabilidade; atualização controlada de hash autorizada pelo proprietário",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "Alteração de formulário aprovada nesta ordem; código e consultas existentes preservados."
+      "revisao": "REV-ESTOQUE-SCANNER-NFE-20261129-01 — consulta HID/câmera somente leitura e ação IMPORTAR NOTA FISCAL para o fluxo único de recebimento",
+      "aprovadaEm": "2026-11-29",
+      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-29; VALIDACAO LOCAL CONCLUIDA; RUNTIME AUTENTICADO PENDENTE"
     },
     {
       "path": "src/pages/EstoqueCurvaABC.tsx",
@@ -1549,11 +1549,11 @@
     },
     {
       "path": "src/pages/RecebimentoMateriais.tsx",
-      "sha": "0b978e45c0910126172f108046f9192254053a85",
+      "sha": "f452e01d1da6a1d233522cf4d2c08c3684dc6f8c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-NFE-ENTRADA-20261129-01 — validação compartilhada da chave NF-e e normalização do payload do RPC existente",
+      "aprovadaEm": "2026-11-29",
+      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-29; VALIDACAO LOCAL CONCLUIDA; RUNTIME AUTENTICADO PENDENTE"
     },
     {
       "path": "src/pages/RecuperarSenha.tsx",
@@ -1781,3 +1781,4 @@
     }
   ]
 }
+
