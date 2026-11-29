@@ -126,3 +126,106 @@ form input:not([type=checkbox]):not([type=radio]):not([type=file]),form select,f
   .stock-movement-form-grid input, .stock-movement-form-grid select { height: 44px; min-height: 44px; }
   .stock-movement-form-grid .stock-observation-field textarea { min-height: 100px; }
 }
+
+
+/* SYSNQRA PREMIUM FORM RESET — revisão visual global autorizada pelo proprietário */
+:root {
+  --erp-form-radius: 10px;
+  --erp-form-height: 40px;
+  --erp-form-height-compact: 40px;
+  --erp-form-gap: 12px;
+  --erp-form-border: #D3E3EA;
+  --erp-form-border-focus: #2D8DB8;
+}
+.erp-form, .erp-form-grid, .erp-form-layout {
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+}
+.erp-form-grid, .erp-form-layout {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.erp-form-field, .erp-form-field > *, .erp-form-grid > *, .erp-form-layout > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.erp-form-field > label, .erp-form-label, .erp-label {
+  margin: 0 0 5px;
+  color: #536B76;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.erp-form-field input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.erp-form-field select, .erp-form-control, .erp-input,
+form input:not([type=checkbox]):not([type=radio]):not([type=file]),
+form select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #D3E3EA;
+  border-radius: 10px !important;
+  background: #fff;
+  color: #123B50;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  box-shadow: none;
+}
+.erp-form-field textarea, form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 96px;
+  box-sizing: border-box;
+  border: 1px solid #D3E3EA;
+  border-radius: 10px !important;
+  padding: 10px 12px;
+  color: #123B50;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.erp-form-field input:focus, .erp-form-field select:focus,
+.erp-form-field textarea:focus, .erp-form-control:focus,
+.erp-input:focus, form input:focus, form select:focus, form textarea:focus {
+  border-color: #2D8DB8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(45 141 184 / 14%);
+}
+.erp-form-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; }
+.erp-form-actions button, .erp-form-button, form button {
+  min-height: 38px;
+  border-radius: 10px !important;
+  padding-inline: 14px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.erp-form-section, .industrial-panel, .industrial-modal, .mw3-modal,
+.process-sheet-banner, .mw3-table-wrap {
+  border-radius: 12px !important;
+}
+.erp-input { max-width: 100%; }
+.erp-form-row { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:12px; }
+.erp-form-row > * { min-width:0; max-width:100%; }
+.erp-th { height:40px; padding:0 12px; font-size:11px; letter-spacing:.035em; }
+.erp-td { height:48px; padding:0 12px; font-size:13px; }
+.erp-tr { transition:background-color 160ms ease; }
+@media (max-width: 1023px) {
+  .erp-form-grid, .erp-form-layout, .erp-form-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px), (pointer:coarse) {
+  .erp-form-grid, .erp-form-layout, .erp-form-row { grid-template-columns:minmax(0,1fr); }
+  .erp-form-field input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .erp-form-field select, .erp-form-control, .erp-input,
+  form input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  form select { height:44px; min-height:44px; font-size:16px; }
+  .erp-form-actions { justify-content:stretch; }
+  .erp-form-actions button, .erp-form-button, form button { min-height:44px; flex:1 1 auto; }
+}
