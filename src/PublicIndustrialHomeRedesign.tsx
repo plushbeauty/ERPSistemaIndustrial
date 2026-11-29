@@ -96,7 +96,7 @@ const modules = [
     title: 'Relatórios e BI',
     icon: BarChart3,
     route: '/pageprincipal/relatorios',
-    image: '/images/tela-principal/modulos/financeiro/financeiro-bi.webp',
+    image: '/images/tela-principal/modulos/relatorios/relatorios-bi.webp',
     summary: 'Informações estratégicas para decisões inteligentes.',
     explanation: 'Consulte visões gerenciais construídas a partir das informações disponíveis nos módulos do ERP. Os relatórios ajudam a acompanhar operação, produção, qualidade e resultados sem apresentar números de demonstração.',
     capabilities: ['Indicadores de produção e eficiência', 'Análises de qualidade e perdas', 'Visões de estoque e materiais', 'Relatórios gerenciais por processo'],
