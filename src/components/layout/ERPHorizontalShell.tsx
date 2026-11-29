@@ -408,7 +408,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
         </label>
         <div className="erp-windows-system-title" aria-live="polite"><strong>{introModule ?? "SYSNQRA"}{tituloDaTela ? ` • ${tituloDaTela}` : ""}</strong><span>{introModule ?? "Módulos"}{tituloDaTela ? ` › ${tituloDaTela}` : ""}</span></div>
-        <div className="erp-windows-session"><NotificacoesSetorBell onNavigate={go}/><div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
+        <div className="erp-windows-session">{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
       {(pathname.toLowerCase().includes('estoque') || pathname.toLowerCase().includes('almoxarifado')) && <div className="no-print flex justify-end border-b border-[#D3E3EA] bg-white px-3 py-1.5">
@@ -426,7 +426,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       <nav className="erp-windows-taskbar" aria-label="Barra de tarefas Windows 11">
         <div className="erp-windows-taskbar-pinned">
           <button type="button" className="erp-taskbar-app erp-taskbar-start" title="Menu principal" aria-label="Abrir menu principal" onClick={() => { setStartMenuOpen(value => !value); setOpenMenu(null) }}>
-            <span className="erp-windows-logo" aria-hidden="true"><i /><i /><i /><i /></span>
+            <span className="erp-taskbar-start-mark" aria-hidden="true">S</span><span className="erp-taskbar-start-label">Menu</span>
           </button>
           <button type="button" className={'erp-taskbar-app ' + (pathname === '/pageprincipal' ? 'is-active' : '')} title="Início" aria-label="Início" onClick={() => go('/pageprincipal')}><Home size={18}/></button>
           <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/cadastros/produtos') ? 'is-active' : '')} title="Cadastro de Produtos" aria-label="Cadastro de Produtos" onClick={() => go('/pageprincipal/cadastros/produtos')}><Boxes size={18}/></button>
@@ -480,7 +480,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
         .erp-windows-help,.erp-windows-logout{width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:2px;cursor:pointer}
         .erp-windows-help:hover,.erp-windows-logout:hover{background:#eaf5f8;border-color:#b9d4df}
-        .erp-windows-start-menu{position:absolute;top:41px;left:0;width:min(340px,calc(100vw - 16px));max-height:min(72vh,620px);display:flex;flex-direction:column;background:#fff;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(15,23,42,.2);z-index:1800}
+        .erp-windows-start-menu{position:fixed;top:auto;bottom:54px;left:12px;width:min(340px,calc(100vw - 16px));max-height:min(72vh,620px);display:flex;flex-direction:column;background:#fff;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(15,23,42,.2);z-index:1800}
         .erp-windows-start-heading{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
         .erp-windows-start-heading div{display:flex;flex-direction:column;gap:2px}.erp-windows-start-heading strong{font-size:11px;color:#123b50}.erp-windows-start-heading small{font-size:9px;color:#64748b}
         .erp-windows-start-heading>button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer}
@@ -512,8 +512,9 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-taskbar-app:hover{background:#e5f2f7;border-color:#c4dce6;color:#123b50}
         .erp-taskbar-app.is-active{background:#ffedd5;border-color:#fdba74;color:#c2410c}
         .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#f59e0b}
-        .erp-taskbar-start{background:#eaf5f8;border-color:#d5e8ef}
-        .erp-taskbar-start .erp-windows-logo{width:19px;height:19px;gap:2px;flex:0 0 19px}
+        .erp-taskbar-start{width:auto;min-width:76px;padding:0 12px;gap:7px;background:#eaf5f8;border-color:#d5e8ef;border-radius:8px}
+        .erp-taskbar-start-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#123b50;color:#fff;font-size:13px;font-weight:900;line-height:1}
+        .erp-taskbar-start-label{font-size:11px;font-weight:800;color:#123b50}
         .erp-windows-taskbar-status{display:flex;align-items:center;gap:12px;min-width:0;color:#315466;font-size:10px}
         .erp-taskbar-company{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
         .erp-windows-taskbar-status time{white-space:nowrap;font-variant-numeric:tabular-nums;border-left:1px solid #cbdde5;padding-left:10px}
@@ -544,7 +545,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px 8px 60px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
         .erp-horizontal-workspace .bg-white{background-color:#f8fcfe!important}.erp-horizontal-workspace .bg-slate-50{background-color:#edf6fa!important}.erp-horizontal-workspace .bg-slate-100{background-color:#e7f1f6!important}
         .erp-horizontal-workspace .border-slate-200{border-color:#c9dde5!important}.erp-horizontal-workspace .border-slate-300{border-color:#b9d0dc!important}.erp-horizontal-workspace .text-slate-900{color:#123b50!important}.erp-horizontal-workspace .text-slate-700{color:#315466!important}
-        .erp-horizontal-workspace .rounded-xl,.erp-horizontal-workspace .rounded-2xl{border-radius:4px!important}.erp-horizontal-workspace .rounded-lg{border-radius:3px!important}
+        .erp-horizontal-workspace button{border-radius:8px!important}.erp-horizontal-workspace .rounded-xl,.erp-horizontal-workspace .rounded-2xl,.erp-horizontal-workspace .rounded-lg{border-radius:8px!important}
         .erp-horizontal-workspace table thead th{background:#dcecf2;color:#17445a;border-bottom-color:#b9d4df}.erp-horizontal-workspace table tbody tr:nth-child(even){background-color:#f0f7fa}.erp-horizontal-workspace table tbody tr:hover{background-color:#e0f1f7}
         .erp-horizontal-workspace input:focus,.erp-horizontal-workspace select:focus,.erp-horizontal-workspace textarea:focus{border-color:#2d8db8;outline-color:#2d8db8;box-shadow:0 0 0 2px rgba(45,141,184,.12)}
         .erp-horizontal-workspace-compact h1{font-size:18px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact h2{font-size:15px!important;line-height:1.25!important;font-weight:500!important}.erp-horizontal-workspace-compact h3{font-size:13px!important;line-height:1.3!important;font-weight:500!important}

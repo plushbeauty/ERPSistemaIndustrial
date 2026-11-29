@@ -237,11 +237,11 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "aa2a784deab0e3bf3f1bd67d2812726c3264db99",
+      "sha": "67027b92281850590f2358adab2d0129bb6080c9",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CABECALHO-TIMELINE-20261127-01 — cabeçalho de 40px, KPI compacto e timeline real Dia/Semana/Mês/Ano preservada",
-      "aprovadaEm": "2026-11-27",
-      "statusAprovacao": "Revisão visual autorizada pelo proprietário em 2026-11-27; timeline e consultas financeiras reais preservadas."
+      "revisao": "REV-FINANCEIRO-SLIDER-GRAFICO-REAL-20261129-01 — período contínuo por slider e gráfico inferior de entradas/saídas reais; preserva formulários, paginação e RPCs existentes",
+      "aprovadaEm": "2026-11-29",
+      "statusAprovacao": "Alteração autorizada pelo proprietário em 2026-11-29; dados de parcelas e baixas consultados no tenant autenticado; sem fixtures ou mudanças de contrato."
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
