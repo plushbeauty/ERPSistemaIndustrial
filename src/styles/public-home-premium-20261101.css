@@ -414,3 +414,33 @@
   .ph-carousel-grid { animation: none; }
   .ph-carousel-slide { transition: none; }
 }
+
+/* Home pública — imagem única estática, sem carrossel ou rotação. */
+.sgq-public-home .ph-static-hero {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #F4FBFD;
+  line-height: 0;
+}
+.sgq-public-home .ph-static-hero-image {
+  display: block;
+  width: 100%;
+  height: clamp(280px, calc(100vh - var(--ph-nav-h) - 110px), 680px);
+  min-height: 280px;
+  max-height: 680px;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .sgq-public-home .ph-static-hero-image {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+}
