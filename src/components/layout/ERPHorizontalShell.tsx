@@ -7,7 +7,6 @@ import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
 import ConfiguracaoEtiquetaModal from '../print/ConfiguracaoEtiquetaModal'
 import NotificacoesSetorBell from './NotificacoesSetorBell'
-import PageIntroCard from './PageIntroCard'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
 import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
 
@@ -420,7 +419,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           : 'BUILD SEM CARIMBO DE GIT: não é possível provar de qual commit este deploy saiu. Trate esta tela como não oficialmente publicada.'}
       </p>}
       <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
-        {pageIntro && <PageIntroCard {...pageIntro} />}
         {children}
       </main>
       <nav className="erp-windows-taskbar" aria-label="Barra de tarefas Windows 11">
