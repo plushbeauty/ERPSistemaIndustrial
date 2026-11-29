@@ -933,9 +933,9 @@
     },
     {
       "path": "src/pages/IndustrialDataWorkspace.tsx",
-      "sha": "5610a17603618b20ba6ae4289ff1f0ccb4f86de7",
+      "sha": "7a22c8cdcf02604acbfb86d00628fd12d45191e7",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-PREMIUM-GEOMETRIA-20261129-01 — controles, campos, botões e grade atualizados para padrão de 40/48px.",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-PREMIUM-GEOMETRIA-20261129-01 — controles, campos, botões e grade atualizados para padrão de 40/48px. REV-GRADE-48PX-20261129-02 — linhas de dados da grade ajustadas para 48px.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
