@@ -1,0 +1,151 @@
+/* SYSNQRA ERP INDUSTRIAL — Padrão Ouro 2026
+   Contrato visual compartilhado. Camada somente visual; não altera dados, rotas ou permissões. */
+:root {
+  --gold-font-sans: "IBM Plex Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gold-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gold-bg: #f2f6f9;
+  --gold-surface: #fff;
+  --gold-surface-subtle: #f7fafc;
+  --gold-line: #cbd8e1;
+  --gold-line-strong: #9fb7c7;
+  --gold-ink: #122c3c;
+  --gold-ink-2: #1f3c4d;
+  --gold-muted: #526b7a;
+  --gold-navy: #143245;
+  --gold-primary: #196e94;
+  --gold-primary-hover: #135877;
+  --gold-primary-soft: #e7f3f9;
+  --gold-ok: #176d44;
+  --gold-ok-soft: #eaf7f0;
+  --gold-warn: #92550a;
+  --gold-warn-soft: #fff6e5;
+  --gold-danger: #b4232d;
+  --gold-danger-soft: #fef2f2;
+  --gold-info: #176487;
+  --gold-info-soft: #eaf6fa;
+  --gold-control: 32px;
+  --gold-radius: 6px;
+  --gold-card-radius: 10px;
+}
+.erp-global-surface,
+.erp-global-surface .erp-horizontal-shell,
+.erp-global-surface .erp-horizontal-workspace {
+  font-family: var(--gold-font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.erp-global-surface .erp-horizontal-workspace {
+  background: var(--gold-bg);
+  color: var(--gold-ink);
+  font-size: 12px;
+}
+.erp-global-surface .erp-horizontal-workspace :is(code,.font-mono,.tabular-nums) {
+  font-family: var(--gold-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* Campos, selects e datas: 32px desktop, sem afetar checkbox/radio/range/file. */
+.erp-global-surface .erp-horizontal-workspace input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),
+.erp-global-surface .erp-horizontal-workspace select:not([multiple]) {
+  box-sizing: border-box;
+  height: var(--gold-control);
+  min-height: var(--gold-control);
+  min-width: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--gold-radius);
+  background: var(--gold-surface);
+  color: var(--gold-ink);
+  font-family: var(--gold-font-sans);
+  font-size: 12px;
+  line-height: 1.25;
+}
+.erp-global-surface .erp-horizontal-workspace textarea {
+  box-sizing: border-box;
+  min-height: 76px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--gold-radius);
+  background: var(--gold-surface);
+  color: var(--gold-ink);
+  font-family: var(--gold-font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.erp-global-surface .erp-horizontal-workspace :is(input,select,textarea):focus-visible {
+  border-color: var(--gold-primary);
+  outline: 2px solid rgb(25 110 148 / 20%);
+  outline-offset: 1px;
+}
+.erp-global-surface .erp-horizontal-workspace :is(input,select,textarea):disabled,
+.erp-global-surface .erp-horizontal-workspace input[readonly] {
+  background: #eef3f7;
+  color: var(--gold-muted);
+}
+/* Botões de ação seguem a mesma régua; botões marcados data-unstyled ficam isentos. */
+.erp-global-surface .erp-horizontal-workspace button:not([data-unstyled]) {
+  min-height: var(--gold-control);
+  border-radius: var(--gold-radius);
+  font-family: var(--gold-font-sans);
+  font-size: 12px;
+  line-height: 1.15;
+}
+.erp-global-surface .erp-horizontal-workspace label:not([data-unstyled]) {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-muted);
+}
+/* Grade industrial única, sem interferir em folhas e relatórios de impressão. */
+.erp-global-surface .erp-horizontal-workspace table:not(.sr-body table):not(.ficha-print-sheet table):not(.cep-print-sheet table):not(.op-print-sheet table):not(.cq-print table):not(.print-area table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.erp-global-surface .erp-horizontal-workspace table:not(.sr-body table):not(.ficha-print-sheet table):not(.cep-print-sheet table):not(.op-print-sheet table):not(.cq-print table):not(.print-area table) thead th {
+  background: var(--gold-navy);
+  color: #f4f8fb;
+  border-bottom: 1px solid #0b2230;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.erp-global-surface .erp-horizontal-workspace table:not(.sr-body table):not(.ficha-print-sheet table):not(.cep-print-sheet table):not(.op-print-sheet table):not(.cq-print table):not(.print-area table) tbody tr:nth-child(even) { background: #f7fafc; }
+.erp-global-surface .erp-horizontal-workspace table:not(.sr-body table):not(.ficha-print-sheet table):not(.cep-print-sheet table):not(.op-print-sheet table):not(.cq-print table):not(.print-area table) tbody tr:hover { background: #e7f3f9; }
+.erp-global-surface .erp-horizontal-workspace table:not(.sr-body table):not(.ficha-print-sheet table):not(.cep-print-sheet table):not(.op-print-sheet table):not(.cq-print table):not(.print-area table) :is(th,td) {
+  padding: 7px 10px;
+  vertical-align: middle;
+}
+.erp-gold-card,.erp-global-surface .erp-horizontal-workspace .erp-card {
+  background: var(--gold-surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--gold-card-radius);
+  box-shadow: 0 1px 3px rgb(18 44 60 / 6%);
+}
+.erp-gold-section-title {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--gold-line);
+  color:var(--gold-primary); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+}
+.erp-gold-label { display:block; margin-bottom:4px; color:var(--gold-muted); font-size:11px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; }
+.erp-gold-field {
+  display:block; width:100%; height:var(--gold-control); min-width:0; box-sizing:border-box;
+  padding:0 10px; border:1px solid var(--gold-line); border-radius:var(--gold-radius);
+  background:#fff; color:var(--gold-ink); font:500 12px var(--gold-font-sans);
+}
+.erp-gold-field-error { border-color:var(--gold-danger)!important; background:var(--gold-danger-soft)!important; }
+.erp-gold-lookup-btn { display:inline-flex; width:var(--gold-control); height:var(--gold-control); min-height:var(--gold-control); flex:none; align-items:center; justify-content:center; padding:0; border:1px solid var(--gold-line); border-radius:var(--gold-radius); background:var(--gold-surface-subtle); color:var(--gold-muted); }
+.erp-gold-btn { display:inline-flex; min-height:var(--gold-control); align-items:center; justify-content:center; gap:6px; padding:0 12px; border:1px solid transparent; border-radius:var(--gold-radius); font:600 12px var(--gold-font-sans); white-space:nowrap; cursor:pointer; }
+.erp-gold-btn-primary { background:var(--gold-primary); border-color:var(--gold-primary); color:#fff; }
+.erp-gold-btn-secondary { background:#fff; border-color:var(--gold-line); color:var(--gold-ink); }
+.erp-gold-btn-success { background:var(--gold-ok); border-color:var(--gold-ok); color:#fff; }
+.erp-gold-btn-danger { background:var(--gold-danger-soft); border-color:#f5c2c7; color:var(--gold-danger); }
+.erp-gold-table-head { position:sticky; top:0; z-index:1; background:var(--gold-navy); color:#f4f8fb; }
+.erp-gold-table-row { border-bottom:1px solid #e2ebf0; }
+.erp-gold-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:4px; font-size:10.5px; font-weight:700; white-space:nowrap; }
+.erp-gold-badge--ok { background:var(--gold-ok-soft); color:var(--gold-ok); }
+.erp-gold-badge--warn { background:var(--gold-warn-soft); color:var(--gold-warn); }
+.erp-gold-badge--danger { background:var(--gold-danger-soft); color:var(--gold-danger); }
+.erp-gold-badge--info { background:var(--gold-info-soft); color:var(--gold-info); }
+@media(max-width:1024px) { :root { --gold-control:36px; } }
+@media(max-width:640px) { :root { --gold-control:40px; } }
+@media(prefers-reduced-motion:reduce) { .erp-global-surface * { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+@media print { .erp-global-surface .erp-horizontal-workspace { background:#fff!important; } }

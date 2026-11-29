@@ -55,6 +55,8 @@ import './styles/erp-premium-global-20261108.css'
 // Sistema visual v2: chrome navy, superfície neutra e uma cor de ação (REV-INDUSTRIAL-DS-20261108-01).
 import './styles/erp-industrial-ds-20261108.css'
 import './styles/rh-employee-wireframe.css'
+// Padrão Ouro 2026: contrato visual global para controles, grids e superfícies.
+import './styles/synqra-padrao-ouro-2026.css'
 
 const PagePrincipal = lazy(() => import('./pages/PagePrincipal'))
 const AppIndustrial = lazy(() => import('./AppIndustrialV7'))

@@ -1,11 +1,16 @@
 /**
- * ERPSis — Design System Industrial
- * Data: 2026-10-16
- * Revisão: R1
- * Escopo: classes reutilizáveis para campos, labels, seções e cartões de formulários industriais.
- * Regra: manter as medidas compactas; validar contraste e responsividade antes de alterar.
+ * SYSNQRA ERP Industrial — contratos compartilhados de formulário.
+ * Padrão Ouro 2026: IBM Plex, controles compactos e alinhamento consistente.
  */
-export const cardLayout = 'bg-white border border-slate-300 rounded-[2px] p-5 shadow-sm space-y-6'
-export const sectionTitle = 'text-xs font-extrabold uppercase tracking-widest text-[#2D8DB8] border-b border-slate-200 pb-1 mb-4 block'
-export const labelClass = 'flex flex-col gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500'
-export const fieldClass = 'h-8 w-full rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 outline-none transition-all focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20 disabled:bg-slate-100'
+export const cardLayout = 'erp-gold-card p-4 space-y-4'
+export const sectionTitle = 'erp-gold-section-title'
+export const labelClass = 'erp-gold-label'
+export const fieldClass = 'erp-gold-field'
+export const fieldErrorClass = 'erp-gold-field erp-gold-field-error'
+export const lookupButtonClass = 'erp-gold-lookup-btn'
+export const buttonPrimaryClass = 'erp-gold-btn erp-gold-btn-primary'
+export const buttonSecondaryClass = 'erp-gold-btn erp-gold-btn-secondary'
+export const buttonSuccessClass = 'erp-gold-btn erp-gold-btn-success'
+export const buttonDangerClass = 'erp-gold-btn erp-gold-btn-danger'
+export const tableHeadClass = 'erp-gold-table-head'
+export const tableRowClass = 'erp-gold-table-row'
