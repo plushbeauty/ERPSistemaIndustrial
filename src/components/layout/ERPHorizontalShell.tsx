@@ -362,7 +362,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   }
 
   return (
-    <div className="erp-horizontal-shell" ref={ref}>
+    <div className="erp-horizontal-shell erp-global-surface" ref={ref}>
       <header className="erp-windows-topbar">
         <div className="erp-windows-start-anchor">
           <div className="erp-windows-brand" aria-label="SYSNQRA ERP & SGQ INDUSTRIAL"><span className="erp-windows-logo" aria-hidden="true"><i /><i /><i /><i /></span><strong>SYSNQRA ERP & SGQ INDUSTRIAL</strong></div>
