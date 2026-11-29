@@ -56,7 +56,7 @@
   --ds-info-line: #bfe0e9;
   --ds-gold: #c9961c;
   --ds-gold-deep: #a87b12;
-  --ds-radius: 2px;
+  --ds-radius: 12px;
   --ds-shadow-1: 0 1px 2px rgb(18 59 80 / 6%);
   --ds-shadow-2: 0 10px 28px rgb(18 59 80 / 16%);
 }
@@ -698,3 +698,9 @@
     display: none !important;
   }
 }
+
+
+/* REV-PREMIUM-20261129 — superfícies e controles arredondados */
+.erp-global-surface .erp-horizontal-workspace :is(.erp-card, .industrial-panel, .mw3-modal, .erp-form-section) { border-radius: 14px !important; }
+.erp-global-surface .erp-horizontal-workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]), select:not([multiple]), textarea) { border-radius: 10px !important; }
+.erp-global-surface .erp-horizontal-workspace :is(button, [role=button]) { border-radius: 10px; }

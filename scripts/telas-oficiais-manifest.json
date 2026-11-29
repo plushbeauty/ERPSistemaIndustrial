@@ -933,9 +933,9 @@
     },
     {
       "path": "src/pages/IndustrialDataWorkspace.tsx",
-      "sha": "533e12102ebf4c4f70c77874e637ff091b4aecf9",
+      "sha": "5610a17603618b20ba6ae4289ff1f0ccb4f86de7",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-PREMIUM-GEOMETRIA-20261129-01 — controles, campos, botões e grade atualizados para padrão de 40/48px.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1333,9 +1333,9 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeLiberacaoLotes.tsx",
-      "sha": "438a6c3db3f227e0106e5e157a506e2ea5125b6c",
+      "sha": "02976f8e67d5d919b547d3acfc9f509042c0a934",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-REL001-20261108-01 — decisão operacional de lote por RPC, FK e trilha SGQ transacional",
+      "revisao": "REV-SGQ-REL001-20261108-01 — decisão operacional de lote por RPC, FK e trilha SGQ transacional REV-PREMIUM-SGQ-20261129-01 — geometria, campos, ações e painel arredondados; RPCs e consultas tenant-scoped preservadas.",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; folha A4 e padrão visual preservados"
     },
