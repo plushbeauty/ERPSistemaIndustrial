@@ -1,7 +1,7 @@
 <!--
-@REVISAO: REV-BACKLOG-20261129-03
+@REVISAO: REV-BACKLOG-20261129-04
 @DATA_REVISAO: 2026-11-29
-@ALTERACOES: registra o endurecimento comportamental dos testes NF-e e mantém emissão, cancelamento, tenant e runtime como pendências.
+@ALTERACOES: registra a cobertura comportamental da emissão NF-e, o Mutation Check 9/9 e mantém certificado, cancelamento, persistência e runtime como pendências.
 @STATUS_APROVACAO: PENDENTE_VALIDACAO
 -->
 # Backlog vivo — padronização de telas do ERP Industrial
@@ -31,6 +31,15 @@
 - [x] Executar 13 testes NF-e focados e 83/83 testes da suíte local; TypeScript e ESLint dos arquivos alterados sem erros.
 - [x] Validar `parseNfeXml` no navegador real com XML literal: entrada autorizada aceita; XML malformado, ausência de protocolo, saída e homologação rejeitados.
 - [x] Mutation Check executado com quatro mutações temporárias: nome errado do RPC, validação removida, erro do RPC ignorado e retorno vazio aceito; todas detectadas pelas falhas esperadas.
+
+## Endurecimento da emissão NF-e — 2026-11-29
+
+- [x] Extrair para `src/lib/nfeEmission.ts` as validações reais de emitente, CPF/CNPJ, modelo, tipo, status, numeração, ambiente, permissão, tenant, regra tributária, item, totais e prova XML; a Edge Function passa a usar esse limite antes do claim e antes de tratar a nota como autorizada.
+- [x] Criar `tests/nfe-emission.test.mjs` com 11 testes comportamentais e fixtures literais independentes, sem mocks e sem asserções sobre texto-fonte.
+- [x] RED comprovado antes da implementação do módulo e novamente para valores negativos nos totais, arredondamento agregado do IPI, `cStat` ausente na classificação e `cStat` fora de `protNFe`; GREEN final: 24/24 testes NF-e e type-check isolado do módulo aprovados.
+- [x] Mutation Check executado com nove defeitos temporários: argumento fiscal errado, condição de empresa invertida, CNPJ do emitente sem validação, conferência de totais ausente, prova XML vazia, permissão ignorada, empresa incorreta aceita, rejeição fiscal tratada como autorização e imposto calculado sobre o valor unitário; 9/9 detectados, com restauração automática do módulo.
+- [x] Gate `verify:nfe-contract` aprovado com zero falhas, preservando o contrato estático de rascunho, tenant, permissão e prova de autorização.
+- [ ] UI-113 permanece aberto somente para os caminhos sem contrato/ambiente local: certificado inválido/expirado, cancelamento e protocolo, persistência real com RLS e provedor Notaas, além de impedir movimentação de estoque/financeiro em emissão não autorizada. Não foi criada coluna, RPC, política ou autorização fiscal simulada para fechar esses itens.
 
 ## P0 — Fundação e medição
 
