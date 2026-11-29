@@ -65,6 +65,7 @@
     "@zxing/library": "0.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "fast-xml-parser": "5.12.1",
     "jspdf": "^3.0.3",
     "lucide-react": "^0.468.0",
     "motion": "^13.4.0",
@@ -91,3 +92,4 @@
     "vite": "^5.4.10"
   }
 }
+

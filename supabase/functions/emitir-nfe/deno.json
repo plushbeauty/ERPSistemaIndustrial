@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["deno.window"]
+  },
+  "imports": {
+    "fast-xml-parser": "npm:fast-xml-parser@5.12.1"
+  }
+}
+
