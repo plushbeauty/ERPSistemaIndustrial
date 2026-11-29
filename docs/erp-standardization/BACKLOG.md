@@ -11,6 +11,7 @@
 - [ ] UI-003 — Medir Vendas > Novo Pedido por seção: largura/altura dos campos, labels, botões, grids, lupas, abas, cores e impressão, sem alterar a tela aprovada.
 - [ ] UI-004 — Inventariar componentes de texto, código, descrição, numérico, data, select, lupa, botão, checkbox, grid, card, modal, mensagens e impressão.
 - [ ] UI-005 — Registrar exceções legítimas à altura padrão de 32 px e às larguras por função.
+- [ ] UI-006 — Validar em runtime a ativação do escopo `.erp-global-surface` no shell autenticado e a cascata efetiva do Padrão Ouro. Correção de código aplicada em 29/11/2026 nos commits `cc9c4a5`, `dc538ad` e `6bb2222`; pendente type-check, lint, auditorias, build, rotas, screenshot desktop/tablet/mobile e CI/Vercel READY no HEAD final. Não marcar como concluído antes dessas evidências.
 
 ## P1 — Corrigir telas em ordem de impacto
 
