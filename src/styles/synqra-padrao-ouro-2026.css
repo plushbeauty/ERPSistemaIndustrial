@@ -149,3 +149,41 @@
 @media(max-width:640px) { :root { --gold-control:40px; } }
 @media(prefers-reduced-motion:reduce) { .erp-global-surface * { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
 @media print { .erp-global-surface .erp-horizontal-workspace { background:#fff!important; } }
+
+/* Padrão Ouro 2026 — ativação efetiva no shell autenticado.
+   O escopo .erp-global-surface era referenciado pelas folhas premium, mas não existia
+   no DOM. A classe é aplicada no container único do shell; os fluxos públicos,
+   modais externos e folhas de impressão permanecem fora desta régua. */
+.erp-global-surface .erp-horizontal-workspace {
+  --prem-control: var(--gold-control);
+  font-family: var(--gold-font-sans);
+  color: var(--gold-ink);
+  background: var(--gold-bg);
+}
+.erp-global-surface .erp-horizontal-workspace :is(
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),
+  select:not([multiple])
+) {
+  height: var(--gold-control) !important;
+  min-height: var(--gold-control) !important;
+  border-radius: var(--gold-radius) !important;
+  font-size: 12px !important;
+}
+.erp-global-surface .erp-horizontal-workspace button:not([data-unstyled]) {
+  box-sizing: border-box;
+  height: var(--gold-control) !important;
+  min-height: var(--gold-control) !important;
+  border-radius: var(--gold-radius) !important;
+  font-family: var(--gold-font-sans);
+  font-size: 12px;
+}
+.erp-global-surface .erp-horizontal-workspace textarea {
+  border-radius: var(--gold-radius) !important;
+  font-size: 12px !important;
+}
+@media (max-width: 1024px) {
+  .erp-global-surface .erp-horizontal-workspace { --prem-control: 36px; }
+}
+@media (max-width: 640px) {
+  .erp-global-surface .erp-horizontal-workspace { --prem-control: 40px; }
+}
