@@ -1,0 +1,79 @@
+.sysnqra-public-frame {
+  --sysnqra-topbar-height: 60px;
+  min-height: 100vh;
+  background: #f4fbfd;
+  color: #123b50;
+}
+.sysnqra-public-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+  min-height: var(--sysnqra-topbar-height);
+  padding: 0 clamp(16px, 3vw, 42px);
+  background: #075985;
+  color: #fff;
+  box-shadow: 0 3px 16px rgba(4, 35, 56, .2);
+}
+.sysnqra-public-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sysnqra-public-brand strong { font-size: 17px; font-weight: 950; letter-spacing: .035em; }
+.sysnqra-public-brand span { color: #d8f1fb; font-size: 9px; font-weight: 850; letter-spacing: .13em; }
+.sysnqra-public-links, .sysnqra-public-actions { display: flex; align-items: center; gap: 6px; }
+.sysnqra-public-links { margin-left: auto; }
+.sysnqra-public-links a, .sysnqra-public-login, .sysnqra-public-trial {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.sysnqra-public-links a:hover, .sysnqra-public-links a:focus-visible,
+.sysnqra-public-links a[aria-current="page"], .sysnqra-public-login:hover,
+.sysnqra-public-login:focus-visible {
+  border-color: rgba(255,255,255,.34);
+  background: rgba(255,255,255,.14);
+  outline: none;
+}
+.sysnqra-public-trial {
+  border-color: #8fe1ed;
+  background: #d8f1fb;
+  color: #075985;
+}
+.sysnqra-public-trial:hover, .sysnqra-public-trial:focus-visible {
+  border-color: #fff;
+  background: #fff;
+  outline: 3px solid rgba(255,255,255,.2);
+}
+.sysnqra-public-content { min-width: 0; }
+@media (max-width: 760px) {
+  .sysnqra-public-topbar { flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 8px 12px; }
+  .sysnqra-public-brand strong { font-size: 15px; }
+  .sysnqra-public-links { order: 3; width: 100%; justify-content: center; margin: 0; }
+  .sysnqra-public-links a { min-height: 30px; padding: 0 9px; font-size: 11px; }
+  .sysnqra-public-actions { gap: 4px; }
+  .sysnqra-public-login, .sysnqra-public-trial { min-height: 32px; padding: 0 9px; font-size: 11px; }
+}
+@media (max-width: 390px) {
+  .sysnqra-public-brand span { display: none; }
+  .sysnqra-public-links { justify-content: space-between; }
+}
