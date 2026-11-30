@@ -901,11 +901,11 @@
     },
     {
       "path": "src/pages/FiscalPendencias.tsx",
-      "sha": "eec21c553dc43a1ba1945577d401c1b195c036d5",
+      "sha": "b739f6316a21e7f7f3030d48ddff36d8509c298d",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
     },
     {
       "path": "src/pages/FiscalPrevisaoCaixa.tsx",
