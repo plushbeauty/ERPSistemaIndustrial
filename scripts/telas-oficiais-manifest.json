@@ -1661,11 +1661,11 @@
     },
     {
       "path": "src/pages/VendasCentral.tsx",
-      "sha": "2f257ff8cc8e9f2d73b27d5613739c1625fe1d13",
+      "sha": "e394f58a3c67b6cdb392eb5287716cda17fffcc7",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-VENDAS-CARTEIRA-PEDIDOS-20261130-01 — título duplicado removido; filtros ativos azul/branco; altura responsiva",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FLUXO E CONSULTAS POR EMPRESA PRESERVADOS; REVISÃO VISUAL DA CARTEIRA CONCLUÍDA EM 2026-11-30"
     },
     {
       "path": "src/pages/VendasClientes.tsx",
