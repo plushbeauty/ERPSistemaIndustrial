@@ -1,6 +1,7 @@
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import IndustrialLoginDirect from './IndustrialLoginDirect'
+import PublicSiteShell from './components/layout/PublicSiteShell'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 
 
@@ -131,9 +132,9 @@ export default function AppBootstrap() {
   if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
   if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
-  if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHomeRedesign /></Suspense></BootstrapBoundary>
+  if (path === '/' || path === '/home') return <BootstrapBoundary><PublicSiteShell><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell></BootstrapBoundary>
   const app = <BootstrapBoundary><Suspense fallback={<Loading />}><AppEntryV2 /></Suspense></BootstrapBoundary>
   const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
-  return isPublic ? app : <AccessGate>{app}</AccessGate>
+  return isPublic ? <PublicSiteShell>{app}</PublicSiteShell> : <AccessGate>{app}</AccessGate>
 }
 
