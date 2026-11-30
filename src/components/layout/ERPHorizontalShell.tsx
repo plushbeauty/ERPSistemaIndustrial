@@ -31,6 +31,7 @@ const buildForaDaLinhagem = __SYNQRA_CARIMBO__.ambiente === 'production' && !__S
 const menus: MenuItem[] = [
   { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
+    { label: 'Centros de Custo', route: '/pageprincipal/financeiro/centros-custos', icon: Calculator },
     { label: 'Fluxo de Caixa', route: '/pageprincipal/financeiro/fluxo-caixa', icon: Wallet },
     { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
     { label: 'Importar Extratos', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
@@ -170,6 +171,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
+  '/pageprincipal/financeiro/centros-custos',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
@@ -281,7 +283,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     : pathname.startsWith('/pageprincipal/comissoes') || pathname.startsWith('/comissoes') ? 'Comissões'
     : pathname.startsWith('/pageprincipal/controladoria') || pathname.startsWith('/controladoria') ? 'Controladoria'
     : pathname.startsWith('/pageprincipal/pcp') || pathname.startsWith('/pcp') ? 'Engenharia e PCP'
-    : pathname.startsWith('/pageprincipal/chao-de-fabrica') ? 'Chão de Fábrica'
+    : pathname.startsWith('/pageprincipal/chao-de-fabrica') || pathname.startsWith('/pageprincipal/operacao-industrial') ? 'Chão de Fábrica'
     : pathname.startsWith('/pageprincipal/estoque') ? 'Estoque'
     : pathname.startsWith('/pageprincipal/almoxarifado') ? 'Almoxarifado'
     : pathname.startsWith('/pageprincipal/engenharia') ? 'Engenharia de Produto (BOM)'

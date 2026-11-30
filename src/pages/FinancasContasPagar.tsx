@@ -1,14 +1,11 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-REFERENCIA-TELAS-20261130-01 — remoção do cabeçalho local duplicado e navegação única pelo shell horizontal global.
+ * @STATUS_APROVACAO: REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30; shell global preservado.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { Camera, CreditCard, FileSpreadsheet, ScanLine, Wallet, CalendarRange } from 'lucide-react'
-import ERPHeader from '../components/layout/ERPHeader'
-import CompactButton from '../components/ui/CompactButton'
 import FinanceiroTitulos from './FinanceiroTitulos'
 import { supabase } from '../lib/supabaseClient'
 
@@ -17,18 +14,9 @@ type Props = { kind?: FinanceKind }
 type Row = { valor: number; saldo: number; vencimento: string; status: string }
 type Baixa = { valor: number; ocorrido_em: string }
 
-const links = [
-  ['/financeiro/contas-pagar','CONTAS A PAGAR',CreditCard],
-  ['/financeiro/caixa','CAIXA',Wallet],
-  ['/financeiro/fluxo-caixa','FLUXO DE CAIXA',CalendarRange],
-  ['/financeiro/reconciliacao','CONCILIAÇÃO',FileSpreadsheet],
-] as const
-
 const money = (value: number) => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value)
 
 export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
-  const location = useLocation()
-  const navigate = useNavigate()
   const [rows,setRows] = useState<Row[]>([])
   const [baixas,setBaixas] = useState<Baixa[]>([])
   const [error,setError] = useState('')
@@ -81,21 +69,13 @@ export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
     ] as const
   },[rows,baixas])
 
-  return <main className="min-h-screen bg-[#F4FBFD] text-[#123B50]">
-    <ERPHeader />
-    <div className="border-b border-slate-200 bg-white px-2 py-1">
-      <nav className="flex min-h-[30px] items-center gap-1 overflow-x-auto" aria-label="Submódulos financeiros">
-        {links.map(([href,label,Icon]) => <CompactButton key={href} type="button" tone={location.pathname === href ? 'primary' : 'default'} onClick={() => navigate(href)} title={label}><Icon size={12}/>{label}</CompactButton>)}
-        <CompactButton type="button" tone="orange" title="Scanner de boleto disponível no módulo de títulos"><Camera size={12}/> CÂMERA / CÓDIGO DE BARRAS</CompactButton>
-        <CompactButton type="button" title="Leitura de código de barras"><ScanLine size={12}/> LEITURA</CompactButton>
-      </nav>
-    </div>
-    <section className="px-2 pt-2">
-      {error ? <div role="alert" className="mb-2 border border-red-300 bg-red-50 px-2 py-1 text-[10px] text-red-800">{error}</div> : null}
-      <div className="grid grid-cols-2 gap-1 md:grid-cols-3 xl:grid-cols-6">
-        {metrics.map(([label,value]) => <article key={label} className="border border-slate-200 bg-white px-2 py-1"><span className="block text-[9px] uppercase tracking-wider text-slate-500">{label}</span><strong className="block h-[30px] text-[12px] leading-[30px] text-[#123B50]">{typeof value === 'number' && label !== 'TÍTULOS ABERTOS' ? money(value) : String(value)}</strong></article>)}
+  return <div className="min-h-full bg-[#F4FBFD] text-[#123B50]">
+    <section className="mx-auto w-full max-w-[1600px] px-3 pt-3">
+      {error ? <div role="alert" className="mb-2 rounded-md border border-[#D65B61]/40 bg-[#FFF4F3] px-3 py-2 text-[11px] text-[#A53D45]">{error}</div> : null}
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
+        {metrics.map(([label,value]) => <article key={label} className="min-w-0 rounded-md border border-[#D3E3EA] bg-white px-3 py-2 shadow-sm"><span className="block text-[9px] font-bold uppercase tracking-wider text-slate-500">{label}</span><strong className="mt-1 block min-h-[30px] text-[12px] leading-[30px] text-[#123B50]">{typeof value === 'number' && label !== 'TÍTULOS ABERTOS' ? money(value) : String(value)}</strong></article>)}
       </div>
     </section>
     <FinanceiroTitulos kind={kind} />
-  </main>
+  </div>
 }

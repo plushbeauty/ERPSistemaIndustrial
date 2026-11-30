@@ -344,6 +344,7 @@ export default function AppEntryV2() {
               <Route path="controladoria/retificacao-pedido/:pedidoId" element={<RetificacaoPedido />} />
               <Route path="financeiro/conciliacao-bancaria" element={<QualityPlanGate><BankReconciliation /></QualityPlanGate>} />
               <Route path="financeiro/importar-extratos" element={<QualityPlanGate><BankStatementImporter /></QualityPlanGate>} />
+              <Route path="financeiro/centros-custos" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="vendas/lista-precos-cliente" element={<QualityPlanGate><ListaPrecosCliente /></QualityPlanGate>} />
               <Route path="financeiro/lista-precos-cliente" element={<Navigate to="/pageprincipal/vendas/lista-precos-cliente" replace />} />
               <Route path="administracao-configuracoes" element={<AdministracaoConfiguracoesGlobais />} />
@@ -426,6 +427,7 @@ export default function AppEntryV2() {
               <Route path="vendas/materiais" element={<QualityPlanGate><CentraisIndustriais module="materiais" /></QualityPlanGate>} />
               <Route path="vendas/mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="vendas/chao-de-fabrica" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
+              <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="vendas/qualidade" element={<QualityPlanGate><QualidadeIndustrial /></QualityPlanGate>} />
               <Route path="vendas/sgq" element={<QualityPlanGate><QualidadeRNC /></QualityPlanGate>} />
               <Route path="vendas/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />

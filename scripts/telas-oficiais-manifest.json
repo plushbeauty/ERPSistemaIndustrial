@@ -813,11 +813,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "1ab0f6d708667be241c6dcc4a55271f201d8c1b3",
+      "sha": "465d3ec92c0708b182774d2d87a93e3bfe531701",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria. REV-REFERENCIA-TELAS-20261130-01 — remoção do cabeçalho local duplicado e navegação única pelo shell horizontal global.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30; shell global preservado, sem cabeçalho local duplicado."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -845,11 +845,11 @@
     },
     {
       "path": "src/pages/FinanceiroFluxoCaixa.tsx",
-      "sha": "b379ea788f449c326fcbff270ce8006bc2827f0a",
+      "sha": "962b7c8baddb4f745a9affaaa37c7664e9f0319f",
       "autor": "FernandoSch",
-      "revisao": "REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL"
+      "revisao": "REV-FLUXO-CAIXA-PAINEL-20261130-01 — filtros por período, resumo, gráfico agregado real e extrato alinhado ao modelo visual; preserva paginação, tenant e gravação existentes",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30; dados reais por tenant, sem fixtures e sem chrome duplicado."
     },
     {
       "path": "src/pages/FinanceiroGraficoDesvios.tsx",

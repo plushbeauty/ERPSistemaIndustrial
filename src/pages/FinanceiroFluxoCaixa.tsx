@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos
- * @STATUS_APROVACAO: REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
+ * @REVISAO: REV-FLUXO-CAIXA-PAINEL-20261130-01 — filtros por período, resumo, gráfico agregado real e extrato alinhado ao modelo visual; preserva paginação, tenant e gravação existentes
+ * @STATUS_APROVACAO: REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30
  * @ESCOPO: Layout compacto dedicado, sem chrome legado duplicado, com dados reais por tenant.
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
@@ -16,6 +16,7 @@ import {
   Save,
   Wallet,
 } from 'lucide-react'
+import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
 import { SynqraLayoutProvider } from '../layout/SynqraLayoutContext'
@@ -23,6 +24,7 @@ import '../styles/financeiro-fluxo-caixa.css'
 
 type TipoCaixa = 'ENTRADA' | 'SAIDA'
 type StatusCaixa = 'PENDENTE' | 'PAGO'
+type Periodo = 'dia' | 'semana' | 'mes' | 'ano'
 
 interface LancamentoCaixa {
   id: string
@@ -65,6 +67,9 @@ export default function FinanceiroFluxoCaixa() {
   const [tipo, setTipo] = useState<TipoCaixa>('ENTRADA')
   const [valor, setValor] = useState('')
   const [vencimento, setVencimento] = useState('')
+  const [dataInicial, setDataInicial] = useState('')
+  const [dataFinal, setDataFinal] = useState('')
+  const [periodo, setPeriodo] = useState<Periodo>('mes')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -116,7 +121,10 @@ export default function FinanceiroFluxoCaixa() {
 
   useEffect(() => { void load() }, [load])
 
-  const totals = useMemo(() => rows.reduce((acc, row) => {
+  const filteredRows = useMemo(() => rows.filter(row =>
+    (!dataInicial || row.data_vencimento >= dataInicial) && (!dataFinal || row.data_vencimento <= dataFinal)), [rows, dataInicial, dataFinal])
+
+  const totals = useMemo(() => filteredRows.reduce((acc, row) => {
     if (row.tipo === 'ENTRADA') acc.entradas += row.valor
     else if (row.tipo === 'SAIDA') acc.saidas += row.valor
     if (row.status === 'PAGO') {
@@ -124,10 +132,37 @@ export default function FinanceiroFluxoCaixa() {
       else if (row.tipo === 'SAIDA') acc.pago += row.valor
     }
     return acc
-  }, { entradas: 0, saidas: 0, recebido: 0, pago: 0 }), [rows])
+  }, { entradas: 0, saidas: 0, recebido: 0, pago: 0 }), [filteredRows])
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
-  const visibleRows = rows.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
+  const saldoInicial = useMemo(() => rows.reduce((balance, row) => {
+    if (dataInicial && row.data_vencimento >= dataInicial) return balance
+    return balance + (row.tipo === 'ENTRADA' ? row.valor : -row.valor)
+  }, 0), [rows, dataInicial])
+
+  const chartData = useMemo(() => {
+    const groups = new Map<string, { label: string; entradas: number; saidas: number; saldo: number }>()
+    const sorted = [...filteredRows].sort((a, b) => a.data_vencimento.localeCompare(b.data_vencimento))
+    let saldo = saldoInicial
+    for (const row of sorted) {
+      const date = new Date(row.data_vencimento + 'T12:00:00')
+      let key: string
+      let label: string
+      if (periodo === 'dia') { key = row.data_vencimento; label = date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) }
+      else if (periodo === 'semana') { const day = (date.getDay() + 6) % 7; const start = new Date(date); start.setDate(date.getDate() - day); key = start.toISOString().slice(0,10); label = 'Sem. ' + start.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) }
+      else if (periodo === 'ano') { key = String(date.getFullYear()); label = key }
+      else { key = row.data_vencimento.slice(0,7); label = date.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }) }
+      const item = groups.get(key) ?? { label, entradas: 0, saidas: 0, saldo }
+      if (row.tipo === 'ENTRADA') item.entradas += row.valor
+      else item.saidas += row.valor
+      saldo += row.tipo === 'ENTRADA' ? row.valor : -row.valor
+      item.saldo = saldo
+      groups.set(key, item)
+    }
+    return [...groups.values()]
+  }, [filteredRows, periodo, saldoInicial])
+
+  const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
+  const visibleRows = filteredRows.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
   const saldoProjetado = totals.entradas - totals.saidas
   const saldoLiquidado = totals.recebido - totals.pago
   const metricValue = (value: number) => loading ? 'Carregando…' : loaded ? money(value) : '—'
@@ -193,14 +228,16 @@ export default function FinanceiroFluxoCaixa() {
 
   return (
     <SynqraLayoutProvider>
-      <div className="ips-page" data-synqra-density="30px">
-        <header className="ips-bar">
-          <div className="ips-bar-title">
-            <span className="ips-eyebrow">SYSNQRA ERP INDUSTRIAL <span>/</span> FINANCEIRO</span>
-            <strong>Fluxo de Caixa e Disponibilidades</strong>
-            <span className="ips-subtitle">Previsão, vencimentos e liquidação por empresa</span>
+      <div className="ips-page">
+        <div className="ips-toolbar-row">
+          <div className="ips-filters">
+            <label>Data inicial<input type="date" value={dataInicial} onChange={event => { setDataInicial(event.target.value); setPage(0) }} /></label>
+            <label>Data final<input type="date" value={dataFinal} onChange={event => { setDataFinal(event.target.value); setPage(0) }} /></label>
+            <span className="ips-filter-note">Dados da empresa autenticada</span>
           </div>
           <div className="ips-toolbar">
+            <div className="ips-period-toggle" aria-label="Agrupamento do gráfico">{(['dia','semana','mes','ano'] as Periodo[]).map(item => <button type="button" key={item} aria-pressed={periodo===item} className={periodo===item?'is-selected':''} onClick={()=>setPeriodo(item)}>{item==='mes'?'Mês':item[0].toUpperCase()+item.slice(1)}</button>)}</div>
+            <button type="button" className="ips-action ips-action-primary" onClick={() => document.getElementById('ips-entry-title')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><Save size={14}/> Novo lançamento</button>
             <span className={'ips-connection' + (loaded ? ' is-ready' : error ? ' is-error' : '')}>
               <span className="ips-connection-dot" />
               {loading ? 'CONECTANDO' : loaded ? 'SUPABASE CONECTADO' : 'CONSULTA PENDENTE'}
@@ -209,7 +246,7 @@ export default function FinanceiroFluxoCaixa() {
               <RefreshCw size={13} className={loading ? 'ips-spin' : ''} /> ATUALIZAR
             </button>
           </div>
-        </header>
+        </div>
 
         <div className="ips-workspace">
           {error && (
@@ -227,18 +264,24 @@ export default function FinanceiroFluxoCaixa() {
           <section className="ips-section" aria-labelledby="ips-indicators-title">
             <div className="ips-section-heading">
               <div><span className="ips-section-index">01</span><h2 id="ips-indicators-title">Visão financeira</h2></div>
-              <span className="ips-section-meta">{loaded ? rows.length + ' LANÇAMENTO(S) NO PERÍODO CARREGADO' : 'VALORES SOMENTE APÓS CONSULTA'}</span>
+              <span className="ips-section-meta">{loaded ? filteredRows.length + ' LANÇAMENTO(S) NO PERÍODO' : 'VALORES SOMENTE APÓS CONSULTA'}</span>
             </div>
             <div className="ips-kpis">
               <article className="ips-kpi ips-kpi-in">
                 <span className="ips-kpi-icon"><ArrowUpRight size={17} /></span>
-                <span className="ips-kpi-label">Entradas previstas</span>
+                <span className="ips-kpi-label">Saldo inicial do período</span>
+                <strong>{metricValue(saldoInicial)}</strong>
+                <small>Calculado antes da data inicial</small>
+              </article>
+              <article className="ips-kpi ips-kpi-in">
+                <span className="ips-kpi-icon"><ArrowUpRight size={17} /></span>
+                <span className="ips-kpi-label">Total de entradas</span>
                 <strong>{metricValue(totals.entradas)}</strong>
                 <small>{loaded ? money(totals.recebido) + ' recebido' : 'Aguardando dados reais'}</small>
               </article>
               <article className="ips-kpi ips-kpi-out">
                 <span className="ips-kpi-icon"><ArrowDownRight size={17} /></span>
-                <span className="ips-kpi-label">Saídas previstas</span>
+                <span className="ips-kpi-label">Total de saídas</span>
                 <strong>{metricValue(totals.saidas)}</strong>
                 <small>{loaded ? money(totals.pago) + ' pago' : 'Aguardando dados reais'}</small>
               </article>
@@ -262,9 +305,16 @@ export default function FinanceiroFluxoCaixa() {
             </p>
           </section>
 
+          <section className="ips-section" aria-labelledby="ips-chart-title">
+            <div className="ips-section-heading"><div><span className="ips-section-index">02</span><h2 id="ips-chart-title">Entradas, saídas e saldo</h2></div><span className="ips-section-meta">AGRUPAMENTO {periodo.toUpperCase()}</span></div>
+            <div className="ips-chart" role="img" aria-label="Gráfico comparativo de entradas, saídas e saldo acumulado">
+              {loading ? <p>Carregando dados do banco…</p> : chartData.length===0 ? <p>{loaded?'Nenhum lançamento no período selecionado.':'Aguardando dados do banco.'}</p> : <ResponsiveContainer width="100%" height="100%"><ComposedChart data={chartData} margin={{top:8,right:18,bottom:4,left:8}}><CartesianGrid stroke="#e4edf1" strokeDasharray="3 3"/><XAxis dataKey="label" tick={{fontSize:11,fill:'#617987'}}/><YAxis tick={{fontSize:10,fill:'#617987'}}/><Tooltip formatter={(value:number)=>money(value)}/><Bar dataKey="entradas" name="Entradas" fill="#123b50" radius={[3,3,0,0]}/><Bar dataKey="saidas" name="Saídas" fill="#e87935" radius={[3,3,0,0]}/><Line dataKey="saldo" name="Saldo acumulado" stroke="#2d8db8" strokeWidth={2.5} dot={false}/></ComposedChart></ResponsiveContainer>}
+            </div>
+          </section>
+
           <section className="ips-section" aria-labelledby="ips-entry-title">
             <div className="ips-section-heading">
-              <div><span className="ips-section-index">02</span><h2 id="ips-entry-title">Novo lançamento</h2></div>
+              <div><span className="ips-section-index">03</span><h2 id="ips-entry-title">Novo lançamento</h2></div>
               <span className="ips-section-meta">REGISTRO MANUAL • PERSISTÊNCIA REAL</span>
             </div>
             <form onSubmit={save}>
@@ -300,26 +350,27 @@ export default function FinanceiroFluxoCaixa() {
 
           <section className="ips-section ips-extract" aria-labelledby="ips-extract-title">
             <div className="ips-section-heading">
-              <div><span className="ips-section-index">03</span><h2 id="ips-extract-title">Extrato projetado</h2></div>
-              <span className="ips-section-meta">{loaded ? rows.length + ' REGISTRO(S)' : 'AGUARDANDO CONSULTA'}</span>
+              <div><span className="ips-section-index">04</span><h2 id="ips-extract-title">Extrato projetado</h2></div>
+              <span className="ips-section-meta">{loaded ? filteredRows.length + ' REGISTRO(S)' : 'AGUARDANDO CONSULTA'}</span>
             </div>
             <div className="ips-tablewrap">
               <table className="ips-table">
-                <thead><tr><th>Movimento</th><th>Descrição</th><th>Vencimento</th><th>Baixa</th><th className="ips-num">Valor</th><th>Status</th></tr></thead>
+                <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Tipo</th><th className="ips-num">Valor</th><th className="ips-num">Saldo acumulado</th><th>Status</th></tr></thead>
                 <tbody>
                   {loading
-                    ? <tr><td className="ips-empty" colSpan={6}><RefreshCw size={14} className="ips-spin" /> Consultando PostgreSQL…</td></tr>
+                    ? <tr><td className="ips-empty" colSpan={8}><RefreshCw size={14} className="ips-spin" /> Consultando PostgreSQL…</td></tr>
                     : error
-                      ? <tr><td className="ips-empty ips-empty-error" colSpan={6}>Consulta não concluída. Corrija o erro acima e atualize a tela.</td></tr>
+                      ? <tr><td className="ips-empty ips-empty-error" colSpan={8}>Consulta não concluída. Corrija o erro acima e atualize a tela.</td></tr>
                       : rows.length === 0
-                        ? <tr><td className="ips-empty" colSpan={6}>Nenhum lançamento cadastrado para a empresa autenticada.</td></tr>
+                        ? <tr><td className="ips-empty" colSpan={8}>Nenhum lançamento cadastrado para a empresa autenticada.</td></tr>
                         : visibleRows.map(row => (
                           <tr key={row.id}>
-                            <td><span className={movementClass(row.tipo)}>{row.tipo === 'ENTRADA' ? 'ENTRADA' : 'SAÍDA'}</span></td>
-                            <td className="ips-description">{row.descricao}</td>
                             <td>{dateLabel(row.data_vencimento)}</td>
-                            <td>{row.data_pagamento ? dateLabel(row.data_pagamento) : '—'}</td>
+                            <td className="ips-description">{row.descricao}</td>
+                            <td>—</td><td>—</td>
+                            <td><span className={movementClass(row.tipo)}>{row.tipo === 'ENTRADA' ? 'ENTRADA' : 'SAÍDA'}</span></td>
                             <td className="ips-num">{money(row.valor)}</td>
+                            <td className="ips-num">{money(saldoInicial + filteredRows.filter(candidate=>candidate.data_vencimento<=row.data_vencimento).reduce((balance,candidate)=>balance+(candidate.tipo==='ENTRADA'?candidate.valor:-candidate.valor),0))}</td>
                             <td><span className={statusClass(row.status)}>{row.status}</span></td>
                           </tr>
                         ))}
