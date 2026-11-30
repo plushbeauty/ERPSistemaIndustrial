@@ -287,30 +287,30 @@ export default function PlanosIndustrial() {
   return <main className="sgq-public-home">
 
     <section className="pi-hero">
-      <div className="ph-wrap pi-hero-grid">
-        <div>
-          <span className="ph-kicker">Planos · SYSNQRA ERP &amp; SGQ Industrial</span>
-          <h1>Escolha o nível de gestão da sua <em>indústria</em>.</h1>
-          <p className="pi-lead">Cada plano libera um conjunto de módulos da mesma base de dados. O material entra uma vez e vale para PCP, estoque, qualidade, custos e fiscal — sem retrabalho e sem planilha paralela.</p>
+      <div className="ph-wrap pi-hero-grid pi-hero-grid--refined">
+        <div className="pi-hero-copy">
+          <span className="ph-kicker">SYSNQRA ERP INDUSTRIAL</span>
+          <h1>Mais controle para sua indústria. <em>Mais resultado.</em></h1>
+          <p className="pi-lead">Escolha o plano ideal para integrar produção, estoque, qualidade, vendas e gestão em um só lugar.</p>
           <div className="ph-cta-row">
-            <a className="ph-solid" href={hrefPlano(selecionadoNaTela?.codigo ?? 'profissional')}>Começar pelo {selecionadoNaTela?.nome ?? 'Profissional'} <ArrowRight size={16} /></a>
-            <a className="ph-ghost" href="#comparativo">Comparar módulo a módulo</a>
+            <a className="ph-solid" href="#planos">Conhecer os planos <ArrowRight size={16} /></a>
+            <a className="ph-ghost" href="/contato">Falar com a equipe <ArrowRight size={16} /></a>
+            <a className="pi-hero-compare" href="#comparativo">Comparar módulos</a>
           </div>
-          <p className="pi-hero-note">Ativação em três etapas, isolamento por empresa e histórico preservado ao mudar de plano.</p>
+          <div className="pi-hero-proof">
+            <span><ShieldCheck size={15} /> Dados separados por empresa</span>
+            <span><Database size={15} /> Uma única base integrada</span>
+            <span><Users size={15} /> Acesso por usuário</span>
+          </div>
         </div>
-        <div className="pi-ladder">
-          <b>{estado === 'sucesso' ? 'Os níveis publicados nesta base' : 'Os quatro níveis'}</b>
-          {/* Enquanto o catálogo não volta, a escada fica em espera: o preço de referência local
-              aparecendo ao lado do nome vindo do banco seria lido como preço publicado. */}
-          {carregando
-            ? <div className="pi-ladder-wait" role="status"><RefreshCw size={15} className="ph-spin" /> Lendo os preços do catálogo comercial desta base…</div>
-            : planosNaTela.map(plano => (
-              <div className="pi-ladder-row" key={plano.codigo}>
-                <i style={{ background: plano.acento }} />
-                <span>{plano.nome}<small>{plano.linhas.length} módulos</small></span>
-                <b>{plano.precoMensal === null ? 'Sob consulta' : money(plano.precoMensal)}</b>
-              </div>
-            ))}
+        <div className="pi-hero-visual" aria-hidden="true">
+          <div className="pi-visual-orbit pi-visual-orbit--outer" />
+          <div className="pi-visual-orbit pi-visual-orbit--inner" />
+          <div className="pi-visual-core"><span>SYS</span><strong>ERP</strong><small>INDUSTRIAL</small></div>
+          <div className="pi-visual-node pi-visual-node--top"><b>PCP</b><span>Produção</span></div>
+          <div className="pi-visual-node pi-visual-node--right"><b>SGQ</b><span>Qualidade</span></div>
+          <div className="pi-visual-node pi-visual-node--bottom"><b>ERP</b><span>Gestão</span></div>
+          <div className="pi-visual-node pi-visual-node--left"><b>WMS</b><span>Estoque</span></div>
         </div>
       </div>
     </section>
@@ -323,27 +323,11 @@ export default function PlanosIndustrial() {
             <p>Preços e composição vêm das tabelas de catálogo. Nada aqui é exibido antes da consulta voltar.</p>
           </div>
         )}
-        {(estado === 'erro' || estado === 'vazio') && (
-          <div className="pi-state pi-state--warn">
-            <strong><Database size={16} aria-hidden="true" /> {estado === 'erro' ? 'Não foi possível ler o catálogo comercial desta base.' : 'O catálogo comercial ainda não está publicado nesta base.'}</strong>
-            {estado === 'erro' && <p>{erro}</p>}
-            <p>{estado === 'erro'
-              ? 'A grade abaixo é a composição comercial de referência do produto. O valor final é confirmado na ativação da empresa, nunca estimado aqui.'
-              : 'A leitura foi concluída, mas nenhum plano ativo voltou. A grade abaixo é a composição comercial de referência do produto; ative os planos no catálogo para publicar os preços do banco.'}</p>
-            <div className="pi-state-actions">
-              <button type="button" className="ph-ghost" onClick={() => void carregar()} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 40, border: '1px solid var(--ph-line)', borderRadius: 10, padding: '0 16px', font: 'inherit', fontWeight: 900, cursor: 'pointer' }}>
-                <RefreshCw size={16} /> {estado === 'erro' ? 'Tentar novamente' : 'Recarregar catálogo'}
-              </button>
-              <a className="ph-solid" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 40, padding: '0 16px' }} href="/contato">Falar com a equipe <ArrowRight size={16} /></a>
-            </div>
-          </div>
-        )}
-
         {estado !== 'carregando' && (<>
           <div className="ph-head" style={{ marginTop: estado === 'sucesso' ? 0 : 30 }}>
             <span>Planos</span>
-            <h2>Quatro níveis, uma base só.</h2>
-            <p>Comece pelo que a operação aguenta hoje e evolua de plano sem migrar de sistema nem perder histórico.</p>
+            <h2>Encontre o plano certo para sua operação.</h2>
+            <p>Compare os recursos, escolha o nível ideal e evolua quando sua indústria crescer.</p>
           </div>
 
           <div className="pi-plans">
@@ -493,19 +477,7 @@ export default function PlanosIndustrial() {
       </section>
     )}
 
-    <footer className="ph-footer">
-      <div className="ph-footer-brand">
-        <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
-        <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial</div>
-      </div>
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-        <a href="/">Início</a>
-        <a href="/#modulos">Módulos</a>
-        <a href="/blog">Blog</a>
-        <a href="/contato">Contato</a>
-        <a href="/login">Entrar</a>
-      </div>
-    </footer>
+
   </main>
 }
 
