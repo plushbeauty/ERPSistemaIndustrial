@@ -17,7 +17,7 @@ type Row = Record<string, unknown> & { id: string }
 const money=(v:unknown)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0)
 const num=(v:unknown)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3}).format(Number(v)||0)
 const date=(v:unknown)=>v?new Date(String(v)).toLocaleDateString('pt-BR'):'—'
-const diaUtc=(v:unknown):number|null=>{const m=/^(\\d{4})-(\\d{2})-(\\d{2})/.exec(String(v??''));if(!m)return null;const y=Number(m[1]),mes=Number(m[2])-1,d=Number(m[3]),t=Date.UTC(y,mes,d),dt=new Date(t);return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mes&&dt.getUTCDate()===d?t:null}
+const diaUtc=(v:unknown):number|null=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v??''));if(!m)return null;const y=Number(m[1]),mes=Number(m[2])-1,d=Number(m[3]),t=Date.UTC(y,mes,d),dt=new Date(t);return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mes&&dt.getUTCDate()===d?t:null}
 // Colunas de data/hora efetivamente selecionadas pelas consultas abaixo.
 const CAMPOS_DATA=new Set(['vencimento','pagamento','proxima_calibracao','data_expedicao','data_treinamento','validade_ate','data_inicio','data_fim','inicio','fim','created_at','criado_em'])
 
