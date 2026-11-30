@@ -525,8 +525,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-taskbar-pinned{display:flex;align-items:center;justify-content:center;gap:5px;height:100%}
         .erp-taskbar-app{position:relative;width:40px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:transparent;color:#315466;cursor:pointer;transition:background .12s,border-color .12s}
         .erp-taskbar-app:hover{background:#e5f2f7;border-color:#c4dce6;color:#123b50}
-        .erp-taskbar-app.is-active{background:#ffedd5;border-color:#fdba74;color:#c2410c}
-        .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#f59e0b}
+        .erp-taskbar-app.is-active{background:#123b50;border-color:#0e7c86;color:#fff}
+        .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#48b7c7}
         .erp-taskbar-start{width:auto;min-width:76px;padding:0 12px;gap:7px;background:#eaf5f8;border-color:#d5e8ef;border-radius:8px}
         .erp-taskbar-start-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#123b50;color:#fff;font-size:13px;font-weight:900;line-height:1}
         .erp-taskbar-start-label{font-size:11px;font-weight:800;color:#123b50}
