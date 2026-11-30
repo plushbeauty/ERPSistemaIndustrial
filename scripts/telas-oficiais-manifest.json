@@ -309,7 +309,7 @@
     },
     {
       "path": "src/pages/Blog.tsx",
-      "sha": "229522390ca8e3ea52e3609fea681cd1a7396221",
+      "sha": "684fb76d9ef675dc7bf39596ad7428b20a83bcf1",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
@@ -1237,7 +1237,7 @@
     },
     {
       "path": "src/pages/PlanosIndustrial.tsx",
-      "sha": "76e09e54e07c903020d12665361782bfb344a476",
+      "sha": "29273c6decfd2998cccc72e688a78ec40187db6e",
       "autor": "FernandoSch",
       "revisao": "REV-PLANOS-SISTEMA-20261106-01 — grade comercial do proprietário, visual do próprio ERP e módulos conferidos tela a tela",
       "aprovadaEm": "2026-11-06",
