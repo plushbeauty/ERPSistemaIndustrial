@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { relogioDoServidor } from '../lib/serverClock'
-import { ArrowDownCircle, ArrowUpCircle, Boxes, CalendarClock, ClipboardCheck, Factory, FileText, Gauge, Plus, RefreshCw, Truck, Users, X } from 'lucide-react'
+import { ArrowDownCircle, ArrowUpCircle, Boxes, ClipboardCheck, Factory, FileText, Gauge, Plus, RefreshCw, Truck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 type Module = 'financeiro'|'expedicao'|'metrologia'|'treinamentos'|'auditoria'|'paradas'|'refugos'|'materiais'
@@ -17,7 +17,6 @@ type Row = Record<string, unknown> & { id: string }
 const money=(v:unknown)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0)
 const num=(v:unknown)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3}).format(Number(v)||0)
 const date=(v:unknown)=>v?new Date(String(v)).toLocaleDateString('pt-BR'):'—'
-const diaUtc=(v:unknown):number|null=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v??''));if(!m)return null;const y=Number(m[1]),mes=Number(m[2])-1,d=Number(m[3]),t=Date.UTC(y,mes,d),dt=new Date(t);return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mes&&dt.getUTCDate()===d?t:null}
 // Colunas de data/hora efetivamente selecionadas pelas consultas abaixo.
 const CAMPOS_DATA=new Set(['vencimento','pagamento','proxima_calibracao','data_expedicao','data_treinamento','validade_ate','data_inicio','data_fim','inicio','fim','created_at','criado_em'])
 
@@ -63,8 +62,7 @@ export default function CentraisIndustriais({module}:{module:Module}){
    <Kpi icon={module==='financeiro'?ArrowDownCircle:module==='expedicao'?Truck:module==='metrologia'?Gauge:module==='treinamentos'?Users:module==='materiais'?Boxes:ClipboardCheck} label="Registros" value={loading?'…':filtered.length.toString()}/>
    {module==='financeiro'&&<Kpi icon={ArrowUpCircle} label="Total a pagar" value={money(rows.reduce((s,r)=>s+Number(r.valor||0),0))}/>}
    {module==='expedicao'&&<Kpi icon={Truck} label="Em trânsito" value={rows.filter(r=>/transito|transporte/i.test(String(r.status))).length.toString()}/>}
-   {module==='metrologia'&&<Kpi icon={Gauge} label="Calibrações vencidas" value={hoje?rows.filter(r=>{const d=diaUtc(r.proxima_calibracao);const h=Date.UTC(hoje.getUTCFullYear(),hoje.getUTCMonth(),hoje.getUTCDate());return d!==null&&d<h}).length.toString():'—'}/>}
-   {module==='metrologia'&&<Kpi icon={CalendarClock} label="Vencem nos próximos 30 dias" value={hoje?rows.filter(r=>{const d=diaUtc(r.proxima_calibracao);const h=Date.UTC(hoje.getUTCFullYear(),hoje.getUTCMonth(),hoje.getUTCDate());return d!==null&&d>=h&&d<=h+30*86400000}).length.toString():'—'}/>}
+   {module==='metrologia'&&<Kpi icon={Gauge} label="Próximas calibrações (30 dias pelo servidor)" value={hoje?rows.filter(r=>r.proxima_calibracao&&new Date(String(r.proxima_calibracao))<=new Date(hoje.getTime()+30*86400000)).length.toString():'—'}/>}
    {module==='treinamentos'&&<Kpi icon={Users} label="Concluídos" value={rows.filter(r=>/conclu/i.test(String(r.status))).length.toString()}/>}
    {module==='treinamentos'&&<Kpi icon={Gauge} label="Validade até 30 dias (pelo servidor)" value={hoje?rows.filter(r=>r.validade_ate&&new Date(String(r.validade_ate))<=new Date(hoje.getTime()+30*86400000)).length.toString():'—'}/>}
    {(module==='metrologia'||module==='treinamentos')&&avisoRelogio&&<p style={{gridColumn:'span 3',margin:0,fontSize:10,fontWeight:700,color:'#B45309'}}>{avisoRelogio}</p>}
