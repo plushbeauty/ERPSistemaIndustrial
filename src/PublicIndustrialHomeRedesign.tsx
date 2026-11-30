@@ -152,19 +152,6 @@ export default function PublicIndustrialHomeRedesign() {
 
   return (
     <main className="synqra-home-redesign">
-      <nav className="synqra-home-redesign__nav" aria-label="Navegação principal">
-        <a className="synqra-home-redesign__brand" href="/" aria-label="SYSNQRA ERP Industrial — início">SYSNQRA <span>ERP INDUSTRIAL</span></a>
-        <div className="synqra-home-redesign__nav-links">
-          <a href="#modulos">Módulos</a>
-          <a href="/planos">Planos</a>
-          <a href="/blog">Blog</a>
-          <a href="/contato">Contato</a>
-        </div>
-        <div className="synqra-home-redesign__nav-actions">
-          <a className="synqra-home-redesign__login" href="/login">Entrar</a>
-          <a className="synqra-home-redesign__trial" href="/cadastro-empresa">Teste grátis 15 dias</a>
-        </div>
-      </nav>
       <section id="modulos" className="synqra-home-redesign__art" aria-label="SYSNQRA ERP Industrial — módulos do sistema">
         <img
           className="synqra-home-redesign__image"
