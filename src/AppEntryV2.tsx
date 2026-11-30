@@ -505,7 +505,6 @@ export default function AppEntryV2() {
               <Route path="ajuda/estoque-recebimento" element={<HelpEstoqueRecebimento />} />
               <Route path="estoque/curva-abc" element={<EstoqueCurvaABC />} />
               <Route path="ajuda/backups" element={<HelpBackups />} />
-              <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="moldes-injecao" element={<QualityPlanGate><MoldesFerramentaria /></QualityPlanGate>} />
               <Route path="ficha-engenharia" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
