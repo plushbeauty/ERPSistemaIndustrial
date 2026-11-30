@@ -285,22 +285,6 @@ export default function PlanosIndustrial() {
     }))], [catalogo])
 
   return <main className="sgq-public-home">
-    <header className="ph-nav">
-      <Link to="/" className="ph-brand" aria-label="SYSNQRA ERP &amp; SGQ INDUSTRIAL">
-        <span className="ph-brand-text"><strong>SYSNQRA</strong><span>ERP &amp; SGQ Industrial</span></span>
-      </Link>
-      <nav className="ph-nav-links" aria-label="Navegação principal">
-        <Link className="ph-nav-link" to="/">Início</Link>
-        <Link className="ph-nav-link" to="/#telas">Telas</Link>
-        <Link className="ph-nav-link" to="/planos" aria-current="true">Planos</Link>
-        <Link className="ph-nav-link" to="/blog">Blog</Link>
-        <Link className="ph-nav-link" to="/contato">Contato</Link>
-      </nav>
-      <div className="ph-nav-actions">
-        <a className="ph-ghost" href="/login">Entrar</a>
-        <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
-      </div>
-    </header>
 
     <section className="pi-hero">
       <div className="ph-wrap pi-hero-grid">
