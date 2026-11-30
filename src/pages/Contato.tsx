@@ -1,4 +1,8 @@
 /**
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
+ * @STATUS_APROVACAO: AUTORIZADO PELO PROPRIETARIO EM 2026-11-30; hash oficial revalidado sem desativar a trava.
+ */
+/**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO: 2026-11-30
  * @REVISAO: REV-CONTATO-PUBLICO-20261130-01 — página comercial redesenhada
