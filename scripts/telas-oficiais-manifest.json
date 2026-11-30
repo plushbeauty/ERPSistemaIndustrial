@@ -1173,11 +1173,11 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
+      "sha": "00b95e1d5767cbc35814cbf531bb58e77ce41268",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — diário A4 emitido pelo motor de relatório com dados de erp_producao_paradas. REV-REFERENCIA-TELAS-20261130-01 — revisão visual transversal aplicada ao padrão azul, densidade e barra do sistema em 2026-11-30.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5; revisão visual transversal registrada em 2026-11-30. Consultas, tenant/RLS e motor de relatório preservados."
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
