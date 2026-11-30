@@ -1029,11 +1029,11 @@
     },
     {
       "path": "src/pages/MoldesFerramentaria.tsx",
-      "sha": "1727ac0db0323893d5d0371a9fbeb14f0c138572",
+      "sha": "820d2b08f4263410cbbd4ca86b4954ddf1ffe6a5",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FERRAMENTARIA-PAINEL-20261130-01 — filtros, cadastro, exportação CSV e manutenção versionada",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO APLICADA SOB AUTORIZAÇÃO DO PROPRIETÁRIO EM 2026-11-30; RLS e contratos existentes preservados."
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
