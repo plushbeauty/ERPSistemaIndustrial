@@ -1,12 +1,13 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
+ * @REVISAO: REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos
+ * @STATUS_APROVACAO: FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FiscalSidebar from '../components/fiscal/FiscalSidebar'
+import { useSynqraLayout } from '../layout/SynqraLayoutContext'
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
 
@@ -24,6 +25,7 @@ type PendingNote = {
 const currency = (value: number | null) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0))
 
 export default function FiscalPendencias() {
+  const hostedBySynqra = useSynqraLayout()
   const [notes, setNotes] = useState<PendingNote[]>([])
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
@@ -65,9 +67,9 @@ export default function FiscalPendencias() {
   const visibleNotes = filtered.slice((page - 1) * pageSize, page * pageSize)
   useEffect(() => { setPage(current => Math.min(current, pageCount)) }, [pageCount])
 
-  return <main className="erp-dense fiscal-workspace min-h-screen bg-slate-50 text-slate-900">
-    <header className="border-b border-slate-200 bg-white px-5 py-4"><p className="text-xs font-bold uppercase tracking-wide text-blue-800">Fiscal / fila de trabalho</p><h1 className="text-xl font-semibold">Pendências de NF-e</h1><p className="mt-1 text-sm text-slate-600">Documentos reais em rascunho, processamento, rejeição oficial ou contingência registrados no ERP.</p></header>
-    <div className="block"><FiscalSidebar/><section className="min-w-0 flex-1 space-y-4 p-4">
+  return <main className={`erp-dense fiscal-workspace ${hostedBySynqra ? 'min-h-0 bg-transparent' : 'min-h-screen bg-slate-50'} text-slate-900`}>
+    {!hostedBySynqra && <header className="border-b border-slate-200 bg-white px-5 py-4"><p className="text-xs font-bold uppercase tracking-wide text-blue-800">Fiscal / fila de trabalho</p><h1 className="text-xl font-semibold">Pendências de NF-e</h1><p className="mt-1 text-sm text-slate-600">Documentos reais em rascunho, processamento, rejeição oficial ou contingência registrados no ERP.</p></header>}
+    <div className="block">{!hostedBySynqra && <FiscalSidebar/>}<section className="min-w-0 flex-1 space-y-4 p-4">
       {error && <div role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900">{error}</div>}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <label className="grid min-w-64 flex-1 gap-1 text-xs font-medium text-slate-700">Buscar por número, destinatário ou retorno
