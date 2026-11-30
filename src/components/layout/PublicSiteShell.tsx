@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import './public-site-shell.css'
+import '../../styles/public-site-shell.css'
 
 type Props = { children: ReactNode }
 
