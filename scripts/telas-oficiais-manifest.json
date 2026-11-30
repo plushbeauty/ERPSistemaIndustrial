@@ -613,11 +613,11 @@
     },
     {
       "path": "src/pages/Contato.tsx",
-      "sha": "9f3db9706b956a21d884ce581e3f397cc1fd2775",
+      "sha": "9f6835e1a4fc7fdf90413f98522d4617b7b7c905",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/pages/CustomerDnFinanceList.tsx",
@@ -1237,11 +1237,11 @@
     },
     {
       "path": "src/pages/PlanosIndustrial.tsx",
-      "sha": "29273c6decfd2998cccc72e688a78ec40187db6e",
+      "sha": "58c262a91ebe4a12651192d1952d342909c0b595",
       "autor": "FernandoSch",
-      "revisao": "REV-PLANOS-SISTEMA-20261106-01 — grade comercial do proprietário, visual do próprio ERP e módulos conferidos tela a tela",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-06 — \"TELA DE PLANOS ESTA FEIA DE"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/pages/ProcessoIndustrialPage.tsx",
@@ -1757,11 +1757,11 @@
     },
     {
       "path": "src/styles/planos-industrial-20261106.css",
-      "sha": "8a423e0192a414234bc95a580db80191c9ed2e82",
+      "sha": "7b4876133a01f008603938cd08c18c28a1c08a40",
       "autor": "FernandoSch",
-      "revisao": "REV-PLANOS-SISTEMA-20261106-01 — tela /planos redesenhada com o vocabulário visual do próprio ERP",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
