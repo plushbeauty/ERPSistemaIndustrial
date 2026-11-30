@@ -73,6 +73,7 @@ const menus: MenuItem[] = [
     { label: 'Pedidos Pendentes', route: '/pageprincipal/pcp/pedidos-pendentes', icon: ClipboardList },
     { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
     { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
+    { label: 'Moldes & Ferramentaria', route: '/pageprincipal/moldes-injecao', icon: Wrench },
     { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
     { label: 'Planejamento', route: '/pageprincipal/pcp/planejamento', icon: ClipboardList },
     { label: 'MRP II', route: '/pageprincipal/pcp/mrp-ii', icon: Calculator },
