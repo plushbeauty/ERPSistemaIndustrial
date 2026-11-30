@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-VENDAS-CARTEIRA-PEDIDOS-20261130-01 — removida a barra de título repetida no workspace; filtros ativos padronizados em azul e branco e altura efetiva sincronizada com o layout responsivo
+ * @STATUS_APROVACAO: FLUXO E CONSULTAS POR EMPRESA PRESERVADOS; REVISÃO VISUAL DA CARTEIRA CONCLUÍDA EM 2026-11-30
  */
 /**
  * @DATA_REVISAO_ANTERIOR: 2026-10-18
@@ -170,7 +170,7 @@ export default function VendasCentral() {
   }), [orders])
 
   return (
-    <VendasLayout title="Status do pedido" showStatusCards={false}>
+    <VendasLayout title="" showStatusCards={false}>
       <main className="sales-workspace">
         {error && <div className="sales-alert" role="alert"><CircleAlert size={17} />{error}</div>}
 
