@@ -414,3 +414,69 @@
   .ph-carousel-grid { animation: none; }
   .ph-carousel-slide { transition: none; }
 }
+
+
+/* REV-HOME-TOPO-AZUL-20261130-01 — restaura a barra pública de acesso acima da arte principal.
+   Escopo exclusivo da página pública; não altera telas internas nem os contratos do ERP. */
+.sgq-public-home > header.ph-nav {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 999 !important;
+  width: 100%;
+  min-height: 56px;
+  height: auto;
+  flex-wrap: nowrap;
+  background: #075985 !important;
+  border-bottom: 1px solid #0e7490 !important;
+  box-shadow: 0 3px 12px rgba(3, 30, 48, .18);
+}
+.sgq-public-home > header.ph-nav .ph-brand-text strong,
+.sgq-public-home > header.ph-nav .ph-brand-text span,
+.sgq-public-home > header.ph-nav .ph-nav-link,
+.sgq-public-home > header.ph-nav .ph-product-button {
+  color: #fff !important;
+}
+.sgq-public-home > header.ph-nav .ph-nav-link:hover,
+.sgq-public-home > header.ph-nav .ph-product-button:hover,
+.sgq-public-home > header.ph-nav .ph-nav-link[aria-current="true"] {
+  color: #fff !important;
+  background: rgba(255,255,255,.16) !important;
+}
+.sgq-public-home > header.ph-nav .ph-icon-link {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.42) !important;
+}
+.sgq-public-home > header.ph-nav .ph-ghost {
+  color: #075985 !important;
+  background: #fff !important;
+  border-color: #fff !important;
+}
+.sgq-public-home > header.ph-nav .ph-solid {
+  color: #fff !important;
+  background: #ea8a16 !important;
+  border-color: #f59e0b !important;
+  box-shadow: none !important;
+}
+.sgq-public-home > header.ph-nav .ph-product-menu {
+  background: #fff !important;
+}
+@media (max-width: 900px) {
+  .sgq-public-home > header.ph-nav { gap: 8px; padding: 8px 12px; flex-wrap: wrap; }
+  .sgq-public-home > header.ph-nav .ph-brand { flex: 0 0 auto; }
+  .sgq-public-home > header.ph-nav .ph-nav-links {
+    order: 3; flex: 1 0 100%; margin: 0; justify-content: center; flex-wrap: wrap;
+  }
+  .sgq-public-home > header.ph-nav .ph-nav-actions { margin-left: auto; gap: 6px; }
+  .sgq-public-home > header.ph-nav .ph-nav-link,
+  .sgq-public-home > header.ph-nav .ph-product-button { padding: 7px 9px; font-size: 12px !important; }
+  .sgq-public-home > header.ph-nav .ph-ghost,
+  .sgq-public-home > header.ph-nav .ph-solid { min-height: 34px; padding: 0 10px; font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .sgq-public-home > header.ph-nav .ph-nav-actions .ph-icon-link { display: none; }
+  .sgq-public-home > header.ph-nav .ph-brand-text strong { font-size: 15px; }
+  .sgq-public-home > header.ph-nav .ph-brand-text span { font-size: 8px; }
+}
