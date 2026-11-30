@@ -301,3 +301,111 @@
   }
 }
 
+
+
+/* Navegação pública — camada exclusiva da home redesenhada; não altera a folha oficial bloqueada. */
+.synqra-home-redesign__nav {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 26px);
+  min-height: 54px;
+  padding: 7px clamp(14px, 3vw, 38px);
+  background: #075985;
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(4, 35, 56, .2);
+}
+.synqra-home-redesign__brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 7px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 950;
+  letter-spacing: .035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.synqra-home-redesign__brand span {
+  color: #d8f1fb;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.synqra-home-redesign__nav-links,
+.synqra-home-redesign__nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.synqra-home-redesign__nav-links { margin-left: auto; }
+.synqra-home-redesign__nav-links a,
+.synqra-home-redesign__login,
+.synqra-home-redesign__trial {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.synqra-home-redesign__nav-links a:hover,
+.synqra-home-redesign__nav-links a:focus-visible,
+.synqra-home-redesign__login:hover,
+.synqra-home-redesign__login:focus-visible {
+  border-color: rgba(255,255,255,.35);
+  background: rgba(255,255,255,.13);
+  outline: none;
+}
+.synqra-home-redesign__trial {
+  border-color: #f28b12;
+  background: #f28b12;
+  color: #fff;
+}
+.synqra-home-redesign__trial:hover,
+.synqra-home-redesign__trial:focus-visible {
+  border-color: #ffad45;
+  background: #d87508;
+  outline: 3px solid rgba(255,255,255,.22);
+}
+@media (max-width: 760px) {
+  .synqra-home-redesign__nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px 10px;
+    padding: 8px 12px;
+  }
+  .synqra-home-redesign__brand { font-size: 15px; }
+  .synqra-home-redesign__nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+  .synqra-home-redesign__nav-links a {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .synqra-home-redesign__nav-actions { gap: 5px; }
+  .synqra-home-redesign__login,
+  .synqra-home-redesign__trial {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .synqra-home-redesign__brand span { display: none; }
+  .synqra-home-redesign__nav-links { justify-content: space-between; }
+}
