@@ -90,6 +90,7 @@ const menus: MenuItem[] = [
   { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sgqTablet' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, children: [
     { label: 'Cadastro e Homologação de Fornecedores', route: '/pageprincipal/cadastros/fornecedores', icon: Users },
     { label: 'Central de Compras', route: '/pageprincipal/compras', icon: ShoppingCart },
+    { label: 'Gestão de Fornecedores & IQF', route: '/pageprincipal/compras/fornecedores-iqf', icon: ShieldCheck },
     { label: 'Solicitação de Compra', route: '/pageprincipal/compras/solicitacao', icon: FilePlus2 },
     { label: 'Requisições de Compra', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
     { label: 'Central de compras / RFQ', route: '/pageprincipal/compras/rfq' },
@@ -176,6 +177,9 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/manutencao/corretiva',
   '/pageprincipal/manutencao/preventiva',
   '/pageprincipal/engenharia/controle-desenhos',
+  '/pageprincipal/compras/fornecedores-iqf',
+  '/pageprincipal/qualidade/comparador-revisoes',
+  '/pageprincipal/qualidade/matriz-treinamento-ciencia',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
