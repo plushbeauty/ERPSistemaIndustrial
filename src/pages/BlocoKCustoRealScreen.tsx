@@ -14,7 +14,8 @@ type Custo = { ordem_producao_id:string|null; tipo:string; descricao:string; val
 type Movimento = { ordem_producao_id:string|null; produto_id:string|null; tipo:string; quantidade:number; created_at:string }
 type KApontamento = { ordem_producao_id:string; produto_acabado_id:string|null; quantidade_produzida_boa:number; quantidade_refugo:number|null; data_apontamento:string|null; lote_producao:string|null; bloqueado_qualidade:boolean|null }
 type Refugo = { ordem_producao_id:string|null; produto_id:string|null; tipo:string; quantidade:number; custo:number|null; created_at:string }
-type Linha = { op:OP; produto:Produto|null; padrao:number|null; real:number; desvio:number|null; produzido:number; refugo:number; apontamentos:KApontamento[]; custos:Custo[]; movimentos:Movimento[] }
+type CustoApurado = { ordem_producao_id:string; custo_material:number|null; custo_mao_obra:number|null; custo_overhead:number|null; custo_total:number|null; custo_unitario:number|null; quantidade_produzida:number|null; status_apuracao:string|null; apurado_em:string|null }
+type Linha = { op:OP; produto:Produto|null; padrao:number|null; real:number; desvio:number|null; produzido:number; refugo:number; apontamentos:KApontamento[]; custos:Custo[]; movimentos:Movimento[]; custoApurado:CustoApurado|null }
 
 const brl=(v:number)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number.isFinite(v)?v:0)
 const monthValue=()=>new Date().toISOString().slice(0,7)
@@ -26,6 +27,7 @@ export default function BlocoKCustoRealScreen(){
  const [ops,setOps]=useState<OP[]>([])
  const [produtos,setProdutos]=useState<Produto[]>([])
  const [custos,setCustos]=useState<Custo[]>([])
+ const [custosApurados,setCustosApurados]=useState<CustoApurado[]>([])
  const [movimentos,setMovimentos]=useState<Movimento[]>([])
  const [apontamentos,setApontamentos]=useState<KApontamento[]>([])
  const [refugos,setRefugos]=useState<Refugo[]>([])
@@ -46,22 +48,23 @@ export default function BlocoKCustoRealScreen(){
    const [year,month]=competencia.split('-').map(Number)
    const start=new Date(Date.UTC(year,month-1,1)).toISOString()
    const end=new Date(Date.UTC(year,month,1)).toISOString()
-   const [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes]=await Promise.all([
+   const [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes]=await Promise.all([
     supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,quantidade_planejada,quantidade_produzida,status,created_at').eq('empresa_id',company).in('status',['CONCLUIDO','CONCLUIDA','concluido','concluida','ENCERRADA','encerrada','FINALIZADA','finalizada']).order('created_at',{ascending:false}).limit(1500),
     supabase.from('erp_produtos').select('id,codigo,nome,unidade,custo_medio,custo_ultimo').eq('empresa_id',company).eq('ativo',true).limit(5000),
     supabase.from('erp_custos_apontamentos').select('ordem_producao_id,tipo,descricao,valor,horas,custo_hora,ocorrido_em').eq('empresa_id',company).gte('ocorrido_em',start).lt('ocorrido_em',end).limit(5000),
+    supabase.from('erp_financeiro_custo_op').select('ordem_producao_id,custo_material,custo_mao_obra,custo_overhead,custo_total,custo_unitario,quantidade_produzida,status_apuracao,apurado_em').eq('empresa_id',company).gte('apurado_em',start).lt('apurado_em',end).order('apurado_em',{ascending:false}).limit(5000),
     supabase.from('erp_estoque_movimentos').select('ordem_producao_id,produto_id,tipo,quantidade,created_at').eq('empresa_id',company).not('ordem_producao_id','is',null).gte('created_at',start).lt('created_at',end).limit(10000),
     supabase.from('erp_bloco_k_apontamentos').select('ordem_producao_id,produto_acabado_id,quantidade_produzida_boa,quantidade_refugo,data_apontamento,lote_producao,bloqueado_qualidade').eq('empresa_id',company).gte('data_apontamento',start).lt('data_apontamento',end).limit(10000),
     supabase.from('erp_bloco_k_estoque').select('id,codigo_item,descricao,unidade_medida,quantidade_saldo,tipo_item,lote_rastreabilidade').eq('empresa_id',company).order('codigo_item').limit(10000),
     supabase.from('erp_refugos_retrabalhos').select('ordem_producao_id,produto_id,tipo,quantidade,custo,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).limit(10000),
    ])
-   for(const r of [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes])if(r.error)throw r.error
+   for(const r of [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes])if(r.error)throw r.error
    const kRows=(kRes.data??[]) as KApontamento[]
    const closedOpIds=new Set(kRows.map(row=>row.ordem_producao_id))
    const opRows=((opRes.data??[]) as OP[]).filter(row=>closedOpIds.has(row.id))
    const prodRows=(prodRes.data??[]) as Produto[]
    const stockRows=(stockRes.data??[]) as typeof estoque
-   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos(kRows);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
+   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setCustosApurados((realCostRes.data??[]) as CustoApurado[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos(kRows);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
    const bomResult=stockRows.length?await supabase.from('erp_bloco_k_bom').select('produto_acabado_id,materia_prima_id,quantidade_consumo_padrao').in('produto_acabado_id',stockRows.map(row=>row.id)).limit(10000):{data:[],error:null}
    if(bomResult.error)throw bomResult.error
    const stockMap=new Map(stockRows.map(row=>[row.id,row]))
@@ -94,17 +97,18 @@ export default function BlocoKCustoRealScreen(){
 
  const productMap=useMemo(()=>new Map(produtos.map(p=>[p.id,p])),[produtos])
  const linhas=useMemo<Linha[]>(()=>ops.map(op=>{
+  const custoApurado=custosApurados.find(row=>row.ordem_producao_id===op.id)??null
   const cs=custos.filter(c=>c.ordem_producao_id===op.id)
   const ms=movimentos.filter(m=>m.ordem_producao_id===op.id)
   const ks=apontamentos.filter(a=>a.ordem_producao_id===op.id)
   const rs=refugos.filter(r=>r.ordem_producao_id===op.id)
-  const real=cs.reduce((s,c)=>s+Number(c.valor||0),0)+rs.reduce((s,r)=>s+Number(r.custo||0),0)
+  const real=custoApurado?.custo_total!==null&&custoApurado?.custo_total!==undefined?Number(custoApurado.custo_total):cs.reduce((s,c)=>s+Number(c.valor||0),0)+rs.reduce((s,r)=>s+Number(r.custo||0),0)
   const produced=ks.reduce((s,k)=>s+Number(k.quantidade_produzida_boa||0),0)
   const scrap=ks.reduce((s,k)=>s+Number(k.quantidade_refugo||0),0)+rs.filter(r=>/REFUG/i.test(r.tipo)).reduce((s,r)=>s+Number(r.quantidade||0),0)
   const standard=op.produto_id?padroes[op.produto_id]:undefined
   const standardTotal=standard===undefined?null:standard*Number(op.quantidade_planejada||0)
-  return {op,produto:op.produto_id?productMap.get(op.produto_id)??null:null,padrao:standardTotal,real,desvio:standardTotal&&standardTotal>0?(real-standardTotal)/standardTotal*100:null,produzido:produced,refugo:scrap,apontamentos:ks,custos:cs,movimentos:ms}
- }),[ops,custos,movimentos,apontamentos,refugos,productMap,padroes])
+  return {op,produto:op.produto_id?productMap.get(op.produto_id)??null:null,padrao:standardTotal,real,desvio:standardTotal&&standardTotal>0?(real-standardTotal)/standardTotal*100:null,produzido:produced,refugo:scrap,apontamentos:ks,custos:cs,movimentos:ms,custoApurado}
+ }),[ops,custos,custosApurados,movimentos,apontamentos,refugos,productMap,padroes])
  const selectedLine=linhas.find(x=>x.op.id===selected)??linhas[0]??null
  const totalStandard=linhas.reduce((s,l)=>s+(l.padrao??0),0)
  const totalReal=linhas.reduce((s,l)=>s+l.real,0)
@@ -112,7 +116,7 @@ export default function BlocoKCustoRealScreen(){
  const k200Catalog=estoque.length
  const k230=apontamentos.length
  const k235=movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).length
- const incomplete=k200===0||linhas.some(l=>l.padrao===null)||linhas.some(l=>l.apontamentos.length===0)||linhas.some(l=>l.movimentos.length===0)
+ const incomplete=k200===0||linhas.some(l=>l.padrao===null)||linhas.some(l=>!l.custoApurado)||linhas.some(l=>l.apontamentos.length===0)||linhas.some(l=>l.movimentos.length===0)
 
  const validateBlock=async()=>{
   setValidationMessage('')
@@ -123,6 +127,7 @@ export default function BlocoKCustoRealScreen(){
   details.push('K250/K255 sem origem de industrialização de terceiros')
   details.push('Crédito de moagem interna sem lançamento de custo vinculado à OP')
   if(linhas.some(l=>l.padrao===null))details.push('OP sem custo padrão BOM completo')
+  if(linhas.some(l=>!l.custoApurado))details.push('OP sem apuração de custo real na view erp_financeiro_custo_op')
   if(linhas.some(l=>l.apontamentos.length===0))details.push('OP sem apontamento K230')
   if(linhas.some(l=>l.movimentos.length===0))details.push('OP sem movimento de consumo K235')
   try{
@@ -164,7 +169,7 @@ export default function BlocoKCustoRealScreen(){
   <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
   {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há lacunas para homologação: o cadastro de estoque contém apenas saldo atual, sem snapshot histórico para K200; OPs podem não ter custo BOM/apontamentos/consumos completos; K250/K255 não possuem origem de dados identificada e o crédito de moagem interna não tem lançamento de custo vinculado à OP no schema consultado. A exportação é somente uma prévia técnica e não substitui validação fiscal no PVA.</div>}
   <section className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]"><article className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Confronto por ordem de produção</h2></div><div className="overflow-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">OP</th><th className="p-2">Produto / SKU</th><th className="p-2 text-right">Qtd. OP</th><th className="p-2 text-right">Custo padrão</th><th className="p-2 text-right">Custo real</th><th className="p-2 text-right">Desvio</th></tr></thead><tbody>{linhas.map(l=><tr key={l.op.id} onClick={()=>setSelected(l.op.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-cyan-50 ${selectedLine?.op.id===l.op.id?'bg-cyan-50':''}`}><td className="p-2 font-bold">{l.op.numero_op}</td><td className="p-2">{l.produto?.codigo??'—'} · {l.produto?.nome??'Produto não vinculado'}</td><td className="p-2 text-right tabular-nums">{Number(l.op.quantidade_planejada).toLocaleString('pt-BR')}</td><td className="p-2 text-right tabular-nums">{l.padrao===null?'Sem base':brl(l.padrao)}</td><td className="p-2 text-right tabular-nums">{brl(l.real)}</td><td className="p-2 text-right tabular-nums">{l.desvio===null?'—':l.desvio.toFixed(1)+'%'}</td></tr>)}{!linhas.length&&<tr><td colSpan={6} className="p-8 text-center text-slate-400">{loading?'Consultando dados…':'Nenhuma OP encontrada na competência.'}</td></tr>}</tbody></table></div></article>
-  <article className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-3 text-xs font-extrabold text-[#123B50]">Composição da OP selecionada</h2>{selectedLine?<><p className="mb-2 text-xs font-bold">{selectedLine.op.numero_op} · {selectedLine.produto?.nome??'Produto não vinculado'}</p><div className="space-y-2 text-xs">{selectedLine.custos.map((c,i)=><div key={i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>{c.tipo} · {c.descricao}</span><strong>{brl(Number(c.valor))}</strong></div>)}{selectedLine.movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).map((m,i)=><div key={'m'+i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Consumo · {m.tipo}</span><strong>{Number(m.quantidade).toLocaleString('pt-BR')}</strong></div>)}<div className="flex justify-between pt-2 text-sm font-extrabold"><span>Custo real apontado</span><strong>{brl(selectedLine.real)}</strong></div><p className="rounded bg-amber-50 p-2 text-[10px] text-amber-900">Crédito de moagem interna: não apurado. O schema consultado não possui lançamento de crédito de moagem vinculado à OP; não é subtraído do custo.</p></div></>:<p className="py-8 text-center text-xs text-slate-400">Selecione uma ordem de produção.</p>}</article></section>
+  <article className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-3 text-xs font-extrabold text-[#123B50]">Composição da OP selecionada</h2>{selectedLine?<><p className="mb-2 text-xs font-bold">{selectedLine.op.numero_op} · {selectedLine.produto?.nome??'Produto não vinculado'}</p><div className="space-y-2 text-xs">{selectedLine.custoApurado?<><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Matéria-prima</span><strong>{brl(Number(selectedLine.custoApurado.custo_material??0))}</strong></div><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Mão de obra</span><strong>{brl(Number(selectedLine.custoApurado.custo_mao_obra??0))}</strong></div><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Máquinas, energia, perdas e overhead</span><strong>{brl(Number(selectedLine.custoApurado.custo_overhead??0))}</strong></div><p className="text-[10px] text-emerald-700">Apuração {selectedLine.custoApurado.status_apuracao??'REAL'} · {fmtDate(selectedLine.custoApurado.apurado_em)}</p></>:selectedLine.custos.map((c,i)=><div key={i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>{c.tipo} · {c.descricao}</span><strong>{brl(Number(c.valor))}</strong></div>)}{selectedLine.movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).map((m,i)=><div key={'m'+i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Consumo · {m.tipo}</span><strong>{Number(m.quantidade).toLocaleString('pt-BR')}</strong></div>)}<div className="flex justify-between pt-2 text-sm font-extrabold"><span>Custo real apontado</span><strong>{brl(selectedLine.real)}</strong></div><p className="rounded bg-amber-50 p-2 text-[10px] text-amber-900">Crédito de moagem interna: não apurado. O schema consultado não possui lançamento de crédito de moagem vinculado à OP; não é subtraído do custo.</p></div></>:<p className="py-8 text-center text-xs text-slate-400">Selecione uma ordem de produção.</p>}</article></section>
   <section className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-2 flex items-center gap-2 text-xs font-extrabold text-[#123B50]"><FileText size={15}/> Auditoria de registros fiscais</h2><div className="grid gap-2 text-xs md:grid-cols-4"><div className="rounded bg-slate-50 p-2">K200 · Snapshot histórico indisponível <strong className="block text-base">0</strong></div><div className="rounded bg-slate-50 p-2">K230 · Produção OP <strong className="block text-base">{k230}</strong></div><div className="rounded bg-slate-50 p-2">K235 · Consumos reconhecidos <strong className="block text-base">{k235}</strong></div><div className="rounded bg-amber-50 p-2 text-amber-900">K250/K255 · Terceiros <strong className="block text-base">Sem origem confirmada</strong></div></div><p className="mt-3 text-[10px] text-slate-500">Cadastro atual Bloco K: {k200Catalog} item(ns), sem histórico de posição por competência. A tela não cria saldos, custos ou consumos; consolida apenas lançamentos existentes.</p></section>
  </div>
 }
