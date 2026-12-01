@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-01
+ * @REVISAO: REV-MOBILE-SCANNER-QR-20261201-01
+ * @STATUS_APROVACAO: TELA UTILITÁRIA AUTORIZADA; token temporário de uso único; validação real de câmera e sessão pendente.
+ */
 import { useEffect, useRef, useState } from 'react'
 import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser'
 import { Camera, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react'
