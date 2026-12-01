@@ -327,3 +327,4 @@ Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado 
 - O Preview Vercel READY disponível corresponde ao commit anterior `38b6334`; o status do HEAD é `Deployment rate limited — retry in 24 hours` (quota diária de 100 deployments). Não apresentar o HEAD como implantado.
 - GitHub Actions `P0 — Full Release Gate` passou no HEAD `ebec300` (run `46724793826`, 34 etapas concluídas). O status Vercel separado permanece em falha por rate limit diário, não por erro de build.
 
+- O inventário completo das 340 declarações de rota está em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`; cada rota está marcada como revisada/laranja ou pendente de auditoria/homologação.
