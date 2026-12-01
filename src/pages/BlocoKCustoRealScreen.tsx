@@ -65,6 +65,7 @@ export default function BlocoKCustoRealScreen(){
    const stockMap=new Map(stockRows.map(row=>[row.id,row]))
    const productByCode=new Map(prodRows.map(row=>[row.codigo,row]))
    const materialCost=new Map<string,number>()
+   const bomFound=new Set<string>()
    const invalidBom=new Set<string>()
    for(const bom of bomResult.data??[]){
     const finished=stockMap.get(bom.produto_acabado_id)
@@ -105,7 +106,8 @@ export default function BlocoKCustoRealScreen(){
  const selectedLine=linhas.find(x=>x.op.id===selected)??linhas[0]??null
  const totalStandard=linhas.reduce((s,l)=>s+(l.padrao??0),0)
  const totalReal=linhas.reduce((s,l)=>s+l.real,0)
- const k200=estoque.length
+ const k200=0 // snapshot histórico não existe no contrato atual
+ const k200Catalog=estoque.length
  const k230=apontamentos.length
  const k235=movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).length
  const incomplete=k200===0||linhas.some(l=>l.padrao===null)||linhas.some(l=>l.apontamentos.length===0)||linhas.some(l=>l.movimentos.length===0)
