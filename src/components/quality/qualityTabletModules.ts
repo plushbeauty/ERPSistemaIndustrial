@@ -34,13 +34,17 @@ import type { LucideIcon } from 'lucide-react'
  *          FMEA, Plano de Controle e Mapa de Processo passam a ser abas da página única
  *          src/pages/qualidade/FmeaPlanoControle.tsx; o card do Mapa de Processo é adicionado e as três
  *          rotas continuam válidas para não quebrar QR Codes já impressos.
+
+ * @REVISAO_5: REV-SGQ-DIFF-MATRIZ-20261201-01 — Comparador Diff e Matriz de Treinamento/Ciência adicionados ao tablet; novos cards identificados com selo NOVO.
  */
+
 
 export type QualityTabletModule = {
   label: string
   description: string
   route: string | null
   icon: LucideIcon
+  isNew?: boolean
 }
 
 export const qualityTabletModules: QualityTabletModule[] = [
@@ -64,6 +68,8 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Fichas de processo', description: 'Fichas de processo conferidas pelo setor de Qualidade.', route: '/pageprincipal/qualidade/fichas-processo', icon: FileText },
   { label: 'Controle de Alteração de Documentos', description: 'Cadastro, anexos versionados, revisões, aprovações, distribuição e ciência de leitura.', route: '/pageprincipal/qualidade/documentos', icon: FolderOpen },
   { label: 'GED · Documentos da Qualidade', description: 'Repositório controlado de procedimentos, instruções e registros.', route: '/pageprincipal/qualidade/ged', icon: Archive },
+  { label: 'Comparador Diff de revisões', description: 'Compare revisões do GED, navegue pelas alterações e exporte evidência auditável.', route: '/pageprincipal/qualidade/comparador-revisoes', icon: GitBranch, isNew: true },
+  { label: 'Matriz de treinamento e ciência', description: 'Ciência individual por revisão, convocação por setor, treinamento e confirmação por crachá/PIN.', route: '/pageprincipal/qualidade/matriz-treinamento-ciencia', icon: BookOpenCheck, isNew: true },
   { label: 'Editor de Documentos do SGQ', description: 'Emissão e revisão do corpo textual do procedimento.', route: '/pageprincipal/qualidade/ged-documentos', icon: PenTool },
   { label: 'Procedimentos e PDFs', description: 'Consulta de procedimentos e documentos PDF.', route: '/pageprincipal/qualidade/procedimentos', icon: BookOpenCheck },
   { label: 'Lista mestra de documentos', description: 'Índice de documentos controlados do SGQ.', route: '/pageprincipal/qualidade/lista-mestre', icon: ListChecks },

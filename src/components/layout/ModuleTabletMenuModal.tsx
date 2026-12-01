@@ -28,6 +28,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { qualityTabletModules } from '../quality/qualityTabletModules'
 import '../../styles/module-tablet-panel.css'
+import '../../styles/module-tablet-new-items.css'
 
 export type ModuleTabletKey = 'sgq' | 'pcp' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes'
 
@@ -37,6 +38,7 @@ type ModuleTabletItem = {
   route: string | null
   icon: LucideIcon
   minNivel?: number
+  isNew?: boolean
 }
 
 type ModuleTabletPanel = {
@@ -160,16 +162,17 @@ export default function ModuleTabletMenuModal({
 
         {visibleItems.length > 0 ? (
           <nav className="module-tablet-grid" aria-label={`Módulos de ${panel.label}`}>
-            {visibleItems.map(({ label, description, route, icon: Icon }) => (
+            {visibleItems.map(({ label, description, route, icon: Icon, isNew }) => (
               <button
                 key={label}
                 type="button"
                 disabled={!route}
-                className={`module-tablet-card ${route ? '' : 'module-tablet-card-disabled'}`}
+                className={`module-tablet-card ${route ? '' : 'module-tablet-card-disabled'} ${isNew ? 'module-tablet-card-new' : ''}`}
                 title={route ? description : `${description} Rota operacional ainda não integrada.`}
                 onClick={() => route && onNavigate(route)}
               >
                 <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
+                {isNew && <em className="module-tablet-card-new-label">NOVO</em>}
                 <strong>{label}</strong>
                 <span>{route ? description : 'Rota ainda não integrada'}</span>
               </button>

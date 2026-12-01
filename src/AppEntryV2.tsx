@@ -157,6 +157,7 @@ const VendasPedidoStatus = lazyPage(() => import('./pages/VendasPedidoStatus'), 
 const VendasCatalogoDigitalGestao = lazyPage(() => import('./pages/VendasCatalogoDigitalGestao'), 'VendasCatalogoDigitalGestao')
 const VendasClientesPage = lazyPage(() => import('./pages/VendasClientes'), 'VendasClientesPage')
 const FornecedoresIndustrial = lazyPage(() => import('./pages/FornecedoresIndustrial'), 'FornecedoresIndustrial')
+const FornecedoresIQF = lazyPage(() => import('./pages/FornecedoresIQF'), 'FornecedoresIQF')
 const VendasCatalogoDigital = lazyPage(() => import('./pages/VendasCatalogoDigital'), 'VendasCatalogoDigital')
 const VendasDashboardGraficos = lazyPage(() => import('./pages/VendasDashboardGraficos'), 'VendasDashboardGraficos')
 const VendasMetas = lazyPage(() => import('./pages/VendasMetas'), 'VendasMetas')
@@ -176,6 +177,8 @@ const QualidadeEspecificacoesTecnicas = lazyPage(() => import('./pages/Qualidade
 const QualidadeFmeaPlano = lazyPage(() => import('./pages/qualidade/FmeaPlanoControle'), 'FmeaPlanoControle')
 const QualidadeCEP = lazyPage(() => import('./pages/qualidade/CEP'), 'QualidadeCEP')
 const GEDDocumentos = lazyPage(() => import('./pages/qualidade/GEDDocumentos'), 'GEDDocumentos')
+const ComparadorRevisoes = lazyPage(() => import('./pages/qualidade/ComparadorRevisoes'), 'ComparadorRevisoes')
+const MatrizTreinamentoCiencia = lazyPage(() => import('./pages/qualidade/MatrizTreinamentoCiencia'), 'MatrizTreinamentoCiencia')
 const CertificadoQualidade = lazyPage(() => import('./pages/CertificadoQualidade'), 'CertificadoQualidade')
 const PCPExecucaoIndustrial = lazyPage(() => import('./pages/PCPExecucaoIndustrial'), 'PCPExecucaoIndustrial')
 const CentralCustosIndustrial = lazyPage(() => import('./pages/CentralCustosIndustrial'), 'CentralCustosIndustrial')
@@ -259,6 +262,8 @@ const ManutencaoCentral = lazyPage(() => import('./pages/ManutencaoCentral'), 'M
 const ManutencaoCronograma = lazyPage(() => import('./pages/ManutencaoCronograma'), 'ManutencaoCronograma')
 const ManutencaoIndicadores = lazyPage(() => import('./pages/manutencao/ManutencaoIndicadores'), 'ManutencaoIndicadores')
 const ManutencaoOrdens = lazyPage(() => import('./pages/ManutencaoOrdens'), 'ManutencaoOrdens')
+const ManutencaoCorretivaScreen = lazyPage(() => import('./pages/manutencao/ManutencaoCorretivaScreen'), 'ManutencaoCorretivaScreen')
+const ManutencaoPreventivaScreen = lazyPage(() => import('./pages/manutencao/ManutencaoPreventivaScreen'), 'ManutencaoPreventivaScreen')
 const SalaRNC = lazyPage(() => import('./pages/qualidade/sala-rnc'), 'SalaRNC')
 const ControleProcessoInjetora = lazyPage(() => import('./pages/pcp/ControleProcessoInjetora'), 'ControleProcessoInjetora')
 const ProcessoIndustrialPage = lazyPage(() => import('./pages/ProcessoIndustrialPage'), 'ProcessoIndustrialPage')
@@ -309,6 +314,7 @@ export default function AppEntryV2() {
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
               <Route path="compras/requisicoes" element={<ComprasRequisicoes />} />
+              <Route path="compras/fornecedores-iqf" element={<FornecedoresIQF />} />
               <Route path="rh" element={<RHIndustrial />} />
               <Route path="rh/gestao-pessoas" element={<RHIndustrial />} />
               <Route path="rh/funcionarios" element={<RHIndustrial />} />
@@ -358,6 +364,8 @@ export default function AppEntryV2() {
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
+              <Route path="qualidade/comparador-revisoes" element={<QualityPlanGate><ComparadorRevisoes /></QualityPlanGate>} />
+              <Route path="qualidade/matriz-treinamento-ciencia" element={<QualityPlanGate><MatrizTreinamentoCiencia /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
               <Route path="estoque/balanco" element={<QualityPlanGate><BalancoEstoque /></QualityPlanGate>} />
               <Route path="estoque/depreciacao" element={<QualityPlanGate><RegrasDepreciacao /></QualityPlanGate>} />
@@ -488,6 +496,7 @@ export default function AppEntryV2() {
               <Route path="qualidade/assinatura-it" element={<QualityPlanGate><QualidadeAssinaturaIT /></QualityPlanGate>} />
               <Route path="qualidade/genealogia-lote" element={<QualityPlanGate><QualidadeGenealogiaLote /></QualityPlanGate>} />
               <Route path="qualidade/controle-desenhos" element={<QualityPlanGate><QualidadeControleDesenhos /></QualityPlanGate>} />
+              <Route path="engenharia/controle-desenhos" element={<QualityPlanGate><QualidadeControleDesenhos /></QualityPlanGate>} />
               <Route path="qualidade/quarentena" element={<QualityPlanGate><QualidadeQuarentena /></QualityPlanGate>} />
               <Route path="estoque" element={<Navigate to="/pageprincipal/estoque/saldos" replace />} />
               <Route path="almoxarifado" element={<Navigate to="/pageprincipal/almoxarifado/inventario-mestre" replace />} />
@@ -555,6 +564,8 @@ export default function AppEntryV2() {
               <Route path="manutencao/plano-mestre" element={<Navigate to="/pageprincipal/manutencao/cronograma" replace />} />
               <Route path="manutencao/indicadores" element={<QualityPlanGate><ManutencaoIndicadores /></QualityPlanGate>} />
               <Route path="manutencao/ordens" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
+              <Route path="manutencao/corretiva" element={<QualityPlanGate><ManutencaoCorretivaScreen /></QualityPlanGate>} />
+              <Route path="manutencao/preventiva" element={<QualityPlanGate><ManutencaoPreventivaScreen /></QualityPlanGate>} />
               <Route path="fiscal/carteira" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="qualidade/rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
               <Route path="qualidade/sala-rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />

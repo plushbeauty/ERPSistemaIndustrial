@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Bell, Check, ExternalLink } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
-type Sector = 'VENDAS' | 'PCP' | 'COMPRAS' | 'ALMOXARIFADO' | 'SGQ' | 'FINANCEIRO'
+type Sector = 'VENDAS' | 'PCP' | 'COMPRAS' | 'ALMOXARIFADO' | 'SGQ' | 'FINANCEIRO' | 'MANUTENCAO' | 'ENGENHARIA' | 'CHAO_FABRICA'
 type Notification = { id:string; setor_origem:Sector; setor_destino:Sector; titulo:string; mensagem:string; referencia_tipo:string|null; referencia_id:string|null; rota_destino:string|null; lida:boolean; created_at:string; expira_em:string }
 type Profile = { empresa_id:string|null; perfil:string|null; erp_setores:{codigo?:string|null;nome?:string|null}|{codigo?:string|null;nome?:string|null}[]|null }
 function sectorOf(profile:Profile):Sector|null {
  const row=Array.isArray(profile.erp_setores)?profile.erp_setores[0]:profile.erp_setores
  const value=(String(row?.codigo||'')+' '+String(row?.nome||'')+' '+String(profile.perfil||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
+ if(value.includes('MANUTEN')) return 'MANUTENCAO'
+ if(value.includes('ENGENHARIA')) return 'ENGENHARIA'
+ if(value.includes('CHAO')||value.includes('FABRICA')) return 'CHAO_FABRICA'
  if(value.includes('PCP')) return 'PCP'
  if(value.includes('COMPRA')) return 'COMPRAS'
  if(value.includes('ALMOX')||value.includes('ESTOQUE')) return 'ALMOXARIFADO'
