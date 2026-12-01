@@ -181,6 +181,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro/centros-custos',
   '/pageprincipal/qualidade/moagem-reaproveitamento',
   '/pageprincipal/qualidade/mtr-coleta-borracha',
+  '/pageprincipal/qualidade/graficos-refugo',
   '/pageprincipal/estoque/movimentacao-inventario',
   '/pageprincipal/chao-de-fabrica/consumo-materia-prima',
   '/pageprincipal/estoque/recebimento-lotes',
