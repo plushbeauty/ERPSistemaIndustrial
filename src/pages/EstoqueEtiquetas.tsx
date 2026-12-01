@@ -11,9 +11,10 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Barcode, CheckCircle2, Copy, Download, Package, Printer } from 'lucide-react'
+import MobileScannerPairingButton from '../components/scanner/MobileScannerPairingButton'
 import { supabase } from '../lib/supabaseClient'
 
-type P = { id: string; codigo: string; nome: string }
+type P = { id: string; codigo: string; nome: string; codigo_barras?: string | null }
 const input = 'h-[30px] w-full min-w-0 rounded-[2px] border border-slate-300 bg-white px-2 text-[11px] font-semibold text-slate-800 outline-none transition focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20 disabled:bg-slate-50'
 const label = 'grid min-w-0 gap-1 text-[9px] font-bold uppercase tracking-wider text-slate-500'
 
@@ -45,7 +46,7 @@ export default function EstoqueEtiquetas() {
         if (!profile.data?.empresa_id) throw new Error('Empresa da sessão não identificada.')
         const result = await supabase
           .from('erp_produtos')
-          .select('id,codigo,nome')
+          .select('id,codigo,nome,codigo_barras')
           .eq('empresa_id', profile.data.empresa_id)
           .eq('ativo', true)
           .order('codigo')
@@ -57,7 +58,19 @@ export default function EstoqueEtiquetas() {
         if (!cancelled) setLoading(false)
       }
     })()
-    return () => { cancelled = true }
+    useEffect(() => {
+    const receiveMobileScan = (event: Event) => {
+      const detail = (event as CustomEvent<{ value?: string; finalidade?: string }>).detail
+      if (detail?.finalidade !== 'ESTOQUE_ETIQUETAS' || !detail.value) return
+      const found = products.find(item => item.codigo.trim().toLowerCase() === detail.value!.trim().toLowerCase() || item.codigo_barras?.trim() === detail.value!.trim())
+      if (!found) { setError('Código lido pelo celular não localizado no catálogo desta empresa.'); return }
+      setId(found.id); setError(''); setMessage('Produto identificado pelo scanner mobile: ' + found.codigo + ' • ' + found.nome + '.')
+    }
+    window.addEventListener('erp:mobile-scan-result', receiveMobileScan)
+    return () => window.removeEventListener('erp:mobile-scan-result', receiveMobileScan)
+  }, [products])
+
+  return () => { cancelled = true }
   }, [])
 
   const product = products.find(item => item.id === id)
@@ -95,7 +108,7 @@ export default function EstoqueEtiquetas() {
     <main data-synqra-density="30px" className="mx-auto w-full max-w-[1500px] space-y-3 p-2 text-[11px] text-slate-800" aria-busy={loading}>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2">
         <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-sky-700"><Barcode size={12} /> Etiquetas industriais · código de barras</p>
-        <span className="inline-flex h-7 items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 text-[9px] font-bold uppercase text-slate-600"><Printer size={12} /> Saída ZPL</span>
+        <div className="flex flex-wrap items-center gap-2"><MobileScannerPairingButton finalidade="ESTOQUE_ETIQUETAS" referencia="etiquetas-estoque"/><span className="inline-flex h-7 items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 text-[9px] font-bold uppercase text-slate-600"><Printer size={12} /> Saída ZPL</span></div>
       </header>
 
       {error && <div role="alert" className="flex items-start gap-1.5 rounded-[2px] border border-rose-200 bg-rose-50 p-2 text-[10px] font-bold text-rose-800"><AlertTriangle size={13} className="mt-0.5 shrink-0" />{error}</div>}
