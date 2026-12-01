@@ -73,6 +73,7 @@ export default function BlocoKCustoRealScreen(){
     const finishedProduct=productByCode.get(finished.codigo_item)
     const materialProduct=productByCode.get(material.codigo_item)
     if(!finishedProduct)continue
+    bomFound.add(finishedProduct.id)
     if(!materialProduct){invalidBom.add(finishedProduct.id);continue}
     const unitCost=Number(materialProduct.custo_medio)||Number(materialProduct.custo_ultimo)||0
     if(!unitCost){invalidBom.add(finishedProduct.id);continue}
