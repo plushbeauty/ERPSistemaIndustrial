@@ -19,6 +19,8 @@ const checks = [
   // #108: o tablet do SGQ e a entrada unica das rotinas da Qualidade.
   [shell.includes("action: 'sgqTablet'") && shell.includes('<ModuleTabletMenuModal'), 'O menu Sistema SGQ deve abrir o painel flutuante do SGQ, não um dropdown.'],
   [sgqItems.includes("route: '/pageprincipal/qualidade/certificados'"), 'O Certificado de Qualidade tem que continuar dentro do tablet do SGQ.'],
+  [sgqItems.includes("route: '/pageprincipal/qualidade/mtr-coleta-borracha'"), 'MTR ambiental e coleta de borracha devem permanecer dentro do tablet do SGQ.'],
+  [tablet.includes("route === '/pageprincipal/qualidade/mtr-coleta-borracha'") && tablet.includes('aria-label="Tela nova"'), 'O card MTR novo deve exibir identificação laranja no tablet do SGQ.'],
   [sgqItems.includes("route: '/pageprincipal/qualidade/documentos'"), 'O Controle de Alteração de Documentos tem que continuar dentro do tablet do SGQ.'],
   [!sgqItems.includes('controle-desenhos'), 'A tela de Controle de desenhos técnicos foi deletada por ordem do proprietário (#109) e não pode voltar pelo tablet.'],
   [tablet.includes('src="/logo/logo.png"'), 'O cabeçalho do painel flutuante usa o lockup horizontal da marca no slot largo.'],
