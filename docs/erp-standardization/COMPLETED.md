@@ -57,3 +57,13 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - A tela XML não chama mais public.erp_confirmar_recebimento_nfe quando o banco conectado não possui essa função e as tabelas erp_recebimento_*.
 - O botão de confirmação fica desabilitado e a tela orienta o usuário ao recebimento real de lotes com certificado, que utiliza fn_receber_lote_almoxarifado.
 - A importação XML continua como pré-conferência local; persistência fiscal completa permanece pendente de migration transacional validada.
+
+
+## Estoque / PCP — primeiras telas operacionais integradas (2026-12-01) — entrega parcial
+
+- Criada `src/pages/EstoqueMovimentacaoInventario.tsx`, rota `/pageprincipal/estoque/movimentacao-inventario`: leitor de SKU/código de barras; abertura do inventário via `erp_estoque_inventario_iniciar_v3`; contagem via `erp_estoque_inventario_contar_v3`; aprovação com justificativa via `erp_estoque_inventario_aprovar_v3`; ajuste via `erp_estoque_inventario_aplicar_ajuste_v3`. Transferência fica bloqueada até existir RPC dedicada.
+- Criada `src/pages/PCPConsumoMateriaPrima.tsx`, rota `/pageprincipal/chao-de-fabrica/consumo-materia-prima`: seleção de OP, máquina vinculada à OP, lote produzido, leitura do lote de insumo, BOM e consumo por `erp_registrar_consumo_lote_producao_endereco_v2`. O banco faz a validação transacional de qualidade, BOM, reserva, saldo, endereço e genealogia.
+- Menu Estoque recebeu Movimentação/Inventário, recebimento com certificado e pré-conferência NF-e/XML. Menu Chão de Fábrica recebeu Consumo de Matéria-Prima na Máquina.
+- Shell redesenhado para barra superior azul fixa com navegação horizontal por módulo e submenus; Ajuda no topo; barra inferior removida; novas rotas destacadas em laranja.
+- Removidos os identificadores da instrução de trabalho dos títulos e textos visíveis das telas de moagem e MTR, preservando as regras de segurança ambiental.
+- **Estado:** implementação inicial integrada ao roteador/menu; ainda não homologada. Transferência, FEFO/câmera, perdas/retornos/reprocesso, integração fiscal XML e persistência MTR/CDF permanecem no backlog. Aguardar CI e Vercel READY.
