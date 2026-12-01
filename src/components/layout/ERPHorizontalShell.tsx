@@ -173,7 +173,7 @@ const menus: MenuItem[] = [
 const MODULOS_DO_OPERADOR = new Set(['Chão de Fábrica', 'Sistema SGQ'])
 
 // Selo laranja limitado às rotas com revisão aplicada neste lote; não é destaque global do menu.
-const ROTAS_ATUALIZADAS = new Set([
+const ROTAS_NOVAS = new Set(['/pageprincipal/vendas/carteira'])\n\nconst ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
@@ -416,7 +416,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     {ROTAS_ATUALIZADAS.has(menu.route) && <span className="erp-windows-updated-mark">ATUALIZADO</span>}{hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
                   </div>
                   {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{updated && <span aria-label="Tela atualizada" title="Revisão visual aplicada em 24/11/2026" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '2px', background: '#F59E0B', color: '#422006', padding: '2px 5px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>ATUALIZADO</span>}</button> })}
+                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); const isNew = ROTAS_NOVAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{isNew && <span aria-label="Tela nova" title="Nova tela comercial integrada" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '3px', background: '#F97316', color: '#FFFFFF', padding: '2px 6px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>NOVO</span>}{updated && <span aria-label="Tela atualizada" title="Revisão visual aplicada em 24/11/2026" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '2px', background: '#F59E0B', color: '#422006', padding: '2px 5px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>ATUALIZADO</span>}</button> })}
                   </div>}
                 </div>
               })}
@@ -460,7 +460,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
               }}><Icon size={14}/><span>{menu.label}</span>{menu.children?.length ? <ChevronDown size={12}/> : null}</button>
               {expanded && menu.children?.length ? <div className="erp-module-nav-dropdown" style={{ left: moduleMenuLeft }}>
                 {menu.children.map(child => { const ChildIcon = child.icon; return <button type="button" key={child.label + child.route} className={pathname === child.route ? 'is-active' : ''} onClick={() => { if (child.action) openMenuItem(child); else go(child.route) }}>
-                  {ChildIcon ? <ChildIcon size={13}/> : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
+                  {ChildIcon ? <ChildIcon size={13}/> : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_NOVAS.has(child.route) ? <b style={{ marginLeft: 'auto', borderRadius: 3, background: '#F97316', color: '#fff', padding: '2px 6px', fontSize: 8, lineHeight: '12px', fontWeight: 900 }}>NOVO</b> : ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
                 </button> })}
               </div> : null}
             </div>
