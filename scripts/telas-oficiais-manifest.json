@@ -5,7 +5,7 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "bff8db0c36cd5087ba9150cc60ce7664b0d1494a",
+      "sha": "5c201089642126f576fa202ddf6c28d832306a3c",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
       "aprovadaEm": "2026-11-03",
