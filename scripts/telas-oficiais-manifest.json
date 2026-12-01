@@ -1786,6 +1786,14 @@
       "revisao": "REV-WMS-MAPA-ENDERECOS-20261201-01",
       "aprovadaEm": "2026-12-01",
       "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-12-01 — mapa WMS inicial integrado; ações transacionais bloqueadas até contrato confirmado"
+    },
+    {
+      "path": "src/pages/ControleMoagemReaproveitamento.tsx",
+      "sha": "c73bd1d5100fd15fc21dbc917719b019b29ac074",
+      "autor": "FernandoSch",
+      "revisao": "REV-MOAGEM-REAPROVEITAMENTO-IT-AC-001-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO EM 2026-12-01; interface e leitura real implementadas; efetivação operacional pendente do contrato RPC transacional"
     }
   ]
 }
