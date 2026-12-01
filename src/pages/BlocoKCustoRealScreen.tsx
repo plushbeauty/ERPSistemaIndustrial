@@ -34,7 +34,8 @@ export default function BlocoKCustoRealScreen(){
  const [selected,setSelected]=useState('')
  const [loading,setLoading]=useState(false)
  const [error,setError]=useState('')
- const [help,setHelp]=useState(false)\n const [validationMessage,setValidationMessage]=useState('')
+ const [help,setHelp]=useState(false)
+ const [validationMessage,setValidationMessage]=useState('')
 
  const load=useCallback(async()=>{
   setLoading(true);setError('')
@@ -113,7 +114,10 @@ export default function BlocoKCustoRealScreen(){
   if(!empresa){setValidationMessage('Empresa ativa não identificada.');return}
   if(!incomplete){setValidationMessage('Não há lacunas nos dados de custo, produção e consumo disponíveis para esta competência. K250/K255 continuam pendentes de origem de industrialização de terceiros.');return}
   const details=[]
-  details.push('K200 sem snapshot histórico de estoque para a competência')\n  details.push('K250/K255 sem origem de industrialização de terceiros')\n  details.push('Crédito de moagem interna sem lançamento de custo vinculado à OP')\n  if(linhas.some(l=>l.padrao===null))details.push('OP sem custo padrão BOM completo')
+  details.push('K200 sem snapshot histórico de estoque para a competência')
+  details.push('K250/K255 sem origem de industrialização de terceiros')
+  details.push('Crédito de moagem interna sem lançamento de custo vinculado à OP')
+  if(linhas.some(l=>l.padrao===null))details.push('OP sem custo padrão BOM completo')
   if(linhas.some(l=>l.apontamentos.length===0))details.push('OP sem apontamento K230')
   if(linhas.some(l=>l.movimentos.length===0))details.push('OP sem movimento de consumo K235')
   try{
@@ -124,8 +128,11 @@ export default function BlocoKCustoRealScreen(){
  }
  const exportTxt=()=>{
   const lines:string[]=[]
-  const [year,month]=competencia.split('-')\n  const dt='01'+month+year
-  lines.push(['K001','0'].join('|'))\n  lines.push(['K100',dt].join('|'))\n  for(const item of estoque)lines.push(['K200',dt,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),'0',''].join('|'))
+  const [year,month]=competencia.split('-')
+  const dt='01'+month+year
+  lines.push(['K001','0'].join('|'))
+  lines.push(['K100',dt].join('|'))
+  // K200 não é exportado: erp_bloco_k_estoque só contém saldo atual, sem snapshot de fim de competência.
   for(const line of linhas){
    const k=[...line.apontamentos].sort((a,b)=>String(a.data_apontamento).localeCompare(String(b.data_apontamento)))
    if(k.length){
@@ -147,7 +154,8 @@ export default function BlocoKCustoRealScreen(){
   <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4"><div><p className="text-[10px] font-bold uppercase tracking-widest text-cyan-700">Fiscal & Controladoria</p><h1 className="text-lg font-extrabold text-[#123B50]">SPED Bloco K & Custo Real de Produção</h1><p className="text-xs text-slate-500">Apuração por competência com dados reais do PCP, estoque e custos.</p></div><button type="button" onClick={()=>setHelp(v=>!v)} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 px-3 text-xs font-bold"><CircleHelp size={14}/> ? Ajuda</button></header>
   {help&&<section className="rounded-lg border border-cyan-200 bg-cyan-50 p-3 text-xs text-slate-700"><strong>Como utilizar:</strong> selecione a competência; confira as OPs e os custos apontados; selecione uma OP para consultar seus lançamentos; valide a cobertura K200/K230/K235 antes de exportar. K250/K255 dependem de registros de industrialização de terceiros e não serão inventados.</section>}
   <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void load()} disabled={loading} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14}/> Apurar mês</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={exportTxt} disabled={!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
-  {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}\n  {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
+  {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
+  {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
   <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
   {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há lacunas para homologação: o cadastro de estoque contém apenas saldo atual, sem snapshot histórico para K200; OPs podem não ter custo BOM/apontamentos/consumos completos; K250/K255 não possuem origem de dados identificada e o crédito de moagem interna não tem lançamento de custo vinculado à OP no schema consultado. A exportação é somente uma prévia técnica e não substitui validação fiscal no PVA.</div>}
   <section className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]"><article className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Confronto por ordem de produção</h2></div><div className="overflow-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">OP</th><th className="p-2">Produto / SKU</th><th className="p-2 text-right">Qtd. OP</th><th className="p-2 text-right">Custo padrão</th><th className="p-2 text-right">Custo real</th><th className="p-2 text-right">Desvio</th></tr></thead><tbody>{linhas.map(l=><tr key={l.op.id} onClick={()=>setSelected(l.op.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-cyan-50 ${selectedLine?.op.id===l.op.id?'bg-cyan-50':''}`}><td className="p-2 font-bold">{l.op.numero_op}</td><td className="p-2">{l.produto?.codigo??'—'} · {l.produto?.nome??'Produto não vinculado'}</td><td className="p-2 text-right tabular-nums">{Number(l.op.quantidade_planejada).toLocaleString('pt-BR')}</td><td className="p-2 text-right tabular-nums">{l.padrao===null?'Sem base':brl(l.padrao)}</td><td className="p-2 text-right tabular-nums">{brl(l.real)}</td><td className="p-2 text-right tabular-nums">{l.desvio===null?'—':l.desvio.toFixed(1)+'%'}</td></tr>)}{!linhas.length&&<tr><td colSpan={6} className="p-8 text-center text-slate-400">{loading?'Consultando dados…':'Nenhuma OP encontrada na competência.'}</td></tr>}</tbody></table></div></article>
