@@ -433,7 +433,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-CHAO-DE-FABRICA-OPERADOR-SESSION-20261125 + REV-SCANNER-MOBILE-QR-20261201 — agenda e paradas restritas à sessão do operador; pareamento QR para leitura de crachá via sessão temporária",
       "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "Apontamento de produção gera lote rastreável e informa código ao operador."
+      "statusAprovacao": "Apontamento gera lote rastreável; leitura QR mobile para identificação do crachá adicionada; build e teste em celular pendentes."
     },
     {
       "path": "src/pages/ComercialSuprimentos.tsx",
@@ -753,7 +753,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
       "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; scanner mobile integrado ao catálogo da empresa; validação de build pendente"
     },
     {
       "path": "src/pages/EstoqueRastreabilidadeLotes.tsx",
@@ -863,9 +863,9 @@
       "path": "src/pages/FinanceiroTitulos.tsx",
       "sha": "ebc5a51dd0c3901155e64e40d85c7b29495ac96b",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 + REV-SCANNER-MOBILE-QR-20261201 — pareamento QR para leitura de boleto e preenchimento da linha digitável; validação de build pendente",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "Padrão de abertura preservado; leitura QR mobile integrada ao boleto; build e validação funcional pendentes"
     },
     {
       "path": "src/pages/Fiscal.tsx",
