@@ -396,12 +396,12 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [x] COM-PED-001 — `PedidosVendaScreen.tsx` criada com carteira real por `empresa_id`, filtros, KPIs, clientes, itens, reservas ativas e identificação de MRP por referência do pedido.
 - [x] COM-PED-002 — `NovoPedido.tsx` passou a pesquisar SKU e `codigo_complemento` em `erp_desenhos_codigos`, preservando o código do cliente no item e no RPC de finalização.
-- [x] COM-PED-003 — Finalização integrada a `erp_mrp_explodir` na mesma transação; pedido, reservas e runs MRP sofrem rollback em caso de falha. Reservas alimentam a fila existente de separação.
+- [x] COM-PED-003 — Finalização integrada a `erp_mrp_explodir` na mesma transação; pedido, reservas e runs MRP sofrem rollback em caso de falha. Reservas ficam visíveis na carteira e no PCP; separação física permanece na rotina existente por OP/lote e não é baixada automaticamente.
 - [x] COM-PED-004 — Sino setorial recebe notificações VENDAS → PCP e VENDAS → ALMOXARIFADO após aprovação. Expedição fiscal permanece dependente de NF-e autorizada.
-- [x] FISC-BK-001 — `BlocoKCustoRealScreen.tsx` criada com leituras reais de OP, BOM, custo médio/último de materiais, custo de máquina, apontamentos, movimentos, refugos, estoque e K200/K230/K235.
-- [ ] FISC-BK-002 — K250/K255 não têm origem de industrialização de terceiros confirmada no schema; exportação é prévia técnica e exige completar esses contratos antes de homologar como SPED fiscal oficial/PVA.
+- [x] FISC-BK-001 — `BlocoKCustoRealScreen.tsx` criada com leituras reais de OP, BOM, custo médio/último de materiais, custo de máquina, apontamentos, movimentos, refugos e estoque; prévia K230/K235. K200 não é exportado porque o cadastro fiscal só contém saldo atual, sem snapshot histórico por competência.
+- [ ] FISC-BK-002 — K200 depende de snapshot histórico; K250/K255 não têm origem de industrialização de terceiros; crédito de moagem não tem lançamento vinculado à OP. Exportação é prévia técnica e exige completar esses contratos antes de homologar como SPED fiscal oficial/PVA.
 - [x] MOB-SCAN-001 — `MobileScannerQRScreen.tsx` criada em `/scanner-mobile/:sessao_id`, com câmera ZXing e envio de código via RPC pública de token de uso único.
 - [x] MOB-SCAN-002 — Componente desktop gera QR e recebe alteração via Supabase Realtime; integrado a títulos financeiros, etiquetas de estoque, identificação do operador e novo pedido.
-- [ ] MOB-SCAN-003 — Testar câmera em Android/iOS reais, HTTPS, expiração, QR reutilizado e latência Realtime em navegador homologado.
+- [ ] COM-PED-005 — Conectar pedido produzido e NF-e autorizada à fila de expedição/romaneio existente; não criar romaneio antes da NF-e autorizada e não liberar saída automaticamente.\n- [ ] MOB-SCAN-003 — Testar câmera em Android/iOS reais, HTTPS, expiração, QR reutilizado e latência Realtime em navegador homologado.
 - [ ] QA-ERP-ALL-001 — TypeScript, lint, build, auditoria de rotas e visual no navegador ainda precisam executar sobre o HEAD desta branch.
 - [ ] DEPLOY-001 — Preview Vercel permanece bloqueado pelo limite diário de deployments reportado anteriormente; aguardar janela de quota para homologar.
