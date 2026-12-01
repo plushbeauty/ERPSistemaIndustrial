@@ -29,7 +29,7 @@ export default function ManifestoAmbientalMTR() {
   const [selected,setSelected] = useState<string[]>([])
   const [mtrBusca,setMtrBusca] = useState('')
   const [statusFiltro,setStatusFiltro] = useState('TODOS')
-  const [codigoResiduo,setCodigoResiduo] = useState('07 02 99')
+  const [codigoResiduo,setCodigoResiduo] = useState('')
   const [classe,setClasse] = useState('Pendente de classificação técnica')
   const [acondicionamento,setAcondicionamento] = useState('Sólido / embalagem a definir')
   const [transportador,setTransportador] = useState('')
@@ -67,8 +67,7 @@ export default function ManifestoAmbientalMTR() {
   const visible=rejected.filter(r=>(!mtrBusca||r.numero_rpnc.toLowerCase().includes(mtrBusca.toLowerCase()))&&(statusFiltro==='TODOS'||String(r.status).toUpperCase()===statusFiltro))
   const selectedRows=rejected.filter(r=>selected.includes(r.id))
   const total=selectedRows.reduce((s,r)=>s+Number(r.quantidade_segregada??r.quantidade_afetada??0),0)
-  const pendentes=0
-  const yearTotal='—'
+     const yearTotal='—'
   const block=()=>{
     setNotice('')
     setError('Operação bloqueada com segurança: o banco conectado não possui tabelas/contratos de MTR, transportadores/destinadores licenciados, CDF ou baixa ambiental. Não foi gerado manifesto nem alterado estoque.')
@@ -83,8 +82,8 @@ export default function ManifestoAmbientalMTR() {
       <button onClick={()=>void load()} className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#D3E3EA] bg-white px-3 text-xs font-bold"><RefreshCw size={14}/> Atualizar</button>
     </header>
     <section className="mb-3 grid grid-cols-1 gap-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]">
-      <input className={input} value={mtrBusca} onChange={e=>setMtrBusca(e.target.value)} placeholder="Nº MTR / RPNC (busca)"/>
-      <select className={input} value={codigoResiduo} onChange={e=>setCodigoResiduo(e.target.value)}><option>07 02 99</option><option>Consultar classificação IBAMA</option></select>
+      <input className={input} value={mtrBusca} onChange={e=>setMtrBusca(e.target.value)} placeholder="Buscar RPNC de origem"/>
+      <input className={input} value={codigoResiduo} onChange={e=>setCodigoResiduo(e.target.value)} placeholder="Código oficial do resíduo (após classificação técnica)"/>
       <select className={input} value={statusFiltro} onChange={e=>setStatusFiltro(e.target.value)}><option value="TODOS">Todos os status</option><option value="ABERTO">Aguardando coleta / MTR</option><option value="COLETADO">Coletado</option><option value="CDF_PENDENTE">CDF pendente</option><option value="CONCLUIDO">Concluído</option></select>
       <button onClick={()=>void load()} className="h-9 rounded-lg border border-[#D3E3EA] bg-white px-3 text-xs font-bold">Puxar saldo</button>
       <button onClick={block} className="h-9 rounded-lg bg-[#E6A34A] px-3 text-xs font-black text-[#123B50]">+ Novo MTR</button>
@@ -93,7 +92,7 @@ export default function ManifestoAmbientalMTR() {
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Saldo rejeitado em AMB-COLETA</div><strong className="mt-2 block text-2xl">—</strong><span className="text-[10px] text-slate-500">Sem saldo ambiental persistido no banco</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Peso selecionado para coleta</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(total)}</strong><span className="text-[10px] text-slate-500">Quantidade informada na RPNC; unidade não confirmada como kg</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Destinado no ano</div><strong className="mt-2 block text-2xl">{yearTotal}</strong><span className="text-[10px] text-slate-500">Histórico de manifestos ainda não disponível</span></article>
-      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Certificados CDF pendentes</div><strong className="mt-2 block text-2xl">{pendentes.toString().padStart(2,'0')}</strong><span className="text-[10px] text-slate-500">Controle CDF ainda não cadastrado</span></article>
+      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Certificados CDF pendentes</div><strong className="mt-2 block text-2xl">—</strong><span className="text-[10px] text-slate-500">Controle CDF ainda não cadastrado</span></article>
     </section>
     {error&&<div role="alert" className="mb-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertTriangle className="mr-2 inline" size={14}/>{error}</div>}
     {notice&&<div role="status" className="mb-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs">{notice}</div>}
