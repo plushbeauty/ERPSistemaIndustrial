@@ -8,6 +8,9 @@ import { ChangeEvent, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, FileUp, PackageCheck, Plus, Printer, RefreshCw, Trash2, XCircle } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 
+// A RPC transacional do XML não existe no Supabase conectado em 2026-12-01.
+const RECEBIMENTO_NFE_RPC_DISPONIVEL = false
+
 type NfeItem = { item_nfe:number; codigo_produto:string; descricao_produto:string; unidade:string; quantidade_total:number; valor_unitario:number; valor_total:number }
 type Lote = { id:string; item_nfe:number; lote_fabricante:string; lote_interno:string; data_validade:string; quantidade:number }
 type Header = { numero_nfe:string; serie:string; chave_acesso:string; data_emissao:string; cnpj_fornecedor:string; valor_total:string; xml_nome_arquivo:string; xml_hash:string }
@@ -148,6 +151,10 @@ export default function RecebimentoMateriais() {
     setSaved('')
   }
   const save = async () => {
+    if (!RECEBIMENTO_NFE_RPC_DISPONIVEL) {
+      setError('Confirmação bloqueada: public.erp_confirmar_recebimento_nfe não existe no Supabase conectado. Nenhum lote ou saldo foi gravado por esta tela.')
+      return
+    }
     if (!ready) return
     if (!validAccessKey(header.chave_acesso)) {
       setError('Informe uma chave de acesso NF-e válida com 44 dígitos verificadores.')
@@ -170,6 +177,7 @@ export default function RecebimentoMateriais() {
       <div><span className="industrial-eyebrow">ALMOXARIFADO • ENTRADA DE MATERIAIS</span><h1>Recebimento de materiais</h1><p>Registre a entrada pela NF-e, manualmente ou pelo XML, e faça a rastreabilidade por lote.</p></div>
       <div className="receipt-actions"><button className="industrial-secondary" type="button" onClick={reset}><RefreshCw size={17}/> Novo</button><button className="industrial-secondary" type="button" onClick={() => window.print()}><Printer size={17}/> Imprimir</button><a className="industrial-secondary" href="/erp-industrial"><ArrowLeft size={17}/> Voltar</a></div>
     </header>
+    <div className="receipt-alert error" role="status"><XCircle size={18}/> Confirmação XML temporariamente bloqueada: a RPC public.erp_confirmar_recebimento_nfe e as tabelas erp_recebimento_* não existem no banco conectado. Para entrada real de lote com certificado e validação de pedido, utilize <a className="font-black underline" href="/pageprincipal/estoque/recebimento-lotes">Recebimento de lotes</a>.</div>
     <section className="industrial-panel">
       <div className="industrial-section-head"><div><h2>1. Documento de entrada</h2><p>Preencha os dados ou importe o XML da NF-e.</p></div><label className="receipt-upload"><FileUp size={17}/> Importar XML<input hidden type="file" accept=".xml,text/xml,application/xml" onChange={loadXml}/></label></div>
       {fileError && <div className="receipt-alert error"><XCircle size={18}/>{fileError}</div>}
@@ -210,7 +218,7 @@ export default function RecebimentoMateriais() {
     </section>
     <section className="receipt-summary">
       <div><strong>Conferência de entrada</strong><span>{items.length} item(ns) • {lotes.length} lote(s)</span>{error && <div className="receipt-alert error">{error}</div>}{saved && <div className="receipt-alert ok">{saved}</div>}</div>
-      <button className="industrial-primary" type="button" disabled={!ready || saving} onClick={() => void save()}><PackageCheck size={18}/>{saving ? 'Confirmando…' : 'Confirmar entrada no estoque'}</button>
+      <button className="industrial-primary" type="button" disabled={!ready || saving || !RECEBIMENTO_NFE_RPC_DISPONIVEL} onClick={() => void save()}><PackageCheck size={18}/>{saving ? 'Confirmando…' : 'Confirmar entrada no estoque'}</button>
     </section>
     <style>{`
       .receipt-actions{display:flex;gap:8px;flex-wrap:wrap}.receipt-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.receipt-wide{grid-column:span 2}.receipt-upload{display:inline-flex;align-items:center;gap:7px;background:#2D8DB8;color:#fff;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}.receipt-items{display:grid;gap:10px}.receipt-item{display:grid;grid-template-columns:42px 1fr 2fr 110px 130px 130px 38px;gap:10px;align-items:end;padding:13px;border:1px solid #d9e6eb;border-radius:12px;background:#f8fcfd}.receipt-item-number{display:grid;place-items:center;height:42px;border-radius:9px;background:#123B50;color:#fff;font-weight:950}.receipt-item label{font-size:12px}.receipt-lot-table{overflow:auto}.receipt-lot-table input{min-width:120px}.receipt-lot-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.receipt-alert{display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:10px;margin-top:12px;font-weight:750}.receipt-alert.error{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239}.receipt-alert.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}.receipt-ok{display:inline-flex;align-items:center;gap:5px;color:#16845B;font-weight:850}.receipt-bad{display:inline-flex;align-items:center;gap:5px;color:#C74646;font-weight:850}.receipt-summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px;background:#123B50;color:#fff;border-radius:16px;margin-top:14px}.receipt-summary>div{display:grid;gap:4px}.receipt-summary span{opacity:.85}@media(max-width:1050px){.receipt-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.receipt-item{grid-template-columns:42px 1fr 1fr 110px 130px 38px}.receipt-item-description{grid-column:span 2}}@media(max-width:700px){.receipt-form-grid{grid-template-columns:1fr}.receipt-wide{grid-column:auto}.receipt-item{grid-template-columns:1fr}.receipt-item-description{grid-column:auto}.receipt-summary{align-items:stretch;flex-direction:column}}@media print{.receipt-actions,.v7-topbar{display:none!important}.receipt-summary{color:#111;background:#fff;border:1px solid #999}}`
