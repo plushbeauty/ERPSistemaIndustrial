@@ -125,8 +125,8 @@ export default function ControleMoagemReaproveitamento() {
       <label className="grid gap-1 text-[10px] font-bold uppercase text-slate-500">Origem do material
         <select className={input} value={origemFiltro} onChange={e=>setOrigemFiltro(e.target.value)}><option value="TODAS">Todas as origens</option><option value="RPNC">RPNC</option><option value="CANAL">Canal</option><option value="BORRA">Borra plástica</option><option value="BORRACHA">Borracha vulcanizada</option></select>
       </label>
-      <button onClick={()=>setNotice('Fila atualizada com registros reais de RPNC. Canais e borras ainda não possuem fonte de dados confirmada no banco.')} className="h-9 rounded-lg bg-[#123B50] px-4 text-xs font-bold text-white">Puxar fila</button>
-      <button onClick={()=>setNotice('Novo lote moído: cadastro liberado somente após a migration e RPC de moagem serem aplicadas e validadas no Supabase.')} className="h-9 rounded-lg border border-[#E6A34A] bg-[#FFF7E8] px-4 text-xs font-bold text-[#9A5B00]">+ Novo lote</button>
+      <button onClick={()=>void load()} className="h-9 rounded-lg bg-[#123B50] px-4 text-xs font-bold text-white">Puxar fila</button>
+      <button onClick={()=>{setSelected([]);setPesoLiquido('');setEquipamento('');setEndereco('');setOperador('');setNotice('Novo apontamento iniciado. Selecione e classifique as fontes reais antes de qualquer confirmação.')}} className="h-9 rounded-lg border border-[#E6A34A] bg-[#FFF7E8] px-4 text-xs font-bold text-[#9A5B00]">+ Novo lote</button>
     </section>
 
     <section className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
