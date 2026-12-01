@@ -176,6 +176,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro/fluxo-caixa',
   '/pageprincipal/financeiro/centros-custos',
   '/pageprincipal/qualidade/moagem-reaproveitamento',
+  '/pageprincipal/qualidade/mtr-coleta-borracha',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
