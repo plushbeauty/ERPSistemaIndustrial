@@ -44,7 +44,7 @@ type Rpnc = {
 }
 type Usuario = { id: string; nome: string }
 type AcaoCAPA = { id: string; rpnc_id: string; tipo: string; descricao: string; causa_raiz: string | null; responsavel_id: string; prazo: string; status: string; evidencia: string | null; resultado_eficacia: string | null; responsavel: { nome: string } | null }
-type DocumentoIT = { id: string; codigo: string; titulo: string; area: string | null; setor: string | null; tipo: string | null; revisao: number | null; status: string | null; validade_ate: string | null }
+type DocumentoIT = { id: string; codigo: string; titulo: string; area: string | null; setor: string | null; tipo: string | null; revisao: number | null; revisao_atual_id: string | null; status: string | null; validade_ate: string | null }
 type DistribuicaoIT = { id: string; documento_id: string; revisao_id: string; setor_id: string }
 type LeituraIT = { id: string; documento_id: string; revisao_id: string; usuario_id: string; lido_em: string | null }
 
@@ -128,13 +128,13 @@ export default function QualityAuditsList() {
         supabase.from('erp_sgq_auditorias').select(SELECT_AUDITORIA).eq('empresa_id', tenantId)
           .order('data_inicio', { ascending: false }).limit(300),
         supabase.from('erp_rpnc').select(SELECT_RPNC).eq('empresa_id', tenantId)
-          .not('sgq_origem', 'is', null).not('sgq_auditoria_id', 'is', null)
-          .order('criado_em', { ascending: false }).limit(500),
+          .not('sgq_origem', 'is', null)
+          .order('criado_em', { ascending: false }).limit(1000),
         consultarRpnc(tenantId, ''),
         supabase.from('erp_usuarios').select('id,nome').eq('empresa_id', tenantId)
           .eq('ativo', true).is('deleted_at', null).order('nome'),
         supabase.from('erp_sgq_capa_acoes').select('id,rpnc_id,tipo,descricao,causa_raiz,responsavel_id,prazo,status,evidencia,resultado_eficacia,responsavel:erp_usuarios(nome)').eq('empresa_id', tenantId).order('prazo').limit(1000),
-        supabase.from('erp_documentos_qualidade').select('id,codigo,titulo,area,setor,tipo,revisao,status,validade_ate').eq('empresa_id', tenantId).order('codigo').limit(2000),
+        supabase.from('erp_documentos_qualidade').select('id,codigo,titulo,area,setor,tipo,revisao,revisao_atual_id,status,validade_ate').eq('empresa_id', tenantId).order('codigo').limit(2000),
         supabase.from('erp_documentos_qualidade_distribuicoes').select('id,documento_id,revisao_id,setor_id').eq('empresa_id', tenantId).limit(5000),
         supabase.from('erp_documentos_qualidade_leituras').select('id,documento_id,revisao_id,usuario_id,lido_em').eq('empresa_id', tenantId).limit(10000),
       ])
@@ -185,9 +185,9 @@ export default function QualityAuditsList() {
   const hoje = new Date().toISOString().slice(0, 10)
   const auditoriasAno = auditorias.filter((a) => a.data_inicio?.slice(0, 4) === String(new Date().getFullYear())).length
   const ncAbertas = constatacoes.filter((c) => !['encerrada', 'Encerrada', 'cancelada', 'Cancelada'].includes(c.status)).length
-  const acoesComPrazo = acoesCAPA.filter((a) => Boolean(a.prazo))
-  const acoesNoPrazo = acoesComPrazo.filter((a) => a.prazo >= hoje && !['Concluida', 'Concluída', 'Verificada', 'Aprovada'].includes(a.status))
-  const percentualNoPrazo = acoesComPrazo.length ? Math.round((acoesComPrazo.filter((a) => a.prazo >= hoje).length / acoesComPrazo.length) * 100) : null
+  const acoesAtivas = acoesCAPA.filter((a) => !['Concluida', 'Concluída', 'Verificada', 'Aprovada'].includes(a.status))
+  const acoesNoPrazo = acoesAtivas.filter((a) => a.prazo >= hoje)
+  const percentualNoPrazo = acoesAtivas.length ? Math.round((acoesNoPrazo.length / acoesAtivas.length) * 100) : null
   const eficaciaPendente = acoesCAPA.filter((a) => a.status === 'Aguardando aprovacao' || a.status === 'Aguardando aprovação').length
   const auditoriasFiltradas = auditorias.filter((a) => {
     const termo = buscaAuditoria.trim().toLowerCase()
@@ -195,8 +195,8 @@ export default function QualityAuditsList() {
     return texto && (filtroStatus === 'Todos' || a.status === filtroStatus)
   })
   const situacaoDocumento = (doc: DocumentoIT) => {
-    const dist = distribuicoesIT.filter((d) => d.documento_id === doc.id)
-    const reads = leiturasIT.filter((l) => l.documento_id === doc.id && l.lido_em)
+    const dist = distribuicoesIT.filter((d) => d.documento_id === doc.id && d.revisao_id === doc.revisao_atual_id)
+    const reads = leiturasIT.filter((l) => l.documento_id === doc.id && l.revisao_id === doc.revisao_atual_id && l.lido_em)
     return { distribuicoes: dist.length, leituras: reads.length, vencido: Boolean(doc.validade_ate && doc.validade_ate < hoje) }
   }
 
@@ -326,7 +326,7 @@ export default function QualityAuditsList() {
           <p className="text-[11px] text-slate-500">Auditorias, instruções de trabalho vigentes, constatações, ações corretivas e eficácia — dados reais da empresa.</p>
         </div>
         <button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => void load()} disabled={loading || saving}><RefreshCw size={13} /> Puxar auditorias</button>
-        <button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => window.print()} disabled={loading}><ClipboardCheck size={13} /> Relatório / PDF</button>
+        <button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => window.print()} disabled={loading}><ClipboardCheck size={13} /> Imprimir / salvar PDF</button>
         <button type="button" className="erp-btn-primary !min-h-9 !rounded-lg" onClick={() => setAbrirFormulario((v) => !v)} disabled={saving}><Plus size={14} /> {abrirFormulario ? 'Fechar cadastro' : 'Nova auditoria'}</button>
       </header>
 
@@ -334,10 +334,10 @@ export default function QualityAuditsList() {
       {notice && <div role="status" className="flex gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 size={15} className="mt-0.5 shrink-0" /><span>{notice}</span></div>}
 
       <section className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm lg:grid-cols-[minmax(180px,1fr)_minmax(190px,1fr)_auto_auto]">
-        <label className="qrf-field">Nº Auditoria / RNC sistêmica
+        <label className="qrf-field">Processo / setor / Nº Auditoria
           <input className="erp-input !h-9 !rounded-lg" value={buscaAuditoria} onChange={(e) => setBuscaAuditoria(e.target.value)} placeholder="Código, processo ou auditor" />
         </label>
-        <label className="qrf-field">Status do plano de ação
+        <label className="qrf-field">Status da auditoria
           <select className="erp-input !h-9 !rounded-lg" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)}>
             <option value="Todos">Todos os status</option>
             {ESTADOS.map((estado) => <option key={estado} value={estado}>{estado}</option>)}
@@ -351,7 +351,7 @@ export default function QualityAuditsList() {
         {[
           { label: 'AUDITORIAS REALIZADAS (ANO)', value: String(auditoriasAno).padStart(2, '0'), detail: new Date().getFullYear() + ' · registros reais' },
           { label: 'NÃO CONFORMIDADES ABERTAS', value: String(ncAbertas).padStart(2, '0'), detail: 'RPNCs sistêmicas vinculadas' },
-          { label: 'PLANOS DE AÇÃO NO PRAZO', value: percentualNoPrazo === null ? '—' : percentualNoPrazo + '%', detail: acoesNoPrazo.length + '/' + acoesComPrazo.length + ' ações com prazo vigente' },
+          { label: 'PLANOS DE AÇÃO NO PRAZO', value: percentualNoPrazo === null ? '—' : percentualNoPrazo + '%', detail: acoesNoPrazo.length + '/' + acoesAtivas.length + ' ações ativas no prazo' },
           { label: 'VERIFICAÇÃO DE EFICÁCIA', value: String(eficaciaPendente).padStart(2, '0'), detail: 'Aguardando aprovação / verificação' },
         ].map((kpi) => <article key={kpi.label} className="min-h-[92px] rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
           <p className="text-[10px] font-extrabold tracking-wide text-slate-500">{kpi.label}</p>
