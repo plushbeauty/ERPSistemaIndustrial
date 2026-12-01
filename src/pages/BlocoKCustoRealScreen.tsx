@@ -119,7 +119,7 @@ export default function BlocoKCustoRealScreen(){
  const exportTxt=()=>{
   const lines:string[]=[]
   const [year,month]=competencia.split('-')\n  const dt='01'+month+year
-  lines.push('K001|0|')\n  lines.push('K100|'+dt+'|')\n  for(const item of estoque)lines.push(['K200',dt,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),'0',''].join('|'))
+  lines.push(['K001','0'].join('|'))\n  lines.push(['K100',dt].join('|'))\n  for(const item of estoque)lines.push(['K200',dt,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),'0',''].join('|'))
   for(const line of linhas){
    const k=[...line.apontamentos].sort((a,b)=>String(a.data_apontamento).localeCompare(String(b.data_apontamento)))
    if(k.length){
