@@ -111,20 +111,20 @@ alter table public.erp_qms_treinamento_presencas enable row level security;
 drop policy if exists erp_qms_ciencia_gestao on public.erp_qms_ciencia_documentos;
 create policy erp_qms_ciencia_gestao on public.erp_qms_ciencia_documentos
   for all to authenticated
-  using (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')))
-  with check (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')));
+  using (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)))
+  with check (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)));
 
 drop policy if exists erp_qms_treinamentos_gestao on public.erp_qms_treinamentos;
 create policy erp_qms_treinamentos_gestao on public.erp_qms_treinamentos
   for all to authenticated
-  using (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')))
-  with check (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')));
+  using (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)))
+  with check (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)));
 
 drop policy if exists erp_qms_treinamento_presencas_gestao on public.erp_qms_treinamento_presencas;
 create policy erp_qms_treinamento_presencas_gestao on public.erp_qms_treinamento_presencas
   for all to authenticated
-  using (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')))
-  with check (empresa_id=public.erp_current_empresa_id() and (public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar')));
+  using (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)))
+  with check (empresa_id=public.erp_current_empresa_id() and ((public.erp_is_master() or public.erp_has_permission('qualidade_documentos.liberar') or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)) or exists (select 1 from public.erp_usuarios u where u.auth_user_id=auth.uid() and u.empresa_id=erp_qms_ciencia_documentos.empresa_id and u.ativo=true and u.nivel_admin<=1)));
 
 grant select,insert,update,delete on public.erp_qms_ciencia_documentos to authenticated;
 grant select,insert,update,delete on public.erp_qms_treinamentos to authenticated;
@@ -295,7 +295,7 @@ as $$
 declare v_empresa uuid:=public.erp_current_empresa_id();v_actor uuid;v_nivel integer;
 begin
   if v_empresa is null or auth.uid() is null then raise exception 'Sessão autenticada obrigatória'; end if;
-  if p_pin !~ '^[0-9]{6,8}$' then raise exception 'O PIN deve conter de 6 a 8 dígitos'; end if;
+  if coalesce(p_pin,'') !~ '^[0-9]{6,8} then raise exception 'O PIN deve conter de 6 a 8 dígitos'; end if;
   select u.id into v_actor from public.erp_usuarios u
   where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
   select u.nivel_admin into v_nivel from public.erp_usuarios u
@@ -330,6 +330,149 @@ declare
 begin
   if v_empresa is null or auth.uid() is null then raise exception 'Sessão autenticada obrigatória no terminal'; end if;
   if length(trim(coalesce(p_cracha,'')))=0 or p_pin !~ '^[0-9]{6,8}$' then
+    return jsonb_build_object('ok',false,'mensagem','Crachá ou PIN inválido.');
+  end if;
+  select f.* into v_funcionario
+  from public.erp_funcionarios f
+  where f.empresa_id=v_empresa and f.numero_cracha_rfid=trim(p_cracha)
+    and coalesce(f.status_colaborador,f.status,'ATIVO') not in ('INATIVO','DESLIGADO','DEMITIDO')
+  limit 1 for update;
+  if not found or v_funcionario.qms_ciencia_pin_hash is null then
+    return jsonb_build_object('ok',false,'mensagem','Crachá ou PIN inválido.');
+  end if;
+  if v_funcionario.qms_ciencia_pin_bloqueado_ate is not null and v_funcionario.qms_ciencia_pin_bloqueado_ate>v_now then
+    return jsonb_build_object('ok',false,'mensagem','Acesso temporariamente bloqueado. Procure a Qualidade.');
+  end if;
+  if extensions.crypt(p_pin,v_funcionario.qms_ciencia_pin_hash)<>v_funcionario.qms_ciencia_pin_hash then
+    v_falhas:=coalesce(v_funcionario.qms_ciencia_pin_falhas,0)+1;
+    update public.erp_funcionarios
+    set qms_ciencia_pin_falhas=v_falhas,
+        qms_ciencia_pin_bloqueado_ate=case when v_falhas>=5 then v_now+interval '15 minutes' else null end
+    where id=v_funcionario.id and empresa_id=v_empresa;
+    return jsonb_build_object('ok',false,'mensagem',case when v_falhas>=5 then 'PIN bloqueado por 15 minutos. Procure a Qualidade.' else 'Crachá ou PIN inválido.' end);
+  end if;
+  select c.* into v_ciencia from public.erp_qms_ciencia_documentos c
+  where c.id=p_ciencia_id and c.empresa_id=v_empresa and c.funcionario_id=v_funcionario.id
+    and c.status in ('PENDENTE','ATRASADA')
+  for update;
+  if not found then return jsonb_build_object('ok',false,'mensagem','Ciência não encontrada ou já confirmada.'); end if;
+  update public.erp_funcionarios set qms_ciencia_pin_falhas=0,qms_ciencia_pin_bloqueado_ate=null
+  where id=v_funcionario.id and empresa_id=v_empresa;
+  select u.id into v_actor from public.erp_usuarios u
+  where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  update public.erp_qms_ciencia_documentos
+  set status='LIDA',lida_em=v_now,modalidade='TERMINAL',confirmada_por=v_actor,updated_at=v_now
+  where id=p_ciencia_id and empresa_id=v_empresa;
+  insert into public.erp_qms_auditoria(empresa_id,entidade,entidade_id,evento,ator_id,depois)
+  values(v_empresa,'ciencia_documento',p_ciencia_id,'CIENCIA_CONFIRMADA_TERMINAL',v_actor,
+    jsonb_build_object('funcionario_id',v_funcionario.id,'metodo','CRACHA_PIN'));
+  return jsonb_build_object('ok',true,'confirmada_em',v_now);
+end;
+$$;
+
+revoke all on function public.erp_qms_listar_setores() from public,anon;
+revoke all on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) from public,anon;
+revoke all on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) from public,anon;
+revoke all on function public.erp_qms_confirmar_ciencia_usuario(uuid) from public,anon;
+revoke all on function public.erp_qms_definir_pin_cracha(uuid,text) from public,anon;
+revoke all on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) from public,anon;
+grant execute on function public.erp_qms_listar_setores() to authenticated;
+grant execute on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) to authenticated;
+grant execute on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) to authenticated;
+grant execute on function public.erp_qms_confirmar_ciencia_usuario(uuid) to authenticated;
+grant execute on function public.erp_qms_definir_pin_cracha(uuid,text) to authenticated;
+grant execute on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) to authenticated;
+
+commit;
+ then raise exception 'O PIN deve conter de 6 a 8 dígitos'; end if;
+  select u.id into v_actor from public.erp_usuarios u
+  where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
+    raise exception 'Sem permissão para provisionar PIN de ciência';
+  end if;
+  update public.erp_funcionarios
+  set qms_ciencia_pin_hash=extensions.crypt(p_pin,extensions.gen_salt('bf')),
+      qms_ciencia_pin_falhas=0,qms_ciencia_pin_bloqueado_ate=null,updated_at=now(),atualizado_em=now()
+  where id=p_funcionario_id and empresa_id=v_empresa;
+  if not found then raise exception 'Funcionário não encontrado nesta empresa'; end if;
+  insert into public.erp_qms_auditoria(empresa_id,entidade,entidade_id,evento,ator_id,depois)
+  values(v_empresa,'funcionario',p_funcionario_id,'PIN_CIENCIA_PROVISIONADO',v_actor,jsonb_build_object('metodo','HASH_BCRYPT'));
+  return jsonb_build_object('ok',true);
+end;
+$$;
+
+create or replace function public.erp_qms_confirmar_ciencia_cracha(p_ciencia_id uuid,p_cracha text,p_pin text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_empresa uuid:=public.erp_current_empresa_id();
+  v_funcionario public.erp_funcionarios%rowtype;
+  v_ciencia public.erp_qms_ciencia_documentos%rowtype;
+  v_actor uuid;
+  v_now timestamptz:=now();
+  v_falhas integer;
+begin
+  if v_empresa is null or auth.uid() is null then raise exception 'Sessão autenticada obrigatória no terminal'; end if;
+  if length(trim(coalesce(p_cracha,'')))=0 or coalesce(p_pin,'') !~ '^[0-9]{6,8} then
+    return jsonb_build_object('ok',false,'mensagem','Crachá ou PIN inválido.');
+  end if;
+  select f.* into v_funcionario
+  from public.erp_funcionarios f
+  where f.empresa_id=v_empresa and f.numero_cracha_rfid=trim(p_cracha)
+  limit 1 for update;
+  if not found or v_funcionario.qms_ciencia_pin_hash is null then
+    return jsonb_build_object('ok',false,'mensagem','Crachá ou PIN inválido.');
+  end if;
+  if v_funcionario.qms_ciencia_pin_bloqueado_ate is not null and v_funcionario.qms_ciencia_pin_bloqueado_ate>v_now then
+    return jsonb_build_object('ok',false,'mensagem','Acesso temporariamente bloqueado. Procure a Qualidade.');
+  end if;
+  if extensions.crypt(p_pin,v_funcionario.qms_ciencia_pin_hash)<>v_funcionario.qms_ciencia_pin_hash then
+    v_falhas:=coalesce(v_funcionario.qms_ciencia_pin_falhas,0)+1;
+    update public.erp_funcionarios
+    set qms_ciencia_pin_falhas=v_falhas,
+        qms_ciencia_pin_bloqueado_ate=case when v_falhas>=5 then v_now+interval '15 minutes' else null end
+    where id=v_funcionario.id and empresa_id=v_empresa;
+    return jsonb_build_object('ok',false,'mensagem',case when v_falhas>=5 then 'PIN bloqueado por 15 minutos. Procure a Qualidade.' else 'Crachá ou PIN inválido.' end);
+  end if;
+  select c.* into v_ciencia from public.erp_qms_ciencia_documentos c
+  where c.id=p_ciencia_id and c.empresa_id=v_empresa and c.funcionario_id=v_funcionario.id
+    and c.status in ('PENDENTE','ATRASADA')
+  for update;
+  if not found then return jsonb_build_object('ok',false,'mensagem','Ciência não encontrada ou já confirmada.'); end if;
+  update public.erp_funcionarios set qms_ciencia_pin_falhas=0,qms_ciencia_pin_bloqueado_ate=null
+  where id=v_funcionario.id and empresa_id=v_empresa;
+  select u.id into v_actor from public.erp_usuarios u
+  where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  update public.erp_qms_ciencia_documentos
+  set status='LIDA',lida_em=v_now,modalidade='TERMINAL',confirmada_por=v_actor,updated_at=v_now
+  where id=p_ciencia_id and empresa_id=v_empresa;
+  insert into public.erp_qms_auditoria(empresa_id,entidade,entidade_id,evento,ator_id,depois)
+  values(v_empresa,'ciencia_documento',p_ciencia_id,'CIENCIA_CONFIRMADA_TERMINAL',v_actor,
+    jsonb_build_object('funcionario_id',v_funcionario.id,'metodo','CRACHA_PIN'));
+  return jsonb_build_object('ok',true,'confirmada_em',v_now);
+end;
+$$;
+
+revoke all on function public.erp_qms_listar_setores() from public,anon;
+revoke all on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) from public,anon;
+revoke all on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) from public,anon;
+revoke all on function public.erp_qms_confirmar_ciencia_usuario(uuid) from public,anon;
+revoke all on function public.erp_qms_definir_pin_cracha(uuid,text) from public,anon;
+revoke all on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) from public,anon;
+grant execute on function public.erp_qms_listar_setores() to authenticated;
+grant execute on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) to authenticated;
+grant execute on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) to authenticated;
+grant execute on function public.erp_qms_confirmar_ciencia_usuario(uuid) to authenticated;
+grant execute on function public.erp_qms_definir_pin_cracha(uuid,text) to authenticated;
+grant execute on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) to authenticated;
+
+commit;
+ then
     return jsonb_build_object('ok',false,'mensagem','Crachá ou PIN inválido.');
   end if;
   select f.* into v_funcionario
