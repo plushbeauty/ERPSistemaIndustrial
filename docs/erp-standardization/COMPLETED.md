@@ -22,3 +22,9 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Artefato: `erp-ui-standardization-audit` (ID `13865828141`), gerado em 2026-11-11 15:01 UTC e inspecionado.
 - Métricas: 244 arquivos analisados; 334 declarações de rota; 3 arquivos importam tokens compartilhados; 94 apresentam estilos locais; 208 possuem controles sem altura estática detectada.
 - Limites: a análise é estática por regex; não comprova altura renderizada, responsividade, alinhamento, comportamento de negócio ou correspondência rota-componente. Essas verificações permanecem no backlog.
+
+
+## WMS — Mapa visual de prateleiras e endereços (2026-12-01)
+- Criada e roteada a tela `EstoqueMapaEnderecos`, com acesso no menu Estoque e hash incluído no contrato de telas oficiais e manifesto.
+- Implementada leitura tenant-scoped das posições, saldos, lotes, produtos e RNCs; filtros por setor/busca, KPIs e painel de detalhes.
+- Não declarar o fluxo WMS completo: reservas de pedido, C.C.P.P., FRT-GQ-004 e mutações transacionais continuam bloqueadas até confirmação do contrato de banco/RPC.
