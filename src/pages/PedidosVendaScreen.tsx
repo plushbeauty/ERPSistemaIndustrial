@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-01
+ * @REVISAO: REV-CARTEIRA-PEDIDOS-VENDA-20261201-01
+ * @STATUS_APROVACAO: TELA EXISTENTE AUTORIZADA PARA PERMANECER NO ROTEADOR; validação visual e funcional pendente.
+ */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FilePlus2, RefreshCw, Search, CircleHelp, Factory, PackageCheck, CalendarClock } from 'lucide-react'
