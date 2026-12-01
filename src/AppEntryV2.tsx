@@ -222,6 +222,7 @@ const HelpEstoqueRecebimento = lazyPage(() => import('./pages/estoque/HelpEstoqu
 const EstoqueCurvaABC = lazyPage(() => import('./pages/EstoqueCurvaABC'), 'EstoqueCurvaABC')
 const EstoqueRastreabilidadeLotes = lazyPage(() => import('./pages/EstoqueRastreabilidadeLotes'), 'EstoqueRastreabilidadeLotes')
 const EstoqueMapaEnderecos = lazyPage(() => import('./pages/EstoqueMapaEnderecos'), 'EstoqueMapaEnderecos')
+const ControleMoagemReaproveitamento = lazyPage(() => import('./pages/ControleMoagemReaproveitamento'), 'ControleMoagemReaproveitamento')
 const AlmoxarifadoSaidaMaterial = lazyPage(() => import('./pages/AlmoxarifadoSaidaMaterial'), 'AlmoxarifadoSaidaMaterial')
 const HelpBackups = lazyPage(() => import('./pages/configuracoes/HelpBackups'), 'HelpBackups')
 const MoldesFerramentaria = lazyPage(() => import('./pages/MoldesFerramentaria'), 'MoldesFerramentaria')
@@ -491,6 +492,7 @@ export default function AppEntryV2() {
               <Route path="qualidade/assinatura-it" element={<QualityPlanGate><QualidadeAssinaturaIT /></QualityPlanGate>} />
               <Route path="qualidade/genealogia-lote" element={<QualityPlanGate><QualidadeGenealogiaLote /></QualityPlanGate>} />
               <Route path="qualidade/controle-desenhos" element={<QualityPlanGate><QualidadeControleDesenhos /></QualityPlanGate>} />
+              <Route path="qualidade/moagem-reaproveitamento" element={<QualityPlanGate><ControleMoagemReaproveitamento /></QualityPlanGate>} />
               <Route path="qualidade/quarentena" element={<QualityPlanGate><QualidadeQuarentena /></QualityPlanGate>} />
               <Route path="estoque" element={<Navigate to="/pageprincipal/estoque/saldos" replace />} />
               <Route path="almoxarifado" element={<Navigate to="/pageprincipal/almoxarifado/inventario-mestre" replace />} />
