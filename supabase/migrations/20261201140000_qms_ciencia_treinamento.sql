@@ -461,7 +461,7 @@ begin
     set status='LIDA',lida_em=coalesce(c.lida_em,now()),modalidade='TREINAMENTO',
         confirmada_por=v_ator,updated_at=now()
   from public.erp_qms_treinamento_presencas p
-  where p.empresa_id=v_empresa and p.treinamento_id=p_treinamento_id and p.presente=true
+  where p.empresa_id=v_empresa and p.treinamento_id=$1 and p.presente=true
     and c.empresa_id=v_empresa and c.revisao_id=v_revisao and c.funcionario_id=p.funcionario_id
     and c.status in ('PENDENTE','ATRASADA');
   get diagnostics v_count = row_count;
