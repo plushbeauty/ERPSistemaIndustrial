@@ -69,7 +69,7 @@
     },
     {
       "path": "src/features/comissoes/PerfilVendedor.tsx",
-      "sha": "12864643e0ab73a1f5734e3e34822a65f9050202",
+      "sha": "aee2a14b9801d454e3238670ed1395a16d216186",
       "autor": "FernandoSch",
       "revisao": "REV-COMISSOES-PERFIL-VENDEDOR-WIREFRAME-20261110-01 — formulário 320/320/160/165px, vínculos reais, edição e exclusão por empresa, grade 48px",
       "aprovadaEm": "2026-11-10",
@@ -245,7 +245,7 @@
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
-      "sha": "f6858b0b6de1a243a0a4c70e5ea5bcf099bf8aba",
+      "sha": "e2e5259891134b6c8b5473e083aa27d653453abc",
       "autor": "FernandoSch",
       "revisao": "REV-ACCESS-CONTROL-SEM-MATRICULA-20261105-01 — erp_usuarios nao tem matricula; acesso do setor se identifica por login_nome e e-mail",
       "aprovadaEm": "2026-11-05",
@@ -669,7 +669,7 @@
     },
     {
       "path": "src/pages/DocumentosQualidadeControle.tsx",
-      "sha": "120da60e72c0f385f00c2e4579999e80dc9f1e7c",
+      "sha": "0cd0834fe208630310fb5cee0a1da570b31318e6",
       "autor": "FernandoSch",
       "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08 (\"vc ficou de arrumar a page controle de documentos\"): o cabeçalho branco duplicado saiu e a abertura passa a ser o card navy padrão do shell; contadores e Atualizar ficam na barra de seleção; as três tabelas entram na régua clara global. Consultas, RPCs e as 7 abas não mudaram.",
       "aprovadaEm": "2026-11-02",
@@ -1149,7 +1149,7 @@
     },
     {
       "path": "src/pages/PCPFichasProcesso.tsx",
-      "sha": "a81980579381c38f444f153ddad5c64ad047b2bd",
+      "sha": "4b5d4c5a41615fe23da01c2fa11a2fb8bd6a8b15",
       "autor": "FernandoSch",
       "revisao": "REV-PCP-FICHA-ABAS-CATEGORIA-20261108-01 — ordem do proprietário: \"fichas de processo",
       "aprovadaEm": "2026-11-08",
@@ -1381,7 +1381,7 @@
     },
     {
       "path": "src/pages/QualidadeAuditoriasPlanta.tsx",
-      "sha": "2a4d7b4ebf13dc4fa7f494b0f3d46324856ead59",
+      "sha": "9f60b45e66b5e5ff3516138196aef6fc9592183d",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
@@ -1573,7 +1573,7 @@
     },
     {
       "path": "src/pages/RHSubmodules.tsx",
-      "sha": "c76c4dc5298bdc720b0453f18776abadc85db6a7",
+      "sha": "21e67cd09a3c645c597d879333c76ab8821d4c71",
       "autor": "FernandoSch",
       "revisao": "REV-RH-TURNOS-EPIS-WIREFRAME-20261110-03 — tela de Turnos e Escalas e Controle/Entrega de EPIs, histórico compatível com erp_funcionario_id/funcionario_id, IDs opcionais normalizados e impressão individual protegida.",
       "aprovadaEm": "2026-11-10",
