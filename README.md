@@ -328,3 +328,16 @@ Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado 
 - GitHub Actions `P0 — Full Release Gate` passou no HEAD `ebec300` (run `46724793826`, 34 etapas concluídas). O status Vercel separado permanece em falha por rate limit diário, não por erro de build.
 
 - O inventário completo das 340 declarações de rota está em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`; cada rota está marcada como revisada/laranja ou pendente de auditoria/homologação.
+
+
+## Incremento comercial, fiscal e scanner mobile — 01/12/2026
+
+Implementações versionadas na branch `feat/moagem-reaproveitamento-it-ac-001-20261201`:
+
+- Carteira de Orçamentos & Pedidos de Venda: `/pageprincipal/vendas/carteira`, dados reais filtrados por empresa, reservas ativas e estado do MRP.
+- Entrada comercial: pesquisa SKU e código de cliente por `erp_desenhos_codigos.codigo_complemento`; finalização integrada à explosão MRP e notificações setoriais.
+- Scanner mobile: `/scanner-mobile/:sessao_id`; sessão de 10 minutos, token hash, leitura única, RLS e Supabase Realtime.
+- Pareamento QR adicionado às rotinas de Contas a Pagar/Receber, etiquetas de estoque, Chão de Fábrica e Novo Pedido.
+- Bloco K/Custo Real: tela `/pageprincipal/fiscal/bloco-k-custo-real` com consultas reais de estoque, OP, BOM, custos, apontamentos, consumos e refugos.
+
+**Limites ainda abertos:** K250/K255 sem origem confirmada de industrialização de terceiros; TXT é prévia técnica, não homologação PVA. Testes TypeScript/build, teste de câmera física e homologação Vercel continuam pendentes. Não declarar release READY antes desses gates.
