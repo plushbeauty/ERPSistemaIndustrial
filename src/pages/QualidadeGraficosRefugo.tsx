@@ -104,13 +104,16 @@ export default function QualidadeGraficosRefugo() {
     const good = prod.reduce((sum, row) => sum + numeric(row.quantidade_boa), 0)
     const scrap = prod.reduce((sum, row) => sum + numeric(row.quantidade_refugada), 0)
     const rework = prod.reduce((sum, row) => sum + numeric(row.quantidade_reprocessada), 0)
-    const rpnRows = rpnc.filter(row => inRange(row.criado_em))
+    const hasEquipmentFilter = processId !== 'all' || machineId !== 'all' || moldId !== 'all'
+    const selectedOrderIds = new Set(prod.map(row => row.ordem_producao_id).filter((id): id is string => Boolean(id)))
+    const matchesSelectedOrders = (orderId: string | null) => !hasEquipmentFilter || Boolean(orderId && selectedOrderIds.has(orderId))
+    const rpnRows = rpnc.filter(row => inRange(row.criado_em) && matchesSelectedOrders(row.ordem_producao_id))
     const openRpn = rpnRows.filter(row => (row.status || '').trim().toLocaleLowerCase('pt-BR') !== 'encerrada').length
-    const defectRows = defects.filter(row => inRange(row.created_at))
+    const defectRows = defects.filter(row => inRange(row.created_at) && matchesSelectedOrders(row.ordem_producao_id))
     const defectMap = new Map<string, number>()
     defectRows.forEach(row => defectMap.set(row.defeito || 'Defeito não classificado', (defectMap.get(row.defeito || 'Defeito não classificado') || 0) + numeric(row.quantidade)))
     const defectRanking = [...defectMap.entries()].map(([name, quantity]) => ({ name, quantity, share: defectRows.reduce((sum, row) => sum + numeric(row.quantidade), 0) > 0 ? quantity / defectRows.reduce((sum, row) => sum + numeric(row.quantidade), 0) * 100 : 0 })).sort((a,b) => b.quantity-a.quantity)
-    const dispRows = dispositions.filter(row => inRange(row.created_at))
+    const dispRows = dispositions.filter(row => inRange(row.created_at) && matchesSelectedOrders(row.ordem_producao_id))
     const dispMap = new Map<string, { quantity: number; cost: number }>()
     dispRows.forEach(row => { const key = row.tipo || 'Tipo não informado'; const current = dispMap.get(key) || { quantity: 0, cost: 0 }; current.quantity += numeric(row.quantidade); current.cost += numeric(row.custo); dispMap.set(key, current) })
     const dispSummary = [...dispMap.entries()].map(([type, value]) => ({ type, ...value })).sort((a,b) => b.quantity-a.quantity)
@@ -122,7 +125,7 @@ export default function QualidadeGraficosRefugo() {
     const processMap = new Map(processes.map(row => [row.id, row]))
     const orderMap = new Map(orders.map(row => [row.id, row]))
     const productMap = new Map(products.map(row => [row.id, row]))
-    const ranking = new Map<string, { key: string; machine: string; mold: string; process: string; product: string; total: number; scrap: number; rpnc: number }>()
+    const ranking = new Map<string, { key: string; machine: string; mold: string; process: string; product: string; total: number; scrap: number; rpnc: number; orderIds: Set<string> }>()
     prod.forEach(row => {
       const machine = machineMap.get(row.maquina_id || '')?.codigo || machineMap.get(row.maquina_id || '')?.nome || 'Máquina não informada'
       const mold = moldMap.get(row.ferramenta_id || '')?.codigo || moldMap.get(row.ferramenta_id || '')?.nome || 'Ferramenta não informada'
@@ -130,21 +133,30 @@ export default function QualidadeGraficosRefugo() {
       const order = orderMap.get(row.ordem_producao_id || '')
       const product = productMap.get(order?.produto_id || '')
       const key = [row.maquina_id || 'sem-maquina', row.ferramenta_id || 'sem-ferramenta', row.processo_id || 'sem-processo'].join(':')
-      const current = ranking.get(key) || { key, machine, mold, process, product: product ? `${product.codigo} — ${product.nome}` : 'Produto não identificado', total: 0, scrap: 0, rpnc: 0 }
+      const current = ranking.get(key) || { key, machine, mold, process, product: product ? `${product.codigo} — ${product.nome}` : 'Produto não identificado', total: 0, scrap: 0, rpnc: 0, orderIds: new Set<string>() }
       current.total += numeric(row.quantidade_boa)+numeric(row.quantidade_refugada)+numeric(row.quantidade_reprocessada); current.scrap += numeric(row.quantidade_refugada)
-      current.rpnc = rpnRows.filter(rpn => rpn.ordem_producao_id === row.ordem_producao_id).length
+      if (row.ordem_producao_id) current.orderIds.add(row.ordem_producao_id)
       ranking.set(key,current)
     })
-    const equipmentRanking = [...ranking.values()].sort((a,b)=> (b.total ? b.scrap/b.total : 0) - (a.total ? a.scrap/a.total : 0))
+    const equipmentRanking = [...ranking.values()].map(row => ({
+      ...row,
+      rpnc: rpnRows.filter(rpn => Boolean(rpn.ordem_producao_id && row.orderIds.has(rpn.ordem_producao_id))).length
+    })).sort((a,b)=> (b.total ? b.scrap/b.total : 0) - (a.total ? a.scrap/a.total : 0))
     const maxDefect = Math.max(1,...defectRanking.map(row=>row.quantity))
     const copq = dispRows.reduce((sum,row)=>sum+numeric(row.custo),0)
     const indicator = (terms: string[]) => indicators.find(row => terms.some(term => `${row.codigo} ${row.nome}`.toLocaleLowerCase('pt-BR').includes(term)))
+    const fttIndicator = indicator(['ftt','primeira passagem','índice de qualidade'])
+    const scrapIndicator = indicator(['refugo','perda'])
+    const reworkIndicator = indicator(['retrabalho'])
     return {
       prodTotal, good, scrap, rework, ftt: prodTotal ? good/prodTotal*100 : null, scrapRate: prodTotal ? scrap/prodTotal*100 : null, reworkRate: prodTotal ? rework/prodTotal*100 : null,
       rpnTotal: rpnRows.length, openRpn, defectRanking, maxDefect, trend, dispSummary, copq, equipmentRanking,
-      fttMeta: indicator(['ftt','primeira passagem','índice de qualidade'])?.meta ?? null,
-      scrapMeta: indicator(['refugo','perda'])?.meta ?? null,
-      reworkMeta: indicator(['retrabalho'])?.meta ?? null,
+      fttMeta: fttIndicator?.meta ?? null,
+      fttMetaUnit: fttIndicator?.unidade ?? '',
+      scrapMeta: scrapIndicator?.meta ?? null,
+      scrapMetaUnit: scrapIndicator?.unidade ?? '',
+      reworkMeta: reworkIndicator?.meta ?? null,
+      reworkMetaUnit: reworkIndicator?.unidade ?? '',
       missingProduction: prod.length === 0
     }
   }, [production, defects, rpnc, dispositions, machines, molds, processes, orders, products, indicators, startDate, endDate, processId, machineId, moldId])
@@ -166,10 +178,10 @@ export default function QualidadeGraficosRefugo() {
         <label className="text-[10px] font-bold text-slate-600">Molde / Ferramenta<select value={moldId} onChange={event=>setMoldId(event.target.value)} className={select}><option value="all">Todos os moldes</option>{molds.map(row=><option key={row.id} value={row.id}>{row.codigo} — {row.nome}</option>)}</select></label>
       </section>
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Metric title="Índice de qualidade (FTT)" value={percent(analysis.ftt)} detail={analysis.fttMeta === null ? 'Meta não cadastrada em Indicadores do SGQ' : `Meta cadastrada: ${percent(analysis.fttMeta)}`} icon={Gauge} accent="bg-[#EAF6FA] text-[#176487]"/>
-        <Metric title="Taxa de refugo" value={percent(analysis.scrapRate)} detail={`${integer(analysis.scrap)} peças refugadas · meta: ${analysis.scrapMeta === null ? 'não cadastrada' : percent(analysis.scrapMeta)}`} icon={TrendingDown} accent="bg-rose-50 text-rose-700"/>
+        <Metric title="Índice de qualidade (FTT)" value={percent(analysis.ftt)} detail={analysis.fttMeta === null ? 'Meta não cadastrada em Indicadores do SGQ' : `Meta cadastrada: ${analysis.fttMeta.toLocaleString('pt-BR') + ' ' + analysis.fttMetaUnit}`} icon={Gauge} accent="bg-[#EAF6FA] text-[#176487]"/>
+        <Metric title="Taxa de refugo" value={percent(analysis.scrapRate)} detail={`${integer(analysis.scrap)} peças refugadas · meta: ${analysis.scrapMeta === null ? 'não cadastrada' : analysis.scrapMeta.toLocaleString('pt-BR') + ' ' + analysis.scrapMetaUnit}`} icon={TrendingDown} accent="bg-rose-50 text-rose-700"/>
         <Metric title="R.P.N.C. abertas" value={integer(analysis.openRpn)} detail={`${integer(analysis.rpnTotal)} RPNCs registradas no período`} icon={AlertTriangle} accent="bg-amber-50 text-amber-700"/>
-        <Metric title="Taxa de retrabalho" value={percent(analysis.reworkRate)} detail={`${integer(analysis.rework)} peças reprocessadas · meta: ${analysis.reworkMeta === null ? 'não cadastrada' : percent(analysis.reworkMeta)}`} icon={Recycle} accent="bg-teal-50 text-teal-700"/>
+        <Metric title="Taxa de retrabalho" value={percent(analysis.reworkRate)} detail={`${integer(analysis.rework)} peças reprocessadas · meta: ${analysis.reworkMeta === null ? 'não cadastrada' : analysis.reworkMeta.toLocaleString('pt-BR') + ' ' + analysis.reworkMetaUnit}`} icon={Recycle} accent="bg-teal-50 text-teal-700"/>
       </section>
       {loading ? <p role="status" className="rounded-lg border border-[#D3E3EA] bg-white p-8 text-center text-sm text-slate-500">Consultando os dados reais da empresa…</p> : <>
         {analysis.missingProduction && <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">Não há apontamentos de produção no período e filtros selecionados. Os indicadores percentuais aparecem como “—” até existirem registros válidos.</p>}
