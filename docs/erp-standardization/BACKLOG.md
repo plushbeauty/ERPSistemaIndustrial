@@ -293,3 +293,14 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] MOAG-010 — Criar classificação mestre obrigatória de material por produto (PLASTICO_INJETADO/BORRACHA_VULCANIZADA, polímero e cor). A consulta ao banco encontrou os campos atuais de polímero/cor sem preenchimento nos 576 produtos; não liberar moagem baseada em classificação local.
 - [ ] MOAG-011 — Definir unidade da quantidade segregada da RPNC e persistir pesagem aferida em kg por origem; a tela não converte automaticamente quantidade sem unidade para kg.
+
+## Meio Ambiente — MTR e coleta de borracha rejeitada IT-AC-001 (2026-12-01)
+
+- [ ] MTR-001 — Criar modelo persistente de resíduos segregados com origem RPNC/FRT-GQ-004, elastômero, acondicionamento, peso aferido, área AMB-COLETA e vínculo com lote/empresa.
+- [ ] MTR-002 — Cadastrar transportadores e destinadores, documentos e licenças ambientais com validade, escopo, órgão emissor e verificação de vigência no servidor.
+- [ ] MTR-003 — Implementar emissão/registro de MTR com código IBAMA e classificação NBR 10004 tecnicamente aprovados; não assumir código/classe do wireframe sem validação documental.
+- [ ] MTR-004 — Implementar pesagem de saída e RPC atômica de coleta/baixa, vinculando manifesto, veículos, motorista, RPNCs e ledger sem permitir baixa superior ao saldo.
+- [ ] MTR-005 — Implementar armazenamento do PDF CDF, estado pendente/concluído, assinatura, data e destinador, mantendo trilha de auditoria.
+- [ ] MTR-006 — Implementar etiquetas AMB-COLETA, histórico e relatórios ambientais por elastômero e período.
+- [ ] MTR-007 — Migration aditiva, RLS/grants tenant-scoped, validação de licenças no banco e testes de concorrência, permissão e fluxo ponta a ponta.
+- [ ] MTR-008 — Homologar visual, rotas, menu SGQ, destaque laranja, type-check, lint, lock e Vercel READY.
