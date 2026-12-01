@@ -1421,7 +1421,7 @@
     },
     {
       "path": "src/pages/QualidadeGraficosRefugo.tsx",
-      "sha": "5e3324705d7d11aff28e2781f40befa9c5c7075a",
+      "sha": "ee98d9689bd253940f84ca2f4266e40ef95ebab9",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
       "aprovadaEm": "2026-11-04",
