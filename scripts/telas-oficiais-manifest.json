@@ -1053,7 +1053,7 @@
     },
     {
       "path": "src/pages/NovoPedido.tsx",
-      "sha": "aa84b77015ee70f8932343924c6da5319e28c5b3",
+      "sha": "236a90d81e8f383760a6268bd13fb24072bb01b9",
       "autor": "FernandoSch",
       "revisao": "REV-NOVO-PEDIDO-ALINHAMENTO-20261124-01 + REV-CODIGO-CLIENTE-MRP-MOBILE-20261201 — busca por código da Aba 2 de desenhos, MRP atômico e leitura mobile por QR; validação de build pendente",
       "aprovadaEm": "2026-11-24",
