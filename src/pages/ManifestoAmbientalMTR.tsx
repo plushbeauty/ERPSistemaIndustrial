@@ -78,7 +78,7 @@ export default function ManifestoAmbientalMTR() {
 
   return <main data-synqra-density="30px" className="min-h-full bg-[#F4FBFD] p-3 text-[#123B50] sm:p-4">
     <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <div><div className="text-[10px] font-bold uppercase tracking-wider text-[#2D8DB8]">Qualidade & Meio Ambiente / IT-AC-001 · Item 5.7</div><h1 className="text-lg font-black">Manifesto Ambiental (MTR) & Coleta de Borracha Rejeitada</h1><p className="text-[11px] text-slate-500">Segregação de borracha vulcanizada · AMB-COLETA · rastreabilidade do CDF</p></div>
+      <div><div className="text-[10px] font-bold uppercase tracking-wider text-[#2D8DB8]">Qualidade & Meio Ambiente</div><h1 className="text-lg font-black">Manifesto Ambiental (MTR) & Coleta de Borracha Rejeitada</h1><p className="text-[11px] text-slate-500">Segregação de borracha vulcanizada · AMB-COLETA · rastreabilidade do CDF</p></div>
       <button onClick={()=>void load()} className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#D3E3EA] bg-white px-3 text-xs font-bold"><RefreshCw size={14}/> Atualizar</button>
     </header>
     <section className="mb-3 grid grid-cols-1 gap-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]">
@@ -98,12 +98,12 @@ export default function ManifestoAmbientalMTR() {
     {notice&&<div role="status" className="mb-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs">{notice}</div>}
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-[1.1fr_.9fr]">
       <section className="rounded-xl border border-[#D3E3EA] bg-white p-3">
-        <h2 className="mb-2 text-sm font-black">1. Lotes / caixas de borracha vulcanizada rejeitada (5.7)</h2>
+        <h2 className="mb-2 text-sm font-black">1. Lotes / caixas de borracha vulcanizada rejeitada</h2>
         <div className="overflow-x-auto rounded-lg border border-[#D3E3EA]"><table className="w-full min-w-[680px] text-left text-xs"><thead className="bg-[#EAF4F8] text-[10px] uppercase"><tr><th className="p-2">Sel.</th><th className="p-2">Origem / RPNC</th><th className="p-2">Descrição / elastômero</th><th className="p-2">Disposição</th><th className="p-2 text-right">Quantidade</th></tr></thead><tbody>
         {visible.map(r=><tr key={r.id} className="border-t border-slate-100"><td className="p-2"><input type="checkbox" checked={selected.includes(r.id)} onChange={()=>setSelected(s=>s.includes(r.id)?s.filter(id=>id!==r.id):[...s,r.id])}/></td><td className="p-2 font-bold">{r.numero_rpnc}</td><td className="p-2">{r.descricao_nao_conformidade||'—'}</td><td className="p-2">{r.disposicao_fisica||'—'}</td><td className="p-2 text-right tabular-nums">{fmt(Number(r.quantidade_segregada??r.quantidade_afetada??0))}</td></tr>)}
         {!visible.length&&<tr><td colSpan={5} className="p-6 text-center text-slate-500">{loading?'Consultando RPNCs...':'Nenhuma RPNC com disposição AMB-COLETA encontrada. Nenhum registro fictício foi criado.'}</td></tr>}
         </tbody></table></div>
-        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><div className="flex items-center gap-2 font-black"><ShieldAlert size={15}/> Regra IT-AC-001 (5.7)</div><p className="mt-1">Borracha vulcanizada prensada não pode ser enviada ao moinho. A destinação deve ocorrer por transportador e destinador licenciados, com MTR e CDF vinculados à origem e à pesagem.</p><p className="mt-1 font-bold">Registros atualmente identificados em AMB-COLETA: {rejected.length} · Empresa: {empresaId?empresaId.slice(0,8):'—'}</p></div>
+        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><div className="flex items-center gap-2 font-black"><ShieldAlert size={15}/> Regra de destinação ambiental</div><p className="mt-1">Borracha vulcanizada prensada não pode ser enviada ao moinho. A destinação deve ocorrer por transportador e destinador licenciados, com MTR e CDF vinculados à origem e à pesagem.</p><p className="mt-1 font-bold">Registros atualmente identificados em AMB-COLETA: {rejected.length} · Empresa: {empresaId?empresaId.slice(0,8):'—'}</p></div>
         <div className="mt-3 flex flex-wrap gap-2"><button onClick={block} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#D3E3EA] px-3 text-xs font-bold"><FileText size={14}/> Imprimir etiqueta de rejeitado</button><button onClick={block} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#D3E3EA] px-3 text-xs font-bold"><Paperclip size={14}/> Anexar CDF de retorno</button></div>
       </section>
       <section className="rounded-xl border border-[#D3E3EA] bg-white p-3">
