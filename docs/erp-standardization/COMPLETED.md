@@ -101,3 +101,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - A rota RFQ passou a receber o selo laranja ATUALIZADO no menu global. Hash registrado no manifesto.
 - **Pendente:** migration aditiva/RLS para resposta por item e avaliação IQF, RPC transacional para geração de pedidos, type-check, CI, Vercel READY e inspeção visual/funcional em navegador.
 
+## Verificação técnica — ciclo de 2026-12-01
+
+- `npm run verify:production` passou no sandbox Vercel isolado: TypeScript, lint, contratos, auditorias, imports lazy, lock de telas oficiais, build de produção, output gate e rota gate. O gate verificou 340 rotas e 198 imports lazy.
+- Passaram também `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security`.
+- Contrato do selo laranja expandido e validado para 17 rotas novas/revisadas, com MTR, Auditorias e Indicadores destacados no tablet SGQ.
+- Isso é uma validação técnica de build/gates, não homologação visual. Ainda faltam execução GitHub Actions P0 no HEAD, deploy Vercel do HEAD e inspeção real em navegador.
+
