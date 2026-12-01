@@ -43,6 +43,10 @@ type Rpnc = {
   criado_em: string
 }
 type Usuario = { id: string; nome: string }
+type AcaoCAPA = { id: string; rpnc_id: string; tipo: string; descricao: string; causa_raiz: string | null; responsavel_id: string; prazo: string; status: string; evidencia: string | null; resultado_eficacia: string | null; responsavel: { nome: string } | null }
+type DocumentoIT = { id: string; codigo: string; titulo: string; area: string | null; setor: string | null; tipo: string | null; revisao: number | null; status: string | null; validade_ate: string | null }
+type DistribuicaoIT = { id: string; documento_id: string; revisao_id: string; setor_id: string }
+type LeituraIT = { id: string; documento_id: string; revisao_id: string; usuario_id: string; lido_em: string | null }
 
 const ESTADOS: EstadoAuditoria[] = ['Planejada', 'Em Andamento', 'Concluída']
 const TIPOS: TipoAuditoria[] = ['Interna', 'Externa', 'Fornecedor', 'Processo', 'Produto']
@@ -75,6 +79,14 @@ export default function QualityAuditsList() {
   const [constatacoes, setConstatacoes] = useState<Rpnc[]>([])
   const [disponiveis, setDisponiveis] = useState<Rpnc[]>([])
   const [usuarios, setUsuarios] = useState<Usuario[]>([])
+  const [acoesCAPA, setAcoesCAPA] = useState<AcaoCAPA[]>([])
+  const [documentosIT, setDocumentosIT] = useState<DocumentoIT[]>([])
+  const [distribuicoesIT, setDistribuicoesIT] = useState<DistribuicaoIT[]>([])
+  const [leiturasIT, setLeiturasIT] = useState<LeituraIT[]>([])
+  const [erroAcoes, setErroAcoes] = useState('')
+  const [erroIT, setErroIT] = useState('')
+  const [buscaAuditoria, setBuscaAuditoria] = useState('')
+  const [filtroStatus, setFiltroStatus] = useState('Todos')
 
   const [form, setForm] = useState(formVazio())
   const [abrirFormulario, setAbrirFormulario] = useState(false)
@@ -112,7 +124,7 @@ export default function QualityAuditsList() {
       if (tenant.error) throw tenant.error
       if (!tenant.data) throw new Error('Empresa da sessão não identificada.')
       const tenantId = String(tenant.data)
-      const [auditoriaRes, vinculadaRes, disponivelRes, usuarioRes] = await Promise.all([
+      const [auditoriaRes, vinculadaRes, disponivelRes, usuarioRes, acoesRes, docsRes, distribuicoesRes, leiturasRes] = await Promise.all([
         supabase.from('erp_sgq_auditorias').select(SELECT_AUDITORIA).eq('empresa_id', tenantId)
           .order('data_inicio', { ascending: false }).limit(300),
         supabase.from('erp_rpnc').select(SELECT_RPNC).eq('empresa_id', tenantId)
@@ -121,6 +133,10 @@ export default function QualityAuditsList() {
         consultarRpnc(tenantId, ''),
         supabase.from('erp_usuarios').select('id,nome').eq('empresa_id', tenantId)
           .eq('ativo', true).is('deleted_at', null).order('nome'),
+        supabase.from('erp_sgq_capa_acoes').select('id,rpnc_id,tipo,descricao,causa_raiz,responsavel_id,prazo,status,evidencia,resultado_eficacia,responsavel:erp_usuarios(nome)').eq('empresa_id', tenantId).order('prazo').limit(1000),
+        supabase.from('erp_documentos_qualidade').select('id,codigo,titulo,area,setor,tipo,revisao,status,validade_ate').eq('empresa_id', tenantId).order('codigo').limit(2000),
+        supabase.from('erp_documentos_qualidade_distribuicoes').select('id,documento_id,revisao_id,setor_id').eq('empresa_id', tenantId).limit(5000),
+        supabase.from('erp_documentos_qualidade_leituras').select('id,documento_id,revisao_id,usuario_id,lido_em').eq('empresa_id', tenantId).limit(10000),
       ])
       const falha = auditoriaRes.error ?? vinculadaRes.error ?? disponivelRes.error ?? usuarioRes.error
       if (falha) throw falha
@@ -129,6 +145,12 @@ export default function QualityAuditsList() {
       setConstatacoes((vinculadaRes.data ?? []) as Rpnc[])
       setDisponiveis((disponivelRes.data ?? []) as Rpnc[])
       setUsuarios((usuarioRes.data ?? []) as Usuario[])
+      setAcoesCAPA((acoesRes.data ?? []) as AcaoCAPA[])
+      setDocumentosIT(((docsRes.data ?? []) as DocumentoIT[]).filter((d) => /instru[cç][aã]o de trabalho|^it\b/i.test(String(d.tipo ?? ''))))
+      setDistribuicoesIT((distribuicoesRes.data ?? []) as DistribuicaoIT[])
+      setLeiturasIT((leiturasRes.data ?? []) as LeituraIT[])
+      setErroAcoes(acoesRes.error ? mensagem(acoesRes.error) : '')
+      setErroIT(docsRes.error ? mensagem(docsRes.error) : (distribuicoesRes.error ?? leiturasRes.error) ? mensagem(distribuicoesRes.error ?? leiturasRes.error) : '')
       setSelecionada((atual) => ((auditoriaRes.data ?? []) as Auditoria[]).find((a) => a.id === atual?.id) ?? null)
     } catch (cause) {
       setError(mensagem(cause))
@@ -159,6 +181,24 @@ export default function QualityAuditsList() {
 
   const constatacoesDe = useCallback((auditoriaId: string) =>
     constatacoes.filter((c) => c.sgq_auditoria_id === auditoriaId), [constatacoes])
+
+  const hoje = new Date().toISOString().slice(0, 10)
+  const auditoriasAno = auditorias.filter((a) => a.data_inicio?.slice(0, 4) === String(new Date().getFullYear())).length
+  const ncAbertas = constatacoes.filter((c) => !['encerrada', 'Encerrada', 'cancelada', 'Cancelada'].includes(c.status)).length
+  const acoesComPrazo = acoesCAPA.filter((a) => Boolean(a.prazo))
+  const acoesNoPrazo = acoesComPrazo.filter((a) => a.prazo >= hoje && !['Concluida', 'Concluída', 'Verificada', 'Aprovada'].includes(a.status))
+  const percentualNoPrazo = acoesComPrazo.length ? Math.round((acoesComPrazo.filter((a) => a.prazo >= hoje).length / acoesComPrazo.length) * 100) : null
+  const eficaciaPendente = acoesCAPA.filter((a) => a.status === 'Aguardando aprovacao' || a.status === 'Aguardando aprovação').length
+  const auditoriasFiltradas = auditorias.filter((a) => {
+    const termo = buscaAuditoria.trim().toLowerCase()
+    const texto = !termo || [a.codigo_auditoria, a.escopo, a.auditor_lider_nome].some((v) => String(v ?? '').toLowerCase().includes(termo))
+    return texto && (filtroStatus === 'Todos' || a.status === filtroStatus)
+  })
+  const situacaoDocumento = (doc: DocumentoIT) => {
+    const dist = distribuicoesIT.filter((d) => d.documento_id === doc.id)
+    const reads = leiturasIT.filter((l) => l.documento_id === doc.id && l.lido_em)
+    return { distribuicoes: dist.length, leituras: reads.length, vencido: Boolean(doc.validade_ate && doc.validade_ate < hoje) }
+  }
 
   const criar = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -281,14 +321,13 @@ export default function QualityAuditsList() {
       <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#123B50] text-white"><ClipboardCheck size={16} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#2D8DB8]">SGQ · Auditorias de qualidade</p>
-          <h1 className="text-sm font-extrabold text-[#123B50]">Monitoramento de auditorias e constatações</h1>
-          <p className="text-[11px] text-slate-500">Programa de auditorias (norma/ISO), período, líder e vínculo transacional das RPNCs geradas.</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#2D8DB8]">Qualidade · SGQ · ISO 9001 / ISO 19011</p>
+          <h1 className="text-sm font-extrabold text-[#123B50]">Auditoria Interna, Plano de Ação e Não Conformidades Sistêmicas</h1>
+          <p className="text-[11px] text-slate-500">Auditorias, instruções de trabalho vigentes, constatações, ações corretivas e eficácia — dados reais da empresa.</p>
         </div>
-        <button type="button" className="erp-btn !rounded-lg" onClick={() => void load()} disabled={loading || saving}><RefreshCw size={13} /> Atualizar</button>
-        <button type="button" className="erp-btn-primary !rounded-lg" onClick={() => setAbrirFormulario((v) => !v)} disabled={saving}>
-          <Plus size={14} /> {abrirFormulario ? 'Fechar agendamento' : 'Agendar auditoria'}
-        </button>
+        <button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => void load()} disabled={loading || saving}><RefreshCw size={13} /> Puxar auditorias</button>
+        <button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => window.print()} disabled={loading}><ClipboardCheck size={13} /> Relatório / PDF</button>
+        <button type="button" className="erp-btn-primary !min-h-9 !rounded-lg" onClick={() => setAbrirFormulario((v) => !v)} disabled={saving}><Plus size={14} /> {abrirFormulario ? 'Fechar cadastro' : 'Nova auditoria'}</button>
       </header>
 
       {error && <div role="alert" className="flex gap-2 rounded-[2px] border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle size={15} className="mt-0.5 shrink-0" /><span>{error}</span></div>}
