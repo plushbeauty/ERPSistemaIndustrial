@@ -37,6 +37,7 @@ export default function BlocoKCustoRealScreen(){
  const [loading,setLoading]=useState(false)
  const [error,setError]=useState('')
  const [help,setHelp]=useState(false)
+ const [apurando,setApurando]=useState(false)
  const [validationMessage,setValidationMessage]=useState('')
 
  const load=useCallback(async()=>{
@@ -136,7 +137,23 @@ export default function BlocoKCustoRealScreen(){
    setValidationMessage('Pendência registrada e enviada ao sino de notificações do setor Financeiro.')
   }catch(cause){setValidationMessage(cause instanceof Error?cause.message:'Não foi possível registrar o alerta no sino.')}
  }
- const exportTxt=()=>{
+ const apurarMes=async()=>{
+   setApurando(true);setValidationMessage('');setError('')
+   const pendentes=ops.filter(op=>!custosApurados.some(row=>row.ordem_producao_id===op.id))
+   if(!pendentes.length){setValidationMessage('Todas as OPs encerradas desta competência já possuem apuração real registrada.');setApurando(false);return}
+   let sucesso=0
+   const falhas:string[]=[]
+   for(const op of pendentes){
+    const result=await supabase.rpc('erp_financeiro_custo_op_apurar',{p_ordem_producao_id:op.id})
+    if(result.error)falhas.push(op.numero_op+': '+result.error.message)
+    else sucesso++
+   }
+   await load()
+   setValidationMessage(sucesso+' OP(s) apurada(s) com registros reais. '+falhas.length+' OP(s) não puderam ser apuradas.')
+   if(falhas.length)setError(falhas.slice(0,5).join(' • '))
+   setApurando(false)
+  }
+  const exportTxt=()=>{
   const lines:string[]=[]
   const [year,month]=competencia.split('-')
   const dt='01'+month+year
@@ -163,7 +180,7 @@ export default function BlocoKCustoRealScreen(){
  return <div className="min-h-full space-y-4 bg-slate-50 p-3 text-slate-800 md:p-5">
   <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4"><div><p className="text-[10px] font-bold uppercase tracking-widest text-cyan-700">Fiscal & Controladoria</p><h1 className="text-lg font-extrabold text-[#123B50]">SPED Bloco K & Custo Real de Produção</h1><p className="text-xs text-slate-500">Apuração por competência com dados reais do PCP, estoque e custos.</p></div><button type="button" onClick={()=>setHelp(v=>!v)} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 px-3 text-xs font-bold"><CircleHelp size={14}/> ? Ajuda</button></header>
   {help&&<section className="rounded-lg border border-cyan-200 bg-cyan-50 p-3 text-xs text-slate-700"><strong>Como utilizar:</strong> selecione a competência; confira as OPs e os custos apontados; selecione uma OP para consultar seus lançamentos; valide a cobertura K200/K230/K235 antes de exportar. K250/K255 dependem de registros de industrialização de terceiros e não serão inventados.</section>}
-  <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void load()} disabled={loading} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14}/> Apurar mês</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={exportTxt} disabled={!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
+  <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void apurarMes()} disabled={loading||apurando} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14} className={apurando?"animate-spin":""}/> {apurando?"Apurando…":"Apurar mês"}</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={exportTxt} disabled={!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
   {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
   {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
   <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
