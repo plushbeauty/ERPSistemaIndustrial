@@ -1525,11 +1525,11 @@
     },
     {
       "path": "src/pages/QualityAuditsList.tsx",
-      "sha": "587211eca76c3af93e7d93c2b9baa3ab54fb68a5",
+      "sha": "d47043bb921d4a92521c35a65e23192260d242cb",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-AUDITORIAS-20261031-01 — grade de monitoramento de auditorias e vínculo transacional de RPNCs como constatações",
+      "revisao": "REV-SGQ-AUDITORIA-PLANO-ACAO-20261201-01 — auditoria interna, IT vigente, RPNC, CAPA e eficácia",
       "aprovadaEm": "2026-10-31",
-      "statusAprovacao": "AGUARDA APLICAÇÃO DA MIGRATION 20261031100000_...SQL PELO PROPRIETÁRIO"
+      "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-01; INTEGRAÇÃO DE LEITURA IT/CAPA; CI E VALIDAÇÃO FUNCIONAL PENDENTES"
     },
     {
       "path": "src/pages/QualityRpncForm.tsx",
