@@ -181,6 +181,8 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro/centros-custos',
   '/pageprincipal/qualidade/moagem-reaproveitamento',
   '/pageprincipal/qualidade/mtr-coleta-borracha',
+  '/pageprincipal/estoque/movimentacao-inventario',
+  '/pageprincipal/chao-de-fabrica/consumo-materia-prima',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
@@ -445,7 +447,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
               }}><Icon size={14}/><span>{menu.label}</span>{menu.children?.length ? <ChevronDown size={12}/> : null}</button>
               {expanded && menu.children?.length ? <div className="erp-module-nav-dropdown">
                 {menu.children.map(child => <button type="button" key={child.label + child.route} className={pathname === child.route ? 'is-active' : ''} onClick={() => { if (child.action) openMenuItem(child); else go(child.route) }}>
-                  {child.icon ? <child.icon size={13}/> : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
+                  {child.icon ? (() => { const ChildIcon = child.icon; return <ChildIcon size={13}/> })() : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
                 </button>)}
               </div> : null}
             </div>
