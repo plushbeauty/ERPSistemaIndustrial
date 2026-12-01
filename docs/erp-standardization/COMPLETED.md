@@ -128,6 +128,7 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Migration `sales_mrp_inherited_permission`: finalização de pedido e explosões MRP atômicas sob autorização comercial.
 - Migration `sales_mrp_sector_notifications`: notificações para PCP e Almoxarifado no sino global.
 - Migration `block_k_sector_alerts`: RPC segura para enviar inconsistências de Bloco K ao sino do Financeiro.
+- Migrations complementares aplicadas: `20261201190000_mobile_scanner_read_permissions`, `20261201193000_sales_portfolio_status_rpc` e `20261201200000_fix_sector_notification_reference_types` (ajuste aos CHECKs reais de `erp_notificacoes_setor`).
 - Criadas `MobileScannerQRScreen.tsx`, `MobileScannerPairingButton.tsx` e `BlocoKCustoRealScreen.tsx`.
 - Pareamento integrado a Financeiro, etiquetas de estoque, identificação de operador e Novo Pedido.
 
