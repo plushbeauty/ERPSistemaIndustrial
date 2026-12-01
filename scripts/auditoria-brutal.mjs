@@ -110,10 +110,10 @@ for (const page of pagePaths) {
     const lineStart = t.lastIndexOf('\n', match.index ?? 0) + 1
     const lineEnd = t.indexOf('\n', match.index ?? 0)
     const line = t.slice(lineStart, lineEnd < 0 ? t.length : lineEnd)
-    if (/^tempor/i.test(match[0]) && /regime_trabalho/.test(line) && line.toLocaleLowerCase('pt-BR').includes('temporário')) return false
+    if (/^tempor/i.test(match[0]) && (/regime_trabalho/.test(line) || /link é temporário e de uso único/i.test(line)) && line.toLocaleLowerCase('pt-BR').includes('temporário')) return false
     const before = t.slice(Math.max(0, (match.index ?? 0) - 160), match.index ?? 0)
     const legitimateEmploymentOption = match[0].toLocaleLowerCase('pt-BR') === 'temporário' && /options:\s*\[[\s\S]*$/i.test(before)
-    return !legitimateEmploymentOption && !/(?:nenhum|nenhuma)\s+(?:dado|valor|gr[aá]fico|registro)[^\n]{0,80}fict[ií]cio|sem\s+(?:dados?|valores?|registros?)\s+fict[ií]cios|n[aã]o cria dados fict[ií]cios/i.test(line)
+    return !legitimateEmploymentOption && !/(?:nenhum|nenhuma)\s+(?:dado|valor|gr[aá]fico|registro)[^\n]{0,80}fict[ií]cio|sem\s+(?:dados?|valores?|registros?)\s+fict[ií]cios|n[aã]o cria dados fict[ií]cios|nada aqui usa[^\n]{0,80}fict[ií]cio/i.test(line)
   }).length
   const alias = /^import [A-Za-z0-9_]+ from ['"][.][/]\S+['"]\s*\nexport default [A-Za-z0-9_]+/m.test(t)
   pageAudit.push({page, buttons, controls, editWords, editActions, editButtons, largeControls, fakeMarkers, compact: t.includes('erp-compact'), alias})
