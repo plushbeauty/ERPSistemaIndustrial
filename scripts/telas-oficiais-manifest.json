@@ -493,7 +493,7 @@
     },
     {
       "path": "src/pages/ComprasRFQ.tsx",
-      "sha": "ab2854257beb270d4d6c69bc5126baef30da49b4",
+      "sha": "cd1c7dca1ad2ce5a7b81bdfa81e6f08b32d65c99",
       "autor": "FernandoSch",
       "revisao": "REV-RFQ-MAPA-20261201-01 — cabeçalho duplicado removido, ações movidas ao título padrão, cartões de comparação global e aviso explícito das limitações de preço por item/IQF do schema.",
       "aprovadaEm": "2026-10-30",
