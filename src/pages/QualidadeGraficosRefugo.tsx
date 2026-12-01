@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BarChart3, RefreshCw, Printer, AlertTriangle, Gauge, Recycle, ClipboardCheck, Factory, TrendingDown, Wallet } from 'lucide-react'
+import { BarChart3, RefreshCw, Printer, AlertTriangle, Gauge, Recycle, ClipboardCheck, Factory, TrendingDown, Wallet, type LucideIcon } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
@@ -36,7 +36,7 @@ const percent = (value: number | null) => value === null || !Number.isFinite(val
 const numeric = (value: unknown) => Number.isFinite(Number(value)) ? Number(value) : 0
 const dateOf = (value: string | null) => (value || '').slice(0, 10)
 
-function Metric({ title, value, detail, icon: Icon, accent }: { title: string; value: string; detail: string; icon: typeof Gauge; accent: string }) {
+function Metric({ title, value, detail, icon: Icon, accent }: { title: string; value: string; detail: string; icon: LucideIcon; accent: string }) {
   return <article className="min-w-0 rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm">
     <div className="flex items-center gap-2"><span className={`grid h-8 w-8 place-items-center rounded-md ${accent}`}><Icon size={16}/></span><span className="text-[10px] font-bold uppercase tracking-wide text-[#456273]">{title}</span></div>
     <p className="mt-2 text-2xl font-black tabular-nums text-[#123B50]">{value}</p>
@@ -178,7 +178,7 @@ export default function QualidadeGraficosRefugo() {
             {analysis.defectRanking.length ? <div className="space-y-3">{analysis.defectRanking.slice(0,8).map(row=><BarRow key={row.name} label={row.name} quantity={row.quantity} share={row.share} max={analysis.maxDefect} color="bg-[#E6A34A]"/>)}</div> : <p className="py-8 text-center text-xs text-slate-500">Sem defeitos registrados em erp_producao_defeitos no período.</p>}
           </Panel>
           <Panel title="2. Evolução mensal · refugo x retrabalho">
-            {analysis.trend.length ? <div className="h-64 w-full"><ResponsiveContainer width="100%" height="100%"><LineChart data={analysis.trend} margin={{top:8,right:12,bottom:4,left:0}}><CartesianGrid strokeDasharray="3 3" stroke="#D3E3EA"/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis tick={{fontSize:10}} unit="%"/><Tooltip formatter={(value:number)=>percent(value)}/><Line type="monotone" dataKey="refugo" name="Refugo" stroke="#D65B61" strokeWidth={2} dot={{r:3}}/><Line type="monotone" dataKey="retrabalho" name="Retrabalho" stroke="#2D8DB8" strokeWidth={2} dot={{r:3}}/></LineChart></ResponsiveContainer></div> : <p className="py-8 text-center text-xs text-slate-500">Sem apontamentos de produção para montar a série mensal.</p>}
+            {analysis.trend.length ? <div className="h-64 w-full"><ResponsiveContainer width="100%" height="100%"><LineChart data={analysis.trend} margin={{top:8,right:12,bottom:4,left:0}}><CartesianGrid strokeDasharray="3 3" stroke="#D3E3EA"/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis tick={{fontSize:10}} unit="%"/><Tooltip formatter={value=>percent(numeric(value))}/><Line type="monotone" dataKey="refugo" name="Refugo" stroke="#D65B61" strokeWidth={2} dot={{r:3}}/><Line type="monotone" dataKey="retrabalho" name="Retrabalho" stroke="#2D8DB8" strokeWidth={2} dot={{r:3}}/></LineChart></ResponsiveContainer></div> : <p className="py-8 text-center text-xs text-slate-500">Sem apontamentos de produção para montar a série mensal.</p>}
             <p className="mt-2 text-[10px] text-slate-500">Percentuais calculados sobre peças boas + refugadas + reprocessadas. Metas são lidas do cadastro de indicadores da empresa.</p>
           </Panel>
         </section>
