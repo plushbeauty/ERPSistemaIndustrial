@@ -34,7 +34,10 @@ import type { LucideIcon } from 'lucide-react'
  *          FMEA, Plano de Controle e Mapa de Processo passam a ser abas da página única
  *          src/pages/qualidade/FmeaPlanoControle.tsx; o card do Mapa de Processo é adicionado e as três
  *          rotas continuam válidas para não quebrar QR Codes já impressos.
+
+ * @REVISAO_5: REV-SGQ-DIFF-MATRIZ-20261201-01 — Comparador Diff e Matriz de Treinamento/Ciência adicionados ao tablet; novos cards identificados com selo NOVO.
  */
+
 
 export type QualityTabletModule = {
   label: string
