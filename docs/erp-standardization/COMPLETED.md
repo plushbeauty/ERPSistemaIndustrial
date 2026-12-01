@@ -44,3 +44,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Nova rota adicionada ao conjunto de telas novas em laranja; hash registrado no lock oficial e manifesto.
 - Verificação do schema Supabase conectado: não existem tabelas/colunas/funções de MTR, CDF, transportadores/destinadores ou licenças ambientais. A tabela erp_rpnc existe, mas não possui elastômero nem campo de peso em kg; quantidade não foi reinterpretada como kg.
 - Por segurança, emissão de PDF, confirmação de coleta/baixa, anexos CDF e etiquetas não persistem nem simulam sucesso. Permanecem bloqueados até MTR-001 a MTR-008.
+
+## Estoque — correção de contrato de separação (2026-12-01)
+
+- Corrigido o consumo do retorno real de public.erp_estoque_separar_material: a RPC retorna TABLE(separacao_id, codigo_rastreabilidade), não o objeto JSON presumido pela tela.
+- Cartão de rastreabilidade agora é montado com o identificador/código retornado pelo banco e os dados da seleção local.
+- A ação "Confirmar consumo" foi desabilitada com aviso explícito porque public.erp_confirmar_consumo_op não existe no Supabase conectado. Nenhuma baixa fictícia ou chamada a RPC inexistente é apresentada como concluída.
+- Hash do arquivo atualizado no manifesto oficial. A confirmação de consumo continua pendente até migration validada e aplicada.
