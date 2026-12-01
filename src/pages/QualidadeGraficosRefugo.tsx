@@ -4,7 +4,7 @@
  * @REVISAO: QAL-KPI-20261201-01 — indicadores derivados exclusivamente das tabelas operacionais existentes no Supabase.
  * @STATUS: INTEGRADO AO SCHEMA REAL; sem dados simulados.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BarChart3, RefreshCw, Printer, AlertTriangle, Gauge, Recycle, ClipboardCheck, Factory, TrendingDown, Wallet } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -43,7 +43,7 @@ function Metric({ title, value, detail, icon: Icon, accent }: { title: string; v
     <p className="mt-1 text-[10px] text-slate-500">{detail}</p>
   </article>
 }
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Panel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="min-w-0 rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><h2 className="mb-3 text-xs font-extrabold uppercase tracking-wide text-[#123B50]">{title}</h2>{children}</section>
 }
 function BarRow({ label, quantity, share, max, color = 'bg-[#2D8DB8]' }: { label: string; quantity: number; share?: number; max: number; color?: string }) {
