@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.
- * @STATUS_APROVACAO: INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual original de 2026-11-02 preservada
+ * @DATA_REVISAO_APROVACAO: 2026-12-01
+ * @REVISAO: REV-ESTOQUE-SEPARACAO-RPC-20261201-01 — retorno da RPC alinhado ao contrato real; baixa bloqueada até RPC transacional disponível.
+ * @STATUS_APROVACAO: AJUSTE DE SEGURANÇA AUTORIZADO EM 2026-12-01; confirmação operacional pendente de migration validada
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ChevronLeft, ChevronRight, Printer, ScanLine } from 'lucide-react'
