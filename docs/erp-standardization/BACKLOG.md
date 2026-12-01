@@ -290,3 +290,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] EST-002 — Unificar Recebimento NF-e/XML com recebimento de lotes e certificado PDF, preservando RPCs e validação de pedido/inspeção.
 - [ ] EST-003 — Adequar consumo de matéria-prima na OP: máquina, C.C.P.P., BOM, lote escaneado, consumo real, retorno, perdas e moagem; usar contratos existentes sem duplicar baixa.
 - [ ] EST-004 — Concluir inspeção funcional e visual, menu, destaque laranja e validação Vercel das telas alteradas.
+
+- [ ] MOAG-010 — Criar classificação mestre obrigatória de material por produto (PLASTICO_INJETADO/BORRACHA_VULCANIZADA, polímero e cor). A consulta ao banco encontrou os campos atuais de polímero/cor sem preenchimento nos 576 produtos; não liberar moagem baseada em classificação local.
+- [ ] MOAG-011 — Definir unidade da quantidade segregada da RPNC e persistir pesagem aferida em kg por origem; a tela não converte automaticamente quantidade sem unidade para kg.
