@@ -221,6 +221,7 @@ const AlmoxarifadoInventario = lazyPage(() => import('./pages/AlmoxarifadoInvent
 const HelpEstoqueRecebimento = lazyPage(() => import('./pages/estoque/HelpEstoqueRecebimento'), 'HelpEstoqueRecebimento')
 const EstoqueCurvaABC = lazyPage(() => import('./pages/EstoqueCurvaABC'), 'EstoqueCurvaABC')
 const EstoqueRastreabilidadeLotes = lazyPage(() => import('./pages/EstoqueRastreabilidadeLotes'), 'EstoqueRastreabilidadeLotes')
+const EstoqueMapaEnderecos = lazyPage(() => import('./pages/EstoqueMapaEnderecos'), 'EstoqueMapaEnderecos')
 const AlmoxarifadoSaidaMaterial = lazyPage(() => import('./pages/AlmoxarifadoSaidaMaterial'), 'AlmoxarifadoSaidaMaterial')
 const HelpBackups = lazyPage(() => import('./pages/configuracoes/HelpBackups'), 'HelpBackups')
 const MoldesFerramentaria = lazyPage(() => import('./pages/MoldesFerramentaria'), 'MoldesFerramentaria')
@@ -494,6 +495,7 @@ export default function AppEntryV2() {
               <Route path="estoque" element={<Navigate to="/pageprincipal/estoque/saldos" replace />} />
               <Route path="almoxarifado" element={<Navigate to="/pageprincipal/almoxarifado/inventario-mestre" replace />} />
               <Route path="estoque/saldos" element={<EstoqueAlmoxarifado />} />
+              <Route path="estoque/mapa-enderecos" element={<EstoqueMapaEnderecos />} />
               <Route path="estoque/ajustes" element={<EstoqueAjustes />} />
               <Route path="estoque/separacao" element={<EstoqueSeparacao />} />
               <Route path="estoque/etiquetas" element={<EstoqueEtiquetas />} />
