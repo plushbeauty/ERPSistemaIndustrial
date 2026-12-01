@@ -189,6 +189,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const [moduleMenuLeft, setModuleMenuLeft] = useState(8)
   const [startMenuOpen, setStartMenuOpen] = useState(false)
   const [moduleSearch, setModuleSearch] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
@@ -441,11 +442,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             const expanded = openMenu === menu.label
             const active = current?.label === menu.label
             return <div className="erp-module-nav-item" key={menu.label}>
-              <button type="button" className={active ? 'is-active' : ''} aria-expanded={menu.children?.length ? expanded : undefined} onClick={() => {
-                if (menu.children?.length) setOpenMenu(value => value === menu.label ? null : menu.label)
-                else openMenuItem(menu)
+              <button type="button" className={active ? 'is-active' : ''} aria-expanded={menu.children?.length ? expanded : undefined} onClick={event => {
+                if (menu.children?.length) {
+                  setModuleMenuLeft(Math.max(8, Math.min(event.currentTarget.getBoundingClientRect().left, window.innerWidth - 300)))
+                  setOpenMenu(value => value === menu.label ? null : menu.label)
+                } else openMenuItem(menu)
               }}><Icon size={14}/><span>{menu.label}</span>{menu.children?.length ? <ChevronDown size={12}/> : null}</button>
-              {expanded && menu.children?.length ? <div className="erp-module-nav-dropdown">
+              {expanded && menu.children?.length ? <div className="erp-module-nav-dropdown" style={{ left: moduleMenuLeft }}>
                 {menu.children.map(child => { const ChildIcon = child.icon; return <button type="button" key={child.label + child.route} className={pathname === child.route ? 'is-active' : ''} onClick={() => { if (child.action) openMenuItem(child); else go(child.route) }}>
                   {ChildIcon ? <ChildIcon size={13}/> : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
                 </button> })}
@@ -598,6 +601,34 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-sector-notification-item-body{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.erp-sector-notification-item-body strong{font-size:10px;line-height:1.3}.erp-sector-notification-item-body>span{font-size:10px;line-height:1.4;color:#334e5c}.erp-sector-notification-item-body small{font-size:8px;color:#647b85}
         .erp-sector-notification-empty,.erp-sector-notification-error{margin:0;padding:18px 12px;font-size:10px;color:#647b85}.erp-sector-notification-error{color:#b91c1c}
         .erp-sector-notification-panel>footer{min-height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;border-top:1px solid #d3e3ea;background:#f8fbfc;font-size:9px;color:#526b78}.erp-sector-notification-panel>footer button{border:0;background:transparent;color:#2d8db8;font-size:9px;font-weight:800;cursor:pointer}
+
+        /* Navegação aprovada em 01/12/2026: barra azul fixa, módulos no topo e sem taskbar inferior. */
+        .erp-windows-topbar{background:#123B50!important;border-bottom:1px solid #0b2634!important;color:#fff!important}
+        .erp-windows-brand{background:transparent!important;padding-left:4px}
+        .erp-windows-brand strong,.erp-windows-system-title strong,.erp-windows-system-title span,.erp-windows-session{color:#fff!important}
+        .erp-windows-system-title span{opacity:.82}
+        .erp-windows-quick-search{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+        .erp-windows-quick-search input{color:#fff!important}.erp-windows-quick-search input::placeholder{color:#d7e8ef!important}
+        .erp-windows-quick-search button,.erp-windows-logout{color:#fff!important}
+        .erp-windows-logout{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important}
+        .erp-sector-notification-trigger{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+        .erp-header-help{height:28px;display:inline-flex;align-items:center;gap:5px;padding:0 8px;border:1px solid rgba(255,255,255,.4);border-radius:5px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+        .erp-header-help:hover,.erp-header-help[aria-expanded="true"]{background:#2D8DB8;border-color:#48B7C7}
+        .erp-module-navigation{position:sticky;top:58px;z-index:1599;background:#123B50;border-bottom:1px solid #0b2634;box-shadow:0 3px 8px rgba(10,35,48,.12)}
+        .erp-module-nav-inner{display:flex;align-items:stretch;gap:2px;min-height:40px;padding:0 8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#48B7C7 #123B50}
+        .erp-module-nav-item{position:relative;display:flex;align-items:stretch;flex:0 0 auto}
+        .erp-module-nav-item>button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#fff;font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer}
+        .erp-module-nav-item>button:hover,.erp-module-nav-item>button.is-active,.erp-module-nav-item>button[aria-expanded="true"]{background:#1d6178;border-bottom-color:#48B7C7;color:#fff}
+        .erp-module-nav-dropdown{position:fixed;top:102px;left:8px;z-index:2200;display:flex;flex-direction:column;min-width:260px;max-width:min(360px,90vw);max-height:min(70vh,560px);overflow:auto;padding:5px;border:1px solid #c7dce6;border-radius:0 0 8px 8px;background:#fff;box-shadow:0 12px 28px rgba(15,42,58,.22)}
+        .erp-module-nav-dropdown>button{display:flex;align-items:center;gap:8px;min-height:32px;padding:6px 9px;border:0;border-radius:4px;background:#fff;color:#123B50;text-align:left;font-size:11px;font-weight:650;cursor:pointer}
+        .erp-module-nav-dropdown>button:hover,.erp-module-nav-dropdown>button.is-active{background:#EAF4F8;color:#123B50}
+        .erp-module-nav-dropdown>button span{min-width:0;flex:1}
+        .erp-module-nav-dropdown>button b{flex:0 0 auto;border-radius:3px;background:#F59E0B;padding:2px 4px;color:#422006;font-size:8px}
+        .erp-windows-start-menu{top:102px!important;bottom:auto!important;left:8px!important}
+        .erp-windows-taskbar{display:none!important}
+        .erp-horizontal-workspace{min-height:calc(100vh - 98px);padding-bottom:12px}
+        @media(max-width:900px){.erp-windows-topbar{grid-template-columns:minmax(170px,1fr) minmax(130px,190px) minmax(130px,1fr)!important}.erp-windows-system-title{display:none}.erp-windows-quick-search{grid-column:2}.erp-windows-session{grid-column:3}}
+        @media(max-width:650px){.erp-windows-topbar{height:54px;min-height:54px;grid-template-columns:minmax(0,1fr) auto!important;gap:6px;padding:0 6px}.erp-windows-brand strong{font-size:9px}.erp-windows-quick-search{display:none}.erp-windows-session{grid-column:2;display:flex}.erp-windows-user{max-width:24px}.erp-windows-user span{display:none}.erp-module-navigation{top:54px}.erp-module-nav-inner{padding:0 4px}.erp-module-nav-item>button{padding:0 8px;font-size:9px}.erp-module-nav-dropdown{top:98px!important}}
       `}</style>
     </div>
   )
