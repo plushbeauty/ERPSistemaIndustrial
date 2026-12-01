@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 222,
+  "totalTelas": 223,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1778,6 +1778,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/EstoqueMapaEnderecos.tsx",
+      "sha": "dea57d363b676c73bb749cda9a24520d4bcb3b5b",
+      "autor": "FernandoSch",
+      "revisao": "REV-WMS-MAPA-ENDERECOS-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-12-01 — mapa WMS inicial integrado; ações transacionais bloqueadas até contrato confirmado"
     }
   ]
 }
