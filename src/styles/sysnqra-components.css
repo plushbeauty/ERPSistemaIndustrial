@@ -44,3 +44,55 @@
 @media (prefers-reduced-motion: reduce) {
   .sysnqra-button { transition: none; }
 }
+
+/* PADRÃO OURO 2026 — NORMALIZAÇÃO GLOBAL DE CONTROLES
+   Esta camada é carregada por último em src/main.tsx.
+   Unifica geometria e tipografia sem sobrescrever cores/variantes funcionais
+   nem alterar regras de negócio, estados, permissões ou contratos das telas. */
+#root button,
+#root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]),
+#root select,
+#root textarea {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  border-radius: 10px !important;
+}
+
+#root button {
+  min-height: 36px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]),
+#root select {
+  min-width: 0;
+  min-height: 40px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#root textarea {
+  min-width: 0;
+  min-height: 96px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#root button:disabled,
+#root input:disabled,
+#root select:disabled,
+#root textarea:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  #root button { min-height: 44px; }
+  #root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]),
+  #root select { min-height: 44px; font-size: 14px; }
+  #root textarea { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root button { transition-duration: 0.01ms !important; }
+}
