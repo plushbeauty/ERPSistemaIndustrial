@@ -114,11 +114,11 @@ const ABAS: Array<{ value: Aba; label: string }> = [
 const TIPOS = ['Procedimento', 'Instrução de Trabalho', 'Formulário', 'Manual', 'Planilha', 'Registro', 'Especificação', 'Política']
 const ESTADOS_DOCUMENTO = ['rascunho', 'em_revisao', 'aprovada', 'vigente', 'substituida', 'obsoleta', 'bloqueada']
 
-const campo = 'h-9 w-full rounded-[2px] border border-slate-300 bg-white px-2 text-xs text-slate-800 outline-none focus:border-[#2D8DB8] focus:ring-2 focus:ring-[#2D8DB8]/15 disabled:bg-slate-100'
+const campo = 'h-9 w-full rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-800 outline-none focus:border-[#2D8DB8] focus:ring-2 focus:ring-[#2D8DB8]/15 disabled:bg-slate-100'
 const rotulo = 'grid min-w-0 gap-1 text-[10px] font-black uppercase tracking-wide text-slate-500'
-const botao = 'inline-flex h-8 items-center justify-center gap-1.5 rounded-[2px] border border-slate-300 bg-white px-3 text-[11px] font-bold text-slate-700 hover:border-[#2D8DB8] disabled:cursor-not-allowed disabled:opacity-40'
-const botaoPrimario = 'inline-flex h-8 items-center justify-center gap-1.5 rounded-[2px] bg-[#123B50] px-3 text-[11px] font-extrabold text-white hover:bg-[#1D5F7A] disabled:cursor-not-allowed disabled:opacity-40'
-const painel = 'rounded-[2px] border border-slate-200 bg-white p-3 shadow-sm'
+const botao = 'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 hover:border-[#2D8DB8] disabled:cursor-not-allowed disabled:opacity-40'
+const botaoPrimario = 'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-[#123B50] px-3 text-xs font-extrabold text-white hover:bg-[#1D5F7A] disabled:cursor-not-allowed disabled:opacity-40'
+const painel = 'rounded-lg border border-slate-200 bg-white p-3 shadow-sm'
 const grade = 'grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5'
 
 const falha = (cause: unknown): string =>
@@ -590,8 +590,8 @@ export default function DocumentosQualidadeControle() {
           </select>
         </label>
         <button type="button" className={botaoPrimario} onClick={abrirNovo} disabled={!pode('criar') || gravando}><FileText size={13} /> Novo documento</button>
-        <button type="button" className={botao} onClick={abrirRascunho} disabled={!doc || gravando}><Save size={13} /> {rascunho ? 'Editar rascunho' : 'Editar conteúdo'}</button>
-        <button type="button" className={botao} onClick={() => void criarRevisao()} disabled={!doc || !pode('editar') || gravando}><RefreshCw size={13} /> Abrir nova revisão</button>
+        <button type="button" className={botao + " erp-edit-button"} onClick={abrirRascunho} disabled={!doc || gravando}><Save size={13} /> {rascunho ? 'Editar rascunho' : 'Editar conteúdo'}</button>
+        <button type="button" className={botao + " erp-edit-button"} onClick={() => void criarRevisao()} disabled={!doc || !pode('editar') || gravando}><RefreshCw size={13} /> Abrir nova revisão</button>
       </section>
 
       {aba === 'cadastro' && (
@@ -750,7 +750,7 @@ export default function DocumentosQualidadeControle() {
               <>
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <input className={`${campo} max-w-96`} placeholder="motivo da nova revisão (obrigatório)" value={motivoRevisao} onChange={(e) => setMotivoRevisao(e.target.value)} />
-                  <button type="button" className={botaoPrimario} onClick={() => void criarRevisao()} disabled={gravando || !pode('editar')}><RefreshCw size={13} /> Nova revisão</button>
+                  <button type="button" className={botaoPrimario + " erp-edit-button"} onClick={() => void criarRevisao()} disabled={gravando || !pode('editar')}><RefreshCw size={13} /> Nova revisão</button>
                 </div>
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-800 text-white"><tr>{['Rev.', 'Status', 'Título', 'Motivo', 'Criado', 'Revisado', 'Aprovado', 'Liberado', 'Efetivação', 'Workflow'].map((h) => <th key={h} className="p-2 font-bold">{h}</th>)}</tr></thead>
