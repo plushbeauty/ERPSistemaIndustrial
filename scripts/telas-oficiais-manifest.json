@@ -1802,6 +1802,22 @@
       "revisao": "REV-MTR-COLETA-BORRACHA-IT-AC-001-20261201-01",
       "aprovadaEm": "2026-12-01",
       "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO EM 2026-12-01; interface criada; emissão, CDF e baixa aguardam contratos ambientais e RPC atômica"
+    },
+    {
+      "path": "src/pages/EstoqueMovimentacaoInventario.tsx",
+      "sha": "f760331f7464db5cac820a380a8c4f6b3114ee3d",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-INVENTARIO-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO; contagem, aprovação e ajuste via RPC oficial; transferência aguarda RPC dedicada"
+    },
+    {
+      "path": "src/pages/PCPConsumoMateriaPrima.tsx",
+      "sha": "74399300f7a51a446f69b69daed78a27ce0f762e",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-CONSUMO-MATERIA-PRIMA-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO; consumo por lote usa RPC com genealogia, validação BOM, qualidade, reserva e endereço; perdas e retornos aguardam extensão contratual"
     }
   ]
 }
