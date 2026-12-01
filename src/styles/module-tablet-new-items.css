@@ -1,0 +1,19 @@
+/* Itens novos do SGQ — aditivo; não altera o CSS protegido do painel existente. */
+.module-tablet-card.module-tablet-card-new {
+  position: relative;
+  border: 1px solid #E6A34A;
+  box-shadow: inset 0 0 0 1px rgba(230, 163, 74, .16);
+}
+.module-tablet-card-new-label {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #E6A34A;
+  color: #0D1F2D;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
