@@ -67,3 +67,15 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Shell redesenhado para barra superior azul fixa com navegação horizontal por módulo e submenus; Ajuda no topo; barra inferior removida; novas rotas destacadas em laranja.
 - Removidos os identificadores da instrução de trabalho dos títulos e textos visíveis das telas de moagem e MTR, preservando as regras de segurança ambiental.
 - **Estado:** implementação inicial integrada ao roteador/menu; ainda não homologada. Transferência, FEFO/câmera, perdas/retornos/reprocesso, integração fiscal XML e persistência MTR/CDF permanecem no backlog. Aguardar CI e Vercel READY.
+
+
+## SGQ — Auditoria interna, IT vigente e 5W2H (2026-12-01) — integração parcial
+
+- Tela atualizada: src/pages/QualityAuditsList.tsx, rota existente de auditorias SGQ.
+- Schema ativo consultado diretamente no Supabase zsklkydlawgvwgnvxwwx. Tabelas efetivamente usadas: erp_planos_auditoria, erp_auditorias, erp_setores, erp_rpnc, erp_qualidade_acoes, erp_documentos_qualidade e erp_documentos_qualidade_leituras.
+- Painel contém programa anual, formulário de item de checklist (critério, evidência, resultado, auditor, setor e data), KPIs calculados de dados existentes, revisão/validade de Instruções de Trabalho, contagem de distribuição/leitura por revisão, RPNCs e ações 5W2H com O quê/Por quê/Onde/Quando/Quem/Como/Quanto/eficácia.
+- A tela não chama mais tabelas SGQ que não existem no banco conectado. A leitura das ITs considera a revisão atual (revisao) e não soma recibos de revisões antigas.
+- Limite: o schema ativo não possui relacionamento transacional item de auditoria ↔ RPNC; o painel declara essa lacuna e não inventa vínculo. Nenhuma migration foi aplicada diretamente ao banco nesta etapa.
+- Revisão de tela autorizada pelo proprietário em 2026-12-01; hash atualizado no lock e manifesto oficiais.
+- Commits: implementação d42d856b55a1edf3a77e292211eb8398162e80e1; lock 85096d2e6ac1660ae3ebaea63ecf5330175e6011; manifesto 8cfe69eb5e45b7f29fb7a1b6f6c34e3fcfdb9d6b.
+- Validação pendente: type-check, lint, auditorias, build, rotas, navegador e Vercel. Não homologar/publicar até CI concluído. A conta Vercel vinha retornando limite de build de 24 horas.
