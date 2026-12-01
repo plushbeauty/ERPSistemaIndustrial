@@ -85,6 +85,7 @@ const menus: MenuItem[] = [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
+    { label: 'Consumo de Matéria-Prima na Máquina', route: '/pageprincipal/chao-de-fabrica/consumo-materia-prima', icon: Barcode },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
@@ -97,7 +98,7 @@ const menus: MenuItem[] = [
     { label: 'Requisições de Compra', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
     { label: 'Central de compras / RFQ', route: '/pageprincipal/compras/rfq' },
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
-    { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
+    
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
     { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
@@ -125,6 +126,9 @@ const menus: MenuItem[] = [
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
+    { label: 'Movimentação e Inventário Físico', route: '/pageprincipal/estoque/movimentacao-inventario', icon: ScanLine },
+    { label: 'Recebimento de Matéria-Prima e Certificado', route: '/pageprincipal/estoque/recebimento-lotes', icon: ClipboardCheck },
+    { label: 'Pré-conferência NF-e / XML', route: '/pageprincipal/recebimento-materiais', icon: FileText },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Mapa visual de prateleiras', route: '/pageprincipal/estoque/mapa-enderecos', icon: Warehouse },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
@@ -417,6 +421,26 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         <div className="erp-windows-session">{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
+      <nav className="erp-module-navigation" aria-label="Navegação principal por módulos">
+        <div className="erp-module-nav-inner">
+          {visibleMenus.map(menu => {
+            const Icon = menu.icon ?? Home
+            const expanded = openMenu === menu.label
+            const active = current?.label === menu.label
+            return <div className="erp-module-nav-item" key={menu.label}>
+              <button type="button" className={active ? 'is-active' : ''} aria-expanded={menu.children?.length ? expanded : undefined} onClick={() => {
+                if (menu.children?.length) setOpenMenu(value => value === menu.label ? null : menu.label)
+                else openMenuItem(menu)
+              }}><Icon size={14}/><span>{menu.label}</span>{menu.children?.length ? <ChevronDown size={12}/> : null}</button>
+              {expanded && menu.children?.length ? <div className="erp-module-nav-dropdown">
+                {menu.children.map(child => <button type="button" key={child.label + child.route} className={pathname === child.route ? 'is-active' : ''} onClick={() => { if (child.action) openMenuItem(child); else go(child.route) }}>
+                  {child.icon ? <child.icon size={13}/> : <ChevronRight size={12}/>}<span>{child.label}</span>{ROTAS_ATUALIZADAS.has(child.route) ? <b>ATUALIZADO</b> : null}
+                </button>)}
+              </div> : null}
+            </div>
+          })}
+        </div>
+      </nav>
       {(pathname.toLowerCase().includes('estoque') || pathname.toLowerCase().includes('almoxarifado')) && <div className="no-print flex justify-end border-b border-[#D3E3EA] bg-white px-3 py-1.5">
         <button type="button" className="erp-btn-primary" onClick={() => setLabelConfigOpen(true)}><Barcode size={14}/> Configuração de Etiqueta</button>
       </div>}
