@@ -363,8 +363,8 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] MOD-RPNC-002 — Implementar alerta de recorrência e repositório de ações/anexos por Ano/Produto/Defeito, sem inventar causa raiz ou ações antigas.
 - [ ] MOD-DES-001 — Reimplementar do zero `ControleDesenhosScreen.tsx` conforme a nova especificação autorizada em 2026-12-01; preservar a remoção da implementação antiga (#109), criar nova rota/menu somente após verificar schema e Storage.
 - [ ] MOD-DES-002 — Implementar abas Dados Gerais/Revisões e Tabela de Itens 1:N com codigo_interno, codigo_cliente, descrição, bitola, comprimento, cor, molde e tolerância; busca por código pai/filho e alerta de nova revisão.
-- [ ] MOD-FIN-SCAN-001 — Auditar títulos a pagar/receber e integrações de leitor USB/câmera; confirmar se há biblioteca de leitura suportada e campos de boleto no schema real.
-- [ ] MOD-FIN-SCAN-002 — Projetar pareamento móvel por sessão efêmera, expiração, autorização, RLS e canal Realtime; não expor chaves privilegiadas nem aceitar QR reutilizável.
+- [x] MOD-FIN-SCAN-001 — Confirmados os títulos a pagar/receber e o leitor ZXing já existente; integração de sessão mobile adicionada ao formulário de boleto.
+- [x] MOD-FIN-SCAN-002 — Criada e aplicada sessão mobile com token SHA-256, expiração de 10 minutos, uso único, RLS por empresa/usuário, RPC pública limitada e atualização Realtime.
 - [ ] MOD-MENU-001 — Revisar badges laranja do menu global e tablet SGQ; selo NOVO/ATUALIZADO apenas para páginas realmente implementadas e integradas.
 - [ ] MOD-DOC-001 — Atualizar README e inventário da capa principal com situação real de cada módulo; não marcar planejados/parciais como disponíveis.
 - [ ] MOD-QA-001 — Auditar rotas e páginas por módulo (visual, funcional, acessibilidade, responsividade, permissões, RLS, estados vazios e impressão), registrando evidências e bloqueios.
@@ -391,3 +391,17 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Lint: passou com warnings de imports/variáveis não utilizados. Limpar sem alterar contratos de telas protegidas.
 - Auditoria visual global de todas as 340 rotas ainda não concluída.
 
+
+## Execução direta — Comercial, Bloco K e Scanner Mobile (2026-12-01)
+
+- [x] COM-PED-001 — `PedidosVendaScreen.tsx` criada com carteira real por `empresa_id`, filtros, KPIs, clientes, itens, reservas ativas e identificação de MRP por referência do pedido.
+- [x] COM-PED-002 — `NovoPedido.tsx` passou a pesquisar SKU e `codigo_complemento` em `erp_desenhos_codigos`, preservando o código do cliente no item e no RPC de finalização.
+- [x] COM-PED-003 — Finalização integrada a `erp_mrp_explodir` na mesma transação; pedido, reservas e runs MRP sofrem rollback em caso de falha. Reservas alimentam a fila existente de separação.
+- [x] COM-PED-004 — Sino setorial recebe notificações VENDAS → PCP e VENDAS → ALMOXARIFADO após aprovação. Expedição fiscal permanece dependente de NF-e autorizada.
+- [x] FISC-BK-001 — `BlocoKCustoRealScreen.tsx` criada com leituras reais de OP, BOM, custo médio/último de materiais, custo de máquina, apontamentos, movimentos, refugos, estoque e K200/K230/K235.
+- [ ] FISC-BK-002 — K250/K255 não têm origem de industrialização de terceiros confirmada no schema; exportação é prévia técnica e exige completar esses contratos antes de homologar como SPED fiscal oficial/PVA.
+- [x] MOB-SCAN-001 — `MobileScannerQRScreen.tsx` criada em `/scanner-mobile/:sessao_id`, com câmera ZXing e envio de código via RPC pública de token de uso único.
+- [x] MOB-SCAN-002 — Componente desktop gera QR e recebe alteração via Supabase Realtime; integrado a títulos financeiros, etiquetas de estoque, identificação do operador e novo pedido.
+- [ ] MOB-SCAN-003 — Testar câmera em Android/iOS reais, HTTPS, expiração, QR reutilizado e latência Realtime em navegador homologado.
+- [ ] QA-ERP-ALL-001 — TypeScript, lint, build, auditoria de rotas e visual no navegador ainda precisam executar sobre o HEAD desta branch.
+- [ ] DEPLOY-001 — Preview Vercel permanece bloqueado pelo limite diário de deployments reportado anteriormente; aguardar janela de quota para homologar.
