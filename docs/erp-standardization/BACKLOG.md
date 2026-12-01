@@ -35,6 +35,15 @@
 - [ ] QA-040 — Confirmar type-check, lint, auditorias, rotas, build e deployment no HEAD final.
 
 Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar e revisar o relatório.
+## SGQ — Auditoria interna, instruções de trabalho e plano de ação (2026-12-01)
+
+- [x] SGQ-AUD-001 — Conferir o schema ativo antes de integrar a tela. O banco não possui erp_sgq_auditorias, erp_sgq_capa_acoes nem erp_documentos_qualidade_distribuicoes; o painel foi alinhado às tabelas existentes erp_planos_auditoria, erp_auditorias, erp_rpnc, erp_qualidade_acoes, erp_documentos_qualidade e erp_documentos_qualidade_leituras.
+- [x] SGQ-AUD-002 — Reestruturar o painel de auditoria com filtros, KPIs, programa anual, checklist persistido (critério, evidência, resultado, auditor e setor), leitura das revisões de IT e exibição das ações 5W2H/RPNCs existentes.
+- [ ] SGQ-AUD-003 — Criar e validar vínculo transacional explícito entre item de auditoria e RPNC. O schema ativo não possui FK/coluna para esse relacionamento; não simular vínculo pelo texto da evidência.
+- [ ] SGQ-AUD-004 — Validar permissões reais quality.create / quality.update, RLS e fluxos de gravação do programa e checklist com usuário de cada perfil.
+- [ ] SGQ-AUD-005 — Validar no navegador desktop/tablet/mobile a leitura das ITs, contagem de distribuição/leitura por revisão, impressão e interação do checklist.
+- [ ] SGQ-AUD-006 — Auditar as demais páginas e abas do SGQ e dos outros módulos; esta entrega não representa homologação global do ERP.
+
 ## Evidências parciais registradas em 2026-10-16
 
 - Roteador lido diretamente: 248 declarações `<Route>` e 156 imports dinâmicos encontrados por análise estática; isso não confirma que todos os arquivos existam ou carreguem.
