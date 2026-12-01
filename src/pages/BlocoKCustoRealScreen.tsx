@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-01
+ * @REVISAO: REV-BLOCO-K-CUSTO-REAL-20261201-01
+ * @STATUS_APROVACAO: TELA EXISTENTE AUTORIZADA PARA PERMANECER NO ROTEADOR; homologação visual e funcional pendente.
+ */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Download, RefreshCw, ShieldAlert, FileText, CircleHelp } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
