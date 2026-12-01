@@ -1525,7 +1525,7 @@
     },
     {
       "path": "src/pages/QualityAuditsList.tsx",
-      "sha": "60ae53d68605740f1df83b43ff363f586ab19869",
+      "sha": "ed43ff62b9d43c923b586c19d0a7a4825ecf0d6c",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-AUDITORIA-PLANO-ACAO-20261201-02 — auditoria, IT vigente, RPNC e 5W2H no schema ativo",
       "aprovadaEm": "2026-10-31",
