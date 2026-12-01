@@ -418,9 +418,20 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
         </label>
         <div className="erp-windows-system-title" aria-live="polite"><strong>{introModule ?? "SYSNQRA"}{tituloDaTela ? ` • ${tituloDaTela}` : ""}</strong><span>{introModule ?? "Módulos"}{tituloDaTela ? ` › ${tituloDaTela}` : ""}</span></div>
-        <div className="erp-windows-session">{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
+        <div className="erp-windows-session"><button type="button" className="erp-header-help" title="Ajuda da tela atual" aria-label="Abrir ajuda da tela atual" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15}/><span>Ajuda</span></button>{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
+      {helpOpen && <section className="erp-help-assistant-panel" role="dialog" aria-label={`Ajuda contextual: ${contextualHelp.title}`} aria-modal="false">
+        <header><div className="erp-help-avatar"><Bot size={17}/></div><div><strong>Assistente SYSNQRA</strong><small>Ajuda desta tela</small></div><button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)}><X size={16}/></button></header>
+        <div className="erp-help-assistant-content">
+          <h2>{contextualHelp.title}</h2><p>{contextualHelp.purpose}</p><strong>Como usar</strong><ol>{contextualHelp.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+          <strong>Campos e preenchimento</strong><ul>{contextualHelp.fields.map((field, index) => <li key={index}>{field}</li>)}</ul>
+          {contextualHelp.buttons?.length ? <><strong>Botões e ações</strong><ul>{contextualHelp.buttons.map((button, index) => <li key={index}>{button}</li>)}</ul></> : null}
+          {contextualHelp.tips?.length ? <><strong>Cuidados importantes</strong><ul>{contextualHelp.tips.map((tip, index) => <li key={index}>{tip}</li>)}</ul></> : null}
+          <small className="erp-help-status">{contextualHelp.verified ? 'Orientação cadastrada para esta rotina' : 'Orientação pendente de validação específica'} · {pathname}</small>
+          <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
+        </div>
+      </section>}
       <nav className="erp-module-navigation" aria-label="Navegação principal por módulos">
         <div className="erp-module-nav-inner">
           {visibleMenus.map(menu => {
@@ -452,37 +463,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
         {children}
       </main>
-      <nav className="erp-windows-taskbar" aria-label="Barra de tarefas Windows 11">
-        <div className="erp-windows-taskbar-pinned">
-          <button type="button" className="erp-taskbar-app erp-taskbar-start" title="Menu principal" aria-label="Abrir menu principal" onClick={() => { setStartMenuOpen(value => !value); setOpenMenu(null) }}>
-            <span className="erp-taskbar-start-mark" aria-hidden="true">S</span><span className="erp-taskbar-start-label">Menu</span>
-          </button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname === '/pageprincipal' ? 'is-active' : '')} title="Início" aria-label="Início" onClick={() => go('/pageprincipal')}><Home size={18}/></button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/cadastros/produtos') ? 'is-active' : '')} title="Cadastro de Produtos" aria-label="Cadastro de Produtos" onClick={() => go('/pageprincipal/cadastros/produtos')}><Boxes size={18}/></button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/pcp') ? 'is-active' : '')} title="Engenharia e PCP" aria-label="Engenharia e PCP" onClick={() => go('/pageprincipal/pcp')}><Factory size={18}/></button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/pcp/pedidos-pendentes') ? 'is-active' : '')} title="Pedidos Pendentes" aria-label="Pedidos Pendentes" onClick={() => go('/pageprincipal/pcp/pedidos-pendentes')}><ClipboardList size={18}/></button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/estoque') ? 'is-active' : '')} title="Estoque" aria-label="Estoque" onClick={() => go('/pageprincipal/estoque')}><Package size={18}/></button>
-          <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/vendas') ? 'is-active' : '')} title="Vendas" aria-label="Vendas" onClick={() => go('/pageprincipal/vendas')}><ShoppingCart size={18}/></button>
-        </div>
-        <div className="erp-windows-taskbar-status">
-          <button type="button" className="erp-taskbar-help" title="Ajuda desta tela" aria-label="Abrir ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15}/><span>Ajuda</span></button>
-        {helpOpen && <section className="erp-help-assistant-panel" role="dialog" aria-label={`Ajuda contextual: ${contextualHelp.title}`} aria-modal="false">
-          <header><div className="erp-help-avatar"><Bot size={17}/></div><div><strong>Assistente SYSNQRA</strong><small>Ajuda desta tela</small></div><button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)}><X size={16}/></button></header>
-          <div className="erp-help-assistant-content">
-            <h2>{contextualHelp.title}</h2><p>{contextualHelp.purpose}</p>
-            <strong>Como usar</strong><ol>{contextualHelp.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-            <strong>Campos e preenchimento</strong><ul>{contextualHelp.fields.map((field, index) => <li key={index}>{field}</li>)}</ul>
-            {contextualHelp.buttons?.length ? <><strong>Botões e ações</strong><ul>{contextualHelp.buttons.map((button, index) => <li key={index}>{button}</li>)}</ul></> : null}
-            {contextualHelp.tips?.length ? <><strong>Cuidados importantes</strong><ul>{contextualHelp.tips.map((tip, index) => <li key={index}>{tip}</li>)}</ul></> : null}
-            <small className="erp-help-status">{contextualHelp.verified ? 'Orientação cadastrada para esta rotina' : 'Orientação pendente de validação específica'} · {pathname}</small>
-            <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
-          </div>
-        </section>}
-
-          <span className="erp-taskbar-company">{sessionEmpresa || 'SYSNQRA ERP'}</span>
-          <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(now)}</time>
-        </div>
-      </nav>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
       {labelConfigOpen && <ConfiguracaoEtiquetaModal onClose={() => setLabelConfigOpen(false)} />}
