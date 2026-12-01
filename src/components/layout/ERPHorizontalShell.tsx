@@ -173,11 +173,12 @@ const menus: MenuItem[] = [
 const MODULOS_DO_OPERADOR = new Set(['Chão de Fábrica', 'Sistema SGQ'])
 
 // Selo laranja limitado às rotas com revisão aplicada neste lote; não é destaque global do menu.
-const ROTAS_NOVAS = new Set(['/pageprincipal/vendas/carteira'])\n\nconst ROTAS_ATUALIZADAS = new Set([
+const ROTAS_NOVAS = new Set(['/pageprincipal/vendas/carteira'])
+
+const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
-  '/pageprincipal/vendas/carteira',
 
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
