@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
+ * @DATA_REVISAO_APROVACAO: 2026-12-01
+ * @REVISAO: REV-RFQ-MAPA-20261201-02 — título único no shell, comparativo global real e controles arredondados sem CSS inline
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import { useEffect, useMemo, useState } from 'react'
@@ -264,10 +264,10 @@ export default function ComprasRFQ() {
         <button type="button" onClick={() => navigate('/compras/pedido')} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#CFE1E7] bg-white px-3 text-xs font-bold text-[#123B50]">Pedido de compra</button>
       </div>}
     >
-    <div className="compras-rfq-compact min-h-screen bg-slate-50 text-slate-900">
-      <main className="mx-auto max-w-[1500px] p-4 lg:p-8">
-        {error && <div className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</div>}
-        {message && <div className="mb-4 rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{message}</div>}
+    <div className="compras-rfq-compact min-h-full bg-[#F4FBFD] text-slate-900">
+      <div className="mx-auto w-full max-w-[1700px] p-3 lg:p-4">
+        {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</div>}
+        {message && <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{message}</div>}
         <section className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Menor preço global</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{money(lowestNetCost)}</p><p className="text-[10px] text-slate-500">Entre as propostas totais informadas</p></article>
           <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Variação do vencedor</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{winnerDelta === null ? '—' : winnerDelta === 0 ? 'Menor preço' : '+' + money(winnerDelta)}</p><p className="text-[10px] text-slate-500">Diferença para a menor proposta</p></article>
@@ -280,7 +280,7 @@ export default function ComprasRFQ() {
         <div className="grid gap-5 lg:grid-cols-3">
           <section className="rounded-lg border bg-white p-5 lg:col-span-1">
             <h2 className="font-medium text-[#123B50]">Fornecedores selecionados</h2>
-            <label className="mt-3 flex items-center gap-2 rounded border px-3">
+            <label className="mt-3 flex items-center gap-2 rounded-lg border px-3">
               <Search size={16} aria-hidden="true" />
               <input
                 className="min-w-0 flex-1 border-0 px-0"
@@ -292,7 +292,7 @@ export default function ComprasRFQ() {
             </label>
             <div className="mt-4 max-h-[55vh] space-y-2 overflow-y-auto">
               {loading ? <p role="status">Carregando fornecedores...</p> : visibleSuppliers.map(supplier => (
-                <label key={supplier.id} className="flex gap-3 rounded border p-3 text-sm">
+                <label key={supplier.id} className="flex gap-3 rounded-lg border p-3 text-sm">
                   <input
                     type="checkbox"
                     checked={selectedSuppliers.includes(supplier.id)}
@@ -318,52 +318,52 @@ export default function ComprasRFQ() {
             <div className="grid grid-cols-12 gap-3">
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Comprador responsável
-                <input value={buyer} onChange={event => setBuyer(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" maxLength={100} />
+                <input value={buyer} onChange={event => setBuyer(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" maxLength={100} />
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Status da aprovação
-                <select value={approvalStatus} onChange={event => setApprovalStatus(event.target.value)} className="mt-1 h-9 w-full rounded border px-3">
+                <select value={approvalStatus} onChange={event => setApprovalStatus(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3">
                   <option value="EM_ANALISE">Em análise</option><option value="APROVADO">Aprovado</option><option value="REPROVADO">Reprovado</option>
                 </select>
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Data limite
-                <input type="date" value={deadline} onChange={event => setDeadline(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" />
+                <input type="date" value={deadline} onChange={event => setDeadline(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" />
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Previsão de entrega
-                <input type="date" value={deliveryForecast} onChange={event => setDeliveryForecast(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" />
+                <input type="date" value={deliveryForecast} onChange={event => setDeliveryForecast(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" />
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Prazo para resposta
-                <input type="date" value={responseDate} onChange={event => setResponseDate(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" />
+                <input type="date" value={responseDate} onChange={event => setResponseDate(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" />
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Condição de pagamento
-                <input value={paymentCondition} onChange={event => setPaymentCondition(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" />
+                <input value={paymentCondition} onChange={event => setPaymentCondition(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" />
               </label>
               <label className="col-span-12 text-xs sm:col-span-6 lg:col-span-4">
                 Necessidade
-                <input type="date" value={needDate} onChange={event => setNeedDate(event.target.value)} className="mt-1 h-9 w-full rounded border px-3" />
+                <input type="date" value={needDate} onChange={event => setNeedDate(event.target.value)} className="mt-1 h-9 w-full rounded-lg border px-3" />
               </label>
             </div>
 
             <section className="mt-4 overflow-x-auto rounded-lg border border-slate-200 p-3">
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-[#123B50]">Mapa de valor total informado e seleção do fornecedor</h3>
-              {!selectedSuppliers.length ? <p className="text-xs text-slate-500">Selecione fornecedores no painel à esquerda para registrar as propostas.</p> : <table className="w-full min-w-[680px] text-xs"><thead><tr className="border-b bg-slate-50 text-left"><th className="p-2">Fornecedor</th><th className="p-2">valor total informado (R$)</th><th className="p-2">Prazo (dias)</th><th className="p-2">Condição de pagamento</th><th className="p-2">Validade da proposta</th><th className="p-2">Vencedor</th></tr></thead><tbody>{selectedSuppliers.map(id => { const supplier = suppliers.find(entry => entry.id === id); const quote = quotes[id] ?? { custo: '', prazo: '', condicao: '', validade: '' }; return <tr key={id} className="border-b"><td className="p-2 font-semibold">{supplier?.razao_social ?? 'Fornecedor'}</td><td className="p-2"><input aria-label={`valor total informado de ${supplier?.razao_social ?? 'fornecedor'}`} type="number" min="0" step="0.01" value={quote.custo} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, custo: event.target.value } }))} className="h-9 w-32 rounded border px-2" /></td><td className="p-2"><input aria-label={`Prazo de ${supplier?.razao_social ?? 'fornecedor'}`} type="number" min="0" step="1" value={quote.prazo} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, prazo: event.target.value } }))} className="h-9 w-24 rounded border px-2" /></td><td className="p-2"><input aria-label={`Condição de pagamento de ${supplier?.razao_social ?? 'fornecedor'}`} value={quote.condicao} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, condicao: event.target.value } }))} className="h-9 w-40 rounded border px-2" /></td><td className="p-2"><input aria-label={`Validade da proposta de ${supplier?.razao_social ?? 'fornecedor'}`} type="date" value={quote.validade} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, validade: event.target.value } }))} className="h-9 w-36 rounded border px-2" /></td><td className="p-2 text-center"><input type="radio" name="rfq-winner" checked={winnerId === id} onChange={() => setWinnerId(id)} aria-label={`Selecionar ${supplier?.razao_social ?? 'fornecedor'} como vencedor`} /></td></tr> })}</tbody></table>}
+              {!selectedSuppliers.length ? <p className="text-xs text-slate-500">Selecione fornecedores no painel à esquerda para registrar as propostas.</p> : <table className="w-full min-w-[680px] text-xs"><thead><tr className="border-b bg-slate-50 text-left"><th className="p-2">Fornecedor</th><th className="p-2">valor total informado (R$)</th><th className="p-2">Prazo (dias)</th><th className="p-2">Condição de pagamento</th><th className="p-2">Validade da proposta</th><th className="p-2">Vencedor</th></tr></thead><tbody>{selectedSuppliers.map(id => { const supplier = suppliers.find(entry => entry.id === id); const quote = quotes[id] ?? { custo: '', prazo: '', condicao: '', validade: '' }; return <tr key={id} className="border-b"><td className="p-2 font-semibold">{supplier?.razao_social ?? 'Fornecedor'}</td><td className="p-2"><input aria-label={`valor total informado de ${supplier?.razao_social ?? 'fornecedor'}`} type="number" min="0" step="0.01" value={quote.custo} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, custo: event.target.value } }))} className="h-9 w-32 rounded-lg border px-2" /></td><td className="p-2"><input aria-label={`Prazo de ${supplier?.razao_social ?? 'fornecedor'}`} type="number" min="0" step="1" value={quote.prazo} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, prazo: event.target.value } }))} className="h-9 w-24 rounded-lg border px-2" /></td><td className="p-2"><input aria-label={`Condição de pagamento de ${supplier?.razao_social ?? 'fornecedor'}`} value={quote.condicao} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, condicao: event.target.value } }))} className="h-9 w-40 rounded-lg border px-2" /></td><td className="p-2"><input aria-label={`Validade da proposta de ${supplier?.razao_social ?? 'fornecedor'}`} type="date" value={quote.validade} onChange={event => setQuotes(current => ({ ...current, [id]: { ...quote, validade: event.target.value } }))} className="h-9 w-36 rounded-lg border px-2" /></td><td className="p-2 text-center"><input type="radio" name="rfq-winner" checked={winnerId === id} onChange={() => setWinnerId(id)} aria-label={`Selecionar ${supplier?.razao_social ?? 'fornecedor'} como vencedor`} /></td></tr> })}</tbody></table>}
               {justificationRequired && <p className="mt-2 text-xs font-semibold text-amber-700">O fornecedor escolhido tem custo acima do menor valor (R$ {lowestNetCost?.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}). Justificativa obrigatória.</p>}
               <label className="mt-3 block text-xs font-semibold text-slate-700">Justificativa de escolha {justificationRequired ? '(obrigatória)' : '(opcional)'}
-                <textarea value={justification} onChange={event => setJustification(event.target.value)} disabled={!justificationRequired} className="mt-1 min-h-20 w-full rounded border p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400" placeholder={justificationRequired ? 'Explique o motivo comercial/técnico para escolher uma proposta mais cara.' : 'Não exigida quando o menor valor total informado é selecionado.'} />
+                <textarea value={justification} onChange={event => setJustification(event.target.value)} disabled={!justificationRequired} className="mt-1 min-h-20 w-full rounded-lg border p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400" placeholder={justificationRequired ? 'Explique o motivo comercial/técnico para escolher uma proposta mais cara.' : 'Não exigida quando o menor valor total informado é selecionado.'} />
               </label>
             </section>
 
             <div className="mt-5 grid grid-cols-12 gap-2">
               <div className="relative col-span-12 min-w-0 sm:col-span-6 lg:col-span-7">
-                <input value={productQuery} onChange={event => { setProductQuery(event.target.value); setProductId('') }} onKeyDown={event => { if (event.key === 'Enter' && visibleProducts[0]) { event.preventDefault(); setProductId(visibleProducts[0].id); setProductQuery(visibleProducts[0].codigo + ' — ' + visibleProducts[0].nome) } }} placeholder="Digite código ou descrição do produto..." className="h-9 w-full rounded border px-3" aria-label="Pesquisar produto por código ou descrição" />
-                {productQuery && !productId && <div className="absolute left-0 right-0 top-11 z-20 max-h-56 overflow-auto rounded border bg-white shadow-lg">{visibleProducts.map(product => <button key={product.id} type="button" className="block w-full border-b px-3 py-2 text-left text-xs hover:bg-slate-50" onClick={() => { setProductId(product.id); setProductQuery(product.codigo + ' — ' + product.nome) }}><strong>{product.codigo}</strong> — {product.nome} <span className="text-slate-500">({product.unidade})</span></button>)}{!visibleProducts.length && <p className="px-3 py-3 text-xs text-slate-500">Nenhum produto ativo encontrado.</p>}</div>}
+                <input value={productQuery} onChange={event => { setProductQuery(event.target.value); setProductId('') }} onKeyDown={event => { if (event.key === 'Enter' && visibleProducts[0]) { event.preventDefault(); setProductId(visibleProducts[0].id); setProductQuery(visibleProducts[0].codigo + ' — ' + visibleProducts[0].nome) } }} placeholder="Digite código ou descrição do produto..." className="h-9 w-full rounded-lg border px-3" aria-label="Pesquisar produto por código ou descrição" />
+                {productQuery && !productId && <div className="absolute left-0 right-0 top-11 z-20 max-h-56 overflow-auto rounded-lg border bg-white shadow-lg">{visibleProducts.map(product => <button key={product.id} type="button" className="block w-full border-b px-3 py-2 text-left text-xs hover:bg-slate-50" onClick={() => { setProductId(product.id); setProductQuery(product.codigo + ' — ' + product.nome) }}><strong>{product.codigo}</strong> — {product.nome} <span className="text-slate-500">({product.unidade})</span></button>)}{!visibleProducts.length && <p className="px-3 py-3 text-xs text-slate-500">Nenhum produto ativo encontrado.</p>}</div>}
               </div>
-              <input aria-label="Quantidade" type="number" min="0.0001" step="0.0001" value={quantity} onChange={event => setQuantity(event.target.value)} className="col-span-6 h-9 rounded border px-3 sm:col-span-3 lg:col-span-2" />
-              <button type="button" onClick={addItem} className="col-span-6 flex h-9 items-center justify-center gap-1 rounded bg-[#123B50] text-xs text-white sm:col-span-3 lg:col-span-3">
+              <input aria-label="Quantidade" type="number" min="0.0001" step="0.0001" value={quantity} onChange={event => setQuantity(event.target.value)} className="col-span-6 h-9 rounded-lg border px-3 sm:col-span-3 lg:col-span-2" />
+              <button type="button" onClick={addItem} className="col-span-6 flex h-9 items-center justify-center gap-1 rounded-lg bg-[#123B50] text-xs text-white sm:col-span-3 lg:col-span-3">
                 <Plus size={15} /> Adicionar
               </button>
             </div>
@@ -392,19 +392,18 @@ export default function ComprasRFQ() {
 
             <label className="mt-4 block text-xs">
               Observações da cotação
-              <textarea value={notes} onChange={event => setNotes(event.target.value)} className="mt-1 min-h-24 w-full rounded border p-3 text-sm" />
+              <textarea value={notes} onChange={event => setNotes(event.target.value)} className="mt-1 min-h-24 w-full rounded-lg border p-3 text-sm" />
             </label>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
               <span className="text-sm text-slate-600">{selectedSuppliers.length} fornecedor(es) · {totalQuantity} unidade(s)</span>
-              <button type="button" disabled={busy || loading} onClick={() => void save()} className="flex min-h-11 items-center justify-center gap-2 rounded bg-[#2D8DB8] px-5 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="button" disabled={busy || loading} onClick={() => void save()} className="flex h-9 items-center justify-center gap-2 rounded-lg bg-[#2D8DB8] px-5 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50">
                 <Save size={16} /> {busy ? 'Salvando...' : 'Guardar RFQ'}
               </button>
             </div>
           </section>
         </div>
-      </main>
-      <style>{`.compras-rfq-compact header>div{min-height:44px!important;padding:6px 12px!important}.compras-rfq-compact main{max-width:none!important;padding:8px!important}.compras-rfq-compact .rounded,.compras-rfq-compact .rounded-md,.compras-rfq-compact .rounded-lg{border-radius:8px!important}.compras-rfq-compact section{padding:12px!important}.compras-rfq-compact input:not([type=checkbox]):not([type=radio]),.compras-rfq-compact select{height:36px!important;min-height:36px!important;border-radius:8px!important;font-size:12px!important}.compras-rfq-compact textarea{border-radius:8px!important;font-size:12px!important}.compras-rfq-compact table{font-size:11px!important}.compras-rfq-compact th,.compras-rfq-compact td{padding:6px 8px!important}.compras-rfq-compact button{border-radius:8px!important;font-size:11px!important}
-`}</style>
+      </div>
+
     </div>
     </VendasLayout>
   )
