@@ -304,3 +304,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] MTR-006 — Implementar etiquetas AMB-COLETA, histórico e relatórios ambientais por elastômero e período.
 - [ ] MTR-007 — Migration aditiva, RLS/grants tenant-scoped, validação de licenças no banco e testes de concorrência, permissão e fluxo ponta a ponta.
 - [ ] MTR-008 — Homologar visual, rotas, menu SGQ, destaque laranja, type-check, lint, lock e Vercel READY.
+
+- [ ] EST-005 — Aplicar e validar migration segura para confirmação de consumo real por OP. A função public.erp_confirmar_consumo_op está ausente no Supabase conectado; a migration antiga 20261108210000 contém a função, mas declara expressamente que não deve ser aplicada remotamente nesta entrega.
+- [ ] EST-006 — Criar/validar RPC de recebimento NF-e completo. A função public.erp_confirmar_recebimento_nfe chamada pela tela XML está ausente no Supabase conectado; fn_receber_lote_almoxarifado existe, mas não persiste todos os dados fiscais da chave/XML.
+- [ ] EST-007 — Completar FEFO server-side para separação/transferência e acrescentar leitura de lote/validade/qualidade com bloqueio de retrabalho/RPNC; a RPC atual de separação valida lote aprovado, mas não escolhe automaticamente o lote FEFO.
