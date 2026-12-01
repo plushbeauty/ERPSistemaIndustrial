@@ -765,9 +765,9 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "4cbe7cd77d321a3f51424477d26668addfc204e2",
+      "sha": "babeefcfca733c6c1dc3a442fe1a0982677e5bd9",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.",
+      "revisao": "REV-ESTOQUE-CONSUMO-OP-20261201-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.",
       "aprovadaEm": "2026-11-02",
       "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual original de 2026-11-02 preservada"
     },
