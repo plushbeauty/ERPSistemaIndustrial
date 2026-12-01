@@ -17,6 +17,11 @@ export default function EstoqueMovimentacaoInventario(){
  const [positions,setPositions]=useState<Position[]>([])
  const [products,setProducts]=useState<Record<string,Product>>({})
  const [selected,setSelected]=useState<Position|null>(null)
+ const [originCode,setOriginCode]=useState('')
+ const [destinationCode,setDestinationCode]=useState('')
+ const [origin,setOrigin]=useState<{id:string;codigo:string;nome:string}|null>(null)
+ const [destination,setDestination]=useState<{id:string;codigo:string;nome:string}|null>(null)
+ const [transferQty,setTransferQty]=useState('')
  const [count,setCount]=useState('')
  const [reason,setReason]=useState('')
  const [loading,setLoading]=useState(false)
@@ -76,6 +81,15 @@ export default function EstoqueMovimentacaoInventario(){
   }catch(e){setError(e instanceof Error?e.message:'Falha na aprovação/aplicação do ajuste.')}
   finally{setSaving(false)}
  }
+ const resolveLocation=async(code:string,kind:'origin'|'destination')=>{
+  const value=code.trim();if(!value)return
+  setError('');const result=await supabase.from('erp_estoque_localizacoes').select('id,codigo,nome').eq('codigo',value).eq('ativo',true).maybeSingle()
+  if(result.error){setError(result.error.message);return}
+  if(!result.data){setError('Endereço não localizado ou inativo.');return}
+  const item={id:result.data.id,codigo:result.data.codigo,nome:result.data.nome}
+  if(kind==='origin')setOrigin(item);else setDestination(item)
+  setNotice('Endereço identificado: '+item.codigo+' · '+item.nome)
+ }
  const saveCount=async()=>{
   if(!inventory||!selected||count===''||!Number.isFinite(Number(count))||Number(count)<0){setError('Selecione uma posição e informe uma contagem válida.');return}
   setSaving(true);setError('');setNotice('')
@@ -119,6 +133,20 @@ export default function EstoqueMovimentacaoInventario(){
      <p className="text-[10px] leading-relaxed text-slate-500">A aprovação exige segunda contagem quando há divergência, justificativa mínima e permissão de aprovação. O banco registra a movimentação e a trilha de auditoria.</p>
     </div>
    </article>
-  </section>:<section className="rounded-lg border border-[#D3E3EA] bg-white p-4"><h2 className="text-sm font-black text-[#123B50]">{mode==='transferencia'?'Transferência entre endereços':'Separação de material para OP'}</h2><p className="mt-2 text-xs text-slate-600">{mode==='transferencia'?'A leitura e conferência de origem/destino está prevista neste fluxo. A confirmação ficará habilitada quando o RPC transacional de transferência por lote/endereço estiver validado no banco.':'A separação transacional já está disponível na rotina dedicada, que valida OP, produto e lote.'}</p><div className="mt-3 flex flex-wrap gap-2">{mode==='separacao'?<Link className={btn+' bg-[#123B50] text-white'} to="/pageprincipal/estoque/separacao">Abrir separação de OP</Link>:<button disabled className={btn+' bg-slate-200 text-slate-500'}>Confirmar transferência · aguardando RPC</button>}</div></section>}
+  </section>:mode==='transferencia'?<section className="grid grid-cols-1 gap-3 xl:grid-cols-[1fr_1fr]">
+   <article className="rounded-lg border border-[#D3E3EA] bg-white p-3"><h2 className="text-sm font-black text-[#123B50]">Transferência entre endereços</h2><p className="mt-1 text-[10px] text-slate-500">Leia o produto e os endereços físicos. A gravação só será liberada quando houver RPC transacional validada.</p>
+    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+     <label className="text-[10px] font-bold text-slate-600">ENDEREÇO DE ORIGEM<input className={field+' mt-1'} value={originCode} onChange={e=>setOriginCode(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void resolveLocation(originCode,'origin')}}} placeholder="Leia código da origem"/><button className={btn+' mt-1 border border-[#D3E3EA] text-[#123B50]'} onClick={()=>void resolveLocation(originCode,'origin')}>Validar origem</button></label>
+     <label className="text-[10px] font-bold text-slate-600">ENDEREÇO DE DESTINO<input className={field+' mt-1'} value={destinationCode} onChange={e=>setDestinationCode(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void resolveLocation(destinationCode,'destination')}}} placeholder="Leia código do destino"/><button className={btn+' mt-1 border border-[#D3E3EA] text-[#123B50]'} onClick={()=>void resolveLocation(destinationCode,'destination')}>Validar destino</button></label>
+    </div>
+    <div className="mt-3 grid grid-cols-2 gap-2 text-xs"><div className="rounded bg-[#F4FBFD] p-2">Origem<br/><b>{origin?origin.codigo+' · '+origin.nome:'Não validada'}</b></div><div className="rounded bg-[#F4FBFD] p-2">Destino<br/><b>{destination?destination.codigo+' · '+destination.nome:'Não validado'}</b></div></div>
+   </article>
+   <article className="rounded-lg border border-[#D3E3EA] bg-white p-3"><h2 className="text-sm font-black text-[#123B50]">Produto e quantidade</h2><p className="mt-1 text-[10px] text-slate-500">Use o leitor no campo superior para localizar o SKU ou código de barras.</p>
+    <div className="mt-3 rounded bg-[#F4FBFD] p-3 text-xs"><b>{product?product.codigo+' · '+product.nome:'Nenhum produto localizado'}</b></div>
+    <label className="mt-3 block text-[10px] font-bold text-slate-600">Quantidade a transferir<input className={field+' mt-1'} type="number" min="0.001" step="0.001" value={transferQty} onChange={e=>setTransferQty(e.target.value)} placeholder="0,000"/></label>
+    <button disabled className={btn+' mt-3 w-full bg-slate-200 text-slate-500'}>Confirmar transferência · aguardando RPC</button>
+    <p className="mt-2 text-[10px] text-amber-800">A confirmação permanece bloqueada para impedir alteração direta de saldos sem validação atômica de lote, reserva e endereço.</p>
+   </article>
+  </section>:<section className="rounded-lg border border-[#D3E3EA] bg-white p-4"><h2 className="text-sm font-black text-[#123B50]">Separação de material para OP</h2><p className="mt-2 text-xs text-slate-600">A separação transacional está disponível na rotina dedicada, que valida OP, produto e lote.</p><div className="mt-3 flex flex-wrap gap-2"><Link className={btn+' bg-[#123B50] text-white'} to="/pageprincipal/estoque/separacao">Abrir separação de OP</Link></div></section>}
  </main>
 }
