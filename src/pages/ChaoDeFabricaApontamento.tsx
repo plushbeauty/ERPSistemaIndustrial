@@ -10,7 +10,7 @@
  * banco) e a ficha de processo é lida online de erp_fichas_processo + erp_ficha_processo_operacoes +
  * receita APROVADA. Sem dado de demonstração: consulta que falha é declarada na tela.
  */
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, Clock3, Factory, FileText, LogIn, Package, Play, RefreshCw, Route, Square, Trash2, UserRound, Wrench } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import MobileScannerPairingButton from '../components/scanner/MobileScannerPairingButton'
