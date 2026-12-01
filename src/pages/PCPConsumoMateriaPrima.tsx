@@ -1,7 +1,7 @@
 import { useEffect,useMemo,useState } from 'react'
 import { AlertTriangle,Barcode,Factory,RefreshCw,ScanLine,ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
-type OP={id:string;numero_op:string;produto_id:string|null;status:string;ficha_id:string|null;maquina_id:string|null}
+type OP={id:string;numero_op:string;produto_id:string|null;status:string;ficha_id:string|null;maquina_id:string|null;quantidade:number|null}
 type Machine={id:string;codigo:string;nome:string;status:string|null}
 type Product={id:string;codigo:string;nome:string;unidade:string|null}
 type Bom={componente_id:string;quantidade:number;unidade_medida:string|null;vigente:boolean|null}
@@ -19,16 +19,16 @@ export default function PCPConsumoMateriaPrima(){
  const op=ops.find(x=>x.id===opId),bomIds=useMemo(()=>new Set(bom.filter(x=>x.vigente!==false).map(x=>x.componente_id)),[bom])
  const machine=machines.find(x=>x.id===machineId),material=lot?products[lot.produto_id]:undefined
  useEffect(()=>{void(async()=>{setLoading(true);try{
-  const [o,m]=await Promise.all([supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,status,ficha_id,maquina_id').not('status','in','("ENCERRADA","CANCELADA")').order('criado_em',{ascending:false}).limit(200),supabase.from('erp_maquinas').select('id,codigo,nome,status').eq('ativo',true).order('codigo')])
+  const [o,m]=await Promise.all([supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,status,ficha_id,maquina_id,quantidade').not('status','in','("ENCERRADA","CANCELADA")').order('criado_em',{ascending:false}).limit(200),supabase.from('erp_maquinas').select('id,codigo,nome,status').eq('ativo',true).order('codigo')])
   if(o.error)throw o.error;if(m.error)throw m.error
   setOps((o.data??[]) as OP[]);setMachines((m.data??[]) as Machine[])
   const ids=[...new Set((o.data??[]).map((x:any)=>x.produto_id).filter(Boolean))]
   if(ids.length){const p=await supabase.from('erp_produtos').select('id,codigo,nome,unidade').in('id',ids);if(p.error)throw p.error;setProducts(Object.fromEntries((p.data??[]).map((x:Product)=>[x.id,x])))}
  }catch(e){setError(e instanceof Error?e.message:'Falha ao carregar OPs e máquinas.')}finally{setLoading(false)}})()},[])
  useEffect(()=>{void(async()=>{setBom([]);setOutputLots([]);setOutputLotId('');if(!op)return
-  if(op.ficha_id){const b=await supabase.from('erp_ficha_itens').select('componente_id,quantidade,unidade_medida,vigente').eq('ficha_id',op.ficha_id).eq('vigente',true).order('sequencia');if(b.error){setError(b.error.message);return}setBom((b.data??[]) as Bom[])}
+  if(op.ficha_id){const b=await supabase.from('erp_ficha_itens').select('componente_id,quantidade,unidade_medida,vigente').eq('ficha_id',op.ficha_id).eq('vigente',true).order('sequencia');if(b.error){setError(b.error.message);return}setBom((b.data??[]) as Bom[]);const componentIds=[...new Set((b.data??[]).map((x:any)=>x.componente_id))];if(componentIds.length){const cp=await supabase.from('erp_produtos').select('id,codigo,nome,unidade').in('id',componentIds);if(cp.error){setError(cp.error.message);return}setProducts(prev=>({...prev,...Object.fromEntries((cp.data??[]).map((x:Product)=>[x.id,x]))}))}}
   const l=await supabase.from('erp_estoque_lotes').select('id,lote_interno,produto_id').eq('ordem_producao_id',op.id).order('created_at',{ascending:false});if(l.error){setError(l.error.message);return}setOutputLots(l.data??[])
-  if(op.maquina_id)setMachineId(op.maquina_id)
+  setMachineId(op.maquina_id??'')
  })()},[op])
  const findLot=async()=>{const code=scan.trim();if(!code)return;setError('');setNotice('');setLot(null);setAddresses([]);setAddressId('')
   try{const [r,p]=await Promise.all([supabase.from('erp_estoque_lotes_rastreabilidade').select('id,produto_id,lote_fornecedor,quantidade_disponivel,status_qualidade').eq('lote_fornecedor',code).maybeSingle(),supabase.from('erp_estoque_lotes').select('id,produto_id,lote_interno,quantidade_disponivel,status_inspecao').eq('lote_interno',code).maybeSingle()])
@@ -51,7 +51,7 @@ export default function PCPConsumoMateriaPrima(){
   {error&&<div role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertTriangle size={14} className="mr-2 inline"/>{error}</div>}{notice&&<div role="status" className="rounded-md border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">{notice}</div>}
   <section className="grid grid-cols-1 gap-3 lg:grid-cols-3">
    <label className="rounded-lg border border-[#D3E3EA] bg-white p-3 text-[10px] font-bold text-slate-600">ORDEM DE PRODUÇÃO<select className={field+' mt-1'} value={opId} onChange={e=>{setOpId(e.target.value);setLot(null)}}><option value="">Selecione a OP</option>{ops.map(x=><option key={x.id} value={x.id}>{x.numero_op} · {x.status}</option>)}</select></label>
-   <label className="rounded-lg border border-[#D3E3EA] bg-white p-3 text-[10px] font-bold text-slate-600">MÁQUINA<select className={field+' mt-1'} value={machineId} onChange={e=>setMachineId(e.target.value)}><option value="">Selecione a máquina</option>{machines.map(x=><option key={x.id} value={x.id}>{x.codigo} · {x.nome}</option>)}</select></label>
+   <label className="rounded-lg border border-[#D3E3EA] bg-white p-3 text-[10px] font-bold text-slate-600">MÁQUINA<select className={field+' mt-1'} value={op?.maquina_id??''} disabled><option value="">{opId?'OP sem máquina vinculada':'Selecione primeiro a OP'}</option>{machines.map(x=><option key={x.id} value={x.id}>{x.codigo} · {x.nome}</option>)}</select></label>
    <label className="rounded-lg border border-[#D3E3EA] bg-white p-3 text-[10px] font-bold text-slate-600">LOTE PRODUZIDO / SAÍDA<select className={field+' mt-1'} value={outputLotId} onChange={e=>setOutputLotId(e.target.value)}><option value="">Selecione lote vinculado à OP</option>{outputLots.map((x:any)=><option key={x.id} value={x.id}>{x.lote_interno} · {products[x.produto_id]?.codigo??x.produto_id}</option>)}</select></label>
   </section>
   <section className="grid grid-cols-1 gap-3 xl:grid-cols-2">
