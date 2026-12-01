@@ -21,6 +21,7 @@ import { supabase } from '../lib/supabaseClient'
 import VendasLayout, { type SalesNavSection } from './VendasLayout'
 import { fetchAllPages } from '../lib/supabasePagination'
 import { parseBoleto } from '../lib/boleto'
+import MobileScannerPairingButton from '../components/scanner/MobileScannerPairingButton'
 
 type Kind = 'PAGAR' | 'RECEBER'
 const financeNav: SalesNavSection[] = [{ label:'Financeiro', items:[{label:'Caixa',href:'/financeiro/caixa',icon:CalendarClock},{label:'Contas a pagar',href:'/financeiro/contas-pagar',icon:CalendarClock},{label:'Contas a receber',href:'/financeiro/contas-receber',icon:CalendarClock},{label:'Fluxo de caixa',href:'/financeiro/fluxo-caixa',icon:CalendarClock},{label:'Conciliação',href:'/financeiro/reconciliacao',icon:CalendarClock},{label:'Importar extratos',href:'/financeiro/importar-extratos',icon:CalendarClock},{label:'Ano fiscal',href:'/financeiro/ano-fiscal',icon:CalendarClock},{label:'Custos padrão',href:'/financeiro/custo-padrao',icon:CalendarClock}] }]
@@ -407,6 +408,25 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
     }
   }
 
+  useEffect(() => {
+    const receiveMobileScan = (event: Event) => {
+      const detail = (event as CustomEvent<{ value?: string; finalidade?: string }>).detail
+      if (detail?.finalidade !== 'FINANCEIRO_TITULOS' || !detail.value) return
+      setBarcode(detail.value)
+      try {
+        const parsed = parseBoleto(detail.value)
+        setForm(current => ({ ...current, document: parsed.codigoBarras, ...(parsed.valor ? { total: parsed.valor.toFixed(2) } : {}), ...(parsed.vencimento ? { firstDue: parsed.vencimento } : {}), description: current.description || `Boleto bancário • banco ${parsed.banco}` }))
+        setBarcodeMessage(`Código recebido pelo celular. Banco ${parsed.banco}; confira valor e vencimento antes de gravar.`)
+        setError('')
+      } catch (cause) {
+        setBarcodeMessage('')
+        setError(cause instanceof Error ? cause.message : 'Código recebido, mas não reconhecido como boleto.')
+      }
+    }
+    window.addEventListener('erp:mobile-scan-result', receiveMobileScan)
+    return () => window.removeEventListener('erp:mobile-scan-result', receiveMobileScan)
+  }, [])
+
   const startScanner = async () => {
     setError('')
     setScannerOpen(true)
@@ -465,6 +485,7 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
             </select>
           </label>}
           <button type="button" onClick={() => void load()} disabled={loading || busy} className="inline-flex h-8 items-center gap-2 rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-semibold disabled:opacity-50"><RefreshCw size={15}/>Atualizar</button>
+          <MobileScannerPairingButton finalidade="FINANCEIRO_TITULOS" referencia={kind}/>
           <button type="button" onClick={openNew} disabled={!companyId || busy} className="inline-flex h-8 items-center gap-2 rounded-[2px] bg-[#123B50] px-3 text-xs font-semibold text-white disabled:opacity-50"><Plus size={15}/>Novo título</button>
         </div>
       </header>
