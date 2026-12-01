@@ -182,6 +182,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/qualidade/moagem-reaproveitamento',
   '/pageprincipal/qualidade/mtr-coleta-borracha',
   '/pageprincipal/qualidade/graficos-refugo',
+  '/pageprincipal/compras/rfq',
   '/pageprincipal/estoque/movimentacao-inventario',
   '/pageprincipal/chao-de-fabrica/consumo-materia-prima',
   '/pageprincipal/estoque/recebimento-lotes',
