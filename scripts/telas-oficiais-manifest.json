@@ -1421,9 +1421,9 @@
     },
     {
       "path": "src/pages/QualidadeGraficosRefugo.tsx",
-      "sha": "f8424615de9189cd306b52cee3691fda5584d136",
+      "sha": "c674c6e706524962c5d1dad1451b7ca141be45d7",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
+      "revisao": "QAL-KPI-20261201-02 — filtros de processo/máquina/molde propagados às consultas derivadas, RPNCs por OP sem duplicação e metas exibidas com a unidade cadastrada.",
       "aprovadaEm": "2026-11-04",
       "statusAprovacao": "PADRAO UNICO DE COR APLICADO POR ORDEM DO PROPRIETARIO EM 2026-11-04"
     },
