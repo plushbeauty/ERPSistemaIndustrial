@@ -2,8 +2,8 @@
  * @REVISAO: REV-COLUNAS-BANCO-20261104-01 — ordem do proprietário "telas travadas vc destrava": a listagem de OPs ordenava por 'criado_em', coluna que não existe em erp_ordens_producao; a query falhava e derrubava o carregamento da tela. Leitura corrigida para 'created_at'.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: "todos os edits do módulo estoque estão desalinhados e fora de tamanho". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).
- * @STATUS_APROVACAO: CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela
+ * @REVISAO: REV-ESTOQUE-REGUA-30PX-20261102-01 + REV-ESTOQUE-LEITOR-CODIGO-BARRAS-20261201-01 — mantém régua compacta e adiciona leitura USB de código de produto/endereço com resolução tenant-scoped.
+ * @STATUS_APROVACAO: INCREMENTO DE LEITOR AUTORIZADO EM 2026-12-01; FEFO e movimentos continuam validados no servidor; contratos existentes preservados
  */
 /**
  * =========================================================================
@@ -69,7 +69,7 @@ export default function EstoqueAlmoxarifadoCompact(){
   if(scannerMode==='produto'){
    const foundProduct=products.find(p=>(p.codigo_barras||'').trim().toLowerCase()===code.toLowerCase()||p.codigo.trim().toLowerCase()===code.toLowerCase())
    if(!foundProduct){setError('Código de barras/código interno não localizado nesta empresa.');return}
-   setProductId(foundProduct.id);setProductSearch(foundProduct.codigo+' • '+foundProduct.nome);setQuery(foundProduct.codigo)
+   setProductId(foundProduct.id);setProductSearch(foundProduct.codigo+' • '+foundProduct.nome);setQuery(foundProduct.codigo);setStockPage(0);setHistoryPage(0);setInventoryPage(0)
    setMessage('Produto identificado: '+foundProduct.codigo+' • '+foundProduct.nome+'.')
   }else{
    if(tab==='inventario'){setError('A contagem atual usa contrato por produto; leitura de endereço exige o inventário por posição v3.');return}
