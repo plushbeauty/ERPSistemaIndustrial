@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, ArrowLeftRight, Barcode, ClipboardList, PackageCheck, RefreshCw, ScanLine, Search, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, ArrowLeftRight, ClipboardList, PackageCheck, RefreshCw, ScanLine, Search, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 
