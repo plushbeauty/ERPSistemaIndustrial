@@ -1,0 +1,109 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AlertTriangle, ArrowLeftRight, Barcode, ClipboardList, PackageCheck, RefreshCw, ScanLine, Search, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { supabase } from '../lib/supabaseClient'
+
+type Product = { id:string; codigo:string; codigo_barras:string|null; nome:string; unidade:string|null }
+type Position = { id:string; produto_id:string; lote_id:string|null; lote_tipo:string|null; endereco_id:string|null; quantidade_sistema_congelada:number; contagem_1:number|null; contagem_2:number|null; variancia:number|null; ajustado:boolean }
+type Inventory = { id:string; status:string; observacao:string|null; iniciado_em:string }
+const field='h-9 w-full rounded-md border border-[#C9DCE5] bg-white px-3 text-xs text-[#123B50] outline-none focus:border-[#2D8DB8] focus:ring-2 focus:ring-[#2D8DB8]/15'
+const btn='inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40'
+const fmt=(n:number)=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:3})
+export default function EstoqueMovimentacaoInventario(){
+ const [mode,setMode]=useState<'transferencia'|'inventario'|'separacao'>('inventario')
+ const [scan,setScan]=useState('')
+ const [product,setProduct]=useState<Product|null>(null)
+ const [inventory,setInventory]=useState<Inventory|null>(null)
+ const [positions,setPositions]=useState<Position[]>([])
+ const [products,setProducts]=useState<Record<string,Product>>({})
+ const [selected,setSelected]=useState<Position|null>(null)
+ const [count,setCount]=useState('')
+ const [reason,setReason]=useState('')
+ const [loading,setLoading]=useState(false)
+ const [saving,setSaving]=useState(false)
+ const [error,setError]=useState('')
+ const [notice,setNotice]=useState('')
+ const inputRef=useRef<HTMLInputElement>(null)
+ const load=useCallback(async()=>{
+  setLoading(true);setError('')
+  try{
+   const inv=await supabase.from('erp_estoque_inventarios').select('id,status,observacao,iniciado_em').eq('status','aberto').order('iniciado_em',{ascending:false}).limit(1).maybeSingle<Inventory>()
+   if(inv.error)throw inv.error
+   setInventory(inv.data??null)
+   if(inv.data){
+    const pos=await supabase.from('erp_estoque_inventario_posicoes').select('id,produto_id,lote_id,lote_tipo,endereco_id,quantidade_sistema_congelada,contagem_1,contagem_2,variancia,ajustado').eq('inventario_id',inv.data.id).order('created_at')
+    if(pos.error)throw pos.error
+    const rows=(pos.data??[]) as Position[];setPositions(rows)
+    const ids=[...new Set(rows.map(x=>x.produto_id))]
+    if(ids.length){const pr=await supabase.from('erp_produtos').select('id,codigo,codigo_barras,nome,unidade').in('id',ids);if(pr.error)throw pr.error;setProducts(Object.fromEntries((pr.data??[]).map((x:Product)=>[x.id,x])))}
+   }else{setPositions([]);setProducts({})}
+  }catch(e){setError(e instanceof Error?e.message:'Falha ao carregar inventário.')}
+  finally{setLoading(false)}
+ },[])
+ useEffect(()=>{void load();inputRef.current?.focus()},[load])
+ const completed=positions.filter(p=>p.contagem_1!==null||p.contagem_2!==null).length
+ const scanProduct=async()=>{
+  const code=scan.trim();if(!code)return
+  setError('');setNotice('')
+  const q=await supabase.from('erp_produtos').select('id,codigo,codigo_barras,nome,unidade').or('codigo.eq.'+code+',codigo_barras.eq.'+code).limit(1).maybeSingle<Product>()
+  if(q.error){setError(q.error.message);return}
+  if(!q.data){setProduct(null);setError('Produto não localizado pelo código/SKU ou código de barras.');return}
+  setProduct(q.data)
+  const pos=positions.find(p=>p.produto_id===q.data!.id&&!p.ajustado)
+  if(pos){setSelected(pos);setCount(String(pos.contagem_1??''));setNotice('Produto localizado no inventário aberto. Informe a contagem física.')}
+  else setNotice('Produto localizado. Não há posição aberta deste produto no inventário atual.')
+ }
+ const startInventory=async()=>{
+  setSaving(true);setError('');setNotice('')
+  try{
+   const r=await supabase.rpc('erp_estoque_inventario_iniciar_v3',{p_escopo_tipo:'geral',p_observacao:'Inventário físico iniciado pelo leitor de código de barras',p_limite_critico_quantidade:10,p_limite_critico_percentual:10})
+   if(r.error)throw r.error
+   setNotice('Inventário físico aberto. Posições congeladas pelo servidor.');await load()
+  }catch(e){setError(e instanceof Error?e.message:'Não foi possível iniciar o inventário.')}
+  finally{setSaving(false)}
+ }
+ const saveCount=async()=>{
+  if(!inventory||!selected||count===''||!Number.isFinite(Number(count))||Number(count)<0){setError('Selecione uma posição e informe uma contagem válida.');return}
+  setSaving(true);setError('');setNotice('')
+  try{
+   const number=selected.contagem_1===null?1:2
+   await supabase.rpc('erp_estoque_inventario_contar_v3',{p_inventario_id:inventory.id,p_posicao_id:selected.id,p_quantidade:Number(count),p_numero_contagem:number}).then(({error})=>{if(error)throw error})
+   setNotice(number===1?'Primeira contagem registrada. Divergências exigem segunda contagem e aprovação.':'Segunda contagem registrada; ajuste continua sujeito à aprovação.');
+   setSelected(null);setProduct(null);setScan('');setCount('');await load();inputRef.current?.focus()
+  }catch(e){setError(e instanceof Error?e.message:'Falha ao registrar contagem.')}
+  finally{setSaving(false)}
+ }
+ const selectedName=selected?products[selected.produto_id]?.nome??'Produto':product?.nome??'—'
+ const diff=selected&&count!==''?Number(count)-Number(selected.quantidade_sistema_congelada):null
+ const queue=useMemo(()=>positions.filter(p=>!p.ajustado),[positions])
+ return <main className="mx-auto w-full max-w-[1500px] space-y-3 p-3" data-synqra-density="30px">
+  <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D3E3EA] bg-white px-4 py-3">
+   <div><div className="text-[10px] font-bold uppercase tracking-[.16em] text-[#2D8DB8]">Estoque · Operação física</div><h1 className="text-base font-black text-[#123B50]">Movimentação & Inventário Físico</h1><p className="text-[11px] text-slate-500">Leitura de produto, lote, contagem e rastreabilidade com validação no servidor.</p></div>
+   <button className={btn+' border border-[#D3E3EA] bg-white text-[#123B50]'} onClick={()=>void load()}><RefreshCw size={14}/> Atualizar</button>
+  </header>
+  <section className="grid grid-cols-1 gap-2 md:grid-cols-3">
+   {[{id:'transferencia',title:'Transferência',desc:'Origem, destino e movimentação de endereço',icon:ArrowLeftRight},{id:'inventario',title:'Inventário físico',desc:'Contagem por produto, lote e endereço',icon:ClipboardList},{id:'separacao',title:'Separação de OP',desc:'Separação de material com rastreabilidade',icon:PackageCheck}].map(x=>{const I=x.icon;return <button key={x.id} onClick={()=>setMode(x.id as typeof mode)} className={'rounded-lg border p-3 text-left '+(mode===x.id?'border-[#2D8DB8] bg-[#EAF4F8] ring-1 ring-[#2D8DB8]':'border-[#D3E3EA] bg-white')}><span className="flex items-center gap-2 text-xs font-black text-[#123B50]"><I size={16}/>{x.title}</span><span className="mt-1 block text-[10px] text-slate-500">{x.desc}</span></button>})}
+  </section>
+  <section className="rounded-lg border border-[#D3E3EA] bg-white p-3">
+   <div className="mb-2 flex items-center gap-2 text-xs font-black text-[#123B50]"><ScanLine size={16}/> LEITOR DE CÓDIGO DE BARRAS</div>
+   <div className="flex flex-col gap-2 sm:flex-row"><input ref={inputRef} className={field+' min-w-0 flex-1 font-mono'} value={scan} onChange={e=>setScan(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void scanProduct()}}} placeholder="Leia ou digite o código de barras / SKU e pressione Enter"/><button className={btn+' bg-[#123B50] text-white'} onClick={()=>void scanProduct()}><Search size={14}/> Localizar</button><button className={btn+' border border-[#D3E3EA] bg-white text-[#123B50]'} onClick={()=>{setScan('');setProduct(null);setSelected(null);inputRef.current?.focus()}}>Limpar</button></div>
+   {product&&<div className="mt-2 rounded-md border border-[#B9D8E4] bg-[#F4FBFD] p-2 text-xs"><strong>{product.codigo} · {product.nome}</strong><span className="ml-2 text-slate-500">{product.codigo_barras||'Sem código de barras cadastrado'}</span></div>}
+  </section>
+  {error&&<div role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertTriangle size={14} className="mr-2 inline"/>{error}</div>}
+  {notice&&<div role="status" className="rounded-md border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">{notice}</div>}
+  {mode==='inventario'?<section className="grid grid-cols-1 gap-3 xl:grid-cols-[1.2fr_.8fr]">
+   <article className="rounded-lg border border-[#D3E3EA] bg-white p-3">
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-sm font-black text-[#123B50]">Fila de contagem</h2><p className="text-[10px] text-slate-500">{inventory?('Inventário aberto · '+completed+' de '+positions.length+' posições contadas'):'Nenhum inventário físico aberto'}</p></div>{!inventory&&<button disabled={saving} onClick={()=>void startInventory()} className={btn+' bg-[#123B50] text-white'}><ClipboardList size={14}/> Iniciar inventário</button>}</div>
+    <div className="mt-3 max-h-[460px] overflow-auto rounded-md border border-[#D3E3EA]"><table className="w-full min-w-[620px] text-left text-xs"><thead className="sticky top-0 bg-[#EAF4F8] text-[10px] uppercase text-[#123B50]"><tr><th className="p-2">Produto</th><th className="p-2">Lote</th><th className="p-2 text-right">Sistema</th><th className="p-2 text-right">Contado</th><th className="p-2">Status</th></tr></thead><tbody>{queue.map(p=><tr key={p.id} onClick={()=>{setSelected(p);setCount(String(p.contagem_1??''));setProduct(products[p.produto_id]??null)}} className={'cursor-pointer border-t border-slate-100 hover:bg-sky-50 '+(selected?.id===p.id?'bg-sky-50':'')}><td className="p-2 font-semibold">{products[p.produto_id]?.codigo} · {products[p.produto_id]?.nome??p.produto_id.slice(0,8)}</td><td className="p-2 font-mono">{p.lote_id?.slice(0,8)??'—'}</td><td className="p-2 text-right tabular-nums">{fmt(Number(p.quantidade_sistema_congelada))}</td><td className="p-2 text-right tabular-nums">{p.contagem_2??p.contagem_1??'—'}</td><td className="p-2">{p.ajustado?'Ajustado':p.contagem_1===null?'Pendente':p.variancia?'Divergente':'Contado'}</td></tr>)}{!queue.length&&<tr><td colSpan={5} className="p-8 text-center text-slate-500">{loading?'Carregando...':'Inicie um inventário para congelar os saldos reais.'}</td></tr>}</tbody></table></div>
+   </article>
+   <article className="rounded-lg border border-[#D3E3EA] bg-white p-3"><h2 className="text-sm font-black text-[#123B50]">Conferência da posição</h2><p className="mb-3 text-[10px] text-slate-500">A contagem é registrada pela RPC com sessão, empresa e inventário aberto.</p>
+    <div className="space-y-2 text-xs"><div className="rounded-md bg-[#F4FBFD] p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Produto selecionado</div><strong>{selectedName}</strong><div className="mt-2 grid grid-cols-2 gap-2"><div><span className="block text-[10px] text-slate-500">Saldo congelado</span><b>{selected?fmt(Number(selected.quantidade_sistema_congelada)):'—'}</b></div><div><span className="block text-[10px] text-slate-500">Variação prevista</span><b>{diff===null?'—':fmt(diff)}</b></div></div></div>
+     <label className="block text-[10px] font-bold text-slate-600">Quantidade física<input className={field+' mt-1'} type="number" min="0" step="0.001" value={count} onChange={e=>setCount(e.target.value)} placeholder="0,000"/></label>
+     <label className="block text-[10px] font-bold text-slate-600">Justificativa / observação<textarea className={field+' mt-1 h-20 py-2'} value={reason} onChange={e=>setReason(e.target.value)} placeholder="Motivo da divergência, quando houver"/></label>
+     <button disabled={!inventory||!selected||saving||count===''} onClick={()=>void saveCount()} className={btn+' w-full bg-[#123B50] text-white'}><ShieldCheck size={14}/> Registrar contagem</button>
+     <p className="text-[10px] leading-relaxed text-slate-500">Ajustes de saldo não são feitos diretamente nesta tela. Divergências passam pela aprovação e RPC de ajuste oficial.</p>
+    </div>
+   </article>
+  </section>:<section className="rounded-lg border border-[#D3E3EA] bg-white p-4"><h2 className="text-sm font-black text-[#123B50]">{mode==='transferencia'?'Transferência entre endereços':'Separação de material para OP'}</h2><p className="mt-2 text-xs text-slate-600">{mode==='transferencia'?'A leitura e conferência de origem/destino está prevista neste fluxo. A confirmação ficará habilitada quando o RPC transacional de transferência por lote/endereço estiver validado no banco.':'A separação transacional já está disponível na rotina dedicada, que valida OP, produto e lote.'}</p><div className="mt-3 flex flex-wrap gap-2">{mode==='separacao'?<Link className={btn+' bg-[#123B50] text-white'} to="/pageprincipal/estoque/separacao">Abrir separação de OP</Link>:<button disabled className={btn+' bg-slate-200 text-slate-500'}>Confirmar transferência · aguardando RPC</button>}</div></section>}
+ </main>
+}
