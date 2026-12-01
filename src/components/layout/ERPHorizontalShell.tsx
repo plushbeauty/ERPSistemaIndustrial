@@ -66,7 +66,6 @@ const menus: MenuItem[] = [
   ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
-    { label: 'Controle de Moagem e Reaproveitamento', route: '/pageprincipal/qualidade/moagem-reaproveitamento', icon: Factory },
     
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
     { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
@@ -85,6 +84,7 @@ const menus: MenuItem[] = [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
+    { label: 'Controle de Moagem e Reaproveitamento', route: '/pageprincipal/qualidade/moagem-reaproveitamento', icon: Factory },
     { label: 'Consumo de Matéria-Prima na Máquina', route: '/pageprincipal/chao-de-fabrica/consumo-materia-prima', icon: Barcode },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
