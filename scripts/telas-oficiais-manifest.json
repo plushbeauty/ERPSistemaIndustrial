@@ -765,7 +765,7 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "babeefcfca733c6c1dc3a442fe1a0982677e5bd9",
+      "sha": "c6b27f7eeb3e59596f334cb14c6f5bc69754c388",
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-CONSUMO-OP-20261201-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.",
       "aprovadaEm": "2026-11-02",
@@ -1549,7 +1549,7 @@
     },
     {
       "path": "src/pages/RecebimentoMateriais.tsx",
-      "sha": "d1b4ae1631e6d5e99be21a5c199c08834122ae8c",
+      "sha": "85b76b813cd78626dd72dfe2ea383968d775f82e",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
