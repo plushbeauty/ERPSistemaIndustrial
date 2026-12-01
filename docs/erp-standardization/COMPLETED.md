@@ -77,5 +77,5 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - A tela não chama mais tabelas SGQ que não existem no banco conectado. A leitura das ITs considera a revisão atual (revisao) e não soma recibos de revisões antigas.
 - Limite: o schema ativo não possui relacionamento transacional item de auditoria ↔ RPNC; o painel declara essa lacuna e não inventa vínculo. Nenhuma migration foi aplicada diretamente ao banco nesta etapa.
 - Revisão de tela autorizada pelo proprietário em 2026-12-01; hash atualizado no lock e manifesto oficiais.
-- Commits: implementação d42d856b55a1edf3a77e292211eb8398162e80e1; lock 85096d2e6ac1660ae3ebaea63ecf5330175e6011; manifesto 8cfe69eb5e45b7f29fb7a1b6f6c34e3fcfdb9d6b.
+- Commits: painel final 01f43732dfe8543a3e6804f3b93f20d3927e6d6a; catálogo tablet 505d75f3a431fbbc08ba18ef3be15b0234801ac5; lock final f7ddd6f8d48d9661db253151917c11f666091546; manifesto final 7ebfba4c31ec97ea39420b76d51b5459c78e252e.
 - Validação pendente: type-check, lint, auditorias, build, rotas, navegador e Vercel. Não homologar/publicar até CI concluído. A conta Vercel vinha retornando limite de build de 24 horas.
