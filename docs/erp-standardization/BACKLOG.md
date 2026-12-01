@@ -271,3 +271,22 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Leitura real e isolada por empresa: `estoque_enderecos`, `estoque_saldos`, `estoque_lotes`, `engenharia_produtos` e `qualidade_rnc_capa`, respeitando `erp_current_empresa_id()` e RLS.
 - **Pendente de contrato antes de liberar ações:** vínculo de reserva `PED-...`, C.C.P.P., documento `FRT-GQ-004`, RPC transacional de transferência/bloqueio/liberação e emissão de etiqueta. A tela sinaliza essas lacunas e não altera saldos diretamente.
 - Build, type-check, lint, execução real com dados e deployment ainda não foram validados nesta etapa.
+
+## Produção & Qualidade — Moagem e reaproveitamento IT-AC-001 (2026-12-01)
+
+- [ ] MOAG-001 — Persistir classificação de origem, polímero e cor dos materiais condenados vinculados à RPNC, com trilha de auditoria e validação tenant-scoped.
+- [ ] MOAG-002 — Mapear fonte real de canais de injeção e borras de processo (OP/apontamentos); não criar itens demonstrativos.
+- [ ] MOAG-003 — Implementar contrato RPC atômico de moagem: bloquear borracha vulcanizada; impedir mistura de polímero/cor; validar equipamento, operador, pesagem e endereço.
+- [ ] MOAG-004 — Criar genealogia do lote moído (origens RPNC/OP/lotes) e movimentação de estoque reaproveitado no ledger oficial, sem atualizar saldo diretamente pelo navegador.
+- [ ] MOAG-005 — Persistir peso de entrada, peso líquido de saída, perda/finos e percentual; integrar abatimento de sucata ao custo real da OP/PCP/Financeiro.
+- [ ] MOAG-006 — Criar controle ambiental de borracha vulcanizada em AMB-COLETA e emissão/registro de MTR com transportador/destinador licenciados e rastreabilidade documental.
+- [ ] MOAG-007 — Persistir etiqueta do lote moído e histórico/relatórios; validar impressão e reimpressão.
+- [ ] MOAG-008 — Aplicar migration aditiva, revisar RLS/grants e confirmar schema remoto; executar testes de contrato, concorrência, tenant e fluxo ponta a ponta.
+- [ ] MOAG-009 — Validar type-check, lint, auditorias, lock oficial, build, rotas, inspeção visual e Vercel READY no commit final.
+
+## Pendências anteriores de Estoque / Produção recebidas em 2026-12-01
+
+- [ ] EST-001 — Completar wireframe de Movimentação & Inventário FEFO: leitor/câmera, transferência e separação, bloqueio de lote não conforme/retrabalho, prioridade FEFO e validação server-side.
+- [ ] EST-002 — Unificar Recebimento NF-e/XML com recebimento de lotes e certificado PDF, preservando RPCs e validação de pedido/inspeção.
+- [ ] EST-003 — Adequar consumo de matéria-prima na OP: máquina, C.C.P.P., BOM, lote escaneado, consumo real, retorno, perdas e moagem; usar contratos existentes sem duplicar baixa.
+- [ ] EST-004 — Concluir inspeção funcional e visual, menu, destaque laranja e validação Vercel das telas alteradas.
