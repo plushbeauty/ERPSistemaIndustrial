@@ -24,7 +24,7 @@ export default function PCPConsumoMateriaPrima(){
   const [o,m]=await Promise.all([supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,status,ficha_id,maquina_id,quantidade').not('status','in','("ENCERRADA","CANCELADA")').order('criado_em',{ascending:false}).limit(200),supabase.from('erp_maquinas').select('id,codigo,nome,status').eq('ativo',true).order('codigo')])
   if(o.error)throw o.error;if(m.error)throw m.error
   setOps((o.data??[]) as OP[]);setMachines((m.data??[]) as Machine[])
-  const ids=[...new Set((o.data??[]).map((x:any)=>x.produto_id).filter(Boolean))]
+  const ids=[...new Set(((o.data??[]) as OP[]).map((x:OP)=>x.produto_id).filter(Boolean))]
   if(ids.length){const p=await supabase.from('erp_produtos').select('id,codigo,nome,unidade').in('id',ids);if(p.error)throw p.error;setProducts(Object.fromEntries((p.data??[]).map((x:Product)=>[x.id,x])))}
  }catch(e){setError(e instanceof Error?e.message:'Falha ao carregar OPs e máquinas.')}finally{setLoading(false)}})()},[])
  useEffect(()=>{void(async()=>{setBom([]);setOutputLots([]);setOutputLotId('');if(!op)return
