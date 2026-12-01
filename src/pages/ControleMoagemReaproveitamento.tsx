@@ -30,6 +30,7 @@ export default function ControleMoagemReaproveitamento() {
   const [records, setRecords] = useState<Rpnc[]>([])
   const [selected, setSelected] = useState<string[]>([])
   const [classifications, setClassifications] = useState<Record<string, Classificacao>>({})
+  const [weightsKg, setWeightsKg] = useState<Record<string, string>>({})
   const [polimeroFiltro, setPolimeroFiltro] = useState('TODOS')
   const [corFiltro, setCorFiltro] = useState('TODAS')
   const [origemFiltro, setOrigemFiltro] = useState('TODAS')
@@ -74,7 +75,7 @@ export default function ControleMoagemReaproveitamento() {
   }), [records, classifications, origemFiltro, polimeroFiltro, corFiltro])
 
   const selectedRows = useMemo(() => records.filter(row => selected.includes(row.id)), [records, selected])
-  const inputKg = selectedRows.reduce((sum, row) => sum + Number(row.quantidade_segregada ?? row.quantidade_afetada ?? 0), 0)
+  const inputKg = selectedRows.reduce((sum, row) => sum + Number(weightsKg[row.id] ?? 0), 0)
   const outputKg = Number(pesoLiquido)
   const lossKg = Number.isFinite(outputKg) && outputKg >= 0 ? Math.max(0, inputKg - outputKg) : 0
   const lossPercent = inputKg > 0 ? (lossKg / inputKg) * 100 : 0
@@ -86,6 +87,7 @@ export default function ControleMoagemReaproveitamento() {
     Boolean(classifications[row.id]?.polimero) && Boolean(classifications[row.id]?.cor),
   )
   const pendingClassification = selectedRows.some(row => !classifications[row.id]?.polimero || !classifications[row.id]?.cor)
+  const pendingWeight = selectedRows.some(row => !(Number(weightsKg[row.id]) > 0))
   const awaiting = records.filter(row => !['ENCERRADA', 'CANCELADA', 'CONCLUIDA'].includes(String(row.status).toUpperCase()))
     .reduce((sum, row) => sum + Number(row.quantidade_segregada ?? row.quantidade_afetada ?? 0), 0)
 
@@ -130,7 +132,7 @@ export default function ControleMoagemReaproveitamento() {
     </section>
 
     <section className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Aguardando moagem · RPNC</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(awaiting)} kg</strong><span className="text-[10px] text-slate-500">{records.length} registros consultados · empresa {empresaId ? empresaId.slice(0,8) : '—'}</span></article>
+      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Quantidade segregada · RPNC</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(awaiting)}</strong><span className="text-[10px] text-slate-500">Unidade original não definida no contrato · {records.length} registros</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Selecionado para moagem</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(inputKg)} kg</strong><span className="text-[10px] text-slate-500">{selectedRows.length} itens selecionados</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Peso líquido informado</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(Number.isFinite(outputKg)?outputKg:0)} kg</strong><span className="text-[10px] text-slate-500">Informação local, ainda não persistida</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500"><Recycle size={13}/> Borracha p/ coleta ambiental</div><strong className="mt-2 block text-2xl tabular-nums">{borrachaKg === null ? '—' : fmt(borrachaKg)} kg</strong><span className="text-[10px] text-slate-500">Saldo não consultável: falta contrato de rejeitos/MTR</span></article>
@@ -142,17 +144,17 @@ export default function ControleMoagemReaproveitamento() {
       <section className="rounded-xl border border-[#D3E3EA] bg-white p-3">
         <h2 className="mb-2 text-sm font-black">1. Fila de peças injetadas condenadas & canais para moagem</h2>
         <div className="overflow-x-auto rounded-lg border border-[#D3E3EA]">
-          <table className="w-full min-w-[760px] text-left text-xs">
-            <thead className="bg-[#EAF4F8] text-[10px] uppercase text-[#123B50]"><tr><th className="p-2">Sel.</th><th className="p-2">Origem / Ref.</th><th className="p-2">Polímero</th><th className="p-2">Cor</th><th className="p-2 text-right">Peso seg.</th><th className="p-2">Status</th></tr></thead>
+          <table className="w-full min-w-[840px] text-left text-xs">
+            <thead className="bg-[#EAF4F8] text-[10px] uppercase text-[#123B50]"><tr><th className="p-2">Sel.</th><th className="p-2">Origem / Ref.</th><th className="p-2">Polímero</th><th className="p-2">Cor</th><th className="p-2 text-right">Qtd. seg.</th><th className="p-2">Peso aferido (kg)</th><th className="p-2">Status</th></tr></thead>
             <tbody>{queue.map(row=>{const c=classifications[row.id]??{polimero:'',cor:'',origem:'RPNC' as const};return <tr key={row.id} className="border-t border-slate-100">
               <td className="p-2"><input type="checkbox" checked={selected.includes(row.id)} onChange={()=>toggle(row)} aria-label={'Selecionar '+row.numero_rpnc}/></td>
               <td className="p-2"><strong>{row.numero_rpnc}</strong><div className="max-w-[260px] truncate text-[10px] text-slate-500">{row.descricao_nao_conformidade}</div><select aria-label="Origem do material" className="mt-1 h-7 max-w-[170px] rounded border border-slate-200 px-1 text-[10px]" value={c.origem} onChange={e=>updateClassification(row.id,{origem:e.target.value as Classificacao['origem']})}><option value="RPNC">RPNC · plástico injetado</option><option value="CANAL">Canal de injeção</option><option value="BORRA">Borra plástica</option><option value="BORRACHA">Borracha vulcanizada · AMB-COLETA</option></select></td>
               <td className="p-2"><select className="h-8 rounded border border-slate-200 px-1" value={c.polimero} onChange={e=>updateClassification(row.id,{polimero:e.target.value})}><option value="">Classificar…</option>{POLIMEROS.map(x=><option key={x}>{x}</option>)}</select></td>
               <td className="p-2"><select className="h-8 rounded border border-slate-200 px-1" value={c.cor} onChange={e=>updateClassification(row.id,{cor:e.target.value})}><option value="">Classificar…</option>{CORES.map(x=><option key={x}>{x}</option>)}</select></td>
-              <td className="p-2 text-right tabular-nums">{fmt(Number(row.quantidade_segregada??row.quantidade_afetada??0))} kg</td>
+              <td className="p-2 text-right tabular-nums">{fmt(Number(row.quantidade_segregada??row.quantidade_afetada??0))}</td><td className="p-2"><input aria-label={"Peso aferido em kg para "+row.numero_rpnc} type="number" min="0" step="0.001" className="h-8 w-28 rounded border border-slate-200 px-2 text-right" value={weightsKg[row.id]??''} onChange={e=>setWeightsKg(current=>({...current,[row.id]:e.target.value}))} placeholder="kg"/></td>
               <td className="p-2"><span className="rounded bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-800">{row.status}</span></td>
             </tr>})}
-            {queue.length===0&&<tr><td colSpan={6} className="p-6 text-center text-slate-500">{loading?'Carregando RPNCs…':'Nenhuma RPNC encontrada para este filtro.'}</td></tr>}</tbody>
+            {queue.length===0&&<tr><td colSpan={7} className="p-6 text-center text-slate-500">{loading?'Carregando RPNCs…':'Nenhuma RPNC encontrada para este filtro.'}</td></tr>}</tbody>
           </table>
         </div>
         <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
@@ -179,12 +181,12 @@ export default function ControleMoagemReaproveitamento() {
           <div className="font-black">Balanço de massa</div>
           <div className="mt-2 grid grid-cols-3 gap-2"><div><span className="text-slate-500">Entrada</span><strong className="block">{fmt(inputKg)} kg</strong></div><div><span className="text-slate-500">Saída</span><strong className="block">{fmt(Number.isFinite(outputKg)?outputKg:0)} kg</strong></div><div><span className="text-slate-500">Perda</span><strong className="block">{fmt(lossKg)} kg</strong></div></div>
         </div>
-        {(hasRubber||pendingClassification||!mixValid)&&<div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><strong>Trava de qualidade:</strong> {hasRubber?'Borracha vulcanizada selecionada: moagem proibida. ':''}{pendingClassification?'Classifique polímero e cor de todos os itens. ':''}{selectedRows.length>0&&!hasRubber&&!pendingClassification&&!mixValid?'Os itens não correspondem ao polímero e à cor do lote.':''}</div>}
+        {(hasRubber||pendingClassification||!mixValid)&&<div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><strong>Trava de qualidade:</strong> {hasRubber?'Borracha vulcanizada selecionada: moagem proibida. ':''}{pendingClassification?'Classifique polímero e cor de todos os itens. ':''}{pendingWeight?'Informe o peso aferido em kg de cada origem selecionada. ':''}{selectedRows.length>0&&!hasRubber&&!pendingClassification&&!mixValid?'Os itens não correspondem ao polímero e à cor do lote.':''}</div>}
         <div className="mt-3 flex flex-wrap gap-2">
           <button onClick={notifyBlocked} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E6A34A] bg-[#FFF7E8] px-3 text-xs font-bold text-[#9A5B00]"><Printer size={14}/> Imprimir etiqueta moído</button>
-          <button onClick={notifyBlocked} disabled={!mixValid||hasRubber||pendingClassification||!equipamento.trim()||!endereco.trim()||!operador.trim()||!(outputKg>0)||outputKg>inputKg} className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#123B50] px-4 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"><Scale size={14}/> Confirmar moagem & estoque</button>
+          <button onClick={notifyBlocked} disabled={!mixValid||hasRubber||pendingClassification||pendingWeight||!equipamento.trim()||!endereco.trim()||!operador.trim()||!(outputKg>0)||outputKg>inputKg} className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#123B50] px-4 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"><Scale size={14}/> Confirmar moagem & estoque</button>
         </div>
-        <p className="mt-3 text-[10px] leading-relaxed text-slate-500">A classificação de polímero/cor feita nesta tela ainda é local e não fica gravada. A efetivação de moagem, geração de lote, genealogia, movimento de estoque e abatimento financeiro só será habilitada após contrato RPC atômico validado no banco. Nenhum saldo é atualizado pelo navegador.</p>
+        <p className="mt-3 text-[10px] leading-relaxed text-slate-500">A classificação de polímero/cor e os pesos aferidos desta tela ainda são locais e não ficam gravados. A quantidade segregada da RPNC não foi presumida como kg. A efetivação de moagem, geração de lote, genealogia, movimento de estoque e abatimento financeiro só será habilitada após contrato RPC atômico validado no banco. Nenhum saldo é atualizado pelo navegador.</p>
       </section>
     </div>
     <footer className="mt-3 text-[10px] text-slate-500">Consultas reais tenant-scoped em erp_rpnc · Empresa {empresaId ? empresaId.slice(0,8) : '—'} · Dados demonstrativos não utilizados.</footer>
