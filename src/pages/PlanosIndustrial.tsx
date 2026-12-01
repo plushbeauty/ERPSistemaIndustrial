@@ -483,6 +483,15 @@ export default function PlanosIndustrial() {
     )}
 
 
+    <footer className="ph-footer">
+      <div className="ph-wrap">
+        <div className="ph-footer-brand">
+          <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
+          <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial</div>
+        </div>
+      </div>
+    </footer>
+
   </main>
 }
 
