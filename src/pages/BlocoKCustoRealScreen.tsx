@@ -47,7 +47,7 @@ export default function BlocoKCustoRealScreen(){
    const start=new Date(Date.UTC(year,month-1,1)).toISOString()
    const end=new Date(Date.UTC(year,month,1)).toISOString()
    const [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes]=await Promise.all([
-    supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,quantidade_planejada,quantidade_produzida,status,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).order('created_at',{ascending:false}).limit(1500),
+    supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,quantidade_planejada,quantidade_produzida,status,created_at').eq('empresa_id',company).in('status',['CONCLUIDO','CONCLUIDA','concluido','concluida','ENCERRADA','encerrada','FINALIZADA','finalizada']).order('created_at',{ascending:false}).limit(1500),
     supabase.from('erp_produtos').select('id,codigo,nome,unidade,custo_medio,custo_ultimo').eq('empresa_id',company).eq('ativo',true).limit(5000),
     supabase.from('erp_custos_apontamentos').select('ordem_producao_id,tipo,descricao,valor,horas,custo_hora,ocorrido_em').eq('empresa_id',company).gte('ocorrido_em',start).lt('ocorrido_em',end).limit(5000),
     supabase.from('erp_estoque_movimentos').select('ordem_producao_id,produto_id,tipo,quantidade,created_at').eq('empresa_id',company).not('ordem_producao_id','is',null).gte('created_at',start).lt('created_at',end).limit(10000),
@@ -56,10 +56,12 @@ export default function BlocoKCustoRealScreen(){
     supabase.from('erp_refugos_retrabalhos').select('ordem_producao_id,produto_id,tipo,quantidade,custo,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).limit(10000),
    ])
    for(const r of [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes])if(r.error)throw r.error
-   const opRows=(opRes.data??[]) as OP[]
+   const kRows=(kRes.data??[]) as KApontamento[]
+   const closedOpIds=new Set(kRows.map(row=>row.ordem_producao_id))
+   const opRows=((opRes.data??[]) as OP[]).filter(row=>closedOpIds.has(row.id))
    const prodRows=(prodRes.data??[]) as Produto[]
    const stockRows=(stockRes.data??[]) as typeof estoque
-   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos((kRes.data??[]) as KApontamento[]);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
+   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos(kRows);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
    const bomResult=stockRows.length?await supabase.from('erp_bloco_k_bom').select('produto_acabado_id,materia_prima_id,quantidade_consumo_padrao').in('produto_acabado_id',stockRows.map(row=>row.id)).limit(10000):{data:[],error:null}
    if(bomResult.error)throw bomResult.error
    const stockMap=new Map(stockRows.map(row=>[row.id,row]))
