@@ -45,7 +45,9 @@ export default function EstoqueMovimentacaoInventario(){
  const scanProduct=async()=>{
   const code=scan.trim();if(!code)return
   setError('');setNotice('')
-  const q=await supabase.from('erp_produtos').select('id,codigo,codigo_barras,nome,unidade').or('codigo.eq.'+code+',codigo_barras.eq.'+code).limit(1).maybeSingle<Product>()
+  const bySku=await supabase.from('erp_produtos').select('id,codigo,codigo_barras,nome,unidade').eq('codigo',code).limit(1).maybeSingle<Product>()
+  if(bySku.error){setError(bySku.error.message);return}
+  const q=bySku.data?bySku:await supabase.from('erp_produtos').select('id,codigo,codigo_barras,nome,unidade').eq('codigo_barras',code).limit(1).maybeSingle<Product>()
   if(q.error){setError(q.error.message);return}
   if(!q.data){setProduct(null);setError('Produto não localizado pelo código/SKU ou código de barras.');return}
   setProduct(q.data)
