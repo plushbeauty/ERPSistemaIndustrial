@@ -163,6 +163,8 @@ const VendasMetas = lazyPage(() => import('./pages/VendasMetas'), 'VendasMetas')
 const VendasRelatorios = lazyPage(() => import('./pages/VendasRelatorios'), 'VendasRelatorios')
 const ConfiguracoesADMPage = lazyPage(() => import('./pages/configuracoes/ConfiguracoesADM'), 'ConfiguracoesADMPage')
 const EstoqueAlmoxarifado = lazyPage(() => import('./pages/EstoqueAlmoxarifadoCompact'), 'EstoqueAlmoxarifado')
+const EstoqueMovimentacaoInventario = lazyPage(() => import('./pages/EstoqueMovimentacaoInventario'), 'EstoqueMovimentacaoInventario')
+const PCPConsumoMateriaPrima = lazyPage(() => import('./pages/PCPConsumoMateriaPrima'), 'PCPConsumoMateriaPrima')
 const ExpedicaoPortaria = lazyPage(() => import('./pages/ExpedicaoPortaria'), 'ExpedicaoPortaria')
 const EngenhariaCentral = lazyPage(() => import('./pages/EngenhariaCentral'), 'EngenhariaCentral')
 const CentraisIndustriais = lazyPage(() => import('./pages/CentraisIndustriais'), 'CentraisIndustriais')
@@ -360,6 +362,7 @@ export default function AppEntryV2() {
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
+              <Route path="chao-de-fabrica/consumo-materia-prima" element={<QualityPlanGate><PCPConsumoMateriaPrima /></QualityPlanGate>} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
@@ -499,6 +502,7 @@ export default function AppEntryV2() {
               <Route path="estoque" element={<Navigate to="/pageprincipal/estoque/saldos" replace />} />
               <Route path="almoxarifado" element={<Navigate to="/pageprincipal/almoxarifado/inventario-mestre" replace />} />
               <Route path="estoque/saldos" element={<EstoqueAlmoxarifado />} />
+              <Route path="estoque/movimentacao-inventario" element={<EstoqueMovimentacaoInventario />} />
               <Route path="estoque/mapa-enderecos" element={<EstoqueMapaEnderecos />} />
               <Route path="estoque/ajustes" element={<EstoqueAjustes />} />
               <Route path="estoque/separacao" element={<EstoqueSeparacao />} />
