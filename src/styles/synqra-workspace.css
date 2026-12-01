@@ -84,7 +84,7 @@
 .sales-orders-status-card span{display:flex;align-items:center;gap:6px;min-width:0;white-space:normal;letter-spacing:0;text-transform:none;font-size:11px;line-height:13px}
 .sales-orders-status-card strong{margin-top:4px;font-size:19px;line-height:20px}
 .sales-orders-status-card:hover{filter:brightness(.98)}
-.sales-orders-status-card.is-active{outline:2px solid #2d8db8;outline-offset:-2px}
+.sales-orders-status-card.is-active{background:#2d8db8!important;border-color:#246f91!important;color:#fff!important;outline:2px solid #2d8db8;outline-offset:-2px}.sales-orders-status-card.is-active span,.sales-orders-status-card.is-active strong{color:#fff!important}
 .synqra-status-green{border-color:#b7e4c7;background:#f0fbf4}.synqra-status-green strong{color:#17603c}
 .sales-orders-card .sales-button{height:32px;min-width:76px;border:1px solid #2D8DB8!important;border-radius:2px;background:#2D8DB8!important;color:#fff!important;font-size:11px;font-weight:500}
 .sales-orders-card .sales-button:hover:not(:disabled){background:#17445A!important;border-color:#17445A!important}

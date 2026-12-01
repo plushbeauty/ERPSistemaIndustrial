@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 222,
+  "totalTelas": 223,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "e1105ff1450b13e74ce8e0685bf480664dfd783a",
+      "sha": "0396a9ee92852326cd394dcd5a868930ba4a7870",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01 — filtros de competência e margem alvo, pedidos reais por tenant, custo industrial e status da margem",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "WIREFRAME E INTEGRAÇÃO AUTORIZADOS PELO PROPRIETÁRIO EM 2026-11-10; sem dados fictícios e com limite de 1.000 pedidos."
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01 — filtros de competência e margem alvo, pedidos reais por tenant, custo industrial e status da margem. REV-REFERENCIA-TELAS-20261130-01 — revisão visual transversal registrada em 2026-11-30.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; revisão visual transversal registrada em 2026-11-30. Sem dados fictícios e com limite de 1.000 pedidos."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
@@ -309,7 +309,7 @@
     },
     {
       "path": "src/pages/Blog.tsx",
-      "sha": "229522390ca8e3ea52e3609fea681cd1a7396221",
+      "sha": "684fb76d9ef675dc7bf39596ad7428b20a83bcf1",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
@@ -613,11 +613,11 @@
     },
     {
       "path": "src/pages/Contato.tsx",
-      "sha": "9f3db9706b956a21d884ce581e3f397cc1fd2775",
+      "sha": "9f6835e1a4fc7fdf90413f98522d4617b7b7c905",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/pages/CustomerDnFinanceList.tsx",
@@ -813,11 +813,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "1ab0f6d708667be241c6dcc4a55271f201d8c1b3",
+      "sha": "465d3ec92c0708b182774d2d87a93e3bfe531701",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria. REV-REFERENCIA-TELAS-20261130-01 — remoção do cabeçalho local duplicado e navegação única pelo shell horizontal global.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30; shell global preservado, sem cabeçalho local duplicado."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -845,11 +845,11 @@
     },
     {
       "path": "src/pages/FinanceiroFluxoCaixa.tsx",
-      "sha": "b379ea788f449c326fcbff270ce8006bc2827f0a",
+      "sha": "962b7c8baddb4f745a9affaaa37c7664e9f0319f",
       "autor": "FernandoSch",
-      "revisao": "REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL"
+      "revisao": "REV-FLUXO-CAIXA-PAINEL-20261130-01 — filtros por período, resumo, gráfico agregado real e extrato alinhado ao modelo visual; preserva paginação, tenant e gravação existentes",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30; dados reais por tenant, sem fixtures e sem chrome duplicado."
     },
     {
       "path": "src/pages/FinanceiroGraficoDesvios.tsx",
@@ -901,11 +901,11 @@
     },
     {
       "path": "src/pages/FiscalPendencias.tsx",
-      "sha": "eec21c553dc43a1ba1945577d401c1b195c036d5",
+      "sha": "b739f6316a21e7f7f3030d48ddff36d8509c298d",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
     },
     {
       "path": "src/pages/FiscalPrevisaoCaixa.tsx",
@@ -1029,11 +1029,11 @@
     },
     {
       "path": "src/pages/MoldesFerramentaria.tsx",
-      "sha": "1727ac0db0323893d5d0371a9fbeb14f0c138572",
+      "sha": "820d2b08f4263410cbbd4ca86b4954ddf1ffe6a5",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FERRAMENTARIA-PAINEL-20261130-01 — filtros, cadastro, exportação CSV e manutenção versionada",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO APLICADA SOB AUTORIZAÇÃO DO PROPRIETÁRIO EM 2026-11-30; RLS e contratos existentes preservados."
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
@@ -1173,11 +1173,11 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
+      "sha": "00b95e1d5767cbc35814cbf531bb58e77ce41268",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — diário A4 emitido pelo motor de relatório com dados de erp_producao_paradas. REV-REFERENCIA-TELAS-20261130-01 — revisão visual transversal aplicada ao padrão azul, densidade e barra do sistema em 2026-11-30.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5; revisão visual transversal registrada em 2026-11-30. Consultas, tenant/RLS e motor de relatório preservados."
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
@@ -1237,11 +1237,11 @@
     },
     {
       "path": "src/pages/PlanosIndustrial.tsx",
-      "sha": "76e09e54e07c903020d12665361782bfb344a476",
+      "sha": "58c262a91ebe4a12651192d1952d342909c0b595",
       "autor": "FernandoSch",
-      "revisao": "REV-PLANOS-SISTEMA-20261106-01 — grade comercial do proprietário, visual do próprio ERP e módulos conferidos tela a tela",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-06 — \"TELA DE PLANOS ESTA FEIA DE"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/pages/ProcessoIndustrialPage.tsx",
@@ -1661,11 +1661,11 @@
     },
     {
       "path": "src/pages/VendasCentral.tsx",
-      "sha": "2f257ff8cc8e9f2d73b27d5613739c1625fe1d13",
+      "sha": "e394f58a3c67b6cdb392eb5287716cda17fffcc7",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-VENDAS-CARTEIRA-PEDIDOS-20261130-01 — título duplicado removido; filtros ativos azul/branco; altura responsiva",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FLUXO E CONSULTAS POR EMPRESA PRESERVADOS; REVISÃO VISUAL DA CARTEIRA CONCLUÍDA EM 2026-11-30"
     },
     {
       "path": "src/pages/VendasClientes.tsx",
@@ -1757,11 +1757,11 @@
     },
     {
       "path": "src/styles/planos-industrial-20261106.css",
-      "sha": "8a423e0192a414234bc95a580db80191c9ed2e82",
+      "sha": "7b4876133a01f008603938cd08c18c28a1c08a40",
       "autor": "FernandoSch",
-      "revisao": "REV-PLANOS-SISTEMA-20261106-01 — tela /planos redesenhada com o vocabulário visual do próprio ERP",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA"
+      "revisao": "REV-PLANOS-CONTATO-20261130-01 — revisão visual pública autorizada em 2026-11-30; conteúdo funcional e consultas preservados",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-11-30 — revisão visual comercial; trava oficial mantida"
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
@@ -1778,6 +1778,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/EstoqueMapaEnderecos.tsx",
+      "sha": "c218afd46d4468d108269b26f0f5cee5b620a697",
+      "autor": "FernandoSch",
+      "revisao": "REV-WMS-MAPA-ENDERECOS-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "AUTORIZADO PELO PROPRIETARIO EM 2026-12-01 — mapa WMS inicial integrado; ações transacionais bloqueadas até contrato confirmado"
     }
   ]
 }

@@ -3,6 +3,7 @@
  * @DATA_REVISAO_APROVACAO: 2026-11-05
  * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas
  * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @REVISAO: REV-REFERENCIA-TELAS-20261130-01 — revisão visual transversal aplicada ao padrão azul, densidade e barra do sistema em 2026-11-30.
  */
 /**
  * SYSNQRA — PCP / APONTAMENTO DE PARADAS DE MÁQUINA

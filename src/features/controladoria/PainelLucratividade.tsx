@@ -3,7 +3,8 @@
  * @DATA_REVISAO_APROVACAO: 2026-11-10
  * @REVISAO: REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01
  * @STATUS_APROVACAO: WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10
- */
+ * @REVISAO: REV-REFERENCIA-TELAS-20261130-01 — revisão visual transversal aplicada ao padrão azul, densidade e barra do sistema em 2026-11-30.
+*/
 import { useMemo, useState } from 'react'
 import { ArrowLeft, Calculator, Info } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'

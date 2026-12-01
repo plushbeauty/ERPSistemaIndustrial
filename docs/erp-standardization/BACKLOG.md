@@ -264,3 +264,10 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## WMS — Mapa visual de prateleiras e endereços (2026-12-01)
+- Implementada a tela `src/pages/EstoqueMapaEnderecos.tsx`, integrada em `/pageprincipal/estoque/mapa-enderecos` e no menu Estoque.
+- Leitura real e isolada por empresa: `estoque_enderecos`, `estoque_saldos`, `estoque_lotes`, `engenharia_produtos` e `qualidade_rnc_capa`, respeitando `erp_current_empresa_id()` e RLS.
+- **Pendente de contrato antes de liberar ações:** vínculo de reserva `PED-...`, C.C.P.P., documento `FRT-GQ-004`, RPC transacional de transferência/bloqueio/liberação e emissão de etiqueta. A tela sinaliza essas lacunas e não altera saldos diretamente.
+- Build, type-check, lint, execução real com dados e deployment ainda não foram validados nesta etapa.

@@ -125,7 +125,7 @@ const ChaoDeFabricaApontamento = lazy(() => import('./pages/ChaoDeFabricaApontam
 const PCPCapacidade = lazy(() => import('./pages/PCPCapacidade'))
 // Cadastro de Produtos — migrado em 2026-10-30 da branch legada para a origem única de código
 const ProdutosVendasIndustrial = lazy(() => import('./pages/ProdutosVendasIndustrial'))
-const ModuloCadastroProdutos = lazy(() => import('./pages/cadastro-produtos/ModuloCadastroProdutos'))
+const ModuloCadastroProdutos = lazyPage(() => import('./pages/cadastro-produtos/ModuloCadastroProdutos'), 'ModuloCadastroProdutos')
 const HelpFichaTecnica = lazy(() => import('./pages/cadastro-produtos/HelpFichaTecnica'))
 const HelpListagemProdutos = lazy(() => import('./pages/cadastro-produtos/HelpListagemProdutos'))
 const HelpParametrosCodigo = lazy(() => import('./pages/cadastro-produtos/HelpParametrosCodigo'))
@@ -221,6 +221,7 @@ const AlmoxarifadoInventario = lazyPage(() => import('./pages/AlmoxarifadoInvent
 const HelpEstoqueRecebimento = lazyPage(() => import('./pages/estoque/HelpEstoqueRecebimento'), 'HelpEstoqueRecebimento')
 const EstoqueCurvaABC = lazyPage(() => import('./pages/EstoqueCurvaABC'), 'EstoqueCurvaABC')
 const EstoqueRastreabilidadeLotes = lazyPage(() => import('./pages/EstoqueRastreabilidadeLotes'), 'EstoqueRastreabilidadeLotes')
+const EstoqueMapaEnderecos = lazyPage(() => import('./pages/EstoqueMapaEnderecos'), 'EstoqueMapaEnderecos')
 const AlmoxarifadoSaidaMaterial = lazyPage(() => import('./pages/AlmoxarifadoSaidaMaterial'), 'AlmoxarifadoSaidaMaterial')
 const HelpBackups = lazyPage(() => import('./pages/configuracoes/HelpBackups'), 'HelpBackups')
 const MoldesFerramentaria = lazyPage(() => import('./pages/MoldesFerramentaria'), 'MoldesFerramentaria')
@@ -344,6 +345,7 @@ export default function AppEntryV2() {
               <Route path="controladoria/retificacao-pedido/:pedidoId" element={<RetificacaoPedido />} />
               <Route path="financeiro/conciliacao-bancaria" element={<QualityPlanGate><BankReconciliation /></QualityPlanGate>} />
               <Route path="financeiro/importar-extratos" element={<QualityPlanGate><BankStatementImporter /></QualityPlanGate>} />
+              <Route path="financeiro/centros-custos" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="vendas/lista-precos-cliente" element={<QualityPlanGate><ListaPrecosCliente /></QualityPlanGate>} />
               <Route path="financeiro/lista-precos-cliente" element={<Navigate to="/pageprincipal/vendas/lista-precos-cliente" replace />} />
               <Route path="administracao-configuracoes" element={<AdministracaoConfiguracoesGlobais />} />
@@ -426,6 +428,7 @@ export default function AppEntryV2() {
               <Route path="vendas/materiais" element={<QualityPlanGate><CentraisIndustriais module="materiais" /></QualityPlanGate>} />
               <Route path="vendas/mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="vendas/chao-de-fabrica" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
+              <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="vendas/qualidade" element={<QualityPlanGate><QualidadeIndustrial /></QualityPlanGate>} />
               <Route path="vendas/sgq" element={<QualityPlanGate><QualidadeRNC /></QualityPlanGate>} />
               <Route path="vendas/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />
@@ -492,6 +495,7 @@ export default function AppEntryV2() {
               <Route path="estoque" element={<Navigate to="/pageprincipal/estoque/saldos" replace />} />
               <Route path="almoxarifado" element={<Navigate to="/pageprincipal/almoxarifado/inventario-mestre" replace />} />
               <Route path="estoque/saldos" element={<EstoqueAlmoxarifado />} />
+              <Route path="estoque/mapa-enderecos" element={<EstoqueMapaEnderecos />} />
               <Route path="estoque/ajustes" element={<EstoqueAjustes />} />
               <Route path="estoque/separacao" element={<EstoqueSeparacao />} />
               <Route path="estoque/etiquetas" element={<EstoqueEtiquetas />} />
@@ -503,7 +507,6 @@ export default function AppEntryV2() {
               <Route path="ajuda/estoque-recebimento" element={<HelpEstoqueRecebimento />} />
               <Route path="estoque/curva-abc" element={<EstoqueCurvaABC />} />
               <Route path="ajuda/backups" element={<HelpBackups />} />
-              <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="moldes-injecao" element={<QualityPlanGate><MoldesFerramentaria /></QualityPlanGate>} />
               <Route path="ficha-engenharia" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />

@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-METROLOGIA-VENCIMENTO-20261108-02 — vazio explícito, falha de leitura visível e ordenação por criticidade
+ * @REVISAO: REV-METROLOGIA-VENCIMENTO-20261130-01 — detalhes do instrumento no alerta e mensagem real do relógio do servidor
  * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO PELA ORDEM DE 2026-11-08 ("melhorar tudo ... ver o que falta
  * fazer e ajustar"). Não edita as telas travadas por hash: a faixa é montada ao lado delas, na rota.
  *
@@ -19,6 +19,9 @@ type Instrumento = {
   codigo: string
   status: string | null
   proxima_calibracao: string | null
+  descricao?: string | null
+  responsavel?: string | null
+  setor_localizacao?: string | null
 }
 
 const JANELA_AVISO_DIAS = 30
@@ -31,9 +34,11 @@ function diaEmUtc(valor: string): number | null {
 }
 
 function listar(itens: Instrumento[], comData = true): string {
-  const visiveis = itens.slice(0, LIMITE_LISTA).map(item =>
-    comData && item.proxima_calibracao ? `${item.codigo} (${item.proxima_calibracao})` : item.codigo,
-  )
+  const visiveis = itens.slice(0, LIMITE_LISTA).map(item => {
+    const detalhes = [item.descricao, item.responsavel ? `Resp.: ${item.responsavel}` : null, item.setor_localizacao].filter(Boolean).join(' / ')
+    const data = comData && item.proxima_calibracao ? ` (${item.proxima_calibracao})` : ''
+    return `${item.codigo}${detalhes ? ` — ${detalhes}` : ''}${data}`
+  })
   const restantes = itens.length - visiveis.length
   return visiveis.join(' · ') + (restantes > 0 ? ` · +${restantes}` : '')
 }
@@ -51,14 +56,14 @@ export default function MetrologiaVencimentoAlerta() {
     async function carregar() {
       try {
         const relogio = await relogioDoServidor()
-        if (!relogio.agora) throw new Error('Relógio do servidor indisponível; não foi possível validar os vencimentos.')
+        if (!relogio.agora) throw new Error(relogio.aviso || 'Relógio do servidor indisponível; não foi possível validar os vencimentos.')
         const hoje = diaEmUtc(relogio.agora.toISOString())
         if (hoje === null) throw new Error('Data do servidor inválida para a conferência metrológica.')
         const empresa = await supabase.rpc('erp_current_empresa_id')
         if (empresa.error || !empresa.data) throw empresa.error ?? new Error('Empresa da sessão não identificada.')
         const linhas = await fetchAllPages<Instrumento>((from, to) => supabase
           .from('erp_equipamentos_medicao')
-          .select('id,codigo,status,proxima_calibracao', { count: 'exact' })
+          .select('id,codigo,descricao,responsavel,setor_localizacao,status,proxima_calibracao', { count: 'exact' })
           .eq('empresa_id', empresa.data)
           .order('proxima_calibracao')
           .range(from, to))
