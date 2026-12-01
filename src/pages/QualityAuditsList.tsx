@@ -279,20 +279,98 @@ export default function QualityAuditsList() {
   return (
     <main className="space-y-3 p-2 text-slate-800">
       <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
-        <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#123B50] text-white"><ClipboardCheck size={16} /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#123B50] text-white"><ClipboardCheck size={16} /></span>
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#2D8DB8]">SGQ · Auditorias de qualidade</p>
           <h1 className="text-sm font-extrabold text-[#123B50]">Monitoramento de auditorias e constatações</h1>
           <p className="text-[11px] text-slate-500">Programa de auditorias (norma/ISO), período, líder e vínculo transacional das RPNCs geradas.</p>
         </div>
-        <button type="button" className="erp-btn" onClick={() => void load()} disabled={loading || saving}><RefreshCw size={13} /> Atualizar</button>
-        <button type="button" className="erp-btn-primary" onClick={() => setAbrirFormulario((v) => !v)} disabled={saving}>
+        <button type="button" className="erp-btn !rounded-lg" onClick={() => void load()} disabled={loading || saving}><RefreshCw size={13} /> Atualizar</button>
+        <button type="button" className="erp-btn-primary !rounded-lg" onClick={() => setAbrirFormulario((v) => !v)} disabled={saving}>
           <Plus size={14} /> {abrirFormulario ? 'Fechar agendamento' : 'Agendar auditoria'}
         </button>
       </header>
 
       {error && <div role="alert" className="flex gap-2 rounded-[2px] border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle size={15} className="mt-0.5 shrink-0" /><span>{error}</span></div>}
-      {notice && <div role="status" className="flex gap-2 rounded-[2px] border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 size={15} className="mt-0.5 shrink-0" /><span>{notice}</span></div>}
+      {notice && <div role="status" className="flex gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 size={15} className="mt-0.5 shrink-0" /><span>{notice}</span></div>}
+
+      <section className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm lg:grid-cols-[minmax(180px,1fr)_minmax(190px,1fr)_auto_auto]">
+        <label className="qrf-field">Nº Auditoria / RNC sistêmica
+          <input className="erp-input !h-9 !rounded-lg" value={buscaAuditoria} onChange={(e) => setBuscaAuditoria(e.target.value)} placeholder="Código, processo ou auditor" />
+        </label>
+        <label className="qrf-field">Status do plano de ação
+          <select className="erp-input !h-9 !rounded-lg" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)}>
+            <option value="Todos">Todos os status</option>
+            {ESTADOS.map((estado) => <option key={estado} value={estado}>{estado}</option>)}
+          </select>
+        </label>
+        <div className="flex items-end"><span className="text-[11px] text-slate-500">{auditoriasFiltradas.length} auditoria(s) no filtro</span></div>
+        <div className="flex items-end"><button type="button" className="erp-btn !min-h-9 !rounded-lg" onClick={() => { setBuscaAuditoria(''); setFiltroStatus('Todos') }}>Limpar filtros</button></div>
+      </section>
+
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: 'AUDITORIAS REALIZADAS (ANO)', value: String(auditoriasAno).padStart(2, '0'), detail: new Date().getFullYear() + ' · registros reais' },
+          { label: 'NÃO CONFORMIDADES ABERTAS', value: String(ncAbertas).padStart(2, '0'), detail: 'RPNCs sistêmicas vinculadas' },
+          { label: 'PLANOS DE AÇÃO NO PRAZO', value: percentualNoPrazo === null ? '—' : percentualNoPrazo + '%', detail: acoesNoPrazo.length + '/' + acoesComPrazo.length + ' ações com prazo vigente' },
+          { label: 'VERIFICAÇÃO DE EFICÁCIA', value: String(eficaciaPendente).padStart(2, '0'), detail: 'Aguardando aprovação / verificação' },
+        ].map((kpi) => <article key={kpi.label} className="min-h-[92px] rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+          <p className="text-[10px] font-extrabold tracking-wide text-slate-500">{kpi.label}</p>
+          <p className="mt-1 text-2xl font-black tabular-nums text-[#123B50]">{loading ? '—' : kpi.value}</p>
+          <p className="text-[10px] text-slate-500">{kpi.detail}</p>
+        </article>)}
+      </section>
+
+      <section className="grid grid-cols-1 items-start gap-3 xl:grid-cols-[1.1fr_.9fr]">
+        <article className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F4FBFD] px-3 py-2">
+            <div><h2 className="text-xs font-extrabold text-[#123B50]">1. Checklist de Auditoria & Constatações</h2><p className="text-[10px] text-slate-500">ISO 9001 · Instruções de Trabalho e documentos controlados</p></div>
+            <span className="text-[10px] font-bold text-slate-500">{documentosIT.length} IT(s) cadastrada(s)</span>
+          </header>
+          {erroIT && <p role="alert" className="m-3 rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-800">Não foi possível concluir a verificação documental: {erroIT}</p>}
+          <div className="max-h-[330px] overflow-auto">
+            <table className="w-full min-w-[620px] text-left text-xs">
+              <thead className="sticky top-0 bg-slate-50"><tr><th className="erp-th">Item</th><th className="erp-th">Instrução / revisão</th><th className="erp-th">Área / setor</th><th className="erp-th">Distribuição / leitura</th><th className="erp-th">Situação</th></tr></thead>
+              <tbody>
+                {documentosIT.map((doc, index) => {
+                  const situacao = situacaoDocumento(doc)
+                  return <tr key={doc.id} className="erp-tr">
+                    <td className="erp-td tabular-nums">{String(index + 1).padStart(2, '0')}</td>
+                    <td className="erp-td"><strong className="block">{doc.codigo} · Rev. {doc.revisao ?? '—'}</strong><span className="text-[10px] text-slate-500">{doc.titulo}</span></td>
+                    <td className="erp-td">{doc.area || '—'} / {doc.setor || '—'}</td>
+                    <td className="erp-td">{situacao.distribuicoes} dist. · {situacao.leituras} leit.</td>
+                    <td className="erp-td"><span className={'inline-flex rounded-lg border px-2 py-1 text-[10px] font-bold ' + (situacao.vencido ? 'border-rose-200 bg-rose-50 text-rose-700' : String(doc.status).toLowerCase() === 'vigente' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800')}>{situacao.vencido ? 'Vencida' : doc.status || 'Sem status'}</span></td>
+                  </tr>
+                })}
+                {!documentosIT.length && <tr><td colSpan={5} className="p-5 text-center text-xs text-slate-500">{loading ? 'Consultando documentos controlados…' : 'Nenhuma Instrução de Trabalho encontrada no GED desta empresa.'}</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <footer className="border-t border-slate-100 px-3 py-2 text-[10px] text-slate-500">A leitura é contabilizada por registro de distribuição/leitura da revisão vinculada. A ausência de distribuição não é considerada conformidade.</footer>
+        </article>
+
+        <article className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F4FBFD] px-3 py-2">
+            <div><h2 className="text-xs font-extrabold text-[#123B50]">2. Análise de Causa & Plano de Ação (CAPA)</h2><p className="text-[10px] text-slate-500">Responsáveis, prazos, evidências e eficácia</p></div>
+            <span className="text-[10px] font-bold text-slate-500">{acoesCAPA.length} ação(ões)</span>
+          </header>
+          {erroAcoes && <p role="alert" className="m-3 rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-800">Falha ao consultar ações CAPA: {erroAcoes}</p>}
+          <div className="max-h-[330px] space-y-2 overflow-auto p-3">
+            {acoesCAPA.map((acao) => {
+              const rpnc = constatacoes.find((c) => c.id === acao.rpnc_id)
+              const atrasada = acao.prazo < hoje && !['Concluida', 'Concluída', 'Verificada', 'Aprovada'].includes(acao.status)
+              return <article key={acao.id} className="rounded-lg border border-slate-200 p-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2"><strong className="text-[#123B50]">{rpnc?.numero_rpnc ?? 'RPNC'}</strong><span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-bold">{acao.tipo}</span><span className={'ml-auto rounded-lg px-2 py-0.5 text-[10px] font-bold ' + (atrasada ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-800')}>{atrasada ? 'Atrasada' : acao.status}</span></div>
+                <p className="mt-1 font-semibold">{acao.descricao}</p>
+                <div className="mt-1 grid grid-cols-2 gap-2 text-[10px] text-slate-500"><span>Quem: {acao.responsavel?.nome ?? 'Responsável não identificado'}</span><span>Quando: {dataBR(acao.prazo)}</span><span>Resultado: {acao.resultado_eficacia ?? 'Pendente'}</span><span>Constatação: {rpnc?.descricao_nao_conformidade ?? 'Registro vinculado no SGQ'}</span></div>
+                {acao.causa_raiz && <p className="mt-1 rounded-md bg-slate-50 p-2 text-[10px] text-slate-600">Causa raiz: {acao.causa_raiz}</p>}
+              </article>
+            })}
+            {!acoesCAPA.length && <p className="p-5 text-center text-xs text-slate-500">{loading ? 'Consultando planos de ação…' : 'Nenhuma ação CAPA encontrada para a empresa.'}</p>}
+          </div>
+          <footer className="border-t border-slate-100 px-3 py-2 text-[10px] text-slate-500">As ações são exibidas a partir de erp_sgq_capa_acoes; edição, aprovação e eficácia permanecem no fluxo RPNC autorizado.</footer>
+        </article>
+      </section>
 
       {abrirFormulario && (
         <form onSubmit={(event) => void criar(event)} className="erp-card">
@@ -302,7 +380,7 @@ export default function QualityAuditsList() {
           </div>
           <div className="grid grid-cols-1 gap-3 p-3 md:grid-cols-2 xl:grid-cols-3">
             <label className="qrf-field">Escopo (norma / série ISO / requisito)
-              <input required className="erp-input" placeholder="ex.: ISO 9001:2015 · 8.5.1" value={form.escopo}
+              <input required className="erp-input !rounded-lg" placeholder="ex.: ISO 9001:2015 · 8.5.1" value={form.escopo}
                 onChange={(e) => setForm({ ...form, escopo: e.target.value })} disabled={saving} />
             </label>
             <label className="qrf-field">Tipo
@@ -337,10 +415,10 @@ export default function QualityAuditsList() {
         </form>
       )}
 
-      <section className="erp-card overflow-hidden">
+      <section className="erp-card overflow-hidden rounded-lg">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2">
-          <h2 className="text-xs font-extrabold">Grade de monitoramento</h2>
-          <span className="text-[10px] text-slate-500">{loading ? 'carregando…' : `${auditorias.length} auditoria(s) · ${constatacoes.length} constatação(ões) vinculada(s)`}</span>
+          <h2 className="text-xs font-extrabold">3. Programa de Auditorias & Equipe Auditora · ISO 19011</h2>
+          <span className="text-[10px] text-slate-500">{loading ? 'carregando…' : `${auditoriasFiltradas.length} auditoria(s) · ${constatacoes.length} constatação(ões) vinculada(s)`}</span>
         </header>
 
         {loading ? (
@@ -349,7 +427,7 @@ export default function QualityAuditsList() {
             <div className="h-8 w-full animate-pulse rounded-[2px] bg-slate-100" />
             <div className="h-8 w-full animate-pulse rounded-[2px] bg-slate-50" />
           </div>
-        ) : !auditorias.length ? (
+        ) : !auditoriasFiltradas.length ? (
           <div className="p-4">
             <p className="text-xs font-bold text-[#123B50]">Nenhuma auditoria agendada para esta empresa.</p>
             <p className="mt-1 text-[11px] text-slate-500">Use “Agendar auditoria” para criar a primeira entrada do programa de auditorias.</p>
@@ -364,7 +442,7 @@ export default function QualityAuditsList() {
                 </tr>
               </thead>
               <tbody>
-                {auditorias.map((a) => {
+                {auditoriasFiltradas.map((a) => {
                   const vinculadas = constatacoesDe(a.id)
                   return (
                     <tr key={a.id} className="erp-tr">
@@ -409,7 +487,7 @@ export default function QualityAuditsList() {
           <div className="qrf-drawer-body space-y-3">
             <section className="space-y-2 rounded-[2px] border border-slate-200 p-2.5">
               <p className="erp-label">Vincular RPNC como constatação</p>
-              <input className="erp-input w-full" placeholder="buscar protocolo ou descrição da não conformidade" value={buscaConstatacao}
+              <input className="erp-input !rounded-lg w-full" placeholder="buscar protocolo ou descrição da não conformidade" value={buscaConstatacao}
                 onChange={(e) => setBuscaConstatacao(e.target.value)} disabled={saving} />
               <select className="erp-input" value={constatacaoEscolhida} disabled={saving || buscando} onChange={(e) => setConstatacaoEscolhida(e.target.value)}>
                 <option value="">{buscando ? 'buscando…' : 'Selecionar RPNC sem auditoria'}</option>
