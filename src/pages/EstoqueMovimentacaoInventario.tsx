@@ -62,6 +62,18 @@ export default function EstoqueMovimentacaoInventario(){
   }catch(e){setError(e instanceof Error?e.message:'Não foi possível iniciar o inventário.')}
   finally{setSaving(false)}
  }
+ const approveAndAdjust=async()=>{
+  if(!inventory||!selected||reason.trim().length<10){setError('Informe justificativa com pelo menos 10 caracteres.');return}
+  setSaving(true);setError('');setNotice('')
+  try{
+   const approval=await supabase.rpc('erp_estoque_inventario_aprovar_v3',{p_inventario_id:inventory.id,p_posicao_id:selected.id,p_justificativa:reason.trim()})
+   if(approval.error)throw approval.error
+   if(approval.data){const applied=await supabase.rpc('erp_estoque_inventario_aplicar_ajuste_v3',{p_inventario_id:inventory.id,p_posicao_id:selected.id});if(applied.error)throw applied.error;setNotice('Divergência aprovada e ajuste aplicado pelo servidor. Movimento: '+String(applied.data))}
+   else setNotice('Contagem conferida sem divergência. Posição finalizada pelo servidor.')
+   setSelected(null);setProduct(null);setScan('');setCount('');setReason('');await load()
+  }catch(e){setError(e instanceof Error?e.message:'Falha na aprovação/aplicação do ajuste.')}
+  finally{setSaving(false)}
+ }
  const saveCount=async()=>{
   if(!inventory||!selected||count===''||!Number.isFinite(Number(count))||Number(count)<0){setError('Selecione uma posição e informe uma contagem válida.');return}
   setSaving(true);setError('');setNotice('')
@@ -101,7 +113,8 @@ export default function EstoqueMovimentacaoInventario(){
      <label className="block text-[10px] font-bold text-slate-600">Quantidade física<input className={field+' mt-1'} type="number" min="0" step="0.001" value={count} onChange={e=>setCount(e.target.value)} placeholder="0,000"/></label>
      <label className="block text-[10px] font-bold text-slate-600">Justificativa / observação<textarea className={field+' mt-1 h-20 py-2'} value={reason} onChange={e=>setReason(e.target.value)} placeholder="Motivo da divergência, quando houver"/></label>
      <button disabled={!inventory||!selected||saving||count===''} onClick={()=>void saveCount()} className={btn+' w-full bg-[#123B50] text-white'}><ShieldCheck size={14}/> Registrar contagem</button>
-     <p className="text-[10px] leading-relaxed text-slate-500">Ajustes de saldo não são feitos diretamente nesta tela. Divergências passam pela aprovação e RPC de ajuste oficial.</p>
+     <button disabled={!inventory||!selected||saving||reason.trim().length<10||(Number(selected?.variancia??0)!==0&&selected?.contagem_2===null)} onClick={()=>void approveAndAdjust()} className={btn+' w-full border border-[#2D8DB8] bg-[#EAF4F8] text-[#123B50]'}>Aprovar divergência e aplicar ajuste</button>
+     <p className="text-[10px] leading-relaxed text-slate-500">A aprovação exige segunda contagem quando há divergência, justificativa mínima e permissão de aprovação. O banco registra a movimentação e a trilha de auditoria.</p>
     </div>
    </article>
   </section>:<section className="rounded-lg border border-[#D3E3EA] bg-white p-4"><h2 className="text-sm font-black text-[#123B50]">{mode==='transferencia'?'Transferência entre endereços':'Separação de material para OP'}</h2><p className="mt-2 text-xs text-slate-600">{mode==='transferencia'?'A leitura e conferência de origem/destino está prevista neste fluxo. A confirmação ficará habilitada quando o RPC transacional de transferência por lote/endereço estiver validado no banco.':'A separação transacional já está disponível na rotina dedicada, que valida OP, produto e lote.'}</p><div className="mt-3 flex flex-wrap gap-2">{mode==='separacao'?<Link className={btn+' bg-[#123B50] text-white'} to="/pageprincipal/estoque/separacao">Abrir separação de OP</Link>:<button disabled className={btn+' bg-slate-200 text-slate-500'}>Confirmar transferência · aguardando RPC</button>}</div></section>}
