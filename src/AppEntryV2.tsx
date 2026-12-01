@@ -177,6 +177,7 @@ const QualidadeEspecificacoesTecnicas = lazyPage(() => import('./pages/Qualidade
 const QualidadeFmeaPlano = lazyPage(() => import('./pages/qualidade/FmeaPlanoControle'), 'FmeaPlanoControle')
 const QualidadeCEP = lazyPage(() => import('./pages/qualidade/CEP'), 'QualidadeCEP')
 const GEDDocumentos = lazyPage(() => import('./pages/qualidade/GEDDocumentos'), 'GEDDocumentos')
+const ComparadorRevisoes = lazyPage(() => import('./pages/qualidade/ComparadorRevisoes'), 'ComparadorRevisoes')
 const CertificadoQualidade = lazyPage(() => import('./pages/CertificadoQualidade'), 'CertificadoQualidade')
 const PCPExecucaoIndustrial = lazyPage(() => import('./pages/PCPExecucaoIndustrial'), 'PCPExecucaoIndustrial')
 const CentralCustosIndustrial = lazyPage(() => import('./pages/CentralCustosIndustrial'), 'CentralCustosIndustrial')
@@ -360,6 +361,7 @@ export default function AppEntryV2() {
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
+              <Route path="qualidade/comparador-revisoes" element={<QualityPlanGate><ComparadorRevisoes /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
               <Route path="estoque/balanco" element={<QualityPlanGate><BalancoEstoque /></QualityPlanGate>} />
               <Route path="estoque/depreciacao" element={<QualityPlanGate><RegrasDepreciacao /></QualityPlanGate>} />
