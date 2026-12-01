@@ -66,6 +66,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Controle de Alteração de Documentos', description: 'Cadastro, anexos versionados, revisões, aprovações, distribuição e ciência de leitura.', route: '/pageprincipal/qualidade/documentos', icon: FolderOpen },
   { label: 'GED · Documentos da Qualidade', description: 'Repositório controlado de procedimentos, instruções e registros.', route: '/pageprincipal/qualidade/ged', icon: Archive },
   { label: 'Comparador Diff de revisões', description: 'Compare revisões do GED, navegue pelas alterações e exporte evidência auditável.', route: '/pageprincipal/qualidade/comparador-revisoes', icon: GitBranch, isNew: true },
+  { label: 'Matriz de treinamento e ciência', description: 'Ciência individual por revisão, convocação por setor, treinamento e confirmação por crachá/PIN.', route: '/pageprincipal/qualidade/matriz-treinamento-ciencia', icon: BookOpenCheck, isNew: true },
   { label: 'Editor de Documentos do SGQ', description: 'Emissão e revisão do corpo textual do procedimento.', route: '/pageprincipal/qualidade/ged-documentos', icon: PenTool },
   { label: 'Procedimentos e PDFs', description: 'Consulta de procedimentos e documentos PDF.', route: '/pageprincipal/qualidade/procedimentos', icon: BookOpenCheck },
   { label: 'Lista mestra de documentos', description: 'Índice de documentos controlados do SGQ.', route: '/pageprincipal/qualidade/lista-mestre', icon: ListChecks },
