@@ -84,14 +84,14 @@ export default function BlocoKCustoRealScreen(){
 
  const exportTxt=()=>{
   const lines:string[]=[]
-  const dt=competencia.replace('-','')+'01'
-  for(const item of estoque)lines.push(['K200',dt,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),'0','',''].join('|'))
+  const [year,month]=competencia.split('-')\n  const dt='01'+month+year
+  lines.push('K001|0|')\n  lines.push('K100|'+dt+'|')\n  for(const item of estoque)lines.push(['K200',dt,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),'0',''].join('|'))
   for(const line of linhas){
    const k=[...line.apontamentos].sort((a,b)=>String(a.data_apontamento).localeCompare(String(b.data_apontamento)))
    if(k.length){
     const first=k[0].data_apontamento,last=k[k.length-1].data_apontamento
     const prod=line.produto
-    lines.push(['K230',first?new Date(first).toISOString().slice(0,10).replaceAll('-',''):'',last?new Date(last).toISOString().slice(0,10).replaceAll('-',''):'',line.op.numero_op,prod?.codigo??'',line.produzido.toFixed(3).replace('.',','),''].join('|'))
+    lines.push(['K230',first?new Date(first).toLocaleDateString('pt-BR').replaceAll('/',''):'',last?new Date(last).toLocaleDateString('pt-BR').replaceAll('/',''):'',line.op.numero_op,prod?.codigo??'',line.produzido.toFixed(3).replace('.',','),''].join('|'))
    }
    for(const m of line.movimentos.filter(x=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(x.tipo))){
     const product=m.produto_id?productMap.get(m.produto_id):null
