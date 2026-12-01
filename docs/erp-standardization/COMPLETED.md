@@ -105,7 +105,7 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 
 - `npm run verify:production` passou no sandbox Vercel isolado: TypeScript, lint, contratos, auditorias, imports lazy, lock de telas oficiais, build de produção, output gate e rota gate. O gate verificou 340 rotas e 198 imports lazy.
 - Passaram também `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security`.
-- Contrato do selo laranja expandido e validado para 17 rotas novas/revisadas, com MTR, Auditorias e Indicadores destacados no tablet SGQ.
+- Contrato do selo laranja expandido e validado para 18 rotas novas/revisadas, com MTR, Auditorias e Indicadores destacados no tablet SGQ.
 - Isso é uma validação técnica de build/gates, não homologação visual. Ainda faltam execução GitHub Actions P0 no HEAD, deploy Vercel do HEAD e inspeção real em navegador.
 
 ## GitHub Actions P0 — aprovação técnica confirmada (2026-12-01)
