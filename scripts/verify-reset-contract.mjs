@@ -9,7 +9,7 @@ const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const checks = [
   ['Home/logo pública preservada', fs.existsSync('src/PublicIndustrialHome.tsx') && bootstrap.includes("import('./PublicIndustrialHome')")],
   ['Dashboard aprovado preservado', dashboard.includes("IndustrialCommandDashboard")],
-  ['Barra superior e barra de tarefas Windows 11 presentes no shell global', shell.includes('erp-windows-topbar') && shell.includes('erp-windows-taskbar') && shell.includes('aria-label="Barra de tarefas Windows 11"')],
+  ['Barra superior azul fixa e navegação horizontal por módulos presentes; barra inferior removida conforme desenho aprovado', shell.includes('erp-windows-topbar') && shell.includes('erp-module-navigation') && shell.includes('erp-header-help') && !shell.includes('className="erp-windows-taskbar"')],
   ['Fiscal aprovada preservada como referência', fs.existsSync('src/pages/Fiscal.tsx') && app.includes('path="fiscal"') && app.includes('path="/fiscal"')],
   ['Page Principal é a área central única', fs.existsSync('src/pages/PagePrincipal.tsx') && app.includes('path="/pageprincipal"') && app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="*"')],
   ['Página administrativa Master preservada', fs.existsSync('src/pages/Master.tsx')],
