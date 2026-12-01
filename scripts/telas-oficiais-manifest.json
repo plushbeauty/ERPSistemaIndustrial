@@ -733,7 +733,7 @@
     },
     {
       "path": "src/pages/EstoqueAlmoxarifadoCompact.tsx",
-      "sha": "da49f7717c7bf47d985e8ae589211bd4048f8e90",
+      "sha": "c6a25c6cb850a2c8480a712721237311364b72c8",
       "autor": "FernandoSch",
       "revisao": "REV-FORM-GRID-PROPORCAO-20261127-01 — alinhamento de campos e rastreabilidade; atualização controlada de hash autorizada pelo proprietário",
       "aprovadaEm": "2026-11-10",
