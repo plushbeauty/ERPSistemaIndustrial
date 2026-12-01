@@ -429,7 +429,7 @@
     },
     {
       "path": "src/pages/ChaoDeFabricaApontamento.tsx",
-      "sha": "1fff8822057d198316dba714fe6ad6ecc433cc3f",
+      "sha": "5f321aa1eaa308db0082b2bff3049435d5513a27",
       "autor": "FernandoSch",
       "revisao": "REV-CHAO-DE-FABRICA-OPERADOR-SESSION-20261125 + REV-SCANNER-MOBILE-QR-20261201 — agenda e paradas restritas à sessão do operador; pareamento QR para leitura de crachá via sessão temporária",
       "aprovadaEm": "2026-11-08",
@@ -1053,7 +1053,7 @@
     },
     {
       "path": "src/pages/NovoPedido.tsx",
-      "sha": "d85eeb6d87b62ec6c41bc1df28bed8b69e2616aa",
+      "sha": "4ce0b0e16e8add04e72578ade765fc688fdb8a03",
       "autor": "FernandoSch",
       "revisao": "REV-NOVO-PEDIDO-ALINHAMENTO-20261124-01 + REV-CODIGO-CLIENTE-MRP-MOBILE-20261201 — busca por código da Aba 2 de desenhos, MRP atômico e leitura mobile por QR; validação de build pendente",
       "aprovadaEm": "2026-11-24",
