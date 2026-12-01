@@ -69,7 +69,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Lista mestra de documentos', description: 'Índice de documentos controlados do SGQ.', route: '/pageprincipal/qualidade/lista-mestre', icon: ListChecks },
   { label: 'Instruções de trabalho', description: 'Editor das instruções operacionais controladas.', route: '/pageprincipal/qualidade/editor-it', icon: PenTool },
   { label: 'Assinatura de instruções', description: 'Colaboradores que leram e assinaram a instrução de trabalho.', route: '/pageprincipal/qualidade/assinatura-it', icon: Signature },
-  { label: 'Auditorias da Qualidade', description: 'Programa de auditorias por norma, com constatações ligadas às RPNCs.', route: '/pageprincipal/qualidade/auditorias', icon: ClipboardCheck },
+  { label: 'Auditorias da Qualidade', description: 'Programa anual, checklist com evidências, IT vigente, RPNCs e plano de ação 5W2H.', route: '/pageprincipal/qualidade/auditorias', icon: ClipboardCheck },
   { label: 'Auditorias internas da planta', description: 'Roteiro de auditoria interna por área da planta.', route: '/pageprincipal/qualidade/auditorias-planta', icon: Building2 },
   { label: 'Auditoria 5S', description: 'Auditorias 5S e acompanhamento de resultados.', route: '/pageprincipal/qualidade/auditoria-5s', icon: SearchCheck },
   { label: 'Equipamentos de medição', description: 'Paquímetros e equipamentos de medição com validade.', route: '/pageprincipal/paquimetro', icon: Ruler },
