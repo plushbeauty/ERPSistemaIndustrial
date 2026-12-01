@@ -94,3 +94,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Adicionada seção de registro no `README.md` com rotas, arquivos, situação e critérios para exibição futura na capa principal.
 - O catálogo separa telas integradas de interfaces parciais e bloqueios de schema; não afirma que todos os módulos estejam prontos.
 
+## Compras / Suprimentos — Mapa de Cotação RFQ (2026-12-01) — revisão visual parcial
+
+- Revisada `src/pages/ComprasRFQ.tsx`, rota `/pageprincipal/compras/rfq`: removido cabeçalho local duplicado, ações movidas ao título padrão do módulo, incluídos indicadores calculados a partir das propostas globais em edição e removidos overrides quadrados de 3px (controles arredondados em 8px).
+- A tela deixa explícito que o schema atual registra somente valor global, prazo e condição comercial. Não exibe IQF fictício, preço unitário por item, vencedor dividido ou geração automática de pedidos.
+- A rota RFQ passou a receber o selo laranja ATUALIZADO no menu global. Hash registrado no manifesto.
+- **Pendente:** migration aditiva/RLS para resposta por item e avaliação IQF, RPC transacional para geração de pedidos, type-check, CI, Vercel READY e inspeção visual/funcional em navegador.
+
