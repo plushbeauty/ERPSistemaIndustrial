@@ -110,7 +110,7 @@ export default function ControleMoagemReaproveitamento() {
   return <main data-synqra-density="30px" className="min-h-full bg-[#F4FBFD] p-3 text-[#123B50] sm:p-4">
     <header className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#D3E3EA] pb-3">
       <div className="flex items-center gap-2"><Factory size={21}/><div>
-        <div className="text-[10px] font-bold uppercase tracking-wider text-[#2D8DB8]">Produção & Qualidade · IT-AC-001 · item 5.7</div>
+        <div className="text-[10px] font-bold uppercase tracking-wider text-[#2D8DB8]">Produção & Qualidade</div>
         <h1 className="text-base font-black">Controle de Moagem e Reaproveitamento de Plásticos</h1>
         <p className="text-xs text-slate-500">Fila real de RPNCs, segregação por polímero/cor e balanço de massa preliminar.</p>
       </div></div>
@@ -159,7 +159,7 @@ export default function ControleMoagemReaproveitamento() {
         </div>
         <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
           <div className="flex items-center gap-2 font-black"><ShieldAlert size={15}/> 3. Controle de rejeitos de borracha vulcanizada</div>
-          <p className="mt-1">IT-AC-001 (5.7): peças prensadas de borracha vulcanizada NÃO podem entrar no moinho. Devem ser segregadas na área física AMB-COLETA e destinadas por empresa licenciada, com emissão e registro do MTR.</p>
+          <p className="mt-1">Regra de segurança ambiental: peças prensadas de borracha vulcanizada NÃO podem entrar no moinho. Devem ser segregadas na área física AMB-COLETA e destinadas por empresa licenciada, com emissão e registro do MTR.</p>
           <div className="mt-2 flex flex-wrap items-center gap-2"><span className="font-bold">Saldo acumulado:</span><strong>{borrachaKg===null?'Não consultado':fmt(borrachaKg)+' kg'}</strong><button onClick={notifyBlocked} className="inline-flex h-8 items-center gap-1 rounded border border-rose-300 bg-white px-3 text-[10px] font-bold"><FileText size={13}/> Registrar / emitir MTR</button></div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2"><button onClick={notifyBlocked} className="h-9 rounded-lg border border-[#D3E3EA] bg-white px-3 text-xs font-bold">Histórico de lotes moídos</button><button onClick={notifyBlocked} className="h-9 rounded-lg border border-[#D3E3EA] bg-white px-3 text-xs font-bold">Relatório abatimento sucata / custo</button></div>
