@@ -28,3 +28,11 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Criada e roteada a tela `EstoqueMapaEnderecos`, com acesso no menu Estoque e hash incluído no contrato de telas oficiais e manifesto.
 - Implementada leitura tenant-scoped das posições, saldos, lotes, produtos e RNCs; filtros por setor/busca, KPIs e painel de detalhes.
 - Não declarar o fluxo WMS completo: reservas de pedido, C.C.P.P., FRT-GQ-004 e mutações transacionais continuam bloqueadas até confirmação do contrato de banco/RPC.
+
+## Produção & Qualidade — Controle de Moagem IT-AC-001 (2026-12-01) — entrega parcial
+
+- Criada src/pages/ControleMoagemReaproveitamento.tsx com layout baseado no wireframe, leitura tenant-scoped da fila erp_rpnc, classificação local de origem/polímero/cor, seleção múltipla e cálculo preliminar do balanço de massa.
+- Rota registrada: /pageprincipal/qualidade/moagem-reaproveitamento; item adicionado ao menu Engenharia e PCP e selo laranja ATUALIZADO.
+- Hash da tela registrado em scripts/verify-official-screens-lock.mjs e scripts/telas-oficiais-manifest.json.
+- Segurança: botões de efetivação, etiqueta, MTR e relatório não gravam nem simulam sucesso; permanecem bloqueados porque ainda não há contrato transacional confirmado para genealogia, ledger, custo de sucata e MTR.
+- Não homologar o fluxo operacional nesta etapa. MOAG-001 a MOAG-009 continuam pendentes até persistência, RPC, migration/RLS e Vercel READY.
