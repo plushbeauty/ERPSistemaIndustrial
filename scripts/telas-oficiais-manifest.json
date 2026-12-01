@@ -1805,7 +1805,7 @@
     },
     {
       "path": "src/pages/EstoqueMovimentacaoInventario.tsx",
-      "sha": "b4993b7304fc1502b5d0d0866d495450eaa96ff3",
+      "sha": "2d7586eee6c2366c23170702d8e686ea28d51d2b",
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-MOVIMENTACAO-INVENTARIO-20261201-01",
       "aprovadaEm": "2026-12-01",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": "src/pages/PCPConsumoMateriaPrima.tsx",
-      "sha": "9469b7d44ccecbcb64eda3ad076760b9ea0f908b",
+      "sha": "45b62d7d4d920abf3c65f8e99ba81fc709d0ba49",
       "autor": "FernandoSch",
       "revisao": "REV-PCP-CONSUMO-MATERIA-PRIMA-20261201-01",
       "aprovadaEm": "2026-12-01",
