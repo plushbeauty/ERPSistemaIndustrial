@@ -403,17 +403,90 @@ begin
 end;
 $$;
 
+
+create or replace function public.erp_qms_listar_funcionarios_setor(p_setor_id uuid)
+returns table(id uuid,nome text,matricula text)
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare v_empresa uuid:=public.erp_current_empresa_id();v_nivel integer;
+begin
+  if v_empresa is null then raise exception 'Empresa da sessão não identificada'; end if;
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
+    raise exception 'Sem permissão para consultar participantes do treinamento';
+  end if;
+  if not exists(select 1 from public.erp_setores s where s.id=p_setor_id and s.empresa_id=v_empresa and s.ativo=true) then
+    raise exception 'Setor inválido para esta empresa';
+  end if;
+  return query
+    select f.id,coalesce(f.nome_completo,f.nome),f.matricula
+    from public.erp_funcionarios f
+    where f.empresa_id=v_empresa and f.setor_id=p_setor_id
+      and coalesce(f.status_colaborador,f.status,'ATIVO') not in ('INATIVO','DESLIGADO','DEMITIDO')
+    order by coalesce(f.nome_completo,f.nome);
+end;
+$;
+
+create or replace function public.erp_qms_finalizar_treinamento(p_treinamento_id uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_empresa uuid:=public.erp_current_empresa_id();
+  v_nivel integer;
+  v_ator uuid;
+  v_revisao uuid;
+  v_count integer:=0;
+begin
+  if v_empresa is null or auth.uid() is null then raise exception 'Sessão autenticada obrigatória'; end if;
+  select u.id,u.nivel_admin into v_ator,v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
+    raise exception 'Sem permissão para finalizar treinamento';
+  end if;
+  select t.revisao_id into v_revisao
+    from public.erp_qms_treinamentos t
+    where t.id=p_treinamento_id and t.empresa_id=v_empresa
+    for update;
+  if v_revisao is null then raise exception 'Treinamento não encontrado nesta empresa'; end if;
+  update public.erp_qms_treinamentos
+    set status='CONCLUIDO',updated_at=now()
+    where id=p_treinamento_id and empresa_id=v_empresa;
+  update public.erp_qms_ciencia_documentos c
+    set status='LIDA',lida_em=coalesce(c.lida_em,now()),modalidade='TREINAMENTO',
+        confirmada_por=v_ator,updated_at=now()
+  from public.erp_qms_treinamento_presencas p
+  where p.empresa_id=v_empresa and p.treinamento_id=p_treinamento_id and p.presente=true
+    and c.empresa_id=v_empresa and c.revisao_id=v_revisao and c.funcionario_id=p.funcionario_id
+    and c.status in ('PENDENTE','ATRASADA');
+  get diagnostics v_count = row_count;
+  insert into public.erp_qms_auditoria(empresa_id,entidade,entidade_id,evento,ator_id,depois)
+  values(v_empresa,'treinamento',p_treinamento_id,'TREINAMENTO_CONCLUIDO',
+    v_ator,jsonb_build_object('revisao_id',v_revisao,'ciencias_confirmadas',v_count));
+  return v_count;
+end;
+$;
+
 revoke all on function public.erp_qms_listar_setores() from public,anon;
 revoke all on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) from public,anon;
 revoke all on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) from public,anon;
 revoke all on function public.erp_qms_confirmar_ciencia_usuario(uuid) from public,anon;
 revoke all on function public.erp_qms_definir_pin_cracha(uuid,text) from public,anon;
 revoke all on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) from public,anon;
+revoke all on function public.erp_qms_listar_funcionarios_setor(uuid) from public,anon;
+revoke all on function public.erp_qms_finalizar_treinamento(uuid) from public,anon;
 grant execute on function public.erp_qms_listar_setores() to authenticated;
 grant execute on function public.erp_qms_listar_matriz_ciencia(uuid,uuid) to authenticated;
 grant execute on function public.erp_qms_distribuir_ciencia(uuid,uuid[],date) to authenticated;
 grant execute on function public.erp_qms_confirmar_ciencia_usuario(uuid) to authenticated;
 grant execute on function public.erp_qms_definir_pin_cracha(uuid,text) to authenticated;
 grant execute on function public.erp_qms_confirmar_ciencia_cracha(uuid,text,text) to authenticated;
+grant execute on function public.erp_qms_listar_funcionarios_setor(uuid) to authenticated;
+grant execute on function public.erp_qms_finalizar_treinamento(uuid) to authenticated;
 
 commit;
