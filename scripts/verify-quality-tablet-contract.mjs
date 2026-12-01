@@ -9,6 +9,7 @@ const REQUIRED_UPDATED_ROUTES = [
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
+  '/pageprincipal/vendas/carteira',
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
@@ -35,7 +36,7 @@ const checks = [
   // alterar para Sistema SGQ; quando clicar vai abrir o tablet").
   [shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'"), 'O menu padrão deve preservar os módulos existentes Compras e Configurações junto aos módulos autorizados nesta fase.'],
   [shell.includes('erp-windows-topbar') && shell.includes('erp-module-navigation') && shell.includes('erp-header-help') && !shell.includes('className="erp-windows-taskbar"') && !shell.includes('BarraWindows11'), 'A barra superior azul fixa deve exibir os módulos e a Ajuda, sem barra inferior ou componente legado duplicado.'],
-  [updatedRoutesComplete && shell.includes('aria-label="Tela atualizada"') && !shell.includes('isUpdated') && !shell.includes('is-updated-orange'), 'Selo laranja ATUALIZADO aplicado exatamente às 17 rotas novas/revisadas autorizadas pelo proprietário.'],
+  [updatedRoutesComplete && shell.includes('aria-label="Tela atualizada"') && !shell.includes('isUpdated') && !shell.includes('is-updated-orange'), 'Selo laranja ATUALIZADO aplicado exatamente às 18 rotas novas/revisadas autorizadas pelo proprietário.'],
   [app.includes('path="/erp-industrial"'), 'O dashboard principal deve permanecer acessível.'],
   [app.includes('path="/fiscal"'), 'A Fiscal aprovada deve permanecer acessível como referência.'],
   [!app.includes('path="/qualidade/tablet"') && !app.includes('path="/qualidade/paquimetro-digital"'), 'Rotas operacionais antigas devem ficar fora da navegação durante o reset.'],
