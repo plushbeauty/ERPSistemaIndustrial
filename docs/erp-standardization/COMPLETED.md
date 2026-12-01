@@ -36,3 +36,11 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Hash da tela registrado em scripts/verify-official-screens-lock.mjs e scripts/telas-oficiais-manifest.json.
 - Segurança: botões de efetivação, etiqueta, MTR e relatório não gravam nem simulam sucesso; permanecem bloqueados porque ainda não há contrato transacional confirmado para genealogia, ledger, custo de sucata e MTR.
 - Não homologar o fluxo operacional nesta etapa. MOAG-001 a MOAG-009 continuam pendentes até persistência, RPC, migration/RLS e Vercel READY.
+
+## Qualidade & Meio Ambiente — Tela MTR e coleta de borracha (2026-12-01) — interface inicial
+
+- Criada src/pages/ManifestoAmbientalMTR.tsx, com layout do wireframe, filtros, fila tenant-scoped de RPNCs com disposição AMB-COLETA, formulário de licenças, transportador/destinador, pesagem, manifesto e CDF.
+- Rota /pageprincipal/qualidade/mtr-coleta-borracha registrada sob QualityPlanGate e módulo incluído no tablet Sistema SGQ.
+- Nova rota adicionada ao conjunto de telas novas em laranja; hash registrado no lock oficial e manifesto.
+- Verificação do schema Supabase conectado: não existem tabelas/colunas/funções de MTR, CDF, transportadores/destinadores ou licenças ambientais. A tabela erp_rpnc existe, mas não possui elastômero nem campo de peso em kg; quantidade não foi reinterpretada como kg.
+- Por segurança, emissão de PDF, confirmação de coleta/baixa, anexos CDF e etiquetas não persistem nem simulam sucesso. Permanecem bloqueados até MTR-001 a MTR-008.
