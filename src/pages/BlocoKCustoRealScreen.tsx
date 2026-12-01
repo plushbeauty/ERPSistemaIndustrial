@@ -67,13 +67,13 @@ export default function BlocoKCustoRealScreen(){
     const materialProduct=productByCode.get(material.codigo_item)
     if(!finishedProduct)continue
     if(!materialProduct){invalidBom.add(finishedProduct.id);continue}
-    const unitCost=Number(materialProduct.custo_medio??materialProduct.custo_ultimo??0)
+    const unitCost=Number(materialProduct.custo_medio)||Number(materialProduct.custo_ultimo)||0
     if(!unitCost){invalidBom.add(finishedProduct.id);continue}
     materialCost.set(finishedProduct.id,(materialCost.get(finishedProduct.id)??0)+Number(bom.quantidade_consumo_padrao)*unitCost)
    }
    const ids=[...new Set(opRows.map(x=>x.produto_id).filter((x):x is string=>Boolean(x)))]
    const costs:Record<string,number>={}
-   await Promise.all(ids.map(async id=>{const result=await supabase.rpc('erp_obter_custo_industrial_produto',{p_produto_id:id});if(!result.error&&Number.isFinite(Number(result.data)))costs[id]=(materialCost.get(id)??0)+Number(result.data)}))
+   await Promise.all(ids.map(async id=>{const result=await supabase.rpc('erp_obter_custo_industrial_produto',{p_produto_id:id});if(!result.error&&Number.isFinite(Number(result.data))&&bomFound.has(id)&&!invalidBom.has(id))costs[id]=(materialCost.get(id)??0)+Number(result.data)}))
    for(const id of invalidBom)delete costs[id]
    setPadroes(costs)
   }catch(cause){setError(cause instanceof Error?cause.message:'Falha ao consultar registros fiscais e de produção.')}
