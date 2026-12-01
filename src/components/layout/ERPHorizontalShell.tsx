@@ -125,6 +125,7 @@ const menus: MenuItem[] = [
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
+    { label: 'Mapa visual de prateleiras', route: '/pageprincipal/estoque/mapa-enderecos', icon: MapPin },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
     { label: 'Separação', route: '/pageprincipal/estoque/separacao' },
