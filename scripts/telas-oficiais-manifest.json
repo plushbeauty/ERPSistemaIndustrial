@@ -1794,6 +1794,14 @@
       "revisao": "REV-MOAGEM-REAPROVEITAMENTO-IT-AC-001-20261201-01",
       "aprovadaEm": "2026-12-01",
       "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO EM 2026-12-01; interface e leitura real implementadas; efetivação operacional pendente do contrato RPC transacional"
+    },
+    {
+      "path": "src/pages/ManifestoAmbientalMTR.tsx",
+      "sha": "ce0bd41ce52b8737405509c9ba1d95463a1e6a21",
+      "autor": "FernandoSch",
+      "revisao": "REV-MTR-COLETA-BORRACHA-IT-AC-001-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO EM 2026-12-01; interface criada; emissão, CDF e baixa aguardam contratos ambientais e RPC atômica"
     }
   ]
 }
