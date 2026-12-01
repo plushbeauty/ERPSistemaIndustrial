@@ -13,6 +13,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, Clock3, Factory, FileText, LogIn, Package, Play, RefreshCw, Route, Square, Trash2, UserRound, Wrench } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
+import MobileScannerPairingButton from '../components/scanner/MobileScannerPairingButton'
 import { fetchAllPages } from '../lib/supabasePagination'
 
 type Worker = { id: string; empresa_id: string | null; matricula: string | null; nome: string | null; nome_completo: string | null; email: string | null; status: string | null; turno_trabalho: string | null; departamento: string | null; cargo: string | null; numero_cracha_rfid: string | null }
@@ -469,6 +470,15 @@ export default function ChaoDeFabricaApontamento() {
     }
   }
 
+  useEffect(() => {
+    const receiveMobileScan = (event: Event) => {
+      const detail = (event as CustomEvent<{ value?: string; finalidade?: string }>).detail
+      if (detail?.finalidade === 'CHAO_FABRICA' && detail.value) setBadge(detail.value)
+    }
+    window.addEventListener('erp:mobile-scan-result', receiveMobileScan)
+    return () => window.removeEventListener('erp:mobile-scan-result', receiveMobileScan)
+  }, [])
+
   const operatorName = (worker?.nome_completo || worker?.nome || '').trim()
 
   if (!worker) {
@@ -480,6 +490,7 @@ export default function ChaoDeFabricaApontamento() {
             <div>
               <p className={label}>Chão de fábrica · terminal do operador</p>
               <h1 className="mt-1 text-2xl font-black leading-tight text-[#123B50] md:text-3xl">Leia o cartão de ponto</h1>
+              <div className="mt-3"><MobileScannerPairingButton finalidade="CHAO_FABRICA" referencia="identificacao-operador"/></div>
             </div>
           </div>
           <form className="mt-6 space-y-4" onSubmit={event => { event.preventDefault(); void identify(badge, cpf3) }}>
