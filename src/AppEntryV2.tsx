@@ -262,6 +262,8 @@ const ManutencaoCentral = lazyPage(() => import('./pages/ManutencaoCentral'), 'M
 const ManutencaoCronograma = lazyPage(() => import('./pages/ManutencaoCronograma'), 'ManutencaoCronograma')
 const ManutencaoIndicadores = lazyPage(() => import('./pages/manutencao/ManutencaoIndicadores'), 'ManutencaoIndicadores')
 const ManutencaoOrdens = lazyPage(() => import('./pages/ManutencaoOrdens'), 'ManutencaoOrdens')
+const ManutencaoCorretivaScreen = lazyPage(() => import('./pages/manutencao/ManutencaoCorretivaScreen'), 'ManutencaoCorretivaScreen')
+const ManutencaoPreventivaScreen = lazyPage(() => import('./pages/manutencao/ManutencaoPreventivaScreen'), 'ManutencaoPreventivaScreen')
 const SalaRNC = lazyPage(() => import('./pages/qualidade/sala-rnc'), 'SalaRNC')
 const ControleProcessoInjetora = lazyPage(() => import('./pages/pcp/ControleProcessoInjetora'), 'ControleProcessoInjetora')
 const ProcessoIndustrialPage = lazyPage(() => import('./pages/ProcessoIndustrialPage'), 'ProcessoIndustrialPage')
@@ -561,6 +563,8 @@ export default function AppEntryV2() {
               <Route path="manutencao/plano-mestre" element={<Navigate to="/pageprincipal/manutencao/cronograma" replace />} />
               <Route path="manutencao/indicadores" element={<QualityPlanGate><ManutencaoIndicadores /></QualityPlanGate>} />
               <Route path="manutencao/ordens" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
+              <Route path="manutencao/corretiva" element={<QualityPlanGate><ManutencaoCorretivaScreen /></QualityPlanGate>} />
+              <Route path="manutencao/preventiva" element={<QualityPlanGate><ManutencaoPreventivaScreen /></QualityPlanGate>} />
               <Route path="fiscal/carteira" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="qualidade/rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
               <Route path="qualidade/sala-rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
