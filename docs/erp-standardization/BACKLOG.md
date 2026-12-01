@@ -375,3 +375,18 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] VERCEL-SGQ-003 — Reexecutar CI e Vercel Preview no HEAD corrigido. A API Vercel retornou `api-deployments-free-per-day` / HTTP 402 com retry em 24 horas; não há autorização para alterar plano/billing nem contornar a proteção.
 - [ ] VERCEL-SGQ-004 — Validar o slot de marca `ph-footer-brand` em `PlanosIndustrial.tsx` no CI do HEAD; o erro anterior veio do run `46715981034` no commit `191d23c`, anterior aos commits posteriores que restauraram o slot.
 
+## Resultado da execução técnica completa — 2026-12-01
+
+- [x] `npm run verify:production` executado no sandbox Vercel isolado no commit `7acf89e9f93cb0cd9053b38ddc88bb3ec04ce5ba`: todos os gates sequenciais passaram, incluindo TypeScript, lint, auditoria global/brutal/interações, auditoria de UI, imports lazy, lock oficial, build, output gate e rotas.
+- [x] `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security` passaram no commit seguinte `f975fea1a8fcf397edb5be7f4b3c0a4ee15f48e5`.
+- [x] O contrato de navegação confirma 17 rotas novas/revisadas com selo laranja; o tablet SGQ marca Auditorias e Indicadores como ATUALIZADO e MTR como NOVO.
+- [ ] Nova execução GitHub Actions P0 no HEAD corrigido. O último run observado `46720247594` pertence ao commit antigo `88484c8`.
+- [ ] Implantar o HEAD no Vercel Preview. A quota diária do Vercel bloqueou a nova implantação por 24h; o deployment READY existente é do commit `38b6334`, anterior às revisões finais.
+- [ ] Inspeção visual real no navegador desktop/tablet/mobile e teste com sessão autenticada. A execução de build não substitui essa etapa.
+
+### Avisos estruturais que permanecem
+
+- Auditoria brutal: 195 páginas verificadas, 0 falhas e 10 avisos. Há botões de edição fora do padrão em RHSubmodules, PCPFichasProcesso, AccessControlSettings, PerfilVendedor, QualidadeAuditoriasPlanta e DocumentosQualidadeControle; marcadores mock/TODO a revisar em VendasDashboardGraficos, ManifestoAmbientalMTR, CentralEvolucao e DiretoriaDashboard.
+- Lint: passou com warnings de imports/variáveis não utilizados. Limpar sem alterar contratos de telas protegidas.
+- Auditoria visual global de todas as 340 rotas ainda não concluída.
+
