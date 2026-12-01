@@ -71,6 +71,8 @@ type LotRow = {
 }
 
 const PAGE_SIZE = 25
+// O Supabase conectado ainda não possui public.erp_confirmar_consumo_op; manter a baixa bloqueada até migration validada.
+const CONSUMO_RPC_DISPONIVEL = false
 
 export default function EstoqueSeparacao() {
   const [orders, setOrders] = useState<LookupRow[]>([])
@@ -192,24 +194,24 @@ export default function EstoqueSeparacao() {
         p_quantidade: amount,
       })
       if (rpcError) throw rpcError
-      if (!data || typeof data !== 'object' || Array.isArray(data)) {
-        throw new Error('O banco não retornou o cartão de rastreabilidade criado.')
-      }
-
-      const result = data as Record<string, unknown>
+      const result = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null
+      if (!result) throw new Error('O banco não retornou a chave de rastreabilidade da separação.')
+      const order = orders.find(item => item.id === orderId)
+      const material = products.find(item => item.id === productId)
+      const finalProduct = order?.produtoId ? products.find(item => item.id === order.produtoId) : undefined
       const newCard: SeparationCard = {
-        id: String(result.id ?? ''),
-        op: String(result.op ?? ''),
-        finalProduct: String(result.final_product ?? ''),
-        finalProductName: String(result.final_product_name ?? ''),
-        material: String(result.material ?? ''),
-        materialName: String(result.material_name ?? ''),
-        lot: String(result.lot ?? ''),
-        supplierLot: String(result.supplier_lot ?? ''),
-        quantity: Number(result.quantity),
-        unit: String(result.unit ?? ''),
-        code: String(result.code ?? ''),
-        createdAt: String(result.created_at ?? ''),
+        id: String(result.separacao_id ?? result.id ?? ''),
+        op: order?.codigo ?? '',
+        finalProduct: finalProduct?.codigo ?? '—',
+        finalProductName: finalProduct?.nome ?? '—',
+        material: material?.codigo ?? '—',
+        materialName: material?.nome ?? '—',
+        lot: selectedLot?.codigo ?? '—',
+        supplierLot: selectedLot?.nome ?? '—',
+        quantity: amount,
+        unit: material?.unidade ?? '',
+        code: String(result.codigo_rastreabilidade ?? result.code ?? ''),
+        createdAt: new Date().toISOString(),
       }
       if (!newCard.id || !newCard.code || !Number.isFinite(newCard.quantity)) {
         throw new Error('O banco retornou dados incompletos para o cartão de rastreabilidade.')
@@ -228,6 +230,10 @@ export default function EstoqueSeparacao() {
   }
 
   async function confirmarConsumo(record: SeparationRecord) {
+    if (!CONSUMO_RPC_DISPONIVEL) {
+      setError('Baixa bloqueada com segurança: a função public.erp_confirmar_consumo_op não existe no Supabase conectado. A migração de custo real não foi aplicada; o estoque não será alterado por uma chamada inexistente.')
+      return
+    }
     setConsumoBusyId(record.id)
     setError('')
     setMessage('')
@@ -397,7 +403,7 @@ export default function EstoqueSeparacao() {
                     <td className="px-2 py-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <button type="button" onClick={() => restoreCard(record)} className="min-h-0 border-0 bg-transparent px-0 font-semibold text-blue-700 underline hover:bg-transparent hover:text-blue-900">Abrir cartão</button>
-                        {record.status === 'SEPARADO' && <button type="button" onClick={() => void confirmarConsumo(record)} disabled={consumoBusyId === record.id} className="min-h-0 border border-emerald-300 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-800 disabled:opacity-50">{consumoBusyId === record.id ? 'Confirmando…' : 'Confirmar consumo'}</button>}
+                        {record.status === 'SEPARADO' && <button type="button" onClick={() => void confirmarConsumo(record)} disabled={!CONSUMO_RPC_DISPONIVEL || consumoBusyId === record.id} title={!CONSUMO_RPC_DISPONIVEL ? 'RPC de baixa ausente no Supabase; aguarda migration validada' : 'Confirmar consumo real'} className="min-h-0 border border-amber-300 bg-amber-50 px-2 py-1 text-[9px] font-bold text-amber-900 disabled:opacity-50">{consumoBusyId === record.id ? 'Confirmando…' : CONSUMO_RPC_DISPONIVEL ? 'Confirmar consumo' : 'Baixa bloqueada'}</button>}
                         {record.status === 'CONSUMIDO' && <span className="text-[9px] font-bold text-emerald-700">Baixado {record.consumo_confirmado_em ? new Date(record.consumo_confirmado_em).toLocaleString('pt-BR') : ''}</span>}
                       </div>
                     </td>
