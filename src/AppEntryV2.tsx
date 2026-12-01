@@ -146,6 +146,7 @@ const DashboardComercial = lazyPage(() => import('./pages/DashboardComercial'), 
 const VendasPDV = lazyPage(() => import('./pages/VendasPDV'), 'VendasPDV')
 const VendasTablet = lazyPage(() => import('./pages/VendasTablet'), 'VendasTablet')
 const PedidoVendaCompleto = lazyPage(() => import('./pages/NovoPedido'), 'NovoPedido')
+const PedidosVendaScreen = lazy(() => import('./pages/PedidosVendaScreen'))
 const BlocoKCustoRealScreen = lazy(() => import('./pages/BlocoKCustoRealScreen'))
 const MobileScannerQRScreen = lazy(() => import('./pages/MobileScannerQRScreen'))
 const VendasAnaliseCustos = lazyPage(() => import('./pages/VendasAnaliseCustos'), 'VendasAnaliseCustos')
@@ -413,6 +414,7 @@ export default function AppEntryV2() {
               <Route path="vendas/pdv" element={<VendasPDV />} />
               <Route path="vendas/tablet" element={<VendasTablet />} />
               <Route path="vendas/novo-pedido" element={<PedidoVendaCompleto />} />
+              <Route path="vendas/carteira" element={<PedidosVendaScreen />} />
               <Route path="vendas/orcamentos" element={<VendasAnaliseCustos />} />
               <Route path="vendas/reajuste" element={<TabelaPrecos />} />
               <Route path="financeiro/fluxo-caixa" element={<QualityPlanGate><FinanceiroFluxoCaixa /></QualityPlanGate>} />
