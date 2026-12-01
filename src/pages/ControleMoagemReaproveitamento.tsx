@@ -39,7 +39,7 @@ export default function ControleMoagemReaproveitamento() {
   const [pesoLiquido, setPesoLiquido] = useState('')
   const [endereco, setEndereco] = useState('')
   const [operador, setOperador] = useState('')
-  const [borrachaKg, setBorrachaKg] = useState<number | null>(null)
+  const borrachaKg: number | null = null
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -133,7 +133,7 @@ export default function ControleMoagemReaproveitamento() {
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Aguardando moagem · RPNC</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(awaiting)} kg</strong><span className="text-[10px] text-slate-500">{records.length} registros consultados · empresa {empresaId ? empresaId.slice(0,8) : '—'}</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Selecionado para moagem</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(inputKg)} kg</strong><span className="text-[10px] text-slate-500">{selectedRows.length} itens selecionados</span></article>
       <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Peso líquido informado</div><strong className="mt-2 block text-2xl tabular-nums">{fmt(Number.isFinite(outputKg)?outputKg:0)} kg</strong><span className="text-[10px] text-slate-500">Informação local, ainda não persistida</span></article>
-      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="text-[10px] font-bold uppercase text-slate-500">Borracha p/ coleta ambiental</div><strong className="mt-2 block text-2xl tabular-nums">{borrachaKg === null ? '—' : fmt(borrachaKg)} kg</strong><span className="text-[10px] text-slate-500">Saldo não consultável: falta contrato de rejeitos/MTR</span></article>
+      <article className="min-h-[92px] rounded-xl border border-[#D3E3EA] bg-white p-3"><div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500"><Recycle size={13}/> Borracha p/ coleta ambiental</div><strong className="mt-2 block text-2xl tabular-nums">{borrachaKg === null ? '—' : fmt(borrachaKg)} kg</strong><span className="text-[10px] text-slate-500">Saldo não consultável: falta contrato de rejeitos/MTR</span></article>
     </section>
 
     {error && <div role="alert" className="mb-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertTriangle className="mr-2 inline" size={14}/>{error}</div>}
