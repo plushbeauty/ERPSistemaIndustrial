@@ -118,3 +118,17 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 ## Inventário completo de rotas — 2026-12-01
 
 - Gerado `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md` com as 340 declarações do roteador, linha de origem e situação de auditoria. As 17 rotas revisadas aparecem identificadas; as demais permanecem pendentes até validação visual/funcional.
+
+
+## Execução direta — Comercial, Bloco K e Scanner Mobile (2026-12-01)
+
+- Criada carteira `PedidosVendaScreen.tsx` em `/pageprincipal/vendas/carteira`, com dados reais por empresa, clientes, itens, reservas e status MRP.
+- `NovoPedido.tsx` pesquisa SKU e código do cliente na tabela real `erp_desenhos_codigos`; código do cliente é persistido em `produto_cliente`.
+- Migration `mobile_scanner_and_sales_mrp_atomic`: tabela de sessões, token SHA-256, expiração, uso único, RLS e Supabase Realtime.
+- Migration `sales_mrp_inherited_permission`: finalização de pedido e explosões MRP atômicas sob autorização comercial.
+- Migration `sales_mrp_sector_notifications`: notificações para PCP e Almoxarifado no sino global.
+- Migration `block_k_sector_alerts`: RPC segura para enviar inconsistências de Bloco K ao sino do Financeiro.
+- Criadas `MobileScannerQRScreen.tsx`, `MobileScannerPairingButton.tsx` e `BlocoKCustoRealScreen.tsx`.
+- Pareamento integrado a Financeiro, etiquetas de estoque, identificação de operador e Novo Pedido.
+
+**Pendências de homologação:** K250/K255 sem origem de dados confirmada; exportação TXT permanece prévia técnica. Testes TypeScript/lint/build, câmera real Android/iOS, teste E2E de Realtime e Preview Vercel não foram executados nesta sessão.
