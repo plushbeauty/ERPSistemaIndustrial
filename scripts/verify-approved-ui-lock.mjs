@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
  * Paquímetro and Fiscal contracts without weakening security/build checks.
  * Ordem atualizada pelo proprietário em 2026-12-01: navegação superior azul fixa aprovada; barra inferior removida
  * no shell global; em 2026-11-24 o proprietário autorizou selo laranja
- * ATUALIZADO nas 17 rotas novas/revisadas autorizadas em 2026-12-01; telas antigas sem revisão não recebem selo.
+ * ATUALIZADO nas 18 rotas novas/revisadas autorizadas em 2026-12-01; telas antigas sem revisão não recebem selo.
  */
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
@@ -21,6 +21,7 @@ const REQUIRED_UPDATED_ROUTES = [
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
+  '/pageprincipal/vendas/carteira',
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
@@ -74,7 +75,7 @@ const checks = [
   // flutuante do SGQ, entao o RPNC e conferido no catalogo do tablet, nao mais no shell.
   ['Start menu exposes RH, PCP Fichas (including Acabamento and Montagem), RPNC and Compras entries', shell.includes("label: 'RH / Departamento Pessoal'") && shell.includes("route: '/pageprincipal/pcp/fichas-processo'") && shell.includes('Acabamento e Montagem') && sgqTablet.includes("route: '/pageprincipal/qualidade/rpnc'") && shell.includes("label: 'Solicitação de Compra'")],
   ['Barra superior azul fixa e navegação horizontal por módulos presentes; barra inferior removida conforme desenho aprovado', shell.includes('erp-windows-topbar') && shell.includes('erp-module-navigation') && shell.includes('erp-header-help') && !shell.includes('className="erp-windows-taskbar"')],
-  ['Selo laranja aplicado exatamente às 17 rotas novas/revisadas', updatedRoutesComplete && shell.includes('aria-label="Tela atualizada"') && !shell.includes('isUpdated') && !shell.includes('is-updated-orange') && !shell.includes('is-new-icon')],
+  ['Selo laranja aplicado exatamente às 18 rotas novas/revisadas', updatedRoutesComplete && shell.includes('aria-label="Tela atualizada"') && !shell.includes('isUpdated') && !shell.includes('is-updated-orange') && !shell.includes('is-new-icon')],
   ['Legacy URLs redirect into the shared workspace', app.includes('Navigate to="/pageprincipal"') && app.includes('Navigate to="/pageprincipal/pcp"') && app.includes('Navigate to="/pageprincipal/paquimetro"') && app.includes('Navigate to="/pageprincipal/fiscal"') && app.includes('Navigate to="/pageprincipal/compras"') && app.includes('Navigate to="/pageprincipal/administracao-configuracoes"')],
   ['Start menu preserves Principal, PCP, Qualidade, Fiscal, Compras and Configurações', shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'")],
   ['Plan access checks normalize nested PagePrincipal routes', planGate.includes("path.startsWith('/pageprincipal/')") && planGate.includes("path === '/paquimetro'")],
