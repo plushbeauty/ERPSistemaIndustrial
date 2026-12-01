@@ -115,3 +115,6 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Resultado estrutural: 195 páginas auditadas, 0 falhas bloqueantes e 10 avisos; lint com 84 warnings e 0 errors.
 - Status Vercel é independente: o commit HEAD continua sem novo Preview por quota diária (100 deployments/dia; retry em 24h). O deployment READY existente é anterior (`38b6334`).
 
+## Inventário completo de rotas — 2026-12-01
+
+- Gerado `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md` com as 340 declarações do roteador, linha de origem e situação de auditoria. As 17 rotas revisadas aparecem identificadas; as demais permanecem pendentes até validação visual/funcional.
