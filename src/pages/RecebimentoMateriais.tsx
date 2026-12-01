@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-NFE-ENTRADA-20261201-01 — pré-conferência XML preservada; confirmação bloqueada pela ausência da RPC e tabelas remotas
+ * @STATUS_APROVACAO: APROVAÇÃO VISUAL ORIGINAL PRESERVADA; FLUXO XML COMPLETO PENDENTE DE CONTRATO REMOTO
  */
 import { ChangeEvent, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, FileUp, PackageCheck, Plus, Printer, RefreshCw, Trash2, XCircle } from 'lucide-react'
