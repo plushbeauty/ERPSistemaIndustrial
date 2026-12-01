@@ -239,6 +239,8 @@ const banidos = [
   // de cada tela da Qualidade saem da base; a navegacao do SGQ passa a ser o painel flutuante.
   'src/pages/qualidade/ControleDesenhos.tsx',
   'src/components/quality/QualitySidebar.tsx',
+  { path: 'src/pages/EstoqueMovimentacaoInventario.tsx', sha: 'f760331f7464db5cac820a380a8c4f6b3114ee3d', label: 'Estoque / Movimentação e Inventário Físico (leitor, contagem e aprovação por RPC oficial)' },
+  { path: 'src/pages/PCPConsumoMateriaPrima.tsx', sha: '74399300f7a51a446f69b69daed78a27ce0f762e', label: 'Chão de Fábrica / Consumo de matéria-prima por lote, OP e genealogia via RPC oficial' },
 ]
 
 const TELAS = ['src/pages/', 'src/features/', 'src/modules/']
