@@ -380,8 +380,8 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] `npm run verify:production` executado no sandbox Vercel isolado no commit `7acf89e9f93cb0cd9053b38ddc88bb3ec04ce5ba`: todos os gates sequenciais passaram, incluindo TypeScript, lint, auditoria global/brutal/interações, auditoria de UI, imports lazy, lock oficial, build, output gate e rotas.
 - [x] `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security` passaram no commit seguinte `f975fea1a8fcf397edb5be7f4b3c0a4ee15f48e5`.
 - [x] O contrato de navegação confirma 17 rotas novas/revisadas com selo laranja; o tablet SGQ marca Auditorias e Indicadores como ATUALIZADO e MTR como NOVO.
-- [ ] Nova execução GitHub Actions P0 no HEAD corrigido. O último run observado `46720247594` pertence ao commit antigo `88484c8`.
-- [ ] Implantar o HEAD no Vercel Preview. A quota diária do Vercel bloqueou a nova implantação por 24h; o deployment READY existente é do commit `38b6334`, anterior às revisões finais.
+- [x] GitHub Actions `P0 — Full Release Gate` concluído com sucesso no HEAD `ebec300` — run `46724793826`, 34/34 etapas com conclusão success. Inclui TypeScript, ESLint, auditorias, imports lazy, build, rotas, lock oficial, logo e política de segurança.
+- [ ] Implantar o HEAD no Vercel Preview. O status Vercel do commit `ebec300` informa `Deployment rate limited — retry in 24 hours`; o deployment READY existente é do commit `38b6334`, anterior às revisões finais.
 - [ ] Inspeção visual real no navegador desktop/tablet/mobile e teste com sessão autenticada. A execução de build não substitui essa etapa.
 
 ### Avisos estruturais que permanecem
