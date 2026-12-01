@@ -323,11 +323,11 @@ Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado 
 - `npm run verify:production`: PASS em sandbox isolado, com TypeScript, lint, auditorias, imports lazy, lock de telas oficiais, build de produção e verificação de rotas. Resultado: 340 rotas e 198 imports lazy; build com 3.460 módulos e 322 assets.
 - Gates adicionais: `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security`: PASS.
 - A auditoria brutal analisou 195 páginas, sem falhas bloqueantes, mas registrou 10 avisos de padronização/markers que continuam no backlog. Lint também passou com warnings de variáveis/imports não utilizados.
-- O snapshot de UI detectou 254 arquivos-fonte, 340 declarações de rota, 3 arquivos usando tokens compartilhados, 98 com estilos locais e 216 com controles sem altura estática detectada. Portanto, o sistema ainda não está visualmente padronizado em todas as telas.
+- O snapshot de UI detectou 254 arquivos-fonte, 342 declarações de rota, 3 arquivos usando tokens compartilhados, 98 com estilos locais e 216 com controles sem altura estática detectada. Portanto, o sistema ainda não está visualmente padronizado em todas as telas.
 - O Preview Vercel READY disponível corresponde ao commit anterior `38b6334`; o status do HEAD é `Deployment rate limited — retry in 24 hours` (quota diária de 100 deployments). Não apresentar o HEAD como implantado.
 - GitHub Actions `P0 — Full Release Gate` passou no HEAD `ebec300` (run `46724793826`, 34 etapas concluídas). O status Vercel separado permanece em falha por rate limit diário, não por erro de build.
 
-- O inventário completo das 340 declarações de rota está em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`; cada rota está marcada como revisada/laranja ou pendente de auditoria/homologação.
+- O inventário completo das 342 declarações de rota está em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`; cada rota está marcada como revisada/laranja ou pendente de auditoria/homologação.
 
 
 ## Incremento comercial, fiscal e scanner mobile — 01/12/2026
