@@ -352,3 +352,26 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - CI mais recente disponível: run `46720247594`, commit `88484c85e16fa70dcf6f3d77fa480f904b4acb01`; as travas anteriores ao TypeScript passaram, mas o TypeScript falhou por escapes de template literal na tela KPI (linhas 170 e 172). Correção enviada em `86a4e648f8b8a7dee8b8a42ad2840558ca619097`; manifesto sincronizado em `cf34dddba587c1769ebf1543db3ec23352269146`. Ainda falta uma execução P0 no HEAD corrigido.
 - Vercel deployment `dpl_4DU6...` ficou READY para o commit `38b6334`, com build e verificações de produção concluídos; não inclui a tela KPI reescrita depois. Nova implantação do HEAD foi bloqueada pela cota diária 402 por 24h. Não declarar o HEAD atual como READY.
 
+
+
+## Novos módulos solicitados — plano de execução (2026-12-01)
+
+- [ ] MOD-ETQ-001 — Inspecionar schema real de estoque, lotes, OPs, produtos, endereços e Storage; definir contrato Code128/QR, ZPL e PDF sem criar dados fictícios.
+- [ ] MOD-ETQ-002 — Implementar `EtiquetasCaixaEstoqueScreen.tsx`, modelos de caixa/MP/qualidade/RPNC, volumes 01/N, pré-visualização, impressão e ajuda; registrar rota/menu e badge laranja somente após integração.
+- [ ] MOD-RPNC-001 — Confirmar campos e taxonomia real de produto/defeito no histórico RPNC; definir chave de recorrência e consultas históricas tenant-scoped.
+- [ ] MOD-RPNC-002 — Implementar alerta de recorrência e repositório de ações/anexos por Ano/Produto/Defeito, sem inventar causa raiz ou ações antigas.
+- [ ] MOD-DES-001 — Reimplementar do zero `ControleDesenhosScreen.tsx` conforme a nova especificação autorizada em 2026-12-01; preservar a remoção da implementação antiga (#109), criar nova rota/menu somente após verificar schema e Storage.
+- [ ] MOD-DES-002 — Implementar abas Dados Gerais/Revisões e Tabela de Itens 1:N com codigo_interno, codigo_cliente, descrição, bitola, comprimento, cor, molde e tolerância; busca por código pai/filho e alerta de nova revisão.
+- [ ] MOD-FIN-SCAN-001 — Auditar títulos a pagar/receber e integrações de leitor USB/câmera; confirmar se há biblioteca de leitura suportada e campos de boleto no schema real.
+- [ ] MOD-FIN-SCAN-002 — Projetar pareamento móvel por sessão efêmera, expiração, autorização, RLS e canal Realtime; não expor chaves privilegiadas nem aceitar QR reutilizável.
+- [ ] MOD-MENU-001 — Revisar badges laranja do menu global e tablet SGQ; selo NOVO/ATUALIZADO apenas para páginas realmente implementadas e integradas.
+- [ ] MOD-DOC-001 — Atualizar README e inventário da capa principal com situação real de cada módulo; não marcar planejados/parciais como disponíveis.
+- [ ] MOD-QA-001 — Auditar rotas e páginas por módulo (visual, funcional, acessibilidade, responsividade, permissões, RLS, estados vazios e impressão), registrando evidências e bloqueios.
+
+## Correção de regressão Vercel — menu MTR (2026-12-01)
+
+- [x] VERCEL-SGQ-001 — Causa do Preview `dpl_DBcrZkuEqu1Xo8tFmDwis65BmSYx`: `verify-quality-tablet-contract` falhou porque o marcador laranja do card MTR não correspondia ao seletor textual exigido pelo contrato.
+- [x] VERCEL-SGQ-002 — Ajustado o condicional do selo para manter a identificação laranja no MTR e nas telas SGQ autorizadas; lock oficial e manifesto sincronizados.
+- [ ] VERCEL-SGQ-003 — Reexecutar CI e Vercel Preview no HEAD corrigido. A API Vercel retornou `api-deployments-free-per-day` / HTTP 402 com retry em 24 horas; não há autorização para alterar plano/billing nem contornar a proteção.
+- [ ] VERCEL-SGQ-004 — Validar o slot de marca `ph-footer-brand` em `PlanosIndustrial.tsx` no CI do HEAD; o erro anterior veio do run `46715981034` no commit `191d23c`, anterior aos commits posteriores que restauraram o slot.
+
