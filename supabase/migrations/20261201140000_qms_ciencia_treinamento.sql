@@ -40,11 +40,11 @@ create table if not exists public.erp_qms_ciencia_documentos (
   constraint erp_qms_ciencia_funcionario_fk foreign key (empresa_id,funcionario_id)
     references public.erp_funcionarios(empresa_id,id) on delete cascade,
   constraint erp_qms_ciencia_usuario_fk foreign key (empresa_id,usuario_id)
-    references public.erp_usuarios(empresa_id,id) on delete set null,
+    references public.erp_usuarios(empresa_id,id) on delete restrict,
   constraint erp_qms_ciencia_setor_fk foreign key (empresa_id,setor_id)
     references public.erp_setores(empresa_id,id) on delete restrict,
   constraint erp_qms_ciencia_confirmada_por_fk foreign key (empresa_id,confirmada_por)
-    references public.erp_usuarios(empresa_id,id) on delete set null,
+    references public.erp_usuarios(empresa_id,id) on delete restrict,
   constraint erp_qms_ciencia_status_check check (status in ('PENDENTE','LIDA','ATRASADA','CANCELADA')),
   constraint erp_qms_ciencia_modalidade_check check (modalidade is null or modalidade in ('PORTAL','TERMINAL','TREINAMENTO')),
   constraint erp_qms_ciencia_pessoa_revisao_key unique (empresa_id,revisao_id,funcionario_id)
@@ -67,9 +67,9 @@ create table if not exists public.erp_qms_treinamentos (
   constraint erp_qms_treinamentos_revisao_fk foreign key (empresa_id,revisao_id)
     references public.erp_qualidade_documentos_revisoes(empresa_id,id) on delete restrict,
   constraint erp_qms_treinamentos_setor_fk foreign key (empresa_id,setor_id)
-    references public.erp_setores(empresa_id,id) on delete set null,
+    references public.erp_setores(empresa_id,id) on delete restrict,
   constraint erp_qms_treinamentos_instrutor_fk foreign key (empresa_id,instrutor_id)
-    references public.erp_usuarios(empresa_id,id) on delete set null,
+    references public.erp_usuarios(empresa_id,id) on delete restrict,
   constraint erp_qms_treinamentos_status_check check (status in ('AGENDADO','EM_ANDAMENTO','CONCLUIDO','CANCELADO'))
 );
 
@@ -89,9 +89,9 @@ create table if not exists public.erp_qms_treinamento_presencas (
   constraint erp_qms_treinamento_presencas_funcionario_fk foreign key (empresa_id,funcionario_id)
     references public.erp_funcionarios(empresa_id,id) on delete cascade,
   constraint erp_qms_treinamento_presencas_usuario_fk foreign key (empresa_id,usuario_id)
-    references public.erp_usuarios(empresa_id,id) on delete set null,
+    references public.erp_usuarios(empresa_id,id) on delete restrict,
   constraint erp_qms_treinamento_presencas_confirmada_por_fk foreign key (empresa_id,confirmada_por)
-    references public.erp_usuarios(empresa_id,id) on delete set null,
+    references public.erp_usuarios(empresa_id,id) on delete restrict,
   constraint erp_qms_treinamento_presencas_pessoa_key unique (empresa_id,treinamento_id,funcionario_id)
 );
 
@@ -136,10 +136,12 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
-declare v_empresa uuid:=public.erp_current_empresa_id();
+declare v_empresa uuid:=public.erp_current_empresa_id(); v_nivel integer;
 begin
   if v_empresa is null then raise exception 'Empresa da sessão não identificada'; end if;
-  if not public.erp_is_master() and not public.erp_has_permission('qualidade_documentos.liberar') then
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
     raise exception 'Sem permissão para consultar a matriz de ciência';
   end if;
   return query
@@ -160,10 +162,12 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
-declare v_empresa uuid:=public.erp_current_empresa_id();
+declare v_empresa uuid:=public.erp_current_empresa_id(); v_nivel integer;
 begin
   if v_empresa is null then raise exception 'Empresa da sessão não identificada'; end if;
-  if not public.erp_is_master() and not public.erp_has_permission('qualidade_documentos.liberar') then
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
     raise exception 'Sem permissão para consultar a matriz de ciência';
   end if;
   return query
@@ -203,11 +207,14 @@ as $$
 declare
   v_empresa uuid:=public.erp_current_empresa_id();
   v_count integer:=0;
+  v_nivel integer;
   v_emp record;
   v_usuario uuid;
 begin
   if v_empresa is null then raise exception 'Empresa da sessão não identificada'; end if;
-  if not public.erp_is_master() and not public.erp_has_permission('qualidade_documentos.liberar') then
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
     raise exception 'Sem permissão para distribuir ciência';
   end if;
   if p_revisao_id is null or coalesce(array_length(p_setores,1),0)=0 then
@@ -216,6 +223,10 @@ begin
   if not exists(select 1 from public.erp_qualidade_documentos_revisoes r where r.id=p_revisao_id and r.empresa_id=v_empresa and r.status in ('VIGENTE','ATIVA')) then
     raise exception 'Somente revisão vigente pode ser distribuída para ciência';
   end if;
+  if exists (
+    select 1 from unnest(p_setores) x
+    where not exists (select 1 from public.erp_setores s where s.id=x and s.empresa_id=v_empresa and s.ativo=true)
+  ) then raise exception 'Um ou mais setores não pertencem à empresa ou estão inativos'; end if;
 
   perform public.erp_qms_distribuir_revisao(p_revisao_id,p_setores,p_prazo);
 
@@ -281,13 +292,15 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
-declare v_empresa uuid:=public.erp_current_empresa_id();v_actor uuid;
+declare v_empresa uuid:=public.erp_current_empresa_id();v_actor uuid;v_nivel integer;
 begin
   if v_empresa is null or auth.uid() is null then raise exception 'Sessão autenticada obrigatória'; end if;
   if p_pin !~ '^[0-9]{6,8}$' then raise exception 'O PIN deve conter de 6 a 8 dígitos'; end if;
   select u.id into v_actor from public.erp_usuarios u
   where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
-  if not public.erp_is_master() and not public.erp_has_permission('qualidade_documentos.liberar') then
+  select u.nivel_admin into v_nivel from public.erp_usuarios u
+    where u.auth_user_id=auth.uid() and u.empresa_id=v_empresa and u.ativo=true limit 1;
+  if not public.erp_is_master() and coalesce(v_nivel,999)>1 and not public.erp_has_permission('qualidade_documentos.liberar') then
     raise exception 'Sem permissão para provisionar PIN de ciência';
   end if;
   update public.erp_funcionarios
