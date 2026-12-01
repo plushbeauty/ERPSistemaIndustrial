@@ -14,6 +14,8 @@ import VendasLayout from './VendasLayout'
 type Supplier = { id: string; razao_social: string; email: string | null }
 type SupplierQuote = { custo: string; prazo: string; condicao: string; validade: string }
 type Product = { id: string; codigo: string; nome: string; unidade: string }
+const money = (value: number | null) => value === null || !Number.isFinite(value) ? '—' : value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
 type Item = {
   produto_id: string
   codigo: string
@@ -103,6 +105,11 @@ export default function ComprasRFQ() {
   }, [selectedQuotes])
   const winnerCost = winnerId ? Number(quotes[winnerId]?.custo) : NaN
   const justificationRequired = lowestNetCost !== null && winnerId !== '' && Number.isFinite(winnerCost) && winnerCost > lowestNetCost
+  const quickestLeadTime = useMemo(() => {
+    const values = selectedQuotes.map(({ quote }) => Number(quote.prazo)).filter(value => Number.isFinite(value) && value >= 0)
+    return values.length ? Math.min(...values) : null
+  }, [selectedQuotes])
+  const winnerDelta = winnerId && lowestNetCost !== null && Number.isFinite(winnerCost) ? Math.max(0, winnerCost - lowestNetCost) : null
   const totalQuantity = useMemo(
     () => items.reduce((sum, item) => sum + Number(item.quantidade), 0),
     [items],
@@ -247,37 +254,29 @@ export default function ComprasRFQ() {
   }
 
   return (
-    <VendasLayout title="Cotação de compras" subtitle="Fornecedores • materiais • prazo • condição de pagamento" onRefresh={() => window.location.reload()}>
+    <VendasLayout
+      title="Mapa de Cotação de Preços"
+      subtitle="Suprimentos · Comparativo global de propostas · Seleção e justificativa"
+      onRefresh={() => window.location.reload()}
+      titleActions={<div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#CFE1E7] bg-white px-3 text-xs font-bold text-[#123B50]"><Printer size={14}/> Imprimir / PDF</button>
+        <button type="button" onClick={() => navigate('/compras/solicitacao-manual')} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#CFE1E7] bg-white px-3 text-xs font-bold text-[#123B50]"><ArrowLeft size={14}/> Solicitações</button>
+        <button type="button" onClick={() => navigate('/compras/pedido')} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#CFE1E7] bg-white px-3 text-xs font-bold text-[#123B50]">Pedido de compra</button>
+      </div>}
+    >
     <div className="compras-rfq-compact min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b bg-white">
-        <div className="flex min-h-[70px] items-center justify-between gap-3 px-5 lg:px-8">
-          <div>
-            <p className="text-[10px] uppercase tracking-[.16em] text-[#2D8DB8]">Compras • Suprimentos</p>
-            <h1 className="text-xl font-medium text-[#123B50]">Pedido de Cotação — RFQ</h1>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => window.print()} className="flex min-h-10 items-center gap-2 rounded-md border px-3 py-2 text-xs"><Printer size={15}/> Imprimir / PDF</button>
-            <button
-              type="button"
-              onClick={() => navigate('/compras/solicitacao-manual')}
-              className="flex min-h-10 items-center gap-2 rounded-md border px-3 py-2 text-xs"
-            >
-              <ArrowLeft size={15} /> Solicitações
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/compras/pedido')}
-              className="flex min-h-10 items-center gap-2 rounded-md border px-3 py-2 text-xs"
-            >
-              Pedido de compra
-            </button>
-          </div>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-[1500px] p-4 lg:p-8">
         {error && <div className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</div>}
         {message && <div className="mb-4 rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{message}</div>}
+        <section className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Menor preço global</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{money(lowestNetCost)}</p><p className="text-[10px] text-slate-500">Entre as propostas totais informadas</p></article>
+          <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Variação do vencedor</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{winnerDelta === null ? '—' : winnerDelta === 0 ? 'Menor preço' : '+' + money(winnerDelta)}</p><p className="text-[10px] text-slate-500">Diferença para a menor proposta</p></article>
+          <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Prazo mais rápido</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{quickestLeadTime === null ? '—' : `${quickestLeadTime} dias`}</p><p className="text-[10px] text-slate-500">Prazo informado pelos fornecedores</p></article>
+          <article className="rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm"><p className="text-[10px] font-bold uppercase text-slate-500">Fornecedores cotados</p><p className="mt-2 text-xl font-black text-[#123B50] tabular-nums">{selectedSuppliers.length}</p><p className="text-[10px] text-slate-500">IQF não cadastrado no schema atual</p></article>
+        </section>
+        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          <strong>Limite atual do banco:</strong> as respostas de RFQ armazenam valor global, prazo e condição comercial. Não existe tabela de preço por item nem cadastro de IQF. Por isso, a seleção por item, a comparação unitária e a geração de pedidos divididos ainda não são habilitadas nesta tela.
+        </div>
         <div className="grid gap-5 lg:grid-cols-3">
           <section className="rounded-lg border bg-white p-5 lg:col-span-1">
             <h2 className="font-medium text-[#123B50]">Fornecedores selecionados</h2>
@@ -404,7 +403,7 @@ export default function ComprasRFQ() {
           </section>
         </div>
       </main>
-      <style>{`.compras-rfq-compact header>div{min-height:44px!important;padding:6px 12px!important}.compras-rfq-compact main{max-width:none!important;padding:8px!important}.compras-rfq-compact .rounded,.compras-rfq-compact .rounded-md,.compras-rfq-compact .rounded-lg{border-radius:3px!important}.compras-rfq-compact section{padding:12px!important}.compras-rfq-compact input:not([type=checkbox]):not([type=radio]),.compras-rfq-compact select{height:36px!important;min-height:36px!important;border-radius:3px!important;font-size:12px!important}.compras-rfq-compact textarea{border-radius:3px!important;font-size:12px!important}.compras-rfq-compact table{font-size:11px!important}.compras-rfq-compact th,.compras-rfq-compact td{padding:6px 8px!important}.compras-rfq-compact button{border-radius:3px!important;font-size:11px!important}
+      <style>{`.compras-rfq-compact header>div{min-height:44px!important;padding:6px 12px!important}.compras-rfq-compact main{max-width:none!important;padding:8px!important}.compras-rfq-compact .rounded,.compras-rfq-compact .rounded-md,.compras-rfq-compact .rounded-lg{border-radius:8px!important}.compras-rfq-compact section{padding:12px!important}.compras-rfq-compact input:not([type=checkbox]):not([type=radio]),.compras-rfq-compact select{height:36px!important;min-height:36px!important;border-radius:3px!important;font-size:12px!important}.compras-rfq-compact textarea{border-radius:3px!important;font-size:12px!important}.compras-rfq-compact table{font-size:11px!important}.compras-rfq-compact th,.compras-rfq-compact td{padding:6px 8px!important}.compras-rfq-compact button{border-radius:8px!important;font-size:11px!important}
 `}</style>
     </div>
     </VendasLayout>
