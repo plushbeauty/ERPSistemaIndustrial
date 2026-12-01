@@ -10,7 +10,7 @@
  * Não presume tabelas SGQ que ainda não foram aplicadas no banco.
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { AlertCircle, CalendarDays, CheckCircle2, ClipboardCheck, FileText, Plus, Printer, RefreshCw, Search, ShieldCheck, X } from 'lucide-react'
+import { AlertCircle, CalendarDays, CheckCircle2, ClipboardCheck, Plus, Printer, RefreshCw, Search, ShieldCheck, X } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import '../styles/quality-rpnc-form.css'
 
