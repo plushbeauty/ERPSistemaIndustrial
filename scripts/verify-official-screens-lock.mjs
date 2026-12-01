@@ -136,6 +136,7 @@ const oficiais = [
   { path: 'src/pages/PCPCapacidade.tsx', sha: '5b1d8c9a2a780b05f76ea22b3d12e30dfed906c7', label: 'PCP / Capacidade de maquinas' },
   { path: 'src/pages/NFeEmissao.tsx', sha: 'a79afb624238abcf777ab41fd93ef1a63b9c6ac1', label: 'Fiscal / Emissao de NF-e em etapas (transacional, na prod) + UF do transportador alinhado a regula de 72px' },
   { path: 'src/pages/EstoqueRastreabilidadeLotes.tsx', sha: '94243fcfe775cb485b8c6c6b492da43861a381bc', label: 'Estoque / Rastreabilidade de lotes (lote > OP > pedido > cliente, so tabelas reais)' },
+  { path: 'src/pages/EstoqueMapaEnderecos.tsx', sha: 'dea57d363b676c73bb749cda9a24520d4bcb3b5b', label: 'Estoque / Mapa visual de prateleiras e endereços (consulta real tenant-scoped; ações transacionais aguardam contrato confirmado)' },
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
