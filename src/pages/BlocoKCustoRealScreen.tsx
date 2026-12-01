@@ -3,7 +3,7 @@ import { Download, RefreshCw, ShieldAlert, FileText, CircleHelp } from 'lucide-r
 import { supabase } from '../lib/supabaseClient'
 
 type OP = { id:string; numero_op:string; produto_id:string|null; quantidade_planejada:number; quantidade_produzida:number; status:string|null; created_at:string|null }
-type Produto = { id:string; codigo:string; nome:string; unidade:string|null }
+type Produto = { id:string; codigo:string; nome:string; unidade:string|null; custo_medio:number|null; custo_ultimo:number|null }
 type Custo = { ordem_producao_id:string|null; tipo:string; descricao:string; valor:number; horas:number; custo_hora:number; ocorrido_em:string }
 type Movimento = { ordem_producao_id:string|null; produto_id:string|null; tipo:string; quantidade:number; created_at:string }
 type KApontamento = { ordem_producao_id:string; produto_acabado_id:string|null; quantidade_produzida_boa:number; quantidade_refugo:number|null; data_apontamento:string|null; lote_producao:string|null; bloqueado_qualidade:boolean|null }
@@ -23,7 +23,7 @@ export default function BlocoKCustoRealScreen(){
  const [movimentos,setMovimentos]=useState<Movimento[]>([])
  const [apontamentos,setApontamentos]=useState<KApontamento[]>([])
  const [refugos,setRefugos]=useState<Refugo[]>([])
- const [estoque,setEstoque]=useState<Array<{codigo_item:string;descricao:string;unidade_medida:string;quantidade_saldo:number;tipo_item:string;lote_rastreabilidade:string|null}>>([])
+ const [estoque,setEstoque]=useState<Array<{id:string;codigo_item:string;descricao:string;unidade_medida:string;quantidade_saldo:number;tipo_item:string;lote_rastreabilidade:string|null}>>([])
  const [padroes,setPadroes]=useState<Record<string,number>>({})
  const [selected,setSelected]=useState('')
  const [loading,setLoading]=useState(false)
@@ -41,20 +41,40 @@ export default function BlocoKCustoRealScreen(){
    const end=new Date(Date.UTC(year,month,1)).toISOString()
    const [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes]=await Promise.all([
     supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,quantidade_planejada,quantidade_produzida,status,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).order('created_at',{ascending:false}).limit(1500),
-    supabase.from('erp_produtos').select('id,codigo,nome,unidade').eq('empresa_id',company).eq('ativo',true).limit(5000),
+    supabase.from('erp_produtos').select('id,codigo,nome,unidade,custo_medio,custo_ultimo').eq('empresa_id',company).eq('ativo',true).limit(5000),
     supabase.from('erp_custos_apontamentos').select('ordem_producao_id,tipo,descricao,valor,horas,custo_hora,ocorrido_em').eq('empresa_id',company).gte('ocorrido_em',start).lt('ocorrido_em',end).limit(5000),
     supabase.from('erp_estoque_movimentos').select('ordem_producao_id,produto_id,tipo,quantidade,created_at').eq('empresa_id',company).not('ordem_producao_id','is',null).gte('created_at',start).lt('created_at',end).limit(10000),
     supabase.from('erp_bloco_k_apontamentos').select('ordem_producao_id,produto_acabado_id,quantidade_produzida_boa,quantidade_refugo,data_apontamento,lote_producao,bloqueado_qualidade').eq('empresa_id',company).gte('data_apontamento',start).lt('data_apontamento',end).limit(10000),
-    supabase.from('erp_bloco_k_estoque').select('codigo_item,descricao,unidade_medida,quantidade_saldo,tipo_item,lote_rastreabilidade').eq('empresa_id',company).order('codigo_item').limit(10000),
+    supabase.from('erp_bloco_k_estoque').select('id,codigo_item,descricao,unidade_medida,quantidade_saldo,tipo_item,lote_rastreabilidade').eq('empresa_id',company).order('codigo_item').limit(10000),
     supabase.from('erp_refugos_retrabalhos').select('ordem_producao_id,produto_id,tipo,quantidade,custo,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).limit(10000),
    ])
    for(const r of [opRes,prodRes,costRes,movRes,kRes,stockRes,scrapRes])if(r.error)throw r.error
    const opRows=(opRes.data??[]) as OP[]
    const prodRows=(prodRes.data??[]) as Produto[]
-   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos((kRes.data??[]) as KApontamento[]);setEstoque((stockRes.data??[]) as typeof estoque);setRefugos((scrapRes.data??[]) as Refugo[])
+   const stockRows=(stockRes.data??[]) as typeof estoque
+   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos((kRes.data??[]) as KApontamento[]);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
+   const bomResult=stockRows.length?await supabase.from('erp_bloco_k_bom').select('produto_acabado_id,materia_prima_id,quantidade_consumo_padrao').in('produto_acabado_id',stockRows.map(row=>row.id)).limit(10000):{data:[],error:null}
+   if(bomResult.error)throw bomResult.error
+   const stockMap=new Map(stockRows.map(row=>[row.id,row]))
+   const productByCode=new Map(prodRows.map(row=>[row.codigo,row]))
+   const materialCost=new Map<string,number>()
+   const invalidBom=new Set<string>()
+   for(const bom of bomResult.data??[]){
+    const finished=stockMap.get(bom.produto_acabado_id)
+    const material=stockMap.get(bom.materia_prima_id)
+    if(!finished||!material)continue
+    const finishedProduct=productByCode.get(finished.codigo_item)
+    const materialProduct=productByCode.get(material.codigo_item)
+    if(!finishedProduct)continue
+    if(!materialProduct){invalidBom.add(finishedProduct.id);continue}
+    const unitCost=Number(materialProduct.custo_medio??materialProduct.custo_ultimo??0)
+    if(!unitCost){invalidBom.add(finishedProduct.id);continue}
+    materialCost.set(finishedProduct.id,(materialCost.get(finishedProduct.id)??0)+Number(bom.quantidade_consumo_padrao)*unitCost)
+   }
    const ids=[...new Set(opRows.map(x=>x.produto_id).filter((x):x is string=>Boolean(x)))]
    const costs:Record<string,number>={}
-   await Promise.all(ids.map(async id=>{const result=await supabase.rpc('erp_obter_custo_industrial_produto',{p_produto_id:id});if(!result.error&&Number.isFinite(Number(result.data)))costs[id]=Number(result.data)}))
+   await Promise.all(ids.map(async id=>{const result=await supabase.rpc('erp_obter_custo_industrial_produto',{p_produto_id:id});if(!result.error&&Number.isFinite(Number(result.data)))costs[id]=(materialCost.get(id)??0)+Number(result.data)}))
+   for(const id of invalidBom)delete costs[id]
    setPadroes(costs)
   }catch(cause){setError(cause instanceof Error?cause.message:'Falha ao consultar registros fiscais e de produção.')}
   finally{setLoading(false)}
@@ -122,7 +142,7 @@ export default function BlocoKCustoRealScreen(){
   {help&&<section className="rounded-lg border border-cyan-200 bg-cyan-50 p-3 text-xs text-slate-700"><strong>Como utilizar:</strong> selecione a competência; confira as OPs e os custos apontados; selecione uma OP para consultar seus lançamentos; valide a cobertura K200/K230/K235 antes de exportar. K250/K255 dependem de registros de industrialização de terceiros e não serão inventados.</section>}
   <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void load()} disabled={loading} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14}/> Apurar mês</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={exportTxt} disabled={!estoque.length&&!apontamentos.length} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
   {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}\n  {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
-  <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO PREVISTO</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
+  <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
   {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há OPs sem custo padrão, apontamento de produção ou movimento de consumo. A exportação é uma prévia técnica dos registros existentes, não substitui validação fiscal no PVA. K250/K255 não possuem origem de dados identificada neste schema.</div>}
   <section className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]"><article className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Confronto por ordem de produção</h2></div><div className="overflow-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">OP</th><th className="p-2">Produto / SKU</th><th className="p-2 text-right">Qtd. OP</th><th className="p-2 text-right">Custo padrão</th><th className="p-2 text-right">Custo real</th><th className="p-2 text-right">Desvio</th></tr></thead><tbody>{linhas.map(l=><tr key={l.op.id} onClick={()=>setSelected(l.op.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-cyan-50 ${selectedLine?.op.id===l.op.id?'bg-cyan-50':''}`}><td className="p-2 font-bold">{l.op.numero_op}</td><td className="p-2">{l.produto?.codigo??'—'} · {l.produto?.nome??'Produto não vinculado'}</td><td className="p-2 text-right tabular-nums">{Number(l.op.quantidade_planejada).toLocaleString('pt-BR')}</td><td className="p-2 text-right tabular-nums">{l.padrao===null?'Sem base':brl(l.padrao)}</td><td className="p-2 text-right tabular-nums">{brl(l.real)}</td><td className="p-2 text-right tabular-nums">{l.desvio===null?'—':l.desvio.toFixed(1)+'%'}</td></tr>)}{!linhas.length&&<tr><td colSpan={6} className="p-8 text-center text-slate-400">{loading?'Consultando dados…':'Nenhuma OP encontrada na competência.'}</td></tr>}</tbody></table></div></article>
   <article className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-3 text-xs font-extrabold text-[#123B50]">Composição da OP selecionada</h2>{selectedLine?<><p className="mb-2 text-xs font-bold">{selectedLine.op.numero_op} · {selectedLine.produto?.nome??'Produto não vinculado'}</p><div className="space-y-2 text-xs">{selectedLine.custos.map((c,i)=><div key={i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>{c.tipo} · {c.descricao}</span><strong>{brl(Number(c.valor))}</strong></div>)}{selectedLine.movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).map((m,i)=><div key={'m'+i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Consumo · {m.tipo}</span><strong>{Number(m.quantidade).toLocaleString('pt-BR')}</strong></div>)}<div className="flex justify-between pt-2 text-sm font-extrabold"><span>Custo real apontado</span><strong>{brl(selectedLine.real)}</strong></div></div></>:<p className="py-8 text-center text-xs text-slate-400">Selecione uma ordem de produção.</p>}</article></section>
