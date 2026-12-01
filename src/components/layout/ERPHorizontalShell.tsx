@@ -144,6 +144,7 @@ const menus: MenuItem[] = [
     { label: 'Estrutura BOM', route: '/pageprincipal/engenharia/bom-mestre' },
     { label: 'Roteiros de fabricação', route: '/pageprincipal/engenharia/roteiros' },
     { label: 'Revisões BOM', route: '/pageprincipal/engenharia/revisoes-bom' },
+    { label: 'Controle de Desenhos Técnicos', route: '/pageprincipal/engenharia/controle-desenhos', icon: FileText },
   ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, children: [
     { label: 'Central de manutenção', route: '/pageprincipal/manutencao' },
     { label: 'Ordens de manutenção', route: '/pageprincipal/manutencao/ordens' },
@@ -174,6 +175,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro/fluxo-caixa',
   '/pageprincipal/manutencao/corretiva',
   '/pageprincipal/manutencao/preventiva',
+  '/pageprincipal/engenharia/controle-desenhos',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
