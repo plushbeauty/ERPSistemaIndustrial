@@ -183,6 +183,8 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/qualidade/mtr-coleta-borracha',
   '/pageprincipal/estoque/movimentacao-inventario',
   '/pageprincipal/chao-de-fabrica/consumo-materia-prima',
+  '/pageprincipal/estoque/recebimento-lotes',
+  '/pageprincipal/recebimento-materiais',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
