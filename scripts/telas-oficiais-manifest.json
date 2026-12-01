@@ -21,7 +21,7 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "a992452a658f2282c01fb9c56d68d56858f93c5c",
+      "sha": "7e2d1e2c2f501516dfbb6685cd8927733dcd0c7e",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08",
       "aprovadaEm": "2026-11-03",
@@ -1421,7 +1421,7 @@
     },
     {
       "path": "src/pages/QualidadeGraficosRefugo.tsx",
-      "sha": "5d358710de9610165230a073f50dacaab706c7c9",
+      "sha": "d526f9323cd70d9898264dc4f3c20d83885d987e",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
       "aprovadaEm": "2026-11-04",
