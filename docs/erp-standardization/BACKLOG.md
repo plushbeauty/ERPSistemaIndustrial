@@ -337,7 +337,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] RFQ-SCHEMA-001 — Conferir schema vivo: `erp_rfq`, `erp_rfq_itens`, `erp_rfq_fornecedores` e `erp_rfq_respostas` existem; `erp_rfq_respostas` só guarda valor total, prazo, condição e validade. Não existe tabela de preço por item nem cadastro/tabela de IQF.
 - [ ] RFQ-SCHEMA-002 — Especificar migration aditiva para resposta por item e histórico de IQF, com tenant FK, RLS, auditoria, restrições e índices. Não aplicar ao banco produtivo antes de revisão do contrato.
 - [ ] RFQ-SCHEMA-003 — Implementar comparação unitária por item, vencedor por item/global e geração transacional de pedidos somente após a migration e RPCs estarem aplicadas e testadas.
-- [x] UI-011a — Gerar inventário das 340 declarações de rota em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`, marcando as 17 rotas revisadas/laranja.
+- [x] UI-011a — Gerar inventário das 342 declarações de rota em `docs/erp-standardization/INVENTARIO-ROTAS-2026-12-01.md`, marcando as 18 rotas revisadas/laranja.
 - [ ] UI-011b — Cruzar cada rota com imports, arquivos carregados, menu principal, catálogo do tablet SGQ, permissões e páginas realmente acessíveis; eliminar duplicidades e rotas órfãs somente após confirmar redirecionamentos.
 - [ ] UI-012 — Revisar a identificação laranja de todas as telas novas/revisadas do ciclo no menu global e no tablet SGQ, mantendo as telas antigas sem selo.
 - [ ] UI-013 — Consolidar o inventário de módulos no README e, após homologação, na capa principal; mostrar status Em homologação/Disponível conforme evidência real.
