@@ -139,19 +139,21 @@ export default function BlocoKCustoRealScreen(){
  }
  const apurarMes=async()=>{
    setApurando(true);setValidationMessage('');setError('')
-   const pendentes=ops.filter(op=>!custosApurados.some(row=>row.ordem_producao_id===op.id))
-   if(!pendentes.length){setValidationMessage('Todas as OPs encerradas desta competência já possuem apuração real registrada.');setApurando(false);return}
-   let sucesso=0
-   const falhas:string[]=[]
-   for(const op of pendentes){
-    const result=await supabase.rpc('erp_financeiro_custo_op_apurar',{p_ordem_producao_id:op.id})
-    if(result.error)falhas.push(op.numero_op+': '+result.error.message)
-    else sucesso++
-   }
-   await load()
-   setValidationMessage(sucesso+' OP(s) apurada(s) com registros reais. '+falhas.length+' OP(s) não puderam ser apuradas.')
-   if(falhas.length)setError(falhas.slice(0,5).join(' • '))
-   setApurando(false)
+   try{
+    const pendentes=ops.filter(op=>!custosApurados.some(row=>row.ordem_producao_id===op.id))
+    if(!pendentes.length){setValidationMessage('Todas as OPs encerradas desta competência já possuem apuração real registrada.');return}
+    let sucesso=0
+    const falhas:string[]=[]
+    for(const op of pendentes){
+     const result=await supabase.rpc('erp_financeiro_custo_op_apurar',{p_ordem_producao_id:op.id})
+     if(result.error)falhas.push(op.numero_op+': '+result.error.message)
+     else sucesso++
+    }
+    await load()
+    setValidationMessage(sucesso+' OP(s) apurada(s) com registros reais. '+falhas.length+' OP(s) não puderam ser apuradas.')
+    if(falhas.length)setError(falhas.slice(0,5).join(' • '))
+   }catch(cause){setError(cause instanceof Error?cause.message:'Falha ao apurar custos reais das OPs.')}
+   finally{setApurando(false)}
   }
   const exportTxt=()=>{
   const lines:string[]=[]
