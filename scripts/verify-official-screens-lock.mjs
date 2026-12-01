@@ -143,7 +143,7 @@ const oficiais = [
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
   { path: 'src/pages/EstoqueMovimentacaoInventario.tsx', sha: '2d7586eee6c2366c23170702d8e686ea28d51d2b', label: 'Estoque / Movimentação e Inventário Físico (leitor, contagem e aprovação por RPC oficial)' },
-  { path: 'src/pages/PCPConsumoMateriaPrima.tsx', sha: '45b62d7d4d920abf3c65f8e99ba81fc709d0ba49', label: 'Chão de Fábrica / Consumo de matéria-prima por lote, OP e genealogia via RPC oficial' },
+  { path: 'src/pages/PCPConsumoMateriaPrima.tsx', sha: 'ee65a273a66cc121e4864fa4a0bcb62d356da401', label: 'Chão de Fábrica / Consumo de matéria-prima por lote, OP e genealogia via RPC oficial' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.
