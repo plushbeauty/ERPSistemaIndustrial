@@ -1,206 +1,53 @@
-/**
- * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-SGQ-CONTROLE-DESENHOS-20261108-01 — rota operacional para revisões e homologação de desenhos técnicos
- * @STATUS_APROVACAO: INTEGRADO AO TABLET CENTRAL DA QUALIDADE — revisão registrada em 2026-11-08
- */
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { CheckCircle2, ExternalLink, FileCheck2, Plus, RefreshCw, Search, ShieldCheck } from 'lucide-react'
+/** @AUTOR: FernandoSch | @DATA_REVISAO: 2026-12-01 | @REVISAO: REV-ENGENHARIA-DESENHOS-20261201-01 */
+import { useCallback,useEffect,useMemo,useState,type FormEvent } from 'react'
+import { CheckCircle2,CircleHelp,ExternalLink,FileCheck2,FileUp,RefreshCw,Search,ShieldCheck,X } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
-
-type Drawing = {
-  id: string
-  codigo_desenho: string
-  produto_vinculado: string
-  molde_referencia: string | null
-  numero_revisao: number
-  responsavel_nome: string
-  status_revisao: 'EM_REVISAO' | 'HOMOLOGADO' | 'OBSOLETO'
-  url_arquivo_cad: string | null
-  motivo_alteracao: string | null
-  criado_em: string
-  data_homologacao: string | null
-}
-
-const inputClass = 'h-[30px] w-full border border-[#CFE1E7] bg-white px-2 text-[11px] text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:opacity-60'
-const labelClass = 'mb-1 block text-[9px] font-bold uppercase tracking-wider text-slate-500'
-const panelClass = 'min-w-0 border border-[#CFE1E7] bg-white'
-
-function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message
-  if (typeof error === 'object' && error !== null && 'message' in error) return String((error as { message: unknown }).message)
-  return 'Não foi possível concluir a operação.'
-}
-
-export default function QualidadeControleDesenhos() {
-  const [empresaId, setEmpresaId] = useState('')
-  const [rows, setRows] = useState<Drawing[]>([])
-  const [query, setQuery] = useState('')
-  const [codigo, setCodigo] = useState('')
-  const [produto, setProduto] = useState('')
-  const [molde, setMolde] = useState('')
-  const [responsavel, setResponsavel] = useState('')
-  const [arquivo, setArquivo] = useState('')
-  const [motivo, setMotivo] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [message, setMessage] = useState('')
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError('')
-    try {
-      const tenant = await supabase.rpc('erp_current_empresa_id')
-      if (tenant.error) throw tenant.error
-      if (!tenant.data) throw new Error('Empresa da sessão autenticada não identificada.')
-      const companyId = String(tenant.data)
-      setEmpresaId(companyId)
-      const result = await supabase.from('erp_qualidade_desenhos')
-        .select('id,codigo_desenho,produto_vinculado,molde_referencia,numero_revisao,responsavel_nome,status_revisao,url_arquivo_cad,motivo_alteracao,criado_em,data_homologacao')
-        .eq('empresa_id', companyId)
-        .order('codigo_desenho')
-        .order('numero_revisao', { ascending: false })
-        .limit(500)
-      if (result.error) throw result.error
-      setRows((result.data ?? []) as Drawing[])
-    } catch (cause) {
-      setError(errorMessage(cause))
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => { void load() }, [load])
-
-  const filtered = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase('pt-BR')
-    if (!term) return rows
-    return rows.filter(row => [row.codigo_desenho, row.produto_vinculado, row.molde_referencia, row.responsavel_nome, row.status_revisao]
-      .some(value => String(value ?? '').toLocaleLowerCase('pt-BR').includes(term)))
-  }, [rows, query])
-
-  const save = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setBusy(true)
-    setError('')
-    setMessage('')
-    try {
-      if (!empresaId) throw new Error('Empresa não identificada. Atualize a tela.')
-      if (!codigo.trim() || !produto.trim() || !responsavel.trim()) throw new Error('Preencha código do desenho, produto vinculado e responsável.')
-      const link = arquivo.trim()
-      if (link && !/^https:\/\/[^\s]+$/i.test(link)) throw new Error('O link do arquivo CAD precisa começar com HTTPS.')
-      const result = await supabase.rpc('erp_qualidade_desenho_nova_revisao', {
-        p_codigo_desenho: codigo.trim().toUpperCase(),
-        p_produto_vinculado: produto.trim(),
-        p_molde_referencia: molde.trim() || null,
-        p_responsavel_nome: responsavel.trim(),
-        p_url_arquivo_cad: link || null,
-        p_motivo_alteracao: motivo.trim() || null,
-      })
-      if (result.error) throw result.error
-      const revision = result.data && typeof result.data === 'object' ? (result.data as Record<string, unknown>).numero_revisao : null
-      setMessage('Nova revisão registrada no banco' + (revision ? ' · revisão ' + String(revision) : '') + ' · aguardando homologação.')
-      setCodigo('')
-      setProduto('')
-      setMolde('')
-      setArquivo('')
-      setMotivo('')
-      await load()
-    } catch (cause) {
-      setError(errorMessage(cause))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const homologar = async (row: Drawing) => {
-    if (!row.url_arquivo_cad) {
-      setError('A homologação exige um link HTTPS para o arquivo técnico.')
-      return
-    }
-    if (!window.confirm('Homologar a revisão ' + row.numero_revisao + ' do desenho ' + row.codigo_desenho + '? A revisão homologada anterior será marcada como obsoleta pelo banco.')) return
-    setBusy(true)
-    setError('')
-    setMessage('')
-    try {
-      const result = await supabase.rpc('erp_qualidade_desenho_homologar', { p_desenho_id: row.id })
-      if (result.error) throw result.error
-      setMessage('Revisão ' + row.numero_revisao + ' de ' + row.codigo_desenho + ' homologada pelo banco.')
-      await load()
-    } catch (cause) {
-      setError(errorMessage(cause))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <main className="min-h-screen bg-[#F4FBFD] p-3 text-[#123B50] antialiased">
-      <div className="mx-auto max-w-[1600px] space-y-3">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CFE1E7] pb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center border border-[#CFE1E7] bg-white text-[#176487]"><FileCheck2 size={18} /></span>
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#176487]">SGQ · Engenharia e Qualidade</p>
-              <h1 className="text-base font-bold text-[#123B50]">Controle de desenhos técnicos</h1>
-              <p className="text-[10px] text-slate-500">Revisões controladas, homologação e histórico por empresa.</p>
-            </div>
-          </div>
-          <button type="button" onClick={() => void load()} disabled={loading || busy} className="inline-flex h-[30px] items-center gap-1.5 border border-[#CFE1E7] bg-[#123B50] px-3 text-[10px] font-bold text-white disabled:opacity-50">
-            <RefreshCw size={12} className={loading ? 'animate-spin' : ''} /> Atualizar
-          </button>
-        </header>
-
-        {error && <p role="alert" className="border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-semibold text-rose-700">{error}</p>}
-        {message && <p role="status" className="flex items-center gap-2 border border-emerald-200 bg-emerald-50 px-3 py-2 text-[10px] font-semibold text-emerald-700"><CheckCircle2 size={13} />{message}</p>}
-
-        <section className={panelClass}>
-          <header className="border-b border-[#CFE1E7] bg-[#EAF6FA] px-3 py-2">
-            <h2 className="text-[10px] font-bold uppercase tracking-wider">Registrar nova revisão</h2>
-            <p className="text-[9px] text-slate-500">A numeração é gerada de forma transacional pelo banco. A homologação exige link HTTPS do arquivo técnico.</p>
-          </header>
-          <form onSubmit={event => void save(event)} className="grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-2 xl:grid-cols-3">
-            <label><span className={labelClass}>Código do desenho *</span><input required maxLength={50} value={codigo} onChange={event => setCodigo(event.target.value.toUpperCase())} className={inputClass} /></label>
-            <label><span className={labelClass}>Produto vinculado *</span><input required maxLength={255} value={produto} onChange={event => setProduto(event.target.value)} className={inputClass} /></label>
-            <label><span className={labelClass}>Molde de referência</span><input maxLength={120} value={molde} onChange={event => setMolde(event.target.value)} className={inputClass} /></label>
-            <label><span className={labelClass}>Responsável *</span><input required maxLength={255} value={responsavel} onChange={event => setResponsavel(event.target.value)} className={inputClass} /></label>
-            <label><span className={labelClass}>Link HTTPS do arquivo CAD</span><input type="url" value={arquivo} onChange={event => setArquivo(event.target.value)} placeholder="https://..." className={inputClass} /></label>
-            <label><span className={labelClass}>Motivo da alteração</span><input value={motivo} onChange={event => setMotivo(event.target.value)} className={inputClass} /></label>
-            <div className="sm:col-span-2 xl:col-span-3">
-              <button type="submit" disabled={busy} className="inline-flex h-[30px] items-center gap-1.5 border border-[#2D8DB8] bg-[#2D8DB8] px-3 text-[10px] font-bold text-white disabled:opacity-50"><Plus size={12} /> {busy ? 'Registrando...' : 'Registrar revisão'}</button>
-            </div>
-          </form>
-        </section>
-
-        <section className={panelClass}>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFE1E7] p-2.5">
-            <div><h2 className="text-[10px] font-bold uppercase tracking-wider">Histórico de revisões</h2><p className="text-[9px] text-slate-500">{filtered.length} registro(s) · somente empresa autenticada</p></div>
-            <div className="flex h-[30px] min-w-[210px] items-center gap-2 border border-[#CFE1E7] bg-white px-2"><Search size={12} className="text-slate-400" /><input aria-label="Pesquisar desenhos" value={query} onChange={event => setQuery(event.target.value)} placeholder="Código, produto, molde ou status..." className="w-full text-[10px] outline-none" /></div>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px] text-left text-[10px]">
-              <thead className="bg-[#123B50] text-[9px] uppercase text-white"><tr><th className="p-2">Desenho</th><th className="p-2">Produto / molde</th><th className="p-2">Rev.</th><th className="p-2">Responsável</th><th className="p-2">Status</th><th className="p-2">Arquivo / ação</th></tr></thead>
-              <tbody>
-                {filtered.map(row => <tr key={row.id} className="border-t border-[#E1EBEF] hover:bg-[#F4FBFD]">
-                  <td className="p-2 font-bold">{row.codigo_desenho}</td>
-                  <td className="p-2">{row.produto_vinculado}<span className="block text-[9px] text-slate-500">{row.molde_referencia || 'Sem molde informado'}</span></td>
-                  <td className="p-2">R{row.numero_revisao}</td>
-                  <td className="p-2">{row.responsavel_nome}</td>
-                  <td className="p-2"><span className="border border-[#CFE1E7] bg-[#F8FAFC] px-2 py-1 text-[9px] font-bold">{row.status_revisao}</span></td>
-                  <td className="p-2"><div className="flex flex-wrap items-center gap-2">
-                    {row.url_arquivo_cad && <a href={row.url_arquivo_cad} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#176487] underline"><ExternalLink size={11} /> Abrir CAD</a>}
-                    {row.status_revisao === 'EM_REVISAO' && <button type="button" onClick={() => void homologar(row)} disabled={busy || !row.url_arquivo_cad} className="inline-flex h-7 items-center gap-1 border border-[#3A9D78] px-2 text-[9px] font-bold text-[#24734F] disabled:cursor-not-allowed disabled:opacity-40"><ShieldCheck size={11} /> Homologar</button>}
-                    {!row.url_arquivo_cad && <span className="text-[9px] text-slate-400">Sem arquivo HTTPS</span>}
-                  </div></td>
-                </tr>)}
-                {!loading && filtered.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-slate-500">Nenhuma revisão de desenho cadastrada para esta empresa.</td></tr>}
-                {loading && <tr><td colSpan={6} className="p-6 text-center text-slate-500">Consultando revisões no banco...</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </main>
-  )
+import { fetchAllPages } from '../../lib/supabasePagination'
+type Drawing={id:string;empresa_id:string;codigo:string;descricao:string|null;cliente:string|null;numero_desenho:string|null;data_desenho:string|null;revisao:string|null;ativo:boolean;created_at:string}
+type Revision={id:string;desenho_id:string;revisao:string;molde_referencia:string|null;storage_path:string;motivo_alteracao:string;status:'EM_REVISAO'|'VIGENTE'|'OBSOLETO';criado_em:string;data_homologacao:string|null}
+const input='h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-800 outline-none focus:border-[#0e7c86]'
+const label='mb-1 block text-[10px] font-semibold uppercase tracking-wide text-slate-500'
+const btn='inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700'
+const primary='inline-flex h-9 items-center gap-2 rounded-lg bg-[#0e7c86] px-4 text-xs font-semibold text-white disabled:opacity-50'
+export default function QualidadeControleDesenhos(){
+ const [empresa,setEmpresa]=useState(''),[drawings,setDrawings]=useState<Drawing[]>([]),[revisions,setRevisions]=useState<Revision[]>([])
+ const [query,setQuery]=useState(''),[selected,setSelected]=useState(''),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[help,setHelp]=useState(false)
+ const [code,setCode]=useState(''),[product,setProduct]=useState(''),[client,setClient]=useState(''),[mold,setMold]=useState(''),[revision,setRevision]=useState(''),[reason,setReason]=useState(''),[file,setFile]=useState<File|null>(null)
+ const load=useCallback(async()=>{setLoading(true);setError('');try{const c=await supabase.rpc('erp_current_empresa_id');if(c.error||!c.data)throw c.error??new Error('Empresa da sessão não identificada.');const id=String(c.data);setEmpresa(id)
+ const [d,r]=await Promise.all([
+ fetchAllPages<Drawing>((a,b)=>supabase.from('erp_desenhos').select('id,empresa_id,codigo,descricao,cliente,numero_desenho,data_desenho,revisao,ativo,created_at',{count:'exact'}).eq('empresa_id',id).eq('ativo',true).order('codigo').range(a,b)),
+ fetchAllPages<Revision>((a,b)=>supabase.from('erp_desenhos_revisoes').select('id,desenho_id,revisao,molde_referencia,storage_path,motivo_alteracao,status,criado_em,data_homologacao',{count:'exact'}).eq('empresa_id',id).order('criado_em',{ascending:false}).range(a,b))
+ ]);setDrawings(d);setRevisions(r);setSelected(current=>d.some(x=>x.id===current)?current:d[0]?.id||'')
+ }catch(e){setDrawings([]);setRevisions([]);setError(e instanceof Error?e.message:'Falha ao carregar desenhos.')}finally{setLoading(false)}},[])
+ useEffect(()=>{void load()},[load])
+ const filtered=useMemo(()=>{const q=query.trim().toLowerCase();return drawings.filter(d=>!q||[d.codigo,d.descricao,d.cliente,d.numero_desenho].join(' ').toLowerCase().includes(q))},[drawings,query])
+ const selectedDrawing=drawings.find(d=>d.id===selected)||null
+ const selectedRevisions=revisions.filter(r=>r.desenho_id===selected).sort((a,b)=>b.criado_em.localeCompare(a.criado_em))
+ const currentCount=revisions.filter(r=>r.status==='VIGENTE').length
+ const reviewCount=revisions.filter(r=>r.status==='EM_REVISAO').length
+ const obsoleteCount=revisions.filter(r=>r.status==='OBSOLETO').length
+ const submit=async(e:FormEvent)=>{e.preventDefault();if(!code.trim()||!product.trim()||!revision.trim()||!reason.trim()||!file){setError('Código, produto/SKU, revisão, motivo e arquivo técnico são obrigatórios.');return}
+ const ext=file.name.split('.').pop()?.toLowerCase()||'';if(!['pdf','dwg','dxf','png','jpg','jpeg'].includes(ext)){setError('Formato não permitido. Use PDF, DWG, DXF, PNG ou JPG.');return}
+ setSaving(true);setError('');setNotice('');let drawingId='';let uploadedPath=''
+ try{
+  const existing=drawings.find(d=>d.codigo.trim().toUpperCase()===code.trim().toUpperCase())
+  drawingId=existing?.id||crypto.randomUUID()
+  if(!existing){const ins=await supabase.from('erp_desenhos').insert({id:drawingId,empresa_id:empresa,codigo:code.trim().toUpperCase(),descricao:product.trim(),cliente:client.trim()||null,numero_desenho:product.trim(),data_desenho:new Date().toISOString().slice(0,10),revisao:revision.trim(),ativo:true});if(ins.error)throw ins.error}
+  uploadedPath=empresa+'/'+drawingId+'/'+Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_')
+  const up=await supabase.storage.from('engenharia-projetos').upload(uploadedPath,file,{contentType:file.type||'application/octet-stream',upsert:false});if(up.error)throw up.error
+  const rpc=await supabase.rpc('erp_desenho_registrar_revisao',{p_desenho_id:drawingId,p_revisao:revision.trim(),p_molde_referencia:mold.trim()||null,p_storage_path:uploadedPath,p_motivo:reason.trim()});if(rpc.error)throw rpc.error
+  setNotice('Revisão enviada para análise. A versão anterior permanece vigente até a homologação.');setCode('');setProduct('');setClient('');setMold('');setRevision('');setReason('');setFile(null);await load()
+ }catch(err){if(uploadedPath)await supabase.storage.from('engenharia-projetos').remove([uploadedPath]);if(drawingId&&!drawings.some(d=>d.id===drawingId))await supabase.from('erp_desenhos').delete().eq('id',drawingId).eq('empresa_id',empresa);setError(err instanceof Error?err.message:'Não foi possível registrar a revisão.')}finally{setSaving(false)}
+ }
+ const approve=async(r:Revision)=>{if(!window.confirm('Homologar a revisão '+r.revisao+'? A revisão vigente anterior será marcada como obsoleta.'))return;setSaving(true);setError('');try{const x=await supabase.rpc('erp_desenho_homologar_revisao',{p_revisao_id:r.id});if(x.error)throw x.error;setNotice('Revisão homologada. A versão anterior foi preservada como obsoleta.');await load()}catch(e){setError(e instanceof Error?e.message:'Falha ao homologar.')}finally{setSaving(false)}}
+ const openFile=async(r:Revision)=>{const x=await supabase.storage.from('engenharia-projetos').createSignedUrl(r.storage_path,300);if(x.error){setError(x.error.message);return}window.open(x.data.signedUrl,'_blank','noopener,noreferrer')}
+ return <main className="min-h-full bg-[#f5f8fa] p-4 text-slate-800"><div className="mx-auto max-w-[1440px] space-y-4">
+ <header className="flex flex-wrap items-center gap-3"><FileCheck2 className="text-[#0e7c86]"/><div><p className="text-[10px] font-bold uppercase tracking-widest text-[#0e7c86]">Engenharia / Documentos técnicos</p><h1 className="text-lg font-semibold">Controle de Desenhos Técnicos e Revisões</h1><p className="text-xs text-slate-500">Lista mestra, arquivo CAD/PDF, aprovação e prevenção de uso obsoleto.</p></div><div className="ml-auto flex gap-2"><button className={btn} onClick={()=>setHelp(true)}><CircleHelp size={14}/> Ajuda</button><button className={btn} onClick={()=>void load()}><RefreshCw size={14}/> Atualizar</button></div></header>
+ {(error||notice)&&<div role="status" className="rounded-lg border border-slate-200 bg-white p-3 text-xs">{error||notice}</div>}
+ <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">{[{l:'Desenhos ativos',v:drawings.length},{l:'Revisões vigentes',v:currentCount},{l:'Em análise',v:reviewCount},{l:'Obsoletas arquivadas',v:obsoleteCount}].map(x=><article key={x.l} className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold uppercase text-slate-500">{x.l}</p><strong className="mt-1 block text-xl">{x.v}</strong></article>)}</section>
+ <section className="grid gap-4 xl:grid-cols-[1.1fr_.9fr]"><div className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="flex gap-2 border-b p-3"><div className="relative flex-1"><Search size={14} className="absolute left-3 top-3 text-slate-400"/><input className={input+' pl-9'} placeholder="Código, produto ou cliente" value={query} onChange={e=>setQuery(e.target.value)}/></div></div><div className="overflow-x-auto"><table className="w-full min-w-[540px] text-left text-xs"><thead className="bg-slate-50 text-[10px] uppercase text-slate-500"><tr><th className="p-3">Código desenho</th><th className="p-3">Produto / SKU</th><th className="p-3">Cliente</th><th className="p-3">Revisão atual</th></tr></thead><tbody>{filtered.map(d=><tr key={d.id} onClick={()=>setSelected(d.id)} className={'cursor-pointer border-t hover:bg-teal-50 '+(selected===d.id?'bg-teal-50':'')}><td className="p-3 font-semibold">{d.codigo}</td><td className="p-3">{d.descricao||d.numero_desenho||'—'}</td><td className="p-3">{d.cliente||'—'}</td><td className="p-3">{d.revisao||'—'}</td></tr>)}{!loading&&filtered.length===0&&<tr><td colSpan={4} className="p-10 text-center text-slate-400">Nenhum desenho cadastrado nesta empresa.</td></tr>}</tbody></table></div></div>
+ <aside className="rounded-lg border border-slate-200 bg-white p-4"><h2 className="text-sm font-semibold">Histórico e homologação</h2><p className="mt-1 text-[11px] text-slate-500">{selectedDrawing?selectedDrawing.codigo+' · '+(selectedDrawing.descricao||''): 'Selecione um desenho'}</p><div className="mt-3 space-y-2">{selectedRevisions.map(r=><article key={r.id} className="rounded-lg border border-slate-200 p-3"><div className="flex items-center justify-between gap-2"><strong className="text-xs">Revisão {r.revisao}</strong><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold">{r.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{r.motivo_alteracao} · {new Date(r.criado_em).toLocaleDateString('pt-BR')}</p><div className="mt-2 flex gap-2"><button className={btn} onClick={()=>void openFile(r)}><ExternalLink size={13}/> Abrir arquivo</button>{r.status==='EM_REVISAO'&&<button className={primary} disabled={saving} onClick={()=>void approve(r)}><ShieldCheck size={13}/> Homologar</button>}</div></article>)}{selectedRevisions.length===0&&<p className="py-6 text-center text-xs text-slate-400">Nenhuma revisão registrada para este desenho.</p>}</div></aside></section>
+ <section className="rounded-lg border border-slate-200 bg-white"><div className="border-b p-3"><h2 className="text-sm font-semibold">Registrar desenho ou nova revisão</h2><p className="text-[11px] text-slate-500">Arquivo privado em Storage, vinculado à empresa e ao desenho. Revisão nova não substitui a vigente antes da homologação.</p></div><form onSubmit={e=>void submit(e)} className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3"><label><span className={label}>Código desenho *</span><input className={input} required value={code} onChange={e=>setCode(e.target.value)}/></label><label><span className={label}>Produto / SKU *</span><input className={input} required value={product} onChange={e=>setProduct(e.target.value)}/></label><label><span className={label}>Cliente</span><input className={input} value={client} onChange={e=>setClient(e.target.value)}/></label><label><span className={label}>Molde / ferramenta</span><input className={input} value={mold} onChange={e=>setMold(e.target.value)}/></label><label><span className={label}>Revisão *</span><input className={input} required maxLength={30} value={revision} onChange={e=>setRevision(e.target.value)}/></label><label><span className={label}>Arquivo técnico *</span><input className={input+' py-2'} type="file" accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg" required onChange={e=>setFile(e.target.files?.[0]||null)}/></label><label className="sm:col-span-2 xl:col-span-3"><span className={label}>Motivo / alteração executada *</span><textarea className="min-h-20 w-full rounded-lg border border-slate-300 p-3 text-xs" required value={reason} onChange={e=>setReason(e.target.value)}/></label><div className="sm:col-span-2 xl:col-span-3"><button className={primary} disabled={saving}><FileUp size={14}/>{saving?'Enviando...':'Salvar revisão para análise'}</button></div></form></section>
+ {help&&<div className="fixed inset-0 z-[110] grid place-items-center bg-slate-950/40 p-4"><section className="max-w-xl rounded-xl bg-white p-5 shadow-xl"><div className="flex justify-between"><h2 className="font-semibold">Ajuda — Controle de desenhos</h2><button className={btn} onClick={()=>setHelp(false)}><X size={14}/></button></div><p className="mt-3 text-xs leading-5 text-slate-600">Cadastre o código do desenho, produto/SKU, cliente e molde vinculado. Anexe o arquivo técnico no Storage privado da empresa e descreva o motivo da alteração. A nova revisão fica em análise; não substitui a vigente até a homologação autorizada. Ao homologar, a revisão anterior passa a obsoleta e o evento é enviado ao setor de PCP para atualização dos documentos em uso.</p><button className={primary+' mt-4'} onClick={()=>setHelp(false)}>Entendi</button></section></div>}
+ </div></main>
 }
