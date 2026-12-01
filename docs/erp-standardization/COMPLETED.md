@@ -79,3 +79,18 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Revisão de tela autorizada pelo proprietário em 2026-12-01; hash atualizado no lock e manifesto oficiais.
 - Commits: painel final 01f43732dfe8543a3e6804f3b93f20d3927e6d6a; catálogo tablet 505d75f3a431fbbc08ba18ef3be15b0234801ac5; lock final f7ddd6f8d48d9661db253151917c11f666091546; manifesto final 7ebfba4c31ec97ea39420b76d51b5459c78e252e.
 - Validação pendente: type-check, lint, auditorias, build, rotas, navegador e Vercel. Não homologar/publicar até CI concluído. A conta Vercel vinha retornando limite de build de 24 horas.
+
+## Qualidade — Indicadores de refugo, RPNC e retrabalho (2026-12-01) — entrega parcial
+
+- Revisada `src/pages/QualidadeGraficosRefugo.tsx`, rota `/pageprincipal/qualidade/graficos-refugo`, para deixar de consultar `erp_qualidade_refugos` e `erp_qualidade_defeitos_motivos`, que não existem no Supabase conectado.
+- Fontes reais agora consultadas por `empresa_id`: `erp_apontamentos_processo`, `erp_producao_defeitos`, `erp_rpnc`, `erp_refugos_retrabalhos`, `erp_qualidade_indicadores`, `erp_ordens_producao`, `erp_maquinas`, `erp_moldes`, `erp_qualidade_processos` e `erp_produtos`.
+- Painel calculado sem dados simulados: FTT, refugo %, retrabalho %, RPNCs abertas, Pareto de defeitos, evolução mensal, ranking por máquina/molde/processo e custo efetivamente registrado.
+- Metas são lidas do cadastro `erp_qualidade_indicadores`; quando ausentes, a tela informa que a meta não está cadastrada. Não estima kg nem classifica recuperação/descarte sem campos correspondentes no banco.
+- Catálogo do tablet SGQ renomeado para “Indicadores da Qualidade”; selo laranja NOVO adicionado às telas de auditoria e indicadores. Hashes do catálogo, modal e manifesto sincronizados.
+- **Pendente:** type-check, lint, CI completo, Vercel READY e validação visual/funcional com sessão autenticada. Não homologar ainda.
+
+## README — catálogo de módulos e telas
+
+- Adicionada seção de registro no `README.md` com rotas, arquivos, situação e critérios para exibição futura na capa principal.
+- O catálogo separa telas integradas de interfaces parciais e bloqueios de schema; não afirma que todos os módulos estejam prontos.
+
