@@ -327,3 +327,24 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - **MOAG / MTR:** retiradas as referências de instrução e item dos títulos e textos visíveis; regras operacionais de segregação e destinação foram preservadas.
 - **Navegação:** barra superior agora é azul, fixa e contém os módulos em faixa horizontal com submenus; Ajuda foi movida ao topo e a barra inferior foi removida. Novas rotinas recebem selo laranja no menu.
 - **Validação pendente:** type-check, lint, auditoria de rotas, verificação de hashes, build Vercel READY e inspeção visual responsiva. Não marcar as páginas como homologadas até concluir essas verificações.
+
+## Indicadores da Qualidade e mapa de cotação (2026-12-01)
+
+- [x] QAL-KPI-001 — Conferir o schema vivo antes de montar o painel. Fontes confirmadas: `erp_apontamentos_processo`, `erp_producao_defeitos`, `erp_rpnc`, `erp_refugos_retrabalhos`, `erp_qualidade_indicadores`, `erp_ordens_producao`, `erp_maquinas`, `erp_moldes`, `erp_qualidade_processos` e `erp_produtos`.
+- [x] QAL-KPI-002 — Substituir consultas inválidas a `erp_qualidade_refugos` e `erp_qualidade_defeitos_motivos` na tela de gráficos por tabelas operacionais existentes. A tela agora calcula FTT, refugo, retrabalho, RPNCs abertas, Pareto, série mensal, ranking por máquina/molde/processo e custo efetivamente registrado.
+- [ ] QAL-KPI-003 — Executar type-check, lint, auditorias, build, rotas e CI no HEAD com a revisão dos KPIs; testar no navegador desktop/tablet/mobile.
+- [ ] QAL-KPI-004 — Validar com dados reais o significado/unidade dos indicadores cadastrados e as metas; não inferir kg a partir de quantidade nem classificar destinação sem campo explícito.
+- [x] RFQ-SCHEMA-001 — Conferir schema vivo: `erp_rfq`, `erp_rfq_itens`, `erp_rfq_fornecedores` e `erp_rfq_respostas` existem; `erp_rfq_respostas` só guarda valor total, prazo, condição e validade. Não existe tabela de preço por item nem cadastro/tabela de IQF.
+- [ ] RFQ-SCHEMA-002 — Especificar migration aditiva para resposta por item e histórico de IQF, com tenant FK, RLS, auditoria, restrições e índices. Não aplicar ao banco produtivo antes de revisão do contrato.
+- [ ] RFQ-SCHEMA-003 — Implementar comparação unitária por item, vencedor por item/global e geração transacional de pedidos somente após a migration e RPCs estarem aplicadas e testadas.
+- [ ] UI-011 — Cruzar as 341 declarações `<Route>` atuais com imports, arquivos carregados, menu principal, catálogo do tablet SGQ, permissões e páginas realmente acessíveis; eliminar duplicidades e rotas órfãs somente após confirmar redirecionamentos.
+- [ ] UI-012 — Revisar a identificação laranja de todas as telas novas/revisadas do ciclo no menu global e no tablet SGQ, mantendo as telas antigas sem selo.
+- [ ] UI-013 — Consolidar o inventário de módulos no README e, após homologação, na capa principal; mostrar status Em homologação/Disponível conforme evidência real.
+
+## Bloqueios de entrega observados em 2026-12-01
+
+- CI anterior (run `46715981034`, commit `191d23c`) falhou em `Logo asset regression contract`; a causa encontrada foi ausência do slot `ph-footer-brand` em `PlanosIndustrial.tsx`. O slot foi restaurado e os hashes de tela/manifesto sincronizados em commits posteriores.
+- Um Preview do Vercel foi iniciado a partir do commit `38b633401178fd7848fb5935f0bf842086ee60be`; o build passou pelos gates iniciais, type-check e lint com warnings, mas esse commit não inclui a revisão mais recente do painel KPI.
+- A nova criação de deployment foi bloqueada pela quota do Vercel: `api-deployments-free-per-day` (100/dia, retry indicado em 24 horas). Não alterar plano, billing ou proteções automaticamente.
+- Não declarar CI completo nem Vercel READY até executar os gates no HEAD mais recente.
+
