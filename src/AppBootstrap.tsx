@@ -134,6 +134,8 @@ export default function AppBootstrap() {
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
   if (path === '/' || path === '/home') return <BootstrapBoundary><PublicSiteShell><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell></BootstrapBoundary>
   const app = <BootstrapBoundary><Suspense fallback={<Loading />}><AppEntryV2 /></Suspense></BootstrapBoundary>
+  // Scanner móvel é público somente pela rota com token efêmero; não carrega sessão ERP no celular.
+  if (path.startsWith('/scanner-mobile/')) return app
   const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
   return isPublic ? <PublicSiteShell>{app}</PublicSiteShell> : <AccessGate>{app}</AccessGate>
 }
