@@ -66,6 +66,7 @@ const menus: MenuItem[] = [
   ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
+    { label: 'Controle de Moagem e Reaproveitamento', route: '/pageprincipal/qualidade/moagem-reaproveitamento', icon: Factory },
     
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
     { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
@@ -174,6 +175,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
   '/pageprincipal/financeiro/centros-custos',
+  '/pageprincipal/qualidade/moagem-reaproveitamento',
 ])
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
