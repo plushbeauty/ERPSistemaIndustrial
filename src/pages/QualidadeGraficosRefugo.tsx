@@ -167,9 +167,9 @@ export default function QualidadeGraficosRefugo() {
       </section>
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Metric title="Índice de qualidade (FTT)" value={percent(analysis.ftt)} detail={analysis.fttMeta === null ? 'Meta não cadastrada em Indicadores do SGQ' : `Meta cadastrada: ${percent(analysis.fttMeta)}`} icon={Gauge} accent="bg-[#EAF6FA] text-[#176487]"/>
-        <Metric title="Taxa de refugo" value={percent(analysis.scrapRate)} detail={\`${integer(analysis.scrap)} peças refugadas · meta: ${analysis.scrapMeta === null ? 'não cadastrada' : percent(analysis.scrapMeta)}\`} icon={TrendingDown} accent="bg-rose-50 text-rose-700"/>
+        <Metric title="Taxa de refugo" value={percent(analysis.scrapRate)} detail={`${integer(analysis.scrap)} peças refugadas · meta: ${analysis.scrapMeta === null ? 'não cadastrada' : percent(analysis.scrapMeta)}`} icon={TrendingDown} accent="bg-rose-50 text-rose-700"/>
         <Metric title="R.P.N.C. abertas" value={integer(analysis.openRpn)} detail={`${integer(analysis.rpnTotal)} RPNCs registradas no período`} icon={AlertTriangle} accent="bg-amber-50 text-amber-700"/>
-        <Metric title="Taxa de retrabalho" value={percent(analysis.reworkRate)} detail={\`${integer(analysis.rework)} peças reprocessadas · meta: ${analysis.reworkMeta === null ? 'não cadastrada' : percent(analysis.reworkMeta)}\`} icon={Recycle} accent="bg-teal-50 text-teal-700"/>
+        <Metric title="Taxa de retrabalho" value={percent(analysis.reworkRate)} detail={`${integer(analysis.rework)} peças reprocessadas · meta: ${analysis.reworkMeta === null ? 'não cadastrada' : percent(analysis.reworkMeta)}`} icon={Recycle} accent="bg-teal-50 text-teal-700"/>
       </section>
       {loading ? <p role="status" className="rounded-lg border border-[#D3E3EA] bg-white p-8 text-center text-sm text-slate-500">Consultando os dados reais da empresa…</p> : <>
         {analysis.missingProduction && <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">Não há apontamentos de produção no período e filtros selecionados. Os indicadores percentuais aparecem como “—” até existirem registros válidos.</p>}
