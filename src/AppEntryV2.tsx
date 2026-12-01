@@ -146,6 +146,8 @@ const DashboardComercial = lazyPage(() => import('./pages/DashboardComercial'), 
 const VendasPDV = lazyPage(() => import('./pages/VendasPDV'), 'VendasPDV')
 const VendasTablet = lazyPage(() => import('./pages/VendasTablet'), 'VendasTablet')
 const PedidoVendaCompleto = lazyPage(() => import('./pages/NovoPedido'), 'NovoPedido')
+const BlocoKCustoRealScreen = lazy(() => import('./pages/BlocoKCustoRealScreen'))
+const MobileScannerQRScreen = lazy(() => import('./pages/MobileScannerQRScreen'))
 const VendasAnaliseCustos = lazyPage(() => import('./pages/VendasAnaliseCustos'), 'VendasAnaliseCustos')
 const TabelaPrecos = lazyPage(() => import('./pages/TabelaPrecos'), 'TabelaPrecos')
 const FinanceiroFluxoCaixa = lazyPage(() => import('./pages/FinanceiroFluxoCaixa'), 'FinanceiroFluxoCaixa')
@@ -299,6 +301,7 @@ export default function AppEntryV2() {
   // Fora de .erp-global-surface: a grade compacta global reduziria os campos desta tela para 30px,
   // e o operador digita o código no celular do chão de fábrica (mesma régua da tela de login).
   if (path === '/ativar-acesso') return <Suspense fallback={<LoadingWorkspace />}><AtivarAcesso /></Suspense>
+  if (path.startsWith('/scanner-mobile/')) return <Suspense fallback={<LoadingWorkspace />}><MobileScannerQRScreen /></Suspense>
   if (path === '/blog') return <PublicPage><Blog /></PublicPage>
   if (path === '/contato') return <PublicPage><Contato /></PublicPage>
   return (
@@ -356,6 +359,7 @@ export default function AppEntryV2() {
               <Route path="configuracoes-usuario" element={<AccessControlSettings />} />
               <Route path="fiscal" element={<QualityPlanGate><Fiscal /></QualityPlanGate>} />
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
+              <Route path="fiscal/bloco-k-custo-real" element={<QualityPlanGate><BlocoKCustoRealScreen /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
               <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
               <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
