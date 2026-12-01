@@ -51,3 +51,9 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Cartão de rastreabilidade agora é montado com o identificador/código retornado pelo banco e os dados da seleção local.
 - A ação "Confirmar consumo" foi desabilitada com aviso explícito porque public.erp_confirmar_consumo_op não existe no Supabase conectado. Nenhuma baixa fictícia ou chamada a RPC inexistente é apresentada como concluída.
 - Hash do arquivo atualizado no manifesto oficial. A confirmação de consumo continua pendente até migration validada e aplicada.
+
+## Recebimento NF-e — proteção contra RPC ausente (2026-12-01)
+
+- A tela XML não chama mais public.erp_confirmar_recebimento_nfe quando o banco conectado não possui essa função e as tabelas erp_recebimento_*.
+- O botão de confirmação fica desabilitado e a tela orienta o usuário ao recebimento real de lotes com certificado, que utiliza fn_receber_lote_almoxarifado.
+- A importação XML continua como pré-conferência local; persistência fiscal completa permanece pendente de migration transacional validada.
