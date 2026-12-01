@@ -74,6 +74,14 @@ begin
     values
       (v_empresa,p_maquina_id,p_ordem_producao_id,v_os,btrim(p_motivo),v_inicio,'ABERTA');
   end if;
+  if p_tipo='CORRETIVA' and (p_prioridade='CRITICA' or coalesce(p_maquina_parada,false)) then
+    insert into public.erp_notificacoes_setor
+      (empresa_id,setor_origem,setor_destino,titulo,mensagem,referencia_tipo,referencia_id,rota_destino,lida,expira_em)
+    values
+      (v_empresa,'MANUTENCAO','CHAO_FABRICA',
+       case when p_prioridade='CRITICA' then 'OS corretiva crítica' else 'Máquina parada para manutenção' end,
+       btrim(p_motivo), 'MANUTENCAO_OS', v_os, '/pageprincipal/manutencao/corretiva', false, v_inicio+interval '30 days');
+  end if;
   return jsonb_build_object('ordem_servico_id',v_os,'numero_os',v_num,'maquina_parada',coalesce(p_maquina_parada,false));
 end;
 $$;
@@ -115,6 +123,11 @@ begin
     (id,empresa_id,ativo_id,tipo,descricao,prioridade,status,data_prevista,numero_os,plano_manutencao_id)
   values
     (v_os,v_empresa,v_plano.ativo_id,'PREVENTIVA',v_plano.descricao,'MEDIA','ABERTA',coalesce(v_plano.proxima_revisao,v_hoje),v_num,v_plano.id);
+  insert into public.erp_notificacoes_setor
+    (empresa_id,setor_origem,setor_destino,titulo,mensagem,referencia_tipo,referencia_id,rota_destino,lida,expira_em)
+  values
+    (v_empresa,'MANUTENCAO','MANUTENCAO','OS preventiva gerada',v_plano.descricao,
+     'MANUTENCAO_OS',v_os,'/pageprincipal/manutencao/preventiva',false,clock_timestamp()+interval '30 days');
   if v_plano.frequencia_dias is not null and v_plano.frequencia_dias > 0 then
     update public.erp_manutencao_planos
        set proxima_revisao=v_hoje+v_plano.frequencia_dias, updated_at=clock_timestamp()
