@@ -493,9 +493,9 @@
     },
     {
       "path": "src/pages/ComprasRFQ.tsx",
-      "sha": "cd1c7dca1ad2ce5a7b81bdfa81e6f08b32d65c99",
+      "sha": "e0093f3577b20095a36818e145158fea5e501632",
       "autor": "FernandoSch",
-      "revisao": "REV-RFQ-MAPA-20261201-01 — cabeçalho duplicado removido, ações movidas ao título padrão, cartões de comparação global e aviso explícito das limitações de preço por item/IQF do schema.",
+      "revisao": "REV-RFQ-MAPA-20261201-02 — cabeçalho local removido, título/ações padronizados no shell, comparação global real e controles rounded-lg sem CSS inline.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "REVISÃO VISUAL AUTORIZADA; comparação por item, IQF e geração dividida de pedidos permanecem pendentes de schema/RPC e validação funcional."
     },
