@@ -31,9 +31,9 @@ const flagColumns: { key: FlagKey; label: string }[] = [
   { key: 'excluir', label: 'Excluir' },
 ]
 
-const input = 'h-8 w-full rounded-md border border-slate-300 bg-white px-2 text-[11px] text-slate-800'
+const input = 'h-8 w-full rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-800'
 const label = 'mb-1 block text-[9px] font-bold uppercase tracking-wide text-slate-500'
-const button = 'inline-flex h-8 items-center justify-center gap-1 rounded-md px-3 text-[11px] font-bold transition-colors'
+const button = 'inline-flex h-8 items-center justify-center gap-1 rounded-lg px-3 text-xs font-bold transition-colors'
 const primaryButton = `${button} bg-[#123B50] text-white hover:bg-[#0d2f40]`
 const lightButton = `${button} border border-slate-300 bg-white text-slate-700 hover:border-[#2D8DB8] hover:text-[#123B50]`
 const cellFlag = 'border border-slate-200 text-[11px]'
@@ -574,7 +574,7 @@ export default function AccessControlSettings() {
                         <td className="px-2 text-center"><span className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${user.ativo ? 'bg-[#e5f3ee] text-[#256c52]' : 'bg-slate-100 text-slate-500'}`}>{user.ativo ? 'ATIVO' : 'BLOQUEADO'}</span></td>
                         <td className="px-2">
                           <div className="flex flex-wrap justify-center gap-1">
-                            <button type="button" className={lightButton} disabled={busyUser === user.id} onClick={() => beginEditUser(user)}><Pencil size={11}/>Editar</button>
+                            <button type="button" className={lightButton + " erp-edit-button"} disabled={busyUser === user.id} onClick={() => beginEditUser(user)}><Pencil size={11}/>Editar</button>
                             <button type="button" className={lightButton} disabled={busyUser === user.id} onClick={() => void runUserAction(user, 'set_active', { ativo: !user.ativo })}><ShieldCheck size={11}/>{user.ativo ? 'Bloquear' : 'Ativar'}</button>
                             <button type="button" className={lightButton} disabled={busyUser === user.id} onClick={() => void runUserAction(user, 'reset_password')}><KeyRound size={11}/>Nova senha</button>
                             <button type="button" className={`${button} border border-[#D65B61] bg-white text-[#a33b42] hover:bg-[#fdf1f2]`} disabled={busyUser === user.id} onClick={() => { if (window.confirm(`Arquivar o acesso de ${user.nome || user.email}? O histórico será preservado e o login será bloqueado.`)) void runUserAction(user, 'delete_user') }}><Trash2 size={11}/>Excluir</button>
