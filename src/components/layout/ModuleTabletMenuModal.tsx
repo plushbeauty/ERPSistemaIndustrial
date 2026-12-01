@@ -171,6 +171,7 @@ export default function ModuleTabletMenuModal({
               >
                 <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
                 <strong>{label}</strong>
+                {route === '/pageprincipal/qualidade/mtr-coleta-borracha' && <span aria-label="Tela nova" style={{ alignSelf: 'flex-start', borderRadius: '3px', background: '#E6A34A', color: '#422006', padding: '2px 6px', fontSize: '9px', lineHeight: '13px', fontWeight: 900, letterSpacing: '.05em' }}>NOVO</span>}
                 <span>{route ? description : 'Rota ainda não integrada'}</span>
               </button>
             ))}
