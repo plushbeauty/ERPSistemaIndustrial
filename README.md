@@ -301,3 +301,19 @@ A capa principal deverá exibir somente módulos e telas que tenham rota real, c
 - Criar/validar, por migration aditiva e RLS, a relação auditoria-item/RPNC e as estruturas de proposta por item/IQF antes de habilitar essas funções.
 - Auditar visual e funcionalmente as demais rotas, abas, modais, estados vazios, permissões e impressão. Este catálogo não declara todas as telas do ERP padronizadas.
 
+
+
+## Novos módulos solicitados para implementação — 2026-12-01
+
+Os itens abaixo foram especificados pelo proprietário e ficam registrados para desenvolvimento. **Não são declarados como concluídos nem devem aparecer na capa como disponíveis** até que tenham rota, menu, persistência real multiempresa, permissões, testes e implantação READY.
+
+| Módulo solicitado | Tela/arquivo previsto | Integrações necessárias | Situação |
+|---|---|---|---|
+| Estoque / Almoxarifado — Modelos de Etiquetas de Caixas | `EtiquetasCaixaEstoqueScreen.tsx` | Produtos/SKU, lote, OP, recebimento, endereço, status da Qualidade, Code128/QR, ZPL e PDF A4 | Especificação recebida; schema e implementação pendentes |
+| Qualidade — RPNC com recorrência histórica e pastas de ações | `RPNCControleRecorrenciaScreen.tsx` | RPNC, produto/SKU, defeito padronizado, causa raiz, ações, anexos e histórico por ano; consulta tenant-scoped | Especificação recebida; schema e implementação pendentes |
+| Engenharia — Controle de Desenhos Técnicos e Revisões | `ControleDesenhosScreen.tsx` | Documentos/Storage, revisões, produto, molde e tabela 1:N de códigos derivados; publicação e obsolescência | Nova especificação recebida; implementação anterior permanece removida até reimplementação aditiva |
+| Financeiro — Contas a Pagar/Receber com scanner e pareamento móvel | `ContasPagarReceberScannerScreen.tsx` | Títulos, leitura de boleto/código de barras, sessão efêmera, autenticação e canal Realtime seguro | Especificação recebida; schema, segurança e implementação pendentes |
+
+### Regra de conclusão e capa principal
+
+Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado como disponível na capa depois de concluir: (1) confirmação de tabelas/RPCs reais e RLS por `empresa_id`; (2) implementação da tela e rota canônica; (3) inclusão no menu do módulo; (4) Ajuda contextual; (5) testes de fluxo e responsividade; (6) lock/manifesto quando a tela for protegida; (7) CI e Vercel Preview `READY`. Antes disso, o status correto é **Planejado / Em desenvolvimento**.
