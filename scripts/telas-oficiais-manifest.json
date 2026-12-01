@@ -31,7 +31,7 @@
       "path": "src/features/banking/BankReconciliation.tsx",
       "sha": "bf3f938a1b592d674e6d454674d059552730a8ea",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria. REV-CONTROLADORIA-RAZAO-GERAL-GL-20261110-01 — filtros, grade de 48px, consolidação e botão Voltar redesenhados; consultas tenant-scoped e RPC de saldo integral preservadas.",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 + REV-SCANNER-MOBILE-QR-20261201 — pareamento de scanner mobile para leitura de boleto; validação de build pendente. REV-CONTROLADORIA-RAZAO-GERAL-GL-20261110-01 — filtros, grade de 48px, consolidação e botão Voltar redesenhados; consultas tenant-scoped e RPC de saldo integral preservadas.",
       "aprovadaEm": "2026-11-10",
       "statusAprovacao": "ALTERAÇÃO VISUAL E FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; grade limitada a 1.000 lançamentos e saldo integral calculado no banco."
     },
@@ -169,7 +169,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
       "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-SCANNER-MOBILE-QR-20261201 — geração de sessão QR para seleção de produto por código lido no celular; validação de build pendente"
     },
     {
       "path": "src/features/inventario/BalancoEstoque.tsx",
@@ -429,9 +429,9 @@
     },
     {
       "path": "src/pages/ChaoDeFabricaApontamento.tsx",
-      "sha": "e9bcdd10648845198817b3a08d533886ea8494ae",
+      "sha": "1fff8822057d198316dba714fe6ad6ecc433cc3f",
       "autor": "FernandoSch",
-      "revisao": "REV-CHAO-DE-FABRICA-OPERADOR-SESSION-20261125 — agenda e paradas restritas à sessão do operador; autoria de abertura/encerramento rastreada",
+      "revisao": "REV-CHAO-DE-FABRICA-OPERADOR-SESSION-20261125 + REV-SCANNER-MOBILE-QR-20261201 — agenda e paradas restritas à sessão do operador; pareamento QR para leitura de crachá via sessão temporária",
       "aprovadaEm": "2026-11-08",
       "statusAprovacao": "Apontamento de produção gera lote rastreável e informa código ao operador."
     },
@@ -749,7 +749,7 @@
     },
     {
       "path": "src/pages/EstoqueEtiquetas.tsx",
-      "sha": "3df6cc9bb9cb9fe6d4aaea7871385b3bee4e663e",
+      "sha": "c0845259c4d5af86ebafeafc8dcd4d1d2f6e9bfb",
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
       "aprovadaEm": "2026-11-02",
@@ -861,7 +861,7 @@
     },
     {
       "path": "src/pages/FinanceiroTitulos.tsx",
-      "sha": "f709a9114f6ecf7439d7b78cac35c7983137221b",
+      "sha": "ebc5a51dd0c3901155e64e40d85c7b29495ac96b",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
@@ -1053,9 +1053,9 @@
     },
     {
       "path": "src/pages/NovoPedido.tsx",
-      "sha": "be42c4141077791195de449b13fa4bd4f6b537be",
+      "sha": "d85eeb6d87b62ec6c41bc1df28bed8b69e2616aa",
       "autor": "FernandoSch",
-      "revisao": "REV-NOVO-PEDIDO-ALINHAMENTO-20261124-01 — controles 32px, tipografia 11/12px, campos Edit alinhados, anexo com rollback e relatório A4 paisagem",
+      "revisao": "REV-NOVO-PEDIDO-ALINHAMENTO-20261124-01 + REV-CODIGO-CLIENTE-MRP-MOBILE-20261201 — busca por código da Aba 2 de desenhos, MRP atômico e leitura mobile por QR; validação de build pendente",
       "aprovadaEm": "2026-11-24",
       "statusAprovacao": "Revisão visual e impressão solicitadas pelo proprietário; validação de build e homologação pendentes."
     },
