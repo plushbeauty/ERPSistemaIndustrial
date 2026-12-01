@@ -296,7 +296,7 @@ A capa principal deverá exibir somente módulos e telas que tenham rota real, c
 
 ### Pendências de homologação deste ciclo
 
-- Executar CI completo no commit mais recente e confirmar Vercel Preview `READY`.
+- Implantar o HEAD no Vercel Preview e confirmar `READY` assim que a cota diária for liberada.
 - Validar a tela de Indicadores da Qualidade no navegador e conferir as consultas com usuário autenticado.
 - Criar/validar, por migration aditiva e RLS, a relação auditoria-item/RPNC e as estruturas de proposta por item/IQF antes de habilitar essas funções.
 - Auditar visual e funcionalmente as demais rotas, abas, modais, estados vazios, permissões e impressão. Este catálogo não declara todas as telas do ERP padronizadas.
@@ -324,6 +324,6 @@ Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado 
 - Gates adicionais: `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security`: PASS.
 - A auditoria brutal analisou 195 páginas, sem falhas bloqueantes, mas registrou 10 avisos de padronização/markers que continuam no backlog. Lint também passou com warnings de variáveis/imports não utilizados.
 - O snapshot de UI detectou 254 arquivos-fonte, 340 declarações de rota, 3 arquivos usando tokens compartilhados, 98 com estilos locais e 216 com controles sem altura estática detectada. Portanto, o sistema ainda não está visualmente padronizado em todas as telas.
-- O Preview Vercel READY disponível corresponde ao commit anterior `38b6334`; a implantação do HEAD atual está bloqueada pela quota diária do Vercel (100 deployments/dia, janela de 24h). Não apresentar o HEAD como implantado.
-- O CI GitHub anterior falhou no commit `88484c8` por escapes de template literal no painel KPI. A correção foi feita e a suíte completa equivalente passou no sandbox; ainda é necessário obter uma nova execução GitHub Actions P0 e um Preview Vercel do HEAD.
+- O Preview Vercel READY disponível corresponde ao commit anterior `38b6334`; o status do HEAD é `Deployment rate limited — retry in 24 hours` (quota diária de 100 deployments). Não apresentar o HEAD como implantado.
+- GitHub Actions `P0 — Full Release Gate` passou no HEAD `ebec300` (run `46724793826`, 34 etapas concluídas). O status Vercel separado permanece em falha por rate limit diário, não por erro de build.
 
