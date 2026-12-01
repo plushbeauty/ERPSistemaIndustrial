@@ -108,3 +108,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Contrato do selo laranja expandido e validado para 17 rotas novas/revisadas, com MTR, Auditorias e Indicadores destacados no tablet SGQ.
 - Isso é uma validação técnica de build/gates, não homologação visual. Ainda faltam execução GitHub Actions P0 no HEAD, deploy Vercel do HEAD e inspeção real em navegador.
 
+## GitHub Actions P0 — aprovação técnica confirmada (2026-12-01)
+
+- Run `46724793826`, job `142919787854`, commit `ebec3000af4cc06036778b6ace0b0b20c288d464`: **34/34 etapas concluídas com success**.
+- Passaram: TypeScript, ESLint, auditorias global/brutal/interações, lazy imports, build de produção, output gate, rotas, regressão do tablet SGQ, shell global, contrato de logo, lock imutável das telas aprovadas e política de segurança sem bypass.
+- Resultado estrutural: 195 páginas auditadas, 0 falhas bloqueantes e 10 avisos; lint com 84 warnings e 0 errors.
+- Status Vercel é independente: o commit HEAD continua sem novo Preview por quota diária (100 deployments/dia; retry em 24h). O deployment READY existente é anterior (`38b6334`).
+
