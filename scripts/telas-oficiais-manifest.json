@@ -21,11 +21,11 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "9701a7c3d8cef1c051b2363df8ffe330842bf421",
+      "sha": "a7b6dd34815198f6f7a6d7c54f96037e8a863479",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-CATALOGO-DIFF-20261201-01 — atalho do Comparador Diff adicionado ao catálogo oficial; entradas existentes preservadas",
+      "revisao": "REV-SGQ-DIFF-MATRIZ-20261201-01 — Comparador Diff e Matriz de Treinamento/Ciência adicionados ao tablet; cards novos identificados com selo NOVO.",
       "aprovadaEm": "2026-12-01",
-      "statusAprovacao": "ALTERAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-01; atalhos anteriores preservados"
+      "statusAprovacao": "ALTERAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-01; catálogo e atalhos existentes preservados."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
