@@ -118,6 +118,7 @@ const menus: MenuItem[] = [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
     { label: 'Novo pedido', route: '/pageprincipal/vendas/novo-pedido' },
+    { label: 'Orçamentos & Pedidos de Venda', route: '/pageprincipal/vendas/carteira' },
     { label: 'PDV / venda rápida', route: '/pageprincipal/vendas/pdv' },
     { label: 'Catálogo digital', route: '/pageprincipal/vendas/catalogo-digital' },
     { label: 'Gestão do catálogo', route: '/pageprincipal/vendas/catalogo-digital/gestao' },
@@ -176,7 +177,8 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
-  '/pageprincipal/fiscal/bloco-k-custo-real',
+  '/pageprincipal/vendas/carteira',
+
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
