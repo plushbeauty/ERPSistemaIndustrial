@@ -78,7 +78,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Central de Metrologia', description: 'Visão de conjunto da metrologia da planta.', route: '/pageprincipal/qualidade/metrologia', icon: SearchCheck },
   { label: 'Análise de refugos e perdas', description: 'Refugos, causas e perdas de qualidade.', route: '/pageprincipal/qualidade/refugos', icon: TrendingDown },
   { label: 'MTR & Coleta de Borracha Rejeitada', description: 'AMB-COLETA, licenças ambientais, manifesto MTR e retorno do CDF conforme IT-AC-001 item 5.7.', route: '/pageprincipal/qualidade/mtr-coleta-borracha', icon: FileText },
-  { label: 'Gráficos de refugo', description: 'Série histórica de refugo por peça, processo e turno.', route: '/pageprincipal/qualidade/graficos-refugo', icon: BarChart3 },
+  { label: 'Indicadores da Qualidade', description: 'FTT, refugo, RPNCs, retrabalho, Pareto, desempenho por máquina/molde e custo registrado da não qualidade.', route: '/pageprincipal/qualidade/graficos-refugo', icon: BarChart3 },
   { label: 'Relatórios do SGQ', description: 'Relatórios e indicadores do sistema da qualidade.', route: '/pageprincipal/qualidade/relatorios-documentos', icon: FileText },
   { label: 'Qualidade Industrial', description: 'Visão operacional da qualidade na planta industrial.', route: '/pageprincipal/qualidade/industrial', icon: Activity },
 ]
