@@ -338,6 +338,6 @@ Implementações versionadas na branch `feat/moagem-reaproveitamento-it-ac-001-2
 - Entrada comercial: pesquisa SKU e código de cliente por `erp_desenhos_codigos.codigo_complemento`; finalização integrada à explosão MRP e notificações setoriais.
 - Scanner mobile: `/scanner-mobile/:sessao_id`; sessão de 10 minutos, token hash, leitura única, RLS e Supabase Realtime.
 - Pareamento QR adicionado às rotinas de Contas a Pagar/Receber, etiquetas de estoque, Chão de Fábrica e Novo Pedido.
-- Bloco K/Custo Real: tela `/pageprincipal/fiscal/bloco-k-custo-real` com consultas reais de estoque, OP, BOM, custos, apontamentos, consumos e refugos.
+- Bloco K/Custo Real: tela `/pageprincipal/fiscal/bloco-k-custo-real` com consultas reais de OP, BOM, custos, apontamentos, consumos e refugos; K230/K235 em prévia técnica. K200 histórico não é exportado porque o schema atual não tem snapshot por competência.
 
-**Limites ainda abertos:** K250/K255 sem origem confirmada de industrialização de terceiros; TXT é prévia técnica, não homologação PVA. Testes TypeScript/build, teste de câmera física e homologação Vercel continuam pendentes. Não declarar release READY antes desses gates.
+**Limites ainda abertos:** K200 sem snapshot histórico; K250/K255 sem origem confirmada de industrialização de terceiros; crédito de moagem sem lançamento de custo vinculado à OP. TXT é prévia técnica, não homologação PVA. A separação física permanece por OP/lote e a expedição/romaneio só ocorre após NF-e autorizada. Testes TypeScript/build, teste de câmera física e homologação Vercel continuam pendentes. Não declarar release READY antes desses gates.
