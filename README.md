@@ -274,3 +274,30 @@ Um commit criado ou um build iniciado não significa que o deploy terminou com s
 Este projeto está em evolução. A documentação apresenta a finalidade do ERP e os processos contemplados, mas não certifica que todos os módulos estejam finalizados, que todas as rotas funcionem, que as políticas de segurança estejam corretas ou que integrações fiscais estejam homologadas.
 
 Antes de considerar o sistema pronto para uso real, é necessário verificar o estado atual do código, os resultados de CI/CD, o esquema e as políticas do Supabase, as permissões por perfil, as rotas publicadas e os fluxos de ponta a ponta de cada módulo.
+
+## Registro de módulos e telas adicionados — 2026-12-01
+
+Este catálogo registra as telas incluídas ou revisadas neste ciclo para que sejam apresentadas na capa principal do ERP após a auditoria e homologação. O selo laranja **NOVO / ATUALIZADO** identifica somente telas criadas ou revisadas neste ciclo; não significa, isoladamente, que o fluxo esteja homologado.
+
+| Módulo | Tela / rota canônica | Arquivo principal | Situação registrada |
+|---|---|---|---|
+| Qualidade / SGQ | Auditorias da Qualidade — `/pageprincipal/qualidade/auditorias` | `src/pages/QualityAuditsList.tsx` | Integrada às tabelas reais de auditoria, RPNC, IT e ações 5W2H. Vínculo direto entre item auditado e RPNC ainda depende de relação no schema. |
+| Qualidade / SGQ | Indicadores da Qualidade — `/pageprincipal/qualidade/graficos-refugo` | `src/pages/QualidadeGraficosRefugo.tsx` | Revisada para consultar apontamentos, defeitos, RPNCs, moldes, máquinas e indicadores reais. Sem kg ou classificação de destinação quando o banco não fornece esses dados. |
+| Produção / Qualidade | Controle de Moagem e Reaproveitamento — `/pageprincipal/qualidade/moagem-reaproveitamento` | `src/pages/ControleMoagemReaproveitamento.tsx` | Interface e consulta inicial registradas; efetivação, genealogia e ledger dependem de contrato transacional/RPC. |
+| Qualidade / Meio Ambiente | MTR e Coleta de Borracha — `/pageprincipal/qualidade/mtr-coleta-borracha` | `src/pages/ManifestoAmbientalMTR.tsx` | Interface registrada; emissão, coleta e CDF aguardam tabelas e RPCs ambientais no banco. |
+| Estoque / WMS | Mapa visual de prateleiras — `/pageprincipal/estoque/mapa-enderecos` | `src/pages/EstoqueMapaEnderecos.tsx` | Consulta tenant-scoped; operações WMS adicionais ainda pendentes. |
+| Estoque | Movimentação e Inventário — `/pageprincipal/estoque/movimentacao-inventario` | `src/pages/EstoqueMovimentacaoInventario.tsx` | Integração às RPCs de inventário existentes; transferência permanece pendente de RPC dedicada. |
+| Chão de Fábrica / PCP | Consumo de Matéria-Prima na Máquina — `/pageprincipal/chao-de-fabrica/consumo-materia-prima` | `src/pages/PCPConsumoMateriaPrima.tsx` | Integrada à RPC de consumo por lote; validar permissões e fluxo ponta a ponta. |
+| Compras / Suprimentos | Mapa de Cotação — `/pageprincipal/compras/rfq` | `src/pages/ComprasRFQ.tsx` | RFQ existente registra proposta global. Comparação por item, seleção dividida e IQF aguardam tabelas/contratos próprios; não apresentar IQF fictício. |
+
+### Critério para a capa principal
+
+A capa principal deverá exibir somente módulos e telas que tenham rota real, componente carregável, acesso no menu, contrato de dados confirmado e validação funcional concluída. Telas em estado parcial devem aparecer como **Em homologação**, não como módulos concluídos. O inventário será atualizado após cada ciclo de auditoria e antes da liberação final.
+
+### Pendências de homologação deste ciclo
+
+- Executar CI completo no commit mais recente e confirmar Vercel Preview `READY`.
+- Validar a tela de Indicadores da Qualidade no navegador e conferir as consultas com usuário autenticado.
+- Criar/validar, por migration aditiva e RLS, a relação auditoria-item/RPNC e as estruturas de proposta por item/IQF antes de habilitar essas funções.
+- Auditar visual e funcionalmente as demais rotas, abas, modais, estados vazios, permissões e impressão. Este catálogo não declara todas as telas do ERP padronizadas.
+
