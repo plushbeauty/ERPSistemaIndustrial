@@ -13,7 +13,7 @@ const requiredPageMarkers = [
   'lowestNetCost',
   'quickestLeadTime',
   "supabase.rpc('erp_current_empresa_id')",
-  "supabase.rpc('erp_compras_criar_rfq_atomica')",
+  "supabase.rpc('erp_compras_criar_rfq_atomica',",
   ".from('erp_rfq_respostas')",
   'Limite atual do banco',
   'IQF não cadastrado no schema atual',
