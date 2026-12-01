@@ -157,6 +157,7 @@ const VendasPedidoStatus = lazyPage(() => import('./pages/VendasPedidoStatus'), 
 const VendasCatalogoDigitalGestao = lazyPage(() => import('./pages/VendasCatalogoDigitalGestao'), 'VendasCatalogoDigitalGestao')
 const VendasClientesPage = lazyPage(() => import('./pages/VendasClientes'), 'VendasClientesPage')
 const FornecedoresIndustrial = lazyPage(() => import('./pages/FornecedoresIndustrial'), 'FornecedoresIndustrial')
+const FornecedoresIQF = lazyPage(() => import('./pages/FornecedoresIQF'), 'FornecedoresIQF')
 const VendasCatalogoDigital = lazyPage(() => import('./pages/VendasCatalogoDigital'), 'VendasCatalogoDigital')
 const VendasDashboardGraficos = lazyPage(() => import('./pages/VendasDashboardGraficos'), 'VendasDashboardGraficos')
 const VendasMetas = lazyPage(() => import('./pages/VendasMetas'), 'VendasMetas')
@@ -309,6 +310,7 @@ export default function AppEntryV2() {
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
               <Route path="compras/requisicoes" element={<ComprasRequisicoes />} />
+              <Route path="compras/fornecedores-iqf" element={<FornecedoresIQF />} />
               <Route path="rh" element={<RHIndustrial />} />
               <Route path="rh/gestao-pessoas" element={<RHIndustrial />} />
               <Route path="rh/funcionarios" element={<RHIndustrial />} />
