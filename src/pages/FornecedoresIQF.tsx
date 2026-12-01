@@ -102,18 +102,20 @@ export default function FornecedoresIQF() {
 
   useEffect(() => { void load() }, [load])
 
-  const configFor = (supplier: Supplier): Config => {
+  const configFor = useCallback((supplier: Supplier): Config => {
     const category = supplier.categoria?.trim() || 'GERAL'
     return configs.find(c=>c.categoria===category) ?? configs.find(c=>c.categoria==='GERAL') ?? {
       empresa_id: empresaId, categoria: category, ...defaultConfig
     }
-  }
+  }, [configs, empresaId])
 
   const metricsBySupplier = useMemo(() => {
     const map = new Map<string, Metrics>()
-    const ordersById = new Map(orders.map(o=>[o.id,o]))
     for (const supplier of suppliers) {
-      const supplierOrders = orders.filter(o=>o.fornecedor_id===supplier.id)
+      const supplierOrders = orders.filter(o=>o.fornecedor_id===supplier.id && (
+        (!!o.data_prevista && o.data_prevista>=periodStart && o.data_prevista<=periodEnd) ||
+        (!!o.recebido_em && o.recebido_em.slice(0,10)>=periodStart && o.recebido_em.slice(0,10)<=periodEnd)
+      ))
       const orderIds = new Set(supplierOrders.map(o=>o.id))
       const supplierInspections = inspections.filter(i=>i.ordem_compra_id && orderIds.has(i.ordem_compra_id))
       const knownInspections = supplierInspections.filter(i=>isApproved(i.resultado)||isRejected(i.resultado))
@@ -141,9 +143,8 @@ export default function FornecedoresIQF() {
       ) / 100
       map.set(supplier.id,{quality,delivery,docs,total,inspections:knownInspections.length,ordersDue:eligibleOrders.length,openScars:scars.filter(s=>s.fornecedor_id===supplier.id && s.status!=='ENCERRADA' && s.status!=='CANCELADA').length})
     }
-    void ordersById
     return map
-  }, [suppliers,orders,inspections,documents,configs,scars,empresaId])
+  }, [suppliers,orders,inspections,documents,scars,configFor,periodStart,periodEnd])
 
   const filtered = useMemo(()=>suppliers.filter(s=>{
     const text = [s.razao_social,s.nome_fantasia,s.documento,s.codigo].join(' ').toLowerCase()
@@ -158,7 +159,8 @@ export default function FornecedoresIQF() {
   const avgIqf = iqfValues.length ? iqfValues.reduce((a,b)=>a+b,0)/iqfValues.length : null
   const expiredDocs = documents.filter(d=>d.validade_ate && d.validade_ate<today && d.status!=='CANCELADO').length + suppliers.filter(s=>s.iso_9001_certificado && s.iso_certificado_validade && s.iso_certificado_validade<today).length
   const quarantineOrders = new Set(inspections.filter(i=>normalize(i.resultado).includes('QUARENTENA')||isRejected(i.resultado)).map(i=>i.ordem_compra_id).filter(Boolean))
-  const quarantineCount = orders.filter(o=>o.id && quarantineOrders.has(o.id)).length
+  const periodOrders = orders.filter(o=>(!!o.data_prevista&&o.data_prevista>=periodStart&&o.data_prevista<=periodEnd)||(!!o.recebido_em&&o.recebido_em.slice(0,10)>=periodStart&&o.recebido_em.slice(0,10)<=periodEnd))
+  const quarantineCount = periodOrders.filter(o=>o.id&&quarantineOrders.has(o.id)).length
   const categories = Array.from(new Set(suppliers.map(s=>s.categoria).filter((v):v is string=>!!v))).sort()
 
   useEffect(()=>{ if(selected){setStatusDraft(selected.status_homologacao||'EM_ANALISE');setBlockDraft(selected.bloqueia_compra)} },[selectedId,selected?.status_homologacao,selected?.bloqueia_compra])
