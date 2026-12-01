@@ -141,6 +141,7 @@ export default function BlocoKCustoRealScreen(){
    setApurando(true);setValidationMessage('');setError('')
    try{
     const pendentes=ops.filter(op=>!custosApurados.some(row=>row.ordem_producao_id===op.id))
+    if(!ops.length){setValidationMessage('Nenhuma OP encerrada com produção apontada nesta competência.');return}
     if(!pendentes.length){setValidationMessage('Todas as OPs encerradas desta competência já possuem apuração real registrada.');return}
     let sucesso=0
     const falhas:string[]=[]
