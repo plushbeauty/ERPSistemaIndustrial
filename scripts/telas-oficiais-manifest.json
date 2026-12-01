@@ -493,11 +493,11 @@
     },
     {
       "path": "src/pages/ComprasRFQ.tsx",
-      "sha": "224eba4011d82b55c3a7e305dfb0f2732f38d823",
+      "sha": "ab2854257beb270d4d6c69bc5126baef30da49b4",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-COMPRAS-RFQ-CAMPOS-PERSISTIDOS-20261110-01 — proposta do fornecedor restrita a valor_total, prazo_dias, condicao_pagamento, validade e observacoes, sem campos de persistência inexistente.",
+      "revisao": "REV-RFQ-MAPA-20261201-01 — cabeçalho duplicado removido, ações movidas ao título padrão, cartões de comparação global e aviso explícito das limitações de preço por item/IQF do schema.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "ALTERAÇÃO TÉCNICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; implementação registrada e ainda sujeita a type-check, teste funcional e validação visual antes de aprovação final."
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA; comparação por item, IQF e geração dividida de pedidos permanecem pendentes de schema/RPC e validação funcional."
     },
     {
       "path": "src/pages/ComprasSolicitacaoManual.tsx",
