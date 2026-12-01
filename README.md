@@ -317,3 +317,13 @@ Os itens abaixo foram especificados pelo proprietário e ficam registrados para 
 ### Regra de conclusão e capa principal
 
 Cada item acima só poderá receber selo laranja **NOVO** no menu e ser listado como disponível na capa depois de concluir: (1) confirmação de tabelas/RPCs reais e RLS por `empresa_id`; (2) implementação da tela e rota canônica; (3) inclusão no menu do módulo; (4) Ajuda contextual; (5) testes de fluxo e responsividade; (6) lock/manifesto quando a tela for protegida; (7) CI e Vercel Preview `READY`. Antes disso, o status correto é **Planejado / Em desenvolvimento**.
+
+### Evidência de verificação técnica — 2026-12-01
+
+- `npm run verify:production`: PASS em sandbox isolado, com TypeScript, lint, auditorias, imports lazy, lock de telas oficiais, build de produção e verificação de rotas. Resultado: 340 rotas e 198 imports lazy; build com 3.460 módulos e 322 assets.
+- Gates adicionais: `verify:logo-assets`, `verify:compras-rfq-premium-lock`, `verify:nfe-contract` e `audit:security`: PASS.
+- A auditoria brutal analisou 195 páginas, sem falhas bloqueantes, mas registrou 10 avisos de padronização/markers que continuam no backlog. Lint também passou com warnings de variáveis/imports não utilizados.
+- O snapshot de UI detectou 254 arquivos-fonte, 340 declarações de rota, 3 arquivos usando tokens compartilhados, 98 com estilos locais e 216 com controles sem altura estática detectada. Portanto, o sistema ainda não está visualmente padronizado em todas as telas.
+- O Preview Vercel READY disponível corresponde ao commit anterior `38b6334`; a implantação do HEAD atual está bloqueada pela quota diária do Vercel (100 deployments/dia, janela de 24h). Não apresentar o HEAD como implantado.
+- O CI GitHub anterior falhou no commit `88484c8` por escapes de template literal no painel KPI. A correção foi feita e a suíte completa equivalente passou no sandbox; ainda é necessário obter uma nova execução GitHub Actions P0 e um Preview Vercel do HEAD.
+
