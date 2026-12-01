@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 230,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1818,6 +1818,30 @@
       "revisao": "REV-PCP-CONSUMO-MATERIA-PRIMA-20261201-01",
       "aprovadaEm": "2026-12-01",
       "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETARIO; consumo por lote usa RPC com genealogia, validação BOM, qualidade, reserva e endereço; perdas e retornos aguardam extensão contratual"
+    },
+    {
+      "path": "src/pages/BlocoKCustoRealScreen.tsx",
+      "sha": "86f7a435b28ab806c590a806fc4226b8e0b19bc4",
+      "autor": "FernandoSch",
+      "revisao": "REV-BLOCO-K-CUSTO-REAL-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA EXISTENTE AUTORIZADA PARA PERMANECER NO ROTEADOR; homologação visual e funcional pendente."
+    },
+    {
+      "path": "src/pages/MobileScannerQRScreen.tsx",
+      "sha": "7a696752d489349a6b3210bac395aa690d059c18",
+      "autor": "FernandoSch",
+      "revisao": "REV-MOBILE-SCANNER-QR-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA UTILITÁRIA AUTORIZADA; token temporário de uso único; validação real de câmera e sessão pendente."
+    },
+    {
+      "path": "src/pages/PedidosVendaScreen.tsx",
+      "sha": "94d888d952fa5289f18aa6dfc497067a1a658bff",
+      "autor": "FernandoSch",
+      "revisao": "REV-CARTEIRA-PEDIDOS-VENDA-20261201-01",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "TELA EXISTENTE AUTORIZADA PARA PERMANECER NO ROTEADOR; validação visual e funcional pendente."
     }
   ]
 }
