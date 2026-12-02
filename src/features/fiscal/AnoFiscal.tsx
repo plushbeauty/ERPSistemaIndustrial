@@ -1,18 +1,159 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-FISCAL-ANO-TENANT-SERVER-CLOCK-20261202-01
+ * @STATUS_APROVACAO: INTEGRACAO MULTIEMPRESA E FECHAMENTO AUDITAVEL AUTORIZADOS EM 2026-12-02.
  */
 import { ArrowLeft, Lock, Save } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import IndustrialPageShell, { Field, SectionCard, Table } from '../../components/industrial/IndustrialPageShell'
+import { closeFiscalYear, openFiscalYear, type FiscalYearRow } from '../../lib/fiscalYear'
 import { supabase } from '../../lib/supabaseClient'
-type Year={id:string;ano:number;status:'ABERTO'|'FECHADO';data_abertura:string;data_fechamento:string|null}
-const i='h-7 rounded-md border border-gray-200 bg-white px-2 text-[11px]';const l='mb-0.5 block text-[10px] font-bold uppercase text-gray-500';const b='inline-flex h-7 items-center justify-center gap-1 rounded-md px-2 text-[11px] font-bold'
-export default function AnoFiscal(){const n=useNavigate();const [ano,setAno]=useState(String(new Date().getFullYear()));const [rows,setRows]=useState<Year[]>([]);const [error,setError]=useState('');const [message,setMessage]=useState('')
- const load=async()=>{const r=await supabase.from('erp_anos_fiscais').select('id,ano,status,data_abertura,data_fechamento').order('ano',{ascending:false});if(r.error)setError(r.error.message);else setRows((r.data??[]) as Year[])}
- useEffect(()=>{void load()},[])
- const save=async()=>{setError('');setMessage('');const empresa=await supabase.rpc('erp_current_empresa_id');if(empresa.error||!empresa.data){setError('Empresa não identificada.');return}const r=await supabase.from('erp_anos_fiscais').upsert({empresa_id:empresa.data,ano:Number(ano),status:'ABERTO',data_abertura:new Date().toISOString().slice(0,10)},{onConflict:'empresa_id,ano'});if(r.error){setError(r.error.message);return}setMessage('Exercício fiscal aberto.');await load()}
- const close=async(row:Year)=>{if(row.status==='FECHADO')return;const r=await supabase.from('erp_anos_fiscais').update({status:'FECHADO',data_fechamento:new Date().toISOString().slice(0,10)}).eq('id',row.id);if(r.error)setError(r.error.message);else await load()}
- return <main className="min-h-full bg-slate-50 p-3 text-gray-800"><div className="mx-auto max-w-[1200px] space-y-2"><div className="flex items-center gap-2"><button type="button" onClick={()=>n(-1)} className={b+' border border-gray-200 bg-white text-gray-600'}><ArrowLeft size={12}/>Voltar</button><h1 className="text-[13px] font-bold">ANO FISCAL — EXERCÍCIOS DA EMPRESA</h1></div><section className="rounded-md border border-gray-200 bg-white p-2 shadow-sm"><div className="flex items-end gap-2"><div className="w-[90px]"><label className={l}>Ano</label><input className={i+' w-[90px]'} type="number" min="2000" max="2100" value={ano} onChange={e=>setAno(e.target.value)}/></div><button type="button" onClick={()=>void save()} className={b+' w-[95px] bg-blue-600 text-white'}><Save size={12}/>Abrir Ano</button></div></section><section className="scroll-fade-x max-h-[250px] overflow-auto rounded-md border border-gray-200 bg-white shadow-sm"><table className="w-full text-[10px]"><thead className="sticky top-0 bg-slate-700 text-white"><tr className="h-7"><th className="px-2 text-left font-normal">Ano</th><th className="px-2 text-left font-normal">Abertura</th><th className="px-2 text-left font-normal">Fechamento</th><th className="px-2 text-left font-normal">Status</th><th className="w-[100px] px-2 text-center font-normal">Ação</th></tr></thead><tbody>{rows.map(r=><tr key={r.id} className="h-[26px] border-b border-gray-100 even:bg-slate-50"><td className="px-2 font-bold">{r.ano}</td><td className="px-2">{r.data_abertura}</td><td className="px-2">{r.data_fechamento??'—'}</td><td className="px-2">{r.status}</td><td className="px-2 text-center">{r.status==='ABERTO'&&<button type="button" onClick={()=>void close(r)} className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-200 px-2 text-[10px] text-amber-700"><Lock size={11}/>Fechar</button>}</td></tr>)}</tbody></table></section>{message&&<div className="text-[10px] font-bold text-emerald-700">{message}</div>}{error&&<div className="text-[10px] text-red-700">{error}</div>}</div></main>}
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { relogioDoServidor } from '../../lib/serverClock'
+
+const formatDate = (value: string | null) => value
+  ? new Intl.DateTimeFormat('pt-BR').format(new Date(`${value.slice(0, 10)}T00:00:00`))
+  : '—'
+
+export default function AnoFiscal() {
+  const [empresaId, setEmpresaId] = useState('')
+  const [serverDate, setServerDate] = useState<Date | null>(null)
+  const [ano, setAno] = useState('')
+  const [rows, setRows] = useState<FiscalYearRow[]>([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [closingId, setClosingId] = useState('')
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  const loadYears = async (tenant: string) => {
+    const data = await fetchAllPages<FiscalYearRow>((from, to) => supabase
+      .from('erp_anos_fiscais')
+      .select('id,ano,status,data_abertura,data_fechamento', { count: 'exact' })
+      .eq('empresa_id', tenant)
+      .order('ano', { ascending: false })
+      .range(from, to))
+    setRows(data)
+  }
+
+  const initialize = async () => {
+    setLoading(true)
+    setError('')
+    setMessage('')
+    try {
+      const [tenant, clock] = await Promise.all([
+        supabase.rpc('erp_current_empresa_id'),
+        relogioDoServidor(),
+      ])
+      if (tenant.error) throw tenant.error
+      if (!tenant.data) throw new Error('Empresa da sessão não identificada.')
+      if (!clock.agora) throw new Error(clock.aviso || 'Relógio do servidor indisponível.')
+      const activeTenant = String(tenant.data)
+      setEmpresaId(activeTenant)
+      setServerDate(clock.agora)
+      setAno(String(clock.agora.getFullYear()))
+      await loadYears(activeTenant)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível carregar os exercícios fiscais.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => { void initialize() }, [])
+
+  const save = async () => {
+    if (!empresaId || !serverDate) {
+      setError('Empresa ou relógio do servidor não identificado.')
+      return
+    }
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      await openFiscalYear(supabase, empresaId, Number(ano), serverDate)
+      setMessage('Exercício fiscal aberto para a empresa ativa.')
+      await loadYears(empresaId)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível abrir o exercício fiscal.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const close = async (row: FiscalYearRow) => {
+    if (!empresaId || !serverDate || row.status !== 'ABERTO') return
+    setClosingId(row.id)
+    setError('')
+    setMessage('')
+    try {
+      const closed = await closeFiscalYear(supabase, empresaId, row.id, serverDate)
+      if (!closed) throw new Error('O exercício não estava aberto ou não pertence à empresa ativa.')
+      setMessage(`Exercício ${row.ano} fechado. A reabertura não é permitida por esta tela.`)
+      await loadYears(empresaId)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível fechar o exercício fiscal.')
+    } finally {
+      setClosingId('')
+    }
+  }
+
+  const connection = loading
+    ? { status: 'consultando' as const, message: 'Consultando exercícios fiscais no servidor.' }
+    : error
+      ? { status: 'erro' as const, message: 'Falha na consulta dos exercícios fiscais.' }
+      : { status: 'ok' as const, message: 'Exercícios fiscais consultados no servidor.' }
+
+  return (
+    <IndustrialPageShell
+      module="Fiscal"
+      title="Ano Fiscal"
+      connection={connection}
+      actions={[
+        { label: 'Voltar', icon: <ArrowLeft size={12} />, onClick: () => window.history.back() },
+        { label: saving ? 'Abrindo…' : 'Abrir Ano', type: 'primary', icon: <Save size={12} />, disabled: loading || saving || !empresaId || !serverDate, onClick: () => void save() },
+      ]}
+    >
+      {error && <div className="ips-alert" role="alert">{error}</div>}
+      {message && <div className="ips-notice" role="status">{message}</div>}
+      <SectionCard title="Abrir exercício fiscal">
+        <div className="ips-grid-3">
+          <Field label="Ano">
+            <input type="number" min="2000" max="2100" value={ano} onChange={(event) => setAno(event.target.value)} disabled={loading || saving} />
+          </Field>
+          <Field label="Empresa / Tenant">
+            <input value={empresaId ? 'Empresa da sessão' : 'Não identificada'} readOnly />
+          </Field>
+          <Field label="Data de referência · servidor">
+            <input value={serverDate ? serverDate.toISOString().slice(0, 10) : 'Indisponível'} readOnly />
+          </Field>
+        </div>
+        <p className="ips-hint">Um exercício já existente não é reaberto por esta rotina. O fechamento é gravado com data do servidor e empresa ativa.</p>
+      </SectionCard>
+      <SectionCard title="Exercícios da empresa">
+        {loading ? <div className="ips-empty">Carregando exercícios fiscais…</div> : (
+          <Table>
+            <thead><tr><th>Ano</th><th>Abertura</th><th>Fechamento</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody>
+              {rows.length === 0 && <tr><td colSpan={5} className="ips-empty">Nenhum exercício fiscal cadastrado.</td></tr>}
+              {rows.map((row) => (
+                <tr key={row.id}>
+                  <td><strong>{row.ano}</strong></td>
+                  <td>{formatDate(row.data_abertura)}</td>
+                  <td>{formatDate(row.data_fechamento)}</td>
+                  <td><span className={`ips-tag ${row.status === 'ABERTO' ? 'ips-tag-entrada' : 'ips-tag-pendente'}`}>{row.status}</span></td>
+                  <td>{row.status === 'ABERTO' && (
+                    <button type="button" className="ips-action ips-action-danger ips-action-mini" disabled={closingId === row.id} onClick={() => void close(row)}>
+                      <Lock size={11} />{closingId === row.id ? 'Fechando…' : 'Fechar'}
+                    </button>
+                  )}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </SectionCard>
+    </IndustrialPageShell>
+  )
+}
