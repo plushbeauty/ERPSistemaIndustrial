@@ -30,6 +30,8 @@ $function$;
 DROP TRIGGER IF EXISTS trg_erp_producao_paradas_server_clock
   ON public.erp_producao_paradas;
 
+REVOKE ALL ON FUNCTION public.erp_producao_paradas_server_clock() FROM PUBLIC, anon, authenticated;
+
 CREATE TRIGGER trg_erp_producao_paradas_server_clock
   BEFORE INSERT OR UPDATE ON public.erp_producao_paradas
   FOR EACH ROW
