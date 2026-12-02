@@ -1,3 +1,11 @@
+-- K200 uniqueness follows item + ownership indicator + participant,
+-- not lot: multiple lot positions for the same owner are consolidated.
+ALTER TABLE public.erp_bloco_k200_itens
+  DROP CONSTRAINT IF EXISTS erp_bloco_k200_itens_fechamento_id_codigo_item_lote_rastrea_key;
+CREATE UNIQUE INDEX IF NOT EXISTS erp_bloco_k200_itens_item_propriedade_uk
+  ON public.erp_bloco_k200_itens
+  (fechamento_id, codigo_item, indicador_estoque, (coalesce(codigo_participante, '')));
+
 -- Fecha lacunas de integridade: não ignora itens incompletos e consolida
 -- múltiplas posições/lotes por item e indicador de propriedade para K200.
 CREATE OR REPLACE FUNCTION public.erp_bloco_k200_fechar_competencia(p_competencia date)
