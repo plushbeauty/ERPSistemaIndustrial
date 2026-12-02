@@ -431,7 +431,7 @@ export default function AppEntryV2() {
               <Route path="vendas/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />
               <Route path="engenharia/produtos" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="engenharia/bom" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
-              <Route path="engenharia/roteiros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
+              <Route path="engenharia/dados-industriais" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="estoque/enderecos" element={<IndustrialDataWorkspace />} />
               <Route path="estoque/movimentacoes" element={<IndustrialDataWorkspace />} />
               <Route path="qualidade/especificacoes" element={<QualityPlanGate><QualidadeEspecificacoesTecnicas /></QualityPlanGate>} />
