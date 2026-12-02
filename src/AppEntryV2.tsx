@@ -506,7 +506,7 @@ export default function AppEntryV2() {
               <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="moldes-injecao" element={<QualityPlanGate><MoldesFerramentaria /></QualityPlanGate>} />
               <Route path="ficha-engenharia" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
-              <Route path="mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
+              <Route path="mrp" element={<Navigate to="/pageprincipal/pcp/mrp-ii" replace />} />
               <Route path="qualidade/refugos" element={<QualityPlanGate><QualidadeRefugos /></QualityPlanGate>} />
               <Route path="qualidade/graficos-refugo" element={<QualityPlanGate><QualidadeGraficosRefugo /></QualityPlanGate>} />
               <Route path="central-custos-industrial" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
@@ -583,6 +583,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/compras" element={<QualityPlanGate><ComprasRoute><FiscalCompras /></ComprasRoute></QualityPlanGate>} />
               <Route path="pcp/fichas-processo-mestre" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
               <Route path="pcp/industrial" element={<QualityPlanGate><PCPIndustrial /></QualityPlanGate>} />
+              <Route path="pcp/mrp-ii" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="compras/pedido" element={<Navigate to="/pageprincipal/compras" replace />} />
               <Route path="qualidade/rpnc-multiorigem" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
               <Route path="*" element={<Navigate to="/pageprincipal" replace />} />
