@@ -185,7 +185,7 @@ export default function CentralCustosIndustrial() {
   const calculation = useMemo(() => {
     const quantity = numberValue(calc.qtd)
     const markup = numberValue(calc.markup)
-    const materialUnit = Number(selected?.custo_ultimo ?? selected?.custo_medio ?? 0)
+    const materialUnit = Number(selected?.custo_ultimo || selected?.custo_medio || 0)
     const materials = materialUnit * quantity
     const labor = numberValue(calc.mao)
     const machinesManual = numberValue(calc.maquina)
@@ -440,7 +440,7 @@ export default function CentralCustosIndustrial() {
       const summary = [
         'Apuração planejada pela Central de Custos Industrial.',
         'Custo técnico de operações consultado via RPC: ' + money(technicalCost) + ' (' + technicalOperations + ' operações).',
-        'Custo de fabricação sem absorção fixa: ' + money(calculation.manufacturing) + '.',
+        'Custo de fabricação com absorção fixa: ' + money(calculation.total) + '.',
         'Custos fixos rateados: ' + money(calculation.fixedAllocated) + '.',
         'Custo total do lote: ' + money(calculation.total) + '.',
         'Preço sugerido unitário: ' + money(calculation.suggestedUnitPrice) + '.',
@@ -458,7 +458,7 @@ export default function CentralCustosIndustrial() {
         terceirizacao: calculation.outsourcing,
         embalagem: calculation.packaging,
         perdas_refugo: calculation.losses,
-        custo_fabricacao: calculation.manufacturing,
+        custo_fabricacao: calculation.total,
         custo_total: calculation.total,
         quantidade_base: calculation.quantity,
         preco_venda: calculation.suggestedUnitPrice,
