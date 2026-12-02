@@ -762,7 +762,7 @@ export default function NFeEmissao() {
   const acaoPrimaria = 'erp-btn-primary inline-flex items-center gap-1 border border-[#236F93] bg-[#2D8DB8] px-2.5 font-semibold text-white disabled:opacity-50'
 
   return (
-    <div className="erp-horizontal-workspace erp-global-surface fiscal-workspace nfe-page p-2.5">
+    <div className="erp-global-surface fiscal-workspace nfe-page p-2.5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border border-slate-200 bg-white px-2.5 py-1.5">
         <div>
           <p className="text-[9px] uppercase tracking-wide text-slate-500">Emitente · modelo 55 · ambiente {form.ambiente === 'producao' ? 'PRODUÇÃO' : 'HOMOLOGAÇÃO'}</p>
