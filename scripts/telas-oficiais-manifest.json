@@ -125,35 +125,35 @@
     },
     {
       "path": "src/features/fiscal/AnoFiscal.tsx",
-      "sha": "9294f4ded7e0c3549dfb1511c2c9e4fb76c36d07",
+      "sha": "34560295d8ac6876e3f3cc750817bec7d4218a6e",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-ANO-TENANT-SERVER-CLOCK-20261202-01 — empresa da sessão, paginação completa, data do servidor e fechamento auditável.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO MULTIEMPRESA E FECHAMENTO AUDITÁVEL AUTORIZADOS EM 2026-12-02."
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "7b1600f2513e2f51babe67a2b1c8058ec04872b9",
+      "sha": "d511d5955c7c63fa27c418c15cd5bd27b051a772",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-TENANT-20261202-02 — consulta e exclusão limitada à empresa ativa; confirmação explícita e limite de 100 registros informado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSULTA E EXCLUSÃO LIMITADAS À EMPRESA ATIVA; EXCLUSÃO EXIGE CONFIRMAÇÃO."
     },
     {
       "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
-      "sha": "1948fa8198c173c36863f31ca9d714f034d7c884",
+      "sha": "9e435121c99b9cdd68f2baecbe56d3c7d1284fb5",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-CLASSIFICACAO-FISCAL-REVISAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
+      "revisao": "REV-CLASSIFICACAO-FISCAL-TENANT-20261202-02 — consulta paginada e cadastro com empresa_id explícito; NCM, alíquota e vigência validados.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSULTA E CADASTRO MULTIEMPRESA; EDIÇÃO E VÍNCULO AUTOMÁTICO À NF-e PERMANECEM FORA DO ESCOPO."
     },
     {
       "path": "src/features/fiscal/EstornoLancamentos.tsx",
-      "sha": "e13f265864cdb7a48dd1ffb1085f14d2f753d60a",
+      "sha": "818a88586ce7ace94426b4c5827f9cae9ac5325b",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ESTORNO-CONTABIL-SOLICITACAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
+      "revisao": "REV-ESTORNO-FISCAL-RPC-TRANSACIONAL-TENANT-20261202-02 — corrige referência do documento selecionado; mantém RPC transacional, validações e tenant.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "UTILIZA SOMENTE A ASSINATURA TRANSACIONAL ATIVA; NÃO CANCELA NF-e."
     },
     {
       "path": "src/features/inventario/AuditoriaSaldos.tsx",
