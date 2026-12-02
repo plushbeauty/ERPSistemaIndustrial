@@ -53,6 +53,32 @@ CREATE POLICY erp_expedicao_romaneio_fila_select_tenant
     OR public.erp_is_master()
   );
 
+-- Policies de escrita preservam o contrato tenant USING/WITH CHECK, mas não
+-- concedemos INSERT/UPDATE ao cliente; a inserção é exclusiva do trigger.
+DROP POLICY IF EXISTS erp_expedicao_romaneio_fila_insert_tenant
+  ON public.erp_expedicao_romaneio_fila;
+CREATE POLICY erp_expedicao_romaneio_fila_insert_tenant
+  ON public.erp_expedicao_romaneio_fila
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    empresa_id = public.erp_current_empresa_id()
+    OR public.erp_is_master()
+  );
+
+DROP POLICY IF EXISTS erp_expedicao_romaneio_fila_update_tenant
+  ON public.erp_expedicao_romaneio_fila;
+CREATE POLICY erp_expedicao_romaneio_fila_update_tenant
+  ON public.erp_expedicao_romaneio_fila
+  FOR UPDATE TO authenticated
+  USING (
+    empresa_id = public.erp_current_empresa_id()
+    OR public.erp_is_master()
+  )
+  WITH CHECK (
+    empresa_id = public.erp_current_empresa_id()
+    OR public.erp_is_master()
+  );
+
 GRANT SELECT ON public.erp_expedicao_romaneio_fila TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.erp_enfileirar_romaneio_nfe_autorizada()
