@@ -1045,11 +1045,11 @@
     },
     {
       "path": "src/pages/NFeEmissao.tsx",
-      "sha": "a79afb624238abcf777ab41fd93ef1a63b9c6ac1",
+      "sha": "2b05a34ac0107c78321186ede4d1d595c274fbc4",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-NFE-EMISSOR-20261102-01 — tela reorganizada no formato do Emissor Gratuito da SEFAZ (abas, barra de ações, painel de advertências e grade Gerenciar/Transmitir notas); numeração reservada pelo banco, modalidade de frete real, cobrança pela RPC do banco, travamento automático quando o documento sai de Rascunho",
+      "revisao": "REV-FISCAL-NFE-ACOES-EMPRESA-20261202-01",
       "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE"
+      "statusAprovacao": "REVISÃO DE CÓDIGO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; BUILD E HOMOLOGAÇÃO SEFAZ PENDENTES DE VALIDAÇÃO"
     },
     {
       "path": "src/pages/NovoPedido.tsx",
