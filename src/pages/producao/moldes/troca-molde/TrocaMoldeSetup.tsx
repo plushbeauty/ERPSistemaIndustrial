@@ -93,16 +93,18 @@ export default function TrocaMoldeSetup() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
+        const [permView,permEdit,productionRead,productionCreate,productionUpdate] = await Promise.all([
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+          supabase.rpc('erp_has_permission', { p_code: 'production.read' }),
+          supabase.rpc('erp_has_permission', { p_code: 'production.create' }),
+          supabase.rpc('erp_has_permission', { p_code: 'production.update' }),
         ])
-
-        if (permView !== true) throw new Error('Perfil sem permissão para visualizar Troca de Molde / Setup.')
-
+        for (const result of [permView,permEdit,productionRead,productionCreate,productionUpdate]) if (result.error) throw result.error
+        if (permView.data !== true || productionRead.data !== true) throw new Error('Perfil sem permissão para visualizar Troca de Molde / Setup.')
         if (alive) {
           setEmpresaId(userRow.empresa_id)
-          setCanEdit(permEdit === true)
+          setCanEdit(permEdit.data === true && productionCreate.data === true && productionUpdate.data === true)
         }
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : 'Erro ao validar permissões.')
