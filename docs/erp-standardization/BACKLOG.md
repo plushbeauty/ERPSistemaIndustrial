@@ -273,7 +273,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] CC-004 — Implementar absorção proporcional dos custos fixos ativos vigentes; bloquear gravação quando volume_base_mensal não for positivo.
 - [x] CC-005 — Integrar erp_calcular_custo_tecnico e erp_obter_custo_industrial_produto; registrar o custo retornado uma única vez em máquinas e explicitar que as RPCs atuais calculam operações, não materiais da BOM.
 - [x] CC-006 — Unificar custo total, preço sugerido unitário, receita estimada do lote e margens; preservar erp_produtos.preco_venda.
-- [ ] CC-007 — Testar cálculos com dados reais, permissões/RLS e gravação autenticada; confirmar a semântica da unidade da base de rateio para cada centro.
+- [ ] CC-007 — Testar cálculos com dados reais, permissões/RLS e gravação autenticada; confirmar que os cadastros reais usam a unidade de rateio compatível com a unidade de venda do produto.
 - Evidência de código: branch fix/central-custos-industrial-completa-20261202, commit inicial da tela ae70c38677639e6fb44d0a163e09951e748c351c.
 - Nenhuma migration, alteração de RPC, mudança de RLS ou exclusão de dados foi executada.
 - A conclusão da Frente 1 depende dos checks de CI/Vercel e dos testes autenticados; não marcar a tela como integralmente homologada antes dessas evidências.
