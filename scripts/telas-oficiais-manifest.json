@@ -220,12 +220,12 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/features/pcp/RoteiroOperacoes.tsx",
-      "sha": "d354f59092ff3e698678fec83afb4b5f24495e7c",
+      "path": "src/pages/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "e648609ff1d4a53cfdb9102f61e89fda65924c3e",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTEIRO-ACESSIBILIDADE-20261104-01 — campos de cadastro recebem nomes acessiveis (aria-label), tempo passa a ser numérico com minimo zero, cabecalhos ganham scope=col, botoes ganham type=button e removido o estilo morto",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "AJUSTE DE USABILIDADE E ACESSIBILIDADE POR ORDEM DO PROPRIETARIO EM 2026-11-04"
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261202-01 — tela oficial de roteiro e BOM homologada, com escopo explícito por empresa e rota /pageprincipal/engenharia/roteiros",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; rota registrada e isolamento por empresa explícito"
     },
     {
       "path": "src/IndustrialLoginDirect.tsx",

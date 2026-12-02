@@ -102,6 +102,10 @@ import path from 'node:path'
  * O Controle de Documentos perdeu o cabecalho branco duplicado e passou a usar o card navy unico do shell;
  * contadores, Atualizar, as 7 abas, consultas e RPCs continuam iguais. Hash atualizado apos revisao real
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
+ * Revisao 2026-12-02 (Engenharia / Roteiro / BOM): a tela oficial e `src/pages/Engenharia_Roteiro_Producao_BOM.tsx`,
+ * acessada em /pageprincipal/engenharia/roteiros, com filtros explícitos por empresa e BOM homologada somente leitura.
+ * A duplicata antiga `src/features/pcp/RoteiroOperacoes.tsx` não tinha rota própria nem filtro explícito de empresa;
+ * foi removida e banida. O alias PCP continua redirecionando para a rota oficial de Engenharia.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -109,6 +113,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
+  { path: 'src/pages/Engenharia_Roteiro_Producao_BOM.tsx', sha: 'e648609ff1d4a53cfdb9102f61e89fda65924c3e', label: 'Engenharia / Roteiro de Produção e BOM homologada — REV-ENGENHARIA-ROTEIRO-BOM-20261202-01, empresa derivada da sessão e filtros explícitos por tenant' },
   { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: 'b15e652fff94d5a91a4d55c4860dd0d7a1591e8e', label: 'Shell / Top Card azul restaurado; painel selecionado pelo setor da rota — revisão autorizada em 2026-12-02' },
   { path: 'src/components/layout/PageIntroCard.tsx', sha: '14c643088eb1907865cdfc1f29fc61699fd884f7', label: 'Workspace / Top Card por setor com imagem acessível que abre o painel do módulo — revisão autorizada em 2026-12-02' },
   { path: 'src/styles/page-intro-card.css', sha: 'e4af4955460038206919b3d034ac168b25f36f68', label: 'Workspace / estilos do Top Card e foco/hover da imagem acionável — revisão autorizada em 2026-12-02' },
@@ -234,7 +239,8 @@ const banidos = [
   // deixar tudo no tablet qualidade". A tela de desenhos e a grade de 21 opcoes que se repetia no topo
   // de cada tela da Qualidade saem da base; a navegacao do SGQ passa a ser o painel flutuante.
   'src/pages/qualidade/ControleDesenhos.tsx',
-  'src/components/quality/QualitySidebar.tsx',
+  'src/components/quality/QualitySidebar.tsx',  'src/features/pcp/RoteiroOperacoes.tsx', // duplicata PCP sem rota, substituída pela tela oficial tenant-safe em Engenharia
+
 ]
 
 const TELAS = ['src/pages/', 'src/features/', 'src/modules/']
