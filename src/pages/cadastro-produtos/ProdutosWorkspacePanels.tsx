@@ -96,7 +96,7 @@ export function ProdutosVisaoGeral({ onNavigate }: Props) {
 export function ProdutosEnderecamentoSaldos() {
   const { products, locations, loading, error, refresh } = useProdutosWorkspaceData()
   const [search, setSearch] = useState('')
-  const locationById = useMemo(() => new Map(locations.map((location) => [location.id, location])), [locations])
+  const locationById = useMemo(() => new Map(locations.map((location) => [location.id, location] as const)), [locations])
   const rows = useMemo(() => {
     const term = search.trim().toLocaleLowerCase('pt-BR')
     return products
