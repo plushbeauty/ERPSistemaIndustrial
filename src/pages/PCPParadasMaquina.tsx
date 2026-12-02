@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-PCP-PARADAS-ALERTAS-20261202-01 — controles 36px, horário de abertura/encerramento pelo relógio do PostgreSQL, trava única no banco e histórico/A4 preservados
+ * @STATUS_APROVACAO: AJUSTE FUNCIONAL E VISUAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; tabela existente, RLS/RBAC preservados.
  */
 /**
  * SYSNQRA — PCP / APONTAMENTO DE PARADAS DE MÁQUINA
@@ -28,9 +28,15 @@ const reasons = [
   { label: 'FALTA DE OPERADOR / REFEIÇÃO', color: '#64748B' },
   { label: 'AJUSTE DE PROCESSO / QUALIDADE', color: '#0F766E' },
 ] as const
-const inputClass = 'h-[30px] w-full min-w-0 rounded-[2px] border border-[#C8D6E0] bg-white px-2 text-[11px] text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:bg-[#EEF3F6] disabled:text-slate-500'
-const labelClass = 'grid min-w-0 gap-[3px] text-[9px] font-bold uppercase tracking-wide text-[#526B7A]'
-const buttonClass = 'inline-flex h-[30px] items-center justify-center gap-1.5 rounded-[2px] border px-3 text-[10px] font-bold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50'
+const unplannedReasons = new Set<string>([
+  'MANUTENÇÃO MECÂNICA / ELÉTRICA',
+  'FALTA DE MATÉRIA-PRIMA',
+  'AJUSTE DE PROCESSO / QUALIDADE',
+])
+const isUnplannedReason = (value: string) => unplannedReasons.has(value)
+const inputClass = 'h-[36px] w-full min-w-0 rounded-[2px] border border-[#D3E3EA] bg-white px-2 text-[12px] text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:bg-[#EEF3F6] disabled:text-slate-500'
+const labelClass = 'grid min-w-0 gap-[3px] text-[10px] font-bold uppercase tracking-wide text-[#526B7A]'
+const buttonClass = 'inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[2px] border px-3 text-[11px] font-bold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 function formatMinutes(value: number) { const n = Math.max(0, value); const h = Math.floor(n / 60); const m = n % 60; return h ? `${h}h ${String(m).padStart(2, '0')}min` : `${m} min` }
 function minutesBetween(start: string, end?: string | null, now = Date.now()) { const a = new Date(start).getTime(); const b = end ? new Date(end).getTime() : now; return !Number.isFinite(a) || !Number.isFinite(b) || b < a ? 0 : Math.round((b - a) / 60000) }
 function formatDate(value?: string | null) { if (!value) return '—'; const d = new Date(value); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) }
@@ -89,7 +95,7 @@ export default function PCPParadasMaquina() {
   }, [stops, search, machineFilter, statusFilter, machineMap, orderMap])
   const openStops = stops.filter(s => s.status === 'ABERTA' && !s.fim && !s.ordem_manutencao_id)
   const totalMinutes = stops.filter(s => !s.ordem_manutencao_id).reduce((sum, s) => sum + minutesBetween(s.inicio, s.fim, now), 0)
-  const exceptionCount = stops.filter(s => !s.ordem_manutencao_id && /FALTA|MANUTENÇÃO|AJUSTE/i.test(s.motivo)).length
+  const exceptionCount = stops.filter(s => !s.ordem_manutencao_id && isUnplannedReason(s.motivo)).length
   const activeMinutes = activeStop ? minutesBetween(activeStop.inicio, null, now) : 0
 
   async function startStop() {
@@ -97,22 +103,26 @@ export default function PCPParadasMaquina() {
     if (activeStop) { setError('Já existe uma parada aberta. Encerre-a antes de iniciar outra.'); return }
     setSaving(true); setError(''); setMessage('')
     try {
-      const result = await supabase.from('erp_producao_paradas').insert({ empresa_id: companyId, maquina_id: machineId, ordem_producao_id: orderId || null, motivo: reason, inicio: new Date().toISOString(), observacao: observation.trim() || null, status: 'ABERTA' }).select('id').single()
+      const result = await supabase.from('erp_producao_paradas').insert({ empresa_id: companyId, maquina_id: machineId, ordem_producao_id: orderId || null, motivo: reason, observacao: observation.trim() || null, status: 'ABERTA' }).select('id,inicio').single()
       if (result.error) throw result.error
       setMessage('Parada registrada no banco de produção. Cronômetro iniciado.')
       await loadData()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Não foi possível registrar a parada.') }
+    } catch (cause) {
+      const detail = cause instanceof Error ? cause.message : ''
+      setError(/duplicate key|unique constraint|uq_erp_producao_paradas_one_open_per_empresa/i.test(detail)
+        ? 'Já existe uma parada manual em aberto nesta empresa. Encerre-a antes de iniciar outra.'
+        : detail || 'Não foi possível registrar a parada.')
+    }
     finally { setSaving(false) }
   }
   async function closeStop() {
     if (!companyId || !activeStop) { setError('Não existe parada aberta para encerrar.'); return }
     setSaving(true); setError(''); setMessage('')
-    const end = new Date().toISOString()
     try {
-      const result = await supabase.from('erp_producao_paradas').update({ fim: end, status: 'ENCERRADA', observacao: observation.trim() || null }).eq('empresa_id', companyId).eq('id', activeStop.id).eq('status', 'ABERTA').is('fim', null).select('id').maybeSingle()
+      const result = await supabase.from('erp_producao_paradas').update({ status: 'ENCERRADA', observacao: observation.trim() || null }).eq('empresa_id', companyId).eq('id', activeStop.id).eq('status', 'ABERTA').is('fim', null).select('id,fim').maybeSingle()
       if (result.error) throw result.error
-      if (!result.data) throw new Error('A parada já foi encerrada ou não pertence à empresa ativa.')
-      setMessage('Parada encerrada. Duração final: ' + formatMinutes(minutesBetween(activeStop.inicio, end)))
+      if (!result.data?.fim) throw new Error('O banco não retornou o horário oficial de encerramento da parada.')
+      setMessage('Parada encerrada. Duração final: ' + formatMinutes(minutesBetween(activeStop.inicio, result.data.fim)))
       await loadData()
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Não foi possível encerrar a parada.') }
     finally { setSaving(false) }
@@ -246,9 +256,9 @@ export default function PCPParadasMaquina() {
       .pcp-paradas-page .paradas-grid>*{grid-column:span 6;min-width:0;align-self:start}
       .pcp-paradas-page .paradas-grid .span-12{grid-column:span 12}
       .pcp-paradas-page .paradas-workspace{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;max-width:1500px;margin:12px auto 0;align-items:start}
-      .pcp-paradas-page .paradas-card{min-width:0;border:1px solid #D5E1E8;background:#fff;border-radius:2px}
+      .pcp-paradas-page .paradas-card{min-width:0;border:1px solid #D3E3EA;background:#fff;border-radius:2px}
       .pcp-paradas-page .paradas-table{width:100%;border-collapse:collapse;table-layout:fixed}
-      .pcp-paradas-page .paradas-table th{height:30px;background:#EAF4F8;color:#34566A;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.04em;padding:5px;border-bottom:1px solid #D5E1E8}
+      .pcp-paradas-page .paradas-table th{height:30px;background:#EAF4F8;color:#34566A;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.04em;padding:5px;border-bottom:1px solid #D3E3EA}
       .pcp-paradas-page .paradas-table td{height:32px;padding:5px;border-bottom:1px solid #E5EDF1;font-size:10px;overflow-wrap:anywhere}
       .pcp-paradas-page .paradas-table tbody tr:hover{background:#F0F9FC}
       .pcp-paradas-page .paradas-print{display:none}
@@ -257,9 +267,9 @@ export default function PCPParadasMaquina() {
       @media print{body *{visibility:hidden!important}.pcp-paradas-page .paradas-print,.pcp-paradas-page .paradas-print *{visibility:visible!important}.pcp-paradas-page .paradas-print{display:block!important;position:absolute!important;left:0;top:0;width:100%;padding:10mm;background:#fff!important;color:#0f172a!important;font-family:Arial,sans-serif!important}.pcp-paradas-page .paradas-screen{display:none!important}@page{size:A4 portrait;margin:10mm}}
     `}</style>
     <div className="paradas-screen mx-auto max-w-[1500px]">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E1E8] pb-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D3E3EA] pb-3">
         <div className="flex min-w-0 items-center gap-3"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] bg-[#123B50] text-white"><Factory size={18}/></div><div className="min-w-0"><p className="text-[9px] font-black uppercase tracking-[.12em] text-[#2D8DB8]">SYSNQRA • PCP / SGQ • IT-PCP-PARADAS-002</p><h1 className="text-[16px] font-extrabold leading-5">Apontamento de Paradas de Máquina</h1><p className="mt-1 text-[10px] text-[#5D7482]">Registro operacional de tempo improdutivo, setup e ocorrências críticas.</p></div></div>
-        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void loadData()} disabled={loading || saving} className={buttonClass+' border-[#C8D6E0] bg-white text-[#123B50] hover:bg-[#F0F8FB]'}><RefreshCw size={13} className={loading?'animate-spin':''}/>Atualizar</button><button type="button" onClick={() => { void emitirDiarioParadas() }} className={buttonClass+' border-[#C8D6E0] bg-white text-[#123B50] hover:bg-[#F0F8FB]'}><Printer size={13}/>Imprimir A4</button><button type="button" onClick={resetForm} disabled={saving || Boolean(activeStop)} className={buttonClass+' border-[#2D8DB8] bg-[#2D8DB8] text-white hover:bg-[#236F91]'}><PlayCircle size={13}/>Nova parada</button></div>
+        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void loadData()} disabled={loading || saving} className={buttonClass+' border-[#D3E3EA] bg-white text-[#123B50] hover:bg-[#F0F8FB]'}><RefreshCw size={13} className={loading?'animate-spin':''}/>Atualizar</button><button type="button" onClick={() => { void emitirDiarioParadas() }} className={buttonClass+' border-[#D3E3EA] bg-white text-[#123B50] hover:bg-[#F0F8FB]'}><Printer size={13}/>Imprimir A4</button><button type="button" onClick={resetForm} disabled={saving || Boolean(activeStop)} className={buttonClass+' border-[#2D8DB8] bg-[#2D8DB8] text-white hover:bg-[#236F91]'}><PlayCircle size={13}/>Nova parada</button></div>
       </header>
       {(error || message) && <div role={error?'alert':'status'} className={'mt-3 flex items-start justify-between gap-2 rounded-[2px] border px-3 py-2 text-[11px] font-semibold '+(error?'border-[#D65B61] bg-[#FFF1F1] text-[#9E3038]':'border-[#3A9D78] bg-[#F0FBF5] text-[#246B50]')}><span>{error||message}</span><button type="button" aria-label="Fechar mensagem" onClick={() => {setError('');setMessage('')}}><X size={14}/></button></div>}
       <section className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -268,7 +278,7 @@ export default function PCPParadasMaquina() {
           {title:'Tempo improdutivo',value:formatMinutes(totalMinutes),detail:'Total do histórico carregado',icon:Clock3,tone:'#D97706'},
           {title:'Ocorrências não programadas',value:String(exceptionCount),detail:'Manutenção, falta ou ajuste',icon:AlertTriangle,tone:'#2D8DB8'},
           {title:'Cronômetro ativo',value:activeStop?formatMinutes(activeMinutes):'—',detail:activeStop?'Parada em andamento':'Sem parada ativa',icon:History,tone:'#3A9D78'},
-        ].map(item => <article key={item.title} className="rounded-[2px] border border-[#D5E1E8] bg-white p-3"><div className="flex items-center justify-between gap-2"><span className="text-[9px] font-bold uppercase tracking-wide text-[#5D7482]">{item.title}</span><item.icon size={16} color={item.tone}/></div><div className="mt-1 text-[20px] font-extrabold leading-6">{item.value}</div><p className="mt-1 text-[9px] text-[#708692]">{item.detail}</p></article>)}
+        ].map(item => <article key={item.title} className="rounded-[2px] border border-[#D3E3EA] bg-white p-3"><div className="flex items-center justify-between gap-2"><span className="text-[9px] font-bold uppercase tracking-wide text-[#5D7482]">{item.title}</span><item.icon size={16} color={item.tone}/></div><div className="mt-1 text-[20px] font-extrabold leading-6">{item.value}</div><p className="mt-1 text-[9px] text-[#708692]">{item.detail}</p></article>)}
       </section>
       <div className="paradas-workspace">
         <section className="paradas-card p-3">
@@ -277,15 +287,15 @@ export default function PCPParadasMaquina() {
             <label className={labelClass}>Máquina afetada *<select className={inputClass} value={machineId} disabled={Boolean(activeStop)||saving} onChange={e=>setMachineId(e.target.value)} required><option value="">Selecione a máquina</option>{machines.map(m=><option key={m.id} value={m.id}>{m.codigo} — {m.nome}</option>)}</select></label>
             <label className={labelClass}>Ordem de produção<select className={inputClass} value={orderId} disabled={Boolean(activeStop)||saving} onChange={e=>setOrderId(e.target.value)}><option value="">Sem OP vinculada</option>{orders.map(o=><option key={o.id} value={o.id}>{o.numero_op??o.id.slice(0,8)}{o.status?' • '+o.status:''}</option>)}</select></label>
             <label className="span-12 grid min-w-0 gap-[3px] text-[9px] font-bold uppercase tracking-wide text-[#526B7A]">Motivo da parada *<select className={inputClass} value={reason} disabled={Boolean(activeStop)||saving} onChange={e=>setReason(e.target.value)} required><option value="">Selecione a justificativa</option>{reasons.map(r=><option key={r.label} value={r.label}>{r.label}</option>)}</select></label>
-            <label className="span-12 grid min-w-0 gap-[3px] text-[9px] font-bold uppercase tracking-wide text-[#526B7A]">Observação / análise de falha<textarea className="min-h-[72px] w-full resize-y rounded-[2px] border border-[#C8D6E0] bg-white p-2 text-[11px] text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:bg-[#EEF3F6]" value={observation} disabled={saving} onChange={e=>setObservation(e.target.value)} placeholder="Descreva a ocorrência, causa provável ou ação corretiva."/></label>
+            <label className="span-12 grid min-w-0 gap-[3px] text-[9px] font-bold uppercase tracking-wide text-[#526B7A]">Observação / análise de falha<textarea className="min-h-[72px] w-full resize-y rounded-[2px] border border-[#D3E3EA] bg-white p-2 text-[11px] text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:bg-[#EEF3F6]" value={observation} disabled={saving} onChange={e=>setObservation(e.target.value)} placeholder="Descreva a ocorrência, causa provável ou ação corretiva."/></label>
           </div>
           {activeStop&&<div className="mt-3 flex items-center justify-between gap-3 rounded-[2px] border border-[#E6A34A] bg-[#FFF8EC] p-3"><div><div className="text-[9px] font-bold uppercase text-[#8A5B19]">Tempo decorrido</div><div className="mt-1 font-mono text-[22px] font-extrabold text-[#8A5B19]">{formatMinutes(activeMinutes)}</div><div className="text-[9px] text-[#8A5B19]">Início: {formatDate(activeStop.inicio)}</div></div><button type="button" onClick={()=>void closeStop()} disabled={saving} className={buttonClass+' border-[#D65B61] bg-[#D65B61] text-white hover:bg-[#B8474D]'}><Square size={12}/>{saving?'Gravando...':'Encerrar parada'}</button></div>}
-          {!activeStop&&<div className="mt-3 flex flex-wrap justify-end gap-2 border-t border-[#E2EBF0] pt-3"><button type="button" onClick={resetForm} disabled={saving} className={buttonClass+' border-[#C8D6E0] bg-white text-[#526B7A] hover:bg-[#F4F8FA]'}>Limpar</button><button type="button" onClick={()=>void startStop()} disabled={saving||loading||!machineId||!reason} className={buttonClass+' border-[#2D8DB8] bg-[#2D8DB8] text-white hover:bg-[#236F91]'}><PlayCircle size={13}/>{saving?'Gravando...':'Abrir parada de máquina'}</button></div>}
+          {!activeStop&&<div className="mt-3 flex flex-wrap justify-end gap-2 border-t border-[#E2EBF0] pt-3"><button type="button" onClick={resetForm} disabled={saving} className={buttonClass+' border-[#D3E3EA] bg-white text-[#526B7A] hover:bg-[#F4F8FA]'}>Limpar</button><button type="button" onClick={()=>void startStop()} disabled={saving||loading||!machineId||!reason} className={buttonClass+' border-[#2D8DB8] bg-[#2D8DB8] text-white hover:bg-[#236F91]'}><PlayCircle size={13}/>{saving?'Gravando...':'Abrir parada de máquina'}</button></div>}
         </section>
         <section className="paradas-card min-w-0 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5E1E8] bg-[#F8FBFC] p-3"><div className="flex items-center gap-2"><FileSpreadsheet size={16} color="#2D8DB8"/><div><h2 className="text-[12px] font-extrabold">Histórico de paradas</h2><p className="text-[9px] text-[#6B818D]">{filteredStops.length} ocorrência(s) nos filtros atuais</p></div></div><span className="text-[9px] text-[#708692]">{loading?'Sincronizando...':'Dados do Supabase'}</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3E3EA] bg-[#F8FBFC] p-3"><div className="flex items-center gap-2"><FileSpreadsheet size={16} color="#2D8DB8"/><div><h2 className="text-[12px] font-extrabold">Histórico de paradas</h2><p className="text-[9px] text-[#6B818D]">{filteredStops.length} ocorrência(s) nos filtros atuais</p></div></div><span className="text-[9px] text-[#708692]">{loading?'Sincronizando...':'Dados do Supabase'}</span></div>
           <div className="grid grid-cols-1 gap-2 border-b border-[#E2EBF0] p-3 md:grid-cols-[minmax(0,1fr)_180px]"><label className="relative block min-w-0"><Search size={13} className="absolute left-2 top-[9px] text-[#708692]"/><input className={inputClass+' pl-7'} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar máquina, motivo, OP ou observação"/></label><select className={inputClass} value={machineFilter} onChange={e=>setMachineFilter(e.target.value)}><option value="">Todas as máquinas</option>{machines.map(m=><option key={m.id} value={m.id}>{m.codigo} — {m.nome}</option>)}</select></div>
-          <div className="flex flex-wrap gap-1 border-b border-[#E2EBF0] px-3 py-2">{(['TODAS','ABERTA','ENCERRADA'] as const).map(tab=><button type="button" key={tab} onClick={()=>setStatusFilter(tab)} className={'h-[26px] rounded-[2px] border px-2 text-[9px] font-bold uppercase '+(statusFilter===tab?'border-[#123B50] bg-[#123B50] text-white':'border-[#D5E1E8] bg-white text-[#526B7A]')}>{tab==='TODAS'?'Todas':tab==='ABERTA'?'Em aberto':'Encerradas'}</button>)}</div>
+          <div className="flex flex-wrap gap-1 border-b border-[#E2EBF0] px-3 py-2">{(['TODAS','ABERTA','ENCERRADA'] as const).map(tab=><button type="button" key={tab} onClick={()=>setStatusFilter(tab)} className={'h-[36px] rounded-[2px] border px-2 text-[9px] font-bold uppercase '+(statusFilter===tab?'border-[#123B50] bg-[#123B50] text-white':'border-[#D3E3EA] bg-white text-[#526B7A]')}>{tab==='TODAS'?'Todas':tab==='ABERTA'?'Em aberto':'Encerradas'}</button>)}</div>
           <div className="max-h-[480px] overflow-auto"><table className="paradas-table"><thead><tr><th style={{width:'18%'}}>Máquina</th><th style={{width:'28%'}}>Motivo</th><th style={{width:'18%'}}>Início</th><th style={{width:'17%'}}>Duração</th><th style={{width:'19%'}}>Status</th></tr></thead><tbody>
             {filteredStops.map(s=>{const m=machineMap.get(s.maquina_id);const isOpen=s.status==='ABERTA'&&!s.fim;const o=s.ordem_producao_id?orderMap.get(s.ordem_producao_id):null;return <tr key={s.id}><td><strong>{m?.codigo??'—'}</strong><div className="text-[9px] text-[#708692]">{m?.nome??'Máquina não localizada'}</div></td><td>{s.motivo}<div className="text-[9px] text-[#708692]">{s.ordem_producao_id?'OP '+(o?.numero_op??'vinculada'):'Sem OP'}</div></td><td>{formatDate(s.inicio)}{s.fim&&<div className="text-[9px] text-[#708692]">Fim: {formatDate(s.fim)}</div>}</td><td className="font-mono font-bold">{formatMinutes(minutesBetween(s.inicio,s.fim,now))}</td><td><span className={'inline-flex rounded-[2px] px-2 py-1 text-[9px] font-bold '+(isOpen?'bg-[#FFF1F1] text-[#B43B43]':'bg-[#EAF7F0] text-[#287653]')}>{isOpen?'ABERTA':s.status}</span></td></tr>})}
             {!filteredStops.length&&<tr><td colSpan={5} className="py-8 text-center text-[10px] text-[#708692]">{loading?'Carregando ocorrências...':'Nenhuma parada encontrada para os filtros atuais.'}</td></tr>}
