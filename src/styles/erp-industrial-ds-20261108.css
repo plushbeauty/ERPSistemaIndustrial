@@ -704,3 +704,19 @@
 .erp-global-surface .erp-horizontal-workspace :is(.erp-card, .industrial-panel, .mw3-modal, .erp-form-section) { border-radius: 14px !important; }
 .erp-global-surface .erp-horizontal-workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]), select:not([multiple]), textarea) { border-radius: 10px !important; }
 .erp-global-surface .erp-horizontal-workspace :is(button, [role=button]) { border-radius: 10px; }
+
+
+/* DRE gerencial: destaque laranja solicitado para o novo acesso do Financeiro. */
+.erp-global-surface .erp-windows-menu-children button.is-orange {
+  border-left: 3px solid #f97316 !important;
+  background: #fff7ed !important;
+  color: #9a3412 !important;
+  font-weight: 800 !important;
+}
+.erp-global-surface .erp-windows-menu-children button.is-orange:hover,
+.erp-global-surface .erp-windows-menu-children button.is-orange.is-active {
+  border-left-color: #ea580c !important;
+  background: #ffedd5 !important;
+  color: #7c2d12 !important;
+  box-shadow: inset 3px 0 #f97316 !important;
+}
