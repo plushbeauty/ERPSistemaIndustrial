@@ -9,7 +9,7 @@ import { AlertTriangle, CalendarDays, Clock3, RefreshCw } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { fetchAllPages } from '../../lib/supabasePagination'
 
-type Machine={id:string;codigo:string;nome:string;status:string|null;ativo:boolean}
+type Machine={id:string;codigo:string;nome:string;status:string|null;ativo:boolean;horas_capacidade_dia:number|null;dias_trabalho_semana:number|null}
 type Order={id:string;numero_op:string|number;produto_id:string|null;status:string;data_prevista:string|null}
 type Product={id:string;codigo:string;nome:string}
 type Mold={id:string;codigo:string;nome:string;ativo:boolean}
@@ -55,7 +55,7 @@ export default function PCPProgramacaoGanttReal(){
    const companyId=tenant.data;setCompany(companyId)
    const until=new Date(end);until.setDate(until.getDate()+1)
    const [m,o,a,mo,c]=await Promise.all([
-    fetchAllPages<Machine>((f,t)=>supabase.from('erp_maquinas').select('id,codigo,nome,status,ativo',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(f,t)),
+    fetchAllPages<Machine>((f,t)=>supabase.from('erp_maquinas').select('id,codigo,nome,status,ativo,horas_capacidade_dia,dias_trabalho_semana',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(f,t)),
     fetchAllPages<Order>((f,t)=>supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,status,data_prevista',{count:'exact'}).eq('empresa_id',companyId).order('numero_op',{ascending:false}).range(f,t)),
     fetchAllPages<Slot>((f,t)=>supabase.from('pcp_agenda_maquinas').select('id,maquina_id,ordem_producao_id,molde_id,quantidade_programada,lote_producao,data_hora_inicio,data_hora_fim,status',{count:'exact'}).eq('empresa_id',companyId).neq('status','cancelada').lt('data_hora_inicio',until.toISOString()).gt('data_hora_fim',start.toISOString()).order('data_hora_inicio').range(f,t)),
     fetchAllPages<Mold>((f,t)=>supabase.from('erp_moldes').select('id,codigo,nome,ativo',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(f,t)),
@@ -80,11 +80,13 @@ export default function PCPProgramacaoGanttReal(){
  const workDays=days.filter(d=>calendar?.dias_trabalho?.includes(keyDay(d))).length
  const shiftStart=calendar?.horario_inicio_jornada??'06:00:00',shiftEnd=calendar?.horario_fim_jornada??'22:00:00'
  const startMin=Number(shiftStart.slice(0,2))*60+Number(shiftStart.slice(3,5)),endMin=Number(shiftEnd.slice(0,2))*60+Number(shiftEnd.slice(3,5))
- const shiftHours=Math.max(0,(endMin-startMin)/60),capacity=machines.length*workDays*shiftHours
+ const shiftHours=Math.max(0,(endMin-startMin)/60)
+ const capacityFor=(m:Machine)=>{const daily=Number(m.horas_capacidade_dia),weekly=Number(m.dias_trabalho_semana);if(m.horas_capacidade_dia===null||m.dias_trabalho_semana===null||!Number.isFinite(daily)||daily<=0||daily>24||!Number.isInteger(weekly)||weekly<1||weekly>7)return null;return daily*Math.min(workDays,weekly*days.length/7)}
+ const capacity=machines.reduce((sum,m)=>sum+(capacityFor(m)??0),0)
  const allocated=visibleSlots.reduce((s,x)=>s+span(x.data_hora_inicio,x.data_hora_fim),0)
  const utilization=capacity>0?allocated/capacity*100:null
  const lateOrders=new Set(visibleSlots.filter(s=>{const o=orderMap.get(s.ordem_producao_id);return Boolean(o?.data_prevista&&!closed.has(o.status.toLowerCase())&&new Date(o.data_prevista+'T23:59:59').getTime()<Date.now())}).map(s=>s.ordem_producao_id)).size
- const bottlenecks=machines.map(m=>({machine:m,load:(byMachine.get(m.id)??[]).reduce((s,x)=>s+span(x.data_hora_inicio,x.data_hora_fim),0)})).sort((a,b)=>b.load-a.load).slice(0,3)
+ const bottlenecks=machines.map(m=>({machine:m,load:(byMachine.get(m.id)??[]).reduce((s,x)=>s+span(x.data_hora_inicio,x.data_hora_fim),0),capacity:capacityFor(m)})).filter(x=>x.capacity!==null&&x.capacity>0).map(x=>({...x,occupancy:x.load/(x.capacity as number)*100})).sort((a,b)=>b.occupancy-a.occupancy).slice(0,3)
  const average=machines.length?allocated/machines.length:0
  const dayWidth=scale==='hora'?24*38:scale==='turno'?180:150
  const totalWidth=days.length*dayWidth
@@ -136,9 +138,9 @@ export default function PCPProgramacaoGanttReal(){
   <section className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
    <article className="rounded-xl border border-[#d3e3ea] bg-white p-3"><p className="text-[10px] font-bold uppercase text-slate-500">Utilização total</p><strong className="mt-1 block text-xl text-[#123b50]">{utilization===null?'—':fmt(utilization)+'%'}</strong><span className="text-[10px] text-slate-500">{fmt(allocated)} h / {fmt(capacity)} h disponíveis</span></article>
    <article className="rounded-xl border border-[#d3e3ea] bg-white p-3"><p className="text-[10px] font-bold uppercase text-slate-500">OPs em atraso</p><strong className="mt-1 block text-xl text-[#d65b61]">{lateOrders}</strong><span className="text-[10px] text-slate-500">Prazo vencido com agenda ativa</span></article>
-   <article className="rounded-xl border border-[#d3e3ea] bg-white p-3"><p className="text-[10px] font-bold uppercase text-slate-500">Gargalos · Top 3</p>{bottlenecks.length?bottlenecks.map(x=><span key={x.machine.id} className="block truncate text-[10px] font-semibold text-[#123b50]">{x.machine.codigo}: {fmt(x.load)} h</span>):<span className="text-xs text-slate-500">Sem máquinas cadastradas</span>}</article>
+   <article className="rounded-xl border border-[#d3e3ea] bg-white p-3"><p className="text-[10px] font-bold uppercase text-slate-500">Gargalos · Top 3</p>{bottlenecks.length?bottlenecks.map(x=><span key={x.machine.id} className="block truncate text-[10px] font-semibold text-[#123b50]">{x.machine.codigo}: {fmt(x.occupancy)}% · {fmt(x.load)} h</span>):<span className="text-xs text-slate-500">Sem capacidade cadastrada nas máquinas</span>}</article>
    <article className="rounded-xl border border-[#d3e3ea] bg-white p-3"><p className="text-[10px] font-bold uppercase text-slate-500">Carga média</p><strong className="mt-1 block text-xl text-[#123b50]">{fmt(average)} h</strong><span className="text-[10px] text-slate-500">Horas por máquina no período</span></article>
   </section>
-  <p className="text-[10px] text-slate-500"><CalendarDays size={12} className="mr-1 inline"/>Empresa {company?company.slice(0,8)+'…':'—'} · isolamento por empresa e RLS. <Clock3 size={12} className="ml-2 mr-1 inline"/>Capacidade calculada pela jornada e dias de trabalho cadastrados.</p>
+  <p className="text-[10px] text-slate-500"><CalendarDays size={12} className="mr-1 inline"/>Empresa {company?company.slice(0,8)+'…':'—'} · isolamento por empresa e RLS. <Clock3 size={12} className="ml-2 mr-1 inline"/>Capacidade baseada nos campos cadastrados por máquina e nos dias úteis do calendário da empresa.</p>
  </main>
 }

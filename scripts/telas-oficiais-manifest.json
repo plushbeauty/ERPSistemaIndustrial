@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
-      "sha": "4cf3d3eac41d2bf3eb160f2bbf29f809412e3812",
+      "sha": "5f58703f3bd0c9a3085331c95eeb7eee4611aa01",
       "autor": "FernandoSchu",
       "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt baseado em pcp_agenda_maquinas e RPC transacional existente",
       "aprovadaEm": "2026-12-02",
