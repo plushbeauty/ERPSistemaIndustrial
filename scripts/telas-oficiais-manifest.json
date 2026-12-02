@@ -413,11 +413,11 @@
     },
     {
       "path": "src/pages/CentralCustosIndustrial.tsx",
-      "sha": "8f9c6b4ecd50d1c2b2acd94fbfdfc1a6c1f28710",
+      "sha": "18aa5e36a25a6bd6dad19bca3da6a8278a110dd2",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01 — CRUD, rateio proporcional, custo técnico via RPC e formação de preço",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISÃO ESPECÍFICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; preserva o lock anti-regressão e atualiza somente o hash desta tela."
     },
     {
       "path": "src/pages/CentralEvolucao.tsx",
