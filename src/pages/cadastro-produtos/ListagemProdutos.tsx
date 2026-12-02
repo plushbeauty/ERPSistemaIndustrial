@@ -263,6 +263,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                   {draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id) && <option value={draft.localizacao_padrao_id}>Endereço já vinculado · sem acesso de leitura</option>}
                 </select>
               </label>
+              {!locations.some((location) => location.ativo) && <p className="md:col-span-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">Não há localizações ativas disponíveis para esta empresa. O produto pode ser cadastrado sem endereço padrão; para atribuir um, cadastre ou ative uma localização no cadastro de estoque.</p>}
               {draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id) && <p className="md:col-span-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">O endereço atual não está disponível para leitura neste perfil. Ele será preservado ao salvar; para alterá-lo, solicite acesso de leitura às localizações de estoque.</p>}
               <label className={label}>Ponto de reposição
                 <input type="number" min="0" step="0.000001" className={input} value={draft.ponto_reposicao} onChange={(event) => setDraft((current) => ({ ...current, ponto_reposicao: event.target.value }))}/>
