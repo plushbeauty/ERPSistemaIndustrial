@@ -66,6 +66,23 @@ create index if not exists idx_erp_qualidade_inspecao_templates_ativas
 create index if not exists idx_erp_qualidade_inspecao_template_itens_ordem
   on public.erp_qualidade_inspecao_template_itens (empresa_id, template_id, sequencia);
 
+-- A tabela pode existir desde o schema legado sem a FK composta de tenant.
+do $
+begin
+  if not exists (
+    select 1 from pg_constraint
+     where conname = 'erp_qualidade_inspecao_template_itens_empresa_template_fk'
+       and conrelid = 'public.erp_qualidade_inspecao_template_itens'::regclass
+  ) then
+    alter table public.erp_qualidade_inspecao_template_itens
+      add constraint erp_qualidade_inspecao_template_itens_empresa_template_fk
+      foreign key (empresa_id, template_id)
+      references public.erp_qualidade_inspecao_templates (empresa_id, id)
+      on delete cascade;
+  end if;
+end;
+$;
+
 create unique index if not exists uq_erp_produtos_empresa_id_id
   on public.erp_produtos (empresa_id, id);
 
@@ -115,8 +132,17 @@ begin
 end;
 $$;
 
+alter table public.erp_equipamentos_medicao enable row level security;
+alter table public.erp_inspecoes enable row level security;
 alter table public.erp_qualidade_inspecao_templates enable row level security;
 alter table public.erp_qualidade_inspecao_template_itens enable row level security;
+
+-- Remover policies legadas permissivas que aceitavam qualquer ação dentro do tenant.
+-- As tabelas de inspeção e metrologia passam a depender das policies RBAC já existentes.
+drop policy if exists tenant_isolation_inspecoes on public.erp_inspecoes;
+drop policy if exists tenant_isolation_equip_medicao on public.erp_equipamentos_medicao;
+drop policy if exists tenant_isolation_qual_templates on public.erp_qualidade_inspecao_templates;
+drop policy if exists tenant_isolation_qual_template_itens on public.erp_qualidade_inspecao_template_itens;
 
 drop policy if exists erp_qualidade_inspecao_templates_select_tenant on public.erp_qualidade_inspecao_templates;
 drop policy if exists erp_qualidade_inspecao_templates_insert_admin on public.erp_qualidade_inspecao_templates;
