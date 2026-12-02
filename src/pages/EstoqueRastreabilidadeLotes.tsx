@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-ESTOQUE-RASTREABILIDADE-20261102-01 — ordem do proprietário: módulo de rastreabilidade de lotes dentro do menu Estoque
+ * @REVISAO: REV-ESTOQUE-GENEALOGIA-RETENCOES-20261202-01 — título operacional e atalhos para fluxos SGQ existentes de quarentena e liberação; sem escrita direta de status no estoque
  * @STATUS_APROVACAO: DADOS 100% REAIS (erp_estoque_lotes, _rastreabilidade, genealogia, separações, OP, pedido de venda, cliente); nenhuma ligação é inferida
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -217,6 +217,10 @@ export default function EstoqueRastreabilidadeLotes() {
   return (
     <main className="min-h-screen bg-slate-50 p-2 text-slate-800 md:p-3">
       <div className="mx-auto max-w-[1700px] space-y-2">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+          <div><p className="text-[9px] font-extrabold uppercase tracking-[.14em] text-[#2D8DB8]">Estoque & Almoxarifado</p><h1 className="text-sm font-extrabold text-[#123B50]">Rastreabilidade de Lotes, Genealogia & Retenções</h1><p className="text-[10px] text-slate-500">Origem, consumo, transformação, destino e situação da qualidade por empresa</p></div>
+          <div className="flex flex-wrap gap-1.5"><a className={botao + ' h-8'} href="/pageprincipal/qualidade/quarentena">Controle de quarentena</a><a className={botao + ' h-8'} href="/pageprincipal/qualidade/liberacao-lote">Liberação SGQ</a></div>
+        </header>
         <section className="grid gap-1 rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm sm:grid-cols-2 xl:grid-cols-4">
           <article className="rounded-md border border-slate-200 p-2.5"><p className="text-[9px] font-extrabold uppercase tracking-[.12em] text-slate-500">Lotes internos</p><p className="text-lg font-extrabold text-[#123B50]">{resumo.lotes}</p></article>
           <article className="rounded-md border border-slate-200 p-2.5"><p className="text-[9px] font-extrabold uppercase tracking-[.12em] text-slate-500">Lotes de rastreabilidade</p><p className="text-lg font-extrabold text-[#123B50]">{resumo.rastreios}</p></article>
