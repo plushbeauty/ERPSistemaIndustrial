@@ -758,8 +758,8 @@ export default function NFeEmissao() {
     rejeitadas: documentos.filter(d => ['Rejeitada', 'Denegada'].includes(d.status)).length,
   }), [documentos])
 
-  const acaoBotao = 'inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 font-semibold text-[#17445A] disabled:opacity-50'
-  const acaoPrimaria = 'inline-flex items-center gap-1 border border-[#236F93] bg-[#2D8DB8] px-2.5 font-semibold text-white disabled:opacity-50'
+  const acaoBotao = 'erp-btn-secondary inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 font-semibold text-[#17445A] disabled:opacity-50'
+  const acaoPrimaria = 'erp-btn-primary inline-flex items-center gap-1 border border-[#236F93] bg-[#2D8DB8] px-2.5 font-semibold text-white disabled:opacity-50'
 
   return (
     <div className="erp-horizontal-workspace erp-global-surface fiscal-workspace nfe-page p-2.5">
