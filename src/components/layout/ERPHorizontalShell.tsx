@@ -407,7 +407,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
         </label>
         <div className="erp-windows-system-title" aria-live="polite"><strong>{introModule ?? "SYSNQRA"}{tituloDaTela ? ` • ${tituloDaTela}` : ""}</strong><span>{introModule ?? "Módulos"}{tituloDaTela ? ` › ${tituloDaTela}` : ""}</span></div>
-        <div className="erp-windows-session"><button type="button" className="erp-btn-secondary erp-header-help-button" title="Ajuda desta tela" aria-label="Abrir ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={14}/><span>Ajuda</span></button>{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
+        <div className="erp-windows-session"><button type="button" className="erp-btn-secondary erp-header-help-button" title="Ajuda desta tela" aria-label="Abrir ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={14}/><span>Ajuda</span></button><div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
       {(pathname.toLowerCase().includes('estoque') || pathname.toLowerCase().includes('almoxarifado')) && <div className="no-print flex justify-end border-b border-[#D3E3EA] bg-white px-3 py-1.5">
@@ -434,6 +434,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/vendas') ? 'is-active' : '')} title="Vendas" aria-label="Vendas" onClick={() => go('/pageprincipal/vendas')}><ShoppingCart size={18}/></button>
         </div>
         <div className="erp-windows-taskbar-status">
+          {pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}
           <span className="erp-taskbar-company">{sessionEmpresa || 'SYSNQRA ERP'}</span>
           <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(now)}</time>
         </div>
