@@ -5,9 +5,9 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9e073f55657522fce728b4e1255e20603bd74649",
+      "sha": "cb8c760f65d71a3e5cb65248a6149b1341ee4ded",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-01 — painel flutuante expandido para os módulos do workspace",
+      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-01 — 18 painéis flutuantes completos com cobertura das rotas de menu",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; rotas conferidas contra AppEntryV2"
     },
