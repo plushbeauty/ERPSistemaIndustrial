@@ -1,7 +1,10 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "branchOficial": "prod-telas-novas",
-  "branchesDeProducaoPermitidas": ["prod-telas-novas", "main"],
+  "branchesDeProducaoPermitidas": [
+    "prod-telas-novas",
+    "main"
+  ],
   "aprovadoEm": "2026-11-03",
   "aprovadoPor": "Proprietario (ordem: 'todas as telas tem que ter trava para o vercel nao pegar telas antigas')",
   "minimoTelasEmPages": 180,
@@ -20,6 +23,11 @@
     "src/pages/AlmoxarifadoSaidaMaterial.tsx",
     "src/pages/NFeEmissao.tsx",
     "src/pages/AccessControlSettings.tsx",
-    "src/pages/AtivarAcesso.tsx"
+    "src/pages/AtivarAcesso.tsx",
+    "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
+    "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
+    "src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx",
+    "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
+    "src/components/TabletModulos/index.ts"
   ]
 }
