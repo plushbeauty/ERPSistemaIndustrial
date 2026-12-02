@@ -104,7 +104,7 @@ export default function PainelRazaoGeral() {
     setLoading(true)
     setFiltered(false)
     try {
-      const ledger = await loadFiscalLedger(empresaId, accountId)
+      const ledger = await loadFiscalLedger(supabase, empresaId, accountId)
       setRows(ledger.rows)
       setBalance(ledger.balance)
       setFiltered(true)
