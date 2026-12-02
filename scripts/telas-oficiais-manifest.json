@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 225,
+  "totalTelas": 224,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -109,11 +109,11 @@
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
-      "sha": "26246707ec4b9c63837698c33dbfebd998028d7e",
+      "sha": "1a8505154e8ce783ff859ea23bba88f3c083194c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria. REV-CONTROLADORIA-RAZAO-GERAL-GL-20261110-01 — filtros, grade de 48px, consolidação e botão Voltar redesenhados; consultas tenant-scoped e RPC de saldo integral preservadas.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "ALTERAÇÃO VISUAL E FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; grade limitada a 1.000 lançamentos e saldo integral calculado no banco."
+      "revisao": "REV-RAZAO-GERAL-GL-TENANT-RPC-ALERTAS-20261202-02 — componente único para rotas Fiscal e Controladoria; 100 movimentos recentes, saldo integral por RPC e alerta de saldo negativo",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSOLIDAÇÃO E INTEGRAÇÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; consultas tenant-scoped, RPC de saldo integral e shell global."
     },
     {
       "path": "src/features/controladoria/RetificacaoPedido.tsx",
@@ -154,14 +154,6 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ESTORNO-CONTABIL-SOLICITACAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
-    },
-    {
-      "path": "src/features/fiscal/PainelRazaoGeral.tsx",
-      "sha": "27f7be58f0f54fb4b5fdcdb18dc88004e3cd8672",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
       "path": "src/features/inventario/AuditoriaSaldos.tsx",
