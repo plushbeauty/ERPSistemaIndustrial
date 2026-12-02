@@ -21,6 +21,7 @@ export default function NotificacoesSetorBell({onNavigate}:{onNavigate:(route:st
  const load=useCallback(async()=>{
   try {
    const auth=await supabase.auth.getUser(); if(auth.error) throw auth.error; if(!auth.data.user){setItems([]);setUnread(0);return}
+   const stopAlerts=await supabase.rpc('erp_pcp_processar_alertas_paradas'); if(stopAlerts.error) throw stopAlerts.error
    const result=await supabase.from('erp_usuarios').select('empresa_id,perfil,erp_setores(codigo,nome)').eq('auth_user_id',auth.data.user.id).eq('ativo',true).is('deleted_at',null).maybeSingle<Profile>()
    if(result.error) throw result.error; if(!result.data?.empresa_id){setItems([]);setUnread(0);return}
    const destination=sectorOf(result.data);setCompany(result.data.empresa_id);setSector(destination);if(!destination){setItems([]);setUnread(0);setError('Usuário sem setor vinculado.');return}

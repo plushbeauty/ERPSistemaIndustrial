@@ -62,6 +62,15 @@ const help: Record<string, ContextualHelp> = {
     tips: ['Não confunda quantidade planejada com quantidade efetivamente produzida.'],
     verified: true,
   },
+  '/pageprincipal/pcp/paradas': {
+    title: 'PCP — Setup e Paradas de Máquina',
+    purpose: 'Abrir e encerrar paradas e setups de máquina com horários persistidos pelo banco, classificar perdas improdutivas, acompanhar o histórico e emitir o Diário de Paradas em A4.',
+    steps: ['Confira a empresa ativa e selecione a máquina afetada.', 'Vincule a OP quando a ocorrência estiver relacionada a uma ordem de produção.', 'Selecione o motivo padronizado e descreva a ocorrência ou análise de falha.', 'Abra a parada; o banco registra o horário oficial e inicia o cronômetro.', 'Enquanto houver uma parada manual em aberto na empresa, encerre-a antes de iniciar outra.', 'Ao normalizar a máquina, encerre a parada e confira a duração calculada pelos horários persistidos.', 'Use os filtros do histórico e Imprimir A4 para emitir o Diário de Paradas com os registros reais da empresa.'],
+    fields: ['Máquina afetada: equipamento ativo cadastrado na empresa.', 'Ordem de produção: OP vinculada quando aplicável; pode ficar sem vínculo.', 'Motivo: manutenção mecânica/elétrica, troca de molde/setup, falta de matéria-prima, falta de operador/refeição ou ajuste de processo/qualidade.', 'Observação: descrição objetiva da ocorrência, causa provável e ação executada.', 'Início/fim: horários oficiais gravados pelo PostgreSQL, não pelo relógio do navegador.'],
+    buttons: ['Atualizar: recarrega máquinas, OPs e paradas da empresa ativa.', 'Nova parada: limpa o formulário quando não há parada aberta.', 'Abrir parada de máquina: registra a ocorrência conforme RLS/RBAC.', 'Encerrar parada: grava o término pelo relógio do banco.', 'Imprimir A4: gera o Diário de Paradas em estrutura própria de relatório.'],
+    tips: ['A base é erp_producao_paradas, já existente e protegida por isolamento restritivo de empresa e permissões RBAC.', 'A trava de parada manual simultânea é aplicada também no PostgreSQL, não apenas na interface.', 'O sino global processa alertas PCP para manutenção mecânica/elétrica, falta de matéria-prima e ajuste de processo/qualidade; uma segunda notificação é gerada quando a parada ultrapassa 30 minutos.'],
+    verified: true,
+  },
   '/pageprincipal/engenharia/roteiros': {
     title: 'Engenharia — Roteiro de Produção e BOM',
     purpose: 'Consultar as operações de fabricação por produto, manter a sequência operacional da empresa e visualizar exclusivamente a BOM homologada, com custo estimado pelos custos médios cadastrados.',
