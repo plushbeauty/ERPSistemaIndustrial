@@ -96,14 +96,15 @@ type HeroSlide = {
   key: string
   art: string
   titulo: string
+  moduleKey: string
 }
 
 const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
+  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real', moduleKey: 'pcp' },
+  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo', moduleKey: 'qualidade' },
+  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação', moduleKey: 'estoque' },
+  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema', moduleKey: 'rh' },
+  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria', moduleKey: 'planos' },
 ]
 
 const modules: Module[] = [
@@ -194,7 +195,7 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
 
 const INTERVALO_SLIDE_MS = 7000
 
-function HeroCarousel() {
+function HeroCarousel({ onSelect }: { onSelect: (moduleKey: string) => void }) {
   const [indice, setIndice] = useState(0)
   const total = heroSlides.length
 
@@ -230,6 +231,9 @@ function HeroCarousel() {
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
+            <button type="button" className="ph-carousel-open" disabled={i !== indice} aria-hidden={i !== indice} onClick={() => onSelect(item.moduleKey)} aria-label={`Abrir detalhes do módulo: ${item.titulo}`}>
+              <span className="ph-sr-only">Abrir detalhes do módulo {item.titulo}</span>
+            </button>
           </div>
         ))}
       </div>
@@ -247,8 +251,20 @@ export default function PublicIndustrialHome() {
   const openModule = (m: Module) => {
     setSelectedModule(m)
     setMenuOpen(false)
-    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
+
+  const openHeroModule = (key: string) => {
+    const found = modules.find(module => module.key === key)
+    if (found) return openModule(found)
+    openModule({ key: 'planos', title: 'Planos do SYSNQRA', description: 'Compare os planos e encontre o nível de recursos adequado à sua operação industrial.', Icon: ShieldCheck })
+  }
+
+  useEffect(() => {
+    if (!selectedModule) return
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedModule(null) }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [selectedModule])
 
   return <main className="sgq-public-home">
     <header className="ph-nav">
@@ -273,7 +289,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroCarousel />
+    <HeroCarousel onSelect={openHeroModule} />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -308,26 +324,7 @@ export default function PublicIndustrialHome() {
           <h3>{m.title}</h3>
           <p>{m.description}</p>
         </button> })}</div>
-        <div id="modulo-detalhe" className="ph-module-detail" aria-live="polite">
-          {selectedModule ? (() => {
-            const m = selectedModule
-            const Icon = m.Icon
-            const d = moduleDetails[m.key] ?? genericDetail(m)
-            return <>
-              <div className="ph-detail-head">
-                <span className="ph-module-icon"><Icon size={22} /></span>
-                <div><h3>{m.title}</h3><p>{m.description}</p></div>
-                <a className="ph-detail-back" href="#inicio">Voltar ao início ↑</a>
-              </div>
-              <div className="ph-detail-grid">
-                <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
-                <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
-                <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
-              </div>
-              <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
-            </>
-          })() : <p className="ph-detail-security" style={{ marginTop: 0 }}>Escolha um módulo acima para abrir o detalhamento da rotina.</p>}
-        </div>
+
       </div>
     </section>
 
@@ -384,6 +381,28 @@ export default function PublicIndustrialHome() {
       <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
+    {selectedModule && (() => {
+      const m = selectedModule
+      const Icon = m.Icon
+      const d = moduleDetails[m.key] ?? genericDetail(m)
+      return (
+        <div className="ph-module-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedModule(null) }}>
+          <section className="ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title">
+            <header className="ph-module-modal-header">
+              <span className="ph-module-icon"><Icon size={22} /></span>
+              <div><p>SYSNQRA ERP · MÓDULO SELECIONADO</p><h2 id="ph-module-modal-title">{m.title}</h2><span>{m.description}</span></div>
+              <button type="button" className="ph-module-modal-close" aria-label="Fechar detalhes do módulo" onClick={() => setSelectedModule(null)}><X size={20} /></button>
+            </header>
+            <div className="ph-detail-grid">
+              <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
+              <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
+              <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
+            </div>
+            <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
+          </section>
+        </div>
+      )
+    })()}
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
     {helpOpen && <div className="ph-help-panel">
       <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
