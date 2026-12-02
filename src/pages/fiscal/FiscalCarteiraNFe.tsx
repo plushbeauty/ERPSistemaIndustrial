@@ -6,9 +6,9 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import FiscalSidebar from '../components/fiscal/FiscalSidebar'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import FiscalSidebar from '../../components/fiscal/FiscalSidebar'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type FiscalDocument = {
   id: string

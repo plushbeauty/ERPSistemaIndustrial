@@ -5,8 +5,8 @@
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import { useCallback, useEffect, useState } from 'react'
-import FiscalSidebar from '../components/fiscal/FiscalSidebar'
-import { supabase } from '../lib/supabaseClient'
+import FiscalSidebar from '../../components/fiscal/FiscalSidebar'
+import { supabase } from '../../lib/supabaseClient'
 
 type FiscalRule = {
   id: string
