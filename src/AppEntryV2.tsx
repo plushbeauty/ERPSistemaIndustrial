@@ -94,7 +94,7 @@ const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/Financ
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
-const RoteiroOperacoes = lazy(() => import('./features/pcp/RoteiroOperacoes'))
+const RoteiroOperacoes = lazy(() => import('./pages/Engenharia_Roteiro_Producao_BOM'))
 const AuditoriaSaldos = lazy(() => import('./features/inventario/AuditoriaSaldos'))
 const BalancoEstoque = lazy(() => import('./features/inventario/BalancoEstoque'))
 const RegrasDepreciacao = lazy(() => import('./features/inventario/RegrasDepreciacao'))
@@ -351,7 +351,7 @@ export default function AppEntryV2() {
               <Route path="fiscal" element={<QualityPlanGate><Fiscal /></QualityPlanGate>} />
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
-              <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
+              <Route path="pcp/roteiros" element={<Navigate to="/pageprincipal/engenharia/roteiros" replace />} />
               <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
@@ -516,6 +516,7 @@ export default function AppEntryV2() {
               <Route path="logistica/romaneio-carga" element={<RomaneioCarga />} />
               <Route path="logistica/impressao-etiquetas" element={<ImpressaoEtiquetas />} />
               <Route path="engenharia" element={<QualityPlanGate><EngenhariaCentral /></QualityPlanGate>} />
+              <Route path="engenharia/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
               <Route path="engenharia/revisoes-bom" element={<QualityPlanGate><EngenhariaRevisoesBOM /></QualityPlanGate>} />
               <Route path="engenharia/ficha" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="engenharia/fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
