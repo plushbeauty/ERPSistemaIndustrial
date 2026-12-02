@@ -1173,11 +1173,11 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
+      "sha": "c1bc1c60b9291f8f14459c4beb3fe318ac2af881",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-PCP-PARADAS-ALERTAS-20261202-01 — controles 36px, relógio do PostgreSQL, trava única por empresa, alertas PCP e relatório A4 preservado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO FUNCIONAL E VISUAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; validação de build e Preview pendente."
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
@@ -1781,11 +1781,11 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "b15e652fff94d5a91a4d55c4860dd0d7a1591e8e",
+      "sha": "5f8e055f67e18f1a03d66400a7485aad72d2c189",
       "autor": "FernandoSch",
-      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-02 — Top Card restaurado; painel escolhido pelo setor da rota antes do título da rotina",
+      "revisao": "REV-SHELL-WINDOWS-36-MENU-LARANJA-20261202-01 — barra inferior 36px, botão Menu laranja e sino global preservado.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; hash travado para impedir regressão visual"
+      "statusAprovacao": "INCREMENTO VISUAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; validação de build e Preview pendente."
     },
     {
       "path": "src/components/layout/PageIntroCard.tsx",
