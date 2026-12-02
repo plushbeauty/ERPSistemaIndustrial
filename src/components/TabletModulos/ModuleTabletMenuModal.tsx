@@ -23,7 +23,6 @@ import {
   ShieldCheck,
   UserCog,
   Warehouse,
-  Wallet,
   Wrench,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
