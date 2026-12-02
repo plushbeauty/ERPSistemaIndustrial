@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "2208dfa37a88873aaeb4d3840a188885c9d884ca",
+      "sha": "e040f512dbb711b7d789a6dc524698661a76e255",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 + REV-HOME-MODAL-MODULO-20261202-01 — arte do carrossel e atalhos de módulos abrem painel flutuante acessível com detalhes do módulo selecionado.",
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 — preservada exatamente conforme o deployment READY 5fd2Q8u6u (commit c568d59cb6c241655042576b1eb7369798202339); imagem principal estática, sem carrossel.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "ALTERAÇÃO DE NAVEGAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; cinco artes oficiais preservadas."
+      "statusAprovacao": "VERSÃO APROVADA PELO PROPRIETÁRIO — fonte canônica: deployment READY 5fd2Q8u6u; hash SHA-1 Git blob fixado. Nenhuma tela/carrossel anterior pode substituir esta versão."
     },
     {
       "path": "src/styles/industrial-login.css",
