@@ -48,6 +48,7 @@ type Product = {
   custo_ultimo: number | null
   custo_medio: number | null
   ativo: boolean
+  unidade_venda: string | null
 }
 type CostHistory = {
   id: string
@@ -82,6 +83,13 @@ const monthLocal = () => todayLocal().slice(0, 7)
 const money = (value: number | null | undefined) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0))
 const numberValue = (value: string) => value.trim() === '' ? NaN : Number(value)
+const unitKey = (value: string | null | undefined) => {
+  const key = String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+  if (['UNIDADE', 'UND', 'UNID', 'UN', 'PC', 'PCS', 'PECA', 'PECAS'].includes(key)) return 'UN'
+  if (['HORA', 'HORAS', 'HR', 'H'].includes(key)) return 'H'
+  if (['QUILOGRAMA', 'QUILOGRAMAS', 'KGS'].includes(key)) return 'KG'
+  return key
+}
 const dateInForce = (item: Fixed, date: string) =>
   item.ativo && item.inicio_vigencia <= date && (!item.fim_vigencia || item.fim_vigencia >= date)
 
@@ -141,7 +149,7 @@ export default function CentralCustosIndustrial() {
             .eq('empresa_id', empresaId).order('descricao').order('id').range(from, to)),
         fetchAllPages<Product>((from, to) =>
           supabase.from('erp_produtos')
-            .select('id,codigo,nome,preco_venda,custo_ultimo,custo_medio,ativo', { count: 'exact' })
+            .select('id,codigo,nome,preco_venda,custo_ultimo,custo_medio,ativo,unidade_venda', { count: 'exact' })
             .eq('empresa_id', empresaId).eq('ativo', true).order('codigo').order('id').range(from, to)),
         fetchAllPages<CostHistory>((from, to) =>
           supabase.from('erp_custos_produtos')
@@ -166,6 +174,10 @@ export default function CentralCustosIndustrial() {
 
   const selected = products.find(product => product.id === calc.produto)
   const activeFixed = useMemo(() => fixed.filter(item => dateInForce(item, todayLocal())), [fixed])
+  const incompatibleRateio = useMemo(
+    () => selected ? activeFixed.filter(item => unitKey(item.unidade_rateio) !== unitKey(selected.unidade_venda)) : [],
+    [selected, activeFixed],
+  )
   const invalidRateio = useMemo(
     () => activeFixed.filter(item => item.volume_base_mensal == null || !Number.isFinite(Number(item.volume_base_mensal)) || Number(item.volume_base_mensal) <= 0),
     [activeFixed],
@@ -195,7 +207,7 @@ export default function CentralCustosIndustrial() {
       : 0
     const manufacturing = materials + labor + machines + energy + indirect + outsourcing + packaging + losses
     const total = manufacturing + fixedAllocated
-    const unitCost = inputsValid && invalidRateio.length === 0 ? total / quantity : null
+    const unitCost = inputsValid && invalidRateio.length === 0 && incompatibleRateio.length === 0 ? total / quantity : null
     const suggestedUnitPrice = unitCost == null ? null : unitCost * (1 + markup / 100)
     const suggestedBatchRevenue = suggestedUnitPrice == null ? null : suggestedUnitPrice * quantity
     const suggestedMarginValue = suggestedBatchRevenue == null ? null : suggestedBatchRevenue - total
@@ -211,7 +223,7 @@ export default function CentralCustosIndustrial() {
       suggestedMarginPercent, practicedUnitPrice, practicedMarginPercent,
       inputsValid,
     }
-  }, [calc, selected, technicalCost, activeFixed, invalidRateio])
+  }, [calc, selected, technicalCost, activeFixed, invalidRateio, incompatibleRateio])
 
   useEffect(() => {
     let current = true
@@ -412,6 +424,10 @@ export default function CentralCustosIndustrial() {
       showError('Gravação bloqueada: existe custo fixo ativo vigente com volume_base_mensal inválido. Corrija a base de rateio.')
       return
     }
+    if (incompatibleRateio.length) {
+      showError('Gravação bloqueada: a unidade de rateio dos custos fixos vigentes precisa corresponder à unidade de venda do produto. Não há conversão automática entre unidades diferentes.')
+      return
+    }
     if (calculation.unitCost == null || calculation.suggestedUnitPrice == null || !Number.isFinite(calculation.total)) {
       showError('Não foi possível calcular um custo total válido.')
       return
@@ -553,7 +569,7 @@ export default function CentralCustosIndustrial() {
             </article>
             <article className={cardClass}>
               <div className="mb-2 flex items-center gap-2"><Factory size={17} /><h2 className="text-xs font-bold">Formação do custo industrial</h2></div>
-              <p className="text-xs leading-5 text-[#456575]">O custo do lote agrega materiais, mão de obra, operações técnicas, energia, indiretos, terceirização, embalagem, perdas e absorção proporcional dos custos fixos vigentes.</p>
+              <p className="text-xs leading-5 text-[#456575]">O custo do lote agrega materiais, mão de obra, operações técnicas, energia, indiretos, terceirização, embalagem, perdas e absorção proporcional dos custos fixos vigentes, exigindo unidade de rateio compatível com a unidade de venda do produto.</p>
             </article>
           </div>
         </section>
@@ -701,7 +717,7 @@ export default function CentralCustosIndustrial() {
                 <div className="rounded bg-[#F4FBFD] p-2"><span className={labelClass}>Margem real praticada sobre venda</span><strong className="text-sm">{calculation.practicedMarginPercent == null ? 'Sem preço praticado' : calculation.practicedMarginPercent.toFixed(2) + '%'}</strong></div>
               </div>
               <p className="mt-2 text-[10px] text-[#587482]">Preço sugerido unitário = custo unitário × (1 + markup%). Receita estimada do lote = preço sugerido unitário × quantidade.</p>
-              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || Boolean(technicalError) || invalidRateio.length > 0 || !calculation.inputsValid}>
+              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || Boolean(technicalError) || invalidRateio.length > 0 || incompatibleRateio.length > 0 || !calculation.inputsValid}>
                 <Calculator size={14} /> {saving ? 'Gravando…' : 'Gravar apuração planejada'}
               </button>
             </article>
