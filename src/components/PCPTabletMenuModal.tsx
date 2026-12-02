@@ -28,7 +28,7 @@ const processSheetItems: readonly ModuleItem[] = [
 const modules: readonly ModuleItem[] = [
   { number: 'P01', label: 'VISÃO GERAL', description: 'Indicadores, ordens abertas e alertas do PCP.', route: '/pcp', icon: Gauge },
   { number: 'P02', label: 'ORDENS INDUSTRIAIS', description: 'Carteira de ordens e apontamentos de produção.', route: '/pcp/ordens-industriais', icon: ClipboardList },
-  { number: 'P03', label: 'ORDENS / MRP', description: 'Ordens, vínculo com pedidos e necessidades de materiais.', route: '/pcp/ordens', icon: Boxes },
+  { number: 'P03', label: 'ORDENS DE PRODUÇÃO (OP)', description: 'Ordens, cronograma, BOM e necessidades de materiais.', route: '/pcp/ordens', icon: Boxes },
   { number: 'P04', label: 'DEMANDA', description: 'Demanda comercial que alimenta o planejamento.', route: '/pcp/demanda', icon: PackageSearch },
   { number: 'P16', label: 'PEDIDOS PENDENTES', description: 'Carteira comercial, saldo de estoque e geração de OP vinculada ao pedido.', route: '/pcp/pedidos-pendentes', icon: ShoppingCart },
   { number: 'P17', label: 'VALIDADOR DE FLUXO', description: 'Simulação de saldo livre, reserva e encaminhamento para OP; não grava dados reais.', route: '/pcp/valida-fluxo', icon: FlaskConical },
