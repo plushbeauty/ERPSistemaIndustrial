@@ -10,3 +10,15 @@ Essas telas não tinham rota nem alcançabilidade no grafo oficial do aplicativo
 - `Estoque/`: cópia não roteada de movimentações e saldo de almoxarifado.
 
 A restauração de qualquer item exige auditoria de contrato Supabase, sessão/RBAC, isolamento por empresa, rota e inclusão explícita no manifesto oficial.
+
+## Arquivos incorporados de commits recentes de `main` (2026-12-02)
+
+Também foram preservadas fora de `src/pages/` as 12 páginas recém-adicionadas sem rota/alcançabilidade oficial:
+- Financeiro: baixa de título, centros de custo, conciliação bancária, custo padrão, DRE gerencial e plano de contas.
+- Comercial: pedidos e faturamento.
+- Compras: pedidos e recebimento.
+- Estoque: movimentação e saldo.
+- PCP: controle de moagem/mistura e explosão MRP.
+- Qualidade: inspeção de processo.
+
+Nenhum desses componentes foi apagado; foram retirados do bundle ativo até que cada módulo receba rota, menu, contrato Supabase/RBAC e homologação próprios.
