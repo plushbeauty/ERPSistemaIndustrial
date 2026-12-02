@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — restaura a abertura visual do workspace e integra clique na arte do setor ao painel flutuante correspondente.
+ * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; locks preservam esta versão para impedir regressão a telas antigas.
+ */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
