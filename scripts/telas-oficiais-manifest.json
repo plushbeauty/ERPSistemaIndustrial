@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "c534d36ef197495c68bf72da59537bdd0c5af409",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FICHA-VALIDACAO-FUNCIONAL-20261127-01 + REV-NOME-PUBLICO-20261202-01 — trava contra duplo clique, validação numérica e confirmação de gravação preservadas; nomenclatura interna removida.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO DE NOMENCLATURA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; lógica de persistência e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "fac9f3dde9b0c72b3804f8a39410fe16a5ab5f28",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 + REV-RECUPERACAO-PRODUTOS-20261202-01 — navegação de abas sincronizada com URL; cabeçalho TypeScript restaurado sem alterar o fluxo funcional.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "AJUSTE DE COMPILAÇÃO E INTEGRIDADE AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; contrato funcional preservado."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
