@@ -200,7 +200,7 @@ export default function FinanceiroCustoPadrao() {
             .eq('empresa_id', empresa).in('id', componentIds)
             .order('codigo', { ascending: true }).order('id', { ascending: true }).range(from, to)
         ),
-        fetchAllPages<{ produto_id: string }>((from, to) =>
+        fetchAllPages<{ id: string; produto_id: string }>((from, to) =>
           supabase.from('erp_fichas_tecnicas')
             .select('id,produto_id', { count: 'exact' })
             .eq('empresa_id', empresa).eq('ativa', true).in('produto_id', componentIds)
