@@ -184,6 +184,8 @@ const PCPSequenciamento = lazyPage(() => import('./pages/PCPSequenciamento'), 'P
 const PCPPlanejamentoIndustrial = lazyPage(() => import('./pages/PCPPlanejamentoIndustrial'), 'PCPPlanejamentoIndustrial')
 const PCPProgramacaoGantt = lazyPage(() => import('./pages/PCPProgramacaoGantt'), 'PCPProgramacaoGantt')
 const PCPOrdensProducao = lazyPage(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'), 'PCPOrdensProducao')
+const CadastroMoldesFerramentaria = lazyPage(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'), 'CadastroMoldesFerramentaria')
+const TrocaMoldeSetup = lazyPage(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'), 'TrocaMoldeSetup')
 const PCPAgendaMaquinas = lazyPage(() => import('./pages/PCPAgendaMaquinas'), 'PCPAgendaMaquinas')
 const HelpPCPFichas = lazyPage(() => import('./pages/HelpPCPFichas'), 'HelpPCPFichas')
 const PCPDashboardOEE = lazyPage(() => import('./pages/PCPDashboardOEE'), 'PCPDashboardOEE')
@@ -455,6 +457,8 @@ export default function AppEntryV2() {
               <Route path="pcp/planejamento" element={<QualityPlanGate><PCPPlanejamentoIndustrial /></QualityPlanGate>} />
               <Route path="pcp/programacao-gantt" element={<QualityPlanGate><PCPProgramacaoGantt /></QualityPlanGate>} />
               <Route path="pcp/agenda-maquinas" element={<QualityPlanGate><PCPAgendaMaquinas /></QualityPlanGate>} />
+              <Route path="pcp/moldes-ferramentaria" element={<QualityPlanGate><CadastroMoldesFerramentaria /></QualityPlanGate>} />
+              <Route path="pcp/troca-molde-setup" element={<QualityPlanGate><TrocaMoldeSetup /></QualityPlanGate>} />
               <Route path="ajuda/pcp-fichas-processo" element={<HelpPCPFichas />} />
               <Route path="pcp/mrp-ii" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="pcp/execucao-industrial" element={<QualityPlanGate><PCPExecucaoIndustrial /></QualityPlanGate>} />
@@ -503,7 +507,7 @@ export default function AppEntryV2() {
               <Route path="estoque/curva-abc" element={<EstoqueCurvaABC />} />
               <Route path="ajuda/backups" element={<HelpBackups />} />
               <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
-              <Route path="moldes-injecao" element={<QualityPlanGate><MoldesFerramentaria /></QualityPlanGate>} />
+              <Route path="moldes-injecao" element={<Navigate to="/pageprincipal/pcp/moldes-ferramentaria" replace />} />
               <Route path="ficha-engenharia" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="qualidade/refugos" element={<QualityPlanGate><QualidadeRefugos /></QualityPlanGate>} />
