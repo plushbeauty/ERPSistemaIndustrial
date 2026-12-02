@@ -133,11 +133,11 @@
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "c84e39b39a6f9e8afc68b0c263cab6041d60ed62",
+      "sha": "251108a72aa9126dd1739116f8a0f7cc1a8c2be3",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-01 — escopo explícito por empresa e limpeza limitada aos registros exibidos",
+      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-02 — tenant explícito; exclusão permanente temporariamente bloqueada até correção RBAC no banco",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REVISAO TECNICA INTEGRADA; VALIDACAO CI PENDENTE"
+      "statusAprovacao": "CONSULTA INTEGRADA; EXCLUSAO BLOQUEADA ATE HARDENING RBAC E VALIDACAO CI"
     },
     {
       "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
