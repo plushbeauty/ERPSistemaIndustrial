@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-02
- * @REVISAO: REV-PCP-PARADAS-ALERTAS-20261202-01 — controles 36px, horário de abertura/encerramento pelo relógio do PostgreSQL, trava única no banco e histórico/A4 preservados
+ * @REVISAO: REV-PCP-PARADAS-ALERTAS-20261202-02 — controles 36px, horário do PostgreSQL, trava única no banco, vínculo do operador e histórico/A4 preservados
  * @STATUS_APROVACAO: AJUSTE FUNCIONAL E VISUAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; tabela existente, RLS/RBAC preservados.
  */
 /**
@@ -103,7 +103,17 @@ export default function PCPParadasMaquina() {
     if (activeStop) { setError('Já existe uma parada aberta. Encerre-a antes de iniciar outra.'); return }
     setSaving(true); setError(''); setMessage('')
     try {
-      const result = await supabase.from('erp_producao_paradas').insert({ empresa_id: companyId, maquina_id: machineId, ordem_producao_id: orderId || null, motivo: reason, observacao: observation.trim() || null, status: 'ABERTA' }).select('id,inicio').single()
+      const operator = await supabase.rpc('erp_operador_sessao_funcionario_id')
+      if (operator.error) throw operator.error
+      const result = await supabase.from('erp_producao_paradas').insert({
+        empresa_id: companyId,
+        maquina_id: machineId,
+        ordem_producao_id: orderId || null,
+        motivo: reason,
+        observacao: observation.trim() || null,
+        status: 'ABERTA',
+        ...(operator.data ? { operador_id: operator.data } : {}),
+      }).select('id,inicio').single()
       if (result.error) throw result.error
       setMessage('Parada registrada no banco de produção. Cronômetro iniciado.')
       await loadData()
@@ -119,7 +129,13 @@ export default function PCPParadasMaquina() {
     if (!companyId || !activeStop) { setError('Não existe parada aberta para encerrar.'); return }
     setSaving(true); setError(''); setMessage('')
     try {
-      const result = await supabase.from('erp_producao_paradas').update({ status: 'ENCERRADA', observacao: observation.trim() || null }).eq('empresa_id', companyId).eq('id', activeStop.id).eq('status', 'ABERTA').is('fim', null).select('id,fim').maybeSingle()
+      const operator = await supabase.rpc('erp_operador_sessao_funcionario_id')
+      if (operator.error) throw operator.error
+      const result = await supabase.from('erp_producao_paradas').update({
+        status: 'ENCERRADA',
+        observacao: observation.trim() || null,
+        ...(operator.data ? { encerrado_por_operador_id: operator.data } : {}),
+      }).eq('empresa_id', companyId).eq('id', activeStop.id).eq('status', 'ABERTA').is('fim', null).select('id,fim').maybeSingle()
       if (result.error) throw result.error
       if (!result.data?.fim) throw new Error('O banco não retornou o horário oficial de encerramento da parada.')
       setMessage('Parada encerrada. Duração final: ' + formatMinutes(minutesBetween(activeStop.inicio, result.data.fim)))
