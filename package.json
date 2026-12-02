@@ -35,7 +35,7 @@
     "audit": "npm run type-check",
     "preview": "vite preview",
     "audit:brutal": "node scripts/auditoria-brutal.mjs",
-    "audit:all": "npm run audit:brutal && npm run audit:global && npm run audit:interactions",
+    "audit:all": "npm run audit:brutal && npm run audit:global && npm run audit:interactions && npm run audit:pages-db",
     "audit:security": "npm run audit:global && npm run audit:brutal",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "lint:check": "eslint . --ext .js,.jsx,.ts,.tsx",
