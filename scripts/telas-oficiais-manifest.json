@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "650ea8f219dd70d577d5ba98425d8bf13238e13a",
+      "sha": "f787f9ebed220ef2990d8701c90c129884ff6a14",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-01 — paginação integral, colunas de estoque/endereço e cadastro/edição pela RPC transacional.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-02 — limite SKU compatível com varchar(50) e precisão de seis casas nos parâmetros numéricos.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
