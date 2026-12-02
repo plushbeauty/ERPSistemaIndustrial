@@ -256,6 +256,16 @@ export default function QualidadeInspecaoProcessoVersionada() {
       if (resultado !== 'APROVADO' && acaoBloqueio === 'NENHUMA') throw new Error('Inspeção não aprovada exige uma ação de bloqueio.')
 
       const user = await supabase.auth.getUser()
+      if (user.error || !user.data.user) throw user.error ?? new Error('Sessão autenticada não identificada.')
+      const profile = await supabase.from('erp_usuarios')
+        .select('id')
+        .eq('auth_user_id', user.data.user.id)
+        .eq('empresa_id', empresaId)
+        .eq('ativo', true)
+        .is('deleted_at', null)
+        .maybeSingle()
+      if (profile.error) throw profile.error
+      if (!profile.data?.id) throw new Error('Cadastro ativo do inspetor não encontrado na empresa atual.')
       const snapshot = {
         id: selectedTemplate.id,
         codigo: selectedTemplate.codigo,
@@ -301,7 +311,7 @@ export default function QualidadeInspecaoProcessoVersionada() {
           unidade: item.unidade.trim(),
         })),
         acao_bloqueio: resultado === 'APROVADO' ? 'NENHUMA' : acaoBloqueio,
-        criado_por: user.data.user?.id ?? null,
+        created_by: profile.data.id,
       })
       if (result.error) throw result.error
       setNotice('Inspeção salva no banco real com revisão e snapshot imutável do template.')
