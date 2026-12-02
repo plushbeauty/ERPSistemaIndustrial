@@ -53,31 +53,7 @@ CREATE POLICY erp_expedicao_romaneio_fila_select_tenant
     OR public.erp_is_master()
   );
 
-DROP POLICY IF EXISTS erp_expedicao_romaneio_fila_insert_tenant
-  ON public.erp_expedicao_romaneio_fila;
-CREATE POLICY erp_expedicao_romaneio_fila_insert_tenant
-  ON public.erp_expedicao_romaneio_fila
-  FOR INSERT TO authenticated
-  WITH CHECK (
-    empresa_id = public.erp_current_empresa_id()
-    OR public.erp_is_master()
-  );
-
-DROP POLICY IF EXISTS erp_expedicao_romaneio_fila_update_tenant
-  ON public.erp_expedicao_romaneio_fila;
-CREATE POLICY erp_expedicao_romaneio_fila_update_tenant
-  ON public.erp_expedicao_romaneio_fila
-  FOR UPDATE TO authenticated
-  USING (
-    empresa_id = public.erp_current_empresa_id()
-    OR public.erp_is_master()
-  )
-  WITH CHECK (
-    empresa_id = public.erp_current_empresa_id()
-    OR public.erp_is_master()
-  );
-
-GRANT SELECT, INSERT, UPDATE ON public.erp_expedicao_romaneio_fila TO authenticated;
+GRANT SELECT ON public.erp_expedicao_romaneio_fila TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.erp_enfileirar_romaneio_nfe_autorizada()
 RETURNS trigger
@@ -99,7 +75,146 @@ BEGIN
      OR NEW.numero IS NULL OR NEW.numero <= 0
      OR NEW.serie IS NULL OR NEW.serie <= 0
      OR NEW.data_emissao IS NULL
-     OR NEW.chave_acesso !~ '^[0-9]{44}$'
+     OR coalesce(NEW.chave_acesso, '') !~ '^[0-9]{44}
+     OR nullif(btrim(NEW.destinatario_nome), '') IS NULL
+     OR regexp_replace(coalesce(NEW.destinatario_documento, ''), '[^0-9]', '', 'g') !~ '^[0-9]{11}([0-9]{3})?
+     OR nullif(btrim(NEW.destinatario_cidade), '') IS NULL
+     OR nullif(btrim(NEW.destinatario_uf), '') IS NULL
+     OR NEW.volumes IS NULL OR NEW.volumes <= 0
+     OR NEW.peso_bruto IS NULL OR NEW.peso_bruto <= 0
+     OR NEW.peso_liquido IS NULL OR NEW.peso_liquido < 0
+     OR NEW.peso_bruto < NEW.peso_liquido
+  THEN
+    RETURN NEW;
+  END IF;
+
+  INSERT INTO public.erp_expedicao_romaneio_fila (
+    empresa_id, documento_fiscal_id, numero, serie, chave_acesso,
+    data_emissao, destinatario_nome, destinatario_documento,
+    destinatario_cidade, destinatario_uf, volumes,
+    peso_liquido, peso_bruto, transportadora, modalidade_frete
+  )
+  VALUES (
+    NEW.empresa_id, NEW.id, NEW.numero, NEW.serie, NEW.chave_acesso,
+    NEW.data_emissao, btrim(NEW.destinatario_nome),
+    regexp_replace(NEW.destinatario_documento, '[^0-9]', '', 'g'),
+    btrim(NEW.destinatario_cidade), upper(btrim(NEW.destinatario_uf)),
+    NEW.volumes, NEW.peso_liquido, NEW.peso_bruto,
+    nullif(btrim(NEW.transportadora), ''),
+    nullif(btrim(NEW.modalidade_frete), '')
+  )
+  ON CONFLICT (documento_fiscal_id) DO NOTHING;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_erp_documentos_fiscais_romaneio_autorizada
+  ON public.erp_documentos_fiscais;
+CREATE TRIGGER trg_erp_documentos_fiscais_romaneio_autorizada
+AFTER UPDATE OF status ON public.erp_documentos_fiscais
+FOR EACH ROW
+WHEN (
+  lower(btrim(coalesce(NEW.status, ''))) = 'autorizada'
+  AND lower(btrim(coalesce(OLD.status, ''))) <> 'autorizada'
+)
+EXECUTE FUNCTION public.erp_enfileirar_romaneio_nfe_autorizada();
+
+COMMENT ON TABLE public.erp_expedicao_romaneio_fila IS
+  'Fila idempotente de romaneio para NF-e autorizada com dados logísticos completos; não substitui a expedição.';
+
+     OR nullif(btrim(NEW.destinatario_nome), '') IS NULL
+     OR coalesce(NEW.destinatario_documento, '') !~ '^[0-9]{11}([0-9]{3})?$'
+     OR nullif(btrim(NEW.destinatario_cidade), '') IS NULL
+     OR nullif(btrim(NEW.destinatario_uf), '') IS NULL
+     OR NEW.volumes IS NULL OR NEW.volumes <= 0
+     OR NEW.peso_bruto IS NULL OR NEW.peso_bruto <= 0
+     OR NEW.peso_liquido IS NULL OR NEW.peso_liquido < 0
+     OR NEW.peso_bruto < NEW.peso_liquido
+  THEN
+    RETURN NEW;
+  END IF;
+
+  INSERT INTO public.erp_expedicao_romaneio_fila (
+    empresa_id, documento_fiscal_id, numero, serie, chave_acesso,
+    data_emissao, destinatario_nome, destinatario_documento,
+    destinatario_cidade, destinatario_uf, volumes,
+    peso_liquido, peso_bruto, transportadora, modalidade_frete
+  )
+  VALUES (
+    NEW.empresa_id, NEW.id, NEW.numero, NEW.serie, NEW.chave_acesso,
+    NEW.data_emissao, btrim(NEW.destinatario_nome),
+    regexp_replace(NEW.destinatario_documento, '[^0-9]', '', 'g'),
+    btrim(NEW.destinatario_cidade), upper(btrim(NEW.destinatario_uf)),
+    NEW.volumes, NEW.peso_liquido, NEW.peso_bruto,
+    nullif(btrim(NEW.transportadora), ''),
+    nullif(btrim(NEW.modalidade_frete), '')
+  )
+  ON CONFLICT (documento_fiscal_id) DO NOTHING;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_erp_documentos_fiscais_romaneio_autorizada
+  ON public.erp_documentos_fiscais;
+CREATE TRIGGER trg_erp_documentos_fiscais_romaneio_autorizada
+AFTER UPDATE OF status ON public.erp_documentos_fiscais
+FOR EACH ROW
+WHEN (
+  lower(btrim(coalesce(NEW.status, ''))) = 'autorizada'
+  AND lower(btrim(coalesce(OLD.status, ''))) <> 'autorizada'
+)
+EXECUTE FUNCTION public.erp_enfileirar_romaneio_nfe_autorizada();
+
+COMMENT ON TABLE public.erp_expedicao_romaneio_fila IS
+  'Fila idempotente de romaneio para NF-e autorizada com dados logísticos completos; não substitui a expedição.';
+
+     OR nullif(btrim(NEW.destinatario_cidade), '') IS NULL
+     OR nullif(btrim(NEW.destinatario_uf), '') IS NULL
+     OR NEW.volumes IS NULL OR NEW.volumes <= 0
+     OR NEW.peso_bruto IS NULL OR NEW.peso_bruto <= 0
+     OR NEW.peso_liquido IS NULL OR NEW.peso_liquido < 0
+     OR NEW.peso_bruto < NEW.peso_liquido
+  THEN
+    RETURN NEW;
+  END IF;
+
+  INSERT INTO public.erp_expedicao_romaneio_fila (
+    empresa_id, documento_fiscal_id, numero, serie, chave_acesso,
+    data_emissao, destinatario_nome, destinatario_documento,
+    destinatario_cidade, destinatario_uf, volumes,
+    peso_liquido, peso_bruto, transportadora, modalidade_frete
+  )
+  VALUES (
+    NEW.empresa_id, NEW.id, NEW.numero, NEW.serie, NEW.chave_acesso,
+    NEW.data_emissao, btrim(NEW.destinatario_nome),
+    regexp_replace(NEW.destinatario_documento, '[^0-9]', '', 'g'),
+    btrim(NEW.destinatario_cidade), upper(btrim(NEW.destinatario_uf)),
+    NEW.volumes, NEW.peso_liquido, NEW.peso_bruto,
+    nullif(btrim(NEW.transportadora), ''),
+    nullif(btrim(NEW.modalidade_frete), '')
+  )
+  ON CONFLICT (documento_fiscal_id) DO NOTHING;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_erp_documentos_fiscais_romaneio_autorizada
+  ON public.erp_documentos_fiscais;
+CREATE TRIGGER trg_erp_documentos_fiscais_romaneio_autorizada
+AFTER UPDATE OF status ON public.erp_documentos_fiscais
+FOR EACH ROW
+WHEN (
+  lower(btrim(coalesce(NEW.status, ''))) = 'autorizada'
+  AND lower(btrim(coalesce(OLD.status, ''))) <> 'autorizada'
+)
+EXECUTE FUNCTION public.erp_enfileirar_romaneio_nfe_autorizada();
+
+COMMENT ON TABLE public.erp_expedicao_romaneio_fila IS
+  'Fila idempotente de romaneio para NF-e autorizada com dados logísticos completos; não substitui a expedição.';
+
      OR nullif(btrim(NEW.destinatario_nome), '') IS NULL
      OR coalesce(NEW.destinatario_documento, '') !~ '^[0-9]{11}([0-9]{3})?$'
      OR nullif(btrim(NEW.destinatario_cidade), '') IS NULL
