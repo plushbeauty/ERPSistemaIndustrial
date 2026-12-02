@@ -160,3 +160,39 @@
     height: 36px;
   }
 }
+
+/* O laranja #F97316 pertence exclusivamente ao selo ATUALIZADO do menu principal. */
+.erp-windows-updated-mark {
+  margin-left: auto;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: 0;
+  border-radius: 3px;
+  background: #f97316;
+  color: #ffffff;
+  padding: 2px 5px;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 12px;
+  letter-spacing: .04em;
+}
+.erp-horizontal-workspace .erp-page-intro-help-toggle {
+  display: inline-flex;
+  min-height: 32px;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d3e3ea;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #123b50;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.erp-horizontal-workspace .erp-page-intro-help-toggle:hover {
+  border-color: #2d8db8;
+  background: #f4fbfd;
+  color: #123b50;
+}
