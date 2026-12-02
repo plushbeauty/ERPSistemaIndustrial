@@ -78,12 +78,12 @@ export default function ChaoFabricaMES() {
         if (!usuario?.empresa_id) throw new Error('Usuário sem empresa ativa vinculada.')
 
         const [permissaoLeitura, permissaoEdicao] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'read' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
         ])
         if (permissaoLeitura.error) throw permissaoLeitura.error
         if (permissaoEdicao.error) throw permissaoEdicao.error
-        if (permissaoLeitura.data !== true) throw new Error('Perfil sem permissão para visualizar o Chão de Fábrica (MES).')
+        if (permissaoLeitura.data !== true) throw new Error('Perfil sem permissão production.read para visualizar o Chão de Fábrica (MES).')
 
         if (alive) {
           setEmpresaId(usuario.empresa_id)
