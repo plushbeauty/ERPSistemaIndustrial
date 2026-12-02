@@ -62,13 +62,13 @@ const menus: MenuItem[] = [
     { label: 'Turnos e escalas', route: '/pageprincipal/rh/turnos', icon: Clock },
     { label: 'EPIs', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
     { label: 'Entregas de EPI', route: '/pageprincipal/rh/epis/entregas', icon: ClipboardList },
-  ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
+  ] },  { label: 'PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
     
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
     { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
-    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens', icon: Factory },
+    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens-producao', icon: Factory },
     { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
     { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
     { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
@@ -77,11 +77,16 @@ const menus: MenuItem[] = [
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
-  ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
+  ] },  { label: 'Produção', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Factory, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
+    { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/producao/moldes', icon: Boxes },
+    { label: 'Troca de Molde / Setup', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
+    { label: 'Terminal de Máquina', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
+    { label: 'Chão de Fábrica (MES)', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
+    { label: 'Tablet Produção', route: '/pageprincipal/producao', icon: Monitor, action: 'moduleTablet', tabletKey: 'pcp' },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
@@ -401,6 +406,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         </div>
         <div className="erp-windows-session">
           <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(now)} <span>·</span> {new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
+          <button type="button" className="v7-top-tablet" title="Abrir modo Tablet de Produção" aria-label="Abrir modo Tablet de Produção" onClick={() => setSgqTabletKey('pcp')}><Monitor size={14} /> Tablet</button>
           <div className="erp-windows-user"><UserRound size={14} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span></div>
           <button type="button" className="erp-windows-help" title="Ajuda da tela atual" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15} /></button>
           <button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13} /></button>
