@@ -52,7 +52,8 @@
     "verify:compras-rfq-premium-lock": "node scripts/verify-compras-rfq-premium-lock.mjs",
     "audit:ui-standardization": "node scripts/audit-erp-ui-standardization.mjs",
     "verify:reset-contract": "node scripts/verify-reset-contract.mjs",
-    "verify:contextual-help": "node scripts/verify-contextual-help.mjs"
+    "verify:contextual-help": "node scripts/verify-contextual-help.mjs",
+    "audit:pages-db": "node scripts/audit-pages-database-connectivity.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",
