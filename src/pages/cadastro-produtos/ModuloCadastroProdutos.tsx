@@ -1,5 +1,8 @@
+/**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-27
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO_ATUAL: REV-RECUPERACAO-PRODUTOS-20261202-01 — restaura abertura do bloco de autoria e corrige sintaxe TypeScript
+ * @STATUS_APROVACAO: AJUSTE DE COMPILACAO AUTORIZADO PELO PROPRIETARIO EM 2026-12-02
  * @REVISAO: REV-PRODUTOS-TELA-UNICA-20261127-02 — aba sincronizada com a URL (?aba=), menu de abas único,
  *           ficha nova x edição separadas, rota da mesa centralizada
  * @REVISAO_ANTERIOR: REV-PRODUTOS-TELA-UNICA-20261104-01 — tela principal de /cadastros/produtos
