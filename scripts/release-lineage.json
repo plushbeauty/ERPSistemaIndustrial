@@ -36,6 +36,11 @@
     "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
     "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
     "scripts/audit-pages-database-connectivity.mjs",
-    "scripts/verify-tablet-modules-contract.mjs"
+    "scripts/verify-tablet-modules-contract.mjs",
+    "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+    "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+    "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+    "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+    "supabase/migrations/20261202190000_pcp_mes_views_security_invoker.sql"
   ]
 }
