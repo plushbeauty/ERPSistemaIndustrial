@@ -4,7 +4,8 @@ import { supabase } from '../../../lib/supabaseClient'
 type OrdemProducaoRow = {
   id: string
   numero_op: string
-  produto_id: string
+  produto_id: string | null
+  quantidade: number
   produto_codigo?: string
   produto_descricao?: string
   quantidade_planejada: number
@@ -21,14 +22,7 @@ type OrdemProducaoRow = {
   observacoes: string | null
 }
 
-type ItemBOMRow = {
-  id: string
-  material_codigo: string
-  material_descricao: string
-  quantidade_necessaria: number
-  quantidade_disponivel: number
-  status_reserva: string
-}
+type ProdutoOption = SelectOption & { codigo: string; nome: string }
 
 type SelectOption = {
   id: string
@@ -51,11 +45,11 @@ export default function PCPOrdensProducao() {
   const [ordens, setOrdens] = useState<OrdemProducaoRow[]>([])
   const [maquinas, setMaquinas] = useState<SelectOption[]>([])
   const [moldes, setMoldes] = useState<SelectOption[]>([])
-  const [materiaisBom, setMateriaisBom] = useState<ItemBOMRow[]>([])
+  const [produtos, setProdutos] = useState<ProdutoOption[]>([])
 
   // Seleção / Formulário Detalhes da OP
   const [selectedOpId, setSelectedOpId] = useState<string | null>(null)
-  const [formProdutoCodigo, setFormProdutoCodigo] = useState<string>('')
+  const [formProdutoId, setFormProdutoId] = useState<string>('')
   const [formQtdPlanejada, setFormQtdPlanejada] = useState<string>('')
   const [formPrioridadeLote, setFormPrioridadeLote] = useState<string>('')
   const [formMaquinaId, setFormMaquinaId] = useState<string>('')
@@ -107,24 +101,24 @@ export default function PCPOrdensProducao() {
     if (!empresaId) return
     let alive = true
     const loadCatalogos = async () => {
-      const [{ data: maqData }, { data: moldeData }] = await Promise.all([
-        supabase
-          .from('erp_maquinas')
-          .select('id, codigo, nome')
-          .eq('empresa_id', empresaId)
-          .eq('ativo', true)
-          .order('nome'),
-        supabase
-          .from('erp_moldes')
-          .select('id, codigo, nome')
-          .eq('empresa_id', empresaId)
-          .eq('ativo', true)
-          .order('nome'),
+      const [maqResult, moldeResult, produtoResult] = await Promise.all([
+        supabase.from('erp_maquinas').select('id,codigo,nome').eq('empresa_id', empresaId).eq('ativo', true).order('nome'),
+        supabase.from('erp_moldes').select('id,codigo,nome').eq('empresa_id', empresaId).eq('ativo', true).order('nome'),
+        supabase.from('erp_produtos').select('id,codigo,nome').eq('empresa_id', empresaId).eq('ativo', true).order('codigo'),
       ])
-
       if (!alive) return
-      setMaquinas((maqData ?? []).map((m) => ({ id: m.id, label: m.codigo ? `${m.codigo} - ${m.nome}` : m.nome })))
-      setMoldes((moldeData ?? []).map((m) => ({ id: m.id, label: m.codigo ? `${m.codigo} - ${m.nome}` : m.nome })))
+      if (maqResult.error || moldeResult.error || produtoResult.error) {
+        setError(maqResult.error?.message ?? moldeResult.error?.message ?? produtoResult.error?.message ?? 'Falha ao carregar catálogos.')
+        return
+      }
+      setMaquinas((maqResult.data ?? []).map(item => ({ id: item.id, label: item.codigo ? item.codigo + ' - ' + item.nome : item.nome })))
+      setMoldes((moldeResult.data ?? []).map(item => ({ id: item.id, label: item.codigo ? item.codigo + ' - ' + item.nome : item.nome })))
+      setProdutos((produtoResult.data ?? []).map(item => ({
+        id: item.id,
+        codigo: item.codigo,
+        nome: item.nome,
+        label: item.codigo + ' - ' + item.nome,
+      })))
     }
     void loadCatalogos()
     return () => { alive = false }
@@ -144,14 +138,27 @@ export default function PCPOrdensProducao() {
       if (filtroMaquina) query = query.eq('maquina_id', filtroMaquina)
       if (filtroStatus) query = query.eq('status', filtroStatus)
       if (filtroPrazo) query = query.lte('prazo_entrega', filtroPrazo)
-      if (filtroBusca.trim()) {
-        query = query.or(`numero_op.ilike.%${filtroBusca.trim()}%,produto_codigo.ilike.%${filtroBusca.trim()}%,produto_descricao.ilike.%${filtroBusca.trim()}%`)
-      }
 
       const { data, error: queryErr } = await query
       if (queryErr) throw queryErr
 
-      setOrdens((data as OrdemProducaoRow[]) ?? [])
+      const produtoPorId = new Map(produtos.map(item => [item.id, item]))
+      const maquinaPorId = new Map(maquinas.map(item => [item.id, item.label]))
+      const moldePorId = new Map(moldes.map(item => [item.id, item.label]))
+      const enriched = ((data ?? []) as OrdemProducaoRow[]).map(op => {
+        const produto = op.produto_id ? produtoPorId.get(op.produto_id) : undefined
+        return {
+          ...op,
+          produto_codigo: produto?.codigo,
+          produto_descricao: produto?.nome,
+          maquina_nome: op.maquina_id ? maquinaPorId.get(op.maquina_id) : undefined,
+          molde_nome: op.molde_id ? moldePorId.get(op.molde_id) : undefined,
+        }
+      })
+      const termo = filtroBusca.trim().toLocaleLowerCase('pt-BR')
+      setOrdens(termo
+        ? enriched.filter(op => [op.numero_op, op.produto_codigo, op.produto_descricao].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR').includes(termo))
+        : enriched)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao carregar Ordens de Produção.')
     } finally {
@@ -161,22 +168,21 @@ export default function PCPOrdensProducao() {
 
   useEffect(() => {
     void carregarOrdens()
-  }, [empresaId, filtroMaquina, filtroStatus, filtroPrazo])
+  }, [empresaId, filtroMaquina, filtroStatus, filtroPrazo, filtroBusca, produtos, maquinas, moldes])
 
   const selecionarOP = (op: OrdemProducaoRow) => {
     setSelectedOpId(op.id)
-    setFormProdutoCodigo(op.produto_codigo ?? '')
+    setFormProdutoId(op.produto_id ?? '')
     setFormQtdPlanejada(String(op.quantidade_planejada ?? ''))
     setFormPrioridadeLote(op.prioridade_lote ?? '')
     setFormMaquinaId(op.maquina_id ?? '')
     setFormMoldeId(op.molde_id ?? '')
     setFormObservacoes(op.observacoes ?? '')
-    setMateriaisBom([])
   }
 
   const limparFormularioNovaOP = () => {
     setSelectedOpId(null)
-    setFormProdutoCodigo('')
+    setFormProdutoId('')
     setFormQtdPlanejada('')
     setFormPrioridadeLote('')
     setFormMaquinaId('')
@@ -187,13 +193,15 @@ export default function PCPOrdensProducao() {
 
   const salvarOP = async () => {
     if (!empresaId || !canEdit) return
+    const quantidade = Number(formQtdPlanejada)
+    if (!formProdutoId || !Number.isFinite(quantidade) || quantidade <= 0) {
+      setError('Selecione um produto ativo e informe uma quantidade planejada maior que zero.')
+      return
+    }
     setSaving(true)
     setError('')
     try {
-      const payload = {
-        empresa_id: empresaId,
-        produto_codigo: formProdutoCodigo.trim(),
-        quantidade_planejada: Number(formQtdPlanejada) || 0,
+      const complemento = {
         prioridade_lote: formPrioridadeLote.trim() || null,
         maquina_id: formMaquinaId || null,
         molde_id: formMoldeId || null,
@@ -203,17 +211,36 @@ export default function PCPOrdensProducao() {
       if (selectedOpId) {
         const { error: updErr } = await supabase
           .from('erp_ordens_producao')
-          .update(payload)
+          .update({
+            ...complemento,
+            produto_id: formProdutoId,
+            quantidade,
+            quantidade_planejada: quantidade,
+          })
           .eq('id', selectedOpId)
           .eq('empresa_id', empresaId)
         if (updErr) throw updErr
       } else {
-        const { error: insErr } = await supabase
+        const { data: createdRows, error: createErr } = await supabase.rpc('erp_criar_ordem_producao_v2', {
+          p_produto_id: formProdutoId,
+          p_quantidade: quantidade,
+          p_pedido_venda_id: null,
+          p_maquina_id: formMaquinaId || null,
+          p_velocidade_nominal_hora: null,
+          p_operacao_dupla: false,
+        })
+        if (createErr) throw createErr
+        const created = Array.isArray(createdRows) ? createdRows[0] : createdRows
+        if (!created?.id) throw new Error('A RPC não retornou o identificador UUID da nova OP.')
+        const { error: complementError } = await supabase
           .from('erp_ordens_producao')
-          .insert({ ...payload, status: 'PLANEJADA' })
-        if (insErr) throw insErr
+          .update(complemento)
+          .eq('id', created.id)
+          .eq('empresa_id', empresaId)
+        if (complementError) throw new Error('OP criada, mas os campos complementares não foram salvos: ' + complementError.message)
       }
 
+      limparFormularioNovaOP()
       await carregarOrdens()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Não foi possível salvar a Ordem de Produção.')
@@ -242,137 +269,111 @@ export default function PCPOrdensProducao() {
   }
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
+    <section className="pcp-modern-page pcp-hosted-by-synqra flex flex-col gap-4">
+      {error && <div role="alert" className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-sm text-[#123B50]">{error}</div>}
 
-      {/* Barra de Filtros Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-busca">Nº OP / Produto</label>
-            <input
-              id="op-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarOrdens()}
-              style={{ width: 220 }}
-            />
+      <div className="grid grid-cols-1 gap-3 rounded border border-[#D3E3EA] bg-white p-3 md:grid-cols-2 xl:grid-cols-5">
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50] xl:col-span-2">Nº OP / Produto
+          <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={filtroBusca} onChange={e => setFiltroBusca(e.target.value)} />
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Máquina / Linha
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={filtroMaquina} onChange={e => setFiltroMaquina(e.target.value)}>
+            <option value="">Todas</option>
+            {maquinas.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Status OP
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)}>
+            <option value="">Todos</option>
+            <option value="pendente">Pendente</option>
+            <option value="LIBERADA">Liberada</option>
+            <option value="EM_PRODUCAO">Em Produção</option>
+            <option value="CONCLUIDO">Concluída</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Prazo até
+          <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" type="date" value={filtroPrazo} onChange={e => setFiltroPrazo(e.target.value)} />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.15fr_1fr]">
+        <section className="min-w-0 rounded border border-[#D3E3EA] bg-white p-3">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-[#123B50]">Ordens de Produção</h2>
+            <span className="text-xs text-[#2D8DB8]">{ordens.length} OP(s)</span>
           </div>
+          {loading ? (
+            <div className="p-6 text-center text-sm text-[#123B50]" role="status">Carregando ordens reais...</div>
+          ) : ordens.length === 0 ? (
+            <div className="rounded border border-dashed border-[#D3E3EA] bg-[#F4FBFD] p-6 text-center text-sm text-[#123B50]">Nenhuma OP encontrada para os filtros selecionados.</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+                <thead className="bg-[#F4FBFD] text-[#123B50]"><tr>
+                  <th className="p-2">Nº OP</th><th className="p-2">Produto</th><th className="p-2">Planejado / Real</th><th className="p-2">Máquina / Molde</th><th className="p-2">Prazo</th><th className="p-2">Status</th>
+                </tr></thead>
+                <tbody>
+                  {ordens.map(op => (
+                    <tr key={op.id} className={'border-t border-[#D3E3EA] ' + (selectedOpId === op.id ? 'bg-[#F4FBFD]' : 'hover:bg-[#F4FBFD]')}>
+                      <td className="p-2"><button type="button" className="min-h-[40px] font-bold text-[#123B50] underline-offset-2 hover:underline" onClick={() => selecionarOP(op)}>{op.numero_op}</button></td>
+                      <td className="p-2 text-[#123B50]">{op.produto_codigo ?? '—'} · {op.produto_descricao ?? 'Produto não identificado'}</td>
+                      <td className="p-2 text-[#123B50]">{Number(op.quantidade_planejada || op.quantidade || 0).toLocaleString('pt-BR')} / {Number(op.quantidade_produzida || 0).toLocaleString('pt-BR')}</td>
+                      <td className="p-2 text-[#123B50]">{op.maquina_nome ?? '—'} / {op.molde_nome ?? '—'}</td>
+                      <td className="p-2 text-[#123B50]">{op.prazo_entrega ?? '—'}</td>
+                      <td className="p-2"><span className="rounded border border-[#D3E3EA] px-2 py-1 text-[#123B50]">{op.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-maquina">Máquina / Linha</label>
-            <select id="op-filtro-maquina" value={filtroMaquina} onChange={(e) => setFiltroMaquina(e.target.value)} style={{ width: 180 }}>
-              <option value="">Todas</option>
-              {maquinas.map((m) => (
-                <option key={m.id} value={m.id}>{m.label}</option>
-              ))}
+        <section className="flex min-w-0 flex-col gap-3 rounded border border-[#D3E3EA] bg-white p-4">
+          <div>
+            <h2 className="text-sm font-bold text-[#123B50]">{selectedOpId ? 'Detalhes da OP' : 'Nova Ordem de Produção'}</h2>
+            <p className="mt-1 text-xs text-[#2D8DB8]">Criação pela RPC transacional existente; chaves de produto, máquina e molde são UUID.</p>
+          </div>
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Produto / SKU
+            <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={formProdutoId} onChange={e => setFormProdutoId(e.target.value)} disabled={!canEdit}>
+              <option value="">Selecione um produto</option>
+              {produtos.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
             </select>
+          </label>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Quantidade planejada
+              <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" type="number" min="1" step="1" value={formQtdPlanejada} onChange={e => setFormQtdPlanejada(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Prioridade / Lote
+              <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={formPrioridadeLote} onChange={e => setFormPrioridadeLote(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Máquina alocada
+              <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={formMaquinaId} onChange={e => setFormMaquinaId(e.target.value)} disabled={!canEdit}>
+                <option value="">Sem máquina definida</option>
+                {maquinas.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Molde / Ferramenta
+              <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={formMoldeId} onChange={e => setFormMoldeId(e.target.value)} disabled={!canEdit}>
+                <option value="">Sem molde definido</option>
+                {moldes.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </label>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-status">Status OP (Todas)</label>
-            <select id="op-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-              <option value="">Todas</option>
-              <option value="PLANEJADA">Planejada</option>
-
-              Liberada
-Em Produção
-Concluída
-Cancelada
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prazo Entrega
-<input id="op-filtro-prazo" type="date" value={filtroPrazo} onChange={(e) => setFiltroPrazo(e.target.value)} style={{ width: 150 }} />
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" disabled={!canEdit || loading} style={{ width: 150 }}>
-Explodir MRP
-
-<button type="button" className="erp-btn-primary" onClick={limparFormularioNovaOP} disabled={!canEdit} style={{ width: 160 }}>
-+ Nova OP
-
-{/* Listagem de Ordens de Produção */}
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Listagem de Ordens de Produção (OP)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{ordens.length === 0 ? (
-) : (
-ordens.map((op) => (
-))
-)}
-
-Nº OP	Produto / Descrição	Qtd. Plan / Real	Máquina / Molde	Início / Fim Prev.	Status	Ações
-{loading ? 'Carregando Ordens de Produção...' : 'Nenhuma Ordem de Produção encontrada'}
-{op.numero_op}
-	{op.produto_codigo ? ${op.produto_codigo} - ${op.produto_descricao ?? ''} : op.produto_descricao}	{op.quantidade_planejada} / {op.quantidade_produzida ?? 0}	{op.maquina_nome ?? '-'}	{op.data_inicio_prevista ?? '-'}	{op.status}	
-
-{/* Split Inferior: Detalhes da OP & Cronograma | Reserva de Materiais (BOM) & Ações */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes da OP & Cronograma
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Produto / SKU
-<input id="op-form-produto" type="text" value={formProdutoCodigo} onChange={(e) => setFormProdutoCodigo(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade Planejada
-<input id="op-form-qtd" type="number" min="0" step="any" value={formQtdPlanejada} onChange={(e) => setFormQtdPlanejada(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prioridade / Lote
-<input id="op-form-lote" type="text" value={formPrioridadeLote} onChange={(e) => setFormPrioridadeLote(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina Alocada
-<select id="op-form-maquina" value={formMaquinaId} onChange={(e) => setFormMaquinaId(e.target.value)}>
-Selecione
-{maquinas.map((m) => (
-{m.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Molde / Ferramenta
-<select id="op-form-molde" value={formMoldeId} onChange={(e) => setFormMoldeId(e.target.value)}>
-Selecione
-{moldes.map((m) => (
-{m.label}
-))}
-
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações PCP
-<textarea id="op-form-obs" rows={3} value={formObservacoes} onChange={(e) => setFormObservacoes(e.target.value)} />
-
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Reserva de Materiais (BOM) & Ações
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{materiaisBom.length === 0 ? (
-) : (
-materiaisBom.map((item) => (
-))
-)}
-
-Cód. MP	Material	Nec.	Disp.	Status
-{selectedOpId ? 'Nenhum componente BOM vinculado' : 'Selecione uma OP para visualizar a reserva de materiais'}
-{item.material_codigo}
-	{item.material_descricao}	{item.quantidade_necessaria}	{item.quantidade_disponivel}	{item.status_reserva}
-
-<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void liberarOP()} disabled={!selectedOpId || !canEdit || saving} style={{ width: 140 }}>
-Liberar OP
-
-<button type="button" className="erp-btn-secondary" onClick={() => window.print()} disabled={!selectedOpId} style={{ width: 160 }}>
-Imprimir Ficha OP
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarOP()} disabled={!canEdit || saving} style={{ width: 140 }}>
-Salvar OP
-
-
-
-
-)
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Observações PCP
+            <textarea className="min-h-[80px] rounded border border-[#D3E3EA] p-3 text-sm" rows={3} value={formObservacoes} onChange={e => setFormObservacoes(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void salvarOP()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : selectedOpId ? 'Salvar alterações' : 'Criar OP'}</button>
+            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50]" onClick={limparFormularioNovaOP}>Nova / Limpar</button>
+            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => void liberarOP()} disabled={!selectedOpId || !canEdit || saving}>Liberar OP</button>
+            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => window.print()} disabled={!selectedOpId}>Imprimir Ficha OP</button>
+          </div>
+          {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil somente leitura. A edição exige a permissão pcp.editar.</p>}
+          <div className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-xs text-[#123B50]">A reserva de materiais não é simulada nesta tela. Consulte a ficha técnica/BOM vinculada ao produto para dados de componentes e disponibilidade.</div>
+        </section>
+      </div>
+    </section>
+  )
 }
