@@ -60,7 +60,6 @@ export function useProdutosWorkspaceData() {
             .from('erp_estoque_localizacoes')
             .select('id,codigo,nome,tipo,almoxarifado_id,ativo', { count: 'exact' })
             .eq('empresa_id', empresaId)
-            .eq('ativo', true)
             .order('codigo', { ascending: true })
             .order('id', { ascending: true })
             .range(from, to),
