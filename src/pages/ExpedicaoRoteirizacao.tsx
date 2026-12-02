@@ -71,7 +71,7 @@ export default function ExpedicaoRoteirizacao() {
       const [vehicleResult, driverResult, invoiceResult, manifestResult] = await Promise.all([
         fetchAllPages<Vehicle>((from, to) => supabase.from('erp_veiculos').select('id,placa,descricao,capacidade_kg', { count: 'exact' }).eq('empresa_id', empresaId).eq('ativo', true).order('placa').range(from, to)),
         fetchAllPages<Driver>((from, to) => supabase.from('erp_motoristas').select('id,nome,documento,cnh', { count: 'exact' }).eq('empresa_id', empresaId).eq('ativo', true).order('nome').range(from, to)),
-        fetchAllPages<Invoice>((from, to) => supabase.from('erp_documentos_fiscais').select('id,numero,destinatario_nome,destinatario_cidade,destinatario_uf,peso_liquido,peso_bruto,status', { count: 'exact' }).eq('empresa_id', empresaId).in('tipo', ['NFe','NFE','nfe']).eq('modelo', '55').in('status', ['Autorizada','autorizada','Autorizado','autorizado','authorized']).or('cfop.like.5%,cfop.like.6%,cfop.like.7%').not('chave_acesso','is',null).not('destinatario_documento','is',null).not('destinatario_cidade','is',null).not('destinatario_uf','is',null).gt('volumes',0).gt('peso_bruto',0).order('numero', { ascending: false }).range(from, to)),
+        fetchAllPages<Invoice>((from, to) => supabase.from('erp_expedicao_romaneio_fila').select('id:documento_fiscal_id,numero,destinatario_nome,destinatario_cidade,destinatario_uf,peso_liquido,peso_bruto,status', { count: 'exact' }).eq('empresa_id', empresaId).eq('status', 'PENDENTE').order('numero', { ascending: false }).range(from, to)),
         fetchAllPages<Manifest>((from, to) => supabase.from('erp_expedicoes').select('id,numero,status,peso_total_kg,data_expedicao',{count:'exact'}).eq('empresa_id', empresaId).order('numero',{ascending:false}).range(from,to)),
       ])
       setVehicles(vehicleResult)
@@ -167,7 +167,7 @@ export default function ExpedicaoRoteirizacao() {
 
         <section className="grid gap-5 xl:grid-cols-[1.2fr_.8fr]">
           <article className="rounded-md border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="mb-4 flex items-center gap-3"><Truck size={24} className="text-sky-700"/><div><h2 className="text-xl font-black">1. Veículo e motorista</h2><p className="text-sm font-semibold text-slate-600">Somente cadastros reais da empresa.</p></div></div>
+            <div className="mb-4 flex items-center gap-3"><Truck size={24} className="text-sky-700"/><div><h2 className="text-xl font-black">1. Veículo e motorista</h2><p className="text-sm font-semibold text-slate-600">Somente NF-e completas da fila automática de romaneio.</p></div></div>
             <div className="grid gap-4 md:grid-cols-2">
               <label className="grid gap-2 text-sm font-black">VEÍCULO
                 <select className={input} value={vehicle} onChange={event => setVehicle(event.target.value)}><option value="">Selecione</option>{vehicles.map(item => <option key={item.id} value={item.id}>{item.placa} • {item.descricao ?? 'Veículo'} • {Number(item.capacidade_kg).toLocaleString('pt-BR')} kg</option>)}</select>
