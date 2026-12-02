@@ -9,13 +9,13 @@ import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
 
 type Kind = 'PAGAR' | 'RECEBER'
-type RetificationType = 'CORRECAO_VALOR' | 'ALTERACAO_VENCIMENTO' | 'RECLASSIFICACAO' | 'TROCA_CONTA'
+type RetificationType = 'CORRECAO_VALOR' | 'ALTERACAO_VENCIMENTO' | 'RECLASSIFICACAO'
 type Title = { id: string; tipo: Kind; descricao: string; documento: string | null; categoria: string | null; centro_custo: string | null; data_emissao: string; valor_total: number; status: string; origem_tipo: string }
 type Parcel = { id: string; titulo_id: string; numero: number; vencimento: string; valor: number; saldo: number; juros: number; multa: number; desconto: number; status: string }
 type Audit = { id: string; titulo_id: string; parcela_id: string | null; tipo_retificacao: string; dados_antes: Record<string, unknown>; dados_depois: Record<string, unknown>; justificativa: string; anexo_path: string | null; usuario_id: string; criado_em: string }
 const money = (value: number) => Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const dateBr = (value: unknown) => typeof value === 'string' && value ? new Date(value.slice(0, 10) + 'T00:00:00').toLocaleDateString('pt-BR') : '—'
-const typeLabel: Record<RetificationType, string> = { CORRECAO_VALOR: 'Correção de valor', ALTERACAO_VENCIMENTO: 'Alteração de vencimento', RECLASSIFICACAO: 'Reclassificação', TROCA_CONTA: 'Troca de conta bancária' }
+const typeLabel: Record<RetificationType, string> = { CORRECAO_VALOR: 'Correção de valor', ALTERACAO_VENCIMENTO: 'Alteração de vencimento', RECLASSIFICACAO: 'Reclassificação' }
 const input = 'h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
 const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500'
 
