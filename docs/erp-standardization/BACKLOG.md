@@ -429,3 +429,8 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 
 - [ ] SEC-ERP-001 — Homologar permissões inventory.update e expedicao.ver/criar/editar com usuários reais por perfil; RLS foi endurecida nas filas K200/romaneio, mas testes de autorização por papel ainda não foram executados.
+
+
+## P1 — Módulo Fiscal (integração dos seis arquivos enviados)
+
+- [ ] FISCAL-20261202 — Homologar em CI e navegador as rotas Ano Fiscal, Auditoria Documental, Previsão de Caixa, Razão Geral, Estorno e Classificação Fiscal. A navegação foi conectada ao menu Fiscal; a auditoria e estorno foram limitados explicitamente à empresa selecionada; exclusão permanente de documentos foi removida até existir fluxo de arquivamento auditável. A homologação depende de CI, dados reais por empresa e validação operacional.

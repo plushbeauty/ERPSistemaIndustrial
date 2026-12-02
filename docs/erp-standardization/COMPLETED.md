@@ -173,3 +173,13 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 
 
 - Aplicada migration `erp_rbac_k200_romaneio_20261201`: SELECT da fila exige `expedicao.ver`; políticas de escrita preservam tenant e permissões específicas; snapshots K200 exigem `inventory.update` para fechamento, com leitura restrita a `inventory.read`/ `finance.read` ou Master.
+
+
+## Integração dos seis módulos fiscais enviados — 2026-12-02
+
+- Arquivos ativos: `src/features/fiscal/AnoFiscal.tsx`, `AuditoriaDocumental.tsx`, `ClassificacaoFiscal.tsx`, `EstornoLancamentos.tsx`, `PainelRazaoGeral.tsx` e `src/pages/FiscalPrevisaoCaixa.tsx`.
+- Navegação: `src/components/fiscal/FiscalSidebar.tsx` agora aponta para as rotas canônicas em `/pageprincipal/fiscal/*` e inclui os seis módulos, preservando as rotas lazy já existentes em `AppEntryV2.tsx`.
+- Segurança: auditoria documental e solicitações de estorno consultam somente `erp_current_empresa_id()`; Master sem empresa selecionada não recebe listagem global. A exclusão permanente de documentos sem pedido foi retirada porque o fluxo atual não registra trilha de auditoria específica para a exclusão.
+- Razão Geral: usa o helper `loadFiscalLedger` para obter saldo pela RPC e lista os movimentos recentes; não cria lançamentos.
+- Estorno: registra solicitação via `erp_fiscal_estornar_documento`; não é apresentado como reversão contábil ou cancelamento NF-e.
+- Limite de evidência: integração de código e rotas não significa homologação completa. TypeScript, lint, build, CI e testes com registros reais ainda precisam ser executados; não há dados de teste inventados.

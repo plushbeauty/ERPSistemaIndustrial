@@ -1,18 +1,171 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-FISCAL-RAZAO-COMPLETO-20261130-01
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
+ * @ALTERACOES: revisado fluxo e hierarquia visual; saldo integral via RPC, empresa explícita, estado de consulta e cobertura de 100 movimentos recentes.
+ * @STATUS_APROVACAO: REVISÃO VISUAL E DE CÓDIGO CONCLUÍDA; DADOS DEPENDEM DAS CONTAS E LANÇAMENTOS CADASTRADOS.
  */
-import { RefreshCw } from 'lucide-react'
+import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import IndustrialPageShell, { Field, SectionCard, Table } from '../../components/industrial/IndustrialPageShell'
+import { loadFiscalLedger, type FiscalLedgerRow } from '../../lib/fiscalLedger'
 import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
-type Account={id:string;codigo:string;nome:string;banco:string|null;saldo_inicial:number;ativo:boolean}
-type Row={id:string;documento:string|null;descricao:string;debito:number;credito:number;criado_em:string}
-const input='h-7 rounded-md border border-gray-200 bg-white px-2 text-[11px] outline-none'
-export default function PainelRazaoGeral(){const [accounts,setAccounts]=useState<Account[]>([]);const [accountId,setAccountId]=useState('');const [rows,setRows]=useState<Row[]>([]);const [balance,setBalance]=useState(0);const [error,setError]=useState('')
-const load=async()=>{setError('');const r=await supabase.from('erp_contas_bancarias').select('id,codigo,nome,banco,saldo_inicial,ativo').eq('ativo',true).order('nome');if(r.error){setError(r.error.message);return}setAccounts((r.data??[]) as Account[])}
-useEffect(()=>{void load()},[])
-useEffect(()=>{const run=async()=>{if(!accountId){setRows([]);setBalance(0);return}const r=await supabase.from('erp_fiscal_razao_lancamentos').select('id,documento,descricao,debito,credito,criado_em').eq('conta_bancaria_id',accountId).order('criado_em',{ascending:false}).limit(100);if(r.error){setError(r.error.message);return}const data=(r.data??[]) as Row[];setRows(data);const a=accounts.find(x=>x.id===accountId);setBalance(Number(a?.saldo_inicial??0)+data.reduce((s,x)=>s+Number(x.credito)-Number(x.debito),0))};void run()},[accountId,accounts])
-return <main className="min-h-full bg-slate-50 p-3 text-gray-800"><div className="mb-2 flex items-center gap-2"><button className={input+' px-2 text-gray-600'} onClick={()=>window.history.back()}>← Voltar</button><h1 className="text-[12px] font-bold">🏦 MONITOR DO RAZÃO GERAL (GL - GENERAL LEDGER)</h1></div><section className="rounded-md border border-gray-200 bg-white p-2 shadow-sm"><div className="flex items-end gap-2"><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Empresa / Tenant</label><input className={input+' w-[160px]'} value="Empresa atual" readOnly/></div><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Banco / Diário</label><select className={input+' w-[160px]'} value={accountId} onChange={e=>setAccountId(e.target.value)}><option value="">Selecione</option>{accounts.map(a=><option key={a.id} value={a.id}>{a.nome}</option>)}</select></div><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Moeda Exibição</label><select className={input+' w-[110px]'} defaultValue="BRL"><option>BRL</option></select></div><button className="flex h-7 w-[110px] items-center justify-center gap-1 rounded-md bg-blue-600 text-[11px] font-bold text-white" onClick={()=>void load()}><RefreshCw size={12}/>Atualizar</button></div>{error&&<div className="mt-2 text-[10px] text-red-600">{error}</div>}<div className="scroll-fade-x mt-2 max-h-[220px] overflow-auto rounded border border-gray-200"><table className="w-full text-[10px]"><thead className="sticky top-0 bg-slate-700 text-white"><tr><th className="p-1 text-left">Data</th><th className="p-1 text-left">Documento</th><th className="p-1 text-left">Descrição</th><th className="p-1 text-right">Débito</th><th className="p-1 text-right">Crédito</th></tr></thead><tbody>{rows.map(r=><tr key={r.id} className="h-[26px] border-b border-gray-100 odd:bg-white even:bg-slate-50"><td className="p-1">{new Date(r.criado_em).toLocaleDateString('pt-BR')}</td><td className="p-1">{r.documento??'—'}</td><td className="p-1">{r.descricao}</td><td className="p-1 text-right">{Number(r.debito).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td><td className="p-1 text-right">{Number(r.credito).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td></tr>)}</tbody></table></div><div className="mt-2 flex h-7 items-center justify-between rounded-sm bg-slate-700 px-3 text-[11px] font-bold text-white"><span>CONTA: {accounts.find(a=>a.id===accountId)?.nome??'—'}</span><span className="rounded bg-green-200 px-2 py-0.5 font-black text-green-800">R$ {balance.toLocaleString('pt-BR',{minimumFractionDigits:2})}</span></div></section></main>}
+type Account = { id: string; codigo: string; nome: string; banco: string | null; saldo_inicial: number; ativo: boolean }
+
+const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+
+export default function PainelRazaoGeral() {
+  const [empresaId, setEmpresaId] = useState('')
+  const [accounts, setAccounts] = useState<Account[]>([])
+  const [accountId, setAccountId] = useState('')
+  const [rows, setRows] = useState<FiscalLedgerRow[]>([])
+  const [balance, setBalance] = useState<number | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
+  const [loadingRows, setLoadingRows] = useState(false)
+  const [reload, setReload] = useState(0)
+  const [error, setError] = useState('')
+
+  const loadAccounts = async (tenant: string) => {
+    const data = await fetchAllPages<Account>((from, to) => supabase
+      .from('erp_contas_bancarias')
+      .select('id,codigo,nome,banco,saldo_inicial,ativo', { count: 'exact' })
+      .eq('empresa_id', tenant)
+      .eq('ativo', true)
+      .order('nome')
+      .range(from, to))
+    setAccounts(data)
+    if (accountId && !data.some((account) => account.id === accountId)) setAccountId('')
+  }
+
+  const initialize = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const tenant = await supabase.rpc('erp_current_empresa_id')
+      if (tenant.error) throw new Error(tenant.error.message)
+      if (!tenant.data) throw new Error('Empresa da sessão não identificada.')
+      setEmpresaId(String(tenant.data))
+      await loadAccounts(String(tenant.data))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível carregar o razão geral.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => { void initialize() }, [])
+
+  useEffect(() => {
+    let active = true
+    const run = async () => {
+      if (!empresaId || !accountId) {
+        setRows([])
+        setBalance(null)
+        return
+      }
+      setLoadingRows(true)
+      setError('')
+      try {
+        const snapshot = await loadFiscalLedger(supabase, empresaId, accountId)
+        if (!active) return
+        setRows(snapshot.rows)
+        setBalance(snapshot.balance)
+      } catch (cause) {
+        if (!active) return
+        setRows([])
+        setBalance(null)
+        setError(cause instanceof Error ? cause.message : 'Não foi possível carregar os lançamentos.')
+      } finally {
+        if (active) setLoadingRows(false)
+      }
+    }
+    void run()
+    return () => { active = false }
+  }, [empresaId, accountId, reload])
+
+  const refresh = async () => {
+    if (!empresaId) {
+      await initialize()
+      return
+    }
+    setRefreshing(true)
+    setError('')
+    try {
+      await loadAccounts(empresaId)
+      setReload((value) => value + 1)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível atualizar o razão geral.')
+    } finally {
+      setRefreshing(false)
+    }
+  }
+
+  const account = accounts.find((item) => item.id === accountId)
+  const connection = loading
+    ? { status: 'consultando' as const, message: 'Consultando o razão geral no servidor.' }
+    : error
+      ? { status: 'erro' as const, message: 'Falha na consulta do razão geral.' }
+      : { status: 'ok' as const, message: 'Razão geral consultado no servidor.' }
+
+  return (
+    <IndustrialPageShell
+      module="Fiscal"
+      title="Razão Geral"
+      connection={connection}
+      actions={[
+        { label: 'Voltar', icon: <ArrowLeft size={12} />, onClick: () => window.history.back() },
+        { label: refreshing ? 'Atualizando' : 'Atualizar', type: 'primary', icon: <RefreshCw size={12} />, disabled: loading || refreshing, onClick: () => void refresh() },
+      ]}
+    >
+      {error && <div className="ips-alert" role="alert">{error}</div>}
+      <SectionCard title="Conta bancária">
+        <div className="ips-grid-4">
+          <Field label="Empresa / Tenant">
+            <input value={empresaId ? 'Empresa da sessão' : 'Não identificada'} readOnly />
+          </Field>
+          <Field label="Banco / Diário">
+            <select value={accountId} onChange={(event) => setAccountId(event.target.value)} disabled={loading || refreshing}>
+              <option value="">Selecione</option>
+              {accounts.map((item) => <option key={item.id} value={item.id}>{item.codigo} — {item.nome}</option>)}
+            </select>
+          </Field>
+          <Field label="Moeda de exibição">
+            <input value="BRL" readOnly />
+          </Field>
+          <Field label="Cobertura da grade">
+            <input value="100 movimentos recentes" readOnly />
+          </Field>
+        </div>
+        <p className="ips-hint">O saldo abaixo é calculado pela RPC sobre todos os lançamentos da conta; a grade mostra somente os 100 movimentos recentes.</p>
+      </SectionCard>
+
+      <SectionCard title="Lançamentos">
+        {loadingRows ? <div className="ips-empty">Carregando lançamentos...</div> : (
+          <Table>
+            <thead><tr><th>Data</th><th>Documento</th><th>Descrição</th><th className="ips-num">Débito</th><th className="ips-num">Crédito</th></tr></thead>
+            <tbody>
+              {rows.length === 0 && <tr><td colSpan={5} className="ips-empty">{accountId ? 'Nenhum lançamento encontrado para esta conta.' : 'Selecione uma conta para consultar.'}</td></tr>}
+              {rows.map((row) => (
+                <tr key={row.id}>
+                  <td>{new Date(row.criado_em).toLocaleString('pt-BR')}</td>
+                  <td>{row.documento ?? '—'}</td>
+                  <td>{row.descricao}</td>
+                  <td className="ips-num">{currency.format(Number(row.debito))}</td>
+                  <td className="ips-num">{currency.format(Number(row.credito))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </SectionCard>
+
+      <div className="ips-grid-2">
+        <div className="ips-kpi"><span>Conta selecionada</span><strong>{account?.nome ?? '—'}</strong></div>
+        <div className={`ips-kpi${balance != null && balance < 0 ? ' ips-kpi-neg' : ''}`}><span>Saldo integral</span><strong>{balance == null ? '—' : currency.format(balance)}</strong></div>
+      </div>
+    </IndustrialPageShell>
+  )
+}

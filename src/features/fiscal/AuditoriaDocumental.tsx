@@ -1,15 +1,110 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-FISCAL-AUDITORIA-DOCUMENTAL-TENANT-20261202-01
+ * @STATUS: CONSULTA REAL POR EMPRESA; EXCLUSÃO PERMANENTE REMOVIDA ATÉ EXISTIR FLUXO AUDITÁVEL.
  */
-import { Trash2 } from 'lucide-react'
-import { useEffect,useState } from 'react'
+import { RefreshCw, Search } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
-type Doc={id:string;pedido_origem:string|null;datas_venda:string|null;termo_legal:string|null;anexo_digital:boolean;desconto_nota:boolean}
-export default function AuditoriaDocumental(){const [docs,setDocs]=useState<Doc[]>([]);const [pedido,setPedido]=useState('');const [error,setError]=useState('')
-const load=async()=>{const r=await supabase.from('erp_fiscal_documentos').select('id,pedido_origem,datas_venda,termo_legal,anexo_digital,desconto_nota').order('criado_em',{ascending:false}).limit(100);if(r.error)setError(r.error.message);else setDocs((r.data??[]) as Doc[])}
-useEffect(()=>{void load()},[])
-const clear=async()=>{const zeros=docs.filter(d=>!d.pedido_origem);if(!zeros.length)return;if(!window.confirm(`Excluir permanentemente ${zeros.length} registro(s) sem pedido vinculado desta lista?`))return;setError('');const r=await supabase.from('erp_fiscal_documentos').delete().in('id',zeros.map(x=>x.id));if(r.error)setError(r.error.message);else void load()}
-return <main className="min-h-full bg-slate-50 p-3"><div className="mb-2 flex items-center gap-2"><button className="h-7 rounded-md border border-gray-200 bg-white px-2 text-[10px] font-bold text-gray-600" onClick={()=>window.history.back()}>← Voltar</button><h1 className="text-[12px] font-bold">📐 PAINEL DE GOVERNANÇA, COMPLIANCE E AUDITORIA DOCUMENTAL</h1></div><section className="rounded-md border border-gray-200 bg-white p-2 shadow-sm"><div className="flex items-end gap-2"><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Pedido Origem</label><input className="h-7 w-[95px] rounded-md border border-gray-200 px-2 text-[11px]" value={pedido} onChange={e=>setPedido(e.target.value)}/></div><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Datas de Venda Cruzadas</label><input className="h-7 w-[220px] rounded-md border border-gray-200 bg-gray-100 px-2 text-[11px]" readOnly value={docs.find(d=>d.pedido_origem===pedido)?.datas_venda??''}/></div><div><label className="mb-0.5 block text-[10px] font-bold uppercase text-gray-500">Termos Legais Contrato</label><select className="h-7 w-[180px] rounded-md border border-gray-200 bg-white px-2 text-[11px]" value={docs.find(d=>d.pedido_origem===pedido)?.termo_legal??'' } disabled><option value="">Termo legal da empresa</option><option value={docs.find(d=>d.pedido_origem===pedido)?.termo_legal??''}>{docs.find(d=>d.pedido_origem===pedido)?.termo_legal??''}</option></select></div></div><div className="scroll-fade-x mt-2 max-h-[200px] overflow-auto rounded border border-gray-200"><table className="w-full text-[10px]"><thead className="bg-slate-700 text-white"><tr><th className="p-1 text-left">Pedido</th><th className="p-1 text-left">Datas</th><th className="p-1">Anexo</th><th className="p-1">Desconto</th></tr></thead><tbody>{docs.map(d=><tr key={d.id} className="h-[26px] odd:bg-white even:bg-slate-50"><td className="p-1">{d.pedido_origem??'—'}</td><td className="p-1">{d.datas_venda??'—'}</td><td className="p-1 text-center">{d.anexo_digital?'POSSUI':'NÃO'}</td><td className="p-1 text-center">{d.desconto_nota?'REMISSÃO':'—'}</td></tr>)}</tbody></table></div><div className="mt-2 flex items-center gap-2"><span className="text-[10px] font-bold text-gray-500">Anexo Digital: {docs.find(d=>d.pedido_origem===pedido)?.anexo_digital?'📎 POSSUI':'—'}</span><button onClick={()=>void clear()} className="flex h-7 w-[140px] items-center justify-center gap-1 rounded-md bg-red-600 text-[10px] font-bold text-white"><Trash2 size={12}/>Limpar Zerados</button></div>{error&&<div className="mt-1 text-[10px] text-red-600">{error}</div>}</section></main>}
+
+type Doc = {
+  id: string
+  pedido_origem: string | null
+  datas_venda: string | null
+  termo_legal: string | null
+  anexo_digital: boolean
+  desconto_nota: boolean
+  criado_em: string | null
+}
+
+export default function AuditoriaDocumental() {
+  const [empresaId, setEmpresaId] = useState('')
+  const [docs, setDocs] = useState<Doc[]>([])
+  const [pedido, setPedido] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    setNotice('')
+    try {
+      const company = await supabase.rpc('erp_current_empresa_id')
+      if (company.error) throw company.error
+      if (!company.data) throw new Error('Selecione uma empresa na sessão para consultar a auditoria documental. O Master não consulta documentos de todos os tenants nesta tela.')
+      const tenant = String(company.data)
+      setEmpresaId(tenant)
+      const result = await supabase.from('erp_fiscal_documentos')
+        .select('id,pedido_origem,datas_venda,termo_legal,anexo_digital,desconto_nota,criado_em')
+        .eq('empresa_id', tenant)
+        .order('criado_em', { ascending: false })
+        .limit(100)
+      if (result.error) throw result.error
+      setDocs((result.data ?? []) as Doc[])
+      setNotice('Consulta concluída no escopo da empresa selecionada.')
+    } catch (cause) {
+      setDocs([])
+      setEmpresaId('')
+      setError(cause instanceof Error ? cause.message : 'Não foi possível consultar os documentos fiscais.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => { void load() }, [load])
+
+  const selected = useMemo(() => docs.find(doc => doc.pedido_origem === pedido.trim()), [docs, pedido])
+  const unlinked = useMemo(() => docs.filter(doc => !doc.pedido_origem), [docs])
+  const fieldClass = 'h-10 rounded-sm border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100'
+
+  return (
+    <main className="erp-dense fiscal-workspace min-h-full bg-slate-50 p-3 text-slate-900">
+      <section className="rounded-sm border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">Governança e auditoria documental</h2>
+            <p className="mt-1 text-xs text-slate-600">Até 100 documentos recentes da empresa selecionada; sem leitura global entre empresas.</p>
+          </div>
+          <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex h-10 items-center gap-2 rounded-sm bg-[#2D8DB8] px-3 text-sm font-semibold text-white hover:bg-[#23769b] disabled:opacity-50">
+            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Atualizar
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <label className="grid gap-1 text-xs font-medium text-slate-700">Pedido de origem
+            <div className="relative"><Search size={14} className="absolute left-3 top-3 text-slate-400" /><input className={fieldClass + ' w-full pl-8'} value={pedido} onChange={event => setPedido(event.target.value)} placeholder="Informe o pedido" /></div>
+          </label>
+          <label className="grid gap-1 text-xs font-medium text-slate-700">Datas de venda cruzadas
+            <input className={fieldClass + ' bg-slate-50'} readOnly value={selected?.datas_venda ?? ''} placeholder="Sem datas vinculadas" />
+          </label>
+          <label className="grid gap-1 text-xs font-medium text-slate-700">Termo legal do contrato
+            <input className={fieldClass + ' bg-slate-50'} readOnly value={selected?.termo_legal ?? ''} placeholder="Sem termo registrado" />
+          </label>
+        </div>
+        {error && <div role="alert" className="mt-4 border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</div>}
+        {notice && <div role="status" className="mt-4 border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">{notice}</div>}
+        <div className="mt-4 overflow-x-auto rounded-sm border border-slate-200">
+          <table className="w-full min-w-[680px] border-collapse text-sm">
+            <thead className="bg-slate-100 text-left text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <tr><th className="px-3 py-3">Pedido de origem</th><th className="px-3 py-3">Datas de venda</th><th className="px-3 py-3 text-center">Anexo digital</th><th className="px-3 py-3 text-center">Desconto na nota</th></tr>
+            </thead>
+            <tbody>
+              {loading ? <tr><td colSpan={4} className="p-8 text-center text-slate-600">Carregando documentos fiscais…</td></tr>
+                : docs.map(doc => <tr key={doc.id} className="border-t border-slate-100 odd:bg-white even:bg-slate-50">
+                  <td className="px-3 py-3 font-medium">{doc.pedido_origem ?? 'Sem pedido'}</td>
+                  <td className="px-3 py-3">{doc.datas_venda || '—'}</td>
+                  <td className="px-3 py-3 text-center">{doc.anexo_digital ? 'Possui' : 'Não possui'}</td>
+                  <td className="px-3 py-3 text-center">{doc.desconto_nota ? 'Sim' : 'Não'}</td>
+                </tr>)}
+              {!loading && !docs.length && <tr><td colSpan={4} className="p-8 text-center text-slate-600">Nenhum documento fiscal encontrado para esta empresa.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+          <p className="text-xs text-slate-600" aria-live="polite">{empresaId ? `${docs.length} registro(s) carregado(s); ${unlinked.length} sem pedido vinculado.` : 'Empresa não selecionada.'}</p>
+          <p className="text-xs font-medium text-amber-800">Exclusão permanente desativada: a tabela não possui nesta tela uma rotina de arquivamento e trilha de auditoria para essa ação.</p>
+        </div>
+      </section>
+    </main>
+  )
+}

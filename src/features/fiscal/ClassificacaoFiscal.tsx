@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-09
- * @REVISAO: REV-CLASSIFICACAO-FISCAL-REVISAO-20261109-01 — revisão do proprietário: consulta e cadastro em erp_classificacao_fiscal com RLS por empresa; sem alíquota presumida; edição e vínculo automático à NF-e continuam fora do escopo desta tela.
- * @STATUS_APROVACAO: CÓDIGO REVISADO E REGISTRADO EM COMMIT; FUNCIONALIDADE PARCIAL DOCUMENTADA.
+ * @DATA_REVISAO_APROVACAO: 2026-11-30
+ * @REVISAO: REV-CLASSIFICACAO-FISCAL-20261130-01 — removida a faixa de título redundante, ação de cadastro azul com texto e data de vigência formatada; consulta e cadastro continuam escopados por empresa.
+ * @STATUS_APROVACAO: CADASTRO E RLS PRESERVADOS; EDIÇÃO E VÍNCULO AUTOMÁTICO À NF-E SEGUEM FORA DO ESCOPO DESTA TELA.
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
@@ -30,8 +30,12 @@ export default function ClassificacaoFiscal() {
 
   const load = async () => {
     setError('')
+    const company = await supabase.rpc('erp_current_empresa_id')
+    if (company.error) { setError(company.error.message); return }
+    if (!company.data) { setRows([]); setError('Selecione uma empresa na sessão para consultar a classificação fiscal.'); return }
     const result = await supabase.from('erp_classificacao_fiscal')
       .select('id,nome_fiscal,ncm_codigo,aliquota,data_vigencia')
+      .eq('empresa_id', String(company.data))
       .order('data_vigencia', { ascending: false })
     if (result.error) {
       setError(result.error.message)
@@ -87,13 +91,10 @@ export default function ClassificacaoFiscal() {
   }
 
   const input = 'h-10 rounded-sm border border-gray-300 bg-white px-2 text-[13px]'
+  const dataPtBr = (value: string) => new Intl.DateTimeFormat('pt-BR').format(new Date(`${value.slice(0, 10)}T00:00:00`))
 
   return (
     <main className="erp-dense fiscal-workspace min-h-full bg-slate-50 p-3 text-slate-900">
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <button type="button" className={`${input} px-2 font-medium`} onClick={() => window.history.back()}>Voltar</button>
-        <h1 className="text-sm font-semibold">Cadastro e classificação fiscal de produtos (NCM / ICMS)</h1>
-      </div>
       <section className="rounded-sm border border-gray-200 bg-white p-3">
         {error && <div role="alert" className="mb-2 border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900">{error}</div>}
         {message && <div role="status" className="mb-2 border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{message}</div>}
@@ -114,8 +115,8 @@ export default function ClassificacaoFiscal() {
             Vigência início
             <input className={`${input} erp-field-date`} type="date" value={vigencia} onChange={(event) => setVigencia(event.target.value)} />
           </label>
-          <button type="button" aria-label="Adicionar classificação" title="Adicionar classificação" disabled={busy} onClick={() => void save()} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-green-700 text-white disabled:opacity-50">
-            <Plus size={16} />
+          <button type="button" aria-label="Adicionar classificação" disabled={busy} onClick={() => void save()} className="flex shrink-0 items-center justify-center gap-2 rounded-sm bg-[#2D8DB8] px-3 text-white disabled:opacity-50">
+            <Plus size={16} /> Adicionar
           </button>
         </div>
         <div className="scroll-fade-x mt-3 max-h-[320px] overflow-auto rounded-sm border border-gray-200">
@@ -128,7 +129,7 @@ export default function ClassificacaoFiscal() {
                 <td className="p-2">{row.nome_fiscal}</td>
                 <td className="p-2 font-mono">{row.ncm_codigo}</td>
                 <td className="p-2 text-right tabular-nums">{Number(row.aliquota).toFixed(2)}%</td>
-                <td className="p-2 text-center">{row.data_vigencia}</td>
+                <td className="p-2 text-center">{dataPtBr(row.data_vigencia)}</td>
               </tr>)}
               {!rows.length && <tr><td colSpan={4} className="p-6 text-center text-sm text-slate-600">Nenhuma classificação fiscal cadastrada.</td></tr>}
             </tbody>

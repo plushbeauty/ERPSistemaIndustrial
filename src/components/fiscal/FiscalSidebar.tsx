@@ -1,25 +1,32 @@
-import { ClipboardList, FileText, LayoutDashboard, Receipt, Settings, ShoppingCart, Truck } from 'lucide-react'
+import { CalendarDays, ClipboardCheck, ClipboardList, FileText, LayoutDashboard, Receipt, RotateCcw, Scale, Settings, ShoppingCart, Tags, Truck, Wallet } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
+const base = '/pageprincipal/fiscal'
 const items = [
-  { href: '/fiscal', label: 'Dashboard Fiscal', icon: LayoutDashboard },
-  { href: '/fiscal/pendencias', label: 'Pendências', icon: Truck },
-  { href: '/fiscal/emissao', label: 'Emissão NF-e', icon: FileText },
-  { href: '/fiscal/carteira-nfe', label: 'Carteira NF-e', icon: Receipt },
-  { href: '/fiscal/impostos', label: 'Regras tributárias', icon: Settings },
-  { href: '/fiscal/bloco-k', label: 'Bloco K · SPED', icon: ClipboardList },
-  { href: '/fiscal/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
+  { href: base, label: 'Dashboard Fiscal', icon: LayoutDashboard, end: true },
+  { href: base + '/pendencias', label: 'Pendências', icon: Truck },
+  { href: base + '/emissao', label: 'Emissão NF-e', icon: FileText },
+  { href: base + '/carteira-nfe', label: 'Carteira NF-e', icon: Receipt },
+  { href: base + '/impostos', label: 'Regras tributárias', icon: Settings },
+  { href: base + '/bloco-k-custo-real', label: 'Bloco K · SPED', icon: ClipboardList },
+  { href: base + '/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
+  { href: base + '/ano', label: 'Ano Fiscal', icon: CalendarDays },
+  { href: base + '/previsao-caixa', label: 'Previsão de Caixa', icon: Wallet },
+  { href: base + '/razao', label: 'Razão Geral', icon: Scale },
+  { href: base + '/auditoria-documental', label: 'Auditoria Documental', icon: ClipboardCheck },
+  { href: base + '/estorno', label: 'Solicitações de Estorno', icon: RotateCcw },
+  { href: base + '/classificacao', label: 'Classificação Fiscal', icon: Tags },
 ]
 
 export default function FiscalSidebar() {
   return (
     <nav aria-label="Navegação fiscal" className="fiscal-module-nav">
       <span className="fiscal-module-label">Fiscal</span>
-      {items.map(({ href, label, icon: Icon }) => (
+      {items.map(({ href, label, icon: Icon, end }) => (
         <NavLink
           key={href}
           to={href}
-          end={href === '/fiscal'}
+          end={end}
           title={label}
           className={({ isActive }) => 'fiscal-module-link' + (isActive ? ' active' : '')}
         >
