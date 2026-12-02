@@ -275,3 +275,12 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - UI usa paginação integral por empresa para produtos e localizações. Indicadores são calculados de dados reais. Saldo atual é somente leitura; endereço exibido é a localização padrão, não saldo por endereço/lote.
 - Manifesto oficial atualizado de 223 para 225 artefatos protegidos, com hashes dos dois componentes novos e das telas alteradas. A validação \`verify:official-screens-lock\`, type-check, lint, build e teste funcional ainda precisam ser executados antes de marcar como concluído.
 - **Status:** IMPLEMENTADO NA BRANCH; AGUARDANDO CI/BUILD E VALIDAÇÃO FUNCIONAL. Não promover para produção enquanto houver falha no gate ou no build.
+
+
+### Continuação da validação — 2026-12-02
+
+- PR draft aberto: #339 — \`feat(produtos): cadastro mestre com visão geral e endereçamento\`, base \`main\`. A branch permanece sem merge.
+- Migration complementar \`20261202170000_erp_produtos_preservar_localizacao.sql\` aplicada com sucesso: preserva a localização existente quando o usuário pode editar o produto, mas não tem permissão de leitura do endereço; novos endereços continuam sujeitos à validação de empresa e status ativo.
+- Limites do schema confirmados: SKU \`varchar(50)\`, nome \`varchar(255)\`, estoque atual \`numeric(12,4)\`, ponto de reposição e estoque máximo \`numeric(18,6)\`. Formulário ajustado para SKU de 50 caracteres e precisão de seis casas.
+- O status agregado do commit da PR mostra apenas o check Vercel como \`failure\`, com destino \`build-rate-limit\`; não há execução de workflow GitHub associada ao HEAD consultado. Isso não é evidência de falha de TypeScript ou do código: o build não foi executado/validado pelo provedor.
+- **Status mantido:** IMPLEMENTADO NA BRANCH / AGUARDANDO TYPE-CHECK, LINT, VERIFY OFFICIAL SCREENS LOCK, BUILD E TESTE AUTENTICADO. Não mesclar nem publicar até validação positiva.
