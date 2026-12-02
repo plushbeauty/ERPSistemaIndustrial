@@ -32,6 +32,8 @@ type SelectOption = {
 export default function PCPOrdensProducao() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
   const [canEdit, setCanEdit] = useState<boolean>(false)
+  const [canCreate, setCanCreate] = useState<boolean>(false)
+  const [canUpdate, setCanUpdate] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
 
@@ -76,16 +78,21 @@ export default function PCPOrdensProducao() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+        const [permView, permCreate, permUpdate] = await Promise.all([
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'read' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'create' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'update' }),
         ])
-
-        if (permView !== true) throw new Error('Perfil sem permissão para visualizar Ordens de Produção.')
+        if (permView.error) throw permView.error
+        if (permCreate.error) throw permCreate.error
+        if (permUpdate.error) throw permUpdate.error
+        if (permView.data !== true) throw new Error('Perfil sem permissão production.read para visualizar Ordens de Produção.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
-          setCanEdit(permEdit === true)
+          setCanCreate(permCreate.data === true)
+          setCanUpdate(permUpdate.data === true)
+          setCanEdit(permCreate.data === true || permUpdate.data === true)
         }
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : 'Erro ao inicializar módulo PCP.')
@@ -191,7 +198,11 @@ export default function PCPOrdensProducao() {
   }
 
   const salvarOP = async () => {
-    if (!empresaId || !canEdit) return
+    if (!empresaId) return
+    if (selectedOpId ? !canUpdate : !canCreate) {
+      setError(selectedOpId ? 'Sem permissão production.update para alterar a OP.' : 'Sem permissão production.create para criar a OP.')
+      return
+    }
     const quantidade = Number(formQtdPlanejada)
     if (!formProdutoId || !Number.isFinite(quantidade) || quantidade <= 0) {
       setError('Selecione um produto ativo e informe uma quantidade planejada maior que zero.')
@@ -249,7 +260,7 @@ export default function PCPOrdensProducao() {
   }
 
   const liberarOP = async () => {
-    if (!empresaId || !selectedOpId || !canEdit) return
+    if (!empresaId || !selectedOpId || !canUpdate) return
     setSaving(true)
     setError('')
     try {
@@ -364,12 +375,12 @@ export default function PCPOrdensProducao() {
             <textarea className="min-h-[80px] rounded border border-[#D3E3EA] p-3 text-sm" rows={3} value={formObservacoes} onChange={e => setFormObservacoes(e.target.value)} disabled={!canEdit} />
           </label>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void salvarOP()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : selectedOpId ? 'Salvar alterações' : 'Criar OP'}</button>
+            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void salvarOP()} disabled={(selectedOpId ? !canUpdate : !canCreate) || saving}>{saving ? 'Salvando...' : selectedOpId ? 'Salvar alterações' : 'Criar OP'}</button>
             <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50]" onClick={limparFormularioNovaOP}>Nova / Limpar</button>
-            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => void liberarOP()} disabled={!selectedOpId || !canEdit || saving}>Liberar OP</button>
+            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => void liberarOP()} disabled={!selectedOpId || !canUpdate || saving}>Liberar OP</button>
             <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => window.print()} disabled={!selectedOpId}>Imprimir Ficha OP</button>
           </div>
-          {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil somente leitura. A edição exige a permissão pcp.editar.</p>}
+          {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil sem permissão de gravação. Criação exige production.create e alteração/liberação exige production.update.</p>}
           <div className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-xs text-[#123B50]">A reserva de materiais não é simulada nesta tela. Consulte a ficha técnica/BOM vinculada ao produto para dados de componentes e disponibilidade.</div>
         </section>
       </div>
