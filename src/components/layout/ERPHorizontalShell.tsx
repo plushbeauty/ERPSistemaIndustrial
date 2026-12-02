@@ -18,6 +18,7 @@ type MenuItem = {
   tabletKey?: ModuleTabletKey
   minNivel?: number
   children?: MenuItem[]
+  accent?: 'orange'
 }
 
 /**
@@ -32,6 +33,7 @@ const menus: MenuItem[] = [
   { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
     { label: 'Fluxo de Caixa', route: '/pageprincipal/financeiro/fluxo-caixa', icon: Wallet },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3, accent: 'orange' },
     { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
     { label: 'Importar Extratos', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
     { label: 'Retificação de Pedido', route: '/pageprincipal/financeiro/retificacao', icon: RotateCcw },
@@ -392,7 +394,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     {ROTAS_ATUALIZADAS.has(menu.route) && <span className="erp-windows-updated-mark">ATUALIZADO</span>}{hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
                   </div>
                   {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{updated && <span aria-label="Tela atualizada" title="Revisão visual aplicada em 24/11/2026" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '2px', background: '#F59E0B', color: '#422006', padding: '2px 5px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>ATUALIZADO</span>}</button> })}
+                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''} ${child.accent === 'orange' ? 'is-orange' : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{updated && <span aria-label="Tela atualizada" title="Revisão visual aplicada em 24/11/2026" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '2px', background: '#F59E0B', color: '#422006', padding: '2px 5px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>ATUALIZADO</span>}</button> })}
                   </div>}
                 </div>
               })}
