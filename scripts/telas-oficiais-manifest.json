@@ -1037,9 +1037,9 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "5200c2ba15f005e6eec0b24b6f40a5c3f3db776b",
+      "sha": "5af558e38559e9550ac2e8b9e737abdeeb35dfe5",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-01 — layout industrial global, paginação completa de produtos/histórico/necessidades, guard RBAC production, alertas setoriais após execução confirmada e consultas por empresa.",
+      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-02 — layout industrial por tokens globais, paginação integral, seleção de histórico estável, guard RBAC production e alertas setoriais após execução confirmada.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REVISÃO VISUAL, FUNCIONAL E DE RBAC AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; somente esta entrada do manifesto foi atualizada."
     },
