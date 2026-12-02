@@ -1,8 +1,9 @@
 /**
  * SYSNQRA — Engenharia | Roteiro de operações e consulta da BOM homologada.
  * @AUTOR: FernandoSch
- * @DATA_REVISAO: 2026-12-02
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
  * @REVISAO: REV-ENGENHARIA-ROTEIRO-BOM-20261202-01
+ * @STATUS_APROVACAO: INTEGRAÇÃO E REVISÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02.
  * Empresa sempre derivada da sessão autenticada; BOM somente leitura nesta tela.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
