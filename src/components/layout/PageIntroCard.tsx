@@ -1,7 +1,7 @@
 /**
- * @DATA_REVISAO_APROVACAO: 2026-11-29
- * @REVISAO: REV-ABERTURA-MODULOS-IMAGEM-20261129-01 — apresentação visual por setor com arte real do repositório; mantém a ajuda operacional existente.
- * @AUTOR: FernandoSchu
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-ABERTURA-MODULOS-IMAGEM-20261202-01 — imagem do Top Card passa a ser atalho acessível para o painel flutuante do módulo correspondente; mantém a ajuda operacional existente.
+ * @AUTOR: FernandoSch
  */
 import { useState } from 'react'
 import { CircleHelp, X } from 'lucide-react'
