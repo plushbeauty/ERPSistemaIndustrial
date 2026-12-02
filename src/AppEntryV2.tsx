@@ -1,3 +1,4 @@
+import PCPRouteSecurityGate from './components/pcp/PCPRouteSecurityGate'
 import { Suspense, lazy, type ComponentType, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ERPHorizontalShell from './components/layout/ERPHorizontalShell'
@@ -356,7 +357,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
               <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
-              <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidadeFabril /></QualityPlanGate>} />
+              <Route path="pcp/capacidade" element={<PCPRouteSecurityGate><QualityPlanGate><PCPCapacidadeFabril /></QualityPlanGate></PCPRouteSecurityGate>} />
               <Route path="pcp/ordens-producao" element={<QualityPlanGate><PCPOrdensProducao /></QualityPlanGate>} />
               <Route path="producao/moldes" element={<QualityPlanGate><CadastroMoldesFerramentaria /></QualityPlanGate>} />
               <Route path="producao/troca-molde" element={<QualityPlanGate><TrocaMoldeSetup /></QualityPlanGate>} />
@@ -461,10 +462,10 @@ export default function AppEntryV2() {
               <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
               <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
               <Route path="pcp/paradas" element={<QualityPlanGate><PCPParadas /></QualityPlanGate>} />
-              <Route path="pcp/sequenciamento" element={<QualityPlanGate><PCPSequenciamento /></QualityPlanGate>} />
+              <Route path="pcp/sequenciamento" element={<PCPRouteSecurityGate><QualityPlanGate><PCPSequenciamento /></QualityPlanGate></PCPRouteSecurityGate>} />
               <Route path="pcp/planejamento" element={<QualityPlanGate><PCPPlanejamentoIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/programacao-gantt" element={<QualityPlanGate><PCPProgramacaoGantt /></QualityPlanGate>} />
-              <Route path="pcp/agenda-maquinas" element={<QualityPlanGate><PCPAgendaMaquinas /></QualityPlanGate>} />
+              <Route path="pcp/programacao-gantt" element={<PCPRouteSecurityGate><QualityPlanGate><PCPProgramacaoGantt /></QualityPlanGate></PCPRouteSecurityGate>} />
+              <Route path="pcp/agenda-maquinas" element={<PCPRouteSecurityGate><QualityPlanGate><PCPAgendaMaquinas /></QualityPlanGate></PCPRouteSecurityGate>} />
               <Route path="ajuda/pcp-fichas-processo" element={<HelpPCPFichas />} />
               <Route path="pcp/mrp-ii" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="pcp/execucao-industrial" element={<QualityPlanGate><PCPExecucaoIndustrial /></QualityPlanGate>} />
