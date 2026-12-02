@@ -264,3 +264,16 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## UI-20261202 — Top Card azul e painéis flutuantes por módulo
+
+- **Regressão confirmada:** `ERPHorizontalShell.tsx` calculava `pageIntro` mas não renderizava `PageIntroCard`; a home autenticada ficava sem o Top Card. O `PageIntroCard` exibia a arte como `<img>` sem ação, então clicar na imagem não abria painel.
+- **Escopo compartilhado:** a falha da imagem afetava todas as rotas que usam o Top Card compartilhado; rotas com cabeçalho nativo permanecem fora do card para evitar duplicação.
+- **Correção gravada:** shell restaura o Top Card antes do conteúdo; imagem vira botão acessível; clique abre o painel do setor correspondente. `ModuleTabletMenuModal` foi ampliado para 18 grupos de módulos.
+- **Rotas:** 75 destinos únicos extraídos dos painéis foram cruzados com `AppEntryV2.tsx`; nenhum destino sem declaração encontrado. `verify-routes.mjs` agora valida esses destinos automaticamente.
+- **Proteção anti-regressão:** manifesto atualizado para 225 itens e lock oficial atualizado para o shell, `PageIntroCard`, CSS do card e painel flutuante. O lock protege a versão nova; não impede revisões autorizadas.
+- **Preservação:** `PublicIndustrialHome.tsx` e sua imagem estática aprovada de 2026-11-29 não foram alteradas.
+- **Commits da revisão:** `5df045d`, `c9cfcd6`, `98d6569`, `d96e463`, `7106573`, `24e9d31`, `86611a5`, `0d6aa06`, `aa00e8d`.
+- **Validação pendente:** Vercel retornou `build-rate-limit` no status do commit; o Preview consultado ainda estava executando um commit anterior. Não há aprovação de build para o HEAD mais recente, inspeção visual em navegador nem teste autenticado de clique nesta rodada.
+- **Status:** IMPLEMENTAÇÃO REGISTRADA; QA/DEPLOYMENT ABERTO até executar `npm run verify:production`, confirmar Preview `READY` no HEAD atual e testar clique na home e em cada grupo de módulo.
