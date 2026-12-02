@@ -263,3 +263,17 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## Frente 1 — Central de Custos Industrial (2026-12-02)
+
+- [ ] CC-001 — Validar no CI/Vercel a revisão src/pages/CentralCustosIndustrial.tsx: type-check, lint aplicável, build, lock oficial e inspeção funcional autenticada.
+- [x] CC-002 — Implementar CRUD de centros de custo com hierarquia parent_id, observações e inativação lógica, sem exclusão.
+- [x] CC-003 — Implementar CRUD de custos fixos com vigência, competência, recorrência, tipo/unidade de rateio, volume-base e filtros de status; validar valor, percentual, vigência e volume.
+- [x] CC-004 — Implementar absorção proporcional dos custos fixos ativos vigentes; bloquear gravação quando volume_base_mensal não for positivo.
+- [x] CC-005 — Integrar erp_calcular_custo_tecnico e erp_obter_custo_industrial_produto; registrar o custo retornado uma única vez em máquinas e explicitar que as RPCs atuais calculam operações, não materiais da BOM.
+- [x] CC-006 — Unificar custo total, preço sugerido unitário, receita estimada do lote e margens; preservar erp_produtos.preco_venda.
+- [ ] CC-007 — Testar cálculos com dados reais, permissões/RLS e gravação autenticada; confirmar a semântica da unidade da base de rateio para cada centro.
+- Evidência de código: branch fix/central-custos-industrial-completa-20261202, commit inicial da tela ae70c38677639e6fb44d0a163e09951e748c351c.
+- Nenhuma migration, alteração de RPC, mudança de RLS ou exclusão de dados foi executada.
+- A conclusão da Frente 1 depende dos checks de CI/Vercel e dos testes autenticados; não marcar a tela como integralmente homologada antes dessas evidências.
