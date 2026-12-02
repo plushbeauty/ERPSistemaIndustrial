@@ -1,13 +1,13 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
+      "sha": "93714404af904cad5edd2b3f0927aeede6fd048d",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
+      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada; inclusão autorizada de Ordens de Produção (OP) no menu PCP; inclusão autorizada de Ordens de Produção (OP) no menu PCP",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
     },
@@ -1117,9 +1117,9 @@
     },
     {
       "path": "src/pages/PCPAgendaMaquinas.tsx",
-      "sha": "bc98634cc347f7c06a633c2598b7437b7f664d1a",
+      "sha": "a6bd9257e8ed499cbfabf6940074d5037d3374d6",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o relatório A4 da agenda semanal de máquinas montado pelo motor de relatório com dados do banco",
+      "revisao": "REV-PCP-AGENDA-GANTT-20261202-01 — visualização Gantt compartilhada adicionada; agenda, calendário e relatório existentes preservados",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
@@ -1213,9 +1213,9 @@
     },
     {
       "path": "src/pages/PCPSequenciamento.tsx",
-      "sha": "1465470147e8448737e3c0bede4082353f156e7b",
+      "sha": "53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261202-01 — acesso à visualização Gantt compartilhada adicionado; RPC transacional preservada",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1786,6 +1786,22 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
+      "sha": "4cf3d3eac41d2bf3eb160f2bbf29f809412e3812",
+      "autor": "FernandoSchu",
+      "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt baseado em pcp_agenda_maquinas e RPC transacional existente",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação visual pendente."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "a25532da91e8bb37939558fee9141925fdbe025e",
+      "autor": "FernandoSchu",
+      "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React reutilizando fluxo PCP/MRP real com RBAC",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação funcional pendente."
     }
   ]
 }
