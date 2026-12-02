@@ -188,7 +188,6 @@ export default function PCPOrdensProducao() {
     setFormMaquinaId('')
     setFormMoldeId('')
     setFormObservacoes('')
-    setMateriaisBom([])
   }
 
   const salvarOP = async () => {
