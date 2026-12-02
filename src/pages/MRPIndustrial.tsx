@@ -62,6 +62,7 @@ export default function MRPIndustrial() {
   const [loading, setLoading] = useState(true)
   const [loadingNeeds, setLoadingNeeds] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [canCreate, setCanCreate] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
@@ -113,6 +114,20 @@ export default function MRPIndustrial() {
       if (tenant.error) throw tenant.error
       if (!tenant.data) throw new Error('Não foi possível identificar a empresa da sessão autenticada.')
       const tenantId = String(tenant.data)
+      const master = await supabase.rpc('erp_is_master')
+      if (master.error) throw master.error
+      const permissionCodes = ['production.read', 'production.create', 'production.update', 'production.approve']
+      const permissionResults = await Promise.all(permissionCodes.map(p_code =>
+        supabase.rpc('erp_has_permission', { p_code }),
+      ))
+      const deniedOrFailed = permissionResults.find(result => result.error)
+      if (deniedOrFailed?.error) throw deniedOrFailed.error
+      const hasProductionAccess = permissionResults.some(result => Boolean(result.data))
+      if (!master.data && !hasProductionAccess) {
+        setCanCreate(false)
+        throw new Error('Seu usuário não possui permissão de leitura ou execução do MRP (production.read/create/update/approve).')
+      }
+      setCanCreate(Boolean(master.data) || Boolean(permissionResults[1]?.data))
 
       const [productRows, runRows] = await Promise.all([
         fetchAllPages<Product>((from, to) =>
@@ -148,6 +163,7 @@ export default function MRPIndustrial() {
       setProducts([])
       setRuns([])
       setNeeds([])
+      setCanCreate(false)
       return null
     } finally {
       setLoading(false)
@@ -202,6 +218,10 @@ export default function MRPIndustrial() {
     setError('')
     setMessage('')
     const qty = Number(quantity)
+    if (!canCreate) {
+      setError('Seu perfil não possui a permissão production.create para executar o cálculo MRP.')
+      return
+    }
     if (!companyId || !productId || !Number.isFinite(qty) || qty <= 0) {
       setError('Selecione o produto raiz e informe uma quantidade maior que zero.')
       return
@@ -267,7 +287,7 @@ export default function MRPIndustrial() {
             Referência da demanda
             <input className="mt-1 w-full" value={demandRef} onChange={event => setDemandRef(event.target.value)} maxLength={180} placeholder="Pedido, OP, previsão..." disabled={busy} />
           </label>
-          <button type="button" className="erp-btn-primary inline-flex items-center justify-center gap-2" onClick={() => void calculate()} disabled={busy || loading || !productId || !quantity}>
+          <button type="button" className="erp-btn-primary inline-flex items-center justify-center gap-2" onClick={() => void calculate()} disabled={busy || loading || !canCreate || !productId || !quantity}>
             <Play size={14} /> {busy ? 'Calculando...' : 'Calcular MRP'}
           </button>
         </div>
