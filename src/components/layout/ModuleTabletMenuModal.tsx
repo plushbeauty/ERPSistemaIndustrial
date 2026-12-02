@@ -29,7 +29,7 @@ import type { LucideIcon } from 'lucide-react'
 import { qualityTabletModules } from '../quality/qualityTabletModules'
 import '../../styles/module-tablet-panel.css'
 
-export type ModuleTabletKey = 'sgq' | 'pcp' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes'
+export type ModuleTabletKey = 'principal' | 'sgq' | 'pcp' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'financeiro' | 'comissoes' | 'controladoria' | 'cadastros' | 'rh' | 'chaoDeFabrica' | 'compras' | 'vendas' | 'almoxarifado' | 'engenharia' | 'relatorios'
 
 type ModuleTabletItem = {
   label: string
@@ -47,6 +47,160 @@ type ModuleTabletPanel = {
 }
 
 export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = {
+  principal: {
+    label: 'Módulos do SYSNQRA ERP',
+    description: 'Escolha o setor para abrir suas rotinas operacionais.',
+    icon: Factory,
+    items: [
+      { label: 'Financeiro', description: 'Contas, caixa, extratos e custos.', route: '/pageprincipal/financeiro', icon: Landmark },
+      { label: 'Comissões', description: 'Regras, cálculo e perfil de vendedores.', route: '/pageprincipal/comissoes', icon: Percent },
+      { label: 'Controladoria', description: 'Lucratividade, razão e auditorias.', route: '/pageprincipal/controladoria', icon: BookOpen },
+      { label: 'Cadastros Mestres', description: 'Produtos e cadastros centrais.', route: '/pageprincipal/cadastros/produtos', icon: Boxes },
+      { label: 'RH / Departamento Pessoal', description: 'Pessoas, funcionários, turnos e EPIs.', route: '/pageprincipal/rh', icon: UserCog },
+      { label: 'Engenharia e PCP', description: 'Planejamento, processos e ordens de produção.', route: '/pageprincipal/pcp', icon: Factory },
+      { label: 'Chão de Fábrica', description: 'Apontamentos e portal do operador.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: ClipboardList },
+      { label: 'Sistema SGQ', description: 'Qualidade, inspeções e não conformidades.', route: '/pageprincipal/qualidade', icon: ShieldCheck },
+      { label: 'Compras', description: 'Solicitações, requisições e recebimentos.', route: '/pageprincipal/compras', icon: ClipboardCheck },
+      { label: 'Fiscal', description: 'Documentos, classificação e emissão fiscal.', route: '/pageprincipal/fiscal', icon: FileText },
+      { label: 'Vendas', description: 'Pedidos, catálogo e orçamentos.', route: '/pageprincipal/vendas', icon: Landmark },
+      { label: 'Estoque & Almoxarifado', description: 'Saldos, lotes e movimentações.', route: '/pageprincipal/estoque/saldos', icon: Warehouse },
+      { label: 'Engenharia de Produto (BOM)', description: 'Estrutura e roteiros de fabricação.', route: '/pageprincipal/engenharia', icon: Boxes },
+      { label: 'Manutenção', description: 'Ordens, cronograma e indicadores.', route: '/pageprincipal/manutencao', icon: Wrench },
+      { label: 'Relatórios', description: 'Indicadores e painéis gerenciais.', route: '/pageprincipal/relatorios', icon: BarChart3 },
+    ],
+  },
+  financeiro: {
+    label: 'Financeiro',
+    description: 'Acesse as rotinas financeiras da empresa.',
+    icon: Landmark,
+    items: [
+      { label: 'Central Financeira', description: 'Visão geral financeira.', route: '/pageprincipal/financeiro', icon: Landmark },
+      { label: 'Fluxo de Caixa', description: 'Entradas, saídas e projeções.', route: '/pageprincipal/financeiro/fluxo-caixa', icon: BarChart3 },
+      { label: 'Conciliação Bancária', description: 'Concilie extratos e lançamentos.', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardCheck },
+      { label: 'Importar Extratos', description: 'Importação e conferência de extratos.', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
+      { label: 'Contas a Pagar', description: 'Títulos e compromissos a pagar.', route: '/pageprincipal/financeiro/contas-pagar', icon: FileText },
+      { label: 'Contas a Receber', description: 'Títulos e recebimentos de clientes.', route: '/pageprincipal/financeiro/contas-receber', icon: FileCheck2 },
+      { label: 'Custos', description: 'Custos padrão e desvios.', route: '/pageprincipal/financeiro/custo-padrao', icon: Archive },
+    ],
+  },
+  comissoes: {
+    label: 'Comissões',
+    description: 'Regras, apuração e auditoria de comissões.',
+    icon: Percent,
+    items: [
+      { label: 'Regras de Comissão', description: 'Parâmetros de comissão.', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
+      { label: 'Cálculo de Comissão', description: 'Apuração por venda e período.', route: '/pageprincipal/comissoes/calculo', icon: Percent },
+      { label: 'Perfil do Vendedor', description: 'Configuração de perfil.', route: '/pageprincipal/comissoes/perfil', icon: UserCog },
+      { label: 'Auditoria de Comissões', description: 'Conferência e rastreabilidade.', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: ClipboardCheck },
+    ],
+  },
+  controladoria: {
+    label: 'Controladoria',
+    description: 'Lucratividade, razão geral e controles.',
+    icon: BookOpen,
+    items: [
+      { label: 'Lucratividade e Margens', description: 'Margem e resultado por operação.', route: '/pageprincipal/controladoria/lucratividade', icon: BarChart3 },
+      { label: 'Razão Geral', description: 'Consulta de lançamentos contábeis.', route: '/pageprincipal/controladoria/razao-geral', icon: Archive },
+      { label: 'Cadastro de Decimais', description: 'Parâmetros de precisão.', route: '/pageprincipal/controladoria/cadastro-decimais', icon: Settings },
+      { label: 'Estorno Documental', description: 'Fluxo de retificação documental.', route: '/pageprincipal/controladoria/retificacao-assistente', icon: FileText },
+      { label: 'Auditoria de Comissões', description: 'Conferência de comissões.', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: ClipboardCheck },
+    ],
+  },
+  cadastros: {
+    label: 'Cadastros Mestres',
+    description: 'Cadastros centrais usados pelos módulos do ERP.',
+    icon: Boxes,
+    items: [
+      { label: 'Cadastro de Produtos', description: 'Cadastro, ficha técnica e parâmetros.', route: '/pageprincipal/cadastros/produtos', icon: Boxes },
+      { label: 'Cadastro Fiscal do Produto', description: 'Dados e classificação fiscal do produto.', route: '/pageprincipal/cadastros/produtos/fiscal', icon: FileText },
+      { label: 'Fornecedores', description: 'Cadastro e homologação de fornecedores.', route: '/pageprincipal/cadastros/fornecedores', icon: ClipboardCheck },
+    ],
+  },
+  rh: {
+    label: 'RH / Departamento Pessoal',
+    description: 'Gestão de pessoas e rotinas do departamento pessoal.',
+    icon: UserCog,
+    items: [
+      { label: 'Gestão de Pessoas', description: 'Central de RH.', route: '/pageprincipal/rh', icon: UserCog },
+      { label: 'Funcionários', description: 'Cadastro e consulta de funcionários.', route: '/pageprincipal/rh/funcionarios', icon: UserCog },
+      { label: 'Turnos e Escalas', description: 'Jornadas e escalas de trabalho.', route: '/pageprincipal/rh/turnos', icon: CalendarDays },
+      { label: 'EPIs', description: 'Gestão e entrega de EPIs.', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
+    ],
+  },
+  chaoDeFabrica: {
+    label: 'Chão de Fábrica',
+    description: 'Apontamentos e execução industrial.',
+    icon: Factory,
+    items: [
+      { label: 'Portal do Operador', description: 'Programação e ordens do operador.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
+      { label: 'Apontamento por Cartão', description: 'Registro de produção pelo cartão de ponto.', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: ClipboardList },
+      { label: 'Postos de Trabalho', description: 'Postos e recursos da fábrica.', route: '/pageprincipal/chao-de-fabrica/postos', icon: Factory },
+      { label: 'Apontamento de Produção', description: 'Apontamento industrial.', route: '/pageprincipal/operacao-industrial', icon: ClipboardCheck },
+    ],
+  },
+  compras: {
+    label: 'Compras',
+    description: 'Solicitações, requisições, cotações e recebimentos.',
+    icon: ClipboardCheck,
+    items: [
+      { label: 'Central de Compras', description: 'Visão geral e gestão de compras.', route: '/pageprincipal/compras', icon: ClipboardCheck },
+      { label: 'Solicitação de Compra', description: 'Solicitar materiais e serviços.', route: '/pageprincipal/compras/solicitacao', icon: FileText },
+      { label: 'Requisições de Compra', description: 'Acompanhar requisições.', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
+      { label: 'RFQ / Cotações', description: 'Cotações e análise de propostas.', route: '/pageprincipal/compras/rfq', icon: FileCheck2 },
+      { label: 'Solicitações Internas', description: 'Solicitações internas.', route: '/pageprincipal/compras-solicitacao', icon: FileText },
+      { label: 'Recebimentos', description: 'Recebimento de materiais.', route: '/pageprincipal/recebimento-materiais', icon: Archive },
+      { label: 'Análise de Preços', description: 'Comparação de preços.', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
+      { label: 'Relatórios', description: 'Relatórios de compras.', route: '/pageprincipal/compras/relatorios', icon: BarChart3 },
+    ],
+  },
+  vendas: {
+    label: 'Vendas',
+    description: 'Pedidos, catálogo, orçamentos e metas comerciais.',
+    icon: Landmark,
+    items: [
+      { label: 'Dashboard Comercial', description: 'Visão geral comercial.', route: '/pageprincipal/vendas', icon: BarChart3 },
+      { label: 'Status do Pedido', description: 'Acompanhamento de pedidos.', route: '/pageprincipal/vendas/status', icon: ClipboardList },
+      { label: 'Novo Pedido', description: 'Criar pedido de venda.', route: '/pageprincipal/vendas/novo-pedido', icon: FileText },
+      { label: 'PDV / Venda Rápida', description: 'Venda balcão.', route: '/pageprincipal/vendas/pdv', icon: Landmark },
+      { label: 'Catálogo Digital', description: 'Catálogo de produtos.', route: '/pageprincipal/vendas/catalogo-digital', icon: Boxes },
+      { label: 'Lista de Preços por Cliente', description: 'Preços por cliente.', route: '/pageprincipal/vendas/lista-precos-cliente', icon: FileCheck2 },
+      { label: 'Orçamentos e Custos', description: 'Orçamentos e análise de custos.', route: '/pageprincipal/vendas/orcamentos', icon: Calculator },
+      { label: 'Metas', description: 'Metas comerciais.', route: '/pageprincipal/vendas/metas', icon: BarChart3 },
+      { label: 'Relatórios', description: 'Relatórios comerciais.', route: '/pageprincipal/vendas/relatorios', icon: Archive },
+    ],
+  },
+  almoxarifado: {
+    label: 'Almoxarifado',
+    description: 'Inventário, lotes e saída de materiais.',
+    icon: Warehouse,
+    items: [
+      { label: 'Inventário Mestre / FIFO e Lotes', description: 'Inventário e rastreabilidade.', route: '/pageprincipal/almoxarifado/inventario-mestre', icon: Archive },
+      { label: 'Controle e Saída de Material', description: 'Baixa de material por setor.', route: '/pageprincipal/almoxarifado/saida-material', icon: ClipboardList },
+    ],
+  },
+  engenharia: {
+    label: 'Engenharia de Produto (BOM)',
+    description: 'Estrutura de produto e roteiros de fabricação.',
+    icon: Boxes,
+    items: [
+      { label: 'Central de Engenharia', description: 'Visão geral da engenharia.', route: '/pageprincipal/engenharia', icon: Boxes },
+      { label: 'Catálogo de Itens', description: 'Produtos e componentes.', route: '/pageprincipal/engenharia/produtos', icon: Archive },
+      { label: 'Estrutura BOM', description: 'Estruturas e componentes.', route: '/pageprincipal/engenharia/bom-mestre', icon: ClipboardList },
+      { label: 'Roteiros de Fabricação', description: 'Roteiros e operações.', route: '/pageprincipal/engenharia/roteiros', icon: Factory },
+      { label: 'Revisões BOM', description: 'Revisões da estrutura.', route: '/pageprincipal/engenharia/revisoes-bom', icon: FileCheck2 },
+    ],
+  },
+  relatorios: {
+    label: 'Relatórios',
+    description: 'Indicadores e painéis de gestão.',
+    icon: BarChart3,
+    items: [
+      { label: 'Painel da Diretoria', description: 'Visão gerencial consolidada.', route: '/pageprincipal/relatorios', icon: BarChart3 },
+      { label: 'Vendas · Gráficos', description: 'Indicadores comerciais.', route: '/pageprincipal/vendas/dashboard-graficos', icon: BarChart3 },
+      { label: 'PCP · Dashboard OEE', description: 'Eficiência e desempenho.', route: '/pageprincipal/pcp/dashboard-oee', icon: Gauge },
+      { label: 'Qualidade · RNC', description: 'Indicadores de não conformidades.', route: '/pageprincipal/qualidade/dashboard-rnc', icon: ShieldCheck },
+    ],
+  },
   sgq: {
     label: 'Sistema de Gestão da Qualidade',
     description: 'Acesse as rotinas disponíveis do SGQ em um só lugar.',
