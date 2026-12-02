@@ -215,6 +215,13 @@ export default function MRPIndustrial() {
       : ' Alertas enviados aos setores responsáveis.'
   }, [])
 
+  async function refreshAll() {
+    const result = await load(selectedRun)
+    if (result?.selectedRunId) {
+      await loadNeeds(result.selectedRunId, result.empresaId)
+    }
+  }
+
   async function calculate() {
     setError('')
     setMessage('')
@@ -267,7 +274,7 @@ export default function MRPIndustrial() {
             <h1 className="mt-1 text-lg font-bold text-[var(--ui-ink)]">Explosão de MRP / Necessidade de Materiais</h1>
             <p className="mt-1 text-xs text-[var(--ui-muted)]">Explosão multinível da ficha técnica ativa, com estoque, reservas, compras abertas e sugestões de suprimento.</p>
           </div>
-          <button type="button" className="erp-btn-secondary inline-flex items-center gap-2" onClick={() => void load(selectedRun)} disabled={loading || busy}>
+          <button type="button" className="erp-btn-secondary inline-flex items-center gap-2" onClick={() => void refreshAll()} disabled={loading || busy}>
             <RefreshCw size={14} /> Atualizar
           </button>
         </div>
