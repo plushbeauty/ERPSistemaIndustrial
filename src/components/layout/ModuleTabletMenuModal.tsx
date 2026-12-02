@@ -18,6 +18,7 @@ import {
   Factory,
   Gauge,
   Landmark,
+  Monitor,
   Percent,
   Settings,
   ShieldCheck,
