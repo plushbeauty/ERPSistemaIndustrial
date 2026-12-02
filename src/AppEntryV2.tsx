@@ -583,7 +583,6 @@ export default function AppEntryV2() {
               <Route path="fiscal/compras" element={<QualityPlanGate><ComprasRoute><FiscalCompras /></ComprasRoute></QualityPlanGate>} />
               <Route path="pcp/fichas-processo-mestre" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
               <Route path="pcp/industrial" element={<QualityPlanGate><PCPIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/mrp-ii" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
               <Route path="compras/pedido" element={<Navigate to="/pageprincipal/compras" replace />} />
               <Route path="qualidade/rpnc-multiorigem" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
               <Route path="*" element={<Navigate to="/pageprincipal" replace />} />
