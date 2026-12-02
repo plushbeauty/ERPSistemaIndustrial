@@ -55,7 +55,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Mapa de Processo', description: 'Fluxo de etapas com característica, controle e registro, ligado ao Plano de Controle.', route: '/pageprincipal/qualidade/mapa-processo', icon: GitBranch },
   { label: 'CEP / cartas de controle', description: 'Controle estatístico e cartas de processo.', route: '/pageprincipal/qualidade/cep', icon: ScrollText },
   { label: 'Inspeções de lotes', description: 'Inspeção de recebimento e controle dimensional de lotes.', route: '/pageprincipal/qualidade/inspecoes', icon: ClipboardCheck },
-  { label: 'Inspeção em processo', description: 'Acompanhamento da qualidade durante a produção.', route: '/pageprincipal/qualidade/inspecao-processo', icon: Microscope },
+  { label: 'Inspeção em Processo', description: 'Inspeção de primeira peça e acompanhamento da qualidade durante a produção, com template versionado.', route: '/pageprincipal/qualidade/inspecao-processo', icon: Microscope },
   { label: 'Templates de inspeção', description: 'Critérios versionados por produto e operação; publicação controlada.', route: '/pageprincipal/qualidade/templates-inspecao', icon: ClipboardList },
   { label: 'Especificações técnicas', description: 'Especificações e critérios técnicos dos produtos.', route: '/pageprincipal/qualidade/especificacoes', icon: FileCheck2 },
   { label: 'Liberação de lotes', description: 'Parecer de qualidade para liberação de lotes.', route: '/pageprincipal/qualidade/liberacao-lote', icon: ShieldCheck },
