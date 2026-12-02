@@ -170,3 +170,6 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - `BlocoKCustoRealScreen.tsx` agora permite classificar IND_EST/COD_PART por item com a permissão RLS existente `inventory.update`; o fechamento segue bloqueado até o último dia da competência.
 - O banco confirmou zero linhas na fila, zero fechamentos K200 e zero operações de aproveitamento; isso é ausência de dados elegíveis, não falha de migration.
 - A lista de 18 rotas revisadas foi conferida contra `verify-approved-ui-lock.mjs`: 18/18 presentes após inclusão de `/pageprincipal/vendas/carteira`. Build não repetido porque a Vercel bloqueou novas implantações por quota diária de 24 horas.
+
+
+- Aplicada migration `erp_rbac_k200_romaneio_20261201`: SELECT da fila exige `expedicao.ver`; políticas de escrita preservam tenant e permissões específicas; snapshots K200 exigem `inventory.update` para fechamento, com leitura restrita a `inventory.read`/ `finance.read` ou Master.
