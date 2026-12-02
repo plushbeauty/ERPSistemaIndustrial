@@ -412,146 +412,101 @@ const statusLabel = sessao
 ? 'Pausado'
 : sessao.status
 : 'Aguardando'
-return (
-<div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-{error && (
-<div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-{error}
+  return (
+    <section className="pcp-modern-page pcp-hosted-by-synqra flex flex-col gap-4">
+      {error && <div role="alert" className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-sm text-[#123B50]">{error}</div>}
 
-)}
-{/* Barra Superior de Seleção & Ação Iniciar Setup */}
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Injetora / Prensa
-<select id="setup-maquina" value={maquinaId} onChange={(e) => setMaquinaId(e.target.value)} style={{ width: 220 }}>
-Selecione
-{maquinas.map((m) => (
-{m.label}
-))}
+      <div className="grid grid-cols-1 gap-3 rounded border border-[#D3E3EA] bg-white p-4 md:grid-cols-2 xl:grid-cols-4">
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Máquina / Injetora / Prensa
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={maquinaId} onChange={e => setMaquinaId(e.target.value)}>
+            <option value="">Selecione</option>
+            {maquinas.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Ordem de Produção (OP)
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={ordemProducaoId} onChange={e => setOrdemProducaoId(e.target.value)}>
+            <option value="">Selecione</option>
+            {ordens.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Molde atual
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={moldeAtualId} onChange={e => setMoldeAtualId(e.target.value)}>
+            <option value="">Sem molde anterior</option>
+            {moldes.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Próximo molde
+          <select className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={moldeProximoId} onChange={e => setMoldeProximoId(e.target.value)}>
+            <option value="">Selecione</option>
+            {moldes.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+      </div>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Ordem de Produção (OP)
-<select id="setup-op" value={ordemProducaoId} onChange={(e) => setOrdemProducaoId(e.target.value)} style={{ width: 180 }}>
-Selecione
-{ordens.map((o) => (
-{o.label}
-))}
+      {loading ? (
+        <div className="flex min-h-[150px] items-center justify-center rounded border border-[#D3E3EA] bg-white text-sm text-[#123B50]" role="status">Carregando setup e checklist...</div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.1fr_1fr]">
+          <section className="flex min-w-0 flex-col gap-3 rounded border border-[#D3E3EA] bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[#123B50]">Execução de Troca de Molde / Setup (SMED)</h2>
+              <span className="rounded border border-[#D3E3EA] bg-[#F4FBFD] px-3 py-1 text-xs font-bold text-[#123B50]">{statusLabel}</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3"><span className="text-xs text-[#2D8DB8]">Cronômetro</span><strong className="block text-2xl tabular-nums text-[#123B50]">{formatSecondsToHHMMSS(elapsedSeconds)}</strong></div>
+              <div className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3"><span className="text-xs text-[#2D8DB8]">Meta de Setup</span><strong className="block text-2xl text-[#123B50]">{formatSecondsToHHMMSS(metaSegundos)}</strong></div>
+              <div className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3"><span className="text-xs text-[#2D8DB8]">Eficiência SMED</span><strong className="block text-2xl text-[#123B50]">{eficienciaSmed.toFixed(1)}%</strong></div>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Operador / Crachá
+                <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={operadorCracha} onChange={e => setOperadorCracha(e.target.value)} maxLength={32} disabled={!canEdit} />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Motivo da troca
+                <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" value={motivoTroca} onChange={e => setMotivoTroca(e.target.value)} maxLength={240} disabled={!canEdit} />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Cavidades ativas
+                <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" type="number" min="1" step="1" value={cavidadesAtivas} onChange={e => setCavidadesAtivas(e.target.value)} disabled={!canEdit} />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Ciclo padrão (segundos)
+                <input className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm" type="number" min="0" step="0.01" value={cicloPadraoSeg} onChange={e => setCicloPadraoSeg(e.target.value)} disabled={!canEdit} />
+              </label>
+            </div>
+            <label className="flex items-start gap-3 rounded border border-[#D3E3EA] p-3 text-sm text-[#123B50]">
+              <input type="checkbox" className="mt-1 h-5 w-5" checked={validacaoQualidade} onChange={e => setValidacaoQualidade(e.target.checked)} disabled={!canEdit} />
+              <span><strong>Validação da primeira peça</strong><span className="block text-xs text-[#2D8DB8]">Obrigatória para finalizar o setup e liberar a OP.</span></span>
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Observações técnicas
+              <textarea className="min-h-[80px] rounded border border-[#D3E3EA] p-3 text-sm" rows={3} value={observacoesTecnicas} onChange={e => setObservacoesTecnicas(e.target.value)} disabled={!canEdit} />
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void iniciarSetup()} disabled={!canEdit || saving || !maquinaId || !ordemProducaoId || !moldeProximoId}>{sessao?.status === 'PAUSADO' ? 'Retomar Setup' : 'Iniciar Setup'}</button>
+              <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => void pausarSetup()} disabled={!canEdit || saving || sessao?.status !== 'EM_ANDAMENTO'}>Pausar</button>
+              <button type="button" className="min-h-[48px] rounded bg-[#2D8DB8] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void finalizarSetupLiberarOP()} disabled={!canEdit || saving || !sessao || !validacaoQualidade}>Finalizar Setup e Liberar OP</button>
+            </div>
+            {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil somente leitura. A execução exige a permissão pcp.editar.</p>}
+          </section>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Molde / Ferramenta Atual
-<select id="setup-molde-atual" value={moldeAtualId} onChange={(e) => setMoldeAtualId(e.target.value)} style={{ width: 200 }}>
-Nenhum / Livre
-{moldes.map((m) => (
-{m.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Próximo Molde / Ferramenta
-<select id="setup-molde-proximo" value={moldeProximoId} onChange={(e) => setMoldeProximoId(e.target.value)} style={{ width: 220 }}>
-Selecione
-{moldes.map((m) => (
-{m.label}
-))}
-
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void iniciarSetup()}
-disabled={!canEdit || saving || sessao?.status === 'EM_ANDAMENTO' || !maquinaId || !ordemProducaoId || !moldeProximoId}
-style={{ width: 160 }}
->
-{sessao?.status === 'PAUSADO' ? 'Retomar Setup' : 'Iniciar Setup'}
-{/* Linha de 4 KPIs (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Tempo Setup Atual
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatSecondsToHHMMSS(elapsedSeconds)}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Meta Setup Padrão (SMED)
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatSecondsToHHMMSS(metaSegundos)}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Status do Setup
-<strong style={{ fontSize: 20, color: '#123b50', marginTop: 4 }}>{statusLabel}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Eficiência SMED
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{eficienciaSmed.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-{/* Split Inferior: Checklist SMED (flex: 1.1) | Controle de Execução, Ferramental & Parâmetros (flex: 0.9) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1.1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Checklist de Troca de Molde & Setup (SMED)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{checklist.length === 0 ? (
-) : (
-checklist.map((item) => (
-))
-)}
-
-Etapa	Atividade / Procedimento Setup	Tipo (Interno/Externo)	Tempo Padrão	Concluído
-{loading ? 'Carregando checklist SMED...' : 'Selecione a máquina e o próximo molde para carregar o checklist'}
-{item.etapa_seq}
-	{item.atividade_procedimento}	{item.tipo_smed}	{formatSecondsToHHMMSS(item.tempo_padrao_segundos)}	
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 0.9, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Controle de Execução, Ferramental & Parâmetros
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 140px', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Operador / Preparador (Crachá)
-<input id="setup-operador" type="text" value={operadorCracha} onChange={(e) => setOperadorCracha(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Cavidades Ativas
-<input id="setup-cavidades" type="number" min="0" value={cavidadesAtivas} onChange={(e) => setCavidadesAtivas(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 160px', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Motivo da Troca
-<select id="setup-motivo" value={motivoTroca} onChange={(e) => setMotivoTroca(e.target.value)}>
-Motivo da Troca
-Programação de OP
-Manutenção de Molde
-Ajuste de Qualidade / Processo
-Prioridade / Urgência
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Ciclo Padrão Novo (seg)
-<input id="setup-ciclo" type="number" step="any" min="0" value={cicloPadraoSeg} onChange={(e) => setCicloPadraoSeg(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações Técnicas / Ajuste de Parâmetros
-<textarea
-id="setup-obs"
-rows={3}
-value={observacoesTecnicas}
-onChange={(e) => setObservacoesTecnicas(e.target.value)}
-/>
-
-<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void pausarSetup()}
-disabled={!canEdit || saving || sessao?.status !== 'EM_ANDAMENTO'}
-style={{ width: 140 }}
->
-Pausar Setup
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void finalizarSetupLiberarOP()}
-disabled={!canEdit || saving || !sessao}
-style={{ width: 220 }}
->
-Finalizar Setup e Liberar OP
-
-
-
-
-)
+          <section className="flex min-w-0 flex-col gap-3 rounded border border-[#D3E3EA] bg-white p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[#123B50]">Checklist SMED</h2>
+              <span className="text-xs text-[#2D8DB8]">{checklist.filter(item => item.concluido).length} / {checklist.length} concluídos</span>
+            </div>
+            {checklist.length === 0 ? (
+              <div className="rounded border border-dashed border-[#D3E3EA] bg-[#F4FBFD] p-5 text-center text-sm text-[#123B50]">Nenhum item de checklist cadastrado para o molde selecionado.</div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {checklist.map(item => (
+                  <label key={item.id} className="flex min-h-[56px] items-center gap-3 rounded border border-[#D3E3EA] p-3 text-sm text-[#123B50]">
+                    <input type="checkbox" className="h-5 w-5" checked={item.concluido} onChange={() => void toggleChecklistItem(item)} disabled={!canEdit || saving} />
+                    <span className="min-w-0 flex-1"><strong className="mr-2">{item.etapa_seq}.</strong>{item.atividade_procedimento}<span className="ml-2 text-[11px] text-[#2D8DB8]">{item.tipo_smed} · {item.tempo_padrao_segundos}s</span></span>
+                  </label>
+                ))}
+              </div>
+            )}
+            {sessao && <p className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-xs text-[#123B50]">Sessão ativa: {sessao.id}. O checklist e os tempos estão vinculados à empresa e ao setup gravado.</p>}
+          </section>
+        </div>
+      )}
+    </section>
+  )
 }
-
-
-    
