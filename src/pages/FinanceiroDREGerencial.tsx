@@ -29,7 +29,9 @@ type Linha = { categoria: string; tipo: Tipo; total: number; codigo: string }
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const firstDay = () => {
   const d = new Date()
-  return new Date(d.getFullYear(), d.getMonth(), 1).toLocaleDateString('en-CA')
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  return year + '-' + month + '-01'
 }
 const competenceBounds = (value: string) => {
   const [year, month, day] = value.split('-').map(Number)
@@ -97,7 +99,7 @@ export default function FinanceiroDREGerencial() {
   )).sort((a, b) => a.localeCompare(b, 'pt-BR')), [moves])
 
   const filtered = useMemo(
-    () => moves.filter(row => !center || row.titulo.centro_custo === center),
+    () => moves.filter(row => !center || row.titulo.centro_custo?.trim() === center),
     [moves, center],
   )
 
@@ -170,7 +172,7 @@ export default function FinanceiroDREGerencial() {
         <div className="grid gap-3 p-3 sm:grid-cols-[180px_minmax(200px,1fr)_auto]">
           <label className="grid gap-1 text-xs font-semibold">
             Data inicial da competência
-            <input type="date" value={period} onChange={event => { setPeriod(event.target.value); setLoaded(false) }} />
+            <input type="date" value={period} onChange={event => { setPeriod(event.target.value); setCenter(''); setMoves([]); setLoaded(false) }} />
           </label>
           <label className="grid gap-1 text-xs font-semibold">
             Centro de custo
@@ -197,7 +199,7 @@ export default function FinanceiroDREGerencial() {
           <article key={String(label)} className="rounded-lg border border-slate-200 bg-white p-4">
             <p className="text-xs font-semibold text-slate-500">{label}</p>
             <strong className={'mt-2 block text-xl ' + String(tone)}>
-              {label === 'Margem líquida' ? Number(value).toFixed(1) + '%' : money(Number(value))}
+              {loaded ? (label === 'Margem líquida' ? Number(value).toFixed(1) + '%' : money(Number(value))) : '—'}
             </strong>
             <small className="text-[10px] text-slate-500">
               {loaded ? filtered.length + ' baixa(s) no período' : 'Gere o relatório para consultar os dados reais'}
