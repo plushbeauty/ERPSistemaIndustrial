@@ -160,3 +160,13 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Corrigido `src/components/layout/ERPHorizontalShell.tsx` para incluir a carteira de vendas no conjunto oficial de 18 rotas. Commit: `cfbdd6e516892b469ecf1cc6f2815a7453e13cf8`.
 - A repetição do build/preview foi bloqueada pela quota diária da Vercel (`api-deployments-free-per-day`, aguardar 24 horas). A correção do gate ainda não tem evidência de build PASS.
 - Não foi aberto PR porque a branch base histórica `prod-telas-novas` não está disponível no repositório conectado; nenhuma branch de produção foi alterada.
+
+
+## Fechamento da fila e integridade do K200 (2026-12-02)
+
+- Aplicada migration `erp_romaneio_reavaliar_dados_autorizados_20261201`: o trigger reavalia a NF-e também quando dados fiscais/logísticos são preenchidos após a autorização, mantendo idempotência por documento.
+- Aplicada migration `erp_romaneio_fila_status_backfill_20261201`: backfill idempotente de NF-e já autorizadas e completas; adiciona `expedicao_id` à fila e move o status para `ROMANEADO` quando `erp_expedicao_notas` recebe o vínculo da NF-e ao romaneio. As telas de expedição agora consomem diretamente a fila PENDENTE.
+- Aplicada migration `erp_k200_snapshot_integridade_20261201`: K200 não ignora itens com metadados incompletos, consolida saldos por item e indicador de propriedade e valida divergências de unidade/descrição/tipo.
+- `BlocoKCustoRealScreen.tsx` agora permite classificar IND_EST/COD_PART por item com a permissão RLS existente `inventory.update`; o fechamento segue bloqueado até o último dia da competência.
+- O banco confirmou zero linhas na fila, zero fechamentos K200 e zero operações de aproveitamento; isso é ausência de dados elegíveis, não falha de migration.
+- A lista de 18 rotas revisadas foi conferida contra `verify-approved-ui-lock.mjs`: 18/18 presentes após inclusão de `/pageprincipal/vendas/carteira`. Build não repetido porque a Vercel bloqueou novas implantações por quota diária de 24 horas.
