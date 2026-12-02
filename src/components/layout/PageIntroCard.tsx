@@ -51,13 +51,13 @@ export default function PageIntroCard({ module, title, description, help }: Page
         {hasHelp && (
           <button
             type="button"
-            className="erp-page-intro-help-toggle"
+            className="erp-btn-secondary erp-page-intro-help-toggle"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((value) => !value)}
           >
             <CircleHelp size={14} />
-            {open ? 'Fechar orientação' : 'Como preencher e utilizar'}
+            {open ? 'Fechar ajuda' : 'Ajuda'}
           </button>
         )}
       </div>
