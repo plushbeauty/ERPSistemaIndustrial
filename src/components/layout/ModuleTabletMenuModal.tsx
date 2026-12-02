@@ -177,6 +177,7 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
       { label: 'Novo Pedido', description: 'Criar pedido de venda.', route: '/pageprincipal/vendas/novo-pedido', icon: FileText },
       { label: 'PDV / Venda Rápida', description: 'Venda balcão.', route: '/pageprincipal/vendas/pdv', icon: Landmark },
       { label: 'Catálogo Digital', description: 'Catálogo de produtos.', route: '/pageprincipal/vendas/catalogo-digital', icon: Boxes },
+      { label: 'Gestão do Catálogo', description: 'Gerenciar itens e apresentação do catálogo digital.', route: '/pageprincipal/vendas/catalogo-digital/gestao', icon: Settings },
       { label: 'Lista de Preços por Cliente', description: 'Preços por cliente.', route: '/pageprincipal/vendas/lista-precos-cliente', icon: FileCheck2 },
       { label: 'Orçamentos e Custos', description: 'Orçamentos e análise de custos.', route: '/pageprincipal/vendas/orcamentos', icon: Calculator },
       { label: 'Metas', description: 'Metas comerciais.', route: '/pageprincipal/vendas/metas', icon: BarChart3 },
