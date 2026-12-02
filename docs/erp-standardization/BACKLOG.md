@@ -290,5 +290,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 ## Pendências registradas em 2026-12-02
 
-- [ ] PCP-PARADAS-VERCEL-001 — reexecutar e validar o Preview do branch `feat/pcp-paradas-alertas-20261202-v2` após a liberação da cota diária do Vercel; confirmar a tela, o sino PCP e o relatório A4 em sessão autenticada.
+- [ ] PCP-PARADAS-VERCEL-001 — executar teste visual/funcional autenticado no Preview READY `https://erp-sistema-industrial-ps6syv5hz-plushbeauty.vercel.app`; o acesso automatizado recebeu redirecionamento SSO (302), sem desativar a proteção.
 - [ ] SEC-DEPS-001 — tratar as 15 vulnerabilidades reportadas por `npm audit` (1 baixa, 8 moderadas, 4 altas e 2 críticas). Revisar separadamente as atualizações major de jsPDF e Vite; não aplicar `npm audit fix --force` sem regressão dedicada.
+- [ ] VERCEL-PROD-BRANCH-001 — confirmar a branch oficial de produção antes de alterar Vercel: o deployment Production observado veio de `main`; a busca no repositório não encontrou `prod-telas-novas`, mas encontrou `erp-industrial-production`. Não repontar o projeto sem confirmação do proprietário.
