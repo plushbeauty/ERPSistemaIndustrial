@@ -102,6 +102,10 @@ import path from 'node:path'
  * O Controle de Documentos perdeu o cabecalho branco duplicado e passou a usar o card navy unico do shell;
  * contadores, Atualizar, as 7 abas, consultas e RPCs continuam iguais. Hash atualizado apos revisao real
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
+ * Revisao 2026-12-02 (Engenharia / Roteiro / BOM): a tela oficial e `src/pages/Engenharia_Roteiro_Producao_BOM.tsx`,
+ * acessada em /pageprincipal/engenharia/roteiros, com filtros explícitos por empresa e BOM homologada somente leitura.
+ * A duplicata antiga `src/features/pcp/RoteiroOperacoes.tsx` não tinha rota própria nem filtro explícito de empresa;
+ * foi removida e banida. O alias PCP continua redirecionando para a rota oficial de Engenharia.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -109,6 +113,10 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
+  { path: 'src/pages/Engenharia_Roteiro_Producao_BOM.tsx', sha: 'fa3f845cab7e9b0d45570a9ea7d7d4df68989abe', label: 'Engenharia / Roteiro de Produção e BOM homologada — REV-ENGENHARIA-ROTEIRO-BOM-20261202-01, empresa derivada da sessão e filtros explícitos por tenant' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: 'b15e652fff94d5a91a4d55c4860dd0d7a1591e8e', label: 'Shell / Top Card azul restaurado; painel selecionado pelo setor da rota — revisão autorizada em 2026-12-02' },
+  { path: 'src/components/layout/PageIntroCard.tsx', sha: '14c643088eb1907865cdfc1f29fc61699fd884f7', label: 'Workspace / Top Card por setor com imagem acessível que abre o painel do módulo — revisão autorizada em 2026-12-02' },
+  { path: 'src/styles/page-intro-card.css', sha: 'e4af4955460038206919b3d034ac168b25f36f68', label: 'Workspace / estilos do Top Card e foco/hover da imagem acionável — revisão autorizada em 2026-12-02' },
   { path: 'src/PublicIndustrialHome.tsx', sha: 'e040f512dbb711b7d789a6dc524698661a76e255', label: 'Publica / Home com imagem única estática principal.png — ordem explícita do proprietário em 2026-11-29 para remover o carrossel e manter somente uma imagem na abertura' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
   { path: 'src/styles/public-home-premium-20261101.css', sha: '27e48f60406e5a9fa396a1a65d3584c3c00c01df', label: 'Publica / estilos do carrossel e vitrine (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — barra do topo afinada em --ph-nav-h:52px e faixa do carrossel limitada a clamp(340px, 100svh-52px, 780px) com arte em contain sobre copia desfocada, porque "ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO". Antes REV-CARROSSEL-FULL-BLEED-20261105-01 — "ELA TEM QUE SER MAIS LARGA PEGANDO DO LADO ESQUERDO AO LADO DIREITO TODO" — e REV-CARROSSEL-ARTES-20261105-01 — folha 16:9 das artes do proprietario, sem scrim e sem texto do DOM sobre a imagem)' },
@@ -120,8 +128,8 @@ const oficiais = [
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
-  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '9866f2f8e4d240ab5dc0a37977e285d39c72c6e5', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
-  { path: 'src/components/quality/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
+  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '27abb74051f84337964e45265284ae6e5a337f15', label: 'Tablet / 18 painéis flutuantes completos; alias de roteiro PCP direciona à Engenharia — revisão autorizada em 2026-12-02' },
+  { path: 'src/components/quality/qualityTabletModules.ts', sha: 'e29caa722f4501f2f708a36cc0dc093cb3979f76', label: 'Tablet / catálogo SGQ — incremento aditivo autorizado em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados)' },
   { path: 'src/styles/module-tablet-panel.css', sha: 'ea7cd5ef04a872e2848e5675ec919e915e00f5ec', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01: ordem do proprietário — painel muito grande; card saiu da régua de 30px, mediu 117px de altura sem transbordo no harness de cascata)' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
@@ -130,7 +138,7 @@ const oficiais = [
   { path: 'src/pages/DocumentosQualidadeControle.tsx', sha: '120da60e72c0f385f00c2e4579999e80dc9f1e7c', label: 'Qualidade / Controle de Alteracao de Documentos em 7 abas (anexo pela URL assinada, nenhum status inventado) (REV-TELAS-CONSISTENTES-20261108-01: ordem do proprietario — cabecalho branco duplicado removido, card navy unico do shell, contadores e Atualizar na barra; consultas, RPCs e as 7 abas iguais)' },
   { path: 'src/pages/AccessControlSettings.tsx', sha: 'f6858b0b6de1a243a0a4c70e5ea5bcf099bf8aba', label: 'Configuracoes / Controle de acesso por setor (REV-ACCESS-CONTROL-SEM-MATRICULA-20261105-01: ordem do proprietario — "public.erp_usuarios não possui a coluna matricula ... Corrigir todas as consultas que solicitam matricula de erp_usuarios"; so a coluna saiu da tela, CRUD e layout preservados)' },
   { path: 'src/pages/PCPCapacidade.tsx', sha: '5b1d8c9a2a780b05f76ea22b3d12e30dfed906c7', label: 'PCP / Capacidade de maquinas' },
-  { path: 'src/pages/NFeEmissao.tsx', sha: 'a79afb624238abcf777ab41fd93ef1a63b9c6ac1', label: 'Fiscal / Emissao de NF-e em etapas (transacional, na prod) + UF do transportador alinhado a regula de 72px' },
+  { path: 'src/pages/NFeEmissao.tsx', sha: '6ac18744caeea9994946de66630fb6f6854379c4', label: 'Fiscal / Emissão de NF-e — REV-FISCAL-NFE-ACOES-EMPRESA-20261202: classes oficiais de ações e escopo explícito por empresa, revisão autorizada pelo proprietário' },
   { path: 'src/pages/EstoqueRastreabilidadeLotes.tsx', sha: '94243fcfe775cb485b8c6c6b492da43861a381bc', label: 'Estoque / Rastreabilidade de lotes (lote > OP > pedido > cliente, so tabelas reais)' },
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
@@ -231,7 +239,8 @@ const banidos = [
   // deixar tudo no tablet qualidade". A tela de desenhos e a grade de 21 opcoes que se repetia no topo
   // de cada tela da Qualidade saem da base; a navegacao do SGQ passa a ser o painel flutuante.
   'src/pages/qualidade/ControleDesenhos.tsx',
-  'src/components/quality/QualitySidebar.tsx',
+  'src/components/quality/QualitySidebar.tsx',  'src/features/pcp/RoteiroOperacoes.tsx', // duplicata PCP sem rota, substituída pela tela oficial tenant-safe em Engenharia
+
 ]
 
 const TELAS = ['src/pages/', 'src/features/', 'src/modules/']

@@ -6,6 +6,7 @@ const appPath = path.join(root, 'src', 'AppEntryV2.tsx')
 const sourceDir = path.dirname(appPath)
 const app = fs.readFileSync(appPath, 'utf8')
 const moduleMenu = fs.readFileSync(path.join(root, 'src', 'components', 'layout', 'ERPHorizontalShell.tsx'), 'utf8')
+const tabletMenu = fs.readFileSync(path.join(root, 'src', 'components', 'layout', 'ModuleTabletMenuModal.tsx'), 'utf8')
 const bootstrapPath = path.join(root, 'src', 'AppBootstrap.tsx')
 const bootstrap = fs.readFileSync(bootstrapPath, 'utf8')
 const entryPath = path.join(root, 'src', 'main.tsx')
@@ -47,6 +48,23 @@ for (const [, route, component] of routeMatches) {
 }
 
 const declaredRoutes = new Set(routeMatches.map(([, route]) => route))
+const declaredWorkspaceRoutes = new Set([...declaredRoutes].map(route => route.startsWith('/') ? route : `/pageprincipal/${route}`))
+const tabletRoutes = [...tabletMenu.matchAll(/route: '([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
+const tabletRouteSet = new Set(tabletRoutes)
+const menuRoutes = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
+const actionPanelRoots = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'[^}]*action:[ ]*'(?:moduleTablet|sgqTablet|pcpTablet)'/g)].map(([, route]) => route)
+const requiredMenuRoutes = [...new Set(menuRoutes.filter(route => !actionPanelRoots.includes(route)))]
+const menuRouteRedirects = new Map(
+  [...app.matchAll(/<Route path=["']([^"']+)["'] element=\{<Navigate to=["']([^"']+)["'] replace .>}/g)]
+    .map(([, from, to]) => [from.startsWith('/') ? from : `/pageprincipal/${from}`, to]),
+)
+for (const route of requiredMenuRoutes) {
+  const panelTarget = menuRouteRedirects.get(route) ?? route
+  if (!tabletRouteSet.has(panelTarget)) failures.push(`Menu route ${route} (resolved to ${panelTarget}) is missing from its floating module panel.`)
+}
+for (const route of [...new Set(tabletRoutes)]) {
+  if (!declaredWorkspaceRoutes.has(route)) failures.push(`Floating module panel route ${route} has no matching PagePrincipal route.`)
+}
 const newMenuEntries = [...moduleMenu.matchAll(/\{\s*label:\s*'[^']+'\s*,\s*route:\s*'([^']+)'[^}]*isNew:\s*true[^}]*\}/g)]
 for (const [entry, route] of newMenuEntries) {
   const handledByPathResolver = new RegExp(`path\\s*===\\s*['"]${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`).test(app)

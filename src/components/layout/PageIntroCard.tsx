@@ -1,7 +1,7 @@
 /**
- * @DATA_REVISAO_APROVACAO: 2026-11-29
- * @REVISAO: REV-ABERTURA-MODULOS-IMAGEM-20261129-01 — apresentação visual por setor com arte real do repositório; mantém a ajuda operacional existente.
- * @AUTOR: FernandoSchu
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-ABERTURA-MODULOS-IMAGEM-20261202-01 — imagem do Top Card passa a ser atalho acessível para o painel flutuante do módulo correspondente; mantém a ajuda operacional existente.
+ * @AUTOR: FernandoSch
  */
 import { useState } from 'react'
 import { CircleHelp, X } from 'lucide-react'
@@ -18,6 +18,7 @@ export type PageIntro = {
   title: string
   description: string
   help?: PageIntroHelp
+  onImageClick?: () => void
 }
 
 const MODULE_ARTS = [
@@ -33,7 +34,7 @@ function resolveModuleArt(module: string | undefined, title: string) {
     ?? '/images/carrossel/estoque-compras-vendas.png'
 }
 
-export default function PageIntroCard({ module, title, description, help }: PageIntro) {
+export default function PageIntroCard({ module, title, description, help, onImageClick }: PageIntro & { onImageClick?: () => void }) {
   const [open, setOpen] = useState(false)
   const fillItems = help?.fill ?? []
   const useItems = help?.use ?? []
@@ -43,7 +44,19 @@ export default function PageIntroCard({ module, title, description, help }: Page
 
   return (
     <header className="erp-page-intro" aria-label={`Apresentação do módulo ${title}`}>
-      <img className="erp-page-intro-art" src={art} alt={`Imagem ilustrativa do setor ${module ?? title}`} loading="lazy" />
+      {onImageClick ? (
+        <button
+          type="button"
+          className="erp-page-intro-art-button"
+          onClick={onImageClick}
+          aria-label={`Abrir painel do módulo ${module ?? title}`}
+          title={`Abrir painel do módulo ${module ?? title}`}
+        >
+          <img className="erp-page-intro-art" src={art} alt={`Abrir painel do módulo ${module ?? title}`} loading="lazy" />
+        </button>
+      ) : (
+        <img className="erp-page-intro-art" src={art} alt={`Imagem ilustrativa do setor ${module ?? title}`} loading="lazy" />
+      )}
       <div className="erp-page-intro-content">
         {module && <p className="erp-page-intro-module">{module}</p>}
         <h1>{title}</h1>
@@ -51,13 +64,13 @@ export default function PageIntroCard({ module, title, description, help }: Page
         {hasHelp && (
           <button
             type="button"
-            className="erp-page-intro-help-toggle"
+            className="erp-btn-secondary erp-page-intro-help-toggle"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((value) => !value)}
           >
             <CircleHelp size={14} />
-            {open ? 'Fechar orientação' : 'Como preencher e utilizar'}
+            {open ? 'Fechar ajuda' : 'Ajuda'}
           </button>
         )}
       </div>

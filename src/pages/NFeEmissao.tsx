@@ -1,12 +1,12 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-FISCAL-NFE-EMISSOR-20261102-01 — tela reorganizada no formato do Emissor Gratuito da SEFAZ (abas, barra de ações, painel de advertências e grade Gerenciar/Transmitir notas); numeração reservada pelo banco, modalidade de frete real, cobrança pela RPC do banco, travamento automático quando o documento sai de Rascunho
- * @STATUS_APROVACAO: REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE
+ * @REVISAO: REV-FISCAL-NFE-ACOES-EMPRESA-20261202-01 — ordem do proprietário: aplicar classes oficiais erp-btn-primary/erp-btn-secondary às ações da emissão NF-e; reforçar escopo empresa nas leituras e gravações; manter fluxo transacional, validações fiscais e bloqueio de documento fora de rascunho
+ * @STATUS_APROVACAO: REVISÃO DE CÓDIGO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02 · BUILD E HOMOLOGAÇÃO SEFAZ PENDENTES DE VALIDAÇÃO
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { AlertTriangle, CheckCircle2, Download, FileWarning, FolderSearch, Plus, Printer, RefreshCw, Save, Search, Send, ShieldAlert, Trash2 } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Download, FileWarning, FolderSearch, HelpCircle, Plus, Printer, RefreshCw, Save, Search, Send, ShieldAlert, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { erroBancoNaoInstalado, MIGRACAO_NFE_PAGAMENTO } from '../lib/supabaseRpcStatus'
 
@@ -206,34 +206,47 @@ export default function NFeEmissao() {
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
   const [pendenciaBanco, setPendenciaBanco] = useState('')
+  const [ajudaAberta, setAjudaAberta] = useState(false)
 
   const set = useCallback((chave: keyof Cabecalho, valor: string) => {
     setForm(atual => ({ ...atual, [chave]: valor }))
   }, [])
 
   useEffect(() => {
+    let ativo = true
     const carregarCadastros = async () => {
+      const empresa = await supabase.rpc('erp_current_empresa_id')
+      if (empresa.error || !empresa.data) {
+        if (ativo) {
+          setClientes([])
+          setProdutos([])
+          setEmpresaId('')
+          setErro('Empresa da sessão não identificada: os cadastros fiscais não foram carregados.')
+        }
+        return
+      }
+      const idEmpresa = String(empresa.data)
+      if (ativo) setEmpresaId(idEmpresa)
       const [c, p] = await Promise.all([
-        supabase.from('erp_clientes').select('id,nome,documento,email,endereco,cidade,estado').eq('ativo', true).order('nome').limit(1000),
-        supabase.from('erp_produtos').select('id,codigo,nome,unidade,ncm,estoque_atual,preco_venda,cfop_saida,cst_icms,aliquota_icms,aliquota_ipi,aliquota_pis,aliquota_cofins').eq('ativo', true).order('codigo').limit(2000),
+        supabase.from('erp_clientes').select('id,nome,documento,email,endereco,cidade,estado')
+          .eq('empresa_id', idEmpresa).eq('ativo', true).order('nome').limit(1000),
+        supabase.from('erp_produtos').select('id,codigo,nome,unidade,ncm,estoque_atual,preco_venda,cfop_saida,cst_icms,aliquota_icms,aliquota_ipi,aliquota_pis,aliquota_cofins')
+          .eq('empresa_id', idEmpresa).eq('ativo', true).order('codigo').limit(2000),
       ])
+      if (!ativo) return
       if (c.error) setErro(`Não foi possível ler o cadastro de clientes: ${c.error.message}`)
       if (p.error) setErro(`Não foi possível ler o cadastro de produtos: ${p.error.message}`)
       setClientes((c.data ?? []) as unknown as Cliente[])
       setProdutos((p.data ?? []) as unknown as Produto[])
     }
     void carregarCadastros()
+    return () => { ativo = false }
   }, [])
 
   useEffect(() => {
     const carregarEmitente = async () => {
-      const empresa = await supabase.rpc('erp_current_empresa_id')
-      if (empresa.error || !empresa.data) {
-        setErro('Empresa da sessão não identificada: faça login novamente antes de emitir.')
-        return
-      }
-      const idEmpresa = String(empresa.data)
-      setEmpresaId(idEmpresa)
+      if (!empresaId) return
+      const idEmpresa = empresaId
       const [dados, transportes, configuracao] = await Promise.all([
         supabase.from('erp_empresas')
           .select('razao_social,nome_fantasia,cnpj,endereco,cidade,uf,cep,inscricao_estadual')
@@ -275,7 +288,7 @@ export default function NFeEmissao() {
       })
     }
     void carregarEmitente()
-  }, [])
+  }, [empresaId, set])
 
   const totalItem = useCallback((i: Item): number => redondo(num(i.quantidade) * num(i.valor_unitario) - num(i.valor_desconto)), [])
 
@@ -419,10 +432,10 @@ export default function NFeEmissao() {
     const [doc, nota] = await Promise.all([
       supabase.from('erp_documentos_fiscais')
         .select('status,ambiente,valor_total,chave_acesso,mensagem_retorno,xml_storage_path,pdf_storage_path,data_emissao')
-        .eq('id', id).maybeSingle(),
+        .eq('id', id).eq('empresa_id', empresaId).maybeSingle(),
       supabase.from('erp_notas_fiscais')
         .select('status,chave_acesso,protocolo_autorizacao,mensagem_sefaz,xml_autorizado_path,danfe_pdf_path,authorized_at,numero')
-        .eq('documento_id', id).order('numero', { ascending: false }).limit(1).maybeSingle(),
+        .eq('documento_id', id).eq('empresa_id', empresaId).order('numero', { ascending: false }).limit(1).maybeSingle(),
     ])
     if (doc.error && nota.error) {
       setErro(`Situação do documento não pôde ser consultada: ${doc.error?.message ?? nota.error?.message}`)
@@ -443,7 +456,7 @@ export default function NFeEmissao() {
     }
     setSituacao(carregado)
     return carregado
-  }, [])
+  }, [empresaId])
 
   const carregarDocumentos = useCallback(async () => {
     if (!empresaId) { setDocumentos([]); return }
@@ -466,7 +479,7 @@ export default function NFeEmissao() {
     let anexos: NotaAnexada[] = []
     if (ids.length) {
       const notas = await supabase.from('erp_notas_fiscais')
-        .select('documento_id,authorized_at,danfe_pdf_path,xml_autorizado_path').in('documento_id', ids).limit(500)
+        .select('documento_id,authorized_at,danfe_pdf_path,xml_autorizado_path').eq('empresa_id', empresaId).in('documento_id', ids).limit(500)
       if (notas.error) setErro(`Os anexos das notas não puderam ser lidos: ${notas.error.message}`)
       anexos = ((notas.data ?? []) as unknown) as NotaAnexada[]
     }
@@ -657,10 +670,10 @@ export default function NFeEmissao() {
       const [cab, itensLidos] = await Promise.all([
         supabase.from('erp_documentos_fiscais')
           .select('tipo,serie,numero,natureza_operacao,cfop,ambiente,data_emissao,data_saida,destinatario_nome,destinatario_documento,destinatario_ie,destinatario_email,destinatario_endereco,destinatario_bairro,destinatario_cep,destinatario_cidade,destinatario_uf,modalidade_frete,transportadora,placa,uf_transportadora,peso_liquido,peso_bruto,volumes,valor_frete,valor_outras_despesas,valor_desconto,base_calculo_icms,valor_icms,base_icms_st,valor_icms_st,valor_ipi,valor_pis,valor_cofins')
-          .eq('id', linha.id).maybeSingle(),
+          .eq('id', linha.id).eq('empresa_id', empresaId).maybeSingle(),
         supabase.from('erp_documentos_fiscais_itens')
           .select('item_numero,produto_id,codigo_produto,descricao_produto,ncm,cfop,origem,cst_csosn,unidade,quantidade,valor_unitario,valor_desconto,icms_aliquota,ipi_aliquota,pis_aliquota,cofins_aliquota,pis_cst,cofins_cst,lote')
-          .eq('documento_id', linha.id).order('item_numero').limit(300),
+          .eq('documento_id', linha.id).eq('empresa_id', empresaId).order('item_numero').limit(300),
       ])
       if (cab.error) throw cab.error
       const c = (cab.data ?? {}) as Record<string, unknown>
@@ -702,7 +715,7 @@ export default function NFeEmissao() {
     } finally {
       setBusy(false)
     }
-  }, [recarregarSituacao])
+  }, [recarregarSituacao, empresaId])
 
   const baixarArquivo = useCallback(async (path: string, nome: string) => {
     const { data, error } = await supabase.storage.from('documentos-erp').createSignedUrl(path, 300)
@@ -745,8 +758,8 @@ export default function NFeEmissao() {
     rejeitadas: documentos.filter(d => ['Rejeitada', 'Denegada'].includes(d.status)).length,
   }), [documentos])
 
-  const acaoBotao = 'inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 font-semibold text-[#17445A] disabled:opacity-50'
-  const acaoPrimaria = 'inline-flex items-center gap-1 border border-[#236F93] bg-[#2D8DB8] px-2.5 font-semibold text-white disabled:opacity-50'
+  const acaoBotao = 'erp-btn-secondary inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 font-semibold text-[#17445A] disabled:opacity-50'
+  const acaoPrimaria = 'erp-btn-primary inline-flex items-center gap-1 border border-[#236F93] bg-[#2D8DB8] px-2.5 font-semibold text-white disabled:opacity-50'
 
   return (
     <div className="erp-global-surface fiscal-workspace nfe-page p-2.5">
@@ -760,6 +773,7 @@ export default function NFeEmissao() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
+          <button type="button" className={acaoBotao} aria-expanded={ajudaAberta} aria-controls="nfe-ajuda" onClick={() => setAjudaAberta(v => !v)}><HelpCircle size={12} /> Ajuda</button>
           <button type="button" className={acaoBotao} onClick={novoDocumento}><Plus size={12} /> Novo</button>
           <button type="button" className={acaoBotao} onClick={() => setVisao(v => (v === 'gerenciar' ? 'emissao' : 'gerenciar'))}><FolderSearch size={12} /> {visao === 'gerenciar' ? 'Voltar à emissão' : 'Gerenciar notas'}</button>
           <button type="button" className={acaoBotao} disabled={busy || bloqueado} onClick={() => void salvarRascunho()}><Save size={12} /> Salvar rascunho</button>
@@ -769,6 +783,16 @@ export default function NFeEmissao() {
           <button type="button" className={acaoBotao} disabled={!situacao?.xml_path} onClick={() => situacao?.xml_path && void baixarArquivo(situacao.xml_path, `xml-${situacao.chave || documentoId}.xml`)}><Download size={12} /> XML</button>
         </div>
       </div>
+
+      {ajudaAberta && (
+        <section id="nfe-ajuda" className="mb-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-[11px] leading-relaxed text-[#123B50]" aria-label="Ajuda da emissão de NF-e">
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <strong>Ajuda · Emissão de NF-e modelo 55</strong>
+            <button type="button" className={acaoBotao} onClick={() => setAjudaAberta(false)}>Fechar</button>
+          </div>
+          Confira emitente, destinatário, natureza da operação, produtos, NCM/CFOP, tributação, transporte e cobrança. Salvar rascunho não transmite a nota. A transmissão usa a função fiscal configurada e só será considerada autorizada após retorno válido da SEFAZ com chave de 44 dígitos e protocolo.
+        </section>
+      )}
 
       {erro && (
         <div className="mb-2 flex items-start gap-1.5 border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#9d3037]" role="alert">

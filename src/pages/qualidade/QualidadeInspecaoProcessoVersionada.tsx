@@ -256,6 +256,16 @@ export default function QualidadeInspecaoProcessoVersionada() {
       if (resultado !== 'APROVADO' && acaoBloqueio === 'NENHUMA') throw new Error('Inspeção não aprovada exige uma ação de bloqueio.')
 
       const user = await supabase.auth.getUser()
+      if (user.error || !user.data.user) throw user.error ?? new Error('Sessão autenticada não identificada.')
+      const profile = await supabase.from('erp_usuarios')
+        .select('id')
+        .eq('auth_user_id', user.data.user.id)
+        .eq('empresa_id', empresaId)
+        .eq('ativo', true)
+        .is('deleted_at', null)
+        .maybeSingle()
+      if (profile.error) throw profile.error
+      if (!profile.data?.id) throw new Error('Cadastro ativo do inspetor não encontrado na empresa atual.')
       const snapshot = {
         id: selectedTemplate.id,
         codigo: selectedTemplate.codigo,
@@ -301,7 +311,7 @@ export default function QualidadeInspecaoProcessoVersionada() {
           unidade: item.unidade.trim(),
         })),
         acao_bloqueio: resultado === 'APROVADO' ? 'NENHUMA' : acaoBloqueio,
-        criado_por: user.data.user?.id ?? null,
+        created_by: profile.data.id,
       })
       if (result.error) throw result.error
       setNotice('Inspeção salva no banco real com revisão e snapshot imutável do template.')
@@ -317,6 +327,9 @@ export default function QualidadeInspecaoProcessoVersionada() {
   const productRecords = products.map(product => ({ id: product.id, codigo: product.codigo, nome: product.nome }))
   const opRecords = ops
   const machineRecords = machines.map(machineRow => ({ id: machineRow.id, codigo: machineRow.codigo, nome: machineRow.nome }))
+  const approvedCount = history.filter(row => row.resultado.toUpperCase() === 'APROVADO').length
+  const rejectedCount = history.filter(row => row.resultado.toUpperCase().includes('REPROV')).length
+  const conformityRate = history.length ? (approvedCount / history.length) * 100 : 0
 
   return (
     <VendasLayout
@@ -326,11 +339,23 @@ export default function QualidadeInspecaoProcessoVersionada() {
       topContent={
         <div className="flex flex-wrap items-center justify-between gap-2 border border-[#C8E3EE] bg-[#EAF6FA] px-3 py-2 text-[#123B50]">
           <div className="flex items-center gap-2"><ShieldCheck size={15} className="text-[#2D8DB8]" /><p className="text-[9px] font-bold uppercase tracking-[.14em]">SGQ · INSPEÇÃO CONTROLADA POR TEMPLATE</p></div>
-          <Link to="/pageprincipal/qualidade/templates-inspecao" className="inline-flex h-[30px] items-center gap-1 border border-[#2D8DB8] bg-[#2D8DB8] px-3 text-[10px] font-bold text-white">Gerenciar templates →</Link>
+          <Link to="/pageprincipal/qualidade/templates-inspecao" className="erp-btn-primary inline-flex items-center gap-2">Gerenciar templates →</Link>
         </div>
       }
     >
       {(error || notice) && <p role={error ? 'alert' : 'status'} className={error ? 'border border-rose-200 bg-rose-50 p-2 text-[10px] text-rose-800' : 'border border-emerald-200 bg-emerald-50 p-2 text-[10px] text-emerald-800'}>{error || notice}</p>}
+      <section aria-label="Indicadores de inspeção" className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+        {[
+          { title: 'Inspeções', value: history.length, tone: 'text-[#123B50]' },
+          { title: 'Conformes', value: approvedCount, tone: 'text-emerald-700' },
+          { title: 'Não conformes', value: rejectedCount, tone: 'text-rose-700' },
+          { title: 'Índice de aprovação', value: `${conformityRate.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`, tone: 'text-[#2D8DB8]' },
+        ].map(card => <article key={card.title} className="border border-[#D3E3EA] border-l-4 border-l-[#2D8DB8] bg-white p-3 shadow-sm">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{card.title}</p>
+          <p className={`mt-1 text-xl font-bold ${card.tone}`}>{card.value}</p>
+          <p className="mt-1 text-[9px] text-slate-500">Histórico da empresa ativa</p>
+        </article>)}
+      </section>
       <section className="grid grid-cols-1 gap-2 lg:grid-cols-2">
         <article className="border border-slate-200 bg-white p-3">
           <h2 className="mb-2 text-[10px] font-black uppercase tracking-wider text-[#176487]">1. Produto, OP e máquina</h2>
@@ -367,7 +392,7 @@ export default function QualidadeInspecaoProcessoVersionada() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1000px] text-left text-[10px]">
-            <thead className="bg-[#EAF4F7] text-[9px] uppercase"><tr>
+            <thead className="text-[9px] uppercase"><tr>
               <th className="h-[30px] px-2">Código / característica</th><th className="px-2">Método</th><th className="px-2">Nominal</th><th className="px-2">Limites</th><th className="px-2">Unidade</th><th className="px-2">Resultado encontrado</th><th className="px-2">Criticidade</th>
             </tr></thead>
             <tbody>
@@ -413,7 +438,7 @@ export default function QualidadeInspecaoProcessoVersionada() {
       <section className="border border-slate-200 bg-white p-3">
         <div className="mb-2 flex items-center justify-between gap-2"><h2 className="text-[10px] font-black uppercase tracking-wider text-[#176487]">5. Histórico recente</h2><span className="text-[9px] text-slate-500">Somente inspeções persistidas no Supabase</span></div>
         <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-[10px]">
-          <thead className="bg-[#EAF4F7] text-[9px] uppercase"><tr><th className="h-[30px] px-2">Data</th><th className="px-2">Resultado</th><th className="px-2">Inspecionada</th><th className="px-2">Aprovada</th><th className="px-2">Reprovada</th><th className="px-2">Revisão</th><th className="px-2">Inspetor</th></tr></thead>
+          <thead className="text-[9px] uppercase"><tr><th className="h-[30px] px-2">Data</th><th className="px-2">Resultado</th><th className="px-2">Inspecionada</th><th className="px-2">Aprovada</th><th className="px-2">Reprovada</th><th className="px-2">Revisão</th><th className="px-2">Inspetor</th></tr></thead>
           <tbody>{history.slice(0, 30).map(item => <tr key={item.id} className="h-[30px] border-t border-slate-100">
             <td className="px-2">{new Date(item.created_at).toLocaleString('pt-BR')}</td><td className="px-2 font-bold">{item.resultado}</td><td className="px-2">{item.quantidade_inspecionada}</td><td className="px-2">{item.quantidade_aprovada}</td><td className="px-2">{item.quantidade_reprovada}</td><td className="px-2">{item.template_revisao ?? '—'}</td><td className="px-2">{item.inspetor_nome || '—'}</td>
           </tr>)}{!history.length && <tr><td colSpan={7} className="p-6 text-center text-slate-600">Nenhuma inspeção registrada para esta empresa.</td></tr>}</tbody>
@@ -423,9 +448,9 @@ export default function QualidadeInspecaoProcessoVersionada() {
       <div className="flex flex-wrap items-center justify-between gap-2 border border-[#D8E8EE] bg-white px-3 py-2">
         <p className="text-[9px] text-slate-500">Empresa: {empresaId || '—'} · Data do servidor: {today || '—'}</p>
         <div className="flex gap-2">
-          <button type="button" onClick={resetForm} disabled={busy} className="inline-flex h-[30px] items-center border border-slate-300 px-3 text-[10px] font-bold text-slate-700">LIMPAR</button>
-          <button type="button" onClick={() => void load()} disabled={busy || loading} className="inline-flex h-[30px] items-center gap-1 border border-slate-300 px-3 text-[10px] font-bold text-slate-700"><RefreshCw size={13} /> ATUALIZAR</button>
-          <button type="button" onClick={() => void save()} disabled={busy || loading} className="inline-flex h-[30px] items-center gap-1 border border-[#2D8DB8] bg-[#2D8DB8] px-3 text-[10px] font-bold text-white disabled:opacity-50"><Save size={13} /> SALVAR INSPEÇÃO</button>
+          <button type="button" onClick={resetForm} disabled={busy} className="erp-btn-secondary inline-flex items-center">Limpar</button>
+          <button type="button" onClick={() => void load()} disabled={busy || loading} className="erp-btn-secondary inline-flex items-center gap-1"><RefreshCw size={13} /> Atualizar</button>
+          <button type="button" onClick={() => void save()} disabled={busy || loading} className="erp-btn-primary inline-flex items-center gap-1 disabled:opacity-50"><Save size={13} /> {busy ? 'Salvando…' : 'Salvar inspeção'}</button>
         </div>
       </div>
     </VendasLayout>

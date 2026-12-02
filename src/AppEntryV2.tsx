@@ -94,7 +94,7 @@ const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/Financ
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
-const RoteiroOperacoes = lazy(() => import('./features/pcp/RoteiroOperacoes'))
+const RoteiroOperacoes = lazy(() => import('./pages/Engenharia_Roteiro_Producao_BOM'))
 const AuditoriaSaldos = lazy(() => import('./features/inventario/AuditoriaSaldos'))
 const BalancoEstoque = lazy(() => import('./features/inventario/BalancoEstoque'))
 const RegrasDepreciacao = lazy(() => import('./features/inventario/RegrasDepreciacao'))
@@ -113,7 +113,6 @@ const AnoFiscal = lazy(() => import('./features/fiscal/AnoFiscal'))
 const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocumental'))
 const ClassificacaoFiscal = lazy(() => import('./features/fiscal/ClassificacaoFiscal'))
 const EstornoLancamentos = lazy(() => import('./features/fiscal/EstornoLancamentos'))
-const PainelRazaoGeral = lazy(() => import('./features/fiscal/PainelRazaoGeral'))
 const CustomerDnList = lazy(() => import('./pages/CustomerDnList'))
 const CustomerDnFinanceList = lazy(() => import('./pages/CustomerDnFinanceList'))
 const CustomerDnSettings = lazy(() => import('./pages/CustomerDnSettings'))
@@ -129,7 +128,7 @@ const ModuloCadastroProdutos = lazy(() => import('./pages/cadastro-produtos/Modu
 const HelpFichaTecnica = lazy(() => import('./pages/cadastro-produtos/HelpFichaTecnica'))
 const HelpListagemProdutos = lazy(() => import('./pages/cadastro-produtos/HelpListagemProdutos'))
 const HelpParametrosCodigo = lazy(() => import('./pages/cadastro-produtos/HelpParametrosCodigo'))
-// Razão Geral: a main publicou o painel em controladoria; o módulo fiscal mantém a própria versão.
+// Razão Geral: Fiscal e Controladoria compartilham o mesmo painel para evitar duplicidade.
 // As duas rotas existem, então as duas origens ficam registradas com nomes distintos.
 const PainelRazaoGeralControladoria = lazy(() => import('./features/controladoria/PainelRazaoGeral'))
 // Experiencia publica nova (home com carrossel, planos, cadastro de empresa, blog, contato) — comando de 2026-11-02
@@ -351,7 +350,7 @@ export default function AppEntryV2() {
               <Route path="fiscal" element={<QualityPlanGate><Fiscal /></QualityPlanGate>} />
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
-              <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
+              <Route path="pcp/roteiros" element={<Navigate to="/pageprincipal/engenharia/roteiros" replace />} />
               <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
@@ -381,7 +380,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><AuditoriaDocumental /></QualityPlanGate>} />
               <Route path="fiscal/estorno" element={<QualityPlanGate><EstornoLancamentos /></QualityPlanGate>} />
-              <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeral /></QualityPlanGate>} />
+              <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeralControladoria /></QualityPlanGate>} />
               <Route path="master" element={<Master />} />
               {/* Ordem do proprietario em 2026-11-04: "MANDEI TELA NOVA E NAO FOI APLICADO" e "NAO DEIXAR
                   VARIAS TELAS COM MESMA FUNCÇAO". A tela nova (modulo em abas) passa a ser o cadastro
@@ -431,7 +430,7 @@ export default function AppEntryV2() {
               <Route path="vendas/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />
               <Route path="engenharia/produtos" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="engenharia/bom" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
-              <Route path="engenharia/roteiros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
+              <Route path="engenharia/dados-industriais" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="estoque/enderecos" element={<IndustrialDataWorkspace />} />
               <Route path="estoque/movimentacoes" element={<IndustrialDataWorkspace />} />
               <Route path="qualidade/especificacoes" element={<QualityPlanGate><QualidadeEspecificacoesTecnicas /></QualityPlanGate>} />
@@ -506,7 +505,7 @@ export default function AppEntryV2() {
               <Route path="operacao-industrial" element={<QualityPlanGate><OperacaoIndustrial /></QualityPlanGate>} />
               <Route path="moldes-injecao" element={<QualityPlanGate><MoldesFerramentaria /></QualityPlanGate>} />
               <Route path="ficha-engenharia" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
-              <Route path="mrp" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
+              <Route path="mrp" element={<Navigate to="/pageprincipal/pcp/mrp-ii" replace />} />
               <Route path="qualidade/refugos" element={<QualityPlanGate><QualidadeRefugos /></QualityPlanGate>} />
               <Route path="qualidade/graficos-refugo" element={<QualityPlanGate><QualidadeGraficosRefugo /></QualityPlanGate>} />
               <Route path="central-custos-industrial" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
@@ -516,6 +515,7 @@ export default function AppEntryV2() {
               <Route path="logistica/romaneio-carga" element={<RomaneioCarga />} />
               <Route path="logistica/impressao-etiquetas" element={<ImpressaoEtiquetas />} />
               <Route path="engenharia" element={<QualityPlanGate><EngenhariaCentral /></QualityPlanGate>} />
+              <Route path="engenharia/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
               <Route path="engenharia/revisoes-bom" element={<QualityPlanGate><EngenhariaRevisoesBOM /></QualityPlanGate>} />
               <Route path="engenharia/ficha" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="engenharia/fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />

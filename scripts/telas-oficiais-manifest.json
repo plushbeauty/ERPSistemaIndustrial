@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 222,
+  "totalTelas": 224,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
+      "sha": "27abb74051f84337964e45265284ae6e5a337f15",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-03 — acesso único ao roteiro no painel Engenharia e atalho Início no painel Principal; rotas conferidas por verify-routes",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; sem duplicação de rotas ou itens"
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -21,7 +21,7 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
+      "sha": "e29caa722f4501f2f708a36cc0dc093cb3979f76",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08",
       "aprovadaEm": "2026-11-03",
@@ -101,19 +101,19 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "e1105ff1450b13e74ce8e0685bf480664dfd783a",
+      "sha": "6e39c1a656b0ac2ea90fb60425ac369793c7bc51",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01 — filtros de competência e margem alvo, pedidos reais por tenant, custo industrial e status da margem",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "WIREFRAME E INTEGRAÇÃO AUTORIZADOS PELO PROPRIETÁRIO EM 2026-11-10; sem dados fictícios e com limite de 1.000 pedidos."
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-PAGINACAO-TENANT-20261202-04 — correção da validação da competência mensal; paginação completa preservada.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO DA ROTINA REAL AUTORIZADA; consultas multiempresa com empresa_id e paginação completa; validação de competência corrigida."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
-      "sha": "26246707ec4b9c63837698c33dbfebd998028d7e",
+      "sha": "35be0c38b62472e50109208a9a6a8a2c8a98b749",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria. REV-CONTROLADORIA-RAZAO-GERAL-GL-20261110-01 — filtros, grade de 48px, consolidação e botão Voltar redesenhados; consultas tenant-scoped e RPC de saldo integral preservadas.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "ALTERAÇÃO VISUAL E FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; grade limitada a 1.000 lançamentos e saldo integral calculado no banco."
+      "revisao": "REV-RAZAO-GERAL-GL-TENANT-RPC-ALERTAS-20261202-03 — IndustrialPageShell global, 100 movimentos, saldo integral RPC e alerta negativo",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSOLIDAÇÃO E INTEGRAÇÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; duas rotas usam um componente único, tenant-scoped e RPC segura."
     },
     {
       "path": "src/features/controladoria/RetificacaoPedido.tsx",
@@ -125,43 +125,35 @@
     },
     {
       "path": "src/features/fiscal/AnoFiscal.tsx",
-      "sha": "9294f4ded7e0c3549dfb1511c2c9e4fb76c36d07",
+      "sha": "34560295d8ac6876e3f3cc750817bec7d4218a6e",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-ANO-TENANT-SERVER-CLOCK-20261202-01 — empresa da sessão, paginação completa, data do servidor e fechamento auditável.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO MULTIEMPRESA E FECHAMENTO AUDITÁVEL AUTORIZADOS EM 2026-12-02."
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "7b1600f2513e2f51babe67a2b1c8058ec04872b9",
+      "sha": "d511d5955c7c63fa27c418c15cd5bd27b051a772",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-TENANT-20261202-02 — consulta e exclusão limitada à empresa ativa; confirmação explícita e limite de 100 registros informado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSULTA E EXCLUSÃO LIMITADAS À EMPRESA ATIVA; EXCLUSÃO EXIGE CONFIRMAÇÃO."
     },
     {
       "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
-      "sha": "1948fa8198c173c36863f31ca9d714f034d7c884",
+      "sha": "9e435121c99b9cdd68f2baecbe56d3c7d1284fb5",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-CLASSIFICACAO-FISCAL-REVISAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
+      "revisao": "REV-CLASSIFICACAO-FISCAL-TENANT-20261202-02 — consulta paginada e cadastro com empresa_id explícito; NCM, alíquota e vigência validados.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CONSULTA E CADASTRO MULTIEMPRESA; EDIÇÃO E VÍNCULO AUTOMÁTICO À NF-e PERMANECEM FORA DO ESCOPO."
     },
     {
       "path": "src/features/fiscal/EstornoLancamentos.tsx",
-      "sha": "e13f265864cdb7a48dd1ffb1085f14d2f753d60a",
+      "sha": "818a88586ce7ace94426b4c5827f9cae9ac5325b",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ESTORNO-CONTABIL-SOLICITACAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
-    },
-    {
-      "path": "src/features/fiscal/PainelRazaoGeral.tsx",
-      "sha": "27f7be58f0f54fb4b5fdcdb18dc88004e3cd8672",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-ESTORNO-FISCAL-RPC-TRANSACIONAL-TENANT-20261202-02 — corrige referência do documento selecionado; mantém RPC transacional, validações e tenant.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "UTILIZA SOMENTE A ASSINATURA TRANSACIONAL ATIVA; NÃO CANCELA NF-e."
     },
     {
       "path": "src/features/inventario/AuditoriaSaldos.tsx",
@@ -220,12 +212,12 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/features/pcp/RoteiroOperacoes.tsx",
-      "sha": "d354f59092ff3e698678fec83afb4b5f24495e7c",
+      "path": "src/pages/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "fa3f845cab7e9b0d45570a9ea7d7d4df68989abe",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTEIRO-ACESSIBILIDADE-20261104-01 — campos de cadastro recebem nomes acessiveis (aria-label), tempo passa a ser numérico com minimo zero, cabecalhos ganham scope=col, botoes ganham type=button e removido o estilo morto",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "AJUSTE DE USABILIDADE E ACESSIBILIDADE POR ORDEM DO PROPRIETARIO EM 2026-11-04"
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261202-01 — roteiro operacional multiempresa, consulta da BOM homologada, integração ao shell e carimbo formal de aprovação.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO E REVISÃO DA TELA AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; dados reais e escopo empresa_id."
     },
     {
       "path": "src/IndustrialLoginDirect.tsx",
@@ -1037,19 +1029,19 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "ea2a1e961fb1740ed28150fcae09c1691422ee3d",
+      "sha": "fc23a5785b67d16e8c0ef00eb1aed15e53e4776f",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-07 — tokens globais, paginação integral, RBAC production + compras, alertas setoriais e confirmação somente após leitura das necessidades.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISÃO VISUAL, FUNCIONAL E DE RBAC AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; somente esta entrada do manifesto foi atualizada."
     },
     {
       "path": "src/pages/NFeEmissao.tsx",
-      "sha": "a79afb624238abcf777ab41fd93ef1a63b9c6ac1",
+      "sha": "6ac18744caeea9994946de66630fb6f6854379c4",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-NFE-EMISSOR-20261102-01 — tela reorganizada no formato do Emissor Gratuito da SEFAZ (abas, barra de ações, painel de advertências e grade Gerenciar/Transmitir notas); numeração reservada pelo banco, modalidade de frete real, cobrança pela RPC do banco, travamento automático quando o documento sai de Rascunho",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE"
+      "revisao": "REV-FISCAL-NFE-ACOES-EMPRESA-20261202-01",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISÃO DE CÓDIGO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; BUILD E HOMOLOGAÇÃO SEFAZ PENDENTES DE VALIDAÇÃO"
     },
     {
       "path": "src/pages/NovoPedido.tsx",
@@ -1325,7 +1317,7 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeInspecaoProcessoVersionada.tsx",
-      "sha": "cafe572884a6fbf0d418774ac8b5510c3209e15a",
+      "sha": "5aa4fc1c54e3081d13af562ad7dd790bc2d4fb58",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-INSPECAO-TEMPLATE-VIGENTE-20261108-01 — inspeção em processo exige template publicado, revisão e snapshot imutável; removida inclusão ad-hoc de medições",
       "aprovadaEm": "2026-11-08",
@@ -1778,6 +1770,30 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "b15e652fff94d5a91a4d55c4860dd0d7a1591e8e",
+      "autor": "FernandoSch",
+      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-02 — Top Card restaurado; painel escolhido pelo setor da rota antes do título da rotina",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; hash travado para impedir regressão visual"
+    },
+    {
+      "path": "src/components/layout/PageIntroCard.tsx",
+      "sha": "14c643088eb1907865cdfc1f29fc61699fd884f7",
+      "autor": "FernandoSch",
+      "revisao": "REV-ABERTURA-MODULOS-IMAGEM-20261202-01 — imagem do Top Card como atalho acessível para painel flutuante",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; preservada a ajuda operacional"
+    },
+    {
+      "path": "src/styles/page-intro-card.css",
+      "sha": "e4af4955460038206919b3d034ac168b25f36f68",
+      "autor": "FernandoSch",
+      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — estilo e foco acessível para imagem clicável do Top Card",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; padrão visual travado"
     }
   ]
 }

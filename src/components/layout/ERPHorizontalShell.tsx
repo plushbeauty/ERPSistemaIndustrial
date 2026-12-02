@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — restaura a abertura visual do workspace e integra clique na arte do setor ao painel flutuante correspondente.
+ * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; locks preservam esta versão para impedir regressão a telas antigas.
+ */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -5,6 +11,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
+import PageIntroCard from './PageIntroCard'
 import ConfiguracaoEtiquetaModal from '../print/ConfiguracaoEtiquetaModal'
 import NotificacoesSetorBell from './NotificacoesSetorBell'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
@@ -120,8 +127,8 @@ const menus: MenuItem[] = [
     { label: 'Orçamentos e análise de custos', route: '/pageprincipal/vendas/orcamentos' },
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
-  ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
-    { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
+  ] },  { label: 'Estoque & Almoxarifado', route: '/pageprincipal/estoque/saldos', icon: Package, children: [
+    { label: 'Controle de Estoque / Almoxarifado', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
@@ -171,6 +178,53 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
 ])
+
+function resolveIntroModuleKey(moduleLabel: string, title: string): ModuleTabletKey {
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
+  const module = normalize(moduleLabel)
+  const page = normalize(title)
+
+  // O setor declarado pela rota tem prioridade; o título da rotina nunca deve
+  // sequestrar o painel (ex.: "Auditoria de Saldos" continua no Estoque).
+  if (/sysnqra|central de comando/.test(module)) return 'principal'
+  if (/qualidade|sgq/.test(module)) return 'sgq'
+  if (/engenharia de produto|bom/.test(module)) return 'engenharia'
+  if (/engenharia e pcp|pcp/.test(module)) return 'pcp'
+  if (/financeiro/.test(module)) return 'financeiro'
+  if (/comissoes/.test(module)) return 'comissoes'
+  if (/controladoria/.test(module)) return 'controladoria'
+  if (/cadastros/.test(module)) return 'cadastros'
+  if (/rh|departamento pessoal/.test(module)) return 'rh'
+  if (/chao de fabrica/.test(module)) return 'chaoDeFabrica'
+  if (/compras/.test(module)) return 'compras'
+  if (/fiscal/.test(module)) return 'fiscal'
+  if (/vendas|comercial/.test(module)) return 'vendas'
+  if (/estoque/.test(module)) return 'estoque'
+  if (/almoxarifado/.test(module)) return 'almoxarifado'
+  if (/manutencao/.test(module)) return 'manutencao'
+  if (/relatorios/.test(module)) return 'relatorios'
+  if (/configuracoes|administracao|plataforma/.test(module)) return 'configuracoes'
+
+  // Fallback somente quando a rota ainda não declara um setor reconhecido.
+  if (/qualidade|sgq|rnc|rpnc|metrologia/.test(page)) return 'sgq'
+  if (/engenharia de produto|estrutura bom/.test(page)) return 'engenharia'
+  if (/pcp|engenharia|producao|processo|maquina/.test(page)) return 'pcp'
+  if (/financeiro|custos|contas a pagar|contas a receber/.test(page)) return 'financeiro'
+  if (/comissoes/.test(page)) return 'comissoes'
+  if (/controladoria|razao geral/.test(page)) return 'controladoria'
+  if (/cadastros|cadastro de produto/.test(page)) return 'cadastros'
+  if (/rh|departamento pessoal|funcionario|pessoas/.test(page)) return 'rh'
+  if (/chao de fabrica|operador|apontamento/.test(page)) return 'chaoDeFabrica'
+  if (/compras|fornecedor|requisicao|recebimento/.test(page)) return 'compras'
+  if (/fiscal|nfe|nota fiscal/.test(page)) return 'fiscal'
+  if (/vendas|comercial|pedido|orcamento/.test(page)) return 'vendas'
+  if (/estoque/.test(page)) return 'estoque'
+  if (/almoxarifado/.test(page)) return 'almoxarifado'
+  if (/manutencao/.test(page)) return 'manutencao'
+  if (/relatorios|diretoria|indicadores/.test(page)) return 'relatorios'
+  if (/configuracoes|administracao|evolucao/.test(page)) return 'configuracoes'
+  return 'principal'
+}
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
   const navigate = useNavigate()
@@ -344,6 +398,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   // Padrão de nome do link/aba, ordem do proprietário em 2026-11-04: sistema · empresa · módulo · tela.
   // O hostname da Vercel não muda pelo código — renaming do projeto é decisão do painel dele.
   const tituloDaTela = pageIntro?.title ?? menuLeafLabel ?? (contextualHelp.title === 'Ajuda da tela atual' ? '' : contextualHelp.title)
+  const introTabletKey = resolveIntroModuleKey(pageIntro?.module ?? introModule ?? 'SYSNQRA', pageIntro?.title ?? tituloDaTela)
   useEffect(() => {
     document.title = ['SYSNQRA ERP', sessionEmpresa, introModule, tituloDaTela].filter(Boolean).join(' · ')
   }, [sessionEmpresa, introModule, tituloDaTela])
@@ -392,7 +447,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     {ROTAS_ATUALIZADAS.has(menu.route) && <span className="erp-windows-updated-mark">ATUALIZADO</span>}{hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
                   </div>
                   {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{updated && <span aria-label="Tela atualizada" title="Revisão visual aplicada em 24/11/2026" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', flexShrink: 0, borderRadius: '2px', background: '#F59E0B', color: '#422006', padding: '2px 5px', fontSize: '8px', lineHeight: '12px', fontWeight: 900, letterSpacing: '.04em' }}>ATUALIZADO</span>}</button> })}
+                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; const updated = ROTAS_ATUALIZADAS.has(child.route); return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span>{updated && <span aria-label="Tela atualizada" title="Tela atualizada" className="erp-windows-updated-mark">ATUALIZADO</span>}</button> })}
                   </div>}
                 </div>
               })}
@@ -407,7 +462,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
         </label>
         <div className="erp-windows-system-title" aria-live="polite"><strong>{introModule ?? "SYSNQRA"}{tituloDaTela ? ` • ${tituloDaTela}` : ""}</strong><span>{introModule ?? "Módulos"}{tituloDaTela ? ` › ${tituloDaTela}` : ""}</span></div>
-        <div className="erp-windows-session">{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
+        <div className="erp-windows-session"><button type="button" className="erp-btn-secondary erp-header-help-button" title="Ajuda desta tela" aria-label="Abrir ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={14}/><span>Ajuda</span></button><div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
       {(pathname.toLowerCase().includes('estoque') || pathname.toLowerCase().includes('almoxarifado')) && <div className="no-print flex justify-end border-b border-[#D3E3EA] bg-white px-3 py-1.5">
@@ -419,6 +474,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           : 'BUILD SEM CARIMBO DE GIT: não é possível provar de qual commit este deploy saiu. Trate esta tela como não oficialmente publicada.'}
       </p>}
       <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
+        {pageIntro && <PageIntroCard {...pageIntro} onImageClick={() => setSgqTabletKey(introTabletKey)} />}
         {children}
       </main>
       <nav className="erp-windows-taskbar" aria-label="Barra de tarefas Windows 11">
@@ -434,6 +490,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           <button type="button" className={'erp-taskbar-app ' + (pathname.startsWith('/pageprincipal/vendas') ? 'is-active' : '')} title="Vendas" aria-label="Vendas" onClick={() => go('/pageprincipal/vendas')}><ShoppingCart size={18}/></button>
         </div>
         <div className="erp-windows-taskbar-status">
+          {pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}
           <span className="erp-taskbar-company">{sessionEmpresa || 'SYSNQRA ERP'}</span>
           <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(now)}</time>
         </div>
@@ -451,9 +508,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
           </div>
         </section>}
-        <button type="button" className="erp-help-floating-button" title="Ajuda desta tela" aria-label="Abrir assistente de ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}>
-          <span className="erp-help-floating-avatar"><Bot size={20}/></span><span className="erp-help-floating-label">Ajuda</span>
-        </button>
+        
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
@@ -485,7 +540,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-menu-search{margin:9px 10px 7px;flex:0 0 30px}
         .erp-windows-menu-list{padding:0 6px 8px;overflow:auto;min-height:0}
         .erp-windows-menu-row{min-height:34px;display:flex;align-items:center;border:1px solid transparent}
-        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}.erp-windows-menu-row.is-updated{background:#fff7ed;border-color:#fdba74}.erp-windows-menu-row.is-updated .erp-windows-menu-main{color:#c2410c;font-weight:900}.erp-windows-updated-mark{display:inline-flex;margin-left:auto;border-radius:3px;background:#f59e0b;color:#422006;padding:2px 5px;font-size:8px;font-weight:900}
+        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}.erp-windows-menu-row.is-updated{background:#fff;border-color:#d3e3ea}.erp-windows-menu-row.is-updated .erp-windows-menu-main{color:#123b50;font-weight:800}.erp-windows-updated-mark{display:inline-flex;margin-left:auto;align-items:center;border-radius:3px;background:#F97316;color:#fff;padding:2px 5px;font-size:8px;font-weight:900;line-height:12px;letter-spacing:.04em}
         .erp-windows-menu-main{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:9px;padding:0 8px;border:0;background:transparent;text-align:left;color:#1e293b;font-size:11px;cursor:pointer}
         .erp-windows-menu-main span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .erp-windows-menu-main:hover,.erp-windows-menu-expand:hover{background:#f1f5f9}
@@ -508,8 +563,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-taskbar-pinned{display:flex;align-items:center;justify-content:center;gap:5px;height:100%}
         .erp-taskbar-app{position:relative;width:40px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:transparent;color:#315466;cursor:pointer;transition:background .12s,border-color .12s}
         .erp-taskbar-app:hover{background:#e5f2f7;border-color:#c4dce6;color:#123b50}
-        .erp-taskbar-app.is-active{background:#ffedd5;border-color:#fdba74;color:#c2410c}
-        .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#f59e0b}
+        .erp-taskbar-app.is-active{background:#eaf4f8;border-color:#2d8db8;color:#123b50}
+        .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#2d8db8}
         .erp-taskbar-start{width:auto;min-width:76px;padding:0 12px;gap:7px;background:#eaf5f8;border-color:#d5e8ef;border-radius:8px}
         .erp-taskbar-start-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#123b50;color:#fff;font-size:13px;font-weight:900;line-height:1}
         .erp-taskbar-start-label{font-size:11px;font-weight:800;color:#123b50}
@@ -540,12 +595,12 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-help-center-link{margin-top:10px;padding:7px 10px;border:1px solid #2d8db8;border-radius:5px;background:#2d8db8;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
         @media(max-width:650px){.erp-help-assistant{right:12px;bottom:76px}.erp-help-floating-button{height:40px}.erp-help-assistant-panel{max-height:68vh}}
         @media print{.erp-help-assistant{display:none!important}}
-        .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px 8px 60px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
-        .erp-horizontal-workspace .bg-white{background-color:#f8fcfe!important}.erp-horizontal-workspace .bg-slate-50{background-color:#edf6fa!important}.erp-horizontal-workspace .bg-slate-100{background-color:#e7f1f6!important}
-        .erp-horizontal-workspace .border-slate-200{border-color:#c9dde5!important}.erp-horizontal-workspace .border-slate-300{border-color:#b9d0dc!important}.erp-horizontal-workspace .text-slate-900{color:#123b50!important}.erp-horizontal-workspace .text-slate-700{color:#315466!important}
-        .erp-horizontal-workspace button{border-radius:8px!important}.erp-horizontal-workspace .rounded-xl,.erp-horizontal-workspace .rounded-2xl,.erp-horizontal-workspace .rounded-lg{border-radius:8px!important}
-        .erp-horizontal-workspace table thead th{background:#dcecf2;color:#17445a;border-bottom-color:#b9d4df}.erp-horizontal-workspace table tbody tr:nth-child(even){background-color:#f0f7fa}.erp-horizontal-workspace table tbody tr:hover{background-color:#e0f1f7}
-        .erp-horizontal-workspace input:focus,.erp-horizontal-workspace select:focus,.erp-horizontal-workspace textarea:focus{border-color:#2d8db8;outline-color:#2d8db8;box-shadow:0 0 0 2px rgba(45,141,184,.12)}
+        .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px 8px 60px;box-sizing:border-box;background:#f4fbfd}
+        .erp-horizontal-workspace .bg-white{background-color:#ffffff!important}.erp-horizontal-workspace .bg-slate-50{background-color:#f4fbfd!important}.erp-horizontal-workspace .bg-slate-100{background-color:#eaf4f8!important}
+        .erp-horizontal-workspace .border-slate-200{border-color:#d3e3ea!important}.erp-horizontal-workspace .border-slate-300{border-color:#d3e3ea!important}.erp-horizontal-workspace .text-slate-900{color:#123b50!important}.erp-horizontal-workspace .text-slate-700{color:#123b50!important}
+        .erp-horizontal-workspace button{border-radius:5px!important}.erp-horizontal-workspace .rounded-xl,.erp-horizontal-workspace .rounded-2xl,.erp-horizontal-workspace .rounded-lg{border-radius:6px!important}
+        .erp-horizontal-workspace table thead th{background:#eaf4f8!important;color:#355766!important;border-bottom-color:#d3e3ea}.erp-horizontal-workspace table tbody tr:nth-child(even){background-color:#ffffff}.erp-horizontal-workspace table tbody tr:hover{background-color:#f2f8fb}
+        .erp-horizontal-workspace input:focus,.erp-horizontal-workspace select:focus,.erp-horizontal-workspace textarea:focus{border-color:#2d8db8;outline-color:#2d8db8;box-shadow:0 0 0 3px rgb(45 141 184 / 24%)}
         .erp-horizontal-workspace-compact h1{font-size:18px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact h2{font-size:15px!important;line-height:1.25!important;font-weight:500!important}.erp-horizontal-workspace-compact h3{font-size:13px!important;line-height:1.3!important;font-weight:500!important}
         .erp-horizontal-workspace-compact p{font-size:10px!important;line-height:1.4!important}.erp-horizontal-workspace-compact table{font-size:10px!important}.erp-horizontal-workspace-compact tbody td{font-size:10px!important;line-height:1.25!important}.erp-horizontal-workspace-compact thead th{font-size:9px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact button{font-size:10px}.erp-horizontal-workspace-compact label{font-size:9px}.erp-horizontal-workspace-compact input,.erp-horizontal-workspace-compact select,.erp-horizontal-workspace-compact textarea{font-size:10px}
         @media print{@page{size:A4;margin:12mm}.erp-windows-topbar,.print-hidden{display:none!important}.erp-horizontal-shell,.erp-horizontal-workspace{min-height:0!important;background:#fff!important;padding:0!important}.erp-horizontal-workspace *{box-shadow:none!important;backdrop-filter:none!important}thead{display:table-header-group}tr{break-inside:avoid}}
@@ -555,7 +610,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
 
         .erp-sector-notification{position:relative;display:flex;align-items:center}
         .erp-sector-notification-trigger{position:relative;width:30px;height:30px;display:grid;place-items:center;border:1px solid #d3e3ea;border-radius:4px;background:#fff;color:#123b50;cursor:pointer}
-        .erp-sector-notification-trigger:hover{background:#fff7ed;border-color:#f59e0b;color:#c2410c}
+        .erp-sector-notification-trigger:hover{background:#f4fbfd;border-color:#2d8db8;color:#123b50}.erp-windows-taskbar-status .erp-sector-notification-panel{top:auto;bottom:38px}
         .erp-sector-notification-count{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px;border:1px solid #fff;border-radius:99px;background:#dc2626;color:#fff;font-size:9px;font-weight:900;line-height:1}
         .erp-sector-notification-panel{position:absolute;top:38px;right:0;z-index:2100;width:min(390px,calc(100vw - 20px));max-height:min(72vh,560px);display:flex;flex-direction:column;border:1px solid #c9dde5;border-radius:8px;background:#fff;box-shadow:0 14px 36px rgba(18,59,80,.2);color:#123b50}
         .erp-sector-notification-panel>header{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #d3e3ea;background:#f4fbfd}
@@ -563,7 +618,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-sector-notification-panel>header button{width:26px;height:26px;border:0;background:transparent;color:#123b50;font-size:20px;cursor:pointer}
         .erp-sector-notification-list{overflow:auto;min-height:0}
         .erp-sector-notification-item{width:100%;display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:0;border-bottom:1px solid #edf3f6;background:#fff;text-align:left;color:#123b50;cursor:pointer}
-        .erp-sector-notification-item:hover{background:#fff7ed}.erp-sector-notification-item.is-unread{background:#fffbf5}.erp-sector-notification-item.is-unread .erp-sector-notification-item-body>strong{font-weight:900;color:#7c2d12}.erp-sector-notification-item.is-read .erp-sector-notification-item-body>strong{font-weight:600;color:#315466}
+        .erp-sector-notification-item:hover{background:#f4fbfd}.erp-sector-notification-item.is-unread{background:#eaf4f8}.erp-sector-notification-item.is-unread .erp-sector-notification-item-body>strong{font-weight:900;color:#123b50}.erp-sector-notification-item.is-read .erp-sector-notification-item-body>strong{font-weight:600;color:#315466}
         .erp-sector-notification-item-icon{width:17px;height:17px;display:grid;place-items:center;flex:0 0 17px;margin-top:1px;color:#3a9d78}.erp-sector-notification-item-icon i{width:8px;height:8px;border-radius:50%;background:#dc2626}
         .erp-sector-notification-item-body{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.erp-sector-notification-item-body strong{font-size:10px;line-height:1.3}.erp-sector-notification-item-body>span{font-size:10px;line-height:1.4;color:#334e5c}.erp-sector-notification-item-body small{font-size:8px;color:#647b85}
         .erp-sector-notification-empty,.erp-sector-notification-error{margin:0;padding:18px 12px;font-size:10px;color:#647b85}.erp-sector-notification-error{color:#b91c1c}

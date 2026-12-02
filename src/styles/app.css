@@ -27,6 +27,7 @@
 @import './loading-skeleton-2026.css';
 @import './visual-lock-2026.css';
 @import './erp-modern-shell-2026.css';
+@import './erp-horizontal-workspace-standard-20261201.css';
 
 :root{--bg-primary:#f8fafc;--bg-secondary:#fff;--text-primary:#0f172a;--text-secondary:#475569;--brand-primary:#0f766e;--brand-accent:#db2777;--erp-max-width:1440px}
 html,body,#root{width:100%;min-width:0;min-height:100%;margin:0;padding:0;box-sizing:border-box}*,*::before,*::after{box-sizing:border-box}

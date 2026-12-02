@@ -1,0 +1,361 @@
+/*
+ * SYSNQRA ERP INDUSTRIAL — PADRÃO VISUAL GLOBAL ÚNICO
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO: 2026-12-02
+ * @REVISAO: REV-PADRAO-VISUAL-GLOBAL-20261202-01
+ * @ESCOPO: todas as telas autenticadas dentro de .erp-horizontal-workspace.
+ * Fonte de verdade para cores, tipografia, controles, botões, tabelas, painéis,
+ * estados interativos, acessibilidade e responsividade.
+ * Não altera rotas, regras de negócio, dados, RPCs, RLS ou impressão.
+ */
+
+@media screen {
+  .erp-horizontal-workspace {
+    /* Paleta institucional */
+    --ui-ink: #123b50;
+    --ui-muted: #5d7482;
+    --ui-line: #d3e3ea;
+    --ui-line-subtle: #e5eef2;
+    --ui-surface: #ffffff;
+    --ui-canvas: #f4fbfd;
+    --ui-table-head: #eaf4f8;
+    --ui-table-head-ink: #355766;
+    --ui-table-hover: #f2f8fb;
+
+    /* Ações e estados */
+    --ui-brand: #2d8db8;
+    --ui-brand-hover: #246f91;
+    --ui-active-bg: #123b50;
+    --ui-focus: rgb(45 141 184 / 24%);
+    --ui-success: #3a9d78;
+    --ui-warning: #e6a34a;
+    --ui-danger: #d65b61;
+
+    /* Dimensões e tipografia */
+    --ui-control-h: 34px;
+    --ui-radius-sm: 4px;
+    --ui-radius: 5px;
+    --ui-radius-lg: 6px;
+    --ui-font-base: 12px;
+    --ui-font-sm: 11px;
+    --ui-shadow-card: 0 1px 5px rgb(18 59 80 / 6%);
+
+    min-width: 0;
+    color: var(--ui-ink);
+    background: var(--ui-canvas);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: var(--ui-font-base);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. Formulários e controles */
+  .erp-horizontal-workspace :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+    select,
+    [role="combobox"]
+  ) {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--ui-control-h) !important;
+    height: var(--ui-control-h) !important;
+    padding: 0 10px;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: var(--ui-radius) !important;
+    background-color: var(--ui-surface);
+    color: var(--ui-ink);
+    font: inherit;
+    font-size: var(--ui-font-base) !important;
+    line-height: 1.3 !important;
+    box-shadow: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .erp-horizontal-workspace textarea {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 80px !important;
+    height: auto !important;
+    padding: 8px 10px;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: var(--ui-radius) !important;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font: inherit;
+    font-size: var(--ui-font-base) !important;
+    line-height: 1.4 !important;
+  }
+
+  .erp-horizontal-workspace label {
+    color: var(--ui-ink);
+    font-size: var(--ui-font-sm);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* 2. Botões: azul institucional nas ações primárias */
+  .erp-horizontal-workspace :is(
+    button,
+    a[role="button"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"]
+  ):not(.v7-top-tablet):not(.v7-top-exit):not(.pcp-side-item):not(.pcp-modal-close):not(.btn-icon):not([data-compact="true"]) {
+    box-sizing: border-box;
+    min-height: var(--ui-control-h) !important;
+    height: auto;
+    padding: 6px 12px;
+    border-radius: var(--ui-radius) !important;
+    font-family: inherit;
+    font-size: var(--ui-font-base) !important;
+    line-height: 1.3 !important;
+    box-shadow: none;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .erp-horizontal-workspace :is(
+    .erp-btn-primary, .erp-primary-action, .erp-button-primary,
+    .industrial-primary, .primary-v2, .btn-primary, .ic-btn--primary,
+    .erp-primary, button[type="submit"], [data-variant="primary"]
+  ),
+  .erp-horizontal-workspace :is(button, a[role="button"], input[type="button"], input[type="submit"]):is(
+    [class*="bg-orange"], [class*="bg-amber"], [class*="bg-yellow"]
+  ),
+  .erp-horizontal-workspace button:is(
+    [class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-green-500"],
+    [class*="bg-green-600"], [class*="bg-teal-500"], [class*="bg-teal-600"],
+    [class*="bg-sky-500"], [class*="bg-sky-600"], [class*="bg-blue-500"],
+    [class*="bg-blue-600"]
+  ) {
+    border: 1px solid var(--ui-brand) !important;
+    background: var(--ui-brand) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .erp-horizontal-workspace :is(
+    .erp-btn-primary, .erp-primary-action, .erp-button-primary,
+    .industrial-primary, .primary-v2, .btn-primary, .ic-btn--primary,
+    .erp-primary, button[type="submit"], [data-variant="primary"]
+  ):hover:not(:disabled) {
+    border-color: var(--ui-brand-hover) !important;
+    background: var(--ui-brand-hover) !important;
+    color: #ffffff !important;
+  }
+
+  .erp-horizontal-workspace :is(
+    .erp-btn-secondary, .erp-secondary-action, .industrial-secondary,
+    .secondary-v2, .btn-secondary, .ic-btn--secondary,
+    [data-variant="secondary"], .erp-btn, .ic-btn
+  ) {
+    border: 1px solid var(--ui-line) !important;
+    background: var(--ui-surface) !important;
+    color: var(--ui-ink) !important;
+    font-weight: 600;
+  }
+
+  .erp-horizontal-workspace :is(
+    .erp-btn-secondary, .erp-secondary-action, .industrial-secondary,
+    .secondary-v2, .btn-secondary, .ic-btn--secondary,
+    [data-variant="secondary"], .erp-btn, .ic-btn
+  ):hover:not(:disabled) {
+    border-color: var(--ui-brand) !important;
+    background: var(--ui-canvas) !important;
+    color: var(--ui-ink) !important;
+  }
+
+  /* Laranja somente no selo ATUALIZADO; botões legados laranja viram secundários. */
+  .erp-horizontal-workspace :is(button, a[role="button"]):is(
+    [class*="bg-orange"], [class*="bg-amber"], [class*="bg-yellow"],
+    [class*="bg-[#E6A34A]"], [class*="bg-[#F59E0B]"], [class*="bg-[#F97316]"]
+  ):not(.erp-windows-updated-mark) {
+    border: 1px solid var(--ui-line) !important;
+    background: var(--ui-surface) !important;
+    color: var(--ui-ink) !important;
+  }
+
+  /* 3. Foco, disabled e seleção */
+  .erp-horizontal-workspace :is(
+    button, a[role="button"], input, select, textarea, [role="combobox"]
+  ):focus-visible {
+    outline: 2px solid var(--ui-brand) !important;
+    outline-offset: 1px;
+    border-color: var(--ui-brand) !important;
+    box-shadow: 0 0 0 3px var(--ui-focus) !important;
+  }
+
+  .erp-horizontal-workspace :is(button, a[role="button"], input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: .58;
+  }
+
+  .erp-horizontal-workspace :is(
+    [role="tab"][aria-selected="true"], [aria-current="page"],
+    .is-active-tab, .tab-active, button[data-state="active"],
+    button[aria-pressed="true"], button.active, button.selected
+  ) {
+    border-color: var(--ui-active-bg) !important;
+    background: var(--ui-active-bg) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .erp-horizontal-workspace :is([role="tab"][aria-selected="false"], .is-inactive-tab) {
+    border-color: var(--ui-line) !important;
+    background: var(--ui-surface) !important;
+    color: var(--ui-ink) !important;
+  }
+
+  /* 4. Tabelas e painéis */
+  .erp-horizontal-workspace table {
+    border-color: var(--ui-line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .erp-horizontal-workspace table thead th {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ui-line);
+    background: var(--ui-table-head) !important;
+    color: var(--ui-table-head-ink) !important;
+    font-size: var(--ui-font-sm);
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .erp-horizontal-workspace table tbody td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--ui-line-subtle);
+    color: var(--ui-ink);
+    font-size: var(--ui-font-base);
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+
+  .erp-horizontal-workspace table tbody tr:hover td {
+    background: var(--ui-table-hover) !important;
+  }
+
+  .erp-horizontal-workspace :is(
+    .erp-card, .erp-panel, .industrial-panel, .pcp-modern-panel,
+    .pcp-dash-card, .pcp-mini-table, .pcp-capacity-grid article,
+    .quality-kpis article, .crud-list, .crud-table-wrap,
+    .industrial-table-scroll, .ic-panel, .module-card
+  ) {
+    border-color: var(--ui-line);
+    border-radius: var(--ui-radius-lg) !important;
+    box-shadow: var(--ui-shadow-card);
+  }
+
+  .erp-horizontal-workspace :is(section, article)[class*="rounded-xl"],
+  .erp-horizontal-workspace :is(section, article)[class*="rounded-2xl"] {
+    border-radius: var(--ui-radius-lg) !important;
+  }
+
+  .erp-horizontal-workspace :is([class*="text-[9px]"], [class*="text-[10px]"]) {
+    font-size: var(--ui-font-sm) !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 5. Exceções autorizadas para fiscal/NF-e e PCP */
+  .erp-horizontal-workspace:is(.nfe-page, .fiscal-workspace, .erp-horizontal-workspace-fiscal),
+  .erp-horizontal-workspace :is(.nfe-page, .fiscal-workspace) {
+    --ui-control-h: 36px;
+  }
+
+  .erp-horizontal-workspace.pcp-hosted-by-synqra,
+  .erp-horizontal-workspace .pcp-hosted-by-synqra {
+    --ui-control-h: 36px;
+  }
+
+  .erp-horizontal-workspace .nfe-page :is(section, aside > div) {
+    border-color: var(--ui-line);
+    border-radius: var(--ui-radius-lg);
+  }
+
+  .erp-horizontal-workspace .nfe-page [role="tablist"] button[role="tab"][aria-selected="true"] {
+    border-radius: var(--ui-radius-sm) !important;
+  }
+
+  .erp-horizontal-workspace .pcp-modern-page.pcp-hosted-by-synqra :is(.pcp-page-head, .pcp-content) {
+    padding-inline: clamp(14px, 2vw, 28px);
+  }
+
+  .erp-horizontal-workspace button.sales-orders-status-card {
+    height: 54px !important;
+    min-height: 54px !important;
+  }
+
+  .erp-horizontal-workspace button.sales-orders-status-card.is-active,
+  .erp-horizontal-workspace button.sales-orders-status-card.is-active :is(span, strong, svg) {
+    border-color: var(--ui-brand) !important;
+    background: var(--ui-brand) !important;
+    color: #ffffff !important;
+  }
+
+  /* 6. Selo de atualização e ajuda */
+  .erp-windows-updated-mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-left: auto;
+    padding: 2px 5px;
+    border: 0;
+    border-radius: 3px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 8px;
+    font-weight: 900;
+    line-height: 12px;
+    letter-spacing: .04em;
+  }
+
+  .erp-horizontal-workspace :is(.erp-page-intro-help-toggle, .erp-header-help-button) {
+    display: inline-flex;
+    min-height: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font-size: var(--ui-font-sm);
+    font-weight: 700;
+  }
+
+  .erp-horizontal-workspace :is(.erp-page-intro-help-toggle, .erp-header-help-button):hover {
+    border-color: var(--ui-brand);
+    background: var(--ui-canvas);
+  }
+}
+
+@media screen and (max-width: 720px), screen and (pointer: coarse) {
+  .erp-horizontal-workspace { --ui-control-h: 40px; }
+  .erp-horizontal-workspace:is(.nfe-page, .fiscal-workspace, .erp-horizontal-workspace-fiscal, .pcp-hosted-by-synqra) {
+    --ui-control-h: 40px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .erp-horizontal-workspace *,
+  .erp-horizontal-workspace *::before,
+  .erp-horizontal-workspace *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .erp-horizontal-workspace {
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 10pt;
+  }
+}

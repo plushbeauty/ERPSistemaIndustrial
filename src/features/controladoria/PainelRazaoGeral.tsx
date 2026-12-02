@@ -1,325 +1,181 @@
 /**
+ * SYSNQRA — Fiscal / Controladoria | Razão Geral (GL).
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-10
- * @REVISAO: REV-CONTROLADORIA-RAZAO-GERAL-GL-20261110-01 — filtros, grade e consolidação conforme wireframe oficial; consultas reais e saldo integral por RPC preservados.
- * @STATUS_APROVACAO: ALTERAÇÃO VISUAL E FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10.
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-RAZAO-GERAL-GL-TENANT-RPC-ALERTAS-20261202-03
+ * @STATUS_APROVACAO: IMPLEMENTAÇÃO E INTEGRAÇÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02.
+ * Consulta 100 movimentos recentes; saldo integral é calculado no banco por RPC.
  */
 import { ArrowLeft, Info, RefreshCw } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import IndustrialPageShell from '../../components/industrial/IndustrialPageShell'
 import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { loadFiscalLedger, type FiscalLedgerRow } from '../../lib/fiscalLedger'
+import { createSectorNotification } from '../../services/sectorNotifications'
 
-type Account = {
-  id: string
-  codigo: string
-  nome: string
-  banco: string | null
-  saldo_inicial: number
-  ativo: boolean
+type Account = { id: string; codigo: string; nome: string; banco: string | null; moeda: string; saldo_inicial: number; ativo: boolean }
+
+const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const dateTime = (value: string) => {
+  const parsed = new Date(value)
+  return Number.isNaN(parsed.getTime()) ? '—' : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(parsed)
 }
-
-type LedgerRow = {
-  id: string
-  documento: string | null
-  descricao: string
-  debito: number
-  credito: number
-  criado_em: string
-}
-
-const money = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
-const fieldClass =
-  'h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[13px] text-slate-700 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50 disabled:text-slate-500'
 
 export default function PainelRazaoGeral() {
   const navigate = useNavigate()
   const [accounts, setAccounts] = useState<Account[]>([])
   const [accountId, setAccountId] = useState('')
-  const [rows, setRows] = useState<LedgerRow[]>([])
-  const [balance, setBalance] = useState(0)
+  const [rows, setRows] = useState<FiscalLedgerRow[]>([])
+  const [balance, setBalance] = useState<number | null>(null)
   const [empresaId, setEmpresaId] = useState('')
   const [error, setError] = useState('')
+  const [notificationWarning, setNotificationWarning] = useState('')
   const [loadingAccounts, setLoadingAccounts] = useState(true)
   const [loading, setLoading] = useState(false)
   const [filtered, setFiltered] = useState(false)
+  const notifiedNegativeAccounts = useRef(new Set<string>())
 
   useEffect(() => {
     let active = true
-
     const loadAccounts = async () => {
       setLoadingAccounts(true)
       setError('')
-
-      const company = await supabase.rpc('erp_current_empresa_id')
-      if (company.error || !company.data) {
-        if (active) {
-          setError(company.error?.message ?? 'Empresa de trabalho não identificada.')
-          setLoadingAccounts(false)
-        }
-        return
-      }
-
-      const tenant = String(company.data)
-      const result = await supabase
-        .from('erp_contas_bancarias')
-        .select('id,codigo,nome,banco,saldo_inicial,ativo')
-        .eq('empresa_id', tenant)
-        .eq('ativo', true)
-        .order('nome')
-
-      if (!active) return
-      if (result.error) {
-        setError(result.error.message)
-      } else {
+      try {
+        const company = await supabase.rpc('erp_current_empresa_id')
+        if (company.error) throw company.error
+        if (!company.data) throw new Error('Empresa de trabalho não identificada na sessão autenticada.')
+        const tenant = String(company.data)
+        const accountRows = await fetchAllPages<Account>((from, to) =>
+          supabase.from('erp_contas_bancarias')
+            .select('id,codigo,nome,banco,moeda,saldo_inicial,ativo', { count: 'exact' })
+            .eq('empresa_id', tenant)
+            .eq('ativo', true)
+            .order('nome')
+            .range(from, to),
+        )
+        if (!active) return
         setEmpresaId(tenant)
-        setAccounts((result.data ?? []) as Account[])
+        setAccounts(accountRows)
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Falha ao carregar as contas da empresa.')
+      } finally {
+        if (active) setLoadingAccounts(false)
       }
-      setLoadingAccounts(false)
     }
-
     void loadAccounts()
-    return () => {
-      active = false
-    }
+    return () => { active = false }
   }, [])
 
-  const loadLedger = async () => {
+  async function loadLedger() {
     setError('')
-    if (!empresaId) {
-      setError('Não foi possível identificar a empresa autenticada.')
-      return
-    }
+    setNotificationWarning('')
+    if (!empresaId) { setError('Não foi possível identificar a empresa autenticada.'); return }
     if (!accountId) {
-      setRows([])
-      setBalance(0)
-      setFiltered(false)
+      setRows([]); setBalance(null); setFiltered(false)
       setError('Selecione uma conta bancária ou diário para consultar o razão.')
       return
     }
-
     setLoading(true)
     setFiltered(false)
-
-    const result = await supabase
-      .from('erp_fiscal_razao_lancamentos')
-      .select('id,documento,descricao,debito,credito,criado_em')
-      .eq('empresa_id', empresaId)
-      .eq('conta_bancaria_id', accountId)
-      .order('criado_em', { ascending: false })
-      .limit(1000)
-
-    if (result.error) {
-      setRows([])
-      setBalance(0)
-      setError(result.error.message)
-      setLoading(false)
-      return
-    }
-
-    const ledgerRows = (result.data ?? []) as LedgerRow[]
-    const totalBalance = await supabase.rpc('erp_fiscal_saldo_razao', {
-      p_conta_id: accountId,
-    })
-
-    if (totalBalance.error) {
-      setRows(ledgerRows)
-      setBalance(0)
-      setError(totalBalance.error.message)
-      setLoading(false)
-      return
-    }
-
-    setRows(ledgerRows)
-    setBalance(Number(totalBalance.data ?? 0))
-    setFiltered(true)
-    setLoading(false)
+    try {
+      const ledger = await loadFiscalLedger(supabase, empresaId, accountId)
+      setRows(ledger.rows)
+      setBalance(ledger.balance)
+      setFiltered(true)
+      if (ledger.balance < 0 && !notifiedNegativeAccounts.current.has(accountId)) {
+        notifiedNegativeAccounts.current.add(accountId)
+        const account = accounts.find((item) => item.id === accountId)
+        try {
+          await createSectorNotification({
+            empresa_id: empresaId,
+            setor_origem: 'FINANCEIRO',
+            setor_destino: 'FINANCEIRO',
+            titulo: 'Saldo negativo no Razão Geral',
+            mensagem: 'A conta ' + (account?.codigo ?? '') + ' · ' + (account?.nome ?? accountId) + ' apresenta saldo integral negativo de ' + money(ledger.balance) + '.',
+            rota_destino: '/pageprincipal/controladoria/razao-geral',
+          })
+        } catch (cause) {
+          notifiedNegativeAccounts.current.delete(accountId)
+          setNotificationWarning(cause instanceof Error
+            ? 'Saldo negativo identificado; não foi possível registrar o alerta setorial: ' + cause.message
+            : 'Saldo negativo identificado; não foi possível registrar o alerta setorial.')
+        }
+      } else if (ledger.balance >= 0) notifiedNegativeAccounts.current.delete(accountId)
+    } catch (cause) {
+      setRows([]); setBalance(null)
+      setError(cause instanceof Error ? cause.message : 'Falha ao consultar o razão geral.')
+    } finally { setLoading(false) }
   }
 
-  const totalDebit = useMemo(
-    () => rows.reduce((sum, row) => sum + Number(row.debito ?? 0), 0),
-    [rows],
-  )
-  const totalCredit = useMemo(
-    () => rows.reduce((sum, row) => sum + Number(row.credito ?? 0), 0),
-    [rows],
-  )
+  const totalDebit = useMemo(() => rows.reduce((sum, row) => sum + Number(row.debito ?? 0), 0), [rows])
+  const totalCredit = useMemo(() => rows.reduce((sum, row) => sum + Number(row.credito ?? 0), 0), [rows])
   const selectedAccount = accounts.find((account) => account.id === accountId)
+  const connection = loadingAccounts || loading
+    ? { status: 'consultando' as const, message: 'Consultando contas e lançamentos fiscais no servidor.' }
+    : error
+      ? { status: 'erro' as const, message: 'Falha na consulta do Razão Geral.' }
+      : { status: 'ok' as const, message: filtered ? 'Razão geral consultado no servidor.' : 'Selecione uma conta para iniciar a consulta.' }
 
   return (
-    <main className="min-h-full bg-[#F4FBFD] p-4 text-slate-800">
-      <div className="mx-auto max-w-[1600px] space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="group inline-flex h-[38px] w-[115px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-700 shadow-xs transition-all duration-150 hover:-translate-y-px hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 hover:shadow-sm active:scale-[0.98]"
-          >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:bg-slate-200 group-hover:text-slate-900">
-              <ArrowLeft size={14} />
-            </span>
-            Voltar
-          </button>
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
-              Controladoria <span className="px-1 text-slate-300">›</span> Razão Geral
-            </p>
-            <h1 className="mt-1 text-[18px] font-bold tracking-tight text-[#123B50]">
-              MONITOR DO RAZÃO GERAL — GL
-            </h1>
-            <p className="mt-1 text-[13px] text-slate-500">
-              Consulta analítica de débitos, créditos e saldo contábil consolidado por conta bancária ou diário.
-            </p>
+    <IndustrialPageShell
+      module="Fiscal"
+      title="Razão Geral"
+      connection={connection}
+      actions={[
+        { label: 'Voltar', icon: <ArrowLeft size={12} />, onClick: () => navigate(-1) },
+        { label: loading ? 'Consultando…' : 'Atualizar', type: 'primary', icon: <RefreshCw size={12} />, disabled: loading || loadingAccounts || !accountId, onClick: () => void loadLedger() },
+      ]}
+    >
+      <div className="fiscal-workspace min-h-full bg-[#f4fbfd] p-3 text-[#123b50]">
+        <div className="mx-auto max-w-[1600px] space-y-4">
+          <section className="rounded-lg border border-[#d3e3ea] bg-white p-3 shadow-sm">
+            <div className="mb-3 text-[11px] font-bold uppercase tracking-wide text-[#123b50]">Conta bancária · Filtro multiempresa</div>
+            <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1fr)_minmax(280px,1.4fr)_160px_220px]">
+              <div className="min-w-0"><label htmlFor="razao-empresa" className="mb-1 block">Empresa / Tenant</label><input id="razao-empresa" className="w-full" value={empresaId ? 'Empresa ativa · ' + empresaId : 'Identificando empresa…'} readOnly disabled /></div>
+              <div className="min-w-0">
+                <label htmlFor="razao-conta" className="mb-1 block">Banco / Diário</label>
+                <select id="razao-conta" className="w-full" value={accountId} onChange={(event) => {
+                  setAccountId(event.target.value); setRows([]); setBalance(null); setFiltered(false); setError(''); setNotificationWarning('')
+                }} disabled={loadingAccounts}>
+                  <option value="">{loadingAccounts ? 'Carregando contas…' : 'Selecione a conta / diário'}</option>
+                  {accounts.map((account) => <option key={account.id} value={account.id}>{account.codigo} · {account.nome}{account.banco ? ' — ' + account.banco : ''}</option>)}
+                </select>
+              </div>
+              <div className="min-w-0"><label htmlFor="razao-moeda" className="mb-1 block">Moeda de exibição</label><input id="razao-moeda" value="BRL" readOnly disabled /></div>
+              <div className="min-w-0"><label htmlFor="razao-cobertura" className="mb-1 block">Cobertura da grade</label><input id="razao-cobertura" value="100 movimentos recentes" readOnly disabled /></div>
+            </div>
+            <p className="mt-3 flex items-start gap-2 text-[11px] leading-5 text-[#5d7482]"><Info size={14} className="mt-0.5 shrink-0 text-[#2d8db8]" />O saldo integral é calculado pela RPC no servidor sobre todo o histórico da conta; a grade apresenta somente os 100 movimentos mais recentes.</p>
+            {error && <div role="alert" className="mt-3 rounded-md border border-[#d65b61]/30 bg-[#fff5f5] px-3 py-2 text-[11px] text-[#a33b42]">{error}</div>}
+            {notificationWarning && <div role="status" className="mt-3 rounded-md border border-[#e6a34a]/40 bg-[#fffaf2] px-3 py-2 text-[11px] text-[#80561c]">{notificationWarning}</div>}
+          </section>
+          <section className="overflow-hidden rounded-lg border border-[#d3e3ea] bg-white shadow-sm">
+            <div className="border-b border-[#d3e3ea] px-3 py-2"><h2 className="text-[11px] font-bold uppercase tracking-wide text-[#123b50]">Lançamentos contábeis / bancários</h2></div>
+            <div className="max-h-[260px] overflow-auto">
+              <table className="w-full min-w-[720px] border-collapse">
+                <thead className="sticky top-0 z-[1]"><tr><th className="px-3 py-2 text-left">Data / Hora</th><th className="px-3 py-2 text-left">Documento</th><th className="px-3 py-2 text-left">Descrição / Histórico</th><th className="px-3 py-2 text-right">Débito</th><th className="px-3 py-2 text-right">Crédito</th></tr></thead>
+                <tbody>
+                  {rows.map((row) => <tr key={row.id}><td className="whitespace-nowrap px-3 py-2">{dateTime(row.criado_em)}</td><td className="px-3 py-2">{row.documento ?? '—'}</td><td className="px-3 py-2">{row.descricao}</td><td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{money(Number(row.debito ?? 0))}</td><td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{money(Number(row.credito ?? 0))}</td></tr>)}
+                  {!rows.length && <tr><td colSpan={5} className="h-[180px] px-4 text-center text-[12px] text-[#5d7482]">{loading ? 'Consultando lançamentos reais do servidor…' : filtered ? 'Nenhum lançamento encontrado para esta conta.' : 'Selecione uma conta para consultar os lançamentos.'}</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <section className="flex min-h-[92px] flex-col justify-center rounded-lg border border-[#d3e3ea] bg-white px-4 py-3 shadow-sm"><span className="text-[10px] font-bold uppercase tracking-wide text-[#5d7482]">Conta selecionada</span><strong className="mt-1 truncate text-[14px] font-bold text-[#123b50]">{selectedAccount ? selectedAccount.codigo + ' · ' + selectedAccount.nome : '—'}</strong></section>
+            <section className={'ips-kpi flex min-h-[92px] flex-col justify-center rounded-lg border border-[#d3e3ea] bg-white px-4 py-3 shadow-sm ' + (balance !== null && balance < 0 ? 'ips-kpi-neg' : '')}>
+              <span className="text-[10px] font-bold uppercase tracking-wide text-[#5d7482]">Saldo integral · RPC do servidor</span>
+              <strong className="mt-1 text-[17px] font-bold tabular-nums text-[#123b50]">{balance === null ? '—' : money(balance)}</strong>
+              {balance !== null && balance < 0 && <span className="mt-1 text-[10px] font-semibold text-[#c24141]">Saldo negativo · alerta setorial enviado ao Financeiro</span>}
+            </section>
+          </div>
+          <div className="flex flex-wrap justify-between gap-3 text-[11px] text-[#5d7482]">
+            <span>Totais da grade de 100 movimentos · Débitos: <strong className="tabular-nums text-[#123b50]">{money(totalDebit)}</strong></span>
+            <span>Créditos: <strong className="tabular-nums text-[#123b50]">{money(totalCredit)}</strong></span>
           </div>
         </div>
-
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-[280px_340px_140px]">
-            <div>
-              <label htmlFor="razao-empresa" className="mb-1.5 block text-[12px] font-semibold text-slate-600">
-                Empresa <span className="text-rose-500">*</span>
-              </label>
-              <input
-                id="razao-empresa"
-                className={fieldClass}
-                value="Empresa atual"
-                readOnly
-                disabled
-              />
-            </div>
-
-            <div>
-              <label htmlFor="razao-conta" className="mb-1.5 block text-[12px] font-semibold text-slate-600">
-                Banco / Diário <span className="text-rose-500">*</span>
-              </label>
-              <select
-                id="razao-conta"
-                className={fieldClass}
-                value={accountId}
-                onChange={(event) => {
-                  setAccountId(event.target.value)
-                  setRows([])
-                  setBalance(0)
-                  setFiltered(false)
-                  setError('')
-                }}
-                disabled={loadingAccounts}
-              >
-                <option value="">
-                  {loadingAccounts ? 'Carregando contas…' : 'Selecione'}
-                </option>
-                {accounts.map((account) => (
-                  <option key={account.id} value={account.id}>
-                    {account.codigo} · {account.nome}
-                    {account.banco ? ` — ${account.banco}` : ''}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => void loadLedger()}
-              disabled={loading || loadingAccounts}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#123B50] px-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1A536D] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-              {loading ? 'Filtrando…' : 'Filtrar'}
-            </button>
-          </div>
-
-          <p className="mt-4 flex items-start gap-2 text-[12px] leading-5 text-slate-500">
-            <Info size={15} className="mt-0.5 shrink-0 text-sky-600" />
-            Grade: últimos 1.000 lançamentos. O saldo é calculado no banco sobre todo o razão da conta.
-          </p>
-
-          {error && (
-            <div
-              role="alert"
-              className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] text-rose-700"
-            >
-              {error}
-            </div>
-          )}
-        </section>
-
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
-            <div>
-              <h2 className="text-[14px] font-bold text-[#123B50]">
-                Movimentações do Razão Contábil
-              </h2>
-              {selectedAccount && (
-                <p className="mt-1 text-[11px] text-slate-500">
-                  {selectedAccount.codigo} · {selectedAccount.nome}
-                </p>
-              )}
-            </div>
-            <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-600">
-              {rows.length.toLocaleString('pt-BR')} lançamento(s)
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-[12px]">
-              <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                <tr className="h-11 border-b border-slate-200">
-                  <th className="px-4 text-left">Data</th>
-                  <th className="px-4 text-left">Documento</th>
-                  <th className="px-4 text-left">Descrição</th>
-                  <th className="px-4 text-right">Débito (R$)</th>
-                  <th className="px-4 text-right">Crédito (R$)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id} className="h-12 border-b border-slate-100 text-slate-700 last:border-0 hover:bg-slate-50/70">
-                    <td className="whitespace-nowrap px-4">
-                      {new Date(row.criado_em).toLocaleDateString('pt-BR')}
-                    </td>
-                    <td className="px-4">{row.documento ?? '—'}</td>
-                    <td className="px-4">{row.descricao}</td>
-                    <td className="whitespace-nowrap px-4 text-right tabular-nums">
-                      {money(Number(row.debito ?? 0))}
-                    </td>
-                    <td className="whitespace-nowrap px-4 text-right tabular-nums">
-                      {money(Number(row.credito ?? 0))}
-                    </td>
-                  </tr>
-                ))}
-                {!rows.length && (
-                  <tr>
-                    <td colSpan={5} className="h-28 px-4 text-center text-[13px] text-slate-400">
-                      {loading
-                        ? 'Consultando lançamentos reais do razão…'
-                        : filtered
-                          ? 'Nenhum lançamento encontrado para esta conta.'
-                          : 'Selecione uma conta bancária.'}
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-slate-50/70 px-5 py-4">
-            <p className="text-[12px] font-medium text-slate-600">
-              Débitos <strong className="text-slate-800">{money(totalDebit)}</strong>
-              <span className="px-2 text-slate-300">·</span>
-              Créditos <strong className="text-slate-800">{money(totalCredit)}</strong>
-            </p>
-            <div className="rounded-lg border border-slate-300 bg-[#F8FAFC] px-[18px] py-2.5">
-              <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">
-                Saldo total do razão
-              </p>
-              <p className="text-[16px] font-bold tabular-nums text-[#123B50]">
-                {money(balance)}
-              </p>
-            </div>
-          </div>
-        </section>
       </div>
-    </main>
+    </IndustrialPageShell>
   )
 }
