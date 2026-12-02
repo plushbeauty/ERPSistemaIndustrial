@@ -284,3 +284,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Limites do schema confirmados: SKU \`varchar(50)\`, nome \`varchar(255)\`, estoque atual \`numeric(12,4)\`, ponto de reposição e estoque máximo \`numeric(18,6)\`. Formulário ajustado para SKU de 50 caracteres e precisão de seis casas.
 - O status agregado do commit da PR mostra apenas o check Vercel como \`failure\`, com destino \`build-rate-limit\`; não há execução de workflow GitHub associada ao HEAD consultado. Isso não é evidência de falha de TypeScript ou do código: o build não foi executado/validado pelo provedor.
 - **Status mantido:** IMPLEMENTADO NA BRANCH / AGUARDANDO TYPE-CHECK, LINT, VERIFY OFFICIAL SCREENS LOCK, BUILD E TESTE AUTENTICADO. Não mesclar nem publicar até validação positiva.
+
+
+- Complemento do cadastro: o campo Unidade de Medida passou a usar o catálogo real \`erp_unidades_medida\`, filtrado pela empresa e por unidades ativas. Migration \`20261202180000_erp_produtos_validar_unidade_catalogo.sql\` aplicada; a RPC rejeita unidade inexistente/inativa em novos cadastros ou alterações e preserva a unidade legada já vinculada quando não é modificada.
