@@ -17,6 +17,7 @@ type Product = {
   nome: string
   estoque_atual: number | null
   fabricado: boolean | null
+  ativo: boolean
 }
 
 type Need = {
@@ -67,6 +68,7 @@ export default function MRPIndustrial() {
   const [error, setError] = useState('')
 
   const productMap = useMemo(() => new Map(products.map(product => [product.id, product])), [products])
+  const activeProducts = useMemo(() => products.filter(product => product.ativo), [products])
   const shortages = useMemo(() => needs.filter(item => Number(item.necessidade_liquida) > 0), [needs])
   const purchaseSuggestions = useMemo(() => shortages.filter(item => item.sugestao === 'COMPRAR'), [shortages])
   const productionSuggestions = useMemo(() => shortages.filter(item => item.sugestao === 'PRODUZIR'), [shortages])
@@ -133,9 +135,8 @@ export default function MRPIndustrial() {
         fetchAllPages<Product>((from, to) =>
           supabase
             .from('erp_produtos')
-            .select('id,codigo,nome,estoque_atual,fabricado')
+            .select('id,codigo,nome,estoque_atual,fabricado,ativo')
             .eq('empresa_id', tenantId)
-            .eq('ativo', true)
             .order('codigo')
             .range(from, to),
         ),
@@ -276,7 +277,7 @@ export default function MRPIndustrial() {
             Produto raiz (SKU)
             <select className="mt-1 w-full" value={productId} onChange={event => setProductId(event.target.value)} disabled={loading || busy}>
               <option value="">Selecione o produto</option>
-              {products.map(product => <option key={product.id} value={product.id}>{product.codigo} — {product.nome}</option>)}
+              {activeProducts.map(product => <option key={product.id} value={product.id}>{product.codigo} — {product.nome}</option>)}
             </select>
           </label>
           <label className="block min-w-0">
