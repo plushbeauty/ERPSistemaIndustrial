@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-FISCAL-CENTRAL-20261202-02 — consulta da trilha correta erp_liberacoes_fiscais e compatibilidade com retorno real da RPC
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 /**
@@ -111,18 +111,17 @@ export default function Fiscal() {
           .from('erp_pedidos_venda_itens')
           .select('id,pedido_id,produto_id,descricao,quantidade,valor_unitario,total', { count: 'exact' })
           .eq('empresa_id', companyId).eq('pedido_id', id).order('id').range(from, to)),
-        supabase.from('erp_fiscal_liberacoes_pedido_item')
-          .select('pedido_item_id,quantidade')
-          .eq('empresa_id', companyId).eq('pedido_id', id)
+        supabase.from('erp_liberacoes_fiscais')
+          .select('pedido_item_id,quantidade_liberada,status')
+          .eq('empresa_id', companyId).eq('pedido_venda_id', id).eq('status', 'liberada')
       ])
       if (ledger.error) {
         setLiberado({})
-        setSaldoAviso(erroBancoNaoInstalado(ledger.error, 'erp_fiscal_liberacoes_pedido_item', MIGRACAO_LIBERACAO_ITEM_FISCAL)
-          ?? `Não foi possível ler as liberações já registradas: ${ledger.error.message}`)
+        setSaldoAviso(`Não foi possível ler as liberações já registradas: ${ledger.error.message}`)
       } else {
         const soma: Record<string, number> = {}
-        for (const row of (ledger.data ?? []) as { pedido_item_id: string; quantidade: number }[]) {
-          soma[row.pedido_item_id] = (soma[row.pedido_item_id] ?? 0) + Number(row.quantidade || 0)
+        for (const row of (ledger.data ?? []) as { pedido_item_id: string; quantidade_liberada: number; status: string }[]) {
+          soma[row.pedido_item_id] = (soma[row.pedido_item_id] ?? 0) + Number(row.quantidade_liberada || 0)
         }
         setLiberado(soma)
       }
@@ -157,10 +156,10 @@ export default function Fiscal() {
       }
       if (data === null || data === undefined) throw new Error('A rotina de liberação não confirmou o saldo; nenhum registro foi gravado.')
 
-      const result = data as { saldo_restante?: number; liberado_total?: number; tipo?: string } | null
-      const restante = Number(result?.saldo_restante ?? 0)
-      const totalLiberado = Number(result?.liberado_total ?? (liberado[item.id] ?? 0) + value)
-      setMessage('Item liberado: ' + value.toLocaleString('pt-BR') + ' (' + (result?.tipo === 'total' ? 'liberação total' : 'liberação parcial')
+      const result = data as { saldo_restante?: number; quantidade_liberada?: number } | null
+      const restante = Number(result?.saldo_restante ?? Math.max(0, saldo - value))
+      const totalLiberado = Number(result?.quantidade_liberada ?? (liberado[item.id] ?? 0) + value)
+      setMessage('Item liberado: ' + value.toLocaleString('pt-BR') + ' (' + (value >= saldo ? 'liberação total' : 'liberação parcial')
         + '). Já liberado: ' + totalLiberado.toLocaleString('pt-BR') + '. Saldo pendente: ' + restante.toLocaleString('pt-BR') + '.')
       setQty(previous => ({ ...previous, [item.id]: '' }))
       setObservacao('')
