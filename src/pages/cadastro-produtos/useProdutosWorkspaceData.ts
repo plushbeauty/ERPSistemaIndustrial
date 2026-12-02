@@ -9,9 +9,9 @@ export type ProdutoCatalogo = {
   categoria: string | null
   unidade: string
   cliente: string | null
-  estoque_atual: number
-  ponto_reposicao: number
-  estoque_maximo: number
+  estoque_atual: number | null
+  ponto_reposicao: number | null
+  estoque_maximo: number | null
   localizacao_padrao_id: string | null
   ativo: boolean
 }
