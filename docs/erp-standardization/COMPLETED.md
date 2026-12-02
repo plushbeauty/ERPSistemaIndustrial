@@ -89,3 +89,5 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 
 
 - KPI renomeado para “Parcelas abertas”, coerente com a contagem da tabela `erp_financeiro_parcelas`.
+
+- KPI “Vencido” agora considera parcelas em aberto/parciais de anos anteriores; “A pagar em [ano]” permanece limitado ao ano corrente. A consulta continua paginada integralmente.

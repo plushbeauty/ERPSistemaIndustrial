@@ -821,9 +821,9 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "8de20a1f7c27388359025eb54cffe358e1a52b83",
+      "sha": "0324abd19938b5770e32e33ce7a8ebd7f8ab0199",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CONTAS-PAGAR-AUDITORIA-20261202-01 — KPIs vinculados à empresa escolhida nos títulos, estados de carga/erro, vencidos por data local e contagem de parcelas.",
+      "revisao": "REV-FIN-CONTAS-PAGAR-AUDITORIA-20261202-02 — KPIs usam todas as parcelas abertas; A pagar anual filtra ano, vencidos inclui anos anteriores e datas locais.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "CORREÇÃO ADITIVA AUTORIZADA; CI E TESTE AUTENTICADO PENDENTES."
     },

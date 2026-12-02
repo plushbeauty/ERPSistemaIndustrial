@@ -332,3 +332,5 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] FIN-FISC-014 — Adicionar loading/erro real aos KPIs, limpar dados na troca de empresa e filtrar também o tenant da relação de títulos.
 
 - [x] FIN-FISC-015 — Identificar o KPI como parcelas abertas (e não títulos), pois a fonte é `erp_financeiro_parcelas`.
+
+- [x] FIN-FISC-016 — Incluir parcelas abertas de anos anteriores na base do KPI de vencidos, mantendo “A pagar em [ano]” restrito à competência anual.

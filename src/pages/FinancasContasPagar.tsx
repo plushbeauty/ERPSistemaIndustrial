@@ -53,8 +53,6 @@ export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
     void (async () => {
       try {
         const year = new Date().getFullYear()
-        const yearStart = year + '-01-01'
-        const nextYearStart = (year + 1) + '-01-01'
         const yearStartTimestamp = new Date(year, 0, 1).toISOString()
         const nextYearStartTimestamp = new Date(year + 1, 0, 1).toISOString()
         const [parcelas, pagamentos] = await Promise.all([
@@ -62,7 +60,6 @@ export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
             .select('valor,saldo,vencimento,status,erp_financeiro_titulos!inner(tipo)', { count: 'exact' })
             .eq('empresa_id', companyId).eq('erp_financeiro_titulos.empresa_id', companyId)
             .in('status', ['ABERTO', 'PARCIAL']).eq('erp_financeiro_titulos.tipo', kind)
-            .gte('vencimento', yearStart).lt('vencimento', nextYearStart)
             .order('vencimento').order('id').range(from, to)),
           fetchAllPages<Baixa>((from, to) => supabase.from('erp_financeiro_baixas')
             .select('valor,ocorrido_em,erp_financeiro_titulos!inner(tipo)', { count: 'exact' })
@@ -91,7 +88,9 @@ export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
     const now = new Date()
     const currentMonth = now.getMonth() + 1
     const currentYear = now.getFullYear()
-    const due = rows.reduce((sum,row)=>sum+Number(row.saldo || 0),0)
+    const yearStart = `${currentYear}-01-01`
+    const nextYearStart = `${currentYear + 1}-01-01`
+    const due = rows.filter(row => row.vencimento >= yearStart && row.vencimento < nextYearStart).reduce((sum,row)=>sum+Number(row.saldo || 0),0)
     const today = localDateToday()
     const monthKey = `${currentYear}-${String(currentMonth).padStart(2,'0')}`
     const overdue = rows.filter(row => row.vencimento < today).reduce((sum,row)=>sum+Number(row.saldo || 0),0)
