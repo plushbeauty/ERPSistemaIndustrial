@@ -2,18 +2,18 @@ import { BookOpen, CalendarDays, ClipboardCheck, ClipboardList, FileText, Layout
 import { NavLink } from 'react-router-dom'
 
 const items = [
-  { href: '/fiscal', label: 'Dashboard Fiscal', icon: LayoutDashboard },
-  { href: '/fiscal/pendencias', label: 'Pendências', icon: Truck },
-  { href: '/fiscal/emissao', label: 'Emissão NF-e', icon: FileText },
-  { href: '/fiscal/carteira-nfe', label: 'Carteira NF-e', icon: Receipt },
-  { href: '/fiscal/impostos', label: 'Regras tributárias', icon: Settings },
-  { href: '/fiscal/bloco-k', label: 'Bloco K · SPED', icon: ClipboardList },
-  { href: '/fiscal/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
-  { href: '/fiscal/razao', label: 'Razão Geral', icon: BookOpen },
-  { href: '/fiscal/estorno', label: 'Estorno de Lançamentos', icon: RotateCcw },
-  { href: '/fiscal/auditoria-documental', label: 'Auditoria Documental', icon: ClipboardCheck },
-  { href: '/fiscal/classificacao', label: 'Classificação Fiscal', icon: Tags },
-  { href: '/fiscal/ano', label: 'Ano Fiscal', icon: CalendarDays },
+  { href: '/pageprincipal/fiscal', label: 'Dashboard Fiscal', icon: LayoutDashboard },
+  { href: '/pageprincipal/fiscal/pendencias', label: 'Pendências', icon: Truck },
+  { href: '/pageprincipal/fiscal/emissao', label: 'Emissão NF-e', icon: FileText },
+  { href: '/pageprincipal/fiscal/carteira-nfe', label: 'Carteira NF-e', icon: Receipt },
+  { href: '/pageprincipal/fiscal/impostos', label: 'Regras tributárias', icon: Settings },
+  { href: '/pageprincipal/fiscal/bloco-k', label: 'Bloco K · SPED', icon: ClipboardList },
+  { href: '/pageprincipal/fiscal/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
+  { href: '/pageprincipal/fiscal/razao', label: 'Razão Geral', icon: BookOpen },
+  { href: '/pageprincipal/fiscal/estorno', label: 'Estorno de Lançamentos', icon: RotateCcw },
+  { href: '/pageprincipal/fiscal/auditoria-documental', label: 'Auditoria Documental', icon: ClipboardCheck },
+  { href: '/pageprincipal/fiscal/classificacao', label: 'Classificação Fiscal', icon: Tags },
+  { href: '/pageprincipal/fiscal/ano', label: 'Ano Fiscal', icon: CalendarDays },
 ]
 
 export default function FiscalSidebar() {
