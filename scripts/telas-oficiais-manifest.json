@@ -1045,10 +1045,10 @@
     },
     {
       "path": "src/pages/NFeEmissao.tsx",
-      "sha": "2b05a34ac0107c78321186ede4d1d595c274fbc4",
+      "sha": "6ac18744caeea9994946de66630fb6f6854379c4",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-NFE-ACOES-EMPRESA-20261202-01",
-      "aprovadaEm": "2026-11-02",
+      "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REVISÃO DE CÓDIGO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; BUILD E HOMOLOGAÇÃO SEFAZ PENDENTES DE VALIDAÇÃO"
     },
     {
