@@ -75,6 +75,23 @@ export default function ModuloCadastroProdutos() {
         onNav={(next) => { if (isView(next)) irPara(next) }}
         onHome={voltarMesa}
       >
+        <nav aria-label="Seções do cadastro de produtos" className="mb-3 flex flex-wrap gap-1 rounded-lg border border-[#D3E3EA] bg-white p-1 shadow-sm">
+          {nav.map((item) => {
+            const Icon = item.icon
+            const active = view === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => irPara(item.id)}
+                className={'inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[10px] font-bold transition ' + (active ? 'bg-[#123B50] text-white' : 'bg-white text-[#315466] hover:bg-[#EAF5F8]')}
+              >
+                <Icon size={13}/>{item.label}
+              </button>
+            )
+          })}
+        </nav>
         <div className="min-h-[500px] w-full bg-[#F4FBFD]">
           {view === 'visao' && <ProdutosVisaoGeral onNavigate={(next) => irPara(next)} />}
           {view === 'lista' && <ListagemProdutos onOpenFicha={(productId?: string) => irPara('ficha', productId)} />}
