@@ -25,11 +25,11 @@ export default function PCPRouteSecurityGate({ children }: Props) {
         if (!usuario?.empresa_id) throw new Error('Usuário sem empresa ativa vinculada.')
 
         const { data: permitido, error: permissionError } = await supabase.rpc('erp_has_permission', {
-          p_modulo: 'pcp',
-          p_acao: 'visualizar',
+          p_modulo: 'production',
+          p_acao: 'read',
         })
         if (permissionError) throw permissionError
-        if (permitido !== true) throw new Error('Perfil sem permissão para visualizar as rotinas de PCP.')
+        if (permitido !== true) throw new Error('Perfil sem permissão production.read para consultar máquinas, OPs e programação.')
         if (active) setState({ loading: false, error: '' })
       } catch (cause) {
         if (active) setState({
