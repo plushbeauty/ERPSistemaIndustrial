@@ -29,7 +29,7 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Arquivo: src/pages/CentralCustosIndustrial.tsx.
 - Revisão: REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01.
 - Implementação versionada na branch fix/central-custos-industrial-completa-20261202.
-- Alterações: CRUD com inativação lógica de centros e custos fixos; hierarquia; observações; vigência e competência; rateio proporcional com bloqueio de base inválida; consulta das duas RPCs técnicas; confronto de custo unitário, preço sugerido e preço praticado; histórico determinístico; resumo de confirmação.
+- Alterações: CRUD com inativação lógica de centros e custos fixos; hierarquia; observações; vigência e competência; rateio proporcional com bloqueio de base inválida e de unidade incompatível com a unidade de venda do produto; consulta das duas RPCs técnicas; confronto de custo unitário, preço sugerido e preço praticado; histórico determinístico; resumo de confirmação.
 - Contratos preservados: tabelas e RPCs existentes; sem migration, alteração de schema, FK ou política RLS.
 - Lock: atualizado somente o hash da Central de Custos no manifesto oficial, em razão da autorização específica desta revisão. As demais entradas permaneceram intactas.
 - Validação ainda pendente: type-check, lint, build, gate do lock oficial, teste autenticado/RLS e inspeção visual em deployment. Esta anotação registra a implementação, não declara a tela homologada nem a Frente 1 concluída.
