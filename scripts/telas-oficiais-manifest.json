@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 222,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
+      "sha": "9e073f55657522fce728b4e1255e20603bd74649",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-01 — painel flutuante expandido para os módulos do workspace",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; rotas conferidas contra AppEntryV2"
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -1778,6 +1778,30 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "caa11c5deb4593d0059625aa3225740462a5c49a",
+      "autor": "FernandoSch",
+      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — Top Card restaurado no workspace e imagem abre painel flutuante do módulo",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; hash travado para impedir regressão visual"
+    },
+    {
+      "path": "src/components/layout/PageIntroCard.tsx",
+      "sha": "14c643088eb1907865cdfc1f29fc61699fd884f7",
+      "autor": "FernandoSch",
+      "revisao": "REV-ABERTURA-MODULOS-IMAGEM-20261202-01 — imagem do Top Card como atalho acessível para painel flutuante",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; preservada a ajuda operacional"
+    },
+    {
+      "path": "src/styles/page-intro-card.css",
+      "sha": "e4af4955460038206919b3d034ac168b25f36f68",
+      "autor": "FernandoSch",
+      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — estilo e foco acessível para imagem clicável do Top Card",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; padrão visual travado"
     }
   ]
 }
