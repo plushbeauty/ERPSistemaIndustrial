@@ -1445,9 +1445,9 @@
     },
     {
       "path": "src/pages/QualidadeInspecoesIndustrial.tsx",
-      "sha": "834a53a16f88ed87d3692dabdfccc6804e0b26f5",
+      "sha": "3d5c2fc276dc06f426027c57eb78b2544e72599b",
       "autor": "FernandoSch",
-      "revisao": "REV-INSPECAO-FINAL-20261202-01 — entrada do SGQ abre diretamente o tipo produto_final por query; preservados RPC, especificações vigentes, RLS e consulta de histórico.",
+      "revisao": "REV-INSPECAO-FINAL-20261202-02 — modo produto_final sincronizado com useLocation para navegação SPA; preservados RPC, critérios técnicos vigentes, RLS e histórico.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO DE NAVEGAÇÃO E CONTEXTO AUTORIZADO NESTA REVISÃO; validação CI/Preview pendente, sem publicação em produção."
     },
