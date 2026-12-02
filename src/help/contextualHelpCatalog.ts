@@ -223,6 +223,15 @@ const help: Record<string, ContextualHelp> = {
     tips: ['Alterar a regra pode afetar novos cadastros; avalie impactos antes de salvar.'],
     verified: true,
   },
+  '/pageprincipal/controladoria/lucratividade': {
+    title: 'Controladoria de Custos, Margens e Lucratividade',
+    purpose: 'Apurar faturamento, custo industrial cadastrado e margem por pedido na competência selecionada, usando os registros reais da empresa ativa.',
+    steps: ['Selecione o mês/competência.', 'Informe a margem alvo percentual para comparação.', 'Clique em Filtrar Custos.', 'Confira faturamento, custo de fabricação e margem por pedido.', 'Trate os pedidos com custo pendente antes de usar a margem como indicador gerencial.'],
+    fields: ['Mês/Competência: intervalo mensal usado para selecionar pedidos pela data de entrada.', 'Margem Alvo: percentual de referência para destacar pedidos que atingem a meta.', 'Faturamento Bruto: soma dos valores dos itens do pedido.', 'Custo de Fabricação: soma do custo industrial unitário multiplicado pela quantidade, somente quando todos os itens têm custo cadastrado.', 'Custo Pendente: indica que pelo menos um item do pedido não possui custo industrial informado.'],
+    buttons: ['Voltar: retorna à tela anterior.', 'Filtrar Custos: consulta pedidos, itens e clientes da empresa autenticada, com paginação completa.'],
+    tips: ['A consulta não limita a quantidade de pedidos ou itens por competência.', 'Pedidos sem itens ou com qualquer custo industrial ausente não recebem margem calculada.', 'A margem exibida é faturamento dos itens menos custo industrial cadastrado; não representa lucro líquido e não inclui despesas indiretas, tributos, frete ou comissões.', 'A margem alvo é um parâmetro de comparação, não altera os dados financeiros.'],
+    verified: true,
+  },
   '/pageprincipal/controladoria/razao-geral': {
     title: 'Monitor do Razão Geral — GL',
     purpose: 'Auditar e acompanhar débitos e créditos registrados em uma conta bancária ou diário financeiro da empresa, com extrato detalhado e saldo consolidado consultado diretamente no banco.',
