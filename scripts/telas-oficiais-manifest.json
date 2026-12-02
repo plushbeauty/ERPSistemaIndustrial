@@ -1037,11 +1037,11 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "ea2a1e961fb1740ed28150fcae09c1691422ee3d",
+      "sha": "5200c2ba15f005e6eec0b24b6f40a5c3f3db776b",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-01 — layout industrial global, paginação completa de produtos/histórico/necessidades, guard RBAC production, alertas setoriais após execução confirmada e consultas por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISÃO VISUAL, FUNCIONAL E DE RBAC AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; somente esta entrada do manifesto foi atualizada."
     },
     {
       "path": "src/pages/NFeEmissao.tsx",
