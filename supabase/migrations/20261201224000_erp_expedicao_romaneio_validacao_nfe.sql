@@ -106,181 +106,10 @@ begin
      and d.empresa_id = v_empresa
      and d.modelo = '55'
      and lower(btrim(d.status)) IN ('autorizada','autorizado','authorized')
-     AND coalesce(d.cfop, '') ~ '^[567][0-9]{3};
-  if v_invoice_count <> cardinality(p_documento_fiscal_ids) then
-    raise exception 'Uma ou mais notas estão fora da empresa, não autorizadas ou não são NF-e modelo 55.' using errcode = '23503';
-  end if;
-  if exists (
-    select 1
-    from public.erp_documentos_fiscais d
-    where d.id = any(p_documento_fiscal_ids)
-      and d.empresa_id = v_empresa
-      and coalesce(d.peso_bruto, d.peso_liquido, 0) < 0
-  ) then
-    raise exception 'Uma ou mais notas possuem peso negativo.' using errcode = '23514';
-  end if;
-  if v_capacity is not null and v_capacity > 0 and v_weight > v_capacity then
-    raise exception 'A carga excede a capacidade real do veículo.' using errcode = '23514';
-  end if;
-  if exists (
-    select 1
-    from public.erp_expedicao_notas n
-    join public.erp_expedicoes e
-      on e.id = n.expedicao_id
-     and e.empresa_id = n.empresa_id
-   where n.empresa_id = v_empresa
-     and n.nota_fiscal_id = any(p_documento_fiscal_ids)
-     and upper(e.status) not in ('CANCELADO', 'CANCELADA', 'ANULADO', 'ANULADA')
-  ) then
-    raise exception 'Uma ou mais notas já estão vinculadas a um romaneio ativo.' using errcode = '23514';
-  end if;
-
-  insert into public.erp_expedicoes (
-    empresa_id, numero, status, veiculo_id, motorista_id, transportadora,
-    capacidade_kg, peso_total_kg, data_expedicao
-  )
-  values (
-    v_empresa, p_numero, 'PREPARACAO', p_veiculo_id, p_motorista_id,
-    nullif(btrim(coalesce(p_transportadora, '')), ''),
-    v_capacity, v_weight, p_data_expedicao
-  )
-  returning erp_expedicoes.id into v_expedicao_id;
-
-  insert into public.erp_expedicao_notas (
-    empresa_id, expedicao_id, nota_fiscal_id, peso_kg, cidade
-  )
-  select
-    v_empresa,
-    v_expedicao_id,
-    d.id,
-    coalesce(d.peso_bruto, d.peso_liquido, 0),
-    nullif(concat_ws(' / ', nullif(btrim(d.destinatario_cidade), ''), nullif(btrim(d.destinatario_uf), '')), '')
-  from public.erp_documentos_fiscais d
-  where d.id = any(p_documento_fiscal_ids)
-    and d.empresa_id = v_empresa
-    and d.modelo = '55'
-    and d.status = 'Autorizada';
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
-     AND coalesce(d.chave_acesso, '') ~ '^[0-9]{44};
-  if v_invoice_count <> cardinality(p_documento_fiscal_ids) then
-    raise exception 'Uma ou mais notas estão fora da empresa, não autorizadas ou não são NF-e modelo 55.' using errcode = '23503';
-  end if;
-  if exists (
-    select 1
-    from public.erp_documentos_fiscais d
-    where d.id = any(p_documento_fiscal_ids)
-      and d.empresa_id = v_empresa
-      and coalesce(d.peso_bruto, d.peso_liquido, 0) < 0
-  ) then
-    raise exception 'Uma ou mais notas possuem peso negativo.' using errcode = '23514';
-  end if;
-  if v_capacity is not null and v_capacity > 0 and v_weight > v_capacity then
-    raise exception 'A carga excede a capacidade real do veículo.' using errcode = '23514';
-  end if;
-  if exists (
-    select 1
-    from public.erp_expedicao_notas n
-    join public.erp_expedicoes e
-      on e.id = n.expedicao_id
-     and e.empresa_id = n.empresa_id
-   where n.empresa_id = v_empresa
-     and n.nota_fiscal_id = any(p_documento_fiscal_ids)
-     and upper(e.status) not in ('CANCELADO', 'CANCELADA', 'ANULADO', 'ANULADA')
-  ) then
-    raise exception 'Uma ou mais notas já estão vinculadas a um romaneio ativo.' using errcode = '23514';
-  end if;
-
-  insert into public.erp_expedicoes (
-    empresa_id, numero, status, veiculo_id, motorista_id, transportadora,
-    capacidade_kg, peso_total_kg, data_expedicao
-  )
-  values (
-    v_empresa, p_numero, 'PREPARACAO', p_veiculo_id, p_motorista_id,
-    nullif(btrim(coalesce(p_transportadora, '')), ''),
-    v_capacity, v_weight, p_data_expedicao
-  )
-  returning erp_expedicoes.id into v_expedicao_id;
-
-  insert into public.erp_expedicao_notas (
-    empresa_id, expedicao_id, nota_fiscal_id, peso_kg, cidade
-  )
-  select
-    v_empresa,
-    v_expedicao_id,
-    d.id,
-    coalesce(d.peso_bruto, d.peso_liquido, 0),
-    nullif(concat_ws(' / ', nullif(btrim(d.destinatario_cidade), ''), nullif(btrim(d.destinatario_uf), '')), '')
-  from public.erp_documentos_fiscais d
-  where d.id = any(p_documento_fiscal_ids)
-    and d.empresa_id = v_empresa
-    and d.modelo = '55'
-    and d.status = 'Autorizada';
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
+     AND coalesce(d.cfop, '') ~ '^[567][0-9]{3}$'
+     AND coalesce(d.chave_acesso, '') ~ '^[0-9]{44}$'
      AND nullif(btrim(d.destinatario_nome), '') IS NOT NULL
-     AND regexp_replace(coalesce(d.destinatario_documento, ''), '[^0-9]', '', 'g') ~ '^[0-9]{11}([0-9]{3})?;
-  if v_invoice_count <> cardinality(p_documento_fiscal_ids) then
-    raise exception 'Uma ou mais notas estão fora da empresa, não autorizadas ou não são NF-e modelo 55.' using errcode = '23503';
-  end if;
-  if exists (
-    select 1
-    from public.erp_documentos_fiscais d
-    where d.id = any(p_documento_fiscal_ids)
-      and d.empresa_id = v_empresa
-      and coalesce(d.peso_bruto, d.peso_liquido, 0) < 0
-  ) then
-    raise exception 'Uma ou mais notas possuem peso negativo.' using errcode = '23514';
-  end if;
-  if v_capacity is not null and v_capacity > 0 and v_weight > v_capacity then
-    raise exception 'A carga excede a capacidade real do veículo.' using errcode = '23514';
-  end if;
-  if exists (
-    select 1
-    from public.erp_expedicao_notas n
-    join public.erp_expedicoes e
-      on e.id = n.expedicao_id
-     and e.empresa_id = n.empresa_id
-   where n.empresa_id = v_empresa
-     and n.nota_fiscal_id = any(p_documento_fiscal_ids)
-     and upper(e.status) not in ('CANCELADO', 'CANCELADA', 'ANULADO', 'ANULADA')
-  ) then
-    raise exception 'Uma ou mais notas já estão vinculadas a um romaneio ativo.' using errcode = '23514';
-  end if;
-
-  insert into public.erp_expedicoes (
-    empresa_id, numero, status, veiculo_id, motorista_id, transportadora,
-    capacidade_kg, peso_total_kg, data_expedicao
-  )
-  values (
-    v_empresa, p_numero, 'PREPARACAO', p_veiculo_id, p_motorista_id,
-    nullif(btrim(coalesce(p_transportadora, '')), ''),
-    v_capacity, v_weight, p_data_expedicao
-  )
-  returning erp_expedicoes.id into v_expedicao_id;
-
-  insert into public.erp_expedicao_notas (
-    empresa_id, expedicao_id, nota_fiscal_id, peso_kg, cidade
-  )
-  select
-    v_empresa,
-    v_expedicao_id,
-    d.id,
-    coalesce(d.peso_bruto, d.peso_liquido, 0),
-    nullif(concat_ws(' / ', nullif(btrim(d.destinatario_cidade), ''), nullif(btrim(d.destinatario_uf), '')), '')
-  from public.erp_documentos_fiscais d
-  where d.id = any(p_documento_fiscal_ids)
-    and d.empresa_id = v_empresa
-    and d.modelo = '55'
-    and d.status = 'Autorizada';
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
+     AND regexp_replace(coalesce(d.destinatario_documento, ''), '[^0-9]', '', 'g') ~ '^[0-9]{11}([0-9]{3})?$'
      AND nullif(btrim(d.destinatario_cidade), '') IS NOT NULL
      AND nullif(btrim(d.destinatario_uf), '') IS NOT NULL
      AND coalesce(d.volumes, 0) > 0
@@ -338,22 +167,10 @@ $$;
     and d.empresa_id = v_empresa
     and d.modelo = '55'
     and lower(btrim(d.status)) IN ('autorizada','autorizado','authorized')
-     AND coalesce(d.cfop, '') ~ '^[567][0-9]{3};
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
-     AND coalesce(d.chave_acesso, '') ~ '^[0-9]{44};
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
+     AND coalesce(d.cfop, '') ~ '^[567][0-9]{3}$'
+     AND coalesce(d.chave_acesso, '') ~ '^[0-9]{44}$'
      AND nullif(btrim(d.destinatario_nome), '') IS NOT NULL
-     AND regexp_replace(coalesce(d.destinatario_documento, ''), '[^0-9]', '', 'g') ~ '^[0-9]{11}([0-9]{3})?;
-
-  return query select v_expedicao_id, v_weight;
-end;
-$$;
+     AND regexp_replace(coalesce(d.destinatario_documento, ''), '[^0-9]', '', 'g') ~ '^[0-9]{11}([0-9]{3})?$'
      AND nullif(btrim(d.destinatario_cidade), '') IS NOT NULL
      AND nullif(btrim(d.destinatario_uf), '') IS NOT NULL
      AND coalesce(d.volumes, 0) > 0
