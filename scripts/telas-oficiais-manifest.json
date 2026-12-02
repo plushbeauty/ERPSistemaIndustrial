@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -821,11 +821,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "1ab0f6d708667be241c6dcc4a55271f201d8c1b3",
+      "sha": "56ebd0c7df8050f0fc071e474cf29a640b12b72c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-FIN-CONTAS-PAGAR-PAGINACAO-20261202-01 — paginação completa, parcelas parciais incluídas e filtros por empresa.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -1786,6 +1786,22 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/FinanceiroPlanoContas.tsx",
+      "sha": "49bc6cb6bd46cdee2d88ddef8ef550ab9576b86a",
+      "autor": "FernandoSch",
+      "revisao": "REV-PLANO-CONTAS-HIERARQUICO-20261202-01 — cadastro multiempresa, hierarquia validada no banco, natureza e inativação lógica.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
+    },
+    {
+      "path": "src/pages/FinanceiroRetificacao.tsx",
+      "sha": "e1ea4fb032534413465d26387a71a2e1fe6b2a09",
+      "autor": "FernandoSch",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261202-01 — retificação transacional por parcela, snapshots antes/depois e anexo tenant.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
     }
   ]
 }
