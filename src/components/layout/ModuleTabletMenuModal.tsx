@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
- * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-TABLET-PRODUCAO-MES-20261202-02 — atalhos de Moldes, Setup, Terminal de Máquina e MES vinculados às rotas oficiais no painel touch
+ * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETARIO EM 2026-12-02; rotas e atalhos touch homologados por revisão técnica.
  */
 import { useEffect } from 'react'
 import {
