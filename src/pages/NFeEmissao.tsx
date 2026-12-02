@@ -432,10 +432,10 @@ export default function NFeEmissao() {
     const [doc, nota] = await Promise.all([
       supabase.from('erp_documentos_fiscais')
         .select('status,ambiente,valor_total,chave_acesso,mensagem_retorno,xml_storage_path,pdf_storage_path,data_emissao')
-        .eq('id', id).maybeSingle(),
+        .eq('id', id).eq('empresa_id', empresaId).maybeSingle(),
       supabase.from('erp_notas_fiscais')
         .select('status,chave_acesso,protocolo_autorizacao,mensagem_sefaz,xml_autorizado_path,danfe_pdf_path,authorized_at,numero')
-        .eq('documento_id', id).order('numero', { ascending: false }).limit(1).maybeSingle(),
+        .eq('documento_id', id).eq('empresa_id', empresaId).order('numero', { ascending: false }).limit(1).maybeSingle(),
     ])
     if (doc.error && nota.error) {
       setErro(`Situação do documento não pôde ser consultada: ${doc.error?.message ?? nota.error?.message}`)
@@ -456,7 +456,7 @@ export default function NFeEmissao() {
     }
     setSituacao(carregado)
     return carregado
-  }, [])
+  }, [empresaId])
 
   const carregarDocumentos = useCallback(async () => {
     if (!empresaId) { setDocumentos([]); return }
@@ -479,7 +479,7 @@ export default function NFeEmissao() {
     let anexos: NotaAnexada[] = []
     if (ids.length) {
       const notas = await supabase.from('erp_notas_fiscais')
-        .select('documento_id,authorized_at,danfe_pdf_path,xml_autorizado_path').in('documento_id', ids).limit(500)
+        .select('documento_id,authorized_at,danfe_pdf_path,xml_autorizado_path').eq('empresa_id', empresaId).in('documento_id', ids).limit(500)
       if (notas.error) setErro(`Os anexos das notas não puderam ser lidos: ${notas.error.message}`)
       anexos = ((notas.data ?? []) as unknown) as NotaAnexada[]
     }
@@ -670,10 +670,10 @@ export default function NFeEmissao() {
       const [cab, itensLidos] = await Promise.all([
         supabase.from('erp_documentos_fiscais')
           .select('tipo,serie,numero,natureza_operacao,cfop,ambiente,data_emissao,data_saida,destinatario_nome,destinatario_documento,destinatario_ie,destinatario_email,destinatario_endereco,destinatario_bairro,destinatario_cep,destinatario_cidade,destinatario_uf,modalidade_frete,transportadora,placa,uf_transportadora,peso_liquido,peso_bruto,volumes,valor_frete,valor_outras_despesas,valor_desconto,base_calculo_icms,valor_icms,base_icms_st,valor_icms_st,valor_ipi,valor_pis,valor_cofins')
-          .eq('id', linha.id).maybeSingle(),
+          .eq('id', linha.id).eq('empresa_id', empresaId).maybeSingle(),
         supabase.from('erp_documentos_fiscais_itens')
           .select('item_numero,produto_id,codigo_produto,descricao_produto,ncm,cfop,origem,cst_csosn,unidade,quantidade,valor_unitario,valor_desconto,icms_aliquota,ipi_aliquota,pis_aliquota,cofins_aliquota,pis_cst,cofins_cst,lote')
-          .eq('documento_id', linha.id).order('item_numero').limit(300),
+          .eq('documento_id', linha.id).eq('empresa_id', empresaId).order('item_numero').limit(300),
       ])
       if (cab.error) throw cab.error
       const c = (cab.data ?? {}) as Record<string, unknown>
@@ -715,7 +715,7 @@ export default function NFeEmissao() {
     } finally {
       setBusy(false)
     }
-  }, [recarregarSituacao])
+  }, [recarregarSituacao, empresaId])
 
   const baixarArquivo = useCallback(async (path: string, nome: string) => {
     const { data, error } = await supabase.storage.from('documentos-erp').createSignedUrl(path, 300)
