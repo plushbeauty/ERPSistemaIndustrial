@@ -187,6 +187,9 @@ const PCPOrdensProducao = lazyPage(() => import('./pages/pcp/ordens-producao/PCP
 const CadastroMoldesFerramentaria = lazyPage(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'), 'CadastroMoldesFerramentaria')
 const TrocaMoldeSetup = lazyPage(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'), 'TrocaMoldeSetup')
 const PCPAgendaMaquinas = lazyPage(() => import('./pages/PCPAgendaMaquinas'), 'PCPAgendaMaquinas')
+const ChaoFabricaMES = lazyPage(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'), 'ChaoFabricaMES')
+const TerminalMaquina = lazyPage(() => import('./pages/producao/terminal-maquina/TerminalMaquina'), 'TerminalMaquina')
+const EstoqueAlmoxarifadoMovimentacoes = lazyPage(() => import('./pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado'), 'EstoqueAlmoxarifadoCompact')
 const HelpPCPFichas = lazyPage(() => import('./pages/HelpPCPFichas'), 'HelpPCPFichas')
 const PCPDashboardOEE = lazyPage(() => import('./pages/PCPDashboardOEE'), 'PCPDashboardOEE')
 const PCPTabletOperador = lazyPage(() => import('./pages/PCPTabletOperador'), 'PCPTabletOperador')
@@ -354,6 +357,8 @@ export default function AppEntryV2() {
               <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
               <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
+               <Route path="chao-de-fabrica/mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
+               <Route path="chao-de-fabrica/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
@@ -433,7 +438,7 @@ export default function AppEntryV2() {
               <Route path="engenharia/bom" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="engenharia/roteiros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="estoque/enderecos" element={<IndustrialDataWorkspace />} />
-              <Route path="estoque/movimentacoes" element={<IndustrialDataWorkspace />} />
+              <Route path="estoque/movimentacoes" element={<QualityPlanGate><EstoqueAlmoxarifadoMovimentacoes /></QualityPlanGate>} />
               <Route path="qualidade/especificacoes" element={<QualityPlanGate><QualidadeEspecificacoesTecnicas /></QualityPlanGate>} />
               <Route path="qualidade/fmea" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/ishikawa" element={<QualityPlanGate><QualidadeRNC initialTab="ishikawa" /></QualityPlanGate>} />
