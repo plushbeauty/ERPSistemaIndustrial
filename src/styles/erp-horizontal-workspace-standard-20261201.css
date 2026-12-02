@@ -255,12 +255,6 @@
 .erp-horizontal-workspace button[aria-pressed="true"],
 .erp-horizontal-workspace button.active,
 .erp-horizontal-workspace button.selected,
-.erp-horizontal-workspace button[class*="bg-slate-100"],
-.erp-horizontal-workspace button[class*="bg-gray-100"] {
-  border-color: #123b50 !important;
-  background: #123b50 !important;
-  color: #ffffff !important;
-}
 
 /* As exceções de 36px podem estar no próprio componente, dentro do workspace. */
 .erp-horizontal-workspace .nfe-page .erp-btn,
@@ -284,4 +278,10 @@
 .erp-horizontal-workspace .fiscal-workspace select {
   min-height: 36px;
   height: 36px;
+}
+
+/* Painéis legados identificados por utilitários também convergem ao raio de 6px. */
+.erp-horizontal-workspace section[class*="rounded-2xl"],
+.erp-horizontal-workspace section[class*="rounded-xl"] {
+  border-radius: 6px;
 }
