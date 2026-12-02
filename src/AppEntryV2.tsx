@@ -121,6 +121,12 @@ const PCPAreaFuncionario = lazy(() => import('./pages/PCPAreaFuncionario'))
 // Terminal do operador por cartão de ponto: o protótipo visual foi substituído por leitura real do RH + PCP (2026-11-04).
 const ChaoDeFabricaApontamento = lazy(() => import('./pages/ChaoDeFabricaApontamento'))
 const PCPCapacidade = lazy(() => import('./pages/PCPCapacidade'))
+const PCPCapacidadeFabril = lazyPage(() => import('./pages/pcp/capacidade-fabril/PCPCapacidadeFabril'), 'PCPCapacidadeFabril')
+const PCPOrdensProducao = lazyPage(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'), 'PCPOrdensProducao')
+const CadastroMoldesFerramentaria = lazyPage(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'), 'CadastroMoldesFerramentaria')
+const TrocaMoldeSetup = lazyPage(() => import('./pages/producao/troca-molde/TrocaMoldeSetup'), 'TrocaMoldeSetup')
+const TerminalMaquina = lazyPage(() => import('./pages/producao/terminal-maquina/TerminalMaquina'), 'TerminalMaquina')
+const ChaoFabricaMES = lazyPage(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'), 'ChaoFabricaMES')
 // Cadastro de Produtos — migrado em 2026-10-30 da branch legada para a origem única de código
 const ProdutosVendasIndustrial = lazy(() => import('./pages/ProdutosVendasIndustrial'))
 const ModuloCadastroProdutos = lazy(() => import('./pages/cadastro-produtos/ModuloCadastroProdutos'))
@@ -350,7 +356,12 @@ export default function AppEntryV2() {
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
               <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
-              <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
+              <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidadeFabril /></QualityPlanGate>} />
+              <Route path="pcp/ordens-producao" element={<QualityPlanGate><PCPOrdensProducao /></QualityPlanGate>} />
+              <Route path="producao/moldes" element={<QualityPlanGate><CadastroMoldesFerramentaria /></QualityPlanGate>} />
+              <Route path="producao/troca-molde" element={<QualityPlanGate><TrocaMoldeSetup /></QualityPlanGate>} />
+              <Route path="producao/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
+              <Route path="producao/chao-fabrica-mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
@@ -632,6 +643,11 @@ export default function AppEntryV2() {
             <Route path="/documentos-qualidade" element={<Navigate to="/pageprincipal/qualidade/ged" replace />} />
             <Route path="/pcp/roteiros" element={<Navigate to="/pageprincipal/pcp/roteiros" replace />} />
             <Route path="/pcp/capacidade" element={<Navigate to="/pageprincipal/pcp/capacidade" replace />} />
+            <Route path="/pcp/ordens-producao" element={<Navigate to="/pageprincipal/pcp/ordens-producao" replace />} />
+            <Route path="/producao/moldes" element={<Navigate to="/pageprincipal/producao/moldes" replace />} />
+            <Route path="/producao/troca-molde" element={<Navigate to="/pageprincipal/producao/troca-molde" replace />} />
+            <Route path="/producao/terminal-maquina" element={<Navigate to="/pageprincipal/producao/terminal-maquina" replace />} />
+            <Route path="/producao/chao-fabrica-mes" element={<Navigate to="/pageprincipal/producao/chao-fabrica-mes" replace />} />
             <Route path="/pcp/portal-operador" element={<Navigate to="/pageprincipal/chao-de-fabrica/portal-operador" replace />} />
             <Route path="/chao-de-fabrica/apontamento-operador" element={<Navigate to="/pageprincipal/chao-de-fabrica/apontamento-operador" replace />} />
             <Route path="/tablet/dashboard" element={<Navigate to="/pageprincipal/chao-de-fabrica/portal-operador" replace />} />
