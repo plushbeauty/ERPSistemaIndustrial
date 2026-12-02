@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, ClipboardCheck, ClipboardList, FileText, LayoutDashboard, Receipt, RotateCcw, Settings, ShoppingCart, Tags, Truck } from 'lucide-react'
+import { BookOpen, CalendarDays, ClipboardCheck, FileText, LayoutDashboard, Receipt, RotateCcw, Settings, ShoppingCart, Tags, Truck } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const items = [
@@ -7,7 +7,6 @@ const items = [
   { href: '/pageprincipal/fiscal/emissao', label: 'Emissão NF-e', icon: FileText },
   { href: '/pageprincipal/fiscal/carteira-nfe', label: 'Carteira NF-e', icon: Receipt },
   { href: '/pageprincipal/fiscal/impostos', label: 'Regras tributárias', icon: Settings },
-  { href: '/pageprincipal/fiscal/bloco-k', label: 'Bloco K · SPED', icon: ClipboardList },
   { href: '/pageprincipal/fiscal/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
   { href: '/pageprincipal/fiscal/razao', label: 'Razão Geral', icon: BookOpen },
   { href: '/pageprincipal/fiscal/estorno', label: 'Estorno de Lançamentos', icon: RotateCcw },
