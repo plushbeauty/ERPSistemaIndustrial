@@ -277,3 +277,16 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Evidência de código: branch fix/central-custos-industrial-completa-20261202, commit inicial da tela ae70c38677639e6fb44d0a163e09951e748c351c.
 - Nenhuma migration, alteração de RPC, mudança de RLS ou exclusão de dados foi executada.
 - A conclusão da Frente 1 depende dos checks de CI/Vercel e dos testes autenticados; não marcar a tela como integralmente homologada antes dessas evidências.
+
+
+## Frente Financeiro — Engenharia de Custo Padrão / MRP (2026-12-02)
+
+- [ ] FCP-001 — Validar type-check, lint, build, lock oficial, rota e teste autenticado/RLS para `src/pages/FinanceiroCustoPadrao.tsx`.
+- [x] FCP-002 — Corrigir corrida entre explosões MRP; limpar dados anteriores ao recalcular e filtrar necessidades por `empresa_id` + `run_id`.
+- [x] FCP-003 — Usar `quantidade_bruta` da explosão (já escalada por `p_quantidade`) e converter para custo unitário uma única vez.
+- [x] FCP-004 — Evitar dupla contagem de subconjuntos com ficha técnica ativa; manter rastreabilidade dos níveis da BOM e somar apenas componentes de último nível.
+- [x] FCP-005 — Carregar custos dos componentes dentro do tenant, bloquear custo de último nível ausente/zero e não assumir custo zero como válido.
+- [x] FCP-006 — Exigir quantidade, máquina, ciclo positivo e margem válida; calcular margem sobre preço de venda, explicitando diferença de markup.
+- [x] FCP-007 — Ordenar histórico deterministicamente, preservar exportação CSV e manter atualização do preço do produto sujeita à política de permissão existente.
+- A rota independente `/financeiro/custo-padrao` e o componente `FinanceiroCustoPadrao` foram preservados. Nenhuma alteração em Central de Custos, schema, migration, RPC, FK ou RLS nesta revisão.
+- Evidência: branch `fix/financeiro-custo-padrao-mrp-real-20261202`; validação técnica ainda pendente.
