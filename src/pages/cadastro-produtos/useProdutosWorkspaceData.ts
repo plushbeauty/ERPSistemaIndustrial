@@ -13,7 +13,7 @@ export type ProdutoCatalogo = {
   ponto_reposicao: number | null
   estoque_maximo: number | null
   localizacao_padrao_id: string | null
-  ativo: boolean
+  ativo: boolean | null
 }
 
 export type LocalizacaoCatalogo = {
