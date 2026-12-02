@@ -204,3 +204,4 @@ html[data-sgq-theme='dark'] body{background:#07110e;color:#e8f2ee}html[data-sgq-
   .erp-form-grid, .erp-form-layout { grid-template-columns: minmax(0, 1fr); }
   .erp-form-row > * { flex-basis: 100%; }
 }
+@import './erp-horizontal-workspace-standard-20261201.css';
