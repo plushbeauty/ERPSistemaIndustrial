@@ -47,3 +47,15 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - O preço do produto continua sujeito à política RLS existente `financeiro.custo_padrao.editar`; se o histórico for gravado mas a atualização do produto for negada, a tela informa explicitamente o estado parcial.
 - Sem migration, alteração de schema/RPC/FK/RLS, alteração de rota ou alteração da Central de Custos.
 - Manifesto oficial atualizado apenas para o hash desta tela autorizada. Type-check, lint, build e teste autenticado permanecem pendentes até execução do CI.
+
+
+## Financeiro — Plano de Contas, Retificação e Contas a Pagar (2026-12-02)
+
+- Arquivos: `src/pages/FinanceiroPlanoContas.tsx`, `src/pages/FinanceiroRetificacao.tsx`, `src/pages/FinancasContasPagar.tsx`, `src/AppEntryV2.tsx`, `src/components/layout/ERPHorizontalShell.tsx`.
+- Novas rotas: `/pageprincipal/financeiro/plano-contas` e `/pageprincipal/financeiro/retificacao-titulos`; rota anterior de Retificação de Pedido mantida sem alteração.
+- Plano de Contas: migration aditiva aplicada ao banco real, com colunas hierárquicas e classificação; FK composta protege o parent_id dentro da mesma empresa; trigger valida pai sintético, nível e ciclos.
+- Retificação: usa RPC já existente `erp_financeiro_retificar_parcela`, que bloqueia períodos fechados, parcela liquidada, valor inferior ao já pago e empresa divergente; a trilha guarda dados_antes/dados_depois e usuário.
+- Contas a pagar: consulta paginada e inclui parcelas parcialmente pagas; não altera rotina de criação ou baixa.
+- Menu: novas rotinas e Contas a pagar com destaque laranja.
+- Manifesto oficial atualizado apenas para as duas telas novas e a tela Contas a pagar alterada.
+- Estado: implementação e migration aplicadas; type-check, lint, build, lock oficial e teste autenticado/RLS ainda precisam de CI e sessão real. Não declarar homologação até obter essas evidências.

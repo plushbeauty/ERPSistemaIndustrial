@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "76b94ccfb1c8807542eafb0e63c6b04267fb471d",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FICHA-REVISAO-FUNCIONAL-20261127-01 — trava contra duplo clique, Enter salva, feedback persistente, campos numéricos vazios e aviso sem regra de código; revisão autorizada em 2026-11-27.",
+      "aprovadaEm": "2026-11-27",
+      "statusAprovacao": "ORDEM DO PROPRIETÁRIO EM 2026-11-27: REVISÃO COMPLETA E CORREÇÃO."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "0b7ecae81a6d3cf88f0007273a90953e0bf39fd7",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — abas sincronizadas com URL, separação entre ficha nova/edição e rota da mesa centralizada; revisão autorizada em 2026-11-27.",
+      "aprovadaEm": "2026-11-27",
+      "statusAprovacao": "ORDEM DO PROPRIETÁRIO: UMA TELA ÚNICA PARA EVITAR FUNÇÕES DUPLICADAS."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -821,11 +821,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "1ab0f6d708667be241c6dcc4a55271f201d8c1b3",
+      "sha": "56ebd0c7df8050f0fc071e474cf29a640b12b72c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-FIN-CONTAS-PAGAR-PAGINACAO-20261202-01 — paginação completa, parcelas parciais incluídas e filtros por empresa.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -837,9 +837,9 @@
     },
     {
       "path": "src/pages/FinanceiroCustoPadrao.tsx",
-      "sha": "e87e49bfba925cf7ff63bf1ab5dd5e173a42e45f",
+      "sha": "6220d93e3f83383960bf630b5f5bfdfbf3c75348",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01 — MRP recursivo com componentes de último nível, validação de custos/ciclo, concorrência protegida e margem sobre venda.",
+      "revisao": "REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01 — MRP recursivo, custos reais, validação de componentes, concorrência protegida e tipagem do ID de ficha.",
       "aprovadaEm": "2026-11-10",
       "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA; rota independente preservada; hash sincronizado; homologação técnica pendente."
     },
@@ -1786,6 +1786,22 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/FinanceiroPlanoContas.tsx",
+      "sha": "49ade806e63ef7240698e02d6a6211b6fc6b27df",
+      "autor": "FernandoSch",
+      "revisao": "REV-PLANO-CONTAS-HIERARQUICO-20261202-01 — cadastro multiempresa, hierarquia validada no banco, natureza e inativação lógica.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
+    },
+    {
+      "path": "src/pages/FinanceiroRetificacao.tsx",
+      "sha": "e1ea4fb032534413465d26387a71a2e1fe6b2a09",
+      "autor": "FernandoSch",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261202-01 — retificação transacional por parcela, snapshots antes/depois e anexo tenant.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "TELA NOVA AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
     }
   ]
 }

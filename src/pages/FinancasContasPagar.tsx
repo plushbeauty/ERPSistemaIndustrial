@@ -11,6 +11,7 @@ import ERPHeader from '../components/layout/ERPHeader'
 import CompactButton from '../components/ui/CompactButton'
 import FinanceiroTitulos from './FinanceiroTitulos'
 import { supabase } from '../lib/supabaseClient'
+import { fetchAllPages } from '../lib/supabasePagination'
 
 type FinanceKind = 'PAGAR' | 'RECEBER'
 type Props = { kind?: FinanceKind }
@@ -43,20 +44,20 @@ export default function FinancasContasPagar({ kind = 'PAGAR' }: Props) {
       const yearStart = year + '-01-01'
       const nextYearStart = (year + 1) + '-01-01'
       const [parcelas, pagamentos] = await Promise.all([
-        supabase.from('erp_financeiro_parcelas')
-          .select('valor,saldo,vencimento,status,erp_financeiro_titulos!inner(tipo)')
-          .eq('empresa_id',id).eq('status','ABERTO').eq('erp_financeiro_titulos.tipo',kind)
-          .gte('vencimento',yearStart).lt('vencimento',nextYearStart),
-        supabase.from('erp_financeiro_baixas')
-          .select('valor,ocorrido_em,erp_financeiro_titulos!inner(tipo)')
-          .eq('empresa_id',id).eq('erp_financeiro_titulos.tipo',kind)
-          .gte('ocorrido_em',yearStart + 'T00:00:00').lt('ocorrido_em',nextYearStart + 'T00:00:00')
+        fetchAllPages<Row>((from, to) => supabase.from('erp_financeiro_parcelas')
+          .select('valor,saldo,vencimento,status,erp_financeiro_titulos!inner(tipo)', { count: 'exact' })
+          .eq('empresa_id', id).in('status', ['ABERTO', 'PARCIAL']).eq('erp_financeiro_titulos.tipo', kind)
+          .gte('vencimento', yearStart).lt('vencimento', nextYearStart)
+          .order('vencimento').order('id').range(from, to)),
+        fetchAllPages<Baixa>((from, to) => supabase.from('erp_financeiro_baixas')
+          .select('valor,ocorrido_em,erp_financeiro_titulos!inner(tipo)', { count: 'exact' })
+          .eq('empresa_id', id).eq('erp_financeiro_titulos.tipo', kind)
+          .gte('ocorrido_em', yearStart + 'T00:00:00').lt('ocorrido_em', nextYearStart + 'T00:00:00')
+          .order('ocorrido_em').order('id').range(from, to))
       ])
       if (!active) return
-      if (parcelas.error) { setError(parcelas.error.message); return }
-      if (pagamentos.error) { setError(pagamentos.error.message); return }
-      setRows((parcelas.data ?? []) as Row[])
-      setBaixas((pagamentos.data ?? []) as Baixa[])
+      setRows(parcelas)
+      setBaixas(pagamentos)
     })()
     return () => { active = false }
   }, [kind])

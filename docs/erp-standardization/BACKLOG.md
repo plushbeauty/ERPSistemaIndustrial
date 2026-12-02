@@ -290,3 +290,16 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] FCP-007 — Ordenar histórico deterministicamente, preservar exportação CSV e manter atualização do preço do produto sujeita à política de permissão existente.
 - A rota independente `/financeiro/custo-padrao` e o componente `FinanceiroCustoPadrao` foram preservados. Nenhuma alteração em Central de Custos, schema, migration, RPC, FK ou RLS nesta revisão.
 - Evidência: branch `fix/financeiro-custo-padrao-mrp-real-20261202`; validação técnica ainda pendente.
+
+
+## Financeiro — Plano de Contas, Retificação e Contas a Pagar (2026-12-02)
+
+- [x] FIN-PC-001 — Criar a tela independente `FinanceiroPlanoContas.tsx`, rota `/financeiro/plano-contas`, hierarquia por empresa, natureza, tipo de saldo e inativação lógica.
+- [x] FIN-PC-002 — Criar migration aditiva `20261202193000_controladoria_plano_contas_hierarquia.sql`; aplicada ao Supabase `zsklkydlawgvwgnvxwwx`. Adiciona parent_id, natureza, tipo_saldo, ativo, observacoes, atualizado_em, FK composta de mesma empresa, índices e trigger contra ciclos/níveis inválidos. Nenhuma linha existente foi apagada; tabela estava vazia antes da aplicação.
+- [x] FIN-RET-001 — Criar tela independente `FinanceiroRetificacao.tsx` na rota `/financeiro/retificacao-titulos`; preservada a rota anterior `/financeiro/retificacao` de Retificação de Pedido.
+- [x] FIN-RET-002 — Integrar ao RPC real `erp_financeiro_retificar_parcela` e às colunas reais `tipo_retificacao,dados_antes,dados_depois,usuario_id,criado_em`; preservar validações de período fechado, saldo pago, empresa e perfil no banco.
+- [x] FIN-PAG-001 — Corrigir a carteira `FinancasContasPagar.tsx` para paginação completa, status ABERTO/PARCIAL e ordenação determinística.
+- [x] FIN-MENU-001 — Registrar as duas novas rotas no AppEntryV2 e destacar Plano de Contas, Retificação Financeira e Contas a pagar em laranja no menu Financeiro.
+- [ ] FIN-QA-001 — Executar type-check, lint, build, verificação do manifesto/lock oficial, auditoria de rotas e teste autenticado/RLS para os três módulos.
+- A tela de Retificação Financeira usa o bucket existente `documentos-erp`, com caminho iniciado por empresa_id; não foi criado bucket nem política de armazenamento.
+- Nenhuma alteração em contratos de títulos, parcelas, baixas, retificações ou RPCs; nenhuma migration destrutiva.

@@ -148,6 +148,8 @@ const VendasAnaliseCustos = lazyPage(() => import('./pages/VendasAnaliseCustos')
 const TabelaPrecos = lazyPage(() => import('./pages/TabelaPrecos'), 'TabelaPrecos')
 const FinanceiroFluxoCaixa = lazyPage(() => import('./pages/FinanceiroFluxoCaixa'), 'FinanceiroFluxoCaixa')
 const FinanceiroContasPagar = lazyPage(() => import('./pages/FinancasContasPagar'), 'FinanceiroContasPagar')
+const FinanceiroPlanoContas = lazyPage(() => import('./pages/FinanceiroPlanoContas'), 'FinanceiroPlanoContas')
+const FinanceiroRetificacao = lazyPage(() => import('./pages/FinanceiroRetificacao'), 'FinanceiroRetificacao')
 const FinanceiroContasReceber = lazyPage(() => import('./pages/FinanceiroTitulos'), 'FinanceiroContasReceber')
 const FinanceiroDashboardCaixa = lazyPage(() => import('./pages/FinanceiroDashboardCaixa'), 'FinanceiroDashboardCaixa')
 const VendasCentral = lazyPage(() => import('./pages/VendasCentral'), 'VendasCentral')
@@ -403,6 +405,8 @@ export default function AppEntryV2() {
               <Route path="vendas/orcamentos" element={<VendasAnaliseCustos />} />
               <Route path="vendas/reajuste" element={<TabelaPrecos />} />
               <Route path="financeiro/fluxo-caixa" element={<QualityPlanGate><FinanceiroFluxoCaixa /></QualityPlanGate>} />
+              <Route path="financeiro/plano-contas" element={<QualityPlanGate><FinanceiroPlanoContas /></QualityPlanGate>} />
+              <Route path="financeiro/retificacao-titulos" element={<QualityPlanGate><FinanceiroRetificacao /></QualityPlanGate>} />
               <Route path="financeiro/contas-pagar" element={<QualityPlanGate><FinanceiroContasPagar kind="PAGAR" /></QualityPlanGate>} />
               <Route path="financeiro/contas-receber" element={<QualityPlanGate><FinanceiroContasReceber kind="RECEBER" /></QualityPlanGate>} />
               <Route path="financeiro/caixa" element={<QualityPlanGate><FinanceiroDashboardCaixa /></QualityPlanGate>} />
