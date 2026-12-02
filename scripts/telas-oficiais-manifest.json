@@ -125,19 +125,19 @@
     },
     {
       "path": "src/features/fiscal/AnoFiscal.tsx",
-      "sha": "9294f4ded7e0c3549dfb1511c2c9e4fb76c36d07",
+      "sha": "a05047e1953f4192ac623e28cc4eb4b015c2c1ef",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-ANO-FECHADO-20261202-01 — paginação por empresa, relógio do servidor e fechamento condicional; reabertura bloqueada",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISAO TECNICA INTEGRADA; VALIDACAO CI PENDENTE"
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "7b1600f2513e2f51babe67a2b1c8058ec04872b9",
+      "sha": "c84e39b39a6f9e8afc68b0c263cab6041d60ed62",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-01 — escopo explícito por empresa e limpeza limitada aos registros exibidos",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISAO TECNICA INTEGRADA; VALIDACAO CI PENDENTE"
     },
     {
       "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
