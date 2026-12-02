@@ -1,14 +1,29 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-09
- * @REVISAO: REV-ESTORNO-CONTABIL-SOLICITACAO-20261109-01 — revisão do proprietário: RPC real e RLS por empresa conferidos; esta tela registra solicitação e não cancela NF-e nem efetua lançamento contábil.
- * @STATUS_APROVACAO: CÓDIGO REVISADO; LIMITAÇÃO OPERACIONAL EXPLÍCITA NA TELA.
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-ESTORNO-FISCAL-RPC-TRANSACIONAL-TENANT-20261202-02
+ * @STATUS_APROVACAO: UTILIZA SOMENTE A ASSINATURA TRANSACIONAL ATIVA; NÃO CANCELA NF-e.
  */
-import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { RefreshCw, ShieldCheck } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { relogioDoServidor } from '../../lib/serverClock'
+
+type SourceTable = 'erp_financeiro_titulos' | 'erp_notas_debito_financeiras'
+type DocumentKind = 'TITULO' | 'NOTA_DEBITO'
+type ReversalAction = 'MANTER' | 'REABRIR' | 'CANCELAR'
+
+type Estornavel = {
+  id: string
+  documento: string
+  descricao: string
+  status: string
+  valor: number
+  criado_em: string
+  sourceTable: SourceTable
+  documentKind: DocumentKind
+}
 
 type ReversalRequest = {
   id: string
@@ -16,123 +31,199 @@ type ReversalRequest = {
   data_estorno: string
   justificativa: string
   criado_em: string
+  status: string
+  tipo_documento: string
+  acao_titulo: string
+  valor_estornado: number
 }
 
-const defaultDate = () => {
-  const date = new Date()
-  date.setDate(date.getDate() + 1)
-  return date.toISOString().slice(0, 10)
-}
+const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 export default function EstornoLancamentos() {
-  const [document, setDocument] = useState('')
-  const [reversalDate, setReversalDate] = useState(defaultDate())
+  const [empresaId, setEmpresaId] = useState('')
+  const [serverDate, setServerDate] = useState<Date | null>(null)
+  const [reversalDate, setReversalDate] = useState('')
+  const [documents, setDocuments] = useState<Estornavel[]>([])
+  const [selectedId, setSelectedId] = useState('')
+  const [action, setAction] = useState<ReversalAction>('MANTER')
   const [justification, setJustification] = useState('')
   const [rows, setRows] = useState<ReversalRequest[]>([])
+  const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  const load = useCallback(async () => {
-    setError('')
-    const result = await supabase.from('erp_fiscal_estornos')
-      .select('id,documento_alvo,data_estorno,justificativa,criado_em')
-      .order('criado_em', { ascending: false })
-      .limit(100)
-    if (result.error) {
-      setError(result.error.message)
-      return
-    }
-    setRows((result.data ?? []) as ReversalRequest[])
+  const selected = useMemo(() => documents.find((item) => item.id === selectedId), [documents, selectedId])
+
+  const load = useCallback(async (tenant: string) => {
+    const [titles, debitNotes, history] = await Promise.all([
+      fetchAllPages<{ id: string; documento: string | null; descricao: string; valor_total: number; status: string; criado_em: string; tipo: string }>((from, to) =>
+        supabase.from('erp_financeiro_titulos')
+          .select('id,documento,descricao,valor_total,status,criado_em,tipo', { count: 'exact' })
+          .eq('empresa_id', tenant)
+          .order('criado_em', { ascending: false })
+          .range(from, to)),
+      fetchAllPages<{ id: string; numero_nota: string | null; documento_ref: string | null; descricao: string; valor_total: number; status: string; created_at: string }>((from, to) =>
+        supabase.from('erp_notas_debito_financeiras')
+          .select('id,numero_nota,documento_ref,descricao,valor_total,status,created_at', { count: 'exact' })
+          .eq('empresa_id', tenant)
+          .order('created_at', { ascending: false })
+          .range(from, to)),
+      fetchAllPages<ReversalRequest>((from, to) =>
+        supabase.from('erp_fiscal_estornos')
+          .select('id,documento_alvo,data_estorno,justificativa,criado_em,status,tipo_documento,acao_titulo,valor_estornado', { count: 'exact' })
+          .eq('empresa_id', tenant)
+          .order('criado_em', { ascending: false })
+          .range(from, to)),
+    ])
+
+    const titleOptions: Estornavel[] = titles.map((row) => ({
+      id: row.id,
+      documento: row.documento?.trim() || row.id,
+      descricao: row.descricao,
+      status: row.status,
+      valor: Number(row.valor_total),
+      criado_em: row.criado_em,
+      sourceTable: 'erp_financeiro_titulos',
+      documentKind: 'TITULO',
+    }))
+    const noteOptions: Estornavel[] = debitNotes.map((row) => ({
+      id: row.id,
+      documento: row.numero_nota?.trim() || row.documento_ref?.trim() || row.id,
+      descricao: row.descricao,
+      status: row.status,
+      valor: Number(row.valor_total),
+      criado_em: row.created_at,
+      sourceTable: 'erp_notas_debito_financeiras',
+      documentKind: 'NOTA_DEBITO',
+    }))
+
+    setDocuments([...titleOptions, ...noteOptions].sort((a, b) => b.criado_em.localeCompare(a.criado_em)))
+    setRows(history)
   }, [])
 
   useEffect(() => {
-    void load()
+    let active = true
+    const initialize = async () => {
+      setLoading(true)
+      setError('')
+      try {
+        const [company, clock] = await Promise.all([
+          supabase.rpc('erp_current_empresa_id'),
+          relogioDoServidor(),
+        ])
+        if (company.error) throw company.error
+        if (!company.data) throw new Error('Empresa ativa não identificada.')
+        if (!clock.agora) throw new Error(clock.aviso || 'Relógio do servidor indisponível.')
+        const tenant = String(company.data)
+        if (!active) return
+        setEmpresaId(tenant)
+        setServerDate(clock.agora)
+        setReversalDate(clock.agora.toISOString().slice(0, 10))
+        await load(tenant)
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Falha ao carregar os documentos elegíveis.')
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+    void initialize()
+    return () => { active = false }
   }, [load])
 
-  const registerRequest = async () => {
+  const refresh = async () => {
+    if (!empresaId) return
+    setLoading(true)
+    setError('')
+    try { await load(empresaId) }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Falha ao atualizar o histórico.') }
+    finally { setLoading(false) }
+  }
+
+  const registerReversal = async () => {
     setError('')
     setMessage('')
-    if (!document.trim() || !justification.trim()) {
-      setError('Documento e justificativa são obrigatórios.')
-      return
-    }
+    if (!empresaId || !serverDate || !selected) return setError('Selecione um documento da empresa ativa.')
+    if (!justification.trim() || justification.trim().length < 25) return setError('A justificativa deve conter pelo menos 25 caracteres.')
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(reversalDate)
       && Number.isFinite(Date.parse(`${reversalDate}T00:00:00Z`))
       && new Date(`${reversalDate}T00:00:00Z`).toISOString().slice(0, 10) === reversalDate
-    if (!validDate) {
-      setError('Informe uma data de estorno válida.')
-      return
-    }
+    if (!validDate) return setError('Informe uma data de estorno válida.')
+    if (reversalDate > serverDate.toISOString().slice(0, 10)) return setError('A data de estorno não pode ser futura.')
 
     setBusy(true)
     try {
       const result = await supabase.rpc('erp_fiscal_estornar_documento', {
-        p_documento: document.trim(),
+        p_documento: selected.documento,
+        p_documento_id: selected.id,
+        p_source_table: selected.sourceTable,
+        p_tipo_documento: selected.documentKind,
         p_data: reversalDate,
+        p_acao_titulo: action,
         p_justificativa: justification.trim(),
+        p_comprovante_path: null,
       })
       if (result.error) throw result.error
-      setDocument('')
+      setMessage(`Estorno transacional registrado: ${selected.documento}. Lançamentos inversos e status do título foram processados no servidor.`)
+      setSelectedId('')
       setJustification('')
-      setReversalDate(defaultDate())
-      setMessage('Solicitação registrada. Esta tela não reverte lançamentos contábeis nem cancela NF-e.')
-      await load()
+      await load(empresaId)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Falha ao registrar a solicitação de estorno.')
+      setError(cause instanceof Error ? cause.message : 'Falha ao executar estorno documental.')
     } finally {
       setBusy(false)
     }
   }
 
+  const input = 'h-[36px] rounded-md border border-[#d3e3ea] bg-white px-3 text-[12px] text-[#123b50]'
   return (
-    <main className="erp-dense fiscal-workspace min-h-full bg-slate-50 p-3 text-slate-900">
-      <div className="mx-auto max-w-[1400px] space-y-3">
-        <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white p-3">
-          <Link to="/fiscal" className="inline-flex items-center border border-slate-300 bg-white px-3 text-sm font-medium">Voltar ao Fiscal</Link>
-          <div>
-            <p className="text-xs font-semibold uppercase text-blue-800">Fiscal / Contabilidade</p>
-            <h1 className="text-xl font-semibold">Solicitações de estorno contábil</h1>
-          </div>
-        </header>
-        <section className="border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
-          Esta operação registra uma solicitação com documento, data e justificativa. A RPC disponível
-          não comprova reversão de lançamentos contábeis e não cancela NF-e.
-        </section>
-        {error && <div role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900">{error}</div>}
-        {message && <div role="status" className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{message}</div>}
-        <section className="border border-slate-200 bg-white p-3">
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="grid gap-1 text-xs font-medium text-slate-700">
-              Documento alvo
-              <input className="erp-field-number h-10 rounded-sm border border-slate-300 px-2 text-sm" value={document} onChange={(event) => setDocument(event.target.value)} />
+    <main className="erp-dense fiscal-workspace min-h-full bg-[#f4fbfd] p-3 text-[#123b50]">
+      <div className="mx-auto max-w-[1500px] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><h1 className="text-[13px] font-bold">Fiscal / Controladoria · Estorno documental</h1><p className="text-[11px] text-[#5d7482]">Estorno contábil transacional com trilha de auditoria por empresa.</p></div>
+          <button type="button" onClick={() => void refresh()} disabled={loading || busy || !empresaId} className="inline-flex h-[36px] items-center gap-2 rounded-md border border-[#d3e3ea] bg-white px-3 text-[11px] font-bold"><RefreshCw size={14} className={loading ? 'animate-spin' : ''} />Atualizar</button>
+        </div>
+        <div className="rounded-lg border border-[#2d8db8]/25 bg-[#eef7fb] p-3 text-[11px] leading-5 text-[#123b50]">
+          <div className="flex items-center gap-2 font-bold"><ShieldCheck size={14} />Rotina segura e limitada</div>
+          A RPC ativa aceita títulos financeiros e notas de débito. Ela valida empresa, permissão, período fechado, baixas e recorrência; gera lançamentos inversos em transação. Não cancela NF-e e não substitui a rotina específica de reversão de pagamentos baixados.
+        </div>
+        {error && <div role="alert" className="ips-alert">{error}</div>}
+        {message && <div role="status" className="ips-notice">{message}</div>}
+        <section className="rounded-lg border border-[#d3e3ea] bg-white p-3 shadow-sm">
+          <div className="mb-3 text-[11px] font-bold uppercase tracking-wide">Documento e ação de estorno</div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(280px,1.6fr)_180px_160px_minmax(300px,2fr)_auto]">
+            <label className="grid gap-1 text-[11px] font-semibold">Documento financeiro / Nota de débito
+              <select className={input} value={selectedId} onChange={(event) => setSelectedId(event.target.value)} disabled={loading || busy}>
+                <option value="">{loading ? 'Carregando documentos…' : 'Selecione um documento'}</option>
+                {documents.map((item) => <option key={item.id} value={item.id}>{item.documentKind === 'TITULO' ? 'TÍTULO' : 'NOTA DÉBITO'} · {item.documento} · {item.descricao} · {money(item.valor)} · {item.status}</option>)}
+              </select>
             </label>
-            <label className="grid gap-1 text-xs font-medium text-slate-700">
-              Data solicitada
-              <input type="date" className="erp-field-date h-10 rounded-sm border border-slate-300 px-2 text-sm" value={reversalDate} onChange={(event) => setReversalDate(event.target.value)} />
+            <label className="grid gap-1 text-[11px] font-semibold">Data do estorno
+              <input className={input} type="date" value={reversalDate} max={serverDate?.toISOString().slice(0, 10)} onChange={(event) => setReversalDate(event.target.value)} disabled={loading || busy} />
             </label>
-            <label className="grid min-w-64 flex-1 gap-1 text-xs font-medium text-slate-700">
-              Justificativa
-              <input className="h-10 w-full rounded-sm border border-slate-300 px-2 text-sm" value={justification} onChange={(event) => setJustification(event.target.value)} />
+            <label className="grid gap-1 text-[11px] font-semibold">Ação do título
+              <select className={input} value={action} onChange={(event) => setAction(event.target.value as ReversalAction)} disabled={loading || busy}>
+                <option value="MANTER">Manter status</option><option value="REABRIR">Reabrir título</option><option value="CANCELAR">Cancelar título</option>
+              </select>
             </label>
-            <button type="button" onClick={() => void registerRequest()} disabled={busy} className="h-10 rounded-sm bg-blue-800 px-3 text-sm font-semibold text-white disabled:opacity-50">
-              {busy ? 'Registrando…' : 'Registrar solicitação'}
+            <label className="grid gap-1 text-[11px] font-semibold">Justificativa · mínimo 25 caracteres
+              <input className={input} value={justification} onChange={(event) => setJustification(event.target.value)} disabled={loading || busy} maxLength={1000} />
+            </label>
+            <button type="button" onClick={() => void registerReversal()} disabled={loading || busy || !selected || !empresaId} className="inline-flex h-[36px] items-center justify-center self-end rounded-md bg-[#2d8db8] px-3 text-[11px] font-bold text-white disabled:opacity-50">
+              {busy ? 'Processando…' : 'Executar estorno'}
             </button>
           </div>
+          {selected && <p className="mt-3 text-[11px] text-[#5d7482]">Selecionado: {selected.document} · {selected.sourceTable} · {money(selected.valor)} · {selected.status}</p>}
         </section>
-        <section className="overflow-x-auto border border-slate-200 bg-white">
-          <table className="w-full min-w-[900px] border-collapse text-left text-sm">
-            <thead className="bg-slate-100 text-xs uppercase text-slate-600">
-              <tr><th className="px-3 py-2">Documento</th><th className="px-3 py-2">Data solicitada</th><th className="px-3 py-2">Justificativa</th><th className="px-3 py-2">Registrado em</th></tr>
-            </thead>
+        <section className="max-h-[360px] overflow-auto rounded-lg border border-[#d3e3ea] bg-white shadow-sm">
+          <table className="w-full min-w-[980px] border-collapse text-[11px]">
+            <thead className="sticky top-0 bg-[#123b50] text-white"><tr><th className="px-3 py-2 text-left">Documento</th><th className="px-3 py-2 text-left">Tipo</th><th className="px-3 py-2 text-left">Data</th><th className="px-3 py-2 text-left">Ação</th><th className="px-3 py-2 text-right">Valor estornado</th><th className="px-3 py-2 text-left">Status</th><th className="px-3 py-2 text-left">Justificativa</th></tr></thead>
             <tbody>
-              {rows.map((row) => <tr key={row.id} className="border-t border-slate-100">
-                <td className="px-3 py-2 font-mono">{row.documento_alvo}</td>
-                <td className="px-3 py-2">{new Date(`${row.data_estorno}T00:00:00`).toLocaleDateString('pt-BR')}</td>
-                <td className="max-w-[560px] whitespace-pre-wrap px-3 py-2">{row.justificativa}</td>
-                <td className="px-3 py-2">{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(row.criado_em))}</td>
+              {loading && <tr><td colSpan={7} className="p-8 text-center">Carregando histórico da empresa…</td></tr>}
+              {!loading && rows.map((row) => <tr key={row.id} className="border-t border-[#d3e3ea] even:bg-[#f4fbfd]">
+                <td className="px-3 py-2 font-mono">{row.documento_alvo}</td><td className="px-3 py-2">{row.tipo_documento}</td><td className="px-3 py-2">{new Date(`${row.data_estorno}T00:00:00`).toLocaleDateString('pt-BR')}</td><td className="px-3 py-2">{row.acao_titulo}</td><td className="px-3 py-2 text-right tabular-nums">{money(Number(row.valor_estornado))}</td><td className="px-3 py-2">{row.status}</td><td className="max-w-[360px] whitespace-pre-wrap px-3 py-2">{row.justificativa}</td>
               </tr>)}
-              {!rows.length && <tr><td colSpan={4} className="p-6 text-center text-slate-600">Nenhuma solicitação de estorno registrada.</td></tr>}
+              {!loading && !rows.length && <tr><td colSpan={7} className="p-8 text-center text-[#5d7482]">Nenhum estorno registrado nesta empresa.</td></tr>}
             </tbody>
           </table>
         </section>
