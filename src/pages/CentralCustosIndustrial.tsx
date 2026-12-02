@@ -221,6 +221,7 @@ export default function CentralCustosIndustrial() {
         setTechnicalCostCrossCheck(0)
         setTechnicalOperations(0)
         setTechnicalError('')
+        setTechnicalLoading(false)
         return
       }
       setTechnicalLoading(true)
@@ -454,8 +455,8 @@ export default function CentralCustosIndustrial() {
         credito_moagem: 0,
         custos_fixos_rateados: calculation.fixedAllocated,
         base_rateio_aplicada: calculation.quantity,
-        preco_praticado_epoca: calculation.practicedUnitPrice,
-        margem_praticada_percentual: practicedMargin,
+        preco_praticado_epoca: calculation.practicedUnitPrice > 0 ? calculation.practicedUnitPrice : null,
+        margem_praticada_percentual: calculation.practicedUnitPrice > 0 ? practicedMargin : null,
         observacoes: summary,
       }
       const result = await supabase.from('erp_custos_produtos').insert(payload).select('id').maybeSingle()
