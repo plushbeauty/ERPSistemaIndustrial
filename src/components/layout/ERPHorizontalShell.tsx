@@ -120,8 +120,8 @@ const menus: MenuItem[] = [
     { label: 'Orçamentos e análise de custos', route: '/pageprincipal/vendas/orcamentos' },
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
-  ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
-    { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
+  ] },  { label: 'Estoque & Almoxarifado', route: '/pageprincipal/estoque/saldos', icon: Package, children: [
+    { label: 'Controle de Estoque / Almoxarifado', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
