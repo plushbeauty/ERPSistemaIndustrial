@@ -80,6 +80,7 @@ const menus: MenuItem[] = [
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
+    { label: 'Tablet PCP (painel flutuante)', route: '/pageprincipal/pcp', icon: Monitor, action: 'pcpTablet' },
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
@@ -98,7 +99,10 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, children: [
+    { label: 'Configurações gerais', route: '/pageprincipal/administracao-configuracoes', icon: Settings },
+    { label: 'Tablet Configurações (painel flutuante)', route: '/pageprincipal/administracao-configuracoes', icon: Monitor, action: 'moduleTablet', tabletKey: 'configuracoes' },
+  ] },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
