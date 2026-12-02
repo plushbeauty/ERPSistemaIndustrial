@@ -104,8 +104,9 @@ import path from 'node:path'
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
  * Revisao 2026-12-02 (Produção / PCP — Moldes e Setup): ordem explicita do proprietario para criar/atualizar
  * Cadastro de Moldes / Ferramentaria e Troca de Molde / Setup, registrar rotas e menus desktop/tablet.
- * O painel ModuleTabletMenuModal recebeu apenas os dois destinos novos; hash atualizado para
- * 381728fcca3bc6243ae8419f18215566058406ac. Telas publicas, login e demais contratos permanecem imutaveis.
+ * Em 2026-12-02 o proprietário autorizou consolidar os painéis por módulo em src/components/TabletModulos,
+ * preservando wrappers, catálogos SGQ/PCP, rotas e identidade visual. O painel Financeiro recebe o mesmo
+ * layout compartilhado do SGQ e ícones laranja exclusivos; alvos touch ficam >=40px em <=1024px.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -124,9 +125,15 @@ const oficiais = [
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
-  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '381728fcca3bc6243ae8419f18215566058406ac', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
-  { path: 'src/components/quality/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
-  { path: 'src/styles/module-tablet-panel.css', sha: 'ea7cd5ef04a872e2848e5675ec919e915e00f5ec', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01: ordem do proprietário — painel muito grande; card saiu da régua de 30px, mediu 117px de altura sem transbordo no harness de cascata)' },
+  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '7326bd0e270569788b5dcce2a92274cbbcca3ff7', label: 'Tablet / wrapper de compatibilidade para renderizador central em TabletModulos' },
+  { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'e5297f993f6103672afff8257380b62fa4f152da', label: 'Tablet / renderizador central de painéis por módulo (SGQ, PCP, Financeiro, Fiscal, Estoque, Manutenção e Configurações)' },
+  { path: 'src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx', sha: 'badf0248a085b1cf1fc64ad2860ca218870b7080', label: 'Tablet / painel de execução PCP centralizado' },
+  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '49f0941f7f4cc16a691a384c57f0c591eff20ef2', label: 'Tablet / catálogo financeiro com ícones laranja' },
+  { path: 'src/components/TabletModulos/index.ts', sha: 'e620a8865effe49c0c2221dbfdfac053839a1fa0', label: 'Tablet / exports canônicos dos painéis por módulo' },
+  { path: 'src/components/quality/qualityTabletModules.ts', sha: '740c0833bb7bcb0fec7bdb1baf438b3717e561a0', label: 'Tablet / wrapper de compatibilidade para catálogo SGQ centralizado' },
+  { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos APQP e templates versionados preservados' },
+  { path: 'src/styles/module-tablet-panel.css', sha: 'b8dcd8866a173f2f2577681be561067cd1560cbe', label: 'Tablet / estilos compartilhados; acento laranja financeiro e alvos touch mínimos de 40px' },
+  { path: 'src/components/PCPTabletMenuModal.tsx', sha: '20ae0f02f0aca056fb41465b4531e8e807168335', label: 'Tablet / wrapper de compatibilidade para painel PCP centralizado' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
   { path: 'src/styles/quality-rpnc-unified.css', sha: 'ff3e66481fd5c91c5b87059f3f804fe6bf24c82d', label: 'Qualidade / estilos das abas do RPNC unificado (isengao da regula de 30px)' },
