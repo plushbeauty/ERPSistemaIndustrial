@@ -182,10 +182,10 @@ const help: Record<string, ContextualHelp> = {
   },
   '/pageprincipal/cadastros/produtos': {
     title: 'Cadastro de Produtos',
-    purpose: 'Manter a identificação e os dados mestres dos produtos usados nos processos comerciais, fiscais, de estoque e produção.',
-    steps: ['Pesquise código, descrição ou referência para evitar duplicidade.', 'Abra o produto existente ou inicie um novo cadastro.', 'Preencha identificação, unidade e classificações aplicáveis.', 'Revise dados fiscais, estoque e dimensões quando disponíveis.', 'Salve e confira a confirmação da gravação.'],
-    fields: ['Código/descrição: identificação do item.', 'Unidade: unidade de compra, estoque ou venda conforme campo.', 'Grupo/categoria: classificação interna.', 'NCM/CEST/CFOP: classificação fiscal, quando aplicável.', 'Peso/dimensões: dados logísticos.', 'Estoque mínimo/máximo: parâmetros de reposição, quando disponíveis.'],
-    buttons: ['Novo: inicia cadastro.', 'Editar: habilita alteração permitida.', 'Salvar: grava o cadastro.', 'Imprimir ficha: gera documento técnico quando disponível.'],
+    purpose: 'Manter o cadastro mestre de produtos usado pelos processos comerciais, fiscais, de estoque e produção, com isolamento pela empresa ativa.',
+    steps: ['Use Visão geral para conferir total cadastrado, itens abaixo do ponto de reposição e produtos sem localização padrão.', 'Em Produtos ativos pesquise o SKU ou a descrição; use Novo produto ou Editar para abrir o formulário transacional.', 'Informe código, nome, unidade e parâmetros de reposição; selecione uma localização ativa da empresa quando aplicável.', 'Em Endereçamento / Saldos confira a localização padrão e o saldo total lido do cadastro de estoque.', 'Use Ficha Técnica para parâmetros industriais; Código de Barras e Regras do Código mantêm as rotinas existentes.'],
+    fields: ['Código (SKU): identificador único por empresa, sem diferença entre maiúsculas/minúsculas.', 'Unidade: unidade base apresentada no cadastro mestre.', 'Categoria: classificação interna do produto.', 'Localização padrão: endereço ativo pertencente à empresa atual.', 'Ponto de reposição e estoque máximo: parâmetros cadastrais; não alteram o saldo atual.', 'Saldo total: leitura de erp_produtos.estoque_atual; é atualizado pelos movimentos de estoque.'],
+    buttons: ['Novo produto: inicia cadastro pela RPC transacional erp_produtos_salvar.', 'Editar: altera os campos cadastrais autorizados pela mesma RPC.', 'Ficha: abre a ficha técnica completa do produto.', 'Atualizar: consulta novamente o catálogo e as localizações.'],
     verified: true,
   },
   '/pageprincipal/cadastros/produtos/ficha-tecnica': {
