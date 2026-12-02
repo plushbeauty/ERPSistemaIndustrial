@@ -1117,7 +1117,7 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "68c81222e8e10a938f96319256e1dba5005b7950",
+      "sha": "b256390309bb72892829245985b0204725021372",
       "autor": "FernandoSchu",
       "revisao": "REV-OP-UUID-RPC-20261202-02 — JSX corrigido; produto_id UUID, criação por erp_criar_ordem_producao_v2 e campos reais do ERP.",
       "aprovadaEm": "2026-12-02",
@@ -1277,7 +1277,7 @@
     },
     {
       "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
-      "sha": "d1b622007a8bd1a8bd2a9886c8d80cf7231294fe",
+      "sha": "2e7fe198a37a21e01f3a2f12a0e5aadcd979b4d0",
       "autor": "FernandoSchu",
       "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
       "aprovadaEm": "2026-12-02",
@@ -1285,7 +1285,7 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "da9227d9a6bc4eb84758f2a0a53cbbb23060e9bb",
+      "sha": "60109b414066e7e3930abae34b92608b99546bad",
       "autor": "FernandoSchu",
       "revisao": "REV-MOLDES-FERRAMENTARIA-20261202-02 — JSX corrigido, campos alinhados a erp_moldes e controles touch.",
       "aprovadaEm": "2026-12-02",
@@ -1293,7 +1293,7 @@
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
-      "sha": "679747fa8e7bdb79932490c8f965277aee5905ee",
+      "sha": "7735de74d833a2968ffc7ed8abf75e249f59a994",
       "autor": "FernandoSchu",
       "revisao": "REV-TERMINAL-MAQUINA-20261202-02 — JSX corrigido e eventos BOAS/REFUGO/PARADA limitados à RPC transacional existente.",
       "aprovadaEm": "2026-12-02",
@@ -1301,7 +1301,7 @@
     },
     {
       "path": "src/pages/producao/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "f2acf2af1b316b74fdfa945ea03dd93ca991b76b",
+      "sha": "2175f1fdb81b6042687d333979a1e012b8c50b25",
       "autor": "FernandoSchu",
       "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — JSX corrigido, execução SMED, checklist e RPC de liberação preservados.",
       "aprovadaEm": "2026-12-02",
