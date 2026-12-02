@@ -53,7 +53,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
   const [formError, setFormError] = useState('')
   const [message, setMessage] = useState('')
 
-  const locationById = useMemo(() => new Map(locations.map((location) => [location.id, location])), [locations])
+  const locationById = useMemo(() => new Map(locations.map((location) => [location.id, location] as const)), [locations])
   const categorias = useMemo(
     () => [...new Set(products.map((product) => product.categoria).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [products],
