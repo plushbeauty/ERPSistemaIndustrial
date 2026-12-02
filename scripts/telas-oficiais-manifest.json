@@ -821,11 +821,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "56ebd0c7df8050f0fc071e474cf29a640b12b72c",
+      "sha": "8de20a1f7c27388359025eb54cffe358e1a52b83",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CONTAS-PAGAR-PAGINACAO-20261202-01 — paginação completa, parcelas parciais incluídas e filtros por empresa.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
+      "revisao": "REV-FIN-CONTAS-PAGAR-AUDITORIA-20261202-01 — KPIs vinculados à empresa escolhida nos títulos, estados de carga/erro, vencidos por data local e contagem de parcelas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO ADITIVA AUTORIZADA; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -869,9 +869,9 @@
     },
     {
       "path": "src/pages/FinanceiroTitulos.tsx",
-      "sha": "eda08c05263627e4c27c1ca1cd53460aaa49be47",
+      "sha": "a4622e2fe40360ec0d9d05837c5cd6783b1f7bcf",
       "autor": "FernandoSch",
-      "revisao": "REV-AUDITORIA-FINANCEIRO-TITULOS-20261202-01 — data local, proteção contra corrida entre empresas e validação de baixa; contratos financeiros preservados.",
+      "revisao": "REV-AUDITORIA-FINANCEIRO-TITULOS-20261202-02 — data local, troca de empresa, validação de baixa e callback de tenant para KPIs do wrapper.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "CORREÇÕES TÉCNICAS AUTORIZADAS; CI E TESTE AUTENTICADO PENDENTES."
     },

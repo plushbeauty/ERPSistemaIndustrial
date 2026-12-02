@@ -92,7 +92,7 @@ function makeInstallments(total: number, count: number, firstDue: string) {
   }))
 }
 
-export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
+export default function FinanceiroTitulos({ kind, onCompanyChange }: { kind: Kind; onCompanyChange?: (companyId: string) => void }) {
   const payable = kind === 'PAGAR'
   const [profile, setProfile] = useState<Profile | null>(null)
   const [companies, setCompanies] = useState<Company[]>([])
@@ -125,6 +125,8 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
   const loadedCompanyRef = useRef<string | null>(null)
 
   const companyId = profile?.is_master ? selectedCompany : profile?.empresa_id ?? ''
+
+  useEffect(() => { onCompanyChange?.(companyId) }, [companyId, onCompanyChange])
 
   const load = useCallback(async () => {
     const requestId = ++loadRequestRef.current

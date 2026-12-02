@@ -78,3 +78,14 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Banco consultado em modo somente leitura: tabela e colunas confirmadas; RPC `erp_liberar_item_fiscal(p_pedido_item_id uuid, p_quantidade numeric, p_tipo text, p_observacao text)` confirmada como `SECURITY DEFINER`.
 - Pendência de segurança identificada: Master ainda não tem contexto explícito de empresa nesta tela; `erp_current_empresa_id()` retorna NULL para Master e a RPC rejeita esse valor, apesar do ramo de permissão Master. Nenhuma alteração de RPC foi feita nesta revisão.
 
+## Resumo de Contas a Pagar — integração de tenant (2026-12-02)
+
+- Arquivos: `src/pages/FinanceiroTitulos.tsx` e `src/pages/FinancasContasPagar.tsx`.
+- O wrapper agora recebe a empresa ativa efetivamente escolhida na tela de títulos, incluindo o fluxo Master, sem chamar `erp_current_empresa_id()` de forma isolada.
+- KPIs exibem estado de carregamento, erro e aguardam a seleção de empresa; dados antigos são limpos ao trocar tenant.
+- Vencidos agora comparam datas ISO locais; o vencimento de hoje não é contado como atraso. Limites anuais de pagamentos usam timestamps de início/fim do ano no fuso local.
+- Consultas dos KPIs filtram empresa tanto na parcela/baixa quanto na relação do título.
+- Nenhuma alteração de tabela, RPC, FK, policy ou migration.
+
+
+- KPI renomeado para “Parcelas abertas”, coerente com a contagem da tabela `erp_financeiro_parcelas`.

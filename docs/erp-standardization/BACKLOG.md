@@ -324,3 +324,11 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] FIN-FISC-009 — Alinhar feedback da tela ao JSONB real da RPC `erp_liberar_item_fiscal` (`quantidade_liberada` e `saldo_restante`) e ao cálculo cumulativo do saldo já liberado.
 - [x] FIN-FISC-010 — Preservar o shell global, removendo sidebar/cabeçalho duplicados quando a Central Fiscal estiver hospedada nele.
 - [ ] FIN-FISC-011 — Implementar contexto explícito de empresa Master na Central Fiscal. A tela ainda depende de `erp_current_empresa_id()` (retorna NULL para Master) e a RPC atual rejeita empresa NULL antes de chegar ao ramo `erp_is_master()`; qualquer correção deve manter a assinatura e validar o tenant do item no servidor.
+
+## Integração do resumo Contas a Pagar — 2026-12-02
+
+- [x] FIN-FISC-012 — Ligar os KPIs do wrapper `FinancasContasPagar` à empresa escolhida no `FinanceiroTitulos`, inclusive no fluxo Master; não depender de `erp_current_empresa_id()` nulo para Master.
+- [x] FIN-FISC-013 — Corrigir classificação de vencidos para comparar datas ISO locais; vencimento no próprio dia não é atraso.
+- [x] FIN-FISC-014 — Adicionar loading/erro real aos KPIs, limpar dados na troca de empresa e filtrar também o tenant da relação de títulos.
+
+- [x] FIN-FISC-015 — Identificar o KPI como parcelas abertas (e não títulos), pois a fonte é `erp_financeiro_parcelas`.
