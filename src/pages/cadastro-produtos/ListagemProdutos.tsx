@@ -41,7 +41,7 @@ const quantity = (value: number | null | undefined) =>
   new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 4 }).format(Number(value || 0))
 
 export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: string) => void }) {
-  const { companyId, products, locations, loading, error, refresh } = useProdutosWorkspaceData()
+  const { companyId, products, locations, units, loading, error, refresh } = useProdutosWorkspaceData()
   const [q, setQ] = useState('')
   const [categoria, setCategoria] = useState('')
   const [unidade, setUnidade] = useState('')
@@ -245,7 +245,10 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 <input required maxLength={50} className={input} value={draft.codigo} onChange={(event) => setDraft((current) => ({ ...current, codigo: event.target.value }))} />
               </label>
               <label className={label}>Unidade de medida *
-                <input required maxLength={10} className={input + ' uppercase'} value={draft.unidade} onChange={(event) => setDraft((current) => ({ ...current, unidade: event.target.value.toUpperCase() }))} placeholder="UN"/>
+                <select required disabled={!units.length && !draft.id} className={input + ' disabled:bg-slate-100'} value={draft.unidade} onChange={(event) => setDraft((current) => ({ ...current, unidade: event.target.value.toUpperCase() }))}>
+                  {units.map((unit) => <option key={unit.id} value={unit.codigo}>{unit.codigo} · {unit.descricao}</option>)}
+                  {draft.unidade && !units.some((unit) => unit.codigo === draft.unidade) && <option value={draft.unidade}>{draft.unidade} · unidade legada (preservada)</option>}
+                </select>
               </label>
               <label className={label + ' md:col-span-2'}>Nome / descrição do produto *
                 <input required maxLength={180} className={input} value={draft.nome} onChange={(event) => setDraft((current) => ({ ...current, nome: event.target.value }))}/>
@@ -268,6 +271,8 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 <input type="number" min="0" step="0.000001" className={input} value={draft.estoque_maximo} onChange={(event) => setDraft((current) => ({ ...current, estoque_maximo: event.target.value }))}/>
               </label>
             </div>
+            {!units.length && !draft.id && <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">Não há unidades ativas cadastradas para esta empresa. Cadastre uma unidade em Cadastros de Unidades de Medida antes de criar produtos.</p>}
+            {draft.id && draft.unidade && !units.some((unit) => unit.codigo === draft.unidade) && <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">A unidade atual não está ativa no catálogo da empresa. Ela será preservada se não for alterada; novas unidades precisam estar cadastradas e ativas.</p>}
             <label className="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-bold text-slate-700"><input type="checkbox" checked={draft.ativo} onChange={(event) => setDraft((current) => ({ ...current, ativo: event.target.checked }))} className="accent-[#2D8DB8]"/> Produto ativo na empresa</label>
             <p className="rounded-md border border-sky-100 bg-sky-50 p-2 text-[10px] text-sky-900">O saldo atual e os custos são controlados pelos movimentos de estoque e rotinas de custeio. Este formulário não altera estoque_atual, custo médio ou custo de fabricação.</p>
             <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
