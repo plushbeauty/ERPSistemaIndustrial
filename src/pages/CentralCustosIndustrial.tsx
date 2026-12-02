@@ -178,6 +178,7 @@ export default function CentralCustosIndustrial() {
 
   const selected = products.find(product => product.id === calc.produto)
   const bomMaterialUnit = useMemo(() => bomItems.reduce((sum, item) => sum + Number(item.qtd) * Number(item.custo_unitario), 0), [bomItems])
+  const bomItemsMissingCost = useMemo(() => bomItems.filter(item => !Number.isFinite(Number(item.custo_unitario)) || Number(item.custo_unitario) <= 0 || Number(item.qtd) <= 0), [bomItems])
   const materialSource = bomItems.length > 0 ? 'BOM real — erp_pcp_bom_itens' : 'Custo cadastrado do produto — sem itens BOM'
   const activeFixed = useMemo(() => fixed.filter(item => dateInForce(item, todayLocal())), [fixed])
   const incompatibleRateio = useMemo(
@@ -203,7 +204,7 @@ export default function CentralCustosIndustrial() {
     const losses = numberValue(calc.perda)
     const values = [quantity, markup, materialUnit, labor, machinesManual, energy, indirect, outsourcing, packaging, losses]
     const inputsValid = values.every(Number.isFinite) && quantity > 0 && markup >= 0 &&
-      materialUnit > 0 && labor >= 0 && machinesManual >= 0 && energy >= 0 &&
+      materialUnit > 0 && bomItemsMissingCost.length === 0 && labor >= 0 && machinesManual >= 0 && energy >= 0 &&
       indirect >= 0 && outsourcing >= 0 && packaging >= 0 && losses >= 0
     const fixedAllocated = invalidRateio.length === 0
       ? activeFixed.reduce((sum, item) => {
@@ -213,7 +214,7 @@ export default function CentralCustosIndustrial() {
       : 0
     const manufacturing = materials + labor + machines + energy + indirect + outsourcing + packaging + losses
     const total = manufacturing + fixedAllocated
-    const unitCost = inputsValid && invalidRateio.length === 0 && incompatibleRateio.length === 0 ? total / quantity : null
+    const unitCost = inputsValid && invalidRateio.length === 0 && incompatibleRateio.length === 0 && bomItemsMissingCost.length === 0 ? total / quantity : null
     const suggestedUnitPrice = unitCost == null ? null : unitCost * (1 + markup / 100)
     const suggestedBatchRevenue = suggestedUnitPrice == null ? null : suggestedUnitPrice * quantity
     const suggestedMarginValue = suggestedBatchRevenue == null ? null : suggestedBatchRevenue - total
@@ -229,7 +230,7 @@ export default function CentralCustosIndustrial() {
       suggestedMarginPercent, practicedUnitPrice, practicedMarginPercent,
       inputsValid,
     }
-  }, [calc, selected, technicalCost, activeFixed, invalidRateio, incompatibleRateio, bomItems, bomMaterialUnit])
+  }, [calc, selected, technicalCost, activeFixed, invalidRateio, incompatibleRateio, bomItems, bomMaterialUnit, bomItemsMissingCost])
 
   useEffect(() => {
     let current = true
@@ -276,6 +277,7 @@ export default function CentralCustosIndustrial() {
         return
       }
       setBomLoading(true)
+      setBomItems([])
       setBomError('')
       const result = await supabase.from('erp_pcp_bom_itens')
         .select('id,sku_insumo,qtd,unidade,custo_unitario')
@@ -446,6 +448,18 @@ export default function CentralCustosIndustrial() {
   async function saveCost() {
     if (!empresa || !selected) {
       showError('Selecione um produto para calcular.')
+      return
+    }
+    if (bomLoading) {
+      showError('Aguarde a consulta dos componentes da BOM antes de gravar.')
+      return
+    }
+    if (bomItemsMissingCost.length > 0) {
+      showError('Gravação bloqueada: existem componentes da BOM sem custo unitário válido. Corrija os custos dos insumos na Engenharia/BOM.')
+      return
+    }
+    if (bomItems.length === 0 && Number(selected.custo_ultimo || selected.custo_medio || 0) <= 0) {
+      showError('Produto sem BOM e sem custo_ultimo/custo_medio válido. Cadastre o custo real dos materiais antes de gravar.')
       return
     }
     if (!calculation.inputsValid) {
@@ -729,6 +743,12 @@ export default function CentralCustosIndustrial() {
             </article>
           )}
 
+          {selected && bomItemsMissingCost.length > 0 && (
+            <div className="flex gap-2 rounded border border-[#D65B61] bg-[#FFF1F1] p-3 text-xs text-[#9F3038]">
+              <AlertTriangle size={16} className="shrink-0" />
+              <div><strong>BOM com custo incompleto.</strong> {bomItemsMissingCost.length} componente(s) sem custo unitário válido; a gravação da apuração está bloqueada.</div>
+            </div>
+          )}
           {selected && (
             <article className={cardClass}>
               <div className="mb-2 flex items-center justify-between gap-2"><h3 className="text-xs font-bold">Engenharia — custo técnico das operações</h3><span className="text-[10px] text-[#587482]">{technicalLoading ? 'Consultando RPCs…' : technicalOperations + ' operação(ões)'}</span></div>
@@ -777,7 +797,7 @@ export default function CentralCustosIndustrial() {
                 <div className="rounded bg-[#F4FBFD] p-2"><span className={labelClass}>Margem real praticada sobre venda</span><strong className="text-sm">{calculation.practicedMarginPercent == null ? 'Sem preço praticado' : calculation.practicedMarginPercent.toFixed(2) + '%'}</strong></div>
               </div>
               <p className="mt-2 text-[10px] text-[#587482]">Preço sugerido unitário = custo unitário × (1 + markup%). Receita estimada do lote = preço sugerido unitário × quantidade.</p>
-              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || bomLoading || Boolean(technicalError) || Boolean(bomError) || invalidRateio.length > 0 || incompatibleRateio.length > 0 || !calculation.inputsValid}>
+              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || bomLoading || Boolean(technicalError) || Boolean(bomError) || invalidRateio.length > 0 || incompatibleRateio.length > 0 || bomItemsMissingCost.length > 0 || !calculation.inputsValid}>
                 <Calculator size={14} /> {saving ? 'Gravando…' : 'Gravar apuração planejada'}
               </button>
             </article>
