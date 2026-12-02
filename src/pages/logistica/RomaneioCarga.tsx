@@ -52,7 +52,7 @@ export default function RomaneioCarga() {
       const [vs,ms,ns,rs] = await Promise.all([
         fetchAllPages<Veiculo>((from,to) => supabase.from('erp_veiculos').select('id,placa,descricao,capacidade_kg',{count:'exact'}).eq('empresa_id',empresaId).eq('ativo',true).order('placa').range(from,to)),
         fetchAllPages<Motorista>((from,to) => supabase.from('erp_motoristas').select('id,nome,documento,cnh',{count:'exact'}).eq('empresa_id',empresaId).eq('ativo',true).order('nome').range(from,to)),
-        fetchAllPages<Nota>((from,to) => supabase.from('erp_documentos_fiscais').select('id,numero,destinatario_nome,destinatario_cidade,destinatario_uf,peso_liquido,peso_bruto,status',{count:'exact'}).eq('empresa_id',empresaId).in('tipo',['NFe','NFE','nfe']).eq('modelo','55').in('status',['Autorizada','autorizada','Autorizado','autorizado','authorized']).or('cfop.like.5%,cfop.like.6%,cfop.like.7%').not('chave_acesso','is',null).not('destinatario_documento','is',null).not('destinatario_cidade','is',null).not('destinatario_uf','is',null).gt('volumes',0).gt('peso_bruto',0).order('numero',{ascending:false}).range(from,to)),
+        fetchAllPages<Nota>((from,to) => supabase.from('erp_expedicao_romaneio_fila').select('id:documento_fiscal_id,numero,destinatario_nome,destinatario_cidade,destinatario_uf,peso_liquido,peso_bruto,status',{count:'exact'}).eq('empresa_id',empresaId).eq('status','PENDENTE').order('numero',{ascending:false}).range(from,to)),
         fetchAllPages<Romaneio>((from,to) => supabase.from('erp_expedicoes').select('id,numero,status,peso_total_kg,data_expedicao',{count:'exact'}).eq('empresa_id',empresaId).order('numero',{ascending:false}).range(from,to)),
       ])
       setVeiculos(vs); setMotoristas(ms); setNotas(ns); setRomaneios(rs)
@@ -118,7 +118,7 @@ export default function RomaneioCarga() {
 
   return <main className="min-h-full bg-slate-50 p-4 text-slate-800 md:p-6">
     <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-      <div className="flex items-center gap-3"><Truck size={22} className="text-sky-700"/><div><h1 className="text-lg font-bold text-[#123B50]">Gestão de Romaneios e Carregamento</h1><p className="mt-1 text-xs text-slate-500">Agrupamento de NF-e autorizadas, cubagem real e controle de saída de carga.</p></div></div>
+      <div className="flex items-center gap-3"><Truck size={22} className="text-sky-700"/><div><h1 className="text-lg font-bold text-[#123B50]">Gestão de Romaneios e Carregamento</h1><p className="mt-1 text-xs text-slate-500">Fila automática de NF-e autorizadas, cubagem real e controle de saída de carga.</p></div></div>
       <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex h-9 items-center gap-2 border border-slate-300 bg-white px-3 text-xs font-semibold hover:bg-slate-100 disabled:opacity-50"><RefreshCw size={14}/> Atualizar dados</button>
     </header>
     {(error || message) && <div role={error?'alert':'status'} className={`mb-4 border px-3 py-2 text-xs ${error?'border-rose-300 bg-rose-50 text-rose-800':'border-emerald-300 bg-emerald-50 text-emerald-800'}`}>{error || message}</div>}
