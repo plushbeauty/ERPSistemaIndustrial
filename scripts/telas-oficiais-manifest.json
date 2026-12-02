@@ -821,11 +821,11 @@
     },
     {
       "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "56ebd0c7df8050f0fc071e474cf29a640b12b72c",
+      "sha": "0324abd19938b5770e32e33ce7a8ebd7f8ab0199",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CONTAS-PAGAR-PAGINACAO-20261202-01 — paginação completa, parcelas parciais incluídas e filtros por empresa.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; HOMOLOGAÇÃO TÉCNICA PENDENTE."
+      "revisao": "REV-FIN-CONTAS-PAGAR-AUDITORIA-20261202-02 — KPIs usam todas as parcelas abertas; A pagar anual filtra ano, vencidos inclui anos anteriores e datas locais.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO ADITIVA AUTORIZADA; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",
@@ -869,27 +869,27 @@
     },
     {
       "path": "src/pages/FinanceiroTitulos.tsx",
-      "sha": "f709a9114f6ecf7439d7b78cac35c7983137221b",
+      "sha": "a4622e2fe40360ec0d9d05837c5cd6783b1f7bcf",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-AUDITORIA-FINANCEIRO-TITULOS-20261202-02 — data local, troca de empresa, validação de baixa e callback de tenant para KPIs do wrapper.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÕES TÉCNICAS AUTORIZADAS; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/Fiscal.tsx",
-      "sha": "dddcd68aa4e38d6b2d0a41f3c35614a86266fd53",
+      "sha": "ed9c25198b4f799d6a5e5727320d3e5fd3cfb9f1",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-CENTRAL-20261202-02 — trilha real erp_liberacoes_fiscais, retorno JSONB da RPC e shell sem duplicação.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO DE CONTRATO DE LEITURA CONFIRMADA NO BANCO; MASTER E TESTES AUTENTICADOS PENDENTES."
     },
     {
       "path": "src/pages/FiscalCarteiraNFe.tsx",
-      "sha": "f3c5ab610bcb004824d16c1cb103c0028415b4eb",
+      "sha": "2b53b308e0e17c8f73c172be8677ca64ad5788d0",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-AUDITORIA-CARTEIRA-NFE-20261202-01 — escopo Master explícito, seleção filtrada, metadados recentes e abertura segura de XML/DANFE.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÕES TÉCNICAS AUTORIZADAS; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/FiscalCompras.tsx",

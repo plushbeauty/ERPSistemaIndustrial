@@ -4,7 +4,7 @@
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FiscalSidebar from '../components/fiscal/FiscalSidebar'
 import { supabase } from '../lib/supabaseClient'
@@ -35,6 +35,9 @@ type InvoiceRecord = {
   authorized_at: string | null
 }
 
+type Company = { id: string; nome: string }
+type Profile = { empresa_id: string | null; is_master: boolean }
+
 type Note = FiscalDocument & {
   protocolo: string | null
   retorno: string | null
@@ -49,25 +52,62 @@ const PAGE_SIZE = 25
 
 export default function FiscalCarteiraNFe() {
   const [notes, setNotes] = useState<Note[]>([])
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [companies, setCompanies] = useState<Company[]>([])
+  const [selectedCompany, setSelectedCompany] = useState('')
   const [selectedId, setSelectedId] = useState('')
   const [filter, setFilter] = useState('')
   const [page, setPage] = useState(0)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const loadRequestRef = useRef(0)
 
   const load = useCallback(async () => {
+    const requestId = ++loadRequestRef.current
     setLoading(true)
     setError('')
     try {
       const auth = await supabase.auth.getUser()
       if (auth.error || !auth.data.user) throw new Error('Sessão não localizada.')
-      const profile = await supabase.from('erp_usuarios').select('empresa_id,ativo,deleted_at').eq('auth_user_id', auth.data.user.id).maybeSingle()
-      if (profile.error) throw profile.error
-      const profileData = profile.data
-      if (!profileData?.ativo || profileData.deleted_at || !profileData.empresa_id) throw new Error('Empresa ativa não localizada para a sessão.')
-      const companyId = profileData.empresa_id
+      const profileResult = await supabase.from('erp_usuarios')
+        .select('empresa_id,is_master,nivel_admin,perfil,ativo,deleted_at')
+        .eq('auth_user_id', auth.data.user.id).eq('ativo', true).is('deleted_at', null).maybeSingle()
+      if (profileResult.error) throw profileResult.error
+      const profileData = profileResult.data
+      if (!profileData) throw new Error('Usuário ERP ativo não localizado.')
+      const isMaster = profileData.is_master === true
+        && Number(profileData.nivel_admin ?? 0) >= 100
+        && String(profileData.perfil ?? '').toUpperCase() === 'MASTER'
+        && profileData.empresa_id === null
+      setProfile({ empresa_id: profileData.empresa_id, is_master: isMaster })
 
+      let companyId = profileData.empresa_id ? String(profileData.empresa_id) : ''
+      if (isMaster) {
+        const companyRows = await fetchAllPages<{ id: string; razao_social: string | null; nome_fantasia: string | null }>((from, to) =>
+          supabase.from('erp_empresas').select('id,razao_social,nome_fantasia', { count: 'exact' })
+            .eq('ativo', true).order('nome_fantasia').range(from, to),
+        )
+        if (requestId !== loadRequestRef.current) return
+        const available = companyRows.map((company) => ({
+          id: String(company.id),
+          nome: String(company.nome_fantasia || company.razao_social || company.id),
+        }))
+        setCompanies(available)
+        if (!selectedCompany || !available.some((company) => company.id === selectedCompany)) {
+          setNotes([])
+          setSelectedId('')
+          setPage(0)
+          return
+        }
+        companyId = selectedCompany
+      } else if (!companyId) {
+        throw new Error('Empresa ativa não localizada para a sessão.')
+      }
+
+      if (requestId !== loadRequestRef.current) return
+      setNotes([])
+      setSelectedId('')
       const [documents, invoices] = await Promise.all([
         fetchAllPages<FiscalDocument>((from, to) => supabase.from('erp_documentos_fiscais')
           .select('id,numero,serie,status,destinatario_nome,data_emissao,valor_total,chave_acesso,mensagem_retorno,xml_storage_path,pdf_storage_path', { count: 'exact' })
@@ -76,12 +116,17 @@ export default function FiscalCarteiraNFe() {
           .select('documento_id,status,chave_acesso,protocolo_autorizacao,mensagem_sefaz,xml_autorizado_path,danfe_pdf_path,authorized_at', { count: 'exact' })
           .eq('empresa_id', companyId).order('created_at', { ascending: false }).range(from, to)),
       ])
+      if (requestId !== loadRequestRef.current) return
       if (!documents.length) {
         setNotes([])
         setSelectedId('')
+        setPage(0)
         return
       }
-      const byDocument = new Map(invoices.map((invoice) => [invoice.documento_id, invoice]))
+      const byDocument = new Map<string, InvoiceRecord>()
+      for (const invoice of invoices) {
+        if (invoice.documento_id && !byDocument.has(invoice.documento_id)) byDocument.set(invoice.documento_id, invoice)
+      }
       const mapped = documents.map((document): Note => {
         const invoice = byDocument.get(document.id)
         return {
@@ -99,13 +144,14 @@ export default function FiscalCarteiraNFe() {
       setSelectedId((current) => mapped.some((note) => note.id === current) ? current : mapped[0]?.id ?? '')
       setPage(0)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Falha ao consultar a carteira fiscal.')
+      if (requestId === loadRequestRef.current) setError(cause instanceof Error ? cause.message : 'Falha ao consultar a carteira fiscal.')
     } finally {
-      setLoading(false)
+      if (requestId === loadRequestRef.current) setLoading(false)
     }
-  }, [])
+  }, [selectedCompany])
 
   useEffect(() => { void load() }, [load])
+  useEffect(() => () => { loadRequestRef.current += 1 }, [])
 
   const visibleNotes = useMemo(() => {
     const needle = filter.trim().toLocaleLowerCase('pt-BR')
@@ -117,7 +163,10 @@ export default function FiscalCarteiraNFe() {
       note.status,
     ].some((value) => String(value ?? '').toLocaleLowerCase('pt-BR').includes(needle)))
   }, [filter, notes])
-  const selected = notes.find((note) => note.id === selectedId) ?? null
+  const selected = visibleNotes.find((note) => note.id === selectedId) ?? null
+  useEffect(() => {
+    if (!visibleNotes.some((note) => note.id === selectedId)) setSelectedId(visibleNotes[0]?.id ?? '')
+  }, [selectedId, visibleNotes])
   const pageCount = Math.max(1, Math.ceil(visibleNotes.length / PAGE_SIZE))
   const visiblePageNotes = visibleNotes.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
   useEffect(() => { setPage((current) => Math.min(current, pageCount - 1)) }, [pageCount])
@@ -130,9 +179,17 @@ export default function FiscalCarteiraNFe() {
     setBusy(true)
     setError('')
     try {
-      const result = await supabase.storage.from('documentos-erp').createSignedUrl(path, 60)
-      if (result.error) throw result.error
-      window.open(result.data.signedUrl, '_blank', 'noopener,noreferrer')
+      const popup = window.open('about:blank', '_blank')
+      if (!popup) throw new Error('O navegador bloqueou a nova aba. Permita pop-ups para abrir o documento fiscal.')
+      popup.opener = null
+      try {
+        const result = await supabase.storage.from('documentos-erp').createSignedUrl(path, 60)
+        if (result.error) throw result.error
+        popup.location.href = result.data.signedUrl
+      } catch (cause) {
+        popup.close()
+        throw cause
+      }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : `Falha ao abrir ${kind}.`)
     } finally {
@@ -150,9 +207,15 @@ export default function FiscalCarteiraNFe() {
       <FiscalSidebar />
       <section className="min-w-0 flex-1 space-y-4 p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
+          {profile?.is_master && <label className="grid min-w-56 gap-1 text-xs font-semibold text-slate-700">Empresa
+            <select value={selectedCompany} onChange={(event) => setSelectedCompany(event.target.value)} className="h-9 rounded-sm border border-slate-300 bg-white px-2 text-sm">
+              <option value="">Selecionar empresa</option>
+              {companies.map((company) => <option key={company.id} value={company.id}>{company.nome}</option>)}
+            </select>
+          </label>}
           <label className="grid min-w-64 flex-1 gap-1 text-xs font-semibold text-slate-700">
             Buscar por número, destinatário, chave ou status
-            <input value={filter} onChange={(event) => { setFilter(event.target.value); setPage(0) }} className="h-9 rounded-sm border border-slate-300 bg-white px-2 text-sm" />
+            <input aria-label="Buscar NF-e por número, destinatário, chave ou status" value={filter} onChange={(event) => { setFilter(event.target.value); setPage(0) }} className="h-9 rounded-sm border border-slate-300 bg-white px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8DB8]" />
           </label>
           <div className="flex gap-2">
             <button type="button" onClick={() => void load()} disabled={loading} className="h-9 rounded-sm border border-slate-300 bg-white px-3 text-sm font-medium disabled:opacity-50">Atualizar</button>
@@ -170,17 +233,17 @@ export default function FiscalCarteiraNFe() {
                 <tbody>
                   {loading && <tr><td colSpan={5} className="px-3 py-8 text-center text-slate-600">Consultando documentos fiscais…</td></tr>}
                   {!loading && visiblePageNotes.map((note) => <tr key={note.id} className={`border-t border-slate-100 hover:bg-blue-50 ${selectedId === note.id ? 'bg-blue-50' : ''}`}>
-                    <td className="px-3 py-2 font-mono"><button type="button" aria-pressed={selectedId === note.id} onClick={() => setSelectedId(note.id)} className="underline decoration-dotted underline-offset-2">{note.numero ?? '—'} / {note.serie ?? '—'}</button></td>
+                    <td className="px-3 py-2 font-mono"><button type="button" aria-pressed={selectedId === note.id} onClick={() => setSelectedId(note.id)} className="underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8DB8]">{note.numero ?? '—'} / {note.serie ?? '—'}</button></td>
                     <td className="px-3 py-2">{note.destinatario_nome || '—'}</td>
                     <td className="px-3 py-2">{dateTime(note.data_emissao)}</td>
                     <td className="px-3 py-2 tabular-nums">{currency(note.valor_total)}</td>
                     <td className="px-3 py-2">{note.status || '—'}</td>
                   </tr>)}
-                  {!loading && !visibleNotes.length && <tr><td colSpan={5} className="px-3 py-8 text-center text-slate-600">{notes.length ? 'Nenhuma NF-e corresponde à busca.' : 'Nenhum documento NF-e cadastrado para esta empresa.'}</td></tr>}
+                  {!loading && !visibleNotes.length && <tr><td colSpan={5} className="px-3 py-8 text-center text-slate-600">{error ? 'Não foi possível confirmar a carteira. Corrija o erro e atualize os dados.' : notes.length ? 'Nenhuma NF-e corresponde à busca.' : profile?.is_master && !selectedCompany ? 'Selecione uma empresa para consultar os documentos fiscais.' : 'Nenhum documento NF-e cadastrado para esta empresa.'}</td></tr>}
                 </tbody>
               </table>
             </div>
-            <nav aria-label="Paginação da carteira fiscal" className="flex items-center justify-between gap-3 border-t border-slate-200 p-3 text-sm"><span>{visibleNotes.length} NF-e(s) · página {page + 1} de {pageCount}</span><div className="flex gap-2"><button type="button" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))} className="min-h-10 rounded border border-slate-300 px-3 font-semibold disabled:opacity-50">Anterior</button><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))} className="min-h-10 rounded border border-slate-300 px-3 font-semibold disabled:opacity-50">Próxima</button></div></nav>
+            <nav aria-label="Paginação da carteira fiscal" className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-3 text-sm"><span aria-live="polite">{visibleNotes.length} NF-e(s) · página {page + 1} de {pageCount}</span><div className="flex gap-2"><button type="button" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))} className="min-h-10 rounded border border-slate-300 px-3 font-semibold disabled:opacity-50">Anterior</button><button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))} className="min-h-10 rounded border border-slate-300 px-3 font-semibold disabled:opacity-50">Próxima</button></div></nav>
           </section>
           <aside className="border border-slate-200 bg-white p-4">
             <div className="flex items-start justify-between gap-2">
@@ -193,8 +256,8 @@ export default function FiscalCarteiraNFe() {
               <div><dt className="text-xs text-slate-500">Autorização em</dt><dd>{dateTime(selected.authorizedAt)}</dd></div>
               <div><dt className="text-xs text-slate-500">Retorno fiscal</dt><dd className="whitespace-pre-wrap">{selected.retorno || 'Sem mensagem registrada.'}</dd></div>
               <div className="flex flex-wrap gap-2 pt-2">
-                <button type="button" disabled={busy || !selected.xmlPath} onClick={() => void openStoredFile(selected.xmlPath, 'XML')} className="h-9 rounded-sm border border-slate-300 px-3 text-sm font-medium disabled:opacity-50">Abrir XML</button>
-                <button type="button" disabled={busy || !selected.danfePath} onClick={() => void openStoredFile(selected.danfePath, 'DANFE')} className="h-9 rounded-sm bg-blue-800 px-3 text-sm font-semibold text-white disabled:opacity-50">Visualizar DANFE</button>
+                <button type="button" disabled={busy || !selected.xmlPath} onClick={() => void openStoredFile(selected.xmlPath, 'XML')} className="h-9 rounded-sm border border-slate-300 px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8DB8] disabled:opacity-50">Abrir XML</button>
+                <button type="button" disabled={busy || !selected.danfePath} onClick={() => void openStoredFile(selected.danfePath, 'DANFE')} className="h-9 rounded-sm bg-[#2D8DB8] px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#123B50] disabled:opacity-50">Visualizar DANFE</button>
               </div>
             </dl> : <p className="mt-4 text-sm text-slate-600">Selecione um documento para consultar os dados persistidos.</p>}
           </aside>

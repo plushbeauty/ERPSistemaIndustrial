@@ -303,3 +303,34 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] FIN-QA-001 — Executar type-check, lint, build, verificação do manifesto/lock oficial, auditoria de rotas e teste autenticado/RLS para os três módulos.
 - A tela de Retificação Financeira usa o bucket existente `documentos-erp`, com caminho iniciado por empresa_id; não foi criado bucket nem política de armazenamento.
 - Nenhuma alteração em contratos de títulos, parcelas, baixas, retificações ou RPCs; nenhuma migration destrutiva.
+
+## Auditoria ponta a ponta — FinanceiroTitulos e FiscalCarteiraNFe (2026-12-02)
+
+- [x] FIN-FISC-001 — Corrigir data corrente financeira para calendário local; evitar regressão de dia causada por `toISOString()` em fuso negativo.
+- [x] FIN-FISC-002 — Invalidar respostas assíncronas antigas e limpar estado de títulos ao trocar empresa; não deixar dados de um tenant anterior visíveis durante carregamento/erro.
+- [x] FIN-FISC-003 — Exigir valor positivo, dentro do saldo atual, empresa compatível, forma de pagamento e data válida antes de enviar a baixa; a RPC existente continua sendo a autoridade final.
+- [x] FIN-FISC-004 — Exigir seleção explícita de empresa para perfil Master na Carteira NF-e; consulta continua filtrada por empresa e RLS permanece habilitada.
+- [x] FIN-FISC-005 — Seleção da NF-e limitada aos resultados filtrados; metadados da nota priorizam o registro mais recente da mesma empresa.
+- [x] FIN-FISC-006 — Abrir aba de XML/DANFE antes da operação assíncrona para evitar bloqueio de pop-up; neutralizar `opener` e fechar aba em falha.
+- [x] FIN-FISC-007 — Melhorar nomes acessíveis, foco visível, anúncio de paginação e mensagens de erro/vazio sem alterar rotas ou RPCs.
+- [ ] FIN-FISC-QA-001 — Executar type-check, ESLint, build, verificações de rotas, manifesto e interações no HEAD desta revisão.
+- [ ] FIN-FISC-QA-002 — Testar com sessões autenticadas (Financeiro normal/Master, Fiscal normal/Master), permissões de leitura/lançamento, RLS, storage e documentos reais.
+- Nenhuma tabela, coluna, RPC, FK, política RLS, bucket ou migration foi criada/alterada nesta revisão.
+- A integridade de saldo/parcelas continua validada na RPC `erp_financeiro_registrar_baixa`; a criação/edição de títulos continua na RPC `erp_financeiro_salvar_titulo`.
+
+## Central Fiscal — correção de trilha de liberação (2026-12-02)
+
+- [x] FIN-FISC-008 — Substituir leitura da tabela inexistente `erp_fiscal_liberacoes_pedido_item` pela tabela real `erp_liberacoes_fiscais`, filtrada por `empresa_id`, `pedido_venda_id` e `status='liberada'`; somar `quantidade_liberada` por item.
+- [x] FIN-FISC-009 — Alinhar feedback da tela ao JSONB real da RPC `erp_liberar_item_fiscal` (`quantidade_liberada` e `saldo_restante`) e ao cálculo cumulativo do saldo já liberado.
+- [x] FIN-FISC-010 — Preservar o shell global, removendo sidebar/cabeçalho duplicados quando a Central Fiscal estiver hospedada nele.
+- [ ] FIN-FISC-011 — Implementar contexto explícito de empresa Master na Central Fiscal. A tela ainda depende de `erp_current_empresa_id()` (retorna NULL para Master) e a RPC atual rejeita empresa NULL antes de chegar ao ramo `erp_is_master()`; qualquer correção deve manter a assinatura e validar o tenant do item no servidor.
+
+## Integração do resumo Contas a Pagar — 2026-12-02
+
+- [x] FIN-FISC-012 — Ligar os KPIs do wrapper `FinancasContasPagar` à empresa escolhida no `FinanceiroTitulos`, inclusive no fluxo Master; não depender de `erp_current_empresa_id()` nulo para Master.
+- [x] FIN-FISC-013 — Corrigir classificação de vencidos para comparar datas ISO locais; vencimento no próprio dia não é atraso.
+- [x] FIN-FISC-014 — Adicionar loading/erro real aos KPIs, limpar dados na troca de empresa e filtrar também o tenant da relação de títulos.
+
+- [x] FIN-FISC-015 — Identificar o KPI como parcelas abertas (e não títulos), pois a fonte é `erp_financeiro_parcelas`.
+
+- [x] FIN-FISC-016 — Incluir parcelas abertas de anos anteriores na base do KPI de vencidos, mantendo “A pagar em [ano]” restrito à competência anual.

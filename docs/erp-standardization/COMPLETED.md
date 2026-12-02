@@ -59,3 +59,35 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Menu: novas rotinas e Contas a pagar com destaque laranja.
 - Manifesto oficial atualizado apenas para as duas telas novas e a tela Contas a pagar alterada.
 - Estado: implementação e migration aplicadas; type-check, lint, build, lock oficial e teste autenticado/RLS ainda precisam de CI e sessão real. Não declarar homologação até obter essas evidências.
+
+## Auditoria Financeiro e Fiscal — 2026-12-02
+
+- Arquivos revisados: `src/pages/FinanceiroTitulos.tsx` e `src/pages/FiscalCarteiraNFe.tsx`.
+- Financeiro: data local corrigida; concorrência de consultas protegida; dados antigos limpos na troca de empresa; validação de valor/data/forma/tenant antes da RPC de baixa; leitor de boleto continua apenas preenchendo campos, sem pagar automaticamente.
+- Fiscal: Master agora seleciona explicitamente a empresa; consulta de documentos e notas permanece tenant-scoped; metadados duplicados priorizam a nota mais recente; seleção respeita o filtro; abertura de XML/DANFE não depende de pop-up após await e neutraliza `window.opener`; foco, labels e estados de erro/vazio melhorados.
+- Supabase: RLS confirmada habilitada em títulos, parcelas, baixas, documentos fiscais e notas fiscais; policies RBAC/tenant preservadas. RPCs existentes confirmadas `SECURITY DEFINER`, com validação de permissão, empresa, parceiro, saldo e idempotência.
+- Sem migration, sem alteração de schema/RPC/FK/RLS/Storage e sem dados fictícios.
+- Validação: revisão estática e introspecção read-only do Supabase realizadas; type-check, lint, build e teste autenticado/RLS ainda pendentes até execução do CI e sessão real. Não homologado e sem deploy declarado.
+
+## Central Fiscal — trilha real de liberação (2026-12-02)
+
+- Arquivo: `src/pages/Fiscal.tsx`.
+- Corrigida a consulta da trilha de liberação para a tabela real `erp_liberacoes_fiscais`, usando `pedido_venda_id`, `pedido_item_id`, `quantidade_liberada` e `status` existentes; não foi criada tabela paralela.
+- Mensagem de sucesso agora calcula o total liberado cumulativo e usa o saldo retornado pela RPC existente `erp_liberar_item_fiscal`; assinatura preservada.
+- O shell global evita sidebar e cabeçalho duplicados.
+- Banco consultado em modo somente leitura: tabela e colunas confirmadas; RPC `erp_liberar_item_fiscal(p_pedido_item_id uuid, p_quantidade numeric, p_tipo text, p_observacao text)` confirmada como `SECURITY DEFINER`.
+- Pendência de segurança identificada: Master ainda não tem contexto explícito de empresa nesta tela; `erp_current_empresa_id()` retorna NULL para Master e a RPC rejeita esse valor, apesar do ramo de permissão Master. Nenhuma alteração de RPC foi feita nesta revisão.
+
+## Resumo de Contas a Pagar — integração de tenant (2026-12-02)
+
+- Arquivos: `src/pages/FinanceiroTitulos.tsx` e `src/pages/FinancasContasPagar.tsx`.
+- O wrapper agora recebe a empresa ativa efetivamente escolhida na tela de títulos, incluindo o fluxo Master, sem chamar `erp_current_empresa_id()` de forma isolada.
+- KPIs exibem estado de carregamento, erro e aguardam a seleção de empresa; dados antigos são limpos ao trocar tenant.
+- Vencidos agora comparam datas ISO locais; o vencimento de hoje não é contado como atraso. Limites anuais de pagamentos usam timestamps de início/fim do ano no fuso local.
+- Consultas dos KPIs filtram empresa tanto na parcela/baixa quanto na relação do título.
+- Nenhuma alteração de tabela, RPC, FK, policy ou migration.
+
+
+- KPI renomeado para “Parcelas abertas”, coerente com a contagem da tabela `erp_financeiro_parcelas`.
+
+- KPI “Vencido” agora considera parcelas em aberto/parciais de anos anteriores; “A pagar em [ano]” permanece limitado ao ano corrente. A consulta continua paginada integralmente.
