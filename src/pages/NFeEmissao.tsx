@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-FISCAL-NFE-EMISSOR-20261102-01 — tela reorganizada no formato do Emissor Gratuito da SEFAZ (abas, barra de ações, painel de advertências e grade Gerenciar/Transmitir notas); numeração reservada pelo banco, modalidade de frete real, cobrança pela RPC do banco, travamento automático quando o documento sai de Rascunho
- * @STATUS_APROVACAO: REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE
+ * @REVISAO: REV-FISCAL-NFE-ACOES-EMPRESA-20261202-01 — ordem do proprietário: aplicar classes oficiais erp-btn-primary/erp-btn-secondary às ações da emissão NF-e; reforçar escopo empresa nas leituras e gravações; manter fluxo transacional, validações fiscais e bloqueio de documento fora de rascunho
+ * @STATUS_APROVACAO: REVISÃO DE CÓDIGO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02 · BUILD E HOMOLOGAÇÃO SEFAZ PENDENTES DE VALIDAÇÃO
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
