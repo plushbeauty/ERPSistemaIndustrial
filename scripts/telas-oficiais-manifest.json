@@ -413,7 +413,7 @@
     },
     {
       "path": "src/pages/CentralCustosIndustrial.tsx",
-      "sha": "4364e1547655cc29e3eb774a94a0ca817410902c",
+      "sha": "ac1a43133fdd3387e51941ab7f0b9265c4201b2d",
       "autor": "FernandoSch",
       "revisao": "REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01 — CRUD, rateio proporcional, custo técnico via RPC e formação de preço",
       "aprovadaEm": "2026-12-02",
