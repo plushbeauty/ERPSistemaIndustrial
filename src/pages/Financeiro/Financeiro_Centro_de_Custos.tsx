@@ -17,8 +17,8 @@
  */
 
 import {useEffect,useMemo,useState} from 'react'
-import {supabase} from '../lib/supabaseClient'
-import {fetchAllPages} from '../lib/supabasePagination'
+import {supabase} from '../../lib/supabaseClient'
+import {fetchAllPages} from '../../lib/supabasePagination'
 import {Calculator,Plus,Save,RefreshCw,Building2,Factory} from 'lucide-react'
 type Center={id:string;codigo:string;nome:string;tipo:string;parent_id:string|null;ativo:boolean}
 type Fixed={id:string;centro_custo_id:string;categoria:string;descricao:string;valor_mensal:number;percentual_rateio:number;ativo:boolean}
