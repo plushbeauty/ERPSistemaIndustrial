@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "858afdcb7099cb5b2c75534545d4e953dad66ec5",
+      "sha": "080a95077eac4cdbad33ac72d20f760fee090886",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-02 — limite SKU compatível com varchar(50) e precisão de seis casas nos parâmetros numéricos.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — SKU varchar(50), precisão numérica de seis casas e preservação segura de localização não visível/inativa.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
@@ -1789,17 +1789,17 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ProdutosWorkspacePanels.tsx",
-      "sha": "2125a0a07c569bd072843dfc0175d4866bed99bf",
+      "sha": "bb35ae988f817788671dbfe770450f06dd67c4ca",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-01 — indicadores reais e consulta de localização padrão/saldos sem escrita no estoque.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-02 — distingue produto sem endereço de referência de endereço sem permissão de leitura.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
     {
       "path": "src/pages/cadastro-produtos/useProdutosWorkspaceData.ts",
-      "sha": "3967bcc1a5d91b84f3ffb31825264578265b57ab",
+      "sha": "c3b2bb1d894313e3bc93d0ee8504b739c3b6252d",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-01 — leitura paginada e tenant-scoped do catálogo e localizações.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — paginação tenant-scoped; carrega localizações ativas/inativas visíveis ao perfil para preservar referências existentes.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     }
