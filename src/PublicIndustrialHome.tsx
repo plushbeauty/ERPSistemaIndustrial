@@ -1,64 +1,18 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-06
- * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
- * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
- * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
- * DEIXANDO ESSA BARRA MAIS FINA"
+ * @DATA_REVISAO_APROVACAO: 2026-11-29
+ * @REVISAO: REV-HOME-IMAGEM-UNICA-20261129-01
+ * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO — remover o carrossel e exibir somente
+ * uma imagem estática na abertura da página pública.
  *
- * Ordem do proprietario em 2026-11-06: o slide 16:9 herdava a altura da largura inteira e, numa janela
- * de notebook, empurrava o conteudo para baixo da dobra. A folha agora tem altura propria (a janela menos
- * a barra do topo, com piso e teto) e a arte e exibida inteira sobre uma copia desfocada dela mesma,
- * porque as artes tem marca no topo e faixa de slogan embaixo e qualquer corte (object-fit: cover)
- * perderia justamente esses dois blocos. Na barra do topo saiu o quadrado da marca — as cinco artes ja
- * trazem o logo — e a régua caiu de 66px para 52px. O slot quadrado do topo saiu da trava de
- * scripts/verify-logo-assets.mjs junto; a marca continua travada no rodape desta mesma tela e nas demais.
- *
- * Ordem do proprietario em 2026-11-05: as fotos de fundo geradas por maquina (cena-*.webp) saem do
- * carrossel e entram as cinco artes que ele enviou, em public/images/carrossel/. Cada arte ja carrega
- * a marca, o titulo e a lista de itens, entao nao sobra texto do DOM por cima da imagem — o slide e a
- * propria arte, em 16:9, passando sozinha a cada 7s. O contrato das artes esta em
- * scripts/verify-carousel-artes.mjs: trocar uma das cinco, apontar o carrossel de volta para uma cena
- * gerada ou devolver a moldura de navegador para o hero reprova o build da Vercel.
- *
- * Ordem do proprietario em 2026-11-04: "mandei vc tirar botoes da tela principal de 15 dias gratis que
- * se repete e as imagens nao fica neles para vem passando como um carrossel". O botao de teste de 15 dias
- * fica somente no topo da pagina: saiu do slide do carrossel (que repetia o mesmo botao a cada volta) e
- * saiu da central de ajuda. A pausa por mouse, que antes era ligada no hero inteiro — uma area que cobre
- * a tela toda e congelava a rotacao com o ponteiro em cima — passou a valer so sobre o bloco de texto,
- * entao as fotos continuam passando enquanto o mouse esta sobre a imagem.
- *
- * Ordem do proprietario em 2026-11-04, print com seta no botão do topo ("MUDAR A COR DEIXAR AZUL QUE
- * NEM DO BOTÃO DO LOGIN AZUL") e caixa sobre os quadradinhos do carrossel ("TIRAR"): o .ph-solid passou
- * a usar o gradiente azul do botão do login e a barra de indicadores + contador saiu do JSX.
- *
- * Ordem do proprietario em 2026-11-04: "as letras do top nao estao do mesmo padrao, deixar elas no mesmo
- * tamanho; a imagem do fundo deixar um pouco mais clara; deixar elas como carrossel mudando automatico e
- * tirar os botoes de mudanca de pagina, ocultar elas". O carrossel ja trocava sozinho a cada 7s (continua);
- * as setas laterais saem do JSX e o tamanho do topo e corrigido no CSS da vitrine.
- *
- * Ordem do proprietario em 2026-11-03: "tirar do carrossel da tela principal aquelas das imagens
- * pequenas, so deixar as imagens grandes de traz". A moldura de navegador com a replica DOM sai do
- * slide e o texto passa a ocupar a largura inteira sobre a foto grande. A secao "Telas" do meio da
- * pagina permanece como estava.
- *
- * Ordem do proprietario em 2026-11-01: as fotos que vao entrar no carrossel sao capturas do proprio
- * sistema, tiradas por ele. O encaixe esta pronto em capturasReais — basta soltar o arquivo em
- * public/images/telas/<chave>.png (chaves: pcp, qualidade, estoque, chao-de-fabrica) e registrar o
- * caminho ali. Sem o arquivo, a moldura continua mostrando a replica DOM daquela rota.
- *
- * Ordem recebida em 2026-11-01: manter o fundo branco e a tipografia padrão do menu, mas
- * trazer de volta o carrossel do topo — imagem industrial de ponta a ponta, camada escura
- * para o texto branco ficar legível, setas discretas nas laterais, barras na base indicando
- * a quantidade de slides e um botão de ação em cada slide levando ao módulo correspondente.
- * Na mesma ordem: a vitrine só pode anunciar tela que existe. As quatro molduras abaixo são
- * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
- * a rota real na barra do navegador, em vez de arte desenhada à parte.
+ * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
+ * Não há rotação automática, temporizador, indicadores ou slides alternados.
+ * A navegação, os módulos, as telas demonstrativas, os planos e os fluxos abaixo
+ * permanecem preservados.
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -92,20 +46,6 @@ const screens: Screen[] = [
   },
 ]
 
-type HeroSlide = {
-  key: string
-  art: string
-  titulo: string
-  moduleKey: string
-}
-
-const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real', moduleKey: 'pcp' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo', moduleKey: 'qualidade' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação', moduleKey: 'estoque' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema', moduleKey: 'rh' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria', moduleKey: 'planos' },
-]
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -193,51 +133,18 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-const INTERVALO_SLIDE_MS = 7000
-
-function HeroCarousel({ onSelect }: { onSelect: (moduleKey: string) => void }) {
-  const [indice, setIndice] = useState(0)
-  const total = heroSlides.length
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
-    return () => window.clearInterval(timer)
-  }, [total])
-
+function StaticHeroImage() {
   return (
-    <section
-      id="inicio"
-      className="ph-hero ph-hero--carousel ph-hero--artes"
-      aria-roledescription="carrossel"
-      aria-label="Módulos do SYSNQRA ERP & SGQ Industrial"
-    >
-      <h1 className="ph-sr-only">SYSNQRA ERP Industrial: PCP, qualidade com SGQ, estoque, compras, vendas, RH, manutenção e planos em uma única base, separada por empresa.</h1>
-      <div className="ph-carousel-bg">
-        {heroSlides.map((item, i) => (
-          <div key={item.key} className={i === indice ? 'ph-carousel-slide is-active' : 'ph-carousel-slide'}>
-            <img
-              src={item.art}
-              alt=""
-              aria-hidden="true"
-              className="ph-carousel-fill"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <img
-              src={item.art}
-              alt={i === indice ? item.titulo : ''}
-              aria-hidden={i === indice ? undefined : true}
-              className="ph-carousel-art"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <button type="button" className="ph-carousel-open" disabled={i !== indice} aria-hidden={i !== indice} onClick={() => onSelect(item.moduleKey)} aria-label={`Abrir detalhes do módulo: ${item.titulo}`}>
-              <span className="ph-sr-only">Abrir detalhes do módulo {item.titulo}</span>
-            </button>
-          </div>
-        ))}
-      </div>
-      <p className="ph-sr-only" aria-live="polite">{`Arte ${indice + 1} de ${total}: ${heroSlides[indice].titulo}`}</p>
+    <section id="inicio" className="ph-static-hero" aria-label="SYSNQRA ERP Industrial">
+      <img
+        src="/images/ImagemPrincipal/principal.png"
+        alt="SYSNQRA ERP Industrial — apresentação dos módulos e recursos do sistema"
+        className="ph-static-hero-image"
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+      />
     </section>
   )
 }
@@ -251,20 +158,8 @@ export default function PublicIndustrialHome() {
   const openModule = (m: Module) => {
     setSelectedModule(m)
     setMenuOpen(false)
+    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
-
-  const openHeroModule = (key: string) => {
-    const found = modules.find(module => module.key === key)
-    if (found) return openModule(found)
-    openModule({ key: 'planos', title: 'Planos do SYSNQRA', description: 'Compare os planos e encontre o nível de recursos adequado à sua operação industrial.', Icon: ShieldCheck })
-  }
-
-  useEffect(() => {
-    if (!selectedModule) return
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedModule(null) }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [selectedModule])
 
   return <main className="sgq-public-home">
     <header className="ph-nav">
@@ -289,7 +184,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroCarousel onSelect={openHeroModule} />
+    <StaticHeroImage />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -324,7 +219,26 @@ export default function PublicIndustrialHome() {
           <h3>{m.title}</h3>
           <p>{m.description}</p>
         </button> })}</div>
-
+        <div id="modulo-detalhe" className="ph-module-detail" aria-live="polite">
+          {selectedModule ? (() => {
+            const m = selectedModule
+            const Icon = m.Icon
+            const d = moduleDetails[m.key] ?? genericDetail(m)
+            return <>
+              <div className="ph-detail-head">
+                <span className="ph-module-icon"><Icon size={22} /></span>
+                <div><h3>{m.title}</h3><p>{m.description}</p></div>
+                <a className="ph-detail-back" href="#inicio">Voltar ao início ↑</a>
+              </div>
+              <div className="ph-detail-grid">
+                <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
+                <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
+                <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
+              </div>
+              <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
+            </>
+          })() : <p className="ph-detail-security" style={{ marginTop: 0 }}>Escolha um módulo acima para abrir o detalhamento da rotina.</p>}
+        </div>
       </div>
     </section>
 
@@ -381,28 +295,6 @@ export default function PublicIndustrialHome() {
       <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
-    {selectedModule && (() => {
-      const m = selectedModule
-      const Icon = m.Icon
-      const d = moduleDetails[m.key] ?? genericDetail(m)
-      return (
-        <div className="ph-module-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedModule(null) }}>
-          <section className="ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title">
-            <header className="ph-module-modal-header">
-              <span className="ph-module-icon"><Icon size={22} /></span>
-              <div><p>SYSNQRA ERP · MÓDULO SELECIONADO</p><h2 id="ph-module-modal-title">{m.title}</h2><span>{m.description}</span></div>
-              <button type="button" className="ph-module-modal-close" aria-label="Fechar detalhes do módulo" onClick={() => setSelectedModule(null)}><X size={20} /></button>
-            </header>
-            <div className="ph-detail-grid">
-              <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
-              <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
-              <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
-            </div>
-            <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
-          </section>
-        </div>
-      )
-    })()}
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
     {helpOpen && <div className="ph-help-panel">
       <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
