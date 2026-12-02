@@ -27,6 +27,7 @@
  * Contrato de dados preservado: tabelas existentes, tenant ativo, RLS e RPC transacional.
  */
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { AlertTriangle, ClipboardCheck, Plus, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
@@ -70,6 +71,7 @@ const steelLabel = 'mb-1 block text-[9px] font-black uppercase tracking-wider te
 const gridTitleClass = 'mb-2.5 block border-b border-[#CFE1E7] pb-1 text-[9px] font-black uppercase tracking-widest text-[#176487]'
 
 export default function QualidadeInspecoesIndustrial() {
+  const location = useLocation()
   const [companyId, setCompanyId] = useState('')
   const [rows, setRows] = useState<InspectionRow[]>([])
   const [products, setProducts] = useState<ProductRow[]>([])
@@ -83,7 +85,7 @@ export default function QualidadeInspecoesIndustrial() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [tipo, setTipo] = useState<InspectionRow['tipo']>(() => new URLSearchParams(window.location.search).get('tipo') === 'produto_final' ? 'produto_final' : 'recebimento')
+  const [tipo, setTipo] = useState<InspectionRow['tipo']>(() => new URLSearchParams(location.search).get('tipo') === 'produto_final' ? 'produto_final' : 'recebimento')
   const [produtoId, setProdutoId] = useState('')
   const [loteId, setLoteId] = useState('')
   const [quantidade, setQuantidade] = useState('1')
@@ -155,6 +157,9 @@ export default function QualidadeInspecoesIndustrial() {
   }
 
   useEffect(() => { void load() }, [])
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('tipo') === 'produto_final') setTipo('produto_final')
+  }, [location.search])
 
   const selectedSpecification = useMemo(() => {
     if (!produtoId) return null
