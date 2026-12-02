@@ -100,9 +100,9 @@ const menus: MenuItem[] = [
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
     { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
-    { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
+    { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen, accent: 'orange' },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
-    { label: 'Auditoria Documental', route: '/pageprincipal/fiscal/auditoria-documental', icon: ShieldCheck },
+    { label: 'Auditoria Documental', route: '/pageprincipal/fiscal/auditoria-documental', icon: ShieldCheck, accent: 'orange' },
     { label: 'Estorno de Lançamentos', route: '/pageprincipal/fiscal/estorno', icon: RotateCcw },
     { label: 'Painel Razão Geral', route: '/pageprincipal/fiscal/razao', icon: Scale },
     { label: 'Emissão de NF-e', route: '/pageprincipal/fiscal/emissao' },
