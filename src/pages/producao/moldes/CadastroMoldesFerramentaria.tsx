@@ -52,14 +52,16 @@ export default function CadastroMoldesFerramentaria() {
         const { data: user, error: userError } = await supabase.from('erp_usuarios').select('empresa_id').eq('auth_user_id', auth.user.id).eq('ativo', true).is('deleted_at', null).maybeSingle()
         if (userError) throw userError
         if (!user?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
-        const [{data:view,error:viewError},{data:edit,error:editError}] = await Promise.all([
+        const [pcpView,pcpEdit,productionRead,productionCreate,productionUpdate] = await Promise.all([
           supabase.rpc('erp_has_permission',{p_modulo:'pcp',p_acao:'visualizar'}),
           supabase.rpc('erp_has_permission',{p_modulo:'pcp',p_acao:'editar'}),
+          supabase.rpc('erp_has_permission',{p_code:'production.read'}),
+          supabase.rpc('erp_has_permission',{p_code:'production.create'}),
+          supabase.rpc('erp_has_permission',{p_code:'production.update'}),
         ])
-        if (viewError) throw viewError
-        if (editError) throw editError
-        if (view !== true) throw new Error('Perfil sem permissão para visualizar Moldes / Ferramentaria.')
-        if (alive) { setEmpresaId(user.empresa_id); setCanView(true); setCanEdit(edit === true) }
+        for (const result of [pcpView,pcpEdit,productionRead,productionCreate,productionUpdate]) if (result.error) throw result.error
+        if (pcpView.data !== true || productionRead.data !== true) throw new Error('Perfil sem permissão para visualizar Moldes / Ferramentaria.')
+        if (alive) { setEmpresaId(user.empresa_id); setCanView(true); setCanEdit(pcpEdit.data === true && productionCreate.data === true && productionUpdate.data === true) }
       } catch (e) { if (alive) setError(e instanceof Error ? e.message : 'Falha ao validar acesso.') }
       finally { if (alive) setLoading(false) }
     }
