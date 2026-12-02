@@ -23,6 +23,8 @@ type MoldeRow = {
 export default function CadastroMoldesFerramentaria() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
   const [canEdit, setCanEdit] = useState<boolean>(false)
+  const [canCreate, setCanCreate] = useState<boolean>(false)
+  const [canUpdate, setCanUpdate] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
   const [saving, setSaving] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -67,16 +69,21 @@ export default function CadastroMoldesFerramentaria() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+        const [permView, permCreate, permUpdate] = await Promise.all([
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'read' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'create' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'update' }),
         ])
-
-        if (permView !== true) throw new Error('Perfil sem permissão para visualizar Moldes e Ferramentaria.')
+        if (permView.error) throw permView.error
+        if (permCreate.error) throw permCreate.error
+        if (permUpdate.error) throw permUpdate.error
+        if (permView.data !== true) throw new Error('Perfil sem permissão production.read para visualizar Moldes e Ferramentaria.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
-          setCanEdit(permEdit === true)
+          setCanCreate(permCreate.data === true)
+          setCanUpdate(permUpdate.data === true)
+          setCanEdit(permCreate.data === true || permUpdate.data === true)
         }
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : 'Erro ao validar permissões.')
@@ -150,7 +157,11 @@ export default function CadastroMoldesFerramentaria() {
   }
 
   const salvarMolde = async () => {
-    if (!empresaId || !canEdit) return
+    if (!empresaId) return
+    if (selectedMolde ? !canUpdate : !canCreate) {
+      setError(selectedMolde ? 'Sem permissão production.update para alterar o molde.' : 'Sem permissão production.create para cadastrar o molde.')
+      return
+    }
     if (!codigo.trim() || !nome.trim()) {
       setError('Informe o Código e o Nome/Descrição do Molde.')
       return
@@ -220,6 +231,7 @@ export default function CadastroMoldesFerramentaria() {
     URL.revokeObjectURL(url)
   }
 
+  const podeSalvar = selectedMolde ? canUpdate : canCreate
   const familiasDisponiveis = Array.from(new Set(moldes.map((m) => m.familia_categoria).filter(Boolean))) as string[]
   const localizacoesDisponiveis = Array.from(new Set(moldes.map((m) => m.localizacao_setor).filter(Boolean))) as string[]
 
@@ -257,7 +269,7 @@ export default function CadastroMoldesFerramentaria() {
         <div className="flex flex-wrap items-end gap-2">
           <button type="button" className="min-h-[44px] rounded bg-[#2D8DB8] px-3 text-sm font-bold text-white" onClick={() => void carregarMoldes()}>Filtrar</button>
           <button type="button" className="min-h-[44px] rounded border border-[#D3E3EA] px-3 text-sm font-bold text-[#123B50]" onClick={exportarDadosCsv} disabled={moldes.length === 0}>Exportar</button>
-          <button type="button" className="min-h-[44px] rounded bg-[#123B50] px-3 text-sm font-bold text-white disabled:opacity-50" onClick={novoMolde} disabled={!canEdit}>+ Novo Molde</button>
+          <button type="button" className="min-h-[44px] rounded bg-[#123B50] px-3 text-sm font-bold text-white disabled:opacity-50" onClick={novoMolde} disabled={!podeSalvar}>+ Novo Molde</button>
         </div>
       </div>
 
@@ -340,10 +352,10 @@ export default function CadastroMoldesFerramentaria() {
             </label>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void salvarMolde()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar Molde'}</button>
+            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => void salvarMolde()} disabled={!podeSalvar || saving}>{saving ? 'Salvando...' : 'Salvar Molde'}</button>
             <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50]" onClick={novoMolde}>Limpar</button>
           </div>
-          {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil somente leitura. A edição exige a permissão pcp.editar.</p>}
+          {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil sem permissão de gravação. Cadastro exige production.create e edição exige production.update.</p>}
         </section>
       </div>
     </section>
