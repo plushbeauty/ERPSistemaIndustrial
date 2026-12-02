@@ -133,3 +133,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Pareamento integrado a Financeiro, etiquetas de estoque, identificação de operador e Novo Pedido.
 
 **Pendências de homologação:** K250/K255 sem origem de dados confirmada; exportação TXT permanece prévia técnica. Testes TypeScript/lint/build, câmera real Android/iOS, teste E2E de Realtime e Preview Vercel não foram executados nesta sessão.
+## Execução — Romaneio e compatibilidade Master (2026-12-01)
+
+- Preparada na branch feat/moagem-reaproveitamento-it-ac-001-20261201 a migration aditiva 20261201220000_erp_expedicao_romaneio_fila_nfe_autorizada.sql: fila de romaneio idempotente por documento fiscal, RLS por erp_current_empresa_id() com exceção estrita de erp_is_master(), sem INSERT/UPDATE direto do cliente autenticado; escrita feita pelo trigger SECURITY DEFINER. A fila só recebe NF-e modelo 55 na transição para autorizada e com dados fiscais/logísticos válidos. Arquivo preparado; não aplicado ao Supabase.
+- src/AppBootstrap.tsx agora reconhece MASTER e SUPER_ADMIN no AccessGate, preservando o cadastro Master atual; scripts/verify-reset-contract.mjs atualizado para proteger o contrato retrocompatível.
+- O banco confirmou uma conta Master ativa com perfil MASTER; o helper SQL erp_is_master() já aceita MASTER e SUPER_ADMIN, com is_master=true, nivel_admin>=100 e empresa_id IS NULL.
+- K200 e crédito de moagem/terceiros permanecem pendentes: as três tabelas de movimentação consultadas estão vazias e não foram encontradas tabelas de origem para moagem/terceiros. Nenhum saldo ou crédito foi inventado.
+- Não foram executados typecheck, lint, build, E2E ou deploy nesta atualização.
