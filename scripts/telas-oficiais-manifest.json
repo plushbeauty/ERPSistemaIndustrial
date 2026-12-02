@@ -1037,9 +1037,9 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "7b5f1cba96591d412340f166fd4801cceecc6a85",
+      "sha": "77dfd1ded3781d294f58e9a638b3455262182374",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-03 — tokens globais, paginação integral, histórico estável, guard RBAC, alertas setoriais e mapa completo de componentes ativos/inativos.",
+      "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-04 — tokens globais, paginação integral, histórico estável, refresh da explosão selecionada, guard RBAC e alertas setoriais.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REVISÃO VISUAL, FUNCIONAL E DE RBAC AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; somente esta entrada do manifesto foi atualizada."
     },
