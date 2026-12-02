@@ -229,7 +229,6 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
     items: [
       { label: 'Central PCP', description: 'Ordens, processos, estrutura e apontamentos.', route: '/pageprincipal/pcp', icon: Gauge },
       { label: 'Fichas de processo', description: 'Consulte e mantenha fichas de produção.', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
-      { label: 'Roteiro de operações', description: 'Operações e roteiros de fabricação.', route: '/pageprincipal/pcp/roteiros', icon: Boxes },
       { label: 'Carga e capacidade', description: 'Acompanhe capacidade e carga produtiva.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
       { label: 'Ordens de Produção', description: 'Consultar e administrar ordens de produção.', route: '/pageprincipal/pcp/ordens', icon: Factory },
       { label: 'Pedidos Pendentes', description: 'Pedidos aguardando planejamento e produção.', route: '/pageprincipal/pcp/pedidos-pendentes', icon: ClipboardList },
