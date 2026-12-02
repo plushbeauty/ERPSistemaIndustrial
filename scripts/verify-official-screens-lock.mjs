@@ -114,7 +114,7 @@ const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
   { path: 'src/pages/Engenharia_Roteiro_Producao_BOM.tsx', sha: 'fa3f845cab7e9b0d45570a9ea7d7d4df68989abe', label: 'Engenharia / Roteiro de Produção e BOM homologada — REV-ENGENHARIA-ROTEIRO-BOM-20261202-01, empresa derivada da sessão e filtros explícitos por tenant' },
-  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: 'b15e652fff94d5a91a4d55c4860dd0d7a1591e8e', label: 'Shell / Top Card azul restaurado; painel selecionado pelo setor da rota — revisão autorizada em 2026-12-02' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '5f8e055f67e18f1a03d66400a7485aad72d2c189', label: 'Shell / Top Card azul preservado; barra Windows 11 36px e Menu laranja — revisão autorizada em 2026-12-02' },
   { path: 'src/components/layout/PageIntroCard.tsx', sha: '14c643088eb1907865cdfc1f29fc61699fd884f7', label: 'Workspace / Top Card por setor com imagem acessível que abre o painel do módulo — revisão autorizada em 2026-12-02' },
   { path: 'src/styles/page-intro-card.css', sha: 'e4af4955460038206919b3d034ac168b25f36f68', label: 'Workspace / estilos do Top Card e foco/hover da imagem acionável — revisão autorizada em 2026-12-02' },
   { path: 'src/PublicIndustrialHome.tsx', sha: 'e040f512dbb711b7d789a6dc524698661a76e255', label: 'Publica / Home com imagem única estática principal.png — ordem explícita do proprietário em 2026-11-29 para remover o carrossel e manter somente uma imagem na abertura' },
