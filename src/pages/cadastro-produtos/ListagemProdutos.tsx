@@ -94,7 +94,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
       codigo: product.codigo,
       nome: product.nome,
       categoria: product.categoria ?? '',
-      unidade: product.unidade || 'UN',
+      unidade: (product.unidade || 'UN').toUpperCase(),
       localizacao_padrao_id: product.localizacao_padrao_id ?? '',
       ponto_reposicao: String(product.ponto_reposicao ?? 0),
       estoque_maximo: String(product.estoque_maximo ?? 0),
@@ -271,7 +271,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 <input type="number" min="0" step="0.000001" className={input} value={draft.estoque_maximo} onChange={(event) => setDraft((current) => ({ ...current, estoque_maximo: event.target.value }))}/>
               </label>
             </div>
-            {!units.length && !draft.id && <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">Não há unidades ativas cadastradas para esta empresa. Cadastre uma unidade em Cadastros de Unidades de Medida antes de criar produtos.</p>}
+            {!units.length && !draft.id && <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">Não há unidades ativas cadastradas para esta empresa. Solicite ao administrador a inclusão de uma unidade ativa no cadastro mestre de unidades antes de criar produtos.</p>}
             {draft.id && draft.unidade && !units.some((unit) => unit.codigo === draft.unidade) && <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">A unidade atual não está ativa no catálogo da empresa. Ela será preservada se não for alterada; novas unidades precisam estar cadastradas e ativas.</p>}
             <label className="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-bold text-slate-700"><input type="checkbox" checked={draft.ativo} onChange={(event) => setDraft((current) => ({ ...current, ativo: event.target.checked }))} className="accent-[#2D8DB8]"/> Produto ativo na empresa</label>
             <p className="rounded-md border border-sky-100 bg-sky-50 p-2 text-[10px] text-sky-900">O saldo atual e os custos são controlados pelos movimentos de estoque e rotinas de custeio. Este formulário não altera estoque_atual, custo médio ou custo de fabricação.</p>
