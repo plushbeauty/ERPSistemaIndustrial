@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 229,
+  "totalTelas": 230,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1821,9 +1821,9 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "3bf875fd46fca257c07df4cfde544028f3026fd7",
+      "sha": "0ebf4d8226338be16425de22153b75ff33895233",
       "autor": "FernandoSch",
-      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-02 — cadastro tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes.",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-03 — CRUD tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
     },
@@ -1832,6 +1832,14 @@
       "sha": "b8d86c9b9d6f9119446af29b33992fef5cd5556e",
       "autor": "FernandoSch",
       "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — execução SMED ligada às tabelas reais, RBAC, RPC transacional e controles touch.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "3a1ed4975fdfacea39ccbf26538e78892b26c921",
+      "autor": "FernandoSch",
+      "revisao": "REV-MENU-PCP-MOLDES-SETUP-20261202-01 — links do cadastro de moldes e troca de setup incluídos no menu lateral global.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
     }
