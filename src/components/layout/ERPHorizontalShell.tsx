@@ -559,19 +559,19 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-help-panel>button{margin-top:7px;height:28px;padding:0 9px;border:1px solid #2d8db8;background:#2d8db8;color:#fff;border-radius:2px;cursor:pointer}
         .erp-windows-release-alert{margin:0;padding:7px 12px;background:#7f1d1d;color:#fff;font-size:11px;font-weight:700;line-height:1.35}
 
-        .erp-windows-taskbar{position:fixed;left:0;right:0;bottom:0;z-index:1500;height:48px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;background:rgba(248,252,254,.96);border-top:1px solid #c6dbe4;box-shadow:0 -4px 16px rgba(18,59,80,.10);backdrop-filter:blur(18px);box-sizing:border-box}
+        .erp-windows-taskbar{position:fixed;left:0;right:0;bottom:0;z-index:1500;height:36px;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:rgba(248,252,254,.96);border-top:1px solid #c6dbe4;box-shadow:0 -4px 16px rgba(18,59,80,.10);backdrop-filter:blur(18px);box-sizing:border-box}
         .erp-windows-taskbar-pinned{display:flex;align-items:center;justify-content:center;gap:5px;height:100%}
-        .erp-taskbar-app{position:relative;width:40px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:transparent;color:#315466;cursor:pointer;transition:background .12s,border-color .12s}
+        .erp-taskbar-app{position:relative;width:34px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:transparent;color:#315466;cursor:pointer;transition:background .12s,border-color .12s}
         .erp-taskbar-app:hover{background:#e5f2f7;border-color:#c4dce6;color:#123b50}
         .erp-taskbar-app.is-active{background:#eaf4f8;border-color:#2d8db8;color:#123b50}
         .erp-taskbar-app.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:3px;border-radius:3px;background:#2d8db8}
-        .erp-taskbar-start{width:auto;min-width:76px;padding:0 12px;gap:7px;background:#eaf5f8;border-color:#d5e8ef;border-radius:8px}
+        .erp-taskbar-start{width:auto;min-width:76px;height:30px;padding:0 12px;gap:7px;background:#E6A34A;border-color:#D18B2B;border-radius:8px}.erp-taskbar-start:hover{background:#F0B75F;border-color:#C98220}
         .erp-taskbar-start-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#123b50;color:#fff;font-size:13px;font-weight:900;line-height:1}
         .erp-taskbar-start-label{font-size:11px;font-weight:800;color:#123b50}
         .erp-windows-taskbar-status{display:flex;align-items:center;gap:12px;min-width:0;color:#315466;font-size:10px}
         .erp-taskbar-company{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
         .erp-windows-taskbar-status time{white-space:nowrap;font-variant-numeric:tabular-nums;border-left:1px solid #cbdde5;padding-left:10px}
-        @media(max-width:650px){.erp-windows-taskbar{padding:0 6px;gap:4px}.erp-windows-taskbar-pinned{gap:2px}.erp-taskbar-app{width:35px}.erp-taskbar-company{display:none}.erp-windows-taskbar-status{font-size:9px}}
+        @media(max-width:650px){.erp-windows-taskbar{padding:0 6px;gap:4px}.erp-windows-taskbar-pinned{gap:2px}.erp-taskbar-app{width:30px}.erp-taskbar-company{display:none}.erp-windows-taskbar-status{font-size:9px}}
         @media print{.erp-windows-taskbar{display:none!important}}
         .erp-help-assistant{position:fixed;right:18px;bottom:82px;z-index:2200;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
         .erp-help-floating-button{display:flex;align-items:center;gap:7px;height:42px;padding:0 12px 0 6px;border:1px solid #1d6688;border-radius:24px;background:#123b50;color:#fff;box-shadow:0 4px 14px rgba(18,59,80,.25);cursor:pointer;transition:transform .15s,box-shadow .15s}
