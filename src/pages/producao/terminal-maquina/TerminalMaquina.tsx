@@ -59,16 +59,17 @@ export default function TerminalMaquina() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
+        const [permView, permEdit, productionRead] = await Promise.all([
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+          supabase.rpc('erp_has_permission', { p_code: 'production.read' }),
         ])
-
-        if (permView !== true) throw new Error('Perfil sem permissão para acessar o Terminal de Máquina.')
+        for (const result of [permView, permEdit, productionRead]) if (result.error) throw result.error
+        if (permView.data !== true || productionRead.data !== true) throw new Error('Perfil sem permissão para acessar o Terminal de Máquina.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
-          setCanEdit(permEdit === true)
+          setCanEdit(permEdit.data === true)
         }
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : 'Erro ao validar permissões.')
