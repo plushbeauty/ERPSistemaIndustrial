@@ -62,6 +62,15 @@ const help: Record<string, ContextualHelp> = {
     tips: ['Não confunda quantidade planejada com quantidade efetivamente produzida.'],
     verified: true,
   },
+  '/pageprincipal/engenharia/roteiros': {
+    title: 'Engenharia — Roteiro de Produção e BOM',
+    purpose: 'Consultar as operações de fabricação por produto, manter a sequência operacional da empresa e visualizar exclusivamente a BOM homologada, com custo estimado pelos custos médios cadastrados.',
+    steps: ['Selecione o produto acabado/SKU para carregar o roteiro e a última versão homologada da BOM.', 'Confira sequência, operação, posto de trabalho e tempo padrão de cada etapa.', 'Para adicionar uma operação, informe sequência única, processo, posto ativo e tempo em minutos.', 'Remova uma operação somente após confirmar que ela não está mais vigente no processo.', 'Consulte os materiais, quantidades e perdas da BOM homologada; para alterar ou homologar uma estrutura, abra a tela BOM Mestre.'],
+    fields: ['Produto acabado/SKU: produto da empresa autenticada.', 'Sequência: número inteiro positivo e único dentro do roteiro do produto.', 'Operação/processo: descrição da etapa produtiva.', 'Máquina/posto: recurso ativo cadastrado na empresa.', 'Ciclo (min): tempo padrão da operação, maior ou igual a zero.', 'BOM homologada: revisão publicada e somente leitura nesta tela.', 'Qtd./un. e perda: consumo por unidade e percentual de perda homologado.', 'Custo estimado: soma do custo médio do componente multiplicado pelo consumo e fator de perda.'],
+    buttons: ['Voltar: retorna à tela anterior.', 'Atualizar: consulta novamente produtos, postos, roteiro e BOM.', 'Abrir estrutura BOM: navega para a tela mestre de engenharia.', 'Adicionar ao roteiro: grava a operação na empresa autenticada.', 'Remover: exclui a operação selecionada, conforme permissão do perfil.'],
+    tips: ['Não use esta tela para editar a BOM: a consulta exibe apenas a versão HOMOLOGADA.', 'A gravação do roteiro exige permissão de produção e posto/produto ativos da mesma empresa.', 'O custo é uma estimativa baseada em custo_medio; não substitui o custo real apurado da ordem de produção.'],
+    verified: true,
+  },
   '/pageprincipal/pcp/fichas-processo': {
     title: 'Fichas de Processo',
     purpose: 'Manter instruções e parâmetros operacionais que orientam a fabricação de um produto.',
