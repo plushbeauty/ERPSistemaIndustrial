@@ -17,7 +17,7 @@ const naturezaLabel: Record<Natureza, string> = { RECEITA: 'Receita', DESPESA: '
 const input = 'h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
 const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500'
 const button = 'inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50'
-const csvCell = (value: unknown) => { const raw = String(value ?? ''); const safe = /^[=+@\\-\\t\\r]/.test(raw) ? "'" + raw : raw; return '"' + safe.replaceAll('"', '""') + '"' }
+const csvCell = (value: unknown) => { const raw = String(value ?? ''); const safe = /^[=+\\-@\\t\\r]/.test(raw) ? "'" + raw : raw; return '"' + safe.replaceAll('"', '""') + '"' }
 
 export default function FinanceiroPlanoContas() {
   const [rows, setRows] = useState<Conta[]>([])
@@ -105,7 +105,7 @@ export default function FinanceiroPlanoContas() {
     setForm({ codigo: row.codigo, nome: row.nome, parent_id: row.parent_id ?? '', natureza: row.natureza, tipo_saldo: row.tipo_saldo, ativo: row.ativo, observacoes: row.observacoes ?? '' })
   }
   const reset = () => { setSelected(null); setForm(vazio); setError(''); setMessage('') }
-  const update = <K extends keyof FormConta>(key: K, value: FormConta[K]) => setForm(current => ({ ...current, [key]: value }))
+  const update = <K extends keyof FormConta,>(key: K, value: FormConta[K]) => setForm(current => ({ ...current, [key]: value }))
 
   const save = async (event: FormEvent) => {
     event.preventDefault(); setError(''); setMessage('')
