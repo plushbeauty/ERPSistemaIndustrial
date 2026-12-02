@@ -14,6 +14,9 @@ type Custo = { ordem_producao_id:string|null; tipo:string; descricao:string; val
 type Movimento = { ordem_producao_id:string|null; produto_id:string|null; tipo:string; quantidade:number; created_at:string }
 type KApontamento = { ordem_producao_id:string; produto_acabado_id:string|null; quantidade_produzida_boa:number; quantidade_refugo:number|null; data_apontamento:string|null; lote_producao:string|null; bloqueado_qualidade:boolean|null }
 type Refugo = { ordem_producao_id:string|null; produto_id:string|null; tipo:string; quantidade:number; custo:number|null; created_at:string }
+type K200Fechamento = { id:string; competencia:string; encerrado_em:string; quantidade_itens:number; status:string }
+type K200Item = { codigo_item:string; descricao:string; unidade_medida:string; quantidade_saldo:number; tipo_item:string; lote_rastreabilidade:string|null; indicador_estoque:string; codigo_participante:string|null }
+type Aproveitamento = { ordem_producao_id:string; tipo_operacao:string; produto_entrada_id:string; produto_saida_id:string; quantidade_entrada:number; quantidade_saida:number; valor_credito_real:number; custo_servico_real:number; terceiro_nome:string|null; referencia_origem:string; status:string; ocorrido_em:string }
 type CustoApurado = { ordem_producao_id:string; custo_material:number|null; custo_mao_obra:number|null; custo_overhead:number|null; custo_total:number|null; custo_unitario:number|null; quantidade_produzida:number|null; status_apuracao:string|null; apurado_em:string|null }
 type Linha = { op:OP; produto:Produto|null; padrao:number|null; real:number; desvio:number|null; produzido:number; refugo:number; apontamentos:KApontamento[]; custos:Custo[]; movimentos:Movimento[]; custoApurado:CustoApurado|null }
 
@@ -31,7 +34,11 @@ export default function BlocoKCustoRealScreen(){
  const [movimentos,setMovimentos]=useState<Movimento[]>([])
  const [apontamentos,setApontamentos]=useState<KApontamento[]>([])
  const [refugos,setRefugos]=useState<Refugo[]>([])
- const [estoque,setEstoque]=useState<Array<{id:string;codigo_item:string;descricao:string;unidade_medida:string;quantidade_saldo:number;tipo_item:string;lote_rastreabilidade:string|null}>>([])
+ const [estoque,setEstoque]=useState<Array<{id:string;codigo_item:string;descricao:string;unidade_medida:string;quantidade_saldo:number;tipo_item:string;lote_rastreabilidade:string|null;indicador_estoque:string|null;codigo_participante:string|null}>>([])
+ const [k200Fechamento,setK200Fechamento]=useState<K200Fechamento|null>(null)
+ const [k200Itens,setK200Itens]=useState<K200Item[]>([])
+ const [aproveitamentos,setAproveitamentos]=useState<Aproveitamento[]>([])
+ const [fechandoK200,setFechandoK200]=useState(false)
  const [padroes,setPadroes]=useState<Record<string,number>>({})
  const [selected,setSelected]=useState('')
  const [loading,setLoading]=useState(false)
@@ -49,7 +56,7 @@ export default function BlocoKCustoRealScreen(){
    const [year,month]=competencia.split('-').map(Number)
    const start=new Date(Date.UTC(year,month-1,1)).toISOString()
    const end=new Date(Date.UTC(year,month,1)).toISOString()
-   const [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes]=await Promise.all([
+   const [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes,k200Res,aproveitamentoRes]=await Promise.all([
     supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,quantidade_planejada,quantidade_produzida,status,created_at').eq('empresa_id',company).in('status',['CONCLUIDO','CONCLUIDA','concluido','concluida','ENCERRADA','encerrada','FINALIZADA','finalizada']).order('created_at',{ascending:false}).limit(1500),
     supabase.from('erp_produtos').select('id,codigo,nome,unidade,custo_medio,custo_ultimo').eq('empresa_id',company).eq('ativo',true).limit(5000),
     supabase.from('erp_custos_apontamentos').select('ordem_producao_id,tipo,descricao,valor,horas,custo_hora,ocorrido_em').eq('empresa_id',company).gte('ocorrido_em',start).lt('ocorrido_em',end).limit(5000),
@@ -58,14 +65,22 @@ export default function BlocoKCustoRealScreen(){
     supabase.from('erp_bloco_k_apontamentos').select('ordem_producao_id,produto_acabado_id,quantidade_produzida_boa,quantidade_refugo,data_apontamento,lote_producao,bloqueado_qualidade').eq('empresa_id',company).gte('data_apontamento',start).lt('data_apontamento',end).limit(10000),
     supabase.from('erp_bloco_k_estoque').select('id,codigo_item,descricao,unidade_medida,quantidade_saldo,tipo_item,lote_rastreabilidade').eq('empresa_id',company).order('codigo_item').limit(10000),
     supabase.from('erp_refugos_retrabalhos').select('ordem_producao_id,produto_id,tipo,quantidade,custo,created_at').eq('empresa_id',company).gte('created_at',start).lt('created_at',end).limit(10000),
+    supabase.from('erp_bloco_k200_fechamentos').select('id,competencia,encerrado_em,quantidade_itens,status').eq('empresa_id',company).eq('competencia',`${competencia}-01`).maybeSingle(),
+    supabase.from('erp_producao_aproveitamento').select('ordem_producao_id,tipo_operacao,produto_entrada_id,produto_saida_id,quantidade_entrada,quantidade_saida,valor_credito_real,custo_servico_real,terceiro_nome,referencia_origem,status,ocorrido_em').eq('empresa_id',company).gte('ocorrido_em',start).lt('ocorrido_em',end).order('ocorrido_em',{ascending:false}).limit(10000),
    ])
-   for(const r of [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes])if(r.error)throw r.error
+   for(const r of [opRes,prodRes,costRes,realCostRes,movRes,kRes,stockRes,scrapRes,k200Res,aproveitamentoRes])if(r.error)throw r.error
    const kRows=(kRes.data??[]) as KApontamento[]
+   const k200Header=(k200Res.data??null) as K200Fechamento|null
+   const k200Detail=k200Header?.id
+     ? await supabase.from('erp_bloco_k200_itens').select('codigo_item,descricao,unidade_medida,quantidade_saldo,tipo_item,lote_rastreabilidade,indicador_estoque,codigo_participante').eq('empresa_id',company).eq('fechamento_id',k200Header.id).order('codigo_item')
+     : {data:[],error:null}
+   if(k200Detail.error)throw k200Detail.error
+   const reuseRows=(aproveitamentoRes.data??[]) as Aproveitamento[]
    const closedOpIds=new Set(kRows.map(row=>row.ordem_producao_id))
    const opRows=((opRes.data??[]) as OP[]).filter(row=>closedOpIds.has(row.id))
    const prodRows=(prodRes.data??[]) as Produto[]
    const stockRows=(stockRes.data??[]) as typeof estoque
-   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setCustosApurados((realCostRes.data??[]) as CustoApurado[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos(kRows);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[])
+   setOps(opRows);setProdutos(prodRows);setCustos((costRes.data??[]) as Custo[]);setCustosApurados((realCostRes.data??[]) as CustoApurado[]);setMovimentos((movRes.data??[]) as Movimento[]);setApontamentos(kRows);setEstoque(stockRows);setRefugos((scrapRes.data??[]) as Refugo[]);setK200Fechamento(k200Header);setK200Itens((k200Detail.data??[]) as K200Item[]);setAproveitamentos(reuseRows)
    const bomResult=stockRows.length?await supabase.from('erp_bloco_k_bom').select('produto_acabado_id,materia_prima_id,quantidade_consumo_padrao').in('produto_acabado_id',stockRows.map(row=>row.id)).limit(10000):{data:[],error:null}
    if(bomResult.error)throw bomResult.error
    const stockMap=new Map(stockRows.map(row=>[row.id,row]))
@@ -113,7 +128,7 @@ export default function BlocoKCustoRealScreen(){
  const selectedLine=linhas.find(x=>x.op.id===selected)??linhas[0]??null
  const totalStandard=linhas.reduce((s,l)=>s+(l.padrao??0),0)
  const totalReal=linhas.reduce((s,l)=>s+l.real,0)
- const k200=0 // snapshot histórico não existe no contrato atual
+ const k200=k200Itens.length
  const k200Catalog=estoque.length
  const k230=apontamentos.length
  const k235=movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).length
@@ -124,9 +139,9 @@ export default function BlocoKCustoRealScreen(){
   if(!empresa){setValidationMessage('Empresa ativa não identificada.');return}
   if(!incomplete){setValidationMessage('Não há lacunas nos dados de custo, produção e consumo disponíveis para esta competência. K250/K255 continuam pendentes de origem de industrialização de terceiros.');return}
   const details=[]
-  details.push('K200 sem snapshot histórico de estoque para a competência')
-  details.push('K250/K255 sem origem de industrialização de terceiros')
-  details.push('Crédito de moagem interna sem lançamento de custo vinculado à OP')
+  if(!k200Fechamento)details.push('K200 sem snapshot fechado para a competência; o fechamento só ocorre no último dia do mês com saldos e classificação de propriedade completos')
+  if(!aproveitamentos.some(a=>a.tipo_operacao==='TERCEIROS'&&a.status==='CONFIRMADO'))details.push('Sem operação de industrialização de terceiros confirmada para K250/K255 nesta competência')
+  if(aproveitamentos.some(a=>a.status==='PENDENTE'))details.push('Há operações de moagem/terceiros aguardando aprovação; não entram no custo real')
   if(linhas.some(l=>l.padrao===null))details.push('OP sem custo padrão BOM completo')
   if(linhas.some(l=>!l.custoApurado))details.push('OP sem apuração de custo real na view erp_financeiro_custo_op')
   if(linhas.some(l=>l.apontamentos.length===0))details.push('OP sem apontamento K230')
@@ -136,6 +151,16 @@ export default function BlocoKCustoRealScreen(){
    if(result.error)throw result.error
    setValidationMessage('Pendência registrada e enviada ao sino de notificações do setor Financeiro.')
   }catch(cause){setValidationMessage(cause instanceof Error?cause.message:'Não foi possível registrar o alerta no sino.')}
+ }
+ const fecharK200=async()=>{
+  setFechandoK200(true);setValidationMessage('');setError('')
+  try{
+   const result=await supabase.rpc('erp_bloco_k200_fechar_competencia',{p_competencia:`${competencia}-01`})
+   if(result.error)throw result.error
+   setValidationMessage('Snapshot K200 fechado com '+Number(result.data?.quantidade_itens??0)+' item(ns).')
+   await load()
+  }catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível fechar o K200.')}
+  finally{setFechandoK200(false)}
  }
  const apurarMes=async()=>{
    setApurando(true);setValidationMessage('');setError('')
@@ -162,7 +187,14 @@ export default function BlocoKCustoRealScreen(){
   const dt='01'+month+year
   lines.push(['K001','0'].join('|'))
   lines.push(['K100',dt].join('|'))
-  // K200 não é exportado: erp_bloco_k_estoque só contém saldo atual, sem snapshot de fim de competência.
+  if(k200Fechamento){
+   const [year,month]=competencia.split('-').map(Number)
+   const endDay=new Date(year,month,0).getDate()
+   const dateK200=String(endDay).padStart(2,'0')+String(month).padStart(2,'0')+String(year)
+   for(const item of k200Itens){
+    lines.push(['K200',dateK200,item.codigo_item,Number(item.quantidade_saldo).toFixed(3).replace('.',','),item.indicador_estoque,item.codigo_participante??''].join('|'))
+   }
+  }
   for(const line of linhas){
    const k=[...line.apontamentos].sort((a,b)=>String(a.data_apontamento).localeCompare(String(b.data_apontamento)))
    if(k.length){
@@ -183,13 +215,13 @@ export default function BlocoKCustoRealScreen(){
  return <div className="min-h-full space-y-4 bg-slate-50 p-3 text-slate-800 md:p-5">
   <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4"><div><p className="text-[10px] font-bold uppercase tracking-widest text-cyan-700">Fiscal & Controladoria</p><h1 className="text-lg font-extrabold text-[#123B50]">SPED Bloco K & Custo Real de Produção</h1><p className="text-xs text-slate-500">Apuração por competência com dados reais do PCP, estoque e custos.</p></div><button type="button" onClick={()=>setHelp(v=>!v)} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 px-3 text-xs font-bold"><CircleHelp size={14}/> ? Ajuda</button></header>
   {help&&<section className="rounded-lg border border-cyan-200 bg-cyan-50 p-3 text-xs text-slate-700"><strong>Como utilizar:</strong> selecione a competência; confira as OPs e os custos apontados; selecione uma OP para consultar seus lançamentos; valide a cobertura K200/K230/K235 antes de exportar. K250/K255 dependem de registros de industrialização de terceiros e não serão inventados.</section>}
-  <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void apurarMes()} disabled={loading||apurando} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14} className={apurando?"animate-spin":""}/> {apurando?"Apurando…":"Apurar mês"}</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={exportTxt} disabled={!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
+  <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void apurarMes()} disabled={loading||apurando} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14} className={apurando?"animate-spin":""}/> {apurando?"Apurando…":"Apurar mês"}</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={()=>void fecharK200()} disabled={loading||fechandoK200||Boolean(k200Fechamento)} title="Disponível no último dia da competência, com saldo e classificação de propriedade completos." className="inline-flex h-9 items-center gap-2 rounded-md border border-emerald-700 px-4 text-xs font-bold text-emerald-800 disabled:opacity-50">{fechandoK200?'Fechando…':k200Fechamento?'K200 fechado':'Fechar K200'}</button><button type="button" onClick={exportTxt} disabled={!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
   {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
   {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
   <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
-  {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há lacunas para homologação: o cadastro de estoque contém apenas saldo atual, sem snapshot histórico para K200; OPs podem não ter custo BOM/apontamentos/consumos completos; K250/K255 não possuem origem de dados identificada e o crédito de moagem interna não tem lançamento de custo vinculado à OP no schema consultado. A exportação é somente uma prévia técnica e não substitui validação fiscal no PVA.</div>}
+  {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há lacunas para homologação: o K200 depende do fechamento mensal com saldo e classificação de propriedade (IND_EST/COD_PART); OPs podem não ter custo BOM/apontamentos/consumos completos; K250/K255 dependem de operações de terceiros efetivamente registradas e confirmadas. A prévia TXT não substitui validação fiscal no PVA. A exportação é somente uma prévia técnica e não substitui validação fiscal no PVA.</div>}
   <section className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]"><article className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Confronto por ordem de produção</h2></div><div className="overflow-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">OP</th><th className="p-2">Produto / SKU</th><th className="p-2 text-right">Qtd. OP</th><th className="p-2 text-right">Custo padrão</th><th className="p-2 text-right">Custo real</th><th className="p-2 text-right">Desvio</th></tr></thead><tbody>{linhas.map(l=><tr key={l.op.id} onClick={()=>setSelected(l.op.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-cyan-50 ${selectedLine?.op.id===l.op.id?'bg-cyan-50':''}`}><td className="p-2 font-bold">{l.op.numero_op}</td><td className="p-2">{l.produto?.codigo??'—'} · {l.produto?.nome??'Produto não vinculado'}</td><td className="p-2 text-right tabular-nums">{Number(l.op.quantidade_planejada).toLocaleString('pt-BR')}</td><td className="p-2 text-right tabular-nums">{l.padrao===null?'Sem base':brl(l.padrao)}</td><td className="p-2 text-right tabular-nums">{brl(l.real)}</td><td className="p-2 text-right tabular-nums">{l.desvio===null?'—':l.desvio.toFixed(1)+'%'}</td></tr>)}{!linhas.length&&<tr><td colSpan={6} className="p-8 text-center text-slate-400">{loading?'Consultando dados…':'Nenhuma OP encontrada na competência.'}</td></tr>}</tbody></table></div></article>
   <article className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-3 text-xs font-extrabold text-[#123B50]">Composição da OP selecionada</h2>{selectedLine?<><p className="mb-2 text-xs font-bold">{selectedLine.op.numero_op} · {selectedLine.produto?.nome??'Produto não vinculado'}</p><div className="space-y-2 text-xs">{selectedLine.custoApurado?<><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Matéria-prima</span><strong>{brl(Number(selectedLine.custoApurado.custo_material??0))}</strong></div><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Mão de obra</span><strong>{brl(Number(selectedLine.custoApurado.custo_mao_obra??0))}</strong></div><div className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Máquinas, energia, perdas e overhead</span><strong>{brl(Number(selectedLine.custoApurado.custo_overhead??0))}</strong></div><p className="text-[10px] text-emerald-700">Apuração {selectedLine.custoApurado.status_apuracao??'REAL'} · {fmtDate(selectedLine.custoApurado.apurado_em)}</p></>:selectedLine.custos.map((c,i)=><div key={i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>{c.tipo} · {c.descricao}</span><strong>{brl(Number(c.valor))}</strong></div>)}{selectedLine.movimentos.filter(m=>/CONSUMO|BAIXA|SA[IÍ]DA/i.test(m.tipo)).map((m,i)=><div key={'m'+i} className="flex justify-between gap-3 border-b border-slate-100 pb-1"><span>Consumo · {m.tipo}</span><strong>{Number(m.quantidade).toLocaleString('pt-BR')}</strong></div>)}<div className="flex justify-between pt-2 text-sm font-extrabold"><span>Custo real apontado</span><strong>{brl(selectedLine.real)}</strong></div><p className="rounded bg-amber-50 p-2 text-[10px] text-amber-900">Crédito de moagem interna: não apurado. O schema consultado não possui lançamento de crédito de moagem vinculado à OP; não é subtraído do custo.</p></div></>:<p className="py-8 text-center text-xs text-slate-400">Selecione uma ordem de produção.</p>}</article></section>
-  <section className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-2 flex items-center gap-2 text-xs font-extrabold text-[#123B50]"><FileText size={15}/> Auditoria de registros fiscais</h2><div className="grid gap-2 text-xs md:grid-cols-4"><div className="rounded bg-slate-50 p-2">K200 · Snapshot histórico indisponível <strong className="block text-base">0</strong></div><div className="rounded bg-slate-50 p-2">K230 · Produção OP <strong className="block text-base">{k230}</strong></div><div className="rounded bg-slate-50 p-2">K235 · Consumos reconhecidos <strong className="block text-base">{k235}</strong></div><div className="rounded bg-amber-50 p-2 text-amber-900">K250/K255 · Terceiros <strong className="block text-base">Sem origem confirmada</strong></div></div><p className="mt-3 text-[10px] text-slate-500">Cadastro atual Bloco K: {k200Catalog} item(ns), sem histórico de posição por competência. A tela não cria saldos, custos ou consumos; consolida apenas lançamentos existentes.</p></section>
+  <section className="rounded-lg border border-slate-200 bg-white p-3"><h2 className="mb-2 flex items-center gap-2 text-xs font-extrabold text-[#123B50]"><FileText size={15}/> Auditoria de registros fiscais</h2><div className="grid gap-2 text-xs md:grid-cols-4"><div className="rounded bg-slate-50 p-2">K200 · Snapshot {k200Fechamento?'fechado':'pendente'} <strong className="block text-base">{k200}</strong></div><div className="rounded bg-slate-50 p-2">K230 · Produção OP <strong className="block text-base">{k230}</strong></div><div className="rounded bg-slate-50 p-2">K235 · Consumos reconhecidos <strong className="block text-base">{k235}</strong></div><div className="rounded bg-amber-50 p-2 text-amber-900">K250/K255 · Terceiros <strong className="block text-base">{aproveitamentos.filter(a=>a.tipo_operacao==='TERCEIROS'&&a.status==='CONFIRMADO').length} operação(ões) confirmada(s)</strong></div></div><p className="mt-3 text-[10px] text-slate-500">Cadastro atual Bloco K: {k200Catalog} item(ns). Snapshot fechado: {k200Fechamento?fmtDate(k200Fechamento.encerrado_em):'não disponível'}. Para gerar K200, classifique IND_EST (0/1/2) e informe COD_PART quando for estoque de terceiros. A tela não cria saldos, custos ou consumos fictícios.</p></section>
  </div>
 }
