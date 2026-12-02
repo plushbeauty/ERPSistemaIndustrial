@@ -426,3 +426,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] COM-PED-006 — Validar ciclo completo da fila automática: NF-e autorizada entra como PENDENTE; criação do romaneio vincula em erp_expedicao_notas e move a fila para ROMANEADO. Migration de backfill idempotente aplicada; banco atual não possui NF-e elegível para teste.
 - [ ] FISC-BK-006 — Validar classificação IND_EST/COD_PART no cadastro fiscal e fechamento K200 consolidado por item/propriedade; fonte atual erp_bloco_k_estoque não contém registros. Não gerar fechamento vazio.
+
+
+- [ ] SEC-ERP-001 — Homologar permissões inventory.update e expedicao.ver/criar/editar com usuários reais por perfil; RLS foi endurecida nas filas K200/romaneio, mas testes de autorização por papel ainda não foram executados.
