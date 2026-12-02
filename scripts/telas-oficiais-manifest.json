@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/FinanceiroPlanoContas.tsx",
-      "sha": "49bc6cb6bd46cdee2d88ddef8ef550ab9576b86a",
+      "sha": "49ade806e63ef7240698e02d6a6211b6fc6b27df",
       "autor": "FernandoSch",
       "revisao": "REV-PLANO-CONTAS-HIERARQUICO-20261202-01 — cadastro multiempresa, hierarquia validada no banco, natureza e inativação lógica.",
       "aprovadaEm": "2026-12-02",
