@@ -55,7 +55,7 @@ const menuRoutes = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'/g)].map(([, rout
 const actionPanelRoots = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'[^}]*action:[ ]*'(?:moduleTablet|sgqTablet|pcpTablet)'/g)].map(([, route]) => route)
 const requiredMenuRoutes = [...new Set(menuRoutes.filter(route => !actionPanelRoots.includes(route)))]
 const menuRouteRedirects = new Map(
-  [...app.matchAll(/<Route\\s+path=["']([^"']+)["']\\s+element=\\{<Navigate\\s+to=["']([^"']+)["']\\s+replace\\s*\\/>\\}/g)]
+  [...app.matchAll(/<Route path=["']([^"']+)["'] element=\{<Navigate to=["']([^"']+)["'] replace .>}/g)]
     .map(([, from, to]) => [from.startsWith('/') ? from : `/pageprincipal/${from}`, to]),
 )
 for (const route of requiredMenuRoutes) {
