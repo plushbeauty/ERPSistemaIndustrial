@@ -215,7 +215,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                   <td className="min-w-[220px] px-2.5 py-2 font-semibold text-slate-900">{product.nome}<small className="block text-[9px] font-normal text-slate-400">{product.cliente || 'Mercado livre'}</small></td>
                   <td className="px-2.5 py-2">{product.categoria || '—'}</td>
                   <td className="px-2.5 py-2 text-center font-mono">{product.unidade}</td>
-                  <td className="px-2.5 py-2">{location ? location.codigo + ' · ' + location.nome : <span className="font-semibold text-amber-700">Sem localização</span>}</td>
+                  <td className="px-2.5 py-2">{location ? location.codigo + ' · ' + location.nome + (location.ativo ? '' : ' · INATIVA') : product.localizacao_padrao_id ? <span className="font-semibold text-amber-700">Endereço vinculado · sem acesso de leitura</span> : <span className="font-semibold text-amber-700">Sem localização</span>}</td>
                   <td className="px-2.5 py-2 text-right font-bold tabular-nums"><span>{quantity(product.estoque_atual)} {product.unidade}</span>{low && <small className="block text-[8px] font-black text-rose-700">ABAIXO DO PONTO</small>}</td>
                   <td className="px-2.5 py-2 text-center"><span className={'inline-flex rounded-full border px-2 py-0.5 text-[8px] font-black uppercase ' + (product.ativo ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600')}>{product.ativo ? 'Ativo' : 'Inativo'}</span></td>
                   <td className="px-2.5 py-2 text-center print:hidden"><div className="flex justify-center gap-1">
@@ -254,9 +254,10 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 <input maxLength={100} className={input} value={draft.categoria} onChange={(event) => setDraft((current) => ({ ...current, categoria: event.target.value }))}/>
               </label>
               <label className={label}>Localização padrão
-                <select className={input} value={draft.localizacao_padrao_id} onChange={(event) => setDraft((current) => ({ ...current, localizacao_padrao_id: event.target.value }))}>
+                <select disabled={Boolean(draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id)) || !locations.some((location) => location.ativo)} className={input + ' disabled:bg-slate-100 disabled:text-slate-500'} value={draft.localizacao_padrao_id} onChange={(event) => setDraft((current) => ({ ...current, localizacao_padrao_id: event.target.value }))}>
                   <option value="">Sem localização padrão</option>
-                  {locations.map((location) => <option key={location.id} value={location.id}>{location.codigo} · {location.nome}{location.tipo ? ' · ' + location.tipo : ''}</option>)}
+                  {locations.map((location) => <option key={location.id} value={location.id} disabled={!location.ativo}>{location.codigo} · {location.nome}{location.tipo ? ' · ' + location.tipo : ''}{location.ativo ? '' : ' · INATIVA'}</option>)}
+                  {draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id) && <option value={draft.localizacao_padrao_id}>Endereço já vinculado · sem acesso de leitura</option>}
                 </select>
               </label>
               <label className={label}>Ponto de reposição
