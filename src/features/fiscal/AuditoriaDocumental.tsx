@@ -24,7 +24,6 @@ export default function AuditoriaDocumental() {
   const [pedido, setPedido] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
-  const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
 
   const load = useCallback(async () => {
@@ -60,33 +59,6 @@ export default function AuditoriaDocumental() {
   const selected = useMemo(() => docs.find((doc) => doc.pedido_origem?.trim() === pedido.trim()), [docs, pedido])
   const unlinked = useMemo(() => docs.filter((doc) => !doc.pedido_origem?.trim()), [docs])
 
-  const clearUnlinked = async () => {
-    if (!empresaId || !unlinked.length || busy || loading) return
-    const confirmed = window.confirm(
-      'ATENÇÃO: exclusão permanente. Excluir ' + unlinked.length +
-      ' registro(s) sem pedido vinculado entre os 100 documentos mais recentes desta empresa?'
-    )
-    if (!confirmed) return
-
-    setBusy(true)
-    setError('')
-    setNotice('')
-    try {
-      const ids = unlinked.map((doc) => doc.id)
-      const result = await supabase.from('erp_fiscal_documentos')
-        .delete()
-        .eq('empresa_id', empresaId)
-        .in('id', ids)
-      if (result.error) throw new Error(result.error.message)
-      await load()
-      setNotice('Solicitação de exclusão concluída para os registros sem pedido da empresa. Confira a lista atualizada.')
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível excluir os documentos sem pedido.')
-    } finally {
-      setBusy(false)
-    }
-  }
-
   const fieldClass = 'h-10 rounded-sm border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100'
 
   return (
@@ -95,7 +67,7 @@ export default function AuditoriaDocumental() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900">Governança e auditoria documental</h2>
-            <p className="mt-1 text-xs text-slate-600">Consulta os 100 documentos mais recentes da empresa da sessão.</p>
+            <p className="mt-1 text-xs text-slate-600">Consulta os 100 documentos mais recentes da empresa da sessão. A exclusão permanente permanece bloqueada até a correção do RBAC no banco.</p>
           </div>
           <button type="button" onClick={() => void load()} disabled={loading || busy} className="inline-flex h-10 items-center gap-2 rounded-sm bg-[#2D8DB8] px-3 text-sm font-semibold text-white hover:bg-[#23769b] disabled:opacity-50">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Atualizar
@@ -139,8 +111,8 @@ export default function AuditoriaDocumental() {
           <p className="text-xs text-slate-600" aria-live="polite">{selected
             ? 'Pedido ' + selected.pedido_origem + ': ' + (selected.anexo_digital ? 'possui arquivo digital' : 'sem arquivo digital') + '.'
             : docs.length + ' registro(s) carregado(s); ' + unlinked.length + ' sem pedido vinculado.'}</p>
-          <button type="button" onClick={() => void clearUnlinked()} disabled={!unlinked.length || loading || busy || !empresaId} className="inline-flex h-10 items-center gap-2 rounded-sm bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50">
-            <Trash2 size={15} /> {busy ? 'Excluindo…' : 'Excluir sem pedido (' + unlinked.length + ')'}
+          <button type="button" disabled className="inline-flex h-10 items-center gap-2 rounded-sm bg-slate-300 px-3 text-sm font-semibold text-slate-600 disabled:cursor-not-allowed" title="Exclusão temporariamente bloqueada até a correção das políticas RBAC no banco.">
+            <Trash2 size={15} /> Exclusão bloqueada ({unlinked.length})
           </button>
         </div>
       </section>
