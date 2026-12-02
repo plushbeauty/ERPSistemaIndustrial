@@ -287,3 +287,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 
 - Complemento do cadastro: o campo Unidade de Medida passou a usar o catálogo real \`erp_unidades_medida\`, filtrado pela empresa e por unidades ativas. Migration \`20261202180000_erp_produtos_validar_unidade_catalogo.sql\` aplicada; a RPC rejeita unidade inexistente/inativa em novos cadastros ou alterações e preserva a unidade legada já vinculada quando não é modificada.
+
+
+- Diagnóstico do cadastro real de estoque da empresa: 576 produtos, todos ativos; 576 sem localização padrão; zero localizações ativas disponíveis. A tela informa essa condição e mantém o campo de endereço sem opções — nenhum endereço fictício foi criado. O cadastro/ativação de localizações é dependência operacional para concluir o endereçamento.
