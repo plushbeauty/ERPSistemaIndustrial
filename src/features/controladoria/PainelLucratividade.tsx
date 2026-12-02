@@ -36,7 +36,7 @@ export default function PainelLucratividade() {
 
   const load = async () => {
     if (loading) return
-    if (!month || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    if (!month || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
       setError('Informe uma competência válida.')
       return
     }
