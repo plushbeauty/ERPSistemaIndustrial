@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "e1105ff1450b13e74ce8e0685bf480664dfd783a",
+      "sha": "789c516338da0d1dc7533576de50fd5a44861c6e",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01 — filtros de competência e margem alvo, pedidos reais por tenant, custo industrial e status da margem",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "WIREFRAME E INTEGRAÇÃO AUTORIZADOS PELO PROPRIETÁRIO EM 2026-11-10; sem dados fictícios e com limite de 1.000 pedidos."
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-PAGINACAO-TENANT-20261202-02 — paginação completa de pedidos, itens e clientes por empresa ativa; sem limite artificial de 1.000 registros; estados vazios reais.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO DA ROTINA REAL AUTORIZADA; consultas multiempresa com empresa_id e paginação completa; sem dados fictícios."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
