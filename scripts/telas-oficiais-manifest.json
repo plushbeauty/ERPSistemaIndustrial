@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "2208dfa37a88873aaeb4d3840a188885c9d884ca",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 + REV-HOME-MODAL-MODULO-20261202-01 — arte do carrossel e atalhos de módulos abrem painel flutuante acessível com detalhes do módulo selecionado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO DE NAVEGAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; cinco artes oficiais preservadas."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
+      "sha": "ce746f5a3c14996020073f7eb4753b9f2bcdd653",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 (\"TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO\", \"ARRUMAR TAMANHO PADRAO 13PX\" NO MENU DO TOPO)"
+      "revisao": "REV-VITRINE-PUBLICA-20261101-01 + REV-HOME-MODAL-MODULO-20261202-01 — estilos responsivos e acessíveis do painel flutuante dos módulos.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; identidade e artes originais preservadas."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
