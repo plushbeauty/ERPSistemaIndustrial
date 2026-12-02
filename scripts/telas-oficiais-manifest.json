@@ -357,7 +357,7 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "2ecf351d56f60c4485746e6e732774ef28e03eb1",
+      "sha": "e7fa3693b35c567c150ef6485cf4e01d8e28cce0",
       "autor": "FernandoSch",
       "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-05 — SKU varchar(50), precisão de seis casas, preservação de endereço e saldo nulo sem conversão para zero.",
       "aprovadaEm": "2026-12-02",
@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ProdutosWorkspacePanels.tsx",
-      "sha": "630e4ca162555b14aff46c1250e5e436f4bffd5e",
+      "sha": "4a3c7f343d58c118ace8a133bfbb284de7c751be",
       "autor": "FernandoSch",
       "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — indicadores reais; saldo nulo permanece desconhecido e não é convertido em zero.",
       "aprovadaEm": "2026-12-02",
