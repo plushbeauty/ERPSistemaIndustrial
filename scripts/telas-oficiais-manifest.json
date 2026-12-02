@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "ce746f5a3c14996020073f7eb4753b9f2bcdd653",
+      "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 + REV-HOME-MODAL-MODULO-20261202-01 — estilos responsivos e acessíveis do painel flutuante dos módulos.",
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 — folha de estilo preservada exatamente conforme deployment READY 5fd2Q8u6u; estilos aprovados da home estática.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; identidade e artes originais preservadas."
+      "statusAprovacao": "FOLHA DE ESTILO DA HOME APROVADA PELO PROPRIETÁRIO — hash do deployment READY 5fd2Q8u6u fixado."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
