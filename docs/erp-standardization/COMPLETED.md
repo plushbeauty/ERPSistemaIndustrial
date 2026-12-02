@@ -152,3 +152,11 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Scanner mobile: câmera traseira preferencial via `facingMode: environment`, fallback por lista de dispositivos; o elemento já utiliza `autoPlay`, `muted` e `playsInline`.
 - AccessGate: aceita `MASTER` e `SUPER_ADMIN`, mantendo os demais critérios de segurança. Conta Master atual conferida no banco.
 - Homologação pendente: typecheck, lint, build, testes E2E, câmera em aparelhos reais, teste com NF-e autorizada e operações reais de moagem/terceiros. Não houve deploy de produção.
+
+
+## Validação Vercel e contrato visual (2026-12-02)
+
+- O build Vercel executou os gates de ambiente Supabase, identidade Master e contrato de reset com PASS. Parou em `verify:approved-ui-lock`, que exigia exatamente 18 rotas revisadas no selo laranja; faltava `/pageprincipal/vendas/carteira`.
+- Corrigido `src/components/layout/ERPHorizontalShell.tsx` para incluir a carteira de vendas no conjunto oficial de 18 rotas. Commit: `cfbdd6e516892b469ecf1cc6f2815a7453e13cf8`.
+- A repetição do build/preview foi bloqueada pela quota diária da Vercel (`api-deployments-free-per-day`, aguardar 24 horas). A correção do gate ainda não tem evidência de build PASS.
+- Não foi aberto PR porque a branch base histórica `prod-telas-novas` não está disponível no repositório conectado; nenhuma branch de produção foi alterada.
