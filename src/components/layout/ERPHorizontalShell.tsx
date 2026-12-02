@@ -483,7 +483,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-menu-search{margin:9px 10px 7px;flex:0 0 30px}
         .erp-windows-menu-list{padding:0 6px 8px;overflow:auto;min-height:0}
         .erp-windows-menu-row{min-height:34px;display:flex;align-items:center;border:1px solid transparent}
-        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}.erp-windows-menu-row.is-updated{background:#fff7ed;border-color:#fdba74}.erp-windows-menu-row.is-updated .erp-windows-menu-main{color:#c2410c;font-weight:900}.erp-windows-updated-mark{display:inline-flex;margin-left:auto;border-radius:3px;background:#f59e0b;color:#422006;padding:2px 5px;font-size:8px;font-weight:900}
+        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}.erp-windows-menu-row.is-updated{background:#fff;border-color:#d3e3ea}.erp-windows-menu-row.is-updated .erp-windows-menu-main{color:#123b50;font-weight:800}.erp-windows-updated-mark{display:inline-flex;margin-left:auto;align-items:center;border-radius:3px;background:#F97316;color:#fff;padding:2px 5px;font-size:8px;font-weight:900;line-height:12px;letter-spacing:.04em}
         .erp-windows-menu-main{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:9px;padding:0 8px;border:0;background:transparent;text-align:left;color:#1e293b;font-size:11px;cursor:pointer}
         .erp-windows-menu-main span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .erp-windows-menu-main:hover,.erp-windows-menu-expand:hover{background:#f1f5f9}
