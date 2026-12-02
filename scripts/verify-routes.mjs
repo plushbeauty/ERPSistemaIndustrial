@@ -54,8 +54,13 @@ const tabletRouteSet = new Set(tabletRoutes)
 const menuRoutes = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
 const actionPanelRoots = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'[^}]*action:[ ]*'(?:moduleTablet|sgqTablet|pcpTablet)'/g)].map(([, route]) => route)
 const requiredMenuRoutes = [...new Set(menuRoutes.filter(route => !actionPanelRoots.includes(route)))]
+const menuRouteRedirects = new Map(
+  [...app.matchAll(/<Route\\s+path=["']([^"']+)["']\\s+element=\\{<Navigate\\s+to=["']([^"']+)["']\\s+replace\\s*\\/>\\}/g)]
+    .map(([, from, to]) => [from.startsWith('/') ? from : `/pageprincipal/${from}`, to]),
+)
 for (const route of requiredMenuRoutes) {
-  if (!tabletRouteSet.has(route)) failures.push(`Menu route ${route} is missing from its floating module panel.`)
+  const panelTarget = menuRouteRedirects.get(route) ?? route
+  if (!tabletRouteSet.has(panelTarget)) failures.push(`Menu route ${route} (resolved to ${panelTarget}) is missing from its floating module panel.`)
 }
 for (const route of [...new Set(tabletRoutes)]) {
   if (!declaredWorkspaceRoutes.has(route)) failures.push(`Floating module panel route ${route} has no matching PagePrincipal route.`)
