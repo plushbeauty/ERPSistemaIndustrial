@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 241,
+  "totalTelas": 245,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1805,11 +1805,11 @@
     },
     {
       "path": "src/AppEntryV2.tsx",
-      "sha": "cb28cbe81f965245633fc6540e1e1720e62f6bf8",
-      "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-MOLDES-SETUP-20261202-01 — rotas autenticadas Produção / PCP registradas; rota legada de moldes direcionada ao cadastro único.",
+      "sha": "c6c2687a51db72bc1105249b089d1701c80ba08a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ROTAS-MES-TERMINAL-20261202-01 — rotas de MES, terminal de máquina e movimentações de estoque registradas.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     },
     {
       "path": "src/components/PCPTabletMenuModal.tsx",
@@ -1837,19 +1837,19 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "caf8ec904999d1dbf6ef1a9f273b833f5ca24eba",
+      "sha": "e641f24317994e7a2f824f72364466127dee7e1e",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — entrada do painel financeiro no menu e estado genérico dos painéis por módulo.; rotas e painel Financeiro centralizados e validados",
+      "revisao": "REV-MENU-TABLET-MODULOS-20261202-02 — atalhos Tablet PCP, Financeiro, Chão de Fábrica e Configurações.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "e46694b80d13243528acc026ec4ce52e02d6d9f9",
+      "sha": "d33b4e6020fe882e9921aa6719561927f709bd95",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — renderizador compartilhado para todos os painéis de módulo.; rotas e painel Financeiro centralizados e validados",
+      "revisao": "REV-TABLET-MODULOS-20261202-03 — renderizador compartilhado com painel Chão de Fábrica.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     },
     {
       "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
@@ -1877,11 +1877,11 @@
     },
     {
       "path": "src/components/TabletModulos/index.ts",
-      "sha": "b370f21a901364cfddb390e869efc7664bb70470",
+      "sha": "ef6c00f5fbf77cf9ca23f7b3738553b7c51696fb",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — exports públicos dos catálogos por módulo.; rotas e painel Financeiro centralizados e validados",
+      "revisao": "REV-TABLET-MODULOS-20261202-03 — exporta catálogo Chão de Fábrica e demais módulos.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     },
     {
       "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
@@ -1930,6 +1930,38 @@
       "revisao": "REV-TABLET-MODULOS-20261202-02 — contrato de tipos compartilhados dos painéis.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+      "sha": "3f2970d5f339b8f6945e88a23b258eef7db696c1",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CHAO-FABRICA-20261202-01 — catálogo próprio para MES, Terminal, Portal, Apontamento e Postos.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "ebe86508f9103f5a81571b8c2f605a1640bc8951",
+      "autor": "FernandoSchu",
+      "revisao": "REV-MES-CHAO-FABRICA-20261202-01 — rota ativa, view real com filtro empresa, RBAC PCP + production.read.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "d365f5f69f78b5f0877a61284bee49403f576821",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TERMINAL-MAQUINA-20261202-01 — rota ativa, view real com filtro empresa, RPC transacional e RBAC.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+      "sha": "d4b20a7a93e86353064acedf25edb88cc5f79554",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-MOVIMENTACOES-20261202-01 — imports corrigidos e rota conectada ao menu/Tablet; validação de build pendente.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     }
   ]
 }
