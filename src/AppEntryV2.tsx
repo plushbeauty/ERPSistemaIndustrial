@@ -1,4 +1,5 @@
 import { Suspense, lazy, type ComponentType, type ReactNode } from 'react'
+import FiscalModuleLayout from './components/fiscal/FiscalModuleLayout'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ERPHorizontalShell from './components/layout/ERPHorizontalShell'
 import QualityPlanGate from './components/quality/QualityPlanGate'
@@ -389,11 +390,11 @@ export default function AppEntryV2() {
               <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><CustomerDnList /></QualityPlanGate>} />
               <Route path="financeiro/notas-debito/configuracoes" element={<QualityPlanGate><CustomerDnSettings /></QualityPlanGate>} />
               <Route path="financeiro/notas-debito/:id/pod" element={<QualityPlanGate><CustomerDnPod /></QualityPlanGate>} />
-              <Route path="fiscal/ano" element={<QualityPlanGate><AnoFiscal /></QualityPlanGate>} />
-              <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
-              <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><AuditoriaDocumental /></QualityPlanGate>} />
-              <Route path="fiscal/estorno" element={<QualityPlanGate><EstornoLancamentos /></QualityPlanGate>} />
-              <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeral /></QualityPlanGate>} />
+              <Route path="fiscal/ano" element={<QualityPlanGate><FiscalModuleLayout><AnoFiscal /></FiscalModuleLayout></QualityPlanGate>} />
+              <Route path="fiscal/classificacao" element={<QualityPlanGate><FiscalModuleLayout><ClassificacaoFiscal /></FiscalModuleLayout></QualityPlanGate>} />
+              <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><FiscalModuleLayout><AuditoriaDocumental /></FiscalModuleLayout></QualityPlanGate>} />
+              <Route path="fiscal/estorno" element={<QualityPlanGate><FiscalModuleLayout><EstornoLancamentos /></FiscalModuleLayout></QualityPlanGate>} />
+              <Route path="fiscal/razao" element={<QualityPlanGate><FiscalModuleLayout><PainelRazaoGeral /></FiscalModuleLayout></QualityPlanGate>} />
               <Route path="master" element={<Master />} />
               {/* Ordem do proprietario em 2026-11-04: "MANDEI TELA NOVA E NAO FOI APLICADO" e "NAO DEIXAR
                   VARIAS TELAS COM MESMA FUNCÇAO". A tela nova (modulo em abas) passa a ser o cadastro
@@ -549,7 +550,7 @@ export default function AppEntryV2() {
               <Route path="tabelas-preco" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
               <Route path="catalogo" element={<Navigate to="/pageprincipal/vendas/catalogo-digital" replace />} />
               <Route path="relatorios" element={<DiretoriaDashboard />} />
-              <Route path="fiscal/previsao-caixa" element={<QualityPlanGate><FiscalPrevisaoCaixa /></QualityPlanGate>} />
+              <Route path="fiscal/previsao-caixa" element={<QualityPlanGate><FiscalModuleLayout><FiscalPrevisaoCaixa /></FiscalModuleLayout></QualityPlanGate>} />
               <Route path="fiscal/carteira-nfe" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="fiscal/impostos" element={<QualityPlanGate><FiscalImpostos /></QualityPlanGate>} />
               <Route path="fiscal/pendencias" element={<QualityPlanGate><FiscalPendencias /></QualityPlanGate>} />
