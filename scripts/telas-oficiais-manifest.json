@@ -1821,19 +1821,19 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "c0370c03c0df66763e833c72270a79c8302e290d",
+      "sha": "79090ed1006455c8e8ac9d079c45221468d1f030",
       "autor": "FernandoSch",
-      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-04 — CRUD tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes; atualização tipada.",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-05 — CRUD e manutenção tenant-scoped; permissões production.read/create/update alinhadas às políticas RLS reais.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "b8d86c9b9d6f9119446af29b33992fef5cd5556e",
+      "sha": "e0053a74665c0bf4db04df3e1845433a1a33c357",
       "autor": "FernandoSch",
-      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — execução SMED ligada às tabelas reais, RBAC, RPC transacional e controles touch.",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-03 — setup SMED e RPC transacional com RBAC pcp + production.read/create/update e controles touch.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
