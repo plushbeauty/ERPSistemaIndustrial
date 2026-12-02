@@ -213,7 +213,7 @@ export default function EstornoLancamentos() {
               {busy ? 'Processando…' : 'Executar estorno'}
             </button>
           </div>
-          {selected && <p className="mt-3 text-[11px] text-[#5d7482]">Selecionado: {selected.document} · {selected.sourceTable} · {money(selected.valor)} · {selected.status}</p>}
+          {selected && <p className="mt-3 text-[11px] text-[#5d7482]">Selecionado: {selected.documento} · {selected.sourceTable} · {money(selected.valor)} · {selected.status}</p>}
         </section>
         <section className="max-h-[360px] overflow-auto rounded-lg border border-[#d3e3ea] bg-white shadow-sm">
           <table className="w-full min-w-[980px] border-collapse text-[11px]">
