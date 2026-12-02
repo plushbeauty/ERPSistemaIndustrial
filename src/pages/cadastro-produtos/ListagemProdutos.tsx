@@ -254,12 +254,13 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 <input maxLength={100} className={input} value={draft.categoria} onChange={(event) => setDraft((current) => ({ ...current, categoria: event.target.value }))}/>
               </label>
               <label className={label}>Localização padrão
-                <select disabled={Boolean(draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id)) || !locations.some((location) => location.ativo)} className={input + ' disabled:bg-slate-100 disabled:text-slate-500'} value={draft.localizacao_padrao_id} onChange={(event) => setDraft((current) => ({ ...current, localizacao_padrao_id: event.target.value }))}>
+                <select disabled={Boolean(draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id)) || (!draft.localizacao_padrao_id && !locations.some((location) => location.ativo))} className={input + ' disabled:bg-slate-100 disabled:text-slate-500'} value={draft.localizacao_padrao_id} onChange={(event) => setDraft((current) => ({ ...current, localizacao_padrao_id: event.target.value }))}>
                   <option value="">Sem localização padrão</option>
                   {locations.map((location) => <option key={location.id} value={location.id} disabled={!location.ativo}>{location.codigo} · {location.nome}{location.tipo ? ' · ' + location.tipo : ''}{location.ativo ? '' : ' · INATIVA'}</option>)}
                   {draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id) && <option value={draft.localizacao_padrao_id}>Endereço já vinculado · sem acesso de leitura</option>}
                 </select>
               </label>
+              {draft.localizacao_padrao_id && !locations.some((location) => location.id === draft.localizacao_padrao_id) && <p className="md:col-span-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[9px] text-amber-900">O endereço atual não está disponível para leitura neste perfil. Ele será preservado ao salvar; para alterá-lo, solicite acesso de leitura às localizações de estoque.</p>}
               <label className={label}>Ponto de reposição
                 <input type="number" min="0" step="0.000001" className={input} value={draft.ponto_reposicao} onChange={(event) => setDraft((current) => ({ ...current, ponto_reposicao: event.target.value }))}/>
               </label>
