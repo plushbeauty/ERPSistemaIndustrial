@@ -1,0 +1,1139 @@
+/*
+@REVISAO: REV-SHELL-HORIZONTAL-ESCOPADO-20261129-02
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: move o chrome, a ajuda e as notificações para uma folha escopada em tokens OKLCH e compacta o filtro/estado do sino.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+*/
+.erp-horizontal-shell {
+  --shell-control: var(--erp-ui-control-height, 32px);
+  --shell-radius: var(--erp-ui-radius, 2px);
+  --shell-bg: var(--erp-ui-bg, oklch(0.975 0.008 240));
+  --shell-surface: var(--erp-ui-surface, oklch(1 0 0));
+  --shell-subtle: var(--erp-ui-surface-muted, oklch(0.958 0.012 240));
+  --shell-ink: var(--erp-ui-ink, oklch(0.27 0.045 245));
+  --shell-muted: var(--erp-ui-muted, oklch(0.53 0.035 245));
+  --shell-primary: var(--erp-ui-primary, oklch(0.56 0.105 232));
+  --shell-primary-hover: var(--erp-ui-primary-hover, oklch(0.49 0.11 232));
+  --shell-border: var(--erp-ui-border, oklch(0.88 0.02 240));
+  --shell-warning: var(--erp-ui-warning, oklch(0.68 0.14 68));
+  --shell-warning-bg: var(--erp-ui-warning-bg, oklch(0.97 0.04 85));
+  --shell-danger: var(--erp-ui-danger, oklch(0.56 0.19 25));
+  min-height: 100vh;
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  font-family: var(--gold-font-sans, "IBM Plex Sans", Inter, system-ui, sans-serif);
+}
+
+.erp-horizontal-shell .erp-windows-topbar {
+  height: 44px;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(190px, 245px) minmax(150px, 1fr) minmax(190px, 250px) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-surface);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1600;
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-windows-start-anchor {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.erp-horizontal-shell .erp-windows-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  background: var(--shell-ink);
+  color: oklch(1 0 0);
+}
+
+.erp-horizontal-shell .erp-windows-brand strong {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-logo {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  flex: 0 0 17px;
+  transform: skewY(-4deg);
+}
+
+.erp-horizontal-shell .erp-windows-logo i {
+  display: block;
+  background: oklch(1 0 0);
+}
+
+.erp-horizontal-shell .erp-windows-logo i:nth-child(2),
+.erp-horizontal-shell .erp-windows-logo i:nth-child(3) {
+  background: var(--shell-primary);
+}
+
+.erp-horizontal-shell .erp-windows-system-title {
+  grid-column: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.erp-horizontal-shell .erp-windows-system-title strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-system-title span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--shell-muted);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-quick-search,
+.erp-horizontal-shell .erp-windows-menu-search {
+  height: var(--shell-control);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  color: var(--shell-muted);
+  box-sizing: border-box;
+}
+
+.erp-horizontal-shell .erp-windows-quick-search {
+  grid-column: 3;
+}
+
+.erp-horizontal-shell .erp-windows-quick-search:focus-within,
+.erp-horizontal-shell .erp-windows-menu-search:focus-within {
+  border-color: var(--shell-primary);
+  outline: 2px solid color-mix(in oklch, var(--shell-primary) 20%, transparent);
+  outline-offset: 1px;
+}
+
+.erp-horizontal-shell .erp-windows-quick-search input,
+.erp-horizontal-shell .erp-windows-menu-search input {
+  width: 100%;
+  min-width: 0;
+  height: calc(var(--shell-control) - 2px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--shell-ink);
+  font-size: 11px;
+}
+
+.erp-horizontal-shell .erp-windows-quick-search button,
+.erp-horizontal-shell .erp-windows-menu-search button {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-windows-session {
+  grid-column: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  font-size: 10px;
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-windows-user {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 190px;
+  min-width: 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--shell-border);
+}
+
+.erp-horizontal-shell .erp-windows-user span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.erp-horizontal-shell .erp-windows-logout {
+  width: var(--shell-control);
+  height: var(--shell-control);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-windows-logout:hover {
+  background: var(--shell-subtle);
+  border-color: var(--shell-primary);
+}
+
+.erp-horizontal-shell .erp-windows-start-menu {
+  position: fixed;
+  top: auto;
+  bottom: 54px;
+  left: 12px;
+  width: min(340px, calc(100vw - 16px));
+  max-height: min(72vh, 620px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  box-shadow: 0 12px 32px oklch(0.2 0.03 245 / 20%);
+  z-index: 1800;
+}
+
+.erp-horizontal-shell .erp-windows-start-heading {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-subtle);
+}
+
+.erp-horizontal-shell .erp-windows-start-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.erp-horizontal-shell .erp-windows-start-heading strong {
+  font-size: 11px;
+}
+
+.erp-horizontal-shell .erp-windows-start-heading small {
+  font-size: 9px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-windows-start-heading > button {
+  width: var(--shell-control);
+  height: var(--shell-control);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-windows-menu-search {
+  margin: 9px 10px 7px;
+  flex: 0 0 var(--shell-control);
+}
+
+.erp-horizontal-shell .erp-windows-menu-list {
+  padding: 0 6px 8px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.erp-horizontal-shell .erp-windows-menu-row {
+  min-height: var(--shell-control);
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--shell-radius);
+}
+
+.erp-horizontal-shell .erp-windows-menu-row.is-active {
+  background: color-mix(in oklch, var(--shell-primary) 8%, var(--shell-surface));
+  border-color: color-mix(in oklch, var(--shell-primary) 24%, var(--shell-border));
+}
+
+.erp-horizontal-shell .erp-windows-menu-row.is-updated {
+  background: var(--shell-warning-bg);
+  border-color: color-mix(in oklch, var(--shell-warning) 45%, var(--shell-border));
+}
+
+.erp-horizontal-shell .erp-windows-menu-row.is-updated .erp-windows-menu-main {
+  color: var(--shell-warning);
+  font-weight: 800;
+}
+
+.erp-horizontal-shell .erp-windows-updated-mark,
+.erp-horizontal-shell .erp-windows-updated-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  border-radius: var(--shell-radius);
+  background: var(--shell-warning);
+  color: oklch(1 0 0);
+  padding: 2px 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-menu-main {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--shell-control) - 2px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  text-align: left;
+  color: var(--shell-ink);
+  font-size: 11px;
+}
+
+.erp-horizontal-shell .erp-windows-menu-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-menu-main:hover,
+.erp-horizontal-shell .erp-windows-menu-expand:hover {
+  background: var(--shell-subtle);
+}
+
+.erp-horizontal-shell .erp-windows-menu-expand {
+  width: var(--shell-control);
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-windows-menu-children {
+  margin: 0 0 4px 24px;
+  padding: 2px 0 2px 8px;
+  border-left: 1px solid var(--shell-border);
+}
+
+.erp-horizontal-shell .erp-windows-menu-children button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--shell-control);
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  text-align: left;
+  color: var(--shell-ink);
+  font-size: 10px;
+}
+
+.erp-horizontal-shell .erp-windows-menu-children button > svg {
+  flex: 0 0 auto;
+}
+
+.erp-horizontal-shell .erp-windows-menu-children button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-menu-children button:hover,
+.erp-horizontal-shell .erp-windows-menu-children button.is-active {
+  background: color-mix(in oklch, var(--shell-primary) 8%, var(--shell-surface));
+  color: var(--shell-primary);
+}
+
+.erp-horizontal-shell .erp-windows-menu-children button.is-rfq-active {
+  background: var(--shell-primary);
+  color: oklch(1 0 0);
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-windows-no-results {
+  margin: 12px 8px;
+  font-size: 10px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-windows-start-footer {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-top: 1px solid var(--shell-border);
+  background: var(--shell-subtle);
+  font-size: 10px;
+}
+
+.erp-horizontal-shell .erp-windows-start-footer span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.erp-horizontal-shell .erp-windows-start-footer button {
+  height: var(--shell-control);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+  font-size: 10px;
+}
+
+.erp-horizontal-shell .erp-windows-release-alert {
+  margin: 0;
+  padding: 7px 12px;
+  background: var(--shell-danger);
+  color: oklch(1 0 0);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.erp-horizontal-shell .erp-windows-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1500;
+  height: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  border-top: 1px solid var(--shell-border);
+  background: color-mix(in oklch, var(--shell-surface) 96%, transparent);
+  box-shadow: 0 -4px 16px oklch(0.2 0.03 245 / 10%);
+  backdrop-filter: blur(18px);
+  box-sizing: border-box;
+}
+
+.erp-horizontal-shell .erp-windows-taskbar-pinned {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+}
+
+.erp-horizontal-shell .erp-taskbar-app {
+  position: relative;
+  width: 40px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-taskbar-app:hover {
+  background: var(--shell-subtle);
+  border-color: var(--shell-border);
+  color: var(--shell-primary);
+}
+
+.erp-horizontal-shell .erp-taskbar-app.is-active {
+  background: var(--shell-warning-bg);
+  border-color: var(--shell-warning);
+  color: var(--shell-warning);
+}
+
+.erp-horizontal-shell .erp-taskbar-app.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  height: 3px;
+  border-radius: var(--shell-radius);
+  background: var(--shell-warning);
+}
+
+.erp-horizontal-shell .erp-taskbar-start {
+  width: auto;
+  min-width: 76px;
+  padding: 0 12px;
+  gap: 7px;
+  background: color-mix(in oklch, var(--shell-primary) 8%, var(--shell-surface));
+  border-color: var(--shell-border);
+}
+
+.erp-horizontal-shell .erp-taskbar-start-mark {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--shell-radius);
+  background: var(--shell-ink);
+  color: oklch(1 0 0);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.erp-horizontal-shell .erp-taskbar-start-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-windows-taskbar-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 10px;
+}
+
+.erp-horizontal-shell .erp-taskbar-company {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-windows-taskbar-status time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--shell-border);
+  padding-left: 10px;
+}
+
+.erp-horizontal-shell .erp-horizontal-workspace {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 96px);
+  padding: 8px 8px 60px;
+  box-sizing: border-box;
+  background: var(--shell-bg);
+}
+
+.erp-horizontal-shell .erp-help-assistant {
+  position: fixed;
+  right: 18px;
+  bottom: 82px;
+  z-index: 2200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.erp-horizontal-shell .erp-help-floating-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 12px 0 6px;
+  border: 1px solid var(--shell-primary);
+  border-radius: var(--shell-radius);
+  background: var(--shell-ink);
+  color: oklch(1 0 0);
+  box-shadow: 0 4px 14px oklch(0.2 0.03 245 / 25%);
+}
+
+.erp-horizontal-shell .erp-help-floating-button:hover {
+  background: var(--shell-primary-hover);
+}
+
+.erp-horizontal-shell .erp-help-floating-avatar,
+.erp-horizontal-shell .erp-help-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--shell-primary);
+  color: oklch(1 0 0);
+}
+
+.erp-horizontal-shell .erp-help-floating-avatar {
+  width: 30px;
+  height: 30px;
+}
+
+.erp-horizontal-shell .erp-help-floating-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel {
+  width: min(390px, calc(100vw - 28px));
+  max-height: min(72vh, 680px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  box-shadow: 0 12px 36px oklch(0.2 0.03 245 / 24%);
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: var(--shell-ink);
+  color: oklch(1 0 0);
+}
+
+.erp-horizontal-shell .erp-help-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header strong {
+  font-size: 12px;
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header small {
+  font-size: 10px;
+  color: color-mix(in oklch, var(--shell-surface) 75%, transparent);
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header > button {
+  width: var(--shell-control);
+  height: var(--shell-control);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: oklch(1 0 0);
+}
+
+.erp-horizontal-shell .erp-help-assistant-panel > header > button:hover {
+  background: color-mix(in oklch, oklch(1 0 0) 14%, transparent);
+}
+
+.erp-horizontal-shell .erp-help-assistant-content {
+  overflow: auto;
+  padding: 13px 15px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.erp-horizontal-shell .erp-help-assistant-content h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-help-assistant-content p {
+  margin: 0 0 11px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-help-assistant-content strong {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 11px;
+}
+
+.erp-horizontal-shell .erp-help-assistant-content ol,
+.erp-horizontal-shell .erp-help-assistant-content ul {
+  margin: 4px 0 9px;
+  padding-left: 19px;
+}
+
+.erp-horizontal-shell .erp-help-assistant-content li {
+  margin-bottom: 4px;
+}
+
+.erp-horizontal-shell .erp-help-assistant-content .erp-help-status {
+  display: block;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--shell-border);
+  color: var(--shell-muted);
+  font-size: 9px;
+}
+
+.erp-horizontal-shell .erp-help-center-link {
+  min-height: var(--shell-control);
+  margin-top: 10px;
+  padding: 0 10px;
+  border: 1px solid var(--shell-primary);
+  border-radius: var(--shell-radius);
+  background: var(--shell-primary);
+  color: oklch(1 0 0);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-sector-notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.erp-horizontal-shell .erp-sector-notification-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.erp-horizontal-shell .erp-sector-notification-trigger {
+  position: relative;
+  width: var(--shell-control);
+  height: var(--shell-control);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-sector-notification-trigger:hover {
+  background: var(--shell-warning-bg);
+  border-color: var(--shell-warning);
+  color: var(--shell-warning);
+}
+
+.erp-horizontal-shell .erp-sector-notification-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  padding: 0 3px;
+  border: 1px solid var(--shell-surface);
+  border-radius: 50%;
+  background: var(--shell-danger);
+  color: oklch(1 0 0);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 2100;
+  width: min(390px, calc(100vw - 20px));
+  max-height: min(72vh, 560px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  box-shadow: 0 14px 36px oklch(0.2 0.03 245 / 20%);
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > header {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-subtle);
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > header strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > header small {
+  font-size: 9px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > header button {
+  width: var(--shell-control);
+  height: var(--shell-control);
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-ink);
+  font-size: 20px;
+}
+
+.erp-horizontal-shell .erp-sector-notification-filter {
+  min-height: var(--shell-control);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 11px;
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-surface);
+}
+
+.erp-horizontal-shell .erp-sector-notification-filter label {
+  color: var(--shell-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.erp-horizontal-shell .erp-sector-notification-filter select {
+  height: var(--shell-control);
+  max-width: 220px;
+  padding: 0 24px 0 8px;
+  border: 1px solid var(--shell-border);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.erp-horizontal-shell .erp-sector-notification-list {
+  overflow: auto;
+  min-height: 0;
+}
+
+.erp-horizontal-shell .erp-sector-notification-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--shell-border);
+  border-radius: 0;
+  background: var(--shell-surface);
+  text-align: left;
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-sector-notification-item:hover {
+  background: var(--shell-subtle);
+}
+
+.erp-horizontal-shell .erp-sector-notification-item.is-unread {
+  background: var(--shell-warning-bg);
+}
+
+.erp-horizontal-shell .erp-sector-notification-item.is-unread .erp-sector-notification-item-body > strong {
+  font-weight: 800;
+}
+
+.erp-horizontal-shell .erp-sector-notification-more {
+  width: 100%;
+  min-height: var(--shell-control);
+  padding: 7px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--shell-border);
+  border-radius: 0;
+  background: var(--shell-subtle);
+  color: var(--shell-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-icon {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 17px;
+  margin-top: 1px;
+  color: var(--erp-ui-success, var(--shell-primary));
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-icon i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--shell-danger);
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-body strong {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-body > span {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.erp-horizontal-shell .erp-sector-notification-item-body small {
+  font-size: 8px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-sector-notification-empty,
+.erp-horizontal-shell .erp-sector-notification-error,
+.erp-horizontal-shell .erp-sector-notification-status {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-sector-notification-error {
+  color: var(--shell-danger);
+}
+
+.erp-horizontal-shell .erp-sector-notification-status {
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-warning-bg);
+  color: var(--shell-ink);
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > footer {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px;
+  border-top: 1px solid var(--shell-border);
+  background: var(--shell-subtle);
+  font-size: 9px;
+  color: var(--shell-muted);
+}
+
+.erp-horizontal-shell .erp-sector-notification-panel > footer button {
+  min-height: var(--shell-control);
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-primary);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.erp-horizontal-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--shell-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .erp-horizontal-shell {
+    --shell-control: max(var(--erp-ui-control-height, 32px), 36px);
+  }
+
+  .erp-horizontal-shell .erp-windows-topbar {
+    grid-template-columns: auto minmax(110px, 170px) minmax(140px, 1fr) auto;
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .erp-horizontal-shell .erp-windows-user {
+    max-width: 120px;
+    padding-left: 5px;
+  }
+}
+
+@media (max-width: 650px) {
+  .erp-horizontal-shell {
+    --shell-control: 40px;
+  }
+
+  .erp-horizontal-shell .erp-windows-topbar {
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 1fr) auto;
+    gap: 4px;
+    padding: 0 4px;
+  }
+
+  .erp-horizontal-shell .erp-windows-brand {
+    padding: 0 5px;
+    gap: 5px;
+  }
+
+  .erp-horizontal-shell .erp-windows-brand strong {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .erp-horizontal-shell .erp-windows-quick-search {
+    display: none;
+  }
+
+  .erp-horizontal-shell .erp-windows-system-title {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .erp-horizontal-shell .erp-windows-system-title strong {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .erp-horizontal-shell .erp-windows-system-title span,
+  .erp-horizontal-shell .erp-windows-user span {
+    display: none;
+  }
+
+  .erp-horizontal-shell .erp-windows-session {
+    grid-column: 3;
+    gap: 4px;
+  }
+
+  .erp-horizontal-shell .erp-windows-user {
+    max-width: 24px;
+    padding-left: 4px;
+  }
+
+  .erp-horizontal-shell .erp-windows-taskbar {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .erp-horizontal-shell .erp-windows-taskbar-pinned {
+    gap: 2px;
+  }
+
+  .erp-horizontal-shell .erp-taskbar-app {
+    width: 35px;
+  }
+
+  .erp-horizontal-shell .erp-taskbar-company {
+    display: none;
+  }
+
+  .erp-horizontal-shell .erp-windows-taskbar-status {
+    font-size: 9px;
+  }
+
+  .erp-horizontal-shell .erp-help-assistant {
+    right: 12px;
+    bottom: 76px;
+  }
+
+  .erp-horizontal-shell .erp-help-assistant-panel {
+    max-height: 68vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-horizontal-shell * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .erp-horizontal-shell .erp-windows-topbar,
+  .erp-horizontal-shell .erp-windows-taskbar,
+  .erp-horizontal-shell .erp-help-assistant,
+  .erp-horizontal-shell .print-hidden {
+    display: none !important;
+  }
+
+  .erp-horizontal-shell,
+  .erp-horizontal-shell .erp-horizontal-workspace {
+    min-height: 0 !important;
+    background: oklch(1 0 0) !important;
+    padding: 0 !important;
+  }
+
+  .erp-horizontal-shell .erp-horizontal-workspace * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .erp-horizontal-shell thead {
+    display: table-header-group;
+  }
+
+  .erp-horizontal-shell tr {
+    break-inside: avoid;
+  }
+}
+

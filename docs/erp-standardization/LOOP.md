@@ -1,3 +1,9 @@
+<!--
+@REVISAO: REV-LOOP-20261129-02
+@DATA_REVISAO: 2026-11-29
+@ALTERACOES: registra o resultado real da rodada local e os bloqueios de runtime e deploy que permanecem abertos.
+@STATUS_APROVACAO: PENDENTE_VALIDACAO
+-->
 Atue como um engenheiro de software sênior executando correções diretas no repositório `plushbeauty/ERPSistemaIndustrial`.
 Vá direto ao código, sem introduções, planos teóricos, pedidos de confirmação ou relatórios antes de aplicar e commitar as alterações reais. Execute em sequência contínua até concluir 100% do `BACKLOG.md`.
 
@@ -129,3 +135,11 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 
 - Não reescreva componentes inteiros do zero; faça ajustes cirúrgicos preservando toda a regra de negócio existente.
 - Se encontrar impedimento real de ambiente, registre como `[BLOQUEIO AMBIENTAL]` com o log exato e siga para a próxima tela possível.
+
+## Resultado da rodada — 2026-11-29
+
+- Implementação local concluída para o sino único, ajuda contextual canônica, dashboard principal, scanner de estoque e entrada NF-e compartilhada.
+- Verificações executadas: 63/63 testes, TypeScript sem erros, lint sem erros, build Vite, `verify:build`, rotas, imports lazy, shells, ajuda, UI aprovada, migrations, NF-e, segurança, deploy, lockfile, CI, Vercel, telas oficiais e auditorias aplicáveis.
+- `[BLOQUEIO AMBIENTAL]` faltam credenciais públicas do Supabase e uma sessão autenticada para validar RLS, Realtime, gravação e navegação real. Log exato: `Mode: LOCAL`; `AVISO LOCAL/CI: variáveis reais não fornecidas; somente contrato estrutural será validado.`; `Public key configured: false`; `CRITICAL_ENV_ERROR: configure VITE_SUPABASE_URL e uma chave pública Supabase no ambiente.`
+- Nenhum módulo foi declarado homologado ou publicado; CI/Vercel Preview READY no SHA final continua pendente.
+
