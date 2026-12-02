@@ -79,7 +79,7 @@ export default function MRPIndustrial() {
     return product ? `${product.codigo} — ${product.nome}` : 'Produto não localizado nesta empresa'
   }, [productMap])
 
-  const loadNeeds = useCallback(async (runId: string, tenantId: string): Promise<Need[]> => {
+  const loadNeeds = useCallback(async (runId: string, tenantId: string): Promise<Need[] | null> => {
     if (!runId || !tenantId) {
       setNeeds([])
       setSelectedRun('')
@@ -103,7 +103,7 @@ export default function MRPIndustrial() {
     } catch (cause) {
       setNeeds([])
       setError(cause instanceof Error ? cause.message : 'Falha ao carregar as necessidades calculadas.')
-      return []
+      return null
     } finally {
       setLoadingNeeds(false)
     }
@@ -260,6 +260,7 @@ export default function MRPIndustrial() {
       const refreshed = await load(runId)
       if (!refreshed) throw new Error('O MRP foi executado, mas não foi possível atualizar o histórico.')
       const calculatedNeeds = await loadNeeds(runId, refreshed.empresaId)
+      if (calculatedNeeds === null) throw new Error('A execução foi registrada, mas não foi possível consultar as necessidades calculadas.')
       const notificationMessage = await notifyCriticalNeeds(refreshed.empresaId, runId, calculatedNeeds)
       setMessage(`Explosão MRP ${runId.slice(0, 8)} calculada e registrada. ${calculatedNeeds.length} componente(s) analisado(s).${notificationMessage}`)
     } catch (cause) {
