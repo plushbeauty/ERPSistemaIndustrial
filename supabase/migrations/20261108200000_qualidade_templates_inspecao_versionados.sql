@@ -67,7 +67,7 @@ create index if not exists idx_erp_qualidade_inspecao_template_itens_ordem
   on public.erp_qualidade_inspecao_template_itens (empresa_id, template_id, sequencia);
 
 -- A tabela pode existir desde o schema legado sem a FK composta de tenant.
-do $
+do $$
 begin
   if not exists (
     select 1 from pg_constraint
@@ -81,7 +81,7 @@ begin
       on delete cascade;
   end if;
 end;
-$;
+$$;
 
 create unique index if not exists uq_erp_produtos_empresa_id_id
   on public.erp_produtos (empresa_id, id);
