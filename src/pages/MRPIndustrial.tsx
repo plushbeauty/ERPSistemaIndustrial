@@ -135,7 +135,9 @@ export default function MRPIndustrial() {
       const hasPurchaseRead = purchaseResults.some(result => Boolean(result.data)) || Boolean(legacyPurchaseRead.data)
       const canExecute = Boolean(master.data) || (Boolean(productionResults[1]?.data) && hasPurchaseRead)
       setCanCreate(canExecute)
-      if (!canExecute && productionResults[1]?.data) {
+      if (!canExecute && !master.data && !productionResults[1]?.data) {
+        setMessage('Consulta liberada; para executar a explosão, solicite a permissão production.create.')
+      } else if (!canExecute && productionResults[1]?.data) {
         setMessage('Cálculo bloqueado: para considerar compras abertas sem subestimar a necessidade, o perfil também precisa de acesso de leitura a Compras.')
       }
 
