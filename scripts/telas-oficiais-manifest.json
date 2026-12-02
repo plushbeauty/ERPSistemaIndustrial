@@ -365,7 +365,7 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "e5ed70a7e2a8d4e30e1bab86b1e9f8de43c2d05f",
+      "sha": "0b7ecae81a6d3cf88f0007273a90953e0bf39fd7",
       "autor": "FernandoSch",
       "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — abas sincronizadas com URL, separação entre ficha nova/edição e rota da mesa centralizada; revisão autorizada em 2026-11-27.",
       "aprovadaEm": "2026-11-27",
