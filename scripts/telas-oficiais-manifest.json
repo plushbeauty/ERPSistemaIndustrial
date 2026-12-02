@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "5dfb539b7fe20f8b009690bea1a5ec9acd578633",
+      "sha": "2ecf351d56f60c4485746e6e732774ef28e03eb1",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-04 — SKU varchar(50), precisão numérica de seis casas e preservação explícita de endereço não visível/inativo.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-05 — SKU varchar(50), precisão de seis casas, preservação de endereço e saldo nulo sem conversão para zero.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
@@ -1789,9 +1789,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ProdutosWorkspacePanels.tsx",
-      "sha": "bb35ae988f817788671dbfe770450f06dd67c4ca",
+      "sha": "630e4ca162555b14aff46c1250e5e436f4bffd5e",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-02 — distingue produto sem endereço de referência de endereço sem permissão de leitura.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — indicadores reais; saldo nulo permanece desconhecido e não é convertido em zero.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
