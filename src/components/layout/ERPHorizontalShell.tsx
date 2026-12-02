@@ -16,6 +16,7 @@ type MenuItem = {
   action?: 'pcpTablet' | 'sgqTablet' | 'moduleTablet'
   tabletKey?: ModuleTabletKey
   minNivel?: number
+  tone?: 'orange'
   children?: MenuItem[]
 }
 
@@ -35,11 +36,13 @@ const menus: MenuItem[] = [
     { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
     { label: 'Importar Extratos', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
     { label: 'Retificação de Pedido', route: '/pageprincipal/financeiro/retificacao', icon: RotateCcw },
+    { label: 'Retificação Financeira', route: '/pageprincipal/financeiro/retificacao-titulos', icon: RotateCcw, tone: 'orange' },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen, tone: 'orange' },
     { label: 'Notas de Débito', route: '/pageprincipal/financeiro/notas-debito', icon: FileWarning },
     { label: 'Configurações de Notas de Débito', route: '/pageprincipal/financeiro/notas-debito/configuracoes', icon: Settings },
     { label: 'Custo padrão', route: '/pageprincipal/financeiro/custo-padrao' },
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
-    { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
+    { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar', icon: Wallet, tone: 'orange' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
     { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
@@ -382,7 +385,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     {hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
                   </div>
                   {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span></button> })}
+                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''} ${child.tone === 'orange' ? 'is-orange' : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span></button> })}
                   </div>}
                 </div>
               })}
@@ -516,6 +519,9 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         @media(max-width:900px){.erp-windows-topbar{grid-template-columns:auto minmax(110px,170px) minmax(140px,1fr) auto;gap:6px;padding:0 6px}.erp-windows-session{gap:5px}.erp-windows-session time{font-size:9px}.erp-windows-user{max-width:120px;padding-left:5px}.erp-windows-system-title strong{font-size:11px}}
         @media(max-width:650px){.erp-windows-topbar{height:48px;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.erp-windows-quick-search{display:none}.erp-windows-system-title{align-items:flex-start;text-align:left}.erp-windows-system-title strong{font-size:10px;letter-spacing:0}.erp-windows-system-title span{font-size:8px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px}.erp-windows-user span{display:none}}
         @media(prefers-reduced-motion:reduce){.erp-windows-start-menu{transition:none!important}}
+        .erp-windows-menu-children button.is-orange{border-left:3px solid #f97316;background:#fff7ed;color:#9a3412;font-weight:700}
+        .erp-windows-menu-children button.is-orange:hover{background:#ffedd5;color:#7c2d12}
+        .erp-windows-menu-children button.is-orange.is-active{background:#ea580c!important;border-left-color:#9a3412;color:#fff!important}
       `}</style>
     </div>
   )
