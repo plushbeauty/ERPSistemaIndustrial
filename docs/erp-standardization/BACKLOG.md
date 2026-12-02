@@ -287,3 +287,8 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - `verify-routes.mjs` passou a verificar tanto existência das rotas quanto cobertura dos destinos de menu nos painéis.
 - **Vercel:** Preview `READY` no commit `86611a5` comprovou o build do Top Card, imagem acionável, shell, CSS e contrato anti-regressão; esses quatro arquivos de runtime do Top Card permanecem idênticos ao HEAD. A lista ampliada de destinos do painel foi atualizada depois desse deployment. O HEAD atual `5edecc2` recebeu status `build-rate-limit`; ainda falta novo build para validar o conteúdo completo dos painéis no Preview.
 - **Status:** cobertura estática concluída; validação final do build e clique autenticado em browser permanecem abertos.
+
+## Pendências registradas em 2026-12-02
+
+- [ ] PCP-PARADAS-VERCEL-001 — reexecutar e validar o Preview do branch `feat/pcp-paradas-alertas-20261202-v2` após a liberação da cota diária do Vercel; confirmar a tela, o sino PCP e o relatório A4 em sessão autenticada.
+- [ ] SEC-DEPS-001 — tratar as 15 vulnerabilidades reportadas por `npm audit` (1 baixa, 8 moderadas, 4 altas e 2 críticas). Revisar separadamente as atualizações major de jsPDF e Vite; não aplicar `npm audit fix --force` sem regressão dedicada.
