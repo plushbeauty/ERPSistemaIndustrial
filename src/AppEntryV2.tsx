@@ -121,7 +121,6 @@ const Master = lazy(() => import('./pages/Master'))
 const PCPAreaFuncionario = lazy(() => import('./pages/PCPAreaFuncionario'))
 // Terminal do operador por cartão de ponto: o protótipo visual foi substituído por leitura real do RH + PCP (2026-11-04).
 const ChaoDeFabricaApontamento = lazy(() => import('./pages/ChaoDeFabricaApontamento'))
-const PCPCapacidade = lazy(() => import('./pages/PCPCapacidade'))
 const PCPCapacidadeFabril = lazyPage(() => import('./pages/pcp/capacidade-fabril/PCPCapacidadeFabril'), 'PCPCapacidadeFabril')
 const PCPOrdensProducao = lazyPage(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'), 'PCPOrdensProducao')
 const CadastroMoldesFerramentaria = lazyPage(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'), 'CadastroMoldesFerramentaria')
