@@ -28,12 +28,8 @@ export default function MobileScannerQRScreen() {
     void (async () => {
       try {
         if (!videoRef.current) return
-        const devices = await BrowserMultiFormatReader.listVideoInputDevices()
-        if (!active) return
-        const preferred = devices.find(device => /back|rear|environment|traseira/i.test(device.label))?.deviceId ?? devices[0]?.deviceId
-        if (!preferred) throw new Error('Nenhuma câmera disponível neste aparelho.')
         const reader = new BrowserMultiFormatReader()
-        controls = await reader.decodeFromVideoDevice(preferred, videoRef.current, result => {
+        const onDecode = (result: Parameters<NonNullable<Parameters<BrowserMultiFormatReader['decodeFromConstraints']>[2]>>[0]) => {
           if (!result || !active || busy) return
           const value = result.getText().trim()
           if (!value) return
@@ -55,7 +51,22 @@ export default function MobileScannerQRScreen() {
             setError(cause instanceof Error ? cause.message : 'Não foi possível enviar a leitura.')
             setCamera(false)
           }).finally(() => setBusy(false))
-        })
+        }
+        try {
+          controls = await reader.decodeFromConstraints(
+            { audio: false, video: { facingMode: { ideal: 'environment' } } },
+            videoRef.current,
+            onDecode,
+          )
+        } catch {
+          // Alguns navegadores móveis não interpretam facingMode; usa a câmera traseira
+          // identificada após a permissão, com fallback para a primeira câmera disponível.
+          const devices = await BrowserMultiFormatReader.listVideoInputDevices()
+          if (!active) return
+          const preferred = devices.find(device => /back|rear|environment|traseira/i.test(device.label))?.deviceId ?? devices[0]?.deviceId
+          if (!preferred) throw new Error('Nenhuma câmera disponível neste aparelho.')
+          controls = await reader.decodeFromVideoDevice(preferred, videoRef.current, onDecode)
+        }
         controlsRef.current = controls
       } catch (cause) {
         if (!active) return
