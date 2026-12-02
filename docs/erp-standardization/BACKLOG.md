@@ -405,3 +405,10 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] COM-PED-005 — Conectar pedido produzido e NF-e autorizada à fila de expedição/romaneio existente; não criar romaneio antes da NF-e autorizada e não liberar saída automaticamente.\n- [ ] MOB-SCAN-003 — Testar câmera em Android/iOS reais, HTTPS, expiração, QR reutilizado e latência Realtime em navegador homologado.
 - [ ] QA-ERP-ALL-001 — TypeScript, lint, build, auditoria de rotas e visual no navegador ainda precisam executar sobre o HEAD desta branch.
 - [ ] DEPLOY-001 — Preview Vercel permanece bloqueado pelo limite diário de deployments reportado anteriormente; aguardar janela de quota para homologar.
+
+## Diagnóstico de contratos — K200, moagem, NF-e e Master (2026-12-01)
+
+- [ ] FISC-BK-002 — K200 continua bloqueado: as três tabelas candidatas de movimentação (erp_estoque_movimentos, estoque_movimentacoes, estoque_movimentos) retornaram zero registros no banco consultado. Não há base para inferir sinal/tipo de movimento ou saldo histórico; não gerar saldo fiscal fictício.
+- [ ] FISC-BK-003 — Moagem/industrialização de terceiros: nenhuma tabela com nomes/contratos de moagem, reaproveitamento ou terceirização foi localizada no schema público consultado. Definir e implementar as origens transacionais vinculadas a erp_ordens_producao antes de apurar crédito real.
+- [ ] COM-PED-005 — Migration aditiva 20261201220000_erp_expedicao_romaneio_fila_nfe_autorizada.sql preparada na branch: cria fila idempotente ligada a erp_documentos_fiscais e enfileira apenas na transição de NF-e modelo 55 para status autorizada, quando chave, destinatário e dados logísticos estão completos. Ainda falta mapear pedido/itens e integrar a fila à criação operacional de erp_expedicoes; migration não aplicada ao banco.
+- [ ] AUTH-MASTER-001 — AccessGate alinhado ao helper SQL: aceita MASTER (cadastro atual) e SUPER_ADMIN, mantendo is_master=true, nivel_admin>=100, empresa_id=NULL, usuário ativo e não excluído. Validar por typecheck e teste de login E2E.
