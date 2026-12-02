@@ -8,6 +8,7 @@ const css = read('src/styles/module-tablet-panel.css')
 const files = [
   'src/components/TabletModulos/Qualidade/qualityTabletModules.ts',
   'src/components/TabletModulos/PCP/pcpTabletModules.ts',
+  'src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts',
   'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts',
   'src/components/TabletModulos/Fiscal/fiscalTabletModules.ts',
   'src/components/TabletModulos/Estoque/estoqueTabletModules.ts',
@@ -36,7 +37,7 @@ for (const file of files) {
   }
 }
 
-for (const key of ['sgq', 'pcp', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes']) {
+for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes']) {
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
 }
