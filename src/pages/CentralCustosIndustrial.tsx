@@ -50,6 +50,7 @@ type Product = {
   ativo: boolean
   unidade_venda: string | null
 }
+type BomItem = { id: string; sku_insumo: string; qtd: number; unidade: string; custo_unitario: number }
 type CostHistory = {
   id: string
   produto_id: string
@@ -129,6 +130,9 @@ export default function CentralCustosIndustrial() {
   const [technicalOperations, setTechnicalOperations] = useState(0)
   const [technicalLoading, setTechnicalLoading] = useState(false)
   const [technicalError, setTechnicalError] = useState('')
+  const [bomItems, setBomItems] = useState<BomItem[]>([])
+  const [bomLoading, setBomLoading] = useState(false)
+  const [bomError, setBomError] = useState('')
 
   const load = async () => {
     setLoading(true)
@@ -173,6 +177,8 @@ export default function CentralCustosIndustrial() {
   useEffect(() => { void load() }, [])
 
   const selected = products.find(product => product.id === calc.produto)
+  const bomMaterialUnit = useMemo(() => bomItems.reduce((sum, item) => sum + Number(item.qtd) * Number(item.custo_unitario), 0), [bomItems])
+  const materialSource = bomItems.length > 0 ? 'BOM real — erp_pcp_bom_itens' : 'Custo cadastrado do produto — sem itens BOM'
   const activeFixed = useMemo(() => fixed.filter(item => dateInForce(item, todayLocal())), [fixed])
   const incompatibleRateio = useMemo(
     () => selected ? activeFixed.filter(item => unitKey(item.unidade_rateio) !== unitKey(selected.unidade_venda)) : [],
@@ -185,7 +191,7 @@ export default function CentralCustosIndustrial() {
   const calculation = useMemo(() => {
     const quantity = numberValue(calc.qtd)
     const markup = numberValue(calc.markup)
-    const materialUnit = Number(selected?.custo_ultimo || selected?.custo_medio || 0)
+    const materialUnit = bomItems.length > 0 ? bomMaterialUnit : Number(selected?.custo_ultimo || selected?.custo_medio || 0)
     const materials = materialUnit * quantity
     const labor = numberValue(calc.mao)
     const machinesManual = numberValue(calc.maquina)
@@ -197,7 +203,7 @@ export default function CentralCustosIndustrial() {
     const losses = numberValue(calc.perda)
     const values = [quantity, markup, materialUnit, labor, machinesManual, energy, indirect, outsourcing, packaging, losses]
     const inputsValid = values.every(Number.isFinite) && quantity > 0 && markup >= 0 &&
-      materialUnit >= 0 && labor >= 0 && machinesManual >= 0 && energy >= 0 &&
+      materialUnit > 0 && labor >= 0 && machinesManual >= 0 && energy >= 0 &&
       indirect >= 0 && outsourcing >= 0 && packaging >= 0 && losses >= 0
     const fixedAllocated = invalidRateio.length === 0
       ? activeFixed.reduce((sum, item) => {
@@ -223,7 +229,7 @@ export default function CentralCustosIndustrial() {
       suggestedMarginPercent, practicedUnitPrice, practicedMarginPercent,
       inputsValid,
     }
-  }, [calc, selected, technicalCost, activeFixed, invalidRateio, incompatibleRateio])
+  }, [calc, selected, technicalCost, activeFixed, invalidRateio, incompatibleRateio, bomItems, bomMaterialUnit])
 
   useEffect(() => {
     let current = true
@@ -259,6 +265,36 @@ export default function CentralCustosIndustrial() {
     void loadTechnicalCost()
     return () => { current = false }
   }, [calc.produto])
+
+  useEffect(() => {
+    let current = true
+    async function loadBomCost() {
+      if (!calc.produto || !empresa) {
+        setBomItems([])
+        setBomError('')
+        setBomLoading(false)
+        return
+      }
+      setBomLoading(true)
+      setBomError('')
+      const result = await supabase.from('erp_pcp_bom_itens')
+        .select('id,sku_insumo,qtd,unidade,custo_unitario')
+        .eq('empresa_id', empresa)
+        .eq('produto_pai_id', calc.produto)
+        .order('created_at', { ascending: true })
+        .order('id', { ascending: true })
+      if (!current) return
+      if (result.error) {
+        setBomItems([])
+        setBomError(result.error.message)
+      } else {
+        setBomItems((result.data ?? []) as BomItem[])
+      }
+      setBomLoading(false)
+    }
+    void loadBomCost()
+    return () => { current = false }
+  }, [calc.produto, empresa])
 
   const fixedMonthlyTotal = activeFixed.reduce(
     (sum, item) => sum + Number(item.valor_mensal) * Number(item.percentual_rateio) / 100, 0,
@@ -420,6 +456,10 @@ export default function CentralCustosIndustrial() {
       showError('O custo técnico não foi consultado. Corrija a consulta antes de gravar a apuração.')
       return
     }
+    if (bomError) {
+      showError('A consulta da BOM falhou. Corrija a consulta antes de gravar a apuração.')
+      return
+    }
     if (invalidRateio.length) {
       showError('Gravação bloqueada: existe custo fixo ativo vigente com volume_base_mensal inválido. Corrija a base de rateio.')
       return
@@ -439,6 +479,7 @@ export default function CentralCustosIndustrial() {
         : 0
       const summary = [
         'Apuração planejada pela Central de Custos Industrial.',
+        'Materiais: ' + money(calculation.materials) + ' — origem: ' + materialSource + '.',
         'Custo técnico de operações consultado via RPC: ' + money(technicalCost) + ' (' + technicalOperations + ' operações).',
         'Custo de fabricação com absorção fixa: ' + money(calculation.total) + '.',
         'Custos fixos rateados: ' + money(calculation.fixedAllocated) + '.',
@@ -671,6 +712,25 @@ export default function CentralCustosIndustrial() {
 
           {selected && (
             <article className={cardClass}>
+              <div className="mb-2 flex items-center justify-between gap-2"><h3 className="text-xs font-bold">Engenharia — materiais da BOM</h3><span className="text-[10px] text-[#587482]">{bomLoading ? 'Consultando BOM…' : bomItems.length + ' componente(s)'}</span></div>
+              {bomError ? <p className="rounded bg-[#FFF1F1] p-2 text-xs text-[#9F3038]">{bomError}</p> : (
+                <>
+                  <div className="mb-2 flex items-center justify-between rounded bg-[#F4FBFD] p-2 text-xs"><span className="font-semibold">{materialSource}</span><strong>{money(bomItems.length > 0 ? bomMaterialUnit : Number(selected.custo_ultimo || selected.custo_medio || 0))} / unidade</strong></div>
+                  {bomItems.length > 0 ? (
+                    <div className="overflow-x-auto rounded border border-[#D3E3EA]">
+                      <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+                        <thead className="bg-[#123B50] text-white"><tr>{['Insumo','Quantidade','Unidade','Custo unitário','Custo componente'].map(label => <th key={label} className="px-2 py-2">{label}</th>)}</tr></thead>
+                        <tbody>{bomItems.map(item => <tr key={item.id} className="border-b border-[#E2EDF1] odd:bg-white even:bg-[#F4FBFD]"><td className="px-2 py-2">{item.sku_insumo}</td><td className="px-2 py-2">{Number(item.qtd).toLocaleString('pt-BR')}</td><td className="px-2 py-2">{item.unidade}</td><td className="px-2 py-2">{money(item.custo_unitario)}</td><td className="px-2 py-2">{money(Number(item.qtd) * Number(item.custo_unitario))}</td></tr>)}</tbody>
+                      </table>
+                    </div>
+                  ) : <p className="text-[10px] text-[#9A6A22]">BOM sem componentes cadastrados. A tela usa custo_ultimo ou custo_medio do cadastro do produto; se ambos forem zero, a gravação fica bloqueada.</p>}
+                </>
+              )}
+            </article>
+          )}
+
+          {selected && (
+            <article className={cardClass}>
               <div className="mb-2 flex items-center justify-between gap-2"><h3 className="text-xs font-bold">Engenharia — custo técnico das operações</h3><span className="text-[10px] text-[#587482]">{technicalLoading ? 'Consultando RPCs…' : technicalOperations + ' operação(ões)'}</span></div>
               {technicalError ? <p className="rounded bg-[#FFF1F1] p-2 text-xs text-[#9F3038]">{technicalError}</p> : <div className="grid gap-2 sm:grid-cols-2">
                 <div className="rounded bg-[#F4FBFD] p-2"><span className={labelClass}>Custo técnico via erp_calcular_custo_tecnico</span><strong className="text-sm">{money(technicalCost)}</strong></div>
@@ -692,7 +752,7 @@ export default function CentralCustosIndustrial() {
             <article className={cardClass}>
               <h3 className="mb-2 text-xs font-bold">Composição do lote</h3>
               <dl className="space-y-1 text-xs">
-                <div className="flex justify-between gap-2"><dt>Materiais (custo último / médio × quantidade)</dt><dd className="font-semibold tabular-nums">{money(calculation.materials)}</dd></div>
+                <div className="flex justify-between gap-2"><dt>Materiais (BOM ou custo cadastrado × quantidade)</dt><dd className="font-semibold tabular-nums">{money(calculation.materials)}</dd></div>
                 <div className="flex justify-between gap-2"><dt>Mão de obra</dt><dd className="font-semibold tabular-nums">{money(calculation.labor)}</dd></div>
                 <div className="flex justify-between gap-2"><dt>Máquinas + custo técnico de operações</dt><dd className="font-semibold tabular-nums">{money(calculation.machines)}</dd></div>
                 <div className="flex justify-between gap-2"><dt>Energia</dt><dd className="font-semibold tabular-nums">{money(calculation.energy)}</dd></div>
@@ -717,7 +777,7 @@ export default function CentralCustosIndustrial() {
                 <div className="rounded bg-[#F4FBFD] p-2"><span className={labelClass}>Margem real praticada sobre venda</span><strong className="text-sm">{calculation.practicedMarginPercent == null ? 'Sem preço praticado' : calculation.practicedMarginPercent.toFixed(2) + '%'}</strong></div>
               </div>
               <p className="mt-2 text-[10px] text-[#587482]">Preço sugerido unitário = custo unitário × (1 + markup%). Receita estimada do lote = preço sugerido unitário × quantidade.</p>
-              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || Boolean(technicalError) || invalidRateio.length > 0 || incompatibleRateio.length > 0 || !calculation.inputsValid}>
+              <button type="button" className={primaryButton + ' mt-3 w-full'} onClick={() => void saveCost()} disabled={saving || !selected || technicalLoading || bomLoading || Boolean(technicalError) || Boolean(bomError) || invalidRateio.length > 0 || incompatibleRateio.length > 0 || !calculation.inputsValid}>
                 <Calculator size={14} /> {saving ? 'Gravando…' : 'Gravar apuração planejada'}
               </button>
             </article>
