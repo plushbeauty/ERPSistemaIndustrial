@@ -1173,9 +1173,9 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "c1bc1c60b9291f8f14459c4beb3fe318ac2af881",
+      "sha": "ec83b76dbe7077f924dbeec32bc6cd30adad30ba",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-PARADAS-ALERTAS-20261202-01 — controles 36px, relógio do PostgreSQL, trava única por empresa, alertas PCP e relatório A4 preservado.",
+      "revisao": "REV-PCP-PARADAS-ALERTAS-20261202-02 — controles 36px, relógio do PostgreSQL, trava única por empresa, vínculo da sessão do operador, alertas PCP e relatório A4 preservado.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO FUNCIONAL E VISUAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; validação de build e Preview pendente."
     },
