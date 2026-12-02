@@ -44,6 +44,8 @@ const modules: readonly ModuleItem[] = [
   { number: 'P14', label: 'TABLET OPERADOR', description: 'Interface dedicada para apontamento no chão de fábrica.', route: '/pcp/tablet-operador', icon: Factory },
   { number: 'P15', label: 'PROGRAMAÇÃO GANTT', description: 'Programação visual das ordens por máquina e horário.', route: '/pcp/programacao-gantt', icon: CalendarDays },
   { number: 'P18', label: 'CHÃO DE FÁBRICA', description: 'Portal do funcionário: programação individual, CPP e apontamento de produção.', route: '/pcp/portal-operador', icon: Factory },
+  { number: 'P19', label: 'MOLDES / FERRAMENTARIA', description: 'Cadastro técnico, cavidades e manutenção preventiva.', route: '/pcp/moldes-ferramentaria', icon: Wrench },
+  { number: 'P20', label: 'TROCA DE MOLDE / SETUP', description: 'Cronômetro de setup, checklist e liberação da OP.', route: '/pcp/troca-molde-setup', icon: Wrench },
 ]
 
 export default function PCPTabletMenuModal({
