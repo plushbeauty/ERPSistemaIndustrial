@@ -14,9 +14,10 @@ import { fiscalTabletModules } from './Fiscal/fiscalTabletModules'
 import { estoqueTabletModules } from './Estoque/estoqueTabletModules'
 import { manutencaoTabletModules } from './Manutencao/manutencaoTabletModules'
 import { configuracoesTabletModules } from './Configuracoes/configuracoesTabletModules'
+import { chaoDeFabricaTabletModules } from './ChaoDeFabrica/chaoDeFabricaTabletModules'
 import '../../styles/module-tablet-panel.css'
 
-export type ModuleTabletKey = 'sgq' | 'pcp' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes'
+export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes'
 
 export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = {
   sgq: {
@@ -30,6 +31,12 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = 
     description: 'Planejamento, processos, capacidade e execução da produção.',
     icon: Factory,
     items: pcpTabletModules,
+  },
+  chao: {
+    label: 'Chão de Fábrica',
+    description: 'MES, terminal touch e apontamentos da operação.',
+    icon: Factory,
+    items: chaoDeFabricaTabletModules,
   },
   financeiro: {
     label: 'Financeiro',
