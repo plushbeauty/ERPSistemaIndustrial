@@ -6,8 +6,8 @@
  */
 import { useEffect, useState } from 'react'
 import { CheckCircle2, RefreshCw, Search, XCircle } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import VendasLayout from './VendasLayout'
+import { supabase } from '../../lib/supabaseClient'
+import VendasLayout from '../VendasLayout'
 
 type Row={id:string;numero:number;status:string;fiscal_status:string;fiscal_parecer:string|null;total:number;data_pedido:string;fornecedor_id:string}
 type Supplier={id:string;razao_social:string;nome_fantasia:string|null}

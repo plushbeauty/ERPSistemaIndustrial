@@ -19,11 +19,11 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, FileCheck2, FileText, Landmark, RefreshCw, Receipt, Search, ShieldCheck, Send } from 'lucide-react'
-import { supabase, invokeSecureEdgeFunction } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import { useSynqraLayout } from '../layout/SynqraLayoutContext'
-import { erroBancoNaoInstalado, MIGRACAO_LIBERACAO_ITEM_FISCAL } from '../lib/supabaseRpcStatus'
-import FiscalSidebar from '../components/fiscal/FiscalSidebar'
+import { supabase, invokeSecureEdgeFunction } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { useSynqraLayout } from '../../layout/SynqraLayoutContext'
+import { erroBancoNaoInstalado, MIGRACAO_LIBERACAO_ITEM_FISCAL } from '../../lib/supabaseRpcStatus'
+import FiscalSidebar from '../../components/fiscal/FiscalSidebar'
 
 type Tab = 'liberacao' | 'notas' | 'receber' | 'pagar' | 'relatorios'
 type Order = { id: string; numero: number; cliente_id: string; status: string; total: number }

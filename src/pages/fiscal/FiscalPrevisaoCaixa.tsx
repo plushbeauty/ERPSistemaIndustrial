@@ -18,7 +18,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownToLine, ArrowUpFromLine, LockKeyhole, RefreshCw } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
+import { supabase } from '../../lib/supabaseClient'
 
 // Interface estrita para o caixa industrial - Sem o uso de 'any'
 interface FinanceRow {

@@ -124,7 +124,7 @@
       "statusAprovacao": "DETERMINADO PELO PROPRIETARIO EM 2026-11-02 (\"Retificacao de Pedido para que serve"
     },
     {
-      "path": "src/features/fiscal/AnoFiscal.tsx",
+      "path": "src/pages/fiscal/AnoFiscal.tsx",
       "sha": "a05047e1953f4192ac623e28cc4eb4b015c2c1ef",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-ANO-FECHADO-20261202-01 — paginação por empresa, relógio do servidor e fechamento condicional; reabertura bloqueada",
@@ -132,7 +132,7 @@
       "statusAprovacao": "REVISAO TECNICA INTEGRADA; VALIDACAO CI PENDENTE"
     },
     {
-      "path": "src/features/fiscal/AuditoriaDocumental.tsx",
+      "path": "src/pages/fiscal/AuditoriaDocumental.tsx",
       "sha": "b53251689e7c6760b4d5852cb7d5a26c932dd72d",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-02 — exclusão com confirmação e RBAC após remoção da política permissiva redundante",
@@ -140,7 +140,7 @@
       "statusAprovacao": "CONSULTA INTEGRADA; EXCLUSAO BLOQUEADA ATE HARDENING RBAC E VALIDACAO CI"
     },
     {
-      "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
+      "path": "src/pages/fiscal/ClassificacaoFiscal.tsx",
       "sha": "1948fa8198c173c36863f31ca9d714f034d7c884",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-CLASSIFICACAO-FISCAL-REVISAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
@@ -148,7 +148,7 @@
       "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
     },
     {
-      "path": "src/features/fiscal/EstornoLancamentos.tsx",
+      "path": "src/pages/fiscal/EstornoLancamentos.tsx",
       "sha": "e13f265864cdb7a48dd1ffb1085f14d2f753d60a",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ESTORNO-CONTABIL-SOLICITACAO-20261109-01 — revisão individual autorizada pelo proprietário em 2026-11-09; código e contrato verificados. REV-HASH-LF-20261109-01 — contrato sincronizado com o hash Git normalizado em LF, conforme algoritmo do verificador oficial.",
@@ -156,7 +156,7 @@
       "statusAprovacao": "REVISÃO DO PROPRIETÁRIO EM 2026-11-09 REGISTRADA EM COMMIT INDIVIDUAL; hash LF alinhado ao verificador; build pendente."
     },
     {
-      "path": "src/features/fiscal/PainelRazaoGeral.tsx",
+      "path": "src/pages/fiscal/PainelRazaoGeral.tsx",
       "sha": "27f7be58f0f54fb4b5fdcdb18dc88004e3cd8672",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -868,7 +868,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/Fiscal.tsx",
+      "path": "src/pages/fiscal/Fiscal.tsx",
       "sha": "ed9c25198b4f799d6a5e5727320d3e5fd3cfb9f1",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-CENTRAL-20261202-04 — shell compartilhado sem sidebar/cabeçalho duplicados; trilha de liberação alinhada ao banco real",
@@ -876,7 +876,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FiscalCarteiraNFe.tsx",
+      "path": "src/pages/fiscal/FiscalCarteiraNFe.tsx",
       "sha": "f3c5ab610bcb004824d16c1cb103c0028415b4eb",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -884,7 +884,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FiscalCompras.tsx",
+      "path": "src/pages/fiscal/FiscalCompras.tsx",
       "sha": "2020b515986d6e0f13d139cb7e5b94fd2fb67348",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -892,7 +892,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FiscalImpostos.tsx",
+      "path": "src/pages/fiscal/FiscalImpostos.tsx",
       "sha": "af4bacb8839e1dc5cc97913ea794aa9be03bd16f",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -900,7 +900,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FiscalPendencias.tsx",
+      "path": "src/pages/fiscal/FiscalPendencias.tsx",
       "sha": "eec21c553dc43a1ba1945577d401c1b195c036d5",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -908,7 +908,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FiscalPrevisaoCaixa.tsx",
+      "path": "src/pages/fiscal/FiscalPrevisaoCaixa.tsx",
       "sha": "c731f0ba184beb24c03b2c984a7623471fe4fad4",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1044,7 +1044,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/NFeEmissao.tsx",
+      "path": "src/pages/fiscal/NFeEmissao.tsx",
       "sha": "a79afb624238abcf777ab41fd93ef1a63b9c6ac1",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-NFE-EMISSOR-20261102-01 — tela reorganizada no formato do Emissor Gratuito da SEFAZ (abas, barra de ações, painel de advertências e grade Gerenciar/Transmitir notas); numeração reservada pelo banco, modalidade de frete real, cobrança pela RPC do banco, travamento automático quando o documento sai de Rascunho",

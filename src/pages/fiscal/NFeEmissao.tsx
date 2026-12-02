@@ -7,8 +7,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AlertTriangle, CheckCircle2, Download, FileWarning, FolderSearch, Plus, Printer, RefreshCw, Save, Search, Send, ShieldAlert, Trash2 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { erroBancoNaoInstalado, MIGRACAO_NFE_PAGAMENTO } from '../lib/supabaseRpcStatus'
+import { supabase } from '../../lib/supabaseClient'
+import { erroBancoNaoInstalado, MIGRACAO_NFE_PAGAMENTO } from '../../lib/supabaseRpcStatus'
 
 type Aba = 'identificacao' | 'emitente' | 'destinatario' | 'produtos' | 'transporte' | 'volumens' | 'cobranca' | 'tributos' | 'status'
 type Visao = 'emissao' | 'gerenciar'
