@@ -128,7 +128,7 @@ const ModuloCadastroProdutos = lazy(() => import('./pages/cadastro-produtos/Modu
 const HelpFichaTecnica = lazy(() => import('./pages/cadastro-produtos/HelpFichaTecnica'))
 const HelpListagemProdutos = lazy(() => import('./pages/cadastro-produtos/HelpListagemProdutos'))
 const HelpParametrosCodigo = lazy(() => import('./pages/cadastro-produtos/HelpParametrosCodigo'))
-// Razão Geral: a main publicou o painel em controladoria; o módulo fiscal mantém a própria versão.
+// Razão Geral: Fiscal e Controladoria compartilham o mesmo painel para evitar duplicidade.
 // As duas rotas existem, então as duas origens ficam registradas com nomes distintos.
 const PainelRazaoGeralControladoria = lazy(() => import('./features/controladoria/PainelRazaoGeral'))
 // Experiencia publica nova (home com carrossel, planos, cadastro de empresa, blog, contato) — comando de 2026-11-02
