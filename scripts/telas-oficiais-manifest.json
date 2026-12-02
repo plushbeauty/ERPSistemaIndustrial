@@ -605,11 +605,11 @@
     },
     {
       "path": "src/pages/configuracoes/ConfiguracoesADM.tsx",
-      "sha": "465c820e046a6bccc743efd93502161292f94b31",
+      "sha": "50b634d0f4c7975fa2f9b739c99608c0bdbd7947",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-CONFIGURACOES-ADM-20261201-01 — painel lateral responsivo e contexto seguro de empresa para Master",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "REVISÃO VISUAL E FUNCIONAL AUTORIZADA PELO PROPRIETARIO EM 2026-12-01; RBAC, RLS E CONTRATOS PRESERVADOS"
     },
     {
       "path": "src/pages/configuracoes/HelpBackups.tsx",
