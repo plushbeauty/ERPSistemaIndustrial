@@ -837,9 +837,9 @@
     },
     {
       "path": "src/pages/FinanceiroCustoPadrao.tsx",
-      "sha": "e87e49bfba925cf7ff63bf1ab5dd5e173a42e45f",
+      "sha": "6220d93e3f83383960bf630b5f5bfdfbf3c75348",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01 — MRP recursivo com componentes de último nível, validação de custos/ciclo, concorrência protegida e margem sobre venda.",
+      "revisao": "REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01 — MRP recursivo, custos reais, validação de componentes, concorrência protegida e tipagem do ID de ficha.",
       "aprovadaEm": "2026-11-10",
       "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA; rota independente preservada; hash sincronizado; homologação técnica pendente."
     },
