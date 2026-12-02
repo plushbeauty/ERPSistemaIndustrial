@@ -1325,7 +1325,7 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeInspecaoProcessoVersionada.tsx",
-      "sha": "e1aac589e4eb942e19bec35894a8498a37c7a083",
+      "sha": "5aa4fc1c54e3081d13af562ad7dd790bc2d4fb58",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-INSPECAO-TEMPLATE-VIGENTE-20261108-01 — inspeção em processo exige template publicado, revisão e snapshot imutável; removida inclusão ad-hoc de medições",
       "aprovadaEm": "2026-11-08",
