@@ -5,6 +5,7 @@
  * @STATUS_APROVACAO: IMPLEMENTACAO AUTORIZADA PELO PROPRIETARIO
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
 type Molde = {
@@ -80,7 +81,6 @@ export default function CadastroMoldesFerramentaria() {
       if (loadError) throw loadError
       const rows = (data ?? []) as Molde[]
       setMoldes(rows)
-      if (selected) setSelected(rows.find(row => row.id === selected.id) ?? null)
     } catch(e) { setError(e instanceof Error ? e.message : 'Falha ao carregar moldes.') }
     finally { setLoading(false) }
   },[empresaId,canView,status,family,location,query])
@@ -146,7 +146,7 @@ export default function CadastroMoldesFerramentaria() {
   }
 
   if (!canView && !loading) return <main className="pcp-modern-page pcp-hosted-by-synqra" role="alert">{error||'Acesso não autorizado.'}</main>
-  const inputStyle: React.CSSProperties = {minHeight:40,width:'100%',border:'1px solid #cbd5e1',borderRadius:6,padding:'8px 10px',background:'#fff',color:'#123b50'}
+  const inputStyle: CSSProperties = {minHeight:40,width:'100%',border:'1px solid #cbd5e1',borderRadius:6,padding:'8px 10px',background:'#fff',color:'#123b50'}
   const fieldStyle: React.CSSProperties = {display:'grid',gap:4,minWidth:0,fontSize:12,fontWeight:600,color:'#365365'}
   const setField = (key:keyof typeof form,value:string|boolean) => setForm(prev=>({...prev,[key]:value}))
 
