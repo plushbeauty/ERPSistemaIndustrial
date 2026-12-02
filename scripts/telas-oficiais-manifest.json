@@ -1173,9 +1173,9 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "4a47f491517c303a784c9b489961898b38c85d22",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco; filtros de empresa_id adicionados às atualizações de parâmetros, status e quantidade produzida",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },

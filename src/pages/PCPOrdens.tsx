@@ -569,6 +569,7 @@ export default function PCPOrdens() {
           data_prevista: dueDate || null,
           observacoes: notes || null
         })
+        .eq('empresa_id', empresaSessaoId)
         .eq('id', selectedOpId)
       if (u.error) throw u.error
 
@@ -590,6 +591,7 @@ export default function PCPOrdens() {
       const u = await supabase
         .from('erp_ordens_producao')
         .update({ status: newStatus })
+        .eq('empresa_id', empresaSessaoId)
         .eq('id', opId)
       if (u.error) throw u.error
 
