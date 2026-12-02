@@ -242,7 +242,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
             {formError && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-bold text-rose-800">{formError}</div>}
             <div className="grid gap-3 md:grid-cols-2">
               <label className={label}>Código (SKU) *
-                <input required maxLength={80} className={input} value={draft.codigo} onChange={(event) => setDraft((current) => ({ ...current, codigo: event.target.value }))} />
+                <input required maxLength={50} className={input} value={draft.codigo} onChange={(event) => setDraft((current) => ({ ...current, codigo: event.target.value }))} />
               </label>
               <label className={label}>Unidade de medida *
                 <input required maxLength={10} className={input + ' uppercase'} value={draft.unidade} onChange={(event) => setDraft((current) => ({ ...current, unidade: event.target.value.toUpperCase() }))} placeholder="UN"/>
@@ -260,10 +260,10 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
                 </select>
               </label>
               <label className={label}>Ponto de reposição
-                <input type="number" min="0" step="0.0001" className={input} value={draft.ponto_reposicao} onChange={(event) => setDraft((current) => ({ ...current, ponto_reposicao: event.target.value }))}/>
+                <input type="number" min="0" step="0.000001" className={input} value={draft.ponto_reposicao} onChange={(event) => setDraft((current) => ({ ...current, ponto_reposicao: event.target.value }))}/>
               </label>
               <label className={label}>Estoque máximo
-                <input type="number" min="0" step="0.0001" className={input} value={draft.estoque_maximo} onChange={(event) => setDraft((current) => ({ ...current, estoque_maximo: event.target.value }))}/>
+                <input type="number" min="0" step="0.000001" className={input} value={draft.estoque_maximo} onChange={(event) => setDraft((current) => ({ ...current, estoque_maximo: event.target.value }))}/>
               </label>
             </div>
             <label className="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-bold text-slate-700"><input type="checkbox" checked={draft.ativo} onChange={(event) => setDraft((current) => ({ ...current, ativo: event.target.checked }))} className="accent-[#2D8DB8]"/> Produto ativo na empresa</label>
