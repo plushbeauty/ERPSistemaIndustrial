@@ -12,6 +12,7 @@ export function ProdutosVisaoGeral({ onNavigate }: Props) {
   const ativos = products.filter((product) => product.ativo)
   const abaixoReposicao = ativos.filter((product) =>
     Number(product.ponto_reposicao) > 0 &&
+    product.estoque_atual !== null &&
     Number(product.estoque_atual) < Number(product.ponto_reposicao),
   )
   const semLocalizacao = ativos.filter((product) => !product.localizacao_padrao_id)
@@ -76,7 +77,7 @@ export function ProdutosVisaoGeral({ onNavigate }: Props) {
                 <tr key={product.id} className="border-b border-slate-100">
                   <td className="px-3 py-2 font-mono font-bold text-[#2D8DB8]">{product.codigo}</td>
                   <td className="px-3 py-2 font-semibold">{product.nome}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{moneyless(Number(product.estoque_atual))} {product.unidade}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{product.estoque_atual === null ? '—' : moneyless(Number(product.estoque_atual))} {product.unidade}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{moneyless(Number(product.ponto_reposicao))}</td>
                 </tr>
               ))}
@@ -127,13 +128,13 @@ export function ProdutosEnderecamentoSaldos() {
             <tbody>
               {rows.map((product) => {
                 const location = product.localizacao_padrao_id ? locationById.get(product.localizacao_padrao_id) : undefined
-                const low = Number(product.ponto_reposicao) > 0 && Number(product.estoque_atual) < Number(product.ponto_reposicao)
+                const low = Number(product.ponto_reposicao) > 0 && product.estoque_atual !== null && Number(product.estoque_atual) < Number(product.ponto_reposicao)
                 return <tr key={product.id} className="border-b border-slate-100 even:bg-slate-50/70">
                   <td className="px-3 py-2 font-mono font-bold text-[#2D8DB8]">{product.codigo}</td>
                   <td className="px-3 py-2 font-semibold text-[#123B50]">{product.nome}</td>
                   <td className="px-3 py-2">{product.categoria || '—'}</td>
                   <td className="px-3 py-2">{location ? location.codigo + ' · ' + location.nome + (location.ativo ? '' : ' · INATIVA') : product.localizacao_padrao_id ? <span className="font-bold text-amber-700">Endereço vinculado · sem acesso de leitura</span> : <span className="font-bold text-amber-700">Sem localização padrão</span>}</td>
-                  <td className="px-3 py-2 text-right font-bold tabular-nums">{moneyless(Number(product.estoque_atual))} {product.unidade}</td>
+                  <td className="px-3 py-2 text-right font-bold tabular-nums">{product.estoque_atual === null ? '—' : moneyless(Number(product.estoque_atual))} {product.unidade}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{Number(product.ponto_reposicao) > 0 ? moneyless(Number(product.ponto_reposicao)) : '—'}</td>
                   <td className="px-3 py-2">{low ? <span className="inline-flex items-center gap-1 font-bold text-rose-700"><AlertTriangle size={11}/> Abaixo do ponto</span> : <span className="text-emerald-700">Regular</span>}</td>
                 </tr>
