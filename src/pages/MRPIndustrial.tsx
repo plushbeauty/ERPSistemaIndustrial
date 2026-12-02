@@ -106,7 +106,7 @@ export default function MRPIndustrial() {
     }
   }, [])
 
-  const load = useCallback(async (preferredRunId = selectedRun): Promise<LoadResult | null> => {
+  const load = useCallback(async (preferredRunId = ''): Promise<LoadResult | null> => {
     setLoading(true)
     setError('')
     try {
@@ -168,7 +168,7 @@ export default function MRPIndustrial() {
     } finally {
       setLoading(false)
     }
-  }, [selectedRun])
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -258,13 +258,13 @@ export default function MRPIndustrial() {
   }
 
   return (
-    <main className="pcp-modern-page pcp-hosted-by-synqra erp-mrp-page min-h-full space-y-4 p-3 text-[#123B50] md:p-4">
-      <section className="rounded-lg border border-[#D3E3EA] bg-white p-4 shadow-sm">
+    <main className="pcp-modern-page pcp-hosted-by-synqra erp-mrp-page min-h-full space-y-4 p-3 text-[var(--ui-ink)] md:p-4">
+      <section className="rounded-lg border border-[var(--ui-line)] bg-white p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#2D8DB8]">Engenharia e PCP</p>
-            <h1 className="mt-1 text-lg font-bold text-[#123B50]">Explosão de MRP / Necessidade de Materiais</h1>
-            <p className="mt-1 text-xs text-[#5D7482]">Explosão multinível da ficha técnica ativa, com estoque, reservas, compras abertas e sugestões de suprimento.</p>
+            <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[var(--ui-brand)]">Engenharia e PCP</p>
+            <h1 className="mt-1 text-lg font-bold text-[var(--ui-ink)]">Explosão de MRP / Necessidade de Materiais</h1>
+            <p className="mt-1 text-xs text-[var(--ui-muted)]">Explosão multinível da ficha técnica ativa, com estoque, reservas, compras abertas e sugestões de suprimento.</p>
           </div>
           <button type="button" className="erp-btn-secondary inline-flex items-center gap-2" onClick={() => void load(selectedRun)} disabled={loading || busy}>
             <RefreshCw size={14} /> Atualizar
@@ -300,35 +300,35 @@ export default function MRPIndustrial() {
       )}
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#5D7482]">Itens analisados (estrutura)</span>
+        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[var(--ui-line)] bg-white p-3 shadow-sm">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ui-muted)]">Itens analisados (estrutura)</span>
           <strong className="text-2xl font-bold tabular-nums">{needs.length}</strong>
         </article>
-        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#5D7482]">Itens com falta (líquida &gt; 0)</span>
+        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[var(--ui-line)] bg-white p-3 shadow-sm">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ui-muted)]">Itens com falta (líquida &gt; 0)</span>
           <strong className="text-2xl font-bold tabular-nums">{shortages.length}</strong>
         </article>
-        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm">
-          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#5D7482]"><ShoppingCart size={13} /> Sugestões de compra (MP)</span>
+        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[var(--ui-line)] bg-white p-3 shadow-sm">
+          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--ui-muted)]"><ShoppingCart size={13} /> Sugestões de compra (MP)</span>
           <strong className="text-2xl font-bold tabular-nums">{purchaseSuggestions.length}</strong>
         </article>
-        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[#D3E3EA] bg-white p-3 shadow-sm">
-          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#5D7482]"><Factory size={13} /> Ordens de produção sugeridas</span>
+        <article className="flex h-[92px] flex-col justify-between rounded-lg border border-[var(--ui-line)] bg-white p-3 shadow-sm">
+          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--ui-muted)]"><Factory size={13} /> Ordens de produção sugeridas</span>
           <strong className="text-2xl font-bold tabular-nums">{productionSuggestions.length}</strong>
         </article>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-[#D3E3EA] bg-white shadow-sm">
-        <header className="border-b border-[#D3E3EA] px-3 py-2.5">
-          <h2 className="text-sm font-bold text-[#123B50]">1. Histórico de execuções MRP</h2>
-          <p className="mt-0.5 text-[11px] text-[#5D7482]">Execuções da empresa autenticada · {runs.length} registro(s)</p>
+      <section className="overflow-hidden rounded-lg border border-[var(--ui-line)] bg-white shadow-sm">
+        <header className="border-b border-[var(--ui-line)] px-3 py-2.5">
+          <h2 className="text-sm font-bold text-[var(--ui-ink)]">1. Histórico de execuções MRP</h2>
+          <p className="mt-0.5 text-[11px] text-[var(--ui-muted)]">Execuções da empresa autenticada · {runs.length} registro(s)</p>
         </header>
         <div className="max-h-[165px] overflow-auto">
           <table className="w-full min-w-[760px] text-left">
             <thead className="sticky top-0 z-[1]"><tr><th>Data / hora</th><th>Produto raiz</th><th className="text-right">Qtd. raiz</th><th>Referência demanda</th><th>Status</th><th className="text-right">Ação</th></tr></thead>
             <tbody>
               {runs.map(run => (
-                <tr key={run.id} className={selectedRun === run.id ? 'bg-[#F2F8FB]' : ''}>
+                <tr key={run.id} className={selectedRun === run.id ? 'bg-[var(--ui-table-hover)]' : ''}>
                   <td>{dateFormat(run.created_at)}</td>
                   <td>{productName(run.produto_raiz_id)}</td>
                   <td className="text-right tabular-nums">{numberFormat(run.quantidade_raiz, 6)}</td>
@@ -337,20 +337,20 @@ export default function MRPIndustrial() {
                   <td className="text-right"><button type="button" className="erp-btn-secondary" onClick={() => void openRun(run)} disabled={loadingNeeds}>{selectedRun === run.id ? 'Selecionada' : 'Abrir'}</button></td>
                 </tr>
               ))}
-              {!loading && !runs.length && <tr><td colSpan={6} className="py-8 text-center text-[#5D7482]">Nenhuma execução MRP registrada para esta empresa.</td></tr>}
-              {loading && <tr><td colSpan={6} className="py-8 text-center text-[#5D7482]">Carregando histórico real do Supabase...</td></tr>}
+              {!loading && !runs.length && <tr><td colSpan={6} className="py-8 text-center text-[var(--ui-muted)]">Nenhuma execução MRP registrada para esta empresa.</td></tr>}
+              {loading && <tr><td colSpan={6} className="py-8 text-center text-[var(--ui-muted)]">Carregando histórico real do Supabase...</td></tr>}
             </tbody>
           </table>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-[#D3E3EA] bg-white shadow-sm">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3E3EA] px-3 py-2.5">
+      <section className="overflow-hidden rounded-lg border border-[var(--ui-line)] bg-white shadow-sm">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ui-line)] px-3 py-2.5">
           <div>
-            <h2 className="text-sm font-bold text-[#123B50]">2. Explosão multinível — necessidades calculadas</h2>
-            <p className="mt-0.5 text-[11px] text-[#5D7482]">Consumo bruto, estoque, reservas, disponibilidade e sugestão líquida por componente.</p>
+            <h2 className="text-sm font-bold text-[var(--ui-ink)]">2. Explosão multinível — necessidades calculadas</h2>
+            <p className="mt-0.5 text-[11px] text-[var(--ui-muted)]">Consumo bruto, estoque, reservas, disponibilidade e sugestão líquida por componente.</p>
           </div>
-          <span className="rounded-md border border-[#D3E3EA] bg-[#F4FBFD] px-2 py-1 text-[11px] font-semibold text-[#355766]">{needs.length} componente(s)</span>
+          <span className="rounded-md border border-[var(--ui-line)] bg-[var(--ui-canvas)] px-2 py-1 text-[11px] font-semibold text-[var(--ui-table-head-ink)]">{needs.length} componente(s)</span>
         </header>
         <div className="max-h-[220px] overflow-auto">
           <table className="w-full min-w-[900px] text-left">
@@ -368,13 +368,13 @@ export default function MRPIndustrial() {
                   <td className="font-semibold">{need.sugestao}</td>
                 </tr>
               ))}
-              {!loadingNeeds && !selectedRun && <tr><td colSpan={8} className="py-10 text-center text-[#5D7482]">Selecione uma execução acima ou calcule uma demanda para exibir os itens.</td></tr>}
-              {!loadingNeeds && selectedRun && !needs.length && <tr><td colSpan={8} className="py-10 text-center text-[#5D7482]">A execução selecionada não possui necessidades registradas.</td></tr>}
-              {loadingNeeds && <tr><td colSpan={8} className="py-10 text-center text-[#5D7482]">Carregando explosão multinível...</td></tr>}
+              {!loadingNeeds && !selectedRun && <tr><td colSpan={8} className="py-10 text-center text-[var(--ui-muted)]">Selecione uma execução acima ou calcule uma demanda para exibir os itens.</td></tr>}
+              {!loadingNeeds && selectedRun && !needs.length && <tr><td colSpan={8} className="py-10 text-center text-[var(--ui-muted)]">A execução selecionada não possui necessidades registradas.</td></tr>}
+              {loadingNeeds && <tr><td colSpan={8} className="py-10 text-center text-[var(--ui-muted)]">Carregando explosão multinível...</td></tr>}
             </tbody>
           </table>
         </div>
-        <footer className="flex items-center gap-2 border-t border-[#D3E3EA] bg-[#F4FBFD] px-3 py-2 text-[11px] text-[#536B76]">
+        <footer className="flex items-center gap-2 border-t border-[var(--ui-line)] bg-[var(--ui-canvas)] px-3 py-2 text-[11px] text-[#536B76]">
           <Package size={14} />
           <span>Technical/BOM → MRP → Planning/PCP → Production → Warehouse/Quality · cálculo transacional no PostgreSQL; nenhuma ordem ou compra é criada automaticamente nesta consulta.</span>
           <Calculator size={14} className="ml-auto shrink-0" />
