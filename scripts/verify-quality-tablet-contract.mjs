@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 
 const shell = readFileSync('src/components/layout/ERPHorizontalShell.tsx', 'utf8')
 const app = readFileSync('src/AppEntryV2.tsx', 'utf8')
-const tablet = readFileSync('src/components/layout/ModuleTabletMenuModal.tsx', 'utf8')
-const sgqItems = readFileSync('src/components/quality/qualityTabletModules.ts', 'utf8')
+const tablet = readFileSync('src/components/TabletModulos/ModuleTabletMenuModal.tsx', 'utf8')
+const sgqItems = readFileSync('src/components/TabletModulos/Qualidade/qualityTabletModules.ts', 'utf8')
 const checks = [
   // A proibicao de 'Vendas' no menu era da fase 1. Ordem do proprietario (2026-11-02): trocar
   // todas as pages de ponta a ponta, entao toda tela registrada precisa entrar pelo Iniciar.
@@ -22,6 +22,9 @@ const checks = [
   [sgqItems.includes("route: '/pageprincipal/qualidade/documentos'"), 'O Controle de Alteração de Documentos tem que continuar dentro do tablet do SGQ.'],
   [!sgqItems.includes('controle-desenhos'), 'A tela de Controle de desenhos técnicos foi deletada por ordem do proprietário (#109) e não pode voltar pelo tablet.'],
   [tablet.includes('src="/logo/logo.png"'), 'O cabeçalho do painel flutuante usa o lockup horizontal da marca no slot largo.'],
+  [tablet.includes("'financeiro'") && tablet.includes('financeiroTabletModules'), 'O painel financeiro usa o renderizador compartilhado e o catálogo isolado do módulo Financeiro.'],
+  [tablet.includes('module-tablet-card-icon-orange') && tablet.includes("item.accent === 'orange'"), 'O destaque laranja do Financeiro é aplicado somente aos ícones do catálogo financeiro.'],
+  [shell.includes("tabletKey: 'financeiro'") && shell.includes("label: 'Tablet Financeiro"), 'O Financeiro possui acesso ao painel Tablet pelo menu do módulo.'],
 ]
 let failed = false
 for (const [ok, message] of checks) {
