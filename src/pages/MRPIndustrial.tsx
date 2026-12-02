@@ -1,8 +1,9 @@
 /**
  * SYSNQRA — Engenharia e PCP | Explosão MRP / Necessidade de Materiais.
  * @AUTOR: FernandoSch
- * @DATA_REVISAO: 2026-12-02
- * @REVISAO: REV-MRP-INDUSTRIAL-WORKSPACE-20261202-01
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-06
+ * @STATUS_APROVACAO: REVISÃO VISUAL, FUNCIONAL E DE RBAC AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02.
  * Usa a RPC transacional existente; todas as leituras são filtradas pela empresa autenticada.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
