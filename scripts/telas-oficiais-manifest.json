@@ -109,11 +109,11 @@
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
-      "sha": "1a8505154e8ce783ff859ea23bba88f3c083194c",
+      "sha": "35be0c38b62472e50109208a9a6a8a2c8a98b749",
       "autor": "FernandoSch",
-      "revisao": "REV-RAZAO-GERAL-GL-TENANT-RPC-ALERTAS-20261202-02 — componente único para rotas Fiscal e Controladoria; 100 movimentos recentes, saldo integral por RPC e alerta de saldo negativo",
+      "revisao": "REV-RAZAO-GERAL-GL-TENANT-RPC-ALERTAS-20261202-03 — IndustrialPageShell global, 100 movimentos, saldo integral RPC e alerta negativo",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "CONSOLIDAÇÃO E INTEGRAÇÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; consultas tenant-scoped, RPC de saldo integral e shell global."
+      "statusAprovacao": "CONSOLIDAÇÃO E INTEGRAÇÃO AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; duas rotas usam um componente único, tenant-scoped e RPC segura."
     },
     {
       "path": "src/features/controladoria/RetificacaoPedido.tsx",
