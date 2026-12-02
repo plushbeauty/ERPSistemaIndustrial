@@ -5,9 +5,9 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "cb8c760f65d71a3e5cb65248a6149b1341ee4ded",
+      "sha": "dc3cbef9e4ad4586e415ff203a6d0e867d59e359",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-02 — remove item duplicado de roteiro no PCP; mantém acesso único em Engenharia",
+      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-02 — acesso único ao roteiro no painel Engenharia; alias PCP redireciona",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; rotas conferidas contra AppEntryV2"
     },
