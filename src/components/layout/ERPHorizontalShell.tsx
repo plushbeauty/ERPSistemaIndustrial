@@ -174,7 +174,7 @@ const ROTAS_ATUALIZADAS = new Set([
 ])
 
 function resolveIntroModuleKey(moduleLabel: string, title: string): ModuleTabletKey {
-  const value = `${moduleLabel} ${title}`.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR')
+  const value = `${moduleLabel} ${title}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
   if (/sysnqra|central de comando/.test(value)) return 'principal'
   if (/qualidade|sgq|rnc|rpnc|metrologia|auditoria/.test(value)) return 'sgq'
   if (/engenharia de produto|bom/.test(value)) return 'engenharia'
