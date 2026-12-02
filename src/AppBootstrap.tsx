@@ -98,10 +98,12 @@ function AccessGate({ children }: { children: ReactNode }) {
           if (alive) setState('denied')
           return
         }
+        const perfil = String(profile.perfil ?? '').trim().toUpperCase()
+        // Compatibilidade com erp_is_master(): aceita MASTER (cadastro atual) e SUPER_ADMIN.
         const master =
           profile.is_master === true &&
           Number(profile.nivel_admin) >= 100 &&
-          String(profile.perfil ?? '').trim().toUpperCase() === 'MASTER' &&
+          (perfil === 'MASTER' || perfil === 'SUPER_ADMIN') &&
           profile.empresa_id === null
         const empresaId = profile.empresa_id ?? null
         if (!master && !empresaId) { if (alive) setState('denied'); return }
