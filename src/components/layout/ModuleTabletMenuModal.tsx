@@ -64,6 +64,10 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
       { label: 'Carga e capacidade', description: 'Acompanhe capacidade e carga produtiva.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
       { label: 'Postos de trabalho', description: 'Consulte os postos cadastrados.', route: '/pageprincipal/chao-de-fabrica/postos', icon: Factory },
       { label: 'Portal do operador', description: 'Acesso operacional do chão de fábrica.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: ClipboardCheck },
+      { label: 'Cadastro de Moldes / Ferramentaria', description: 'Cadastros reais de moldes, cavidades e manutenção.', route: '/pageprincipal/producao/moldes', icon: Boxes },
+      { label: 'Troca de Molde / Setup', description: 'Execução e encerramento de setup com checklist.', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
+      { label: 'Terminal de Máquina', description: 'Apontamento touch de produção, refugo e paradas.', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
+      { label: 'Chão de Fábrica (MES)', description: 'Monitoramento de máquinas e indicadores reais.', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
     ],
   },
   fiscal: {
