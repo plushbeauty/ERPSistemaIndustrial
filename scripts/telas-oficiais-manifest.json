@@ -765,11 +765,11 @@
     },
     {
       "path": "src/pages/EstoqueRastreabilidadeLotes.tsx",
-      "sha": "94243fcfe775cb485b8c6c6b492da43861a381bc",
+      "sha": "ff29727c5f2b18e6e8f8b5e46c0d3d0aeb5cd36a",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-RASTREABILIDADE-20261102-01 — ordem do proprietário: módulo de rastreabilidade de lotes dentro do menu Estoque",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "DADOS 100% REAIS (erp_estoque_lotes, _rastreabilidade, genealogia, separações, OP, pedido de venda, cliente); nenhuma ligação é inferida"
+      "revisao": "REV-ESTOQUE-GENEALOGIA-RETENCOES-20261202-01 — título operacional e atalhos para fluxos SGQ existentes de quarentena e liberação; sem escrita direta de status no estoque.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO DE NAVEGAÇÃO E CONTEXTO AUTORIZADO NESTA REVISÃO; validação CI/Preview pendente, sem publicação em produção."
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
