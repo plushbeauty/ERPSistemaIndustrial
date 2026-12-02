@@ -1,1 +1,987 @@
 
+/*
+ * SYSNQRA ERP — padrão visual compartilhado 2026-11-30.
+ * Módulo: PCP > Programação Finita (Gantt)
+ */
+@media screen {
+  .erp-horizontal-workspace {
+    --ui-ink: #123b50;
+    --ui-muted: #5d7482;
+    --ui-line: #d3e3ea;
+    --ui-surface: #ffffff;
+    --ui-canvas: #f4fbfd;
+    --ui-brand: #2d8db8;
+    --ui-brand-hover: #246f91;
+    --ui-focus: rgb(45 141 184 / 24%);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background-color: var(--ui-canvas);
+    color: var(--ui-ink);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .erp-horizontal-workspace :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+    select,
+    [role="combobox"]
+  ) {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: 5px !important;
+    background-color: var(--ui-surface);
+    color: var(--ui-ink);
+    font: inherit;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .erp-horizontal-workspace :is(button, a[role="button"], input[type="button"], input[type="submit"], input[type="reset"]) {
+    box-sizing: border-box;
+    min-height: 32px !important;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .erp-horizontal-workspace :is(button, a[role="button"], input[type="button"], input[type="submit"], input[type="reset"]):focus-visible,
+  .erp-horizontal-workspace :is(input, select, textarea, [role="combobox"]):focus-visible {
+    outline: 2px solid var(--ui-brand) !important;
+    outline-offset: 1px;
+    border-color: var(--ui-brand) !important;
+    box-shadow: 0 0 0 3px var(--ui-focus) !important;
+  }
+
+  .erp-horizontal-workspace :is(button, a[role="button"]):disabled,
+  .erp-horizontal-workspace :is(input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+  }
+
+  .erp-horizontal-workspace :is(.erp-btn-primary, .erp-primary-action, .erp-button-primary, .industrial-primary, .primary-v2, .btn-primary, .ic-btn--primary, button[type="submit"], [data-variant="primary"]) {
+    border: 1px solid var(--ui-brand) !important;
+    background-color: var(--ui-brand) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .erp-horizontal-workspace :is(.erp-btn-primary, .erp-primary-action, .erp-button-primary, .industrial-primary, .primary-v2, .btn-primary, .ic-btn--primary, button[type="submit"], [data-variant="primary"]):hover:not(:disabled) {
+    border-color: var(--ui-brand-hover) !important;
+    background-color: var(--ui-brand-hover) !important;
+  }
+
+  .erp-horizontal-workspace :is(.erp-btn-secondary, .erp-secondary-action, .industrial-secondary, .secondary-v2, .btn-secondary, .ic-btn--secondary, [data-variant="secondary"]) {
+    border: 1px solid var(--ui-line) !important;
+    background-color: var(--ui-surface) !important;
+    color: var(--ui-ink) !important;
+    font-weight: 600;
+  }
+
+  .erp-horizontal-workspace :is(.erp-btn-secondary, .erp-secondary-action, .industrial-secondary, .secondary-v2, .btn-secondary, .ic-btn--secondary, [data-variant="secondary"]):hover:not(:disabled) {
+    background-color: #eaf4f8 !important;
+  }
+
+  .erp-horizontal-workspace :is(.erp-card, .industrial-panel, .pcp-modern-panel, .crud-list, .crud-table-wrap, .industrial-table-scroll) {
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    background-color: var(--ui-surface);
+  }
+
+  .erp-horizontal-workspace .pcp-modern-page.pcp-hosted-by-synqra :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea
+  ) {
+    height: 36px !important;
+    min-height: 36px !important;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: 5px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  .erp-horizontal-workspace .pcp-modern-page.pcp-hosted-by-synqra button:not(.pcp-side-item):not(.pcp-modal-close) {
+    height: auto !important;
+    min-height: 36px !important;
+    border-radius: 5px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  .erp-horizontal-workspace .pcp-modern-page.pcp-hosted-by-synqra :is(label, .pcp-page-head p, .pcp-page-head > div > span, .pcp-mini-table th, .pcp-mini-table td) {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal;
+  }
+
+  .erp-horizontal-workspace .pcp-modern-page.pcp-hosted-by-synqra :is(.pcp-modern-panel, .pcp-dash-card, .pcp-mini-table, .pcp-capacity-grid article, .pcp-flow button, .quality-kpis article) {
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    background-color: var(--ui-surface);
+    box-shadow: 0 1px 5px rgb(18 59 80 / 6%);
+  }
+
+  /* ==========================================================================
+     LAYOUT ESTRUTURAL DO WIREFRAME (1440px / Espaçamentos 16px & 12px)
+     ========================================================================== */
+  .sysnqra-shell {
+    box-sizing: border-box;
+    max-width: 1440px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Topbar (64px) */
+  .sysnqra-topbar {
+    box-sizing: border-box;
+    height: 64px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--ui-line);
+    background-color: var(--ui-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sysnqra-logo {
+    padding: 6px 12px;
+    border: 1px solid var(--ui-line);
+    border-radius: 6px;
+    background-color: #eaf4f8;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .sysnqra-breadcrumb {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .topbar-meta {
+    padding: 6px 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Container Principal (Padding 16px, Gap 16px) */
+  .pcp-workspace-body {
+    box-sizing: border-box;
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Barra de Filtros (Altura mín. 64px, Border-radius 8px) */
+  .pcp-filter-bar {
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-controls,
+  .filter-actions {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .filter-group label {
+    color: var(--ui-muted);
+    font-weight: 600;
+  }
+
+  .filter-checkbox-inline {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .w-periodo     { width: 180px; }
+  .w-maquinas    { width: 220px; }
+  .w-visualizacao { width: 150px; }
+  .btn-gerar     { width: 160px; }
+  .btn-otimizar  { width: 180px; }
+
+  /* Área Central: Máquinas / Linhas + Gantt (flex: 1, Border-radius: 8px) */
+  .gantt-workspace-card {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 540px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gantt-workspace-title {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .gantt-split-grid {
+    flex: 1;
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  /* Coluna Esquerda: Máquinas / Linha (260px) */
+  .gantt-resources-pane {
+    box-sizing: border-box;
+    width: 260px;
+    min-width: 260px;
+    border-right: 1px solid var(--ui-line);
+    background-color: var(--ui-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gantt-resources-header {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--ui-line);
+    background-color: #eaf4f8;
+    color: #355766;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gantt-resources-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .gantt-resource-pill {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    background-color: var(--ui-surface);
+    color: var(--ui-ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Coluna Direita: Timeline Date + Grade + Barras Gantt */
+  .gantt-timeline-pane {
+    position: relative;
+    flex: 1;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ui-surface);
+  }
+
+  .gantt-timeline-header {
+    box-sizing: border-box;
+    height: 44px;
+    border-bottom: 1px solid var(--ui-line);
+    background-color: #eaf4f8;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gantt-date-banner {
+    height: 20px;
+    border-bottom: 1px solid var(--ui-line);
+    color: #355766;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gantt-slots-row {
+    height: 24px;
+    display: flex;
+  }
+
+  .gantt-slot-cell {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 56px;
+    border-right: 1px solid var(--ui-line);
+    color: #355766;
+    font-size: 10px;
+    font-weight: 700;
+Use o código com cuidado.
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.gantt-slot-cell:last-child {
+border-right: none;
+}
+.gantt-tracks-canvas {
+position: relative;
+flex: 1;
+padding: 16px 0;
+display: flex;
+flex-direction: column;
+gap: 16px;
+background-image: linear-gradient(to right, #e5eef2 1px, transparent 1px);
+background-size: 56px 100%;
+}
+.gantt-track-lane {
+position: relative;
+box-sizing: border-box;
+min-height: 48px;
+border-bottom: 1px dashed #e5eef2;
+display: flex;
+align-items: center;
+}
+.gantt-op-block {
+position: absolute;
+box-sizing: border-box;
+height: 36px;
+padding: 0 10px;
+border: 1px solid var(--ui-brand);
+border-radius: 6px;
+background-color: #eaf4f8;
+color: var(--ui-ink);
+font-size: 11px;
+font-weight: 700;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: grab;
+user-select: none;
+box-shadow: 0 1px 3px rgb(18 59 80 / 10%);
+}
+.gantt-op-block:active {
+cursor: grabbing;
+}
+.gantt-op-block[data-tipo="SETUP"] {
+border-style: dashed;
+background-color: #f4fbfd;
+}
+.gantt-op-block[data-atraso="true"] {
+border-color: #b42318;
+background-color: #fde8e8;
+color: #b42318;
+}
+/* Overlay central de Dropzone / Importação */
+.gantt-dropzone-overlay {
+position: absolute;
+bottom: 24px;
+left: 50%;
+transform: translateX(-50%);
+padding: 14px 28px;
+border: 1px dashed var(--ui-brand);
+border-radius: 8px;
+background-color: var(--ui-surface);
+color: var(--ui-muted);
+font-size: 12px;
+font-weight: 600;
+text-align: center;
+box-shadow: 0 2px 8px rgb(18 59 80 / 8%);
+cursor: pointer;
+z-index: 2;
+}
+/* Barra Inferior de Indicadores (Altura 36px, Border-radius: 8px) */
+.gantt-footer-kpis {
+box-sizing: border-box;
+min-height: 36px;
+padding: 6px 16px;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+align-items: center;
+}
+.footer-kpi-item {
+padding: 0 12px;
+border-right: 1px solid var(--ui-line);
+font-size: 12px;
+font-weight: 600;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+.footer-kpi-item:last-child {
+border-right: none;
+}
+.footer-kpi-item strong {
+font-size: 13px;
+font-weight: 700;
+}
+@media (max-width: 720px), (pointer: coarse) {
+.erp-horizontal-workspace :is(
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+select,
+[role="combobox"],
+button,
+a[role="button"]
+) {
+min-height: 40px !important;
+}
+.erp-horizontal-workspace :is(
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+select,
+[role="combobox"]
+) {
+height: 40px !important;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.erp-horizontal-workspace * {
+scroll-behavior: auto !important;
+transition-duration: 0.01ms !important;
+}
+}
+}
+
+---
+
+### `src/modules/pcp/programacao-finita/index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYSNQRA — PCP &gt; Programação Finita (Gantt)</title>
+  <link rel="stylesheet" href="./programacao-finita.css" />
+</head>
+<body class="erp-horizontal-workspace">
+  <div class="sysnqra-shell pcp-modern-page pcp-hosted-by-synqra">
+
+    <header class="sysnqra-topbar">
+      <div class="topbar-left">
+        <div class="sysnqra-logo" id="brand-logo">SYSNQRA</div>
+        <nav class="sysnqra-breadcrumb" aria-label="Navegação">
+          PCP &gt; Programação Finita (Gantt)
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="erp-btn-secondary" id="btn-notificacoes" aria-label="Notificações">Notificações</button>
+        <span class="topbar-meta" id="tenant-empresa-id" data-empresa-id=""></span>
+        <span class="topbar-meta" id="auth-usuario-nome" data-usuario-id=""></span>
+      </div>
+    </header>
+
+      <section class="pcp-modern-panel pcp-filter-bar" aria-label="Filtros do Cronograma">
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="filtro-periodo">Período (Início/Fim)</label>
+            <input type="date" id="filtro-periodo" name="periodo_inicio" class="w-periodo" />
+          </div>
+
+            <label for="filtro-maquinas">Máquinas / Setores</label>
+            <select id="filtro-maquinas" name="centro_trabalho_id" class="w-maquinas">
+              <option value=""></option>
+            </select>
+          </div>
+
+            <label for="filtro-visualizacao">Visualização (Dia | Turno | Hora)</label>
+            <select id="filtro-visualizacao" name="escala_visualizacao" class="w-visualizacao">
+              <option value="HORA">Hora</option>
+              <option value="TURNO">Turno</option>
+              <option value="DIA">Dia</option>
+            </select>
+          </div>
+
+            <input type="checkbox" id="chk-ocultar-concluidas" name="ocultar_concluidas" />
+            Ocultar Concluídas
+          </label>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" class="erp-btn-secondary btn-gerar" id="btn-gerar-cronograma">Gerar Cronograma</button>
+          <button type="button" class="erp-btn-primary btn-otimizar" id="btn-otimizar-setup">Otimizar Setup (AI)</button>
+        </div>
+      </section>
+
+      <section class="pcp-modern-panel gantt-workspace-card" aria-label="Grade de Programação Finita">
+        <h2 class="gantt-workspace-title">Máquinas / Linhas</h2>
+
+        <div class="gantt-split-grid">
+          <aside class="gantt-resources-pane">
+            <div class="gantt-resources-header">Máquinas / Linha</div>
+            <div class="gantt-resources-list" id="gantt-resources-list"></div>
+          </aside>
+
+          <div class="gantt-timeline-pane" id="gantt-timeline-pane">
+            <div class="gantt-timeline-header">
+              <div class="gantt-date-banner" id="gantt-date-banner">Date</div>
+              <div class="gantt-slots-row" id="gantt-slots-row"></div>
+            </div>
+
+            <div class="gantt-tracks-canvas" id="gantt-tracks-canvas">
+              <div class="gantt-dropzone-overlay" id="gantt-dropzone-overlay" role="button" tabindex="0">
+                Arraste para reescalonar ou Importar OPs
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pcp-modern-panel gantt-footer-kpis" aria-label="Resumo do Cronograma">
+        <div class="footer-kpi-item">
+          <span>Utilização Total %</span>
+          <strong id="kpi-utilizacao-total">0,0%</strong>
+        </div>
+        <div class="footer-kpi-item">
+          <span>OPs em Atraso</span>
+          <strong id="kpi-ops-atraso">0</strong>
+        </div>
+        <div class="footer-kpi-item">
+          <span>Gargalos (Top 3)</span>
+          <strong id="kpi-gargalos-top3">-</strong>
+        </div>
+        <div class="footer-kpi-item">
+          <span>Carga Média (h)</span>
+          <strong id="kpi-carga-media">0,0 h</strong>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="./programacao-finita.js" defer></script>
+</body>
+</html>
+
+src/modules/pcp/programacao-finita/programacao-finita.js
+
+javascript
+/**
+ * SYSNQRA ERP — Módulo PCP > Programação Finita (Gantt)
+ * Controlador de interface, timeline, drag-and-drop e consumo de API.
+ */
+(() => {
+  'use strict';
+
+  const API_BASE = '/api/v1/pcp/programacao-finita';
+  const SLOT_WIDTH_PX = 56;
+
+  const state = {
+    empresaId: null,
+    usuarioId: null,
+    maquinas: [],
+    alocacoes: [],
+    slots: [],
+    draggedAlocacaoId: null
+  };
+
+  const dom = {
+    tenantEmpresa: document.getElementById('tenant-empresa-id'),
+    authUsuario: document.getElementById('auth-usuario-nome'),
+    filtroPeriodo: document.getElementById('filtro-periodo'),
+    filtroMaquinas: document.getElementById('filtro-maquinas'),
+    filtroVisualizacao: document.getElementById('filtro-visualizacao'),
+    chkOcultarConcluidas: document.getElementById('chk-ocultar-concluidas'),
+    btnGerarCronograma: document.getElementById('btn-gerar-cronograma'),
+    btnOtimizarSetup: document.getElementById('btn-otimizar-setup'),
+    resourcesList: document.getElementById('gantt-resources-list'),
+    dateBanner: document.getElementById('gantt-date-banner'),
+    slotsRow: document.getElementById('gantt-slots-row'),
+    tracksCanvas: document.getElementById('gantt-tracks-canvas'),
+    dropzoneOverlay: document.getElementById('gantt-dropzone-overlay'),
+    kpiUtilizacaoTotal: document.getElementById('kpi-utilizacao-total'),
+    kpiOpsAtraso: document.getElementById('kpi-ops-atraso'),
+    kpiGargalosTop3: document.getElementById('kpi-gargalos-top3'),
+    kpiCargaMedia: document.getElementById('kpi-carga-media')
+  };
+
+  const formatNumber = (value, decimals = 1) => {
+    const num = Number(value) || 0;
+    return num.toLocaleString('pt-BR', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  };
+
+  const getHeaders = () => ({
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'X-Empresa-Id': state.empresaId || ''
+  });
+
+  const buildQueryParams = () => {
+    const params = new URLSearchParams();
+    if (state.empresaId) params.set('empresa_id', state.empresaId);
+    if (dom.filtroPeriodo.value) params.set('periodo_inicio', dom.filtroPeriodo.value);
+    if (dom.filtroMaquinas.value) params.set('centro_trabalho_id', dom.filtroMaquinas.value);
+    params.set('escala', dom.filtroVisualizacao.value);
+    params.set('ocultar_concluidas', String(dom.chkOcultarConcluidas.checked));
+    return params.toString();
+  };
+
+  async function apiRequest(endpoint, options = {}) {
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+      headers: getHeaders(),
+      credentials: 'same-origin',
+      ...options
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+  async function carregarSetores() {
+    const query = state.empresaId ? `?empresa_id=${encodeURIComponent(state.empresaId)}` : '';
+    const setores = await apiRequest(`/setores${query}`);
+
+    dom.filtroMaquinas.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Todas as Máquinas / Setores';
+    dom.filtroMaquinas.appendChild(defaultOpt);
+
+    if (!Array.isArray(setores)) return;
+
+    setores.forEach((setor) => {
+      const opt = document.createElement('option');
+      opt.value = setor.id;
+      opt.textContent = setor.nome;
+      dom.filtroMaquinas.appendChild(opt);
+    });
+  }
+
+  function renderKPIs(kpis) {
+    dom.kpiUtilizacaoTotal.textContent = `${formatNumber(kpis.utilizacao_total_pct, 1)}%`;
+    dom.kpiOpsAtraso.textContent = String(Number(kpis.ops_em_atraso) || 0);
+    dom.kpiGargalosTop3.textContent = Array.isArray(kpis.gargalos_top3) && kpis.gargalos_top3.length > 0
+      ? kpis.gargalos_top3.join(', ')
+      : '-';
+    dom.kpiCargaMedia.textContent = `${formatNumber(kpis.carga_media_h, 1)} h`;
+  }
+
+  function renderTimelineHeader() {
+    dom.dateBanner.textContent = dom.filtroPeriodo.value || 'Date';
+    dom.slotsRow.innerHTML = '';
+
+    state.slots.forEach((slot) => {
+      const cell = document.createElement('div');
+      cell.className = 'gantt-slot-cell';
+      cell.style.minWidth = `${SLOT_WIDTH_PX}px`;
+      cell.textContent = slot.label;
+      dom.slotsRow.appendChild(cell);
+    });
+  }
+
+  function renderGantt() {
+    dom.resourcesList.innerHTML = '';
+    Array.from(dom.tracksCanvas.querySelectorAll('.gantt-track-lane')).forEach((el) => el.remove());
+
+    renderTimelineHeader();
+
+    const totalSlots = Math.max(state.slots.length, 1);
+    const canvasTotalWidth = totalSlots * SLOT_WIDTH_PX;
+    dom.tracksCanvas.style.minWidth = `${canvasTotalWidth}px`;
+    dom.slotsRow.style.minWidth = `${canvasTotalWidth}px`;
+
+    state.maquinas.forEach((maquina) => {
+      // Pill na coluna esquerda
+      const pill = document.createElement('div');
+      pill.className = 'gantt-resource-pill';
+      pill.textContent = `${maquina.nome} - ${maquina.codigo}`;
+      dom.resourcesList.appendChild(pill);
+
+      // Raia correspondente na grade Gantt
+      const lane = document.createElement('div');
+      lane.className = 'gantt-track-lane';
+      lane.dataset.recursoId = maquina.id;
+
+      lane.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+
+      lane.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        if (!state.draggedAlocacaoId) return;
+
+        const rect = lane.getBoundingClientRect();
+        const offsetX = Math.max(0, e.clientX - rect.left);
+        const slotIndex = Math.min(Math.floor(offsetX / SLOT_WIDTH_PX), totalSlots - 1);
+        const targetSlot = state.slots[slotIndex];
+
+        if (targetSlot) {
+          await reescalonarBloco(state.draggedAlocacaoId, maquina.id, targetSlot.inicio_iso);
+        }
+        state.draggedAlocacaoId = null;
+      });
+
+      const blocosDaMaquina = state.alocacoes.filter((a) => String(a.recurso_id) === String(maquina.id));
+
+      blocosDaMaquina.forEach((bloco) => {
+        const blockEl = document.createElement('div');
+        blockEl.className = 'gantt-op-block';
+        blockEl.draggable = true;
+        blockEl.dataset.alocacaoId = bloco.id;
+        blockEl.dataset.tipo = bloco.tipo_bloco;
+        blockEl.dataset.atraso = String(Boolean(bloco.em_atraso));
+
+        const leftPx = (Number(bloco.slot_inicio_idx) || 0) * SLOT_WIDTH_PX;
+        const widthPx = Math.max((Number(bloco.duracao_slots) || 1) * SLOT_WIDTH_PX, 48);
+
+        blockEl.style.left = `${leftPx}px`;
+        blockEl.style.width = `${widthPx}px`;
+        blockEl.textContent = bloco.titulo_exibicao;
+        blockEl.title = `${bloco.titulo_exibicao} (${bloco.data_hora_inicio} - ${bloco.data_hora_fim})`;
+
+        blockEl.addEventListener('dragstart', () => {
+          state.draggedAlocacaoId = bloco.id;
+        });
+
+        lane.appendChild(blockEl);
+      });
+
+      dom.tracksCanvas.appendChild(lane);
+    });
+
+    dom.dropzoneOverlay.style.display = state.alocacoes.length === 0 ? 'block' : 'none';
+  }
+
+  async function carregarCronograma() {
+    setLoading(true);
+    try {
+      const query = buildQueryParams();
+      const data = await apiRequest(`/cronograma?${query}`);
+
+      state.maquinas = Array.isArray(data.maquinas) ? data.maquinas : [];
+      state.slots = Array.isArray(data.slots) ? data.slots : [];
+      state.alocacoes = Array.isArray(data.alocacoes) ? data.alocacoes : [];
+
+      renderKPIs(data.kpis || {});
+      renderGantt();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function reescalonarBloco(alocacaoId, novoRecursoId, novoInicioIso) {
+    setLoading(true);
+    try {
+      await apiRequest('/reescalonar', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          empresa_id: state.empresaId,
+          alocacao_id: alocacaoId,
+          recurso_id: novoRecursoId,
+          data_hora_inicio: novoInicioIso
+        })
+      });
+      await carregarCronograma();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleGerarCronograma() {
+    setLoading(true);
+    try {
+      await apiRequest('/gerar-cronograma', {
+        method: 'POST',
+        body: JSON.stringify({
+          empresa_id: state.empresaId,
+          periodo_inicio: dom.filtroPeriodo.value || null,
+          centro_trabalho_id: dom.filtroMaquinas.value || null
+        })
+      });
+      await carregarCronograma();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleOtimizarSetup() {
+    setLoading(true);
+    try {
+      await apiRequest('/otimizar-setup', {
+        method: 'POST',
+        body: JSON.stringify({
+          empresa_id: state.empresaId,
+          periodo_inicio: dom.filtroPeriodo.value || null,
+          centro_trabalho_id: dom.filtroMaquinas.value || null
+        })
+      });
+      await carregarCronograma();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleImportarOPs() {
+    setLoading(true);
+    try {
+      await apiRequest('/importar-ops', {
+        method: 'POST',
+        body: JSON.stringify({
+          empresa_id: state.empresaId,
+          periodo_inicio: dom.filtroPeriodo.value || null,
+          centro_trabalho_id: dom.filtroMaquinas.value || null
+        })
+      });
+      await carregarCronograma();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function setLoading(isLoading) {
+    dom.btnGerarCronograma.disabled = isLoading;
+    dom.btnOtimizarSetup.disabled = isLoading;
+  }
+
+  function bindEvents() {
+    dom.filtroPeriodo.addEventListener('change', carregarCronograma);
+    dom.filtroMaquinas.addEventListener('change', carregarCronograma);
+    dom.filtroVisualizacao.addEventListener('change', carregarCronograma);
+    dom.chkOcultarConcluidas.addEventListener('change', carregarCronograma);
+
+    dom.btnGerarCronograma.addEventListener('click', handleGerarCronograma);
+    dom.btnOtimizarSetup.addEventListener('click', handleOtimizarSetup);
+    dom.dropzoneOverlay.addEventListener('click', handleImportarOPs);
+  }
+
+Use o código com cuidado.
+async function init() {
+state.empresaId = dom.tenantEmpresa?.dataset.empresaId || null;
+state.usuarioId = dom.authUsuario?.dataset.usuarioId || null;
+bindEvents();
+await carregarSetores();
+await carregarCronograma();
+}
+document.addEventListener('DOMContentLoaded', init);
+})();
+
+---
+
+### `src/modules/pcp/programacao-finita/sql/schema_pcp_gantt.sql`
+
+```sql
+CREATE TABLE pcp_gantt_cronograma (
+    id                  BIGSERIAL PRIMARY KEY,
+    empresa_id          BIGINT NOT NULL,
+    recurso_id          BIGINT NOT NULL REFERENCES pcp_recursos(id),
+    ordem_producao_num  VARCHAR(30) NOT NULL,
+    produto_codigo      VARCHAR(40) NOT NULL,
+    quantidade_planejada NUMERIC(12,3) NOT NULL DEFAULT 0,
+    tipo_bloco          VARCHAR(20) NOT NULL DEFAULT 'PRODUCAO', -- PRODUCAO | SETUP
+    sequencia_operacao  INT NOT NULL DEFAULT 1,
+    data_hora_inicio    TIMESTAMP NOT NULL,
+    data_hora_fim       TIMESTAMP NOT NULL,
+    data_entrega_op     TIMESTAMP NOT NULL,
+    status_execucao     VARCHAR(20) NOT NULL DEFAULT 'PLANEJADA', -- PLANEJADA | EM_EXECUCAO | CONCLUIDA
+    otimizado_ia        BOOLEAN NOT NULL DEFAULT FALSE,
+    criado_em           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_pcp_gantt_intervalo CHECK (data_hora_fim > data_hora_inicio)
+);
+
+CREATE TABLE pcp_gantt_dependencias (
+    id                      BIGSERIAL PRIMARY KEY,
+    empresa_id              BIGINT NOT NULL,
+    bloco_predecessor_id    BIGINT NOT NULL REFERENCES pcp_gantt_cronograma(id) ON DELETE CASCADE,
+    bloco_sucessor_id       BIGINT NOT NULL REFERENCES pcp_gantt_cronograma(id) ON DELETE CASCADE,
+    tipo_vinculo            VARCHAR(10) NOT NULL DEFAULT 'FS', -- FS (Finish-to-Start), SS
+    CONSTRAINT uq_pcp_gantt_dep UNIQUE (bloco_predecessor_id, bloco_sucessor_id)
+);
+
+CREATE INDEX idx_pcp_gantt_empresa_periodo ON pcp_gantt_cronograma (empresa_id, data_hora_inicio, data_hora_fim);
+CREATE INDEX idx_pcp_gantt_recurso ON pcp_gantt_cronograma (empresa_id, recurso_id);
+
+CREATE OR REPLACE VIEW vw_pcp_gantt_blocos AS
+SELECT
+    g.id,
+    g.empresa_id,
+    r.centro_trabalho_id,
+    g.recurso_id,
+    r.codigo AS recurso_codigo,
+    r.nome AS recurso_nome,
+    g.ordem_producao_num,
+    g.produto_codigo,
+    g.quantidade_planejada,
+    g.tipo_bloco,
+    CASE
+        WHEN g.tipo_bloco = 'SETUP'
+            THEN 'Setup ' || r.codigo || ' - ' || g.ordem_producao_num
+        ELSE g.ordem_producao_num || ' - ' || g.produto_codigo || ' - Qtd ' || TRIM(TO_CHAR(g.quantidade_planejada, 'FM999999990.##'))
+    END AS titulo_exibicao,
+    g.data_hora_inicio,
+    g.data_hora_fim,
+    ROUND(EXTRACT(EPOCH FROM (g.data_hora_fim - g.data_hora_inicio)) / 3600.0, 2) AS duracao_horas,
+    g.data_entrega_op,
+    (g.data_hora_fim > g.data_entrega_op AND g.status_execucao <> 'CONCLUIDA') AS em_atraso,
+    g.status_execucao,
+    g.otimizado_ia
+FROM pcp_gantt_cronograma g
+JOIN pcp_recursos r ON r.id = g.recurso_id
+WHERE r.ativo = TRUE;
+
+CREATE OR REPLACE VIEW vw_pcp_gantt_indicadores_recurso AS
+SELECT
+    r.empresa_id,
+    r.centro_trabalho_id,
+    r.id AS recurso_id,
+    r.codigo AS recurso_codigo,
+    r.nome AS recurso_nome,
+    COALESCE(SUM(ROUND(EXTRACT(EPOCH FROM (g.data_hora_fim - g.data_hora_inicio)) / 3600.0, 2)), 0.00) AS carga_total_h,
+    COUNT(*) FILTER (WHERE g.data_hora_fim > g.data_entrega_op AND g.status_execucao <> 'CONCLUIDA') AS ops_atrasadas
+FROM pcp_recursos r
+LEFT JOIN pcp_gantt_cronograma g
+    ON g.recurso_id = r.id
+    AND g.empresa_id = r.empresa_id
+WHERE r.ativo = TRUE
+GROUP BY r.empresa_id, r.centro_trabalho_id, r.id, r.codigo, r.nome;
+
