@@ -113,7 +113,6 @@ const AnoFiscal = lazy(() => import('./features/fiscal/AnoFiscal'))
 const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocumental'))
 const ClassificacaoFiscal = lazy(() => import('./features/fiscal/ClassificacaoFiscal'))
 const EstornoLancamentos = lazy(() => import('./features/fiscal/EstornoLancamentos'))
-const PainelRazaoGeral = lazy(() => import('./features/fiscal/PainelRazaoGeral'))
 const CustomerDnList = lazy(() => import('./pages/CustomerDnList'))
 const CustomerDnFinanceList = lazy(() => import('./pages/CustomerDnFinanceList'))
 const CustomerDnSettings = lazy(() => import('./pages/CustomerDnSettings'))
@@ -381,7 +380,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><AuditoriaDocumental /></QualityPlanGate>} />
               <Route path="fiscal/estorno" element={<QualityPlanGate><EstornoLancamentos /></QualityPlanGate>} />
-              <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeral /></QualityPlanGate>} />
+              <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeralControladoria /></QualityPlanGate>} />
               <Route path="master" element={<Master />} />
               {/* Ordem do proprietario em 2026-11-04: "MANDEI TELA NOVA E NAO FOI APLICADO" e "NAO DEIXAR
                   VARIAS TELAS COM MESMA FUNCÇAO". A tela nova (modulo em abas) passa a ser o cadastro
