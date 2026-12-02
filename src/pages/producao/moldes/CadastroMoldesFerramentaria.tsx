@@ -148,7 +148,7 @@ export default function CadastroMoldesFerramentaria() {
   if (!canView && !loading) return <main className="pcp-modern-page pcp-hosted-by-synqra" role="alert">{error||'Acesso não autorizado.'}</main>
   const inputStyle: CSSProperties = {minHeight:40,width:'100%',border:'1px solid #cbd5e1',borderRadius:6,padding:'8px 10px',background:'#fff',color:'#123b50'}
   const fieldStyle: React.CSSProperties = {display:'grid',gap:4,minWidth:0,fontSize:12,fontWeight:600,color:'#365365'}
-  const setField = (key:keyof typeof form,value:string|boolean) => setForm(prev=>({...prev,[key]:value}))
+  const setField = (key:keyof typeof form,value:string|boolean) => setForm(prev=>({...prev,[key]:value} as typeof form))
 
   return <main className="pcp-modern-page pcp-hosted-by-synqra" style={{display:'grid',gap:14}}>
     <style>{`@media(max-width:1024px){.pcp-moldes-touch button,.pcp-moldes-touch input,.pcp-moldes-touch select{min-height:40px!important}} .pcp-moldes-table th,.pcp-moldes-table td{padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid #e2e8f0}`}</style>
