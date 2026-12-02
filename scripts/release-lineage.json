@@ -35,6 +35,7 @@
     "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
     "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
     "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
-    "scripts/audit-pages-database-connectivity.mjs"
+    "scripts/audit-pages-database-connectivity.mjs",
+    "scripts/verify-tablet-modules-contract.mjs"
   ]
 }
