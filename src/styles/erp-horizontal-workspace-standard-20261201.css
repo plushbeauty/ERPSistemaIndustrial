@@ -260,11 +260,13 @@
   }
 
   /* 5. Exceções autorizadas para fiscal/NF-e e PCP */
-  .erp-horizontal-workspace:is(.nfe-page, .fiscal-workspace, .erp-horizontal-workspace-fiscal) {
+  .erp-horizontal-workspace:is(.nfe-page, .fiscal-workspace, .erp-horizontal-workspace-fiscal),
+  .erp-horizontal-workspace :is(.nfe-page, .fiscal-workspace) {
     --ui-control-h: 36px;
   }
 
-  .erp-horizontal-workspace.pcp-hosted-by-synqra {
+  .erp-horizontal-workspace.pcp-hosted-by-synqra,
+  .erp-horizontal-workspace .pcp-hosted-by-synqra {
     --ui-control-h: 36px;
   }
 
