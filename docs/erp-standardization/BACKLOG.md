@@ -277,3 +277,13 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - **Commits da revisão:** `5df045d`, `c9cfcd6`, `98d6569`, `d96e463`, `7106573`, `24e9d31`, `86611a5`, `0d6aa06`, `aa00e8d`.
 - **Validação pendente:** Vercel retornou `build-rate-limit` no status do commit; o Preview consultado ainda estava executando um commit anterior. Não há aprovação de build para o HEAD mais recente, inspeção visual em navegador nem teste autenticado de clique nesta rodada.
 - **Status:** IMPLEMENTAÇÃO REGISTRADA; QA/DEPLOYMENT ABERTO até executar `npm run verify:production`, confirmar Preview `READY` no HEAD atual e testar clique na home e em cada grupo de módulo.
+
+
+### Atualização UI-20261202 — cobertura integral dos painéis (2026-12-02)
+
+- Os 18 grupos foram completados com as rotinas do menu: **111 destinos únicos** nos painéis. O menu contém 112 rotas únicas; a rota restante `/pageprincipal/estoque` é a ação que abre o próprio painel e, portanto, não é um destino interno.
+- Confronto final: todas as 111 rotas dos painéis existem em `AppEntryV2.tsx`; todos os destinos de navegação do menu (excluídas as raízes que disparam painel) estão representados nos painéis. Nenhum destino ausente.
+- O painel de Manutenção deixou de estar vazio; PCP, Fiscal, Estoque, Financeiro, Compras e RH receberam os itens faltantes; Vendas recebeu Gestão do Catálogo e PCP recebeu Roteiro de Operações.
+- `verify-routes.mjs` passou a verificar tanto existência das rotas quanto cobertura dos destinos de menu nos painéis.
+- **Vercel:** Preview `READY` no commit `86611a5` comprovou o build do Top Card, imagem acionável, shell, CSS e contrato anti-regressão; esses quatro arquivos de runtime do Top Card permanecem idênticos ao HEAD. A lista ampliada de destinos do painel foi atualizada depois desse deployment. O HEAD atual `5edecc2` recebeu status `build-rate-limit`; ainda falta novo build para validar o conteúdo completo dos painéis no Preview.
+- **Status:** cobertura estática concluída; validação final do build e clique autenticado em browser permanecem abertos.
