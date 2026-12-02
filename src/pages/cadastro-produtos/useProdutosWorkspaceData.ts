@@ -16,6 +16,13 @@ export type ProdutoCatalogo = {
   ativo: boolean | null
 }
 
+export type UnidadeMedidaCatalogo = {
+  id: string
+  codigo: string
+  descricao: string
+  ativo: boolean
+}
+
 export type LocalizacaoCatalogo = {
   id: string
   codigo: string
@@ -29,6 +36,7 @@ export function useProdutosWorkspaceData() {
   const [companyId, setCompanyId] = useState('')
   const [products, setProducts] = useState<ProdutoCatalogo[]>([])
   const [locations, setLocations] = useState<LocalizacaoCatalogo[]>([])
+  const [units, setUnits] = useState<UnidadeMedidaCatalogo[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -45,7 +53,7 @@ export function useProdutosWorkspaceData() {
       const empresaId = company.data
       setCompanyId(empresaId)
 
-      const [loadedProducts, loadedLocations] = await Promise.all([
+      const [loadedProducts, loadedLocations, loadedUnits] = await Promise.all([
         fetchAllPages<ProdutoCatalogo>((from, to) =>
           supabase
             .from('erp_produtos')
@@ -64,13 +72,25 @@ export function useProdutosWorkspaceData() {
             .order('id', { ascending: true })
             .range(from, to),
         ),
+        fetchAllPages<UnidadeMedidaCatalogo>((from, to) =>
+          supabase
+            .from('erp_unidades_medida')
+            .select('id,codigo,descricao,ativo', { count: 'exact' })
+            .eq('empresa_id', empresaId)
+            .eq('ativo', true)
+            .order('codigo', { ascending: true })
+            .order('id', { ascending: true })
+            .range(from, to),
+        ),
       ])
 
       setProducts(loadedProducts)
       setLocations(loadedLocations)
+      setUnits(loadedUnits)
     } catch (cause) {
       setProducts([])
       setLocations([])
+      setUnits([])
       setError(cause instanceof Error ? cause.message : 'Falha ao carregar o catálogo de produtos.')
     } finally {
       setLoading(false)
@@ -81,5 +101,5 @@ export function useProdutosWorkspaceData() {
     void refresh()
   }, [refresh])
 
-  return { companyId, products, locations, loading, error, refresh }
+  return { companyId, products, locations, units, loading, error, refresh }
 }
