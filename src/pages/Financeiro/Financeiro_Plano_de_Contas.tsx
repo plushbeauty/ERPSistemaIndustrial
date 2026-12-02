@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { BookOpen, Download, Plus, RefreshCw, Save, Search } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
+import { supabase } from '../../lib/supabaseClient'
 
 type Natureza = 'RECEITA' | 'DESPESA' | 'ATIVO' | 'PASSIVO' | 'PATRIMONIO' | 'SEM_CLASSIFICACAO'
 type TipoSaldo = 'ANALITICA' | 'SINTETICA'
