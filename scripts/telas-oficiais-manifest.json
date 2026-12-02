@@ -869,11 +869,11 @@
     },
     {
       "path": "src/pages/FinanceiroTitulos.tsx",
-      "sha": "f709a9114f6ecf7439d7b78cac35c7983137221b",
+      "sha": "eda08c05263627e4c27c1ca1cd53460aaa49be47",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-AUDITORIA-FINANCEIRO-TITULOS-20261202-01 — data local, proteção contra corrida entre empresas e validação de baixa; contratos financeiros preservados.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÕES TÉCNICAS AUTORIZADAS; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/Fiscal.tsx",
@@ -885,11 +885,11 @@
     },
     {
       "path": "src/pages/FiscalCarteiraNFe.tsx",
-      "sha": "f3c5ab610bcb004824d16c1cb103c0028415b4eb",
+      "sha": "2b53b308e0e17c8f73c172be8677ca64ad5788d0",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-AUDITORIA-CARTEIRA-NFE-20261202-01 — escopo Master explícito, seleção filtrada, metadados recentes e abertura segura de XML/DANFE.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÕES TÉCNICAS AUTORIZADAS; CI E TESTE AUTENTICADO PENDENTES."
     },
     {
       "path": "src/pages/FiscalCompras.tsx",

@@ -59,3 +59,13 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Menu: novas rotinas e Contas a pagar com destaque laranja.
 - Manifesto oficial atualizado apenas para as duas telas novas e a tela Contas a pagar alterada.
 - Estado: implementação e migration aplicadas; type-check, lint, build, lock oficial e teste autenticado/RLS ainda precisam de CI e sessão real. Não declarar homologação até obter essas evidências.
+
+## Auditoria Financeiro e Fiscal — 2026-12-02
+
+- Arquivos revisados: `src/pages/FinanceiroTitulos.tsx` e `src/pages/FiscalCarteiraNFe.tsx`.
+- Financeiro: data local corrigida; concorrência de consultas protegida; dados antigos limpos na troca de empresa; validação de valor/data/forma/tenant antes da RPC de baixa; leitor de boleto continua apenas preenchendo campos, sem pagar automaticamente.
+- Fiscal: Master agora seleciona explicitamente a empresa; consulta de documentos e notas permanece tenant-scoped; metadados duplicados priorizam a nota mais recente; seleção respeita o filtro; abertura de XML/DANFE não depende de pop-up após await e neutraliza `window.opener`; foco, labels e estados de erro/vazio melhorados.
+- Supabase: RLS confirmada habilitada em títulos, parcelas, baixas, documentos fiscais e notas fiscais; policies RBAC/tenant preservadas. RPCs existentes confirmadas `SECURITY DEFINER`, com validação de permissão, empresa, parceiro, saldo e idempotência.
+- Sem migration, sem alteração de schema/RPC/FK/RLS/Storage e sem dados fictícios.
+- Validação: revisão estática e introspecção read-only do Supabase realizadas; type-check, lint, build e teste autenticado/RLS ainda pendentes até execução do CI e sessão real. Não homologado e sem deploy declarado.
+

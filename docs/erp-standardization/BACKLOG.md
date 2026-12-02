@@ -303,3 +303,18 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] FIN-QA-001 — Executar type-check, lint, build, verificação do manifesto/lock oficial, auditoria de rotas e teste autenticado/RLS para os três módulos.
 - A tela de Retificação Financeira usa o bucket existente `documentos-erp`, com caminho iniciado por empresa_id; não foi criado bucket nem política de armazenamento.
 - Nenhuma alteração em contratos de títulos, parcelas, baixas, retificações ou RPCs; nenhuma migration destrutiva.
+
+## Auditoria ponta a ponta — FinanceiroTitulos e FiscalCarteiraNFe (2026-12-02)
+
+- [x] FIN-FISC-001 — Corrigir data corrente financeira para calendário local; evitar regressão de dia causada por `toISOString()` em fuso negativo.
+- [x] FIN-FISC-002 — Invalidar respostas assíncronas antigas e limpar estado de títulos ao trocar empresa; não deixar dados de um tenant anterior visíveis durante carregamento/erro.
+- [x] FIN-FISC-003 — Exigir valor positivo, dentro do saldo atual, empresa compatível, forma de pagamento e data válida antes de enviar a baixa; a RPC existente continua sendo a autoridade final.
+- [x] FIN-FISC-004 — Exigir seleção explícita de empresa para perfil Master na Carteira NF-e; consulta continua filtrada por empresa e RLS permanece habilitada.
+- [x] FIN-FISC-005 — Seleção da NF-e limitada aos resultados filtrados; metadados da nota priorizam o registro mais recente da mesma empresa.
+- [x] FIN-FISC-006 — Abrir aba de XML/DANFE antes da operação assíncrona para evitar bloqueio de pop-up; neutralizar `opener` e fechar aba em falha.
+- [x] FIN-FISC-007 — Melhorar nomes acessíveis, foco visível, anúncio de paginação e mensagens de erro/vazio sem alterar rotas ou RPCs.
+- [ ] FIN-FISC-QA-001 — Executar type-check, ESLint, build, verificações de rotas, manifesto e interações no HEAD desta revisão.
+- [ ] FIN-FISC-QA-002 — Testar com sessões autenticadas (Financeiro normal/Master, Fiscal normal/Master), permissões de leitura/lançamento, RLS, storage e documentos reais.
+- Nenhuma tabela, coluna, RPC, FK, política RLS, bucket ou migration foi criada/alterada nesta revisão.
+- A integridade de saldo/parcelas continua validada na RPC `erp_financeiro_registrar_baixa`; a criação/edição de títulos continua na RPC `erp_financeiro_salvar_titulo`.
+

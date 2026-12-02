@@ -55,7 +55,7 @@ type SourceOrder = {
 type Profile = { empresa_id: string | null; is_master: boolean }
 
 const currency = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
-const dateToday = () => new Date().toISOString().slice(0, 10)
+const dateToday = () => { const now = new Date(); return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-') }
 const PAGE_SIZE = 25
 const emptyForm = {
   titleId: '',
@@ -121,16 +121,29 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
   const [videoDeviceId, setVideoDeviceId] = useState('')
   const videoRef = useRef<HTMLVideoElement>(null)
   const scanControls = useRef<IScannerControls | null>(null)
+  const loadRequestRef = useRef(0)
+  const loadedCompanyRef = useRef<string | null>(null)
 
   const companyId = profile?.is_master ? selectedCompany : profile?.empresa_id ?? ''
 
   const load = useCallback(async () => {
+    const requestId = ++loadRequestRef.current
     if (!companyId) {
+      loadedCompanyRef.current = null
       setTitles([])
       setPartners([])
       setPage(0)
       setLoading(false)
       return
+    }
+    if (loadedCompanyRef.current !== companyId) {
+      loadedCompanyRef.current = companyId
+      setTitles([])
+      setPartners([])
+      setPage(0)
+      setPayment(null)
+      setShowForm(false)
+      setSources([])
     }
     setLoading(true)
     setError('')
@@ -149,6 +162,7 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
               supabase.from('erp_clientes').select('id,nome', { count: 'exact' }).eq('empresa_id', companyId).eq('ativo', true).order('nome').range(from, to),
             ),
       ])
+      if (requestId !== loadRequestRef.current) return
       setTitles(titleRows as unknown as Title[])
       setPartners(partnerRows.map((partner) => {
         const row = partner as { id: string; razao_social?: string; nome?: string }
@@ -156,9 +170,9 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
       }))
       setPage(0)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Não foi possível consultar os títulos financeiros.')
+      if (requestId === loadRequestRef.current) setError(cause instanceof Error ? cause.message : 'Não foi possível consultar os títulos financeiros.')
     } finally {
-      setLoading(false)
+      if (requestId === loadRequestRef.current) setLoading(false)
     }
   }, [companyId, kind, payable])
 
@@ -192,7 +206,7 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
             nome: String(company.nome_fantasia || company.razao_social || company.id),
           }))
           setCompanies(available)
-          setSelectedCompany(current => current || available[0]?.id || '')
+          setSelectedCompany(current => current && available.some(company => company.id === current) ? current : '')
         }
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : 'Não foi possível validar o acesso financeiro.')
@@ -204,6 +218,17 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
   }, [])
 
   useEffect(() => { void load() }, [load])
+
+  useEffect(() => {
+    setPayment(null)
+    setPaymentValue('')
+    setPaymentMethod('')
+    setPaymentReference('')
+    setShowForm(false)
+    setSourceMode(false)
+    setSources([])
+    setPage(0)
+  }, [companyId])
 
   useEffect(() => {
     if (!sourceMode || !companyId || form.titleId) return
@@ -420,6 +445,20 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
   const submitPayment = async (event: FormEvent) => {
     event.preventDefault()
     if (!payment || !companyId) return
+    const amount = Number(paymentValue)
+    const occurredAt = new Date(paymentDate)
+    if (payment.title.empresa_id !== companyId) {
+      setError('A parcela selecionada pertence a outra empresa. Atualize a carteira antes de continuar.')
+      return
+    }
+    if (!Number.isFinite(amount) || amount <= 0 || amount > Number(payment.installment.saldo)) {
+      setError('Informe um valor positivo que não ultrapasse o saldo atual da parcela.')
+      return
+    }
+    if (!paymentMethod.trim() || !paymentDate || Number.isNaN(occurredAt.getTime())) {
+      setError('Informe uma data/hora válida e a forma de pagamento ou recebimento.')
+      return
+    }
     setBusy(true)
     setError('')
     setMessage('')
@@ -427,8 +466,8 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
       const result = await supabase.rpc('erp_financeiro_registrar_baixa', {
         p_empresa_id: payment.title.empresa_id,
         p_parcela_id: payment.installment.id,
-        p_valor: Number(paymentValue),
-        p_ocorrido_em: new Date(paymentDate).toISOString(),
+        p_valor: amount,
+        p_ocorrido_em: occurredAt.toISOString(),
         p_forma_pagamento: paymentMethod,
         p_referencia: paymentReference.trim() || null,
         p_chave_idempotencia: crypto.randomUUID(),
@@ -497,12 +536,13 @@ export default function FinanceiroTitulos({ kind }: { kind: Kind }) {
         {payable && !form.titleId && !sourceMode && <section className="mb-3 border border-sky-200 bg-sky-50 p-3">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-950"><Barcode size={17}/>Ler código de boleto (somente preenchimento)</div>
           <div className="flex flex-wrap gap-2">
-            <input value={barcode} onChange={event => setBarcode(event.target.value)} placeholder="Linha digitável (47 dígitos) ou código de barras (44)" className="h-8 min-w-72 flex-1 rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-semibold"/>
+            <label className="sr-only" htmlFor="financeiro-linha-boleto">Linha digitável ou código de barras do boleto</label>
+            <input id="financeiro-linha-boleto" aria-describedby="financeiro-boleto-ajuda" value={barcode} onChange={event => setBarcode(event.target.value)} placeholder="Linha digitável (47 dígitos) ou código de barras (44)" className="h-8 min-w-72 flex-1 rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-semibold"/>
             <button type="button" onClick={() => parseAndApplyBoleto(barcode)} className="h-8 rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-semibold">Validar linha</button>
             <button type="button" onClick={() => void startScanner()} className="inline-flex h-8 items-center gap-1 rounded-[2px] bg-sky-800 px-3 text-xs font-semibold text-white"><Camera size={15}/>Abrir câmera</button>
           </div>
           {barcodeMessage && <p role="status" className="mt-2 text-xs text-emerald-800">{barcodeMessage}</p>}
-          <p className="mt-1 text-[11px] text-slate-600">A leitura nunca registra pagamento: confira beneficiário, vencimento e valor antes de salvar o título.</p>
+          <p id="financeiro-boleto-ajuda" className="mt-1 text-[11px] text-slate-600">A leitura nunca registra pagamento: confira beneficiário, vencimento e valor antes de salvar o título.</p>
         </section>}
         <form onSubmit={event => void saveTitle(event)} className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           <label className="grid gap-1 text-xs font-semibold xl:col-span-2">Parceiro
