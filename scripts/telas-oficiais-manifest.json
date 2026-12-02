@@ -1781,9 +1781,9 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "caa11c5deb4593d0059625aa3225740462a5c49a",
+      "sha": "b15e652fff94d5a91a4d55c4860dd0d7a1591e8e",
       "autor": "FernandoSch",
-      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-01 — Top Card restaurado no workspace e imagem abre painel flutuante do módulo",
+      "revisao": "REV-TOP-CARD-PAINEIS-FLUTUANTES-20261202-02 — Top Card restaurado; painel escolhido pelo setor da rota antes do título da rotina",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; hash travado para impedir regressão visual"
     },
