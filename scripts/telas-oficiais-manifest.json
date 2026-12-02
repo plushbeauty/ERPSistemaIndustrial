@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "3cb85f8e5c1b3520010ef7d3ff83dc0d16c1ee8d",
+      "sha": "4409090b0e1f68ac95a73657003760f9e66b6f8d",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-06 — modal usa unidade ativa de erp_unidades_medida, preserva unidade legada e endereço não visível; saldo nulo não vira zero.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-07 — unidade via erp_unidades_medida, preserva endereço e unidade legados, mostra ausência de localização ativa e saldo nulo como desconhecido.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
