@@ -14,8 +14,8 @@
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ArrowDownLeft, ArrowUpRight, Banknote, CircleHelp, FilePlus2, RefreshCw, Search, Wallet } from 'lucide-react'
-import { supabase } from '../../../lib/supabaseClient'
-import { fetchAllPages } from '../../../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type Kind = 'PAGAR' | 'RECEBER'
 type Title = { id:string; tipo:Kind; parceiro_tipo:string; parceiro_id:string; descricao:string; documento:string|null; categoria:string|null; centro_custo:string|null; data_emissao:string; valor_total:number; status:string; criado_em:string }
