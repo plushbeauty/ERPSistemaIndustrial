@@ -33,3 +33,17 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Contratos preservados: tabelas e RPCs existentes; sem migration, alteração de schema, FK ou política RLS.
 - Lock: atualizado somente o hash da Central de Custos no manifesto oficial, em razão da autorização específica desta revisão. As demais entradas permaneceram intactas.
 - Validação ainda pendente: type-check, lint, build, gate do lock oficial, teste autenticado/RLS e inspeção visual em deployment. Esta anotação registra a implementação, não declara a tela homologada nem a Frente 1 concluída.
+
+
+## Financeiro — Engenharia de Custo Padrão / MRP real (2026-12-02)
+
+- Arquivo: `src/pages/FinanceiroCustoPadrao.tsx`; revisão `REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01`.
+- A tela segue independente na rota `/financeiro/custo-padrao`; o `AppEntryV2.tsx` e a rota existente não foram alterados.
+- A explosão `erp_mrp_explodir` recebe quantidade positiva e grava `quantidade_bruta` já escalada. A tela divide pela quantidade projetada apenas para obter o custo unitário.
+- Componentes de subconjuntos com ficha técnica ativa continuam visíveis para rastreabilidade, mas são excluídos do subtotal material para evitar somar pai e filhos em duplicidade. Somente componentes de último nível entram no custo material.
+- Os custos de componentes são consultados por IDs dentro do `empresa_id` atual. Componentes de último nível sem `custo_ultimo` positivo bloqueiam a gravação.
+- Custo de máquina exige ciclo em segundos positivo; margem informada é margem sobre preço de venda (`custo / (1 - margem)`) e não markup.
+- Proteção contra respostas MRP obsoletas, histórico ordenado por `created_at DESC, id DESC`, exportação CSV com neutralização de fórmulas e layout institucional compacto.
+- O preço do produto continua sujeito à política RLS existente `financeiro.custo_padrao.editar`; se o histórico for gravado mas a atualização do produto for negada, a tela informa explicitamente o estado parcial.
+- Sem migration, alteração de schema/RPC/FK/RLS, alteração de rota ou alteração da Central de Custos.
+- Manifesto oficial atualizado apenas para o hash desta tela autorizada. Type-check, lint, build e teste autenticado permanecem pendentes até execução do CI.
