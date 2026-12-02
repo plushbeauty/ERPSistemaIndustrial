@@ -869,9 +869,9 @@
     },
     {
       "path": "src/pages/Fiscal.tsx",
-      "sha": "85b2b095fccad80e4d671042eafe653c21392518",
+      "sha": "eade5ae180ec6345c908748a78c5e9c1a282db58",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-CENTRAL-20261202-02 — trilha de liberação alinhada ao esquema real e retorno da RPC",
+      "revisao": "REV-FISCAL-CENTRAL-20261202-03 — trilha de liberação alinhada ao esquema real e total acumulado calculado pela trilha",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
