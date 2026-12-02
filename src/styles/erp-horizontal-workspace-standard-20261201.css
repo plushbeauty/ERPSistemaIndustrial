@@ -1,0 +1,162 @@
+/*
+ * SYSNQRA ERP INDUSTRIAL — CONTRATO VISUAL GLOBAL DO WORKSPACE
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO: 2026-12-01
+ * @REVISAO: REV-WORKSPACE-PADRAO-AZUL-20261201-01
+ * @ESCOPO: telas autenticadas hospedadas em .erp-horizontal-workspace.
+ * Não altera consultas, RPCs, dados, rotas, RLS ou regras de negócio.
+ */
+.erp-horizontal-workspace {
+  --erp-workspace-primary: #2d8db8;
+  --erp-workspace-primary-ink: #ffffff;
+  --erp-workspace-ink: #123b50;
+  --erp-workspace-border: #d3e3ea;
+  --erp-workspace-surface: #ffffff;
+  --erp-workspace-radius: 6px;
+  color: var(--erp-workspace-ink);
+}
+
+/* Ações principais: azul institucional, nunca laranja. */
+.erp-horizontal-workspace .erp-btn-primary,
+.erp-horizontal-workspace .erp-btn-primary:hover,
+.erp-horizontal-workspace .ic-btn--primary,
+.erp-horizontal-workspace .ic-btn--action,
+.erp-horizontal-workspace .ic-btn--action:hover,
+.erp-horizontal-workspace button.erp-primary,
+.erp-horizontal-workspace button[class~="primary"],
+.erp-horizontal-workspace a.erp-btn-primary {
+  min-height: 32px;
+  height: 32px;
+  border: 1px solid #2d8db8;
+  border-radius: 5px;
+  background: #2d8db8;
+  color: #ffffff;
+  box-shadow: none;
+}
+.erp-horizontal-workspace .erp-btn-primary:hover,
+.erp-horizontal-workspace .ic-btn--primary:hover,
+.erp-horizontal-workspace .ic-btn--action:hover,
+.erp-horizontal-workspace button.erp-primary:hover,
+.erp-horizontal-workspace button[class~="primary"]:hover,
+.erp-horizontal-workspace a.erp-btn-primary:hover {
+  border-color: #236f93;
+  background: #236f93;
+  color: #ffffff;
+}
+
+/* Ações secundárias e botões-base. */
+.erp-horizontal-workspace .erp-btn-secondary,
+.erp-horizontal-workspace .ic-btn--secondary,
+.erp-horizontal-workspace .erp-btn,
+.erp-horizontal-workspace .ic-btn,
+.erp-horizontal-workspace button[data-variant="secondary"],
+.erp-horizontal-workspace a.erp-btn-secondary {
+  min-height: 32px;
+  height: 32px;
+  border: 1px solid #d3e3ea;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #123b50;
+  box-shadow: none;
+}
+.erp-horizontal-workspace .erp-btn-secondary:hover,
+.erp-horizontal-workspace .ic-btn--secondary:hover,
+.erp-horizontal-workspace .erp-btn:hover,
+.erp-horizontal-workspace .ic-btn:hover,
+.erp-horizontal-workspace button[data-variant="secondary"]:hover,
+.erp-horizontal-workspace a.erp-btn-secondary:hover {
+  border-color: #2d8db8;
+  background: #f4fbfd;
+  color: #123b50;
+}
+
+/* Proibição de botões laranja em utilitários legados; preserva badges e indicadores fora de botões. */
+.erp-horizontal-workspace button[class*="bg-orange"],
+.erp-horizontal-workspace button[class*="bg-amber"],
+.erp-horizontal-workspace a[class*="bg-orange"],
+.erp-horizontal-workspace a[class*="bg-amber"] {
+  border: 1px solid #d3e3ea !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  color: #123b50 !important;
+  box-shadow: none !important;
+}
+
+/* Abas: o estado ativo é azul-marinho e texto branco. */
+.erp-horizontal-workspace [role="tab"] {
+  min-height: 32px;
+  height: 32px;
+  border-radius: 5px;
+}
+.erp-horizontal-workspace [role="tab"][aria-selected="true"],
+.erp-horizontal-workspace [role="tab"][aria-selected="true"]:hover {
+  border-color: #123b50 !important;
+  background: #123b50 !important;
+  color: #ffffff !important;
+}
+
+/* Campos e painéis no mesmo contrato dimensional. */
+.erp-horizontal-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace select {
+  min-height: 32px;
+  height: 32px;
+  border-radius: 5px;
+  border-color: #d3e3ea;
+}
+.erp-horizontal-workspace textarea {
+  border-radius: 5px;
+  border-color: #d3e3ea;
+}
+.erp-horizontal-workspace input:focus,
+.erp-horizontal-workspace select:focus,
+.erp-horizontal-workspace textarea:focus {
+  border-color: #2d8db8;
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(45 141 184 / 15%);
+}
+.erp-horizontal-workspace .erp-card,
+.erp-horizontal-workspace .erp-panel,
+.erp-horizontal-workspace .industrial-panel,
+.erp-horizontal-workspace .ic-panel,
+.erp-horizontal-workspace .module-card {
+  border-radius: 6px;
+}
+
+/* Exceções oficiais: fiscal/NF-e e PCP hospedado usam 36px. */
+.erp-horizontal-workspace.nfe-page .erp-btn,
+.erp-horizontal-workspace.nfe-page .erp-btn-primary,
+.erp-horizontal-workspace.nfe-page .erp-btn-secondary,
+.erp-horizontal-workspace.nfe-page .ic-btn,
+.erp-horizontal-workspace.nfe-page .ic-btn--primary,
+.erp-horizontal-workspace.nfe-page .ic-btn--secondary,
+.erp-horizontal-workspace.pcp-hosted-by-synqra .erp-btn,
+.erp-horizontal-workspace.pcp-hosted-by-synqra .erp-btn-primary,
+.erp-horizontal-workspace.pcp-hosted-by-synqra .erp-btn-secondary,
+.erp-horizontal-workspace.fiscal-workspace .erp-btn,
+.erp-horizontal-workspace.fiscal-workspace .erp-btn-primary,
+.erp-horizontal-workspace.fiscal-workspace .erp-btn-secondary {
+  min-height: 36px;
+  height: 36px;
+}
+.erp-horizontal-workspace.nfe-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace.nfe-page select,
+.erp-horizontal-workspace.pcp-hosted-by-synqra input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace.pcp-hosted-by-synqra select,
+.erp-horizontal-workspace.fiscal-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace.fiscal-workspace select {
+  min-height: 36px;
+  height: 36px;
+}
+
+@media (max-width: 767px) {
+  .erp-horizontal-workspace .erp-btn,
+  .erp-horizontal-workspace .erp-btn-primary,
+  .erp-horizontal-workspace .erp-btn-secondary,
+  .erp-horizontal-workspace .ic-btn,
+  .erp-horizontal-workspace .ic-btn--primary,
+  .erp-horizontal-workspace .ic-btn--secondary,
+  .erp-horizontal-workspace .ic-btn--action {
+    min-height: 36px;
+    height: 36px;
+  }
+}
