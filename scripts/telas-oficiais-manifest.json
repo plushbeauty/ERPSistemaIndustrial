@@ -5,9 +5,9 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "d0aeed145bf94ade3d563618dfe09549e888c350",
+      "sha": "68edbff01b020329c9e120cb9d95cd560f0a71c9",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-01 — inclusão dos acessos de Moldes, Setup, Terminal e MES no painel touch de PCP.",
+      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-02 — inclusão de atalhos de Moldes, Setup, Terminal e MES no painel touch de PCP, com ícones e rotas oficiais.",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; atalhos existentes preservados e acessos operacionais vinculados às rotas oficiais."
     },
