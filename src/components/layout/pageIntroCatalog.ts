@@ -518,11 +518,11 @@ const introCatalog: Record<string, PageIntro> = {
   },
   'cadastros/produtos': {
     module: 'Cadastros Mestres', title: 'Cadastro de Produtos',
-    description: 'Tela mestre de produto em quatro abas: Listagem Geral, Ficha Técnica, Código de Barras e Regras do Código, gravadas em erp_produtos e erp_codigos pela empresa autenticada.',
+    description: 'Tela mestre com Visão geral, Produtos ativos, Endereçamento / Saldos, Ficha Técnica, Código de Barras e Regras do Código; dados reais de erp_produtos, localizações e erp_codigos pela empresa autenticada.',
     help: {
-      fill: ['Procure o item na Listagem Geral e abra a Ficha Técnica para cadastrar ou alterar — nada é digitado de memória.', 'Na aba Regras do Código defina prefixo, separador e sequência antes de criar o primeiro item novo.', 'A aba Código de Barras monta a etiqueta ZPL do produto já salvo.'],
-      use: ['Produto cadastrado aparece em todas as telas: compra, estoque, BOM, OP, pedido e certificado.', 'Item com foto e descrição corretos alimenta automaticamente a Ficha de Processo.', 'O cadastro fiscal (NCM, CFOP, tributação) tem tela própria no mesmo menu.'],
-      watch: 'Cadastro incompleto é a causa mais comum de erro em nota, saldo e custo.',
+      fill: ['Na Visão geral confira os indicadores reais do catálogo.', 'Em Produtos ativos pesquise, cadastre ou edite SKU, unidade, categoria, ponto de reposição, estoque máximo e localização padrão.', 'Em Endereçamento / Saldos confira o endereço padrão e o saldo total do produto; o saldo não é editado nesta tela.', 'A aba Ficha Técnica mantém os parâmetros industriais; Código de Barras e Regras do Código preservam as rotinas existentes.'],
+      use: ['Produto cadastrado aparece nas telas de compra, estoque, BOM, OP, pedido e certificado.', 'Ponto de reposição e endereço padrão orientam o controle de estoque; movimentos continuam sendo a fonte do saldo.', 'O cadastro fiscal (NCM, CFOP, tributação) permanece na tela própria do mesmo menu.'],
+      watch: 'Cadastro incompleto afeta nota, reposição, localização, saldo e custo. Estoque atual e custos são derivados e não podem ser sobrescritos pelo cadastro mestre.',
     },
   },
   'cadastros/produtos/imprimir': {
