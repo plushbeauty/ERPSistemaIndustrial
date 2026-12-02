@@ -22,3 +22,14 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Artefato: `erp-ui-standardization-audit` (ID `13865828141`), gerado em 2026-11-11 15:01 UTC e inspecionado.
 - Métricas: 244 arquivos analisados; 334 declarações de rota; 3 arquivos importam tokens compartilhados; 94 apresentam estilos locais; 208 possuem controles sem altura estática detectada.
 - Limites: a análise é estática por regex; não comprova altura renderizada, responsividade, alinhamento, comportamento de negócio ou correspondência rota-componente. Essas verificações permanecem no backlog.
+
+
+## Central de Custos Industrial — implementação da revisão autorizada (2026-12-02)
+
+- Arquivo: src/pages/CentralCustosIndustrial.tsx.
+- Revisão: REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01.
+- Implementação versionada na branch fix/central-custos-industrial-completa-20261202.
+- Alterações: CRUD com inativação lógica de centros e custos fixos; hierarquia; observações; vigência e competência; rateio proporcional com bloqueio de base inválida; consulta das duas RPCs técnicas; confronto de custo unitário, preço sugerido e preço praticado; histórico determinístico; resumo de confirmação.
+- Contratos preservados: tabelas e RPCs existentes; sem migration, alteração de schema, FK ou política RLS.
+- Lock: atualizado somente o hash da Central de Custos no manifesto oficial, em razão da autorização específica desta revisão. As demais entradas permaneceram intactas.
+- Validação ainda pendente: type-check, lint, build, gate do lock oficial, teste autenticado/RLS e inspeção visual em deployment. Esta anotação registra a implementação, não declara a tela homologada nem a Frente 1 concluída.
