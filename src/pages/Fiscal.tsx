@@ -158,7 +158,7 @@ export default function Fiscal() {
 
       const result = data as { saldo_restante?: number; quantidade_liberada?: number } | null
       const restante = Number(result?.saldo_restante ?? Math.max(0, saldo - value))
-      const totalLiberado = Number(result?.quantidade_liberada ?? (liberado[item.id] ?? 0) + value)
+      const totalLiberado = (liberado[item.id] ?? 0) + value
       setMessage('Item liberado: ' + value.toLocaleString('pt-BR') + ' (' + (value >= saldo ? 'liberação total' : 'liberação parcial')
         + '). Já liberado: ' + totalLiberado.toLocaleString('pt-BR') + '. Saldo pendente: ' + restante.toLocaleString('pt-BR') + '.')
       setQty(previous => ({ ...previous, [item.id]: '' }))
