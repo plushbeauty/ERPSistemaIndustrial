@@ -1117,7 +1117,7 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "95fcbc7ea271e71159340bc0c7c74ed946cdb6fc",
+      "sha": "68c81222e8e10a938f96319256e1dba5005b7950",
       "autor": "FernandoSchu",
       "revisao": "REV-OP-UUID-RPC-20261202-02 — JSX corrigido; produto_id UUID, criação por erp_criar_ordem_producao_v2 e campos reais do ERP.",
       "aprovadaEm": "2026-12-02",
