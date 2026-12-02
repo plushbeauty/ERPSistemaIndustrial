@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 235,
+  "totalTelas": 241,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1845,43 +1845,91 @@
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "e5297f993f6103672afff8257380b62fa4f152da",
+      "sha": "e46694b80d13243528acc026ec4ce52e02d6d9f9",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — renderizador único para painéis de módulo; SGQ, PCP, Financeiro, Fiscal, Estoque, Manutenção e Configurações.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — renderizador compartilhado para todos os painéis de módulo.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
     {
       "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
       "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — catálogo SGQ preservado e centralizado.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Qualidade preservado e centralizado.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
     {
       "path": "src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx",
-      "sha": "badf0248a085b1cf1fc64ad2860ca218870b7080",
+      "sha": "70d5a5b4f722429b916b4b83f48551ff36120fb0",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — painel PCP preservado e centralizado.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel PCP centralizado e com alvos touch >=40px.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
     {
       "path": "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
       "sha": "49f0941f7f4cc16a691a384c57f0c591eff20ef2",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — catálogo de rotas financeiras reais com ícones laranja.",
+      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — catálogo financeiro com ícones laranja e rotas reais.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
     {
       "path": "src/components/TabletModulos/index.ts",
-      "sha": "e620a8865effe49c0c2221dbfdfac053839a1fa0",
+      "sha": "b370f21a901364cfddb390e869efc7664bb70470",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — exports públicos dos painéis e catálogos por módulo.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — exports públicos dos catálogos por módulo.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
+      "sha": "3f4f37b0060ace7dee3e5fd41e173206c1efd787",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo de atalhos PCP separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Fiscal/fiscalTabletModules.ts",
+      "sha": "63828bd8113e9ccbfc41b31d9079b29630a3eb8e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Fiscal separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
+      "sha": "808142775e9e247df3f2208ded66e6595b725178",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Estoque separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
+      "sha": "c4d0a10807d8d912fd917c171b196d6e1fb97717",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Manutenção sem rotas falsas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
+      "sha": "b2e4d079b98635ace2e4fd47d8e35541644e8dca",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Configurações separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/types.ts",
+      "sha": "36596c13abd7d2f47fa54908ca33278b815e12af",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — contrato de tipos compartilhados dos painéis.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     }
   ]
 }
