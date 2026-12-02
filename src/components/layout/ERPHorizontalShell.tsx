@@ -554,7 +554,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
 
         .erp-sector-notification{position:relative;display:flex;align-items:center}
         .erp-sector-notification-trigger{position:relative;width:30px;height:30px;display:grid;place-items:center;border:1px solid #d3e3ea;border-radius:4px;background:#fff;color:#123b50;cursor:pointer}
-        .erp-sector-notification-trigger:hover{background:#fff7ed;border-color:#f59e0b;color:#c2410c}
+        .erp-sector-notification-trigger:hover{background:#f4fbfd;border-color:#2d8db8;color:#123b50}.erp-windows-taskbar-status .erp-sector-notification-panel{top:auto;bottom:38px}
         .erp-sector-notification-count{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px;border:1px solid #fff;border-radius:99px;background:#dc2626;color:#fff;font-size:9px;font-weight:900;line-height:1}
         .erp-sector-notification-panel{position:absolute;top:38px;right:0;z-index:2100;width:min(390px,calc(100vw - 20px));max-height:min(72vh,560px);display:flex;flex-direction:column;border:1px solid #c9dde5;border-radius:8px;background:#fff;box-shadow:0 14px 36px rgba(18,59,80,.2);color:#123b50}
         .erp-sector-notification-panel>header{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #d3e3ea;background:#f4fbfd}
