@@ -209,14 +209,14 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
             <tbody>
               {data.map((product, index) => {
                 const location = product.localizacao_padrao_id ? locationById.get(product.localizacao_padrao_id) : undefined
-                const low = Number(product.ponto_reposicao) > 0 && Number(product.estoque_atual) < Number(product.ponto_reposicao)
+                const low = Number(product.ponto_reposicao) > 0 && product.estoque_atual !== null && Number(product.estoque_atual) < Number(product.ponto_reposicao)
                 return <tr key={product.id} className={'border-b border-slate-100 transition-colors hover:bg-sky-50/60 ' + (index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70')}>
                   <td className="px-2.5 py-2 text-center font-mono font-bold text-sky-800">{product.codigo}</td>
                   <td className="min-w-[220px] px-2.5 py-2 font-semibold text-slate-900">{product.nome}<small className="block text-[9px] font-normal text-slate-400">{product.cliente || 'Mercado livre'}</small></td>
                   <td className="px-2.5 py-2">{product.categoria || '—'}</td>
                   <td className="px-2.5 py-2 text-center font-mono">{product.unidade}</td>
                   <td className="px-2.5 py-2">{location ? location.codigo + ' · ' + location.nome + (location.ativo ? '' : ' · INATIVA') : product.localizacao_padrao_id ? <span className="font-semibold text-amber-700">Endereço vinculado · sem acesso de leitura</span> : <span className="font-semibold text-amber-700">Sem localização</span>}</td>
-                  <td className="px-2.5 py-2 text-right font-bold tabular-nums"><span>{quantity(product.estoque_atual)} {product.unidade}</span>{low && <small className="block text-[8px] font-black text-rose-700">ABAIXO DO PONTO</small>}</td>
+                  <td className="px-2.5 py-2 text-right font-bold tabular-nums"><span>{product.estoque_atual === null ? '—' : quantity(product.estoque_atual)} {product.unidade}</span>{low && <small className="block text-[8px] font-black text-rose-700">ABAIXO DO PONTO</small>}</td>
                   <td className="px-2.5 py-2 text-center"><span className={'inline-flex rounded-full border px-2 py-0.5 text-[8px] font-black uppercase ' + (product.ativo ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600')}>{product.ativo ? 'Ativo' : 'Inativo'}</span></td>
                   <td className="px-2.5 py-2 text-center print:hidden"><div className="flex justify-center gap-1">
                     <button type="button" onClick={() => beginEdit(product)} className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[9px] font-bold text-[#123B50]"><Edit3 size={11}/> Editar</button>
