@@ -221,11 +221,11 @@
     },
     {
       "path": "src/pages/Engenharia_Roteiro_Producao_BOM.tsx",
-      "sha": "e648609ff1d4a53cfdb9102f61e89fda65924c3e",
+      "sha": "fa3f845cab7e9b0d45570a9ea7d7d4df68989abe",
       "autor": "FernandoSch",
-      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261202-01 — tela oficial de roteiro e BOM homologada, com escopo explícito por empresa e rota /pageprincipal/engenharia/roteiros",
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261202-01 — roteiro operacional multiempresa, consulta da BOM homologada, integração ao shell e carimbo formal de aprovação.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; rota registrada e isolamento por empresa explícito"
+      "statusAprovacao": "INTEGRAÇÃO E REVISÃO DA TELA AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-02; dados reais e escopo empresa_id."
     },
     {
       "path": "src/IndustrialLoginDirect.tsx",
@@ -1037,7 +1037,7 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "1b0a975efde7fc10e8f47b89bb982a09e3216d56",
+      "sha": "e8667b3d273a74647b2fa278a75d448f94589dd7",
       "autor": "FernandoSch",
       "revisao": "REV-MRP-WORKSPACE-RBAC-ALERTAS-20261202-06 — tokens globais, paginação integral, histórico estável, RBAC production + compras, mensagens de permissão e alertas setoriais.",
       "aprovadaEm": "2026-12-02",
