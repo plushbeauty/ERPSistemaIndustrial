@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, FileCheck2, FileText, Landmark, RefreshCw, Receipt, Search, ShieldCheck, Send } from 'lucide-react'
 import { supabase, invokeSecureEdgeFunction } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
+import { useSynqraLayout } from '../layout/SynqraLayoutContext'
 import { erroBancoNaoInstalado, MIGRACAO_LIBERACAO_ITEM_FISCAL } from '../lib/supabaseRpcStatus'
 import FiscalSidebar from '../components/fiscal/FiscalSidebar'
 
@@ -44,6 +45,7 @@ const tabs: TabDefinition[] = [
 ]
 
 export default function Fiscal() {
+  const hostedBySynqra = useSynqraLayout()
   const [tab, setTab] = useState<Tab>('liberacao')
   const [reportTab, setReportTab] = useState<ReportTab>('faturamento')
   const [orders, setOrders] = useState<Order[]>([])
@@ -225,8 +227,8 @@ export default function Fiscal() {
   }), [docs, receber, pagar, orders])
 
   return (
-    <div className="min-h-screen bg-[#f8fafc]"><FiscalSidebar/><main className="erp-dense fiscal-workspace min-h-screen bg-[#f8fafc] p-2 md:p-3 font-sans text-[#0f172a]">
-      <header className="mb-2 flex flex-col gap-2 border-b border-[#C9E1E8] pb-2 xl:flex-row xl:items-center xl:justify-between">
+    <div className={hostedBySynqra ? "bg-transparent" : "min-h-screen bg-[#f8fafc]"}>{!hostedBySynqra && <FiscalSidebar/>}<main className={`erp-dense fiscal-workspace ${hostedBySynqra ? "min-h-0 bg-transparent p-2" : "min-h-screen bg-[#f8fafc] p-2 md:p-3"} font-sans text-[#0f172a]` }>
+      {!hostedBySynqra && <header className="mb-2 flex flex-col gap-2 border-b border-[#C9E1E8] pb-2 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <button
             className="mb-1 flex h-[30px] min-h-[30px] items-center gap-1 rounded-[2px] border border-[#C9E1E8] bg-white px-2 py-1 text-[11px] font-medium text-[#0f172a] shadow-sm hover:bg-slate-50"
@@ -245,7 +247,7 @@ export default function Fiscal() {
         >
           <RefreshCw size={18} className={busy ? 'animate-spin' : ''} /> {busy ? 'Sincronizando...' : 'Atualizar Dados'}
         </button>
-      </header>
+      </header>}
 
       {(message || error) && (
         <div className={error ? 'mb-6 rounded-[2px] border border-red-200 bg-red-50 p-4 text-base font-medium text-red-700' : 'mb-6 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-base font-medium text-emerald-700'}>
