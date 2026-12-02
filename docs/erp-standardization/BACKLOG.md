@@ -422,3 +422,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 
 - [ ] QA-ERP-ALL-003 — Repetir build Vercel depois da correção do conjunto de 18 rotas com selo laranja. Último build interrompeu no gate de selo (carteira de vendas ausente da lista); lista corrigida no commit cfbdd6e. Nova implantação está bloqueada pela quota diária Vercel (api-deployments-free-per-day, retry após 24h).
+
+
+- [ ] COM-PED-006 — Validar ciclo completo da fila automática: NF-e autorizada entra como PENDENTE; criação do romaneio vincula em erp_expedicao_notas e move a fila para ROMANEADO. Migration de backfill idempotente aplicada; banco atual não possui NF-e elegível para teste.
+- [ ] FISC-BK-006 — Validar classificação IND_EST/COD_PART no cadastro fiscal e fechamento K200 consolidado por item/propriedade; fonte atual erp_bloco_k_estoque não contém registros. Não gerar fechamento vazio.
