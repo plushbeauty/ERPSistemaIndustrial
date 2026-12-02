@@ -45,3 +45,14 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - `verify-routes.mjs` passou a verificar tanto existência das rotas quanto cobertura dos destinos de menu nos painéis.
 - **Vercel:** Preview `READY` no commit `86611a5` comprovou o build do Top Card, imagem acionável, shell, CSS e contrato anti-regressão; esses quatro arquivos de runtime do Top Card permanecem idênticos ao HEAD. A lista ampliada de destinos do painel foi atualizada depois desse deployment. O HEAD atual `5edecc2` recebeu status `build-rate-limit`; ainda falta novo build para validar o conteúdo completo dos painéis no Preview.
 - **Status:** cobertura estática concluída; validação final do build e clique autenticado em browser permanecem abertos.
+
+## PCP-PARADAS-20261202 — Setup e Paradas de Máquina
+
+- **Arquivos:** `src/pages/PCPParadasMaquina.tsx`, `src/components/layout/ERPHorizontalShell.tsx`, `src/components/layout/NotificacoesSetorBell.tsx`, `src/help/contextualHelpCatalog.ts` e migrations de PCP.
+- **Implementado:** tela existente preservada; KPIs, layout 5/7, histórico filtrável e Diário A4 via `abrirRelatorio`; controles de 36px e bordas `#D3E3EA); Menu da barra inferior laranja e taskbar de 36px; rota e item de menu existentes mantidos sem duplicação; ajuda contextual cadastrada.
+- **Integridade:** horários de início/fim definidos pelo PostgreSQL; índice único impede mais de uma parada manual aberta por empresa; sessão do operador é gravada ao abrir/encerrar; RLS restritiva por `erp_current_empresa_id()` e políticas RBAC existentes preservadas.
+- **Alertas:** `erp_pcp_processar_alertas_paradas()` gera notificação para os três motivos não programados e outra após 30 minutos; `NotificacoesSetorBell` executa a verificação a cada 30 segundos e por realtime; referências `PARADA` com deduplicação no banco.
+- **Supabase:** migrations aplicadas e registradas como `20261202181251_pcp_paradas_server_clock_alertas` e `20261202181520_pcp_paradas_trigger_execute_hardening`. Confirmados RLS ativo, política `RESTRICTIVE` de tenant, execução da função de alertas somente por `authenticated` e função de trigger sem EXECUTE para `anon`/ `authenticated`.
+- **Checks:** `npx tsc --noEmit` PASS; `npm run build` PASS; `npm run build:vercel` PASS no Vercel Sandbox; `verify:official-screens-lock` PASS (30 hashes, 85 telas antigas bloqueadas); `verify:contextual-help` PASS; `verify:global-horizontal-shell` PASS; `verify-routes` PASS (335 rotas, 192 imports lazy); build output PASS (311 assets).
+- **Commit/branch:** `feat/pcp-paradas-alertas-20261202-v2`, HEAD `d30b43e15328e67417e8d523e6975bbc5b33b6e9`.
+- **Bloqueio remanescente:** Preview Vercel não foi emitido porque a conta atingiu a cota diária de deployments; a execução `build:vercel` em sandbox terminou com exit code 0. As vulnerabilidades do `npm audit` estão registradas no backlog, sem upgrades major aplicados nesta entrega.
