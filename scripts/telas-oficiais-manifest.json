@@ -1821,9 +1821,9 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "0ebf4d8226338be16425de22153b75ff33895233",
+      "sha": "c0370c03c0df66763e833c72270a79c8302e290d",
       "autor": "FernandoSch",
-      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-03 — CRUD tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes.",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-04 — CRUD tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes; atualização tipada.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
     },
