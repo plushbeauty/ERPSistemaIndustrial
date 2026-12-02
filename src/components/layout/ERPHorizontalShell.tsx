@@ -407,7 +407,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
         </label>
         <div className="erp-windows-system-title" aria-live="polite"><strong>{introModule ?? "SYSNQRA"}{tituloDaTela ? ` • ${tituloDaTela}` : ""}</strong><span>{introModule ?? "Módulos"}{tituloDaTela ? ` › ${tituloDaTela}` : ""}</span></div>
-        <div className="erp-windows-session">{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
+        <div className="erp-windows-session"><button type="button" className="erp-btn-secondary erp-header-help-button" title="Ajuda desta tela" aria-label="Abrir ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={14}/><span>Ajuda</span></button>{pathname !== '/' && pathname !== '/pageprincipal' && pathname !== '/pageprincipal/' && <NotificacoesSetorBell onNavigate={go}/>}<div className="erp-windows-user"><UserRound size={14}/><span>{operatorName === "Usuário ERP" ? sessionOperator : operatorName}</span></div><button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13}/></button></div>
 
       </header>
       {(pathname.toLowerCase().includes('estoque') || pathname.toLowerCase().includes('almoxarifado')) && <div className="no-print flex justify-end border-b border-[#D3E3EA] bg-white px-3 py-1.5">
@@ -451,9 +451,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
           </div>
         </section>}
-        <button type="button" className="erp-help-floating-button" title="Ajuda desta tela" aria-label="Abrir assistente de ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}>
-          <span className="erp-help-floating-avatar"><Bot size={20}/></span><span className="erp-help-floating-label">Ajuda</span>
-        </button>
+        
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
