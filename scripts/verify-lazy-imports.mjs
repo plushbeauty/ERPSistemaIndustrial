@@ -51,18 +51,31 @@ function resolveLocalImport(file, spec) {
     ...EXTENSIONS.map(ext => path.join(base, `index${ext}`)),
   ]
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       return { path: candidate, exactCase: exactCaseExists(candidate) }
     }
   }
 
+  // Resolve case-insensitive file names without ever returning a directory.
+  // A sibling directory may share the same basename as a valid .tsx module
+  // (for example src/pages/Fiscal.tsx and src/pages/Fiscal/).
   const directory = path.dirname(base)
   const wanted = path.basename(base)
   if (fs.existsSync(directory) && fs.statSync(directory).isDirectory()) {
     const names = fs.readdirSync(directory)
     const insensitive = names.find(name => name.toLowerCase() === wanted.toLowerCase())
     if (insensitive) {
-      return { path: path.join(directory, insensitive), exactCase: false }
+      const alternate = path.join(directory, insensitive)
+      const alternateCandidates = [
+        alternate,
+        ...EXTENSIONS.map(ext => `${alternate}${ext}`),
+        ...EXTENSIONS.map(ext => path.join(alternate, `index${ext}`)),
+      ]
+      for (const candidate of alternateCandidates) {
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+          return { path: candidate, exactCase: false }
+        }
+      }
     }
   }
   return null
