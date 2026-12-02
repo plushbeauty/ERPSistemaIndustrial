@@ -39,6 +39,7 @@ export default function BlocoKCustoRealScreen(){
  const [k200Itens,setK200Itens]=useState<K200Item[]>([])
  const [aproveitamentos,setAproveitamentos]=useState<Aproveitamento[]>([])
  const [fechandoK200,setFechandoK200]=useState(false)
+ const [salvandoClassificacao,setSalvandoClassificacao]=useState<string|null>(null)
  const [padroes,setPadroes]=useState<Record<string,number>>({})
  const [selected,setSelected]=useState('')
  const [loading,setLoading]=useState(false)
@@ -154,6 +155,26 @@ export default function BlocoKCustoRealScreen(){
    setValidationMessage('Pendência registrada e enviada ao sino de notificações do setor Financeiro.')
   }catch(cause){setValidationMessage(cause instanceof Error?cause.message:'Não foi possível registrar o alerta no sino.')}
  }
+ const alterarClassificacaoK200=(id:string,campo:'indicador_estoque'|'codigo_participante',valor:string)=>{
+  setEstoque(atual=>atual.map(item=>item.id===id?{...item,[campo]:valor}:item))
+ }
+ const salvarClassificacaoK200=async(item:typeof estoque[number])=>{
+  setSalvandoClassificacao(item.id);setValidationMessage('');setError('')
+  try{
+   const indicador=item.indicador_estoque
+   const participante=(item.codigo_participante??'').trim()
+   if(!indicador||!['0','1','2'].includes(indicador))throw new Error('Selecione IND_EST 0, 1 ou 2.')
+   if(indicador!=='0'&&!participante)throw new Error('Informe COD_PART para estoque de terceiros.')
+   const result=await supabase.from('erp_bloco_k_estoque')
+    .update({indicador_estoque:indicador,codigo_participante:indicador==='0'?null:participante})
+    .eq('id',item.id).eq('empresa_id',empresa).select('id').maybeSingle()
+   if(result.error)throw result.error
+   if(!result.data)throw new Error('Classificação não gravada: confira a permissão inventory.update da empresa.')
+   setValidationMessage('Classificação fiscal de propriedade salva para '+item.codigo_item+'.')
+   await load()
+  }catch(cause){setError(cause instanceof Error?cause.message:'Falha ao salvar classificação fiscal.')}
+  finally{setSalvandoClassificacao(null)}
+ }
  const fecharK200=async()=>{
   setFechandoK200(true);setValidationMessage('');setError('')
   try{
@@ -220,6 +241,20 @@ export default function BlocoKCustoRealScreen(){
   <section className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3"><label className="flex flex-col gap-1 text-[10px] font-bold uppercase text-slate-500">Competência<input type="month" value={competencia} onChange={e=>setCompetencia(e.target.value)} className="h-9 rounded-md border border-slate-300 px-2 text-sm text-slate-800"/></label><button type="button" onClick={()=>void apurarMes()} disabled={loading||apurando} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#123B50] px-4 text-xs font-bold text-white disabled:opacity-50"><RefreshCw size={14} className={apurando?"animate-spin":""}/> {apurando?"Apurando…":"Apurar mês"}</button><button type="button" onClick={()=>void validateBlock()} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500 px-4 text-xs font-bold text-amber-800">Validar Bloco K</button><button type="button" onClick={()=>void fecharK200()} disabled={loading||fechandoK200||Boolean(k200Fechamento)||!ultimoDiaCompetencia} title="Disponível no último dia da competência, com saldo e classificação de propriedade completos." className="inline-flex h-9 items-center gap-2 rounded-md border border-emerald-700 px-4 text-xs font-bold text-emerald-800 disabled:opacity-50">{fechandoK200?'Fechando…':k200Fechamento?'K200 fechado':'Fechar K200'}</button><button type="button" onClick={exportTxt} disabled={!k200&&!k230&&!k235} className="inline-flex h-9 items-center gap-2 rounded-md border border-cyan-700 px-4 text-xs font-bold text-cyan-800 disabled:opacity-50"><Download size={14}/> Exportar prévia TXT</button><span className="ml-auto text-[10px] text-slate-500">Empresa: {empresa||'—'}</span></section>
   {error&&<p role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
   {validationMessage&&<p role="status" className="rounded-md border border-cyan-200 bg-cyan-50 p-3 text-xs text-cyan-900">{validationMessage}</p>}
+  <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+   <div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Classificação fiscal de estoque · K200</h2><p className="mt-1 text-[10px] text-slate-500">IND_EST 0 = estoque próprio; 1 = estoque de terceiros em poder da empresa; 2 = estoque próprio em poder de terceiros. COD_PART é obrigatório para 1 e 2.</p></div>
+   <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs">
+    <thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">Item</th><th className="p-2 text-right">Saldo fiscal atual</th><th className="p-2">Tipo item</th><th className="p-2">IND_EST</th><th className="p-2">COD_PART</th><th className="p-2">Ação</th></tr></thead>
+    <tbody>{estoque.map(item=><tr key={item.id} className="border-t border-slate-100">
+     <td className="p-2"><strong>{item.codigo_item}</strong><span className="block text-[10px] text-slate-500">{item.descricao}</span></td>
+     <td className="p-2 text-right tabular-nums">{Number(item.quantidade_saldo).toLocaleString('pt-BR')}</td>
+     <td className="p-2">{item.tipo_item}</td>
+     <td className="p-2"><select aria-label={'IND_EST '+item.codigo_item} className="h-8 rounded border border-slate-300 bg-white px-2" value={item.indicador_estoque??''} onChange={e=>alterarClassificacaoK200(item.id,'indicador_estoque',e.target.value)}><option value="">Classificar</option><option value="0">0 · Próprio</option><option value="1">1 · Terceiro na empresa</option><option value="2">2 · Próprio em terceiro</option></select></td>
+     <td className="p-2"><input aria-label={'COD_PART '+item.codigo_item} className="h-8 w-40 rounded border border-slate-300 px-2" maxLength={60} value={item.codigo_participante??''} disabled={item.indicador_estoque==='0'} onChange={e=>alterarClassificacaoK200(item.id,'codigo_participante',e.target.value)} placeholder="Código 0150"/></td>
+     <td className="p-2"><button type="button" disabled={salvandoClassificacao===item.id||!item.indicador_estoque||(item.indicador_estoque!=='0'&&!item.codigo_participante?.trim())} onClick={()=>void salvarClassificacaoK200(item)} className="h-8 border border-[#2D8DB8] px-2 text-[10px] font-bold text-[#176487] disabled:opacity-40">{salvandoClassificacao===item.id?'Salvando…':'Salvar'}</button></td>
+    </tr>)}{!estoque.length&&<tr><td colSpan={6} className="p-6 text-center text-slate-500">Nenhum saldo fiscal cadastrado em erp_bloco_k_estoque. O K200 não será fechado com dados fictícios.</td></tr>}</tbody>
+   </table></div>
+  </section>
   <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO PADRÃO BOM + MÁQUINA</p><strong className="mt-1 block text-lg">{brl(totalStandard)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">CUSTO REAL APONTADO</p><strong className="mt-1 block text-lg">{brl(totalReal)}</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">VARIAÇÃO DO CUSTO</p><strong className="mt-1 block text-lg">{variation.toFixed(1)}%</strong></article><article className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] font-bold text-slate-500">REGISTROS K200 / K230 / K235</p><strong className="mt-1 block text-lg">{k200} / {k230} / {k235}</strong></article></section>
   {incomplete&&<div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><ShieldAlert size={16} className="mt-0.5 shrink-0"/>Há lacunas para homologação: o K200 depende do fechamento mensal com saldo e classificação de propriedade (IND_EST/COD_PART); OPs podem não ter custo BOM/apontamentos/consumos completos; K250/K255 dependem de operações de terceiros efetivamente registradas e confirmadas. A prévia TXT não substitui validação fiscal no PVA. A exportação é somente uma prévia técnica e não substitui validação fiscal no PVA.</div>}
   <section className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]"><article className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="border-b border-slate-200 p-3"><h2 className="text-xs font-extrabold text-[#123B50]">Confronto por ordem de produção</h2></div><div className="overflow-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-slate-100 text-[10px] uppercase text-slate-600"><tr><th className="p-2">OP</th><th className="p-2">Produto / SKU</th><th className="p-2 text-right">Qtd. OP</th><th className="p-2 text-right">Custo padrão</th><th className="p-2 text-right">Custo real</th><th className="p-2 text-right">Desvio</th></tr></thead><tbody>{linhas.map(l=><tr key={l.op.id} onClick={()=>setSelected(l.op.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-cyan-50 ${selectedLine?.op.id===l.op.id?'bg-cyan-50':''}`}><td className="p-2 font-bold">{l.op.numero_op}</td><td className="p-2">{l.produto?.codigo??'—'} · {l.produto?.nome??'Produto não vinculado'}</td><td className="p-2 text-right tabular-nums">{Number(l.op.quantidade_planejada).toLocaleString('pt-BR')}</td><td className="p-2 text-right tabular-nums">{l.padrao===null?'Sem base':brl(l.padrao)}</td><td className="p-2 text-right tabular-nums">{brl(l.real)}</td><td className="p-2 text-right tabular-nums">{l.desvio===null?'—':l.desvio.toFixed(1)+'%'}</td></tr>)}{!linhas.length&&<tr><td colSpan={6} className="p-8 text-center text-slate-400">{loading?'Consultando dados…':'Nenhuma OP encontrada na competência.'}</td></tr>}</tbody></table></div></article>
