@@ -1,4 +1,4 @@
-import { ClipboardList, FileText, LayoutDashboard, Receipt, Settings, ShoppingCart, Truck } from 'lucide-react'
+import { BookOpen, CalendarDays, ClipboardCheck, ClipboardList, FileText, LayoutDashboard, Receipt, RotateCcw, Settings, ShoppingCart, Tags, Truck } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const items = [
@@ -9,6 +9,11 @@ const items = [
   { href: '/fiscal/impostos', label: 'Regras tributárias', icon: Settings },
   { href: '/fiscal/bloco-k', label: 'Bloco K · SPED', icon: ClipboardList },
   { href: '/fiscal/compras', label: 'Fiscal de Compras', icon: ShoppingCart },
+  { href: '/fiscal/razao', label: 'Razão Geral', icon: BookOpen },
+  { href: '/fiscal/estorno', label: 'Estorno de Lançamentos', icon: RotateCcw },
+  { href: '/fiscal/auditoria-documental', label: 'Auditoria Documental', icon: ClipboardCheck },
+  { href: '/fiscal/classificacao', label: 'Classificação Fiscal', icon: Tags },
+  { href: '/fiscal/ano', label: 'Ano Fiscal', icon: CalendarDays },
 ]
 
 export default function FiscalSidebar() {
