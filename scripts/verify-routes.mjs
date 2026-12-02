@@ -6,6 +6,7 @@ const appPath = path.join(root, 'src', 'AppEntryV2.tsx')
 const sourceDir = path.dirname(appPath)
 const app = fs.readFileSync(appPath, 'utf8')
 const moduleMenu = fs.readFileSync(path.join(root, 'src', 'components', 'layout', 'ERPHorizontalShell.tsx'), 'utf8')
+const tabletMenu = fs.readFileSync(path.join(root, 'src', 'components', 'layout', 'ModuleTabletMenuModal.tsx'), 'utf8')
 const bootstrapPath = path.join(root, 'src', 'AppBootstrap.tsx')
 const bootstrap = fs.readFileSync(bootstrapPath, 'utf8')
 const entryPath = path.join(root, 'src', 'main.tsx')
@@ -47,6 +48,11 @@ for (const [, route, component] of routeMatches) {
 }
 
 const declaredRoutes = new Set(routeMatches.map(([, route]) => route))
+const declaredWorkspaceRoutes = new Set([...declaredRoutes].map(route => route.startsWith('/') ? route : `/pageprincipal/${route}`))
+const tabletRoutes = [...tabletMenu.matchAll(/route: '(\\/pageprincipal[^']+)'/g)].map(([, route]) => route)
+for (const route of [...new Set(tabletRoutes)]) {
+  if (!declaredWorkspaceRoutes.has(route)) failures.push(`Floating module panel route ${route} has no matching PagePrincipal route.`)
+}
 const newMenuEntries = [...moduleMenu.matchAll(/\{\s*label:\s*'[^']+'\s*,\s*route:\s*'([^']+)'[^}]*isNew:\s*true[^}]*\}/g)]
 for (const [entry, route] of newMenuEntries) {
   const handledByPathResolver = new RegExp(`path\\s*===\\s*['"]${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]`).test(app)
