@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "2297f26d87965d8ac7a356712f26176cc5563268",
+      "sha": "6e39c1a656b0ac2ea90fb60425ac369793c7bc51",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-PAGINACAO-TENANT-20261202-03 — paginação completa de pedidos, itens e clientes por empresa ativa, em lotes sequenciais para limitar concorrência; sem limite artificial de registros.",
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-PAGINACAO-TENANT-20261202-04 — correção da validação da competência mensal; paginação completa preservada.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO DA ROTINA REAL AUTORIZADA; consultas multiempresa com empresa_id e paginação completa; sem dados fictícios."
+      "statusAprovacao": "INTEGRAÇÃO DA ROTINA REAL AUTORIZADA; consultas multiempresa com empresa_id e paginação completa; validação de competência corrigida."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
