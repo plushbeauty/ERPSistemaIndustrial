@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 225,
+  "totalTelas": 229,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "93714404af904cad5edd2b3f0927aeede6fd048d",
+      "sha": "381728fcca3bc6243ae8419f18215566058406ac",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-PCP-OP-20261202-01 — item Ordens de Produção (OP) adicionado ao painel flutuante PCP",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "revisao": "REV-TABLET-MOLDES-SETUP-20261202-01 — atalhos Cadastro de Moldes e Troca de Molde adicionados ao painel Tablet.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -1802,6 +1802,38 @@
       "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React com RBAC, empresa ativa e fluxo PCP/MRP existente",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação funcional pendente."
+    },
+    {
+      "path": "src/AppEntryV2.tsx",
+      "sha": "cb28cbe81f965245633fc6540e1e1720e62f6bf8",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-MOLDES-SETUP-20261202-01 — rotas autenticadas Produção / PCP registradas; rota legada de moldes direcionada ao cadastro único.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+    },
+    {
+      "path": "src/components/PCPTabletMenuModal.tsx",
+      "sha": "badf0248a085b1cf1fc64ad2860ca218870b7080",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-TABLET-MOLDES-SETUP-20261202-01 — acessos diretos para ferramentaria e setup no menu Tablet do PCP.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "3bf875fd46fca257c07df4cfde544028f3026fd7",
+      "autor": "FernandoSch",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-02 — cadastro tenant-scoped em erp_moldes, cavidades reais separadas e manutenção ligada a erp_moldes_manutencoes.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "b8d86c9b9d6f9119446af29b33992fef5cd5556e",
+      "autor": "FernandoSch",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — execução SMED ligada às tabelas reais, RBAC, RPC transacional e controles touch.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; contrato Supabase real preservado."
     }
   ]
 }
