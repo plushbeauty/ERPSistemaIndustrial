@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "e7fa3693b35c567c150ef6485cf4e01d8e28cce0",
+      "sha": "3cb85f8e5c1b3520010ef7d3ff83dc0d16c1ee8d",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-05 — SKU varchar(50), precisão de seis casas, preservação de endereço e saldo nulo sem conversão para zero.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-06 — modal usa unidade ativa de erp_unidades_medida, preserva unidade legada e endereço não visível; saldo nulo não vira zero.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
@@ -1797,9 +1797,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/useProdutosWorkspaceData.ts",
-      "sha": "c3b2bb1d894313e3bc93d0ee8504b739c3b6252d",
+      "sha": "18ddcadfe6d30a89aabdfa6a16906a2c781a142d",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — paginação tenant-scoped; carrega localizações ativas/inativas visíveis ao perfil para preservar referências existentes.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-04 — paginação tenant-scoped de produtos, localizações e catálogo de unidades de medida.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     }
