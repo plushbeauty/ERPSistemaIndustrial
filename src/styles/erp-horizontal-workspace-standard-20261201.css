@@ -196,3 +196,38 @@
   background: #f4fbfd;
   color: #123b50;
 }
+
+/* Ajuda contextual presente no cabeçalho fixo de todas as rotas autenticadas. */
+.erp-header-help-button {
+  display: inline-flex;
+  min-height: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #d3e3ea;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #123b50;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.erp-header-help-button:hover {
+  border-color: #2d8db8;
+  background: #f4fbfd;
+  color: #123b50;
+}
+.erp-horizontal-workspace button[class*="bg-[#E6A34A]"],
+.erp-horizontal-workspace button[class*="bg-[#F59E0B]"],
+.erp-horizontal-workspace button[class*="bg-[#F97316]"],
+.erp-horizontal-workspace a[class*="bg-[#E6A34A]"],
+.erp-horizontal-workspace a[class*="bg-[#F59E0B]"],
+.erp-horizontal-workspace a[class*="bg-[#F97316]"] {
+  border: 1px solid #d3e3ea !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  color: #123b50 !important;
+  box-shadow: none !important;
+}
