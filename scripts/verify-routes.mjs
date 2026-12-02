@@ -51,8 +51,8 @@ const declaredRoutes = new Set(routeMatches.map(([, route]) => route))
 const declaredWorkspaceRoutes = new Set([...declaredRoutes].map(route => route.startsWith('/') ? route : `/pageprincipal/${route}`))
 const tabletRoutes = [...tabletMenu.matchAll(/route: '([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
 const tabletRouteSet = new Set(tabletRoutes)
-const menuRoutes = [...moduleMenu.matchAll(/route:\\s*'([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
-const actionPanelRoots = [...moduleMenu.matchAll(/route:\\s*'([^']+)'[^}]*action:\\s*'(?:moduleTablet|sgqTablet|pcpTablet)'/g)].map(([, route]) => route)
+const menuRoutes = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'/g)].map(([, route]) => route).filter(route => route.startsWith('/pageprincipal'))
+const actionPanelRoots = [...moduleMenu.matchAll(/route:[ ]*'([^']+)'[^}]*action:[ ]*'(?:moduleTablet|sgqTablet|pcpTablet)'/g)].map(([, route]) => route)
 const requiredMenuRoutes = [...new Set(menuRoutes.filter(route => !actionPanelRoots.includes(route)))]
 for (const route of requiredMenuRoutes) {
   if (!tabletRouteSet.has(route)) failures.push(`Menu route ${route} is missing from its floating module panel.`)
