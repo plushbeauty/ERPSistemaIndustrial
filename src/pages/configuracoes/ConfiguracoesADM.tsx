@@ -104,7 +104,7 @@ function Empresa() {
         if (permissionError) throw permissionError
         if (permitted !== true) throw new Error('Seu perfil não possui a permissão empresas.editar.')
 
-        const master = data.is_master === true && Number(data.nivel_admin) >= 100 && data.empresa_id === null
+        const master = data.is_master === true && Number(data.nivel_admin) === 100 && data.empresa_id === null
         if (master) {
           const { data: companyRows, error: companiesError } = await supabase.from('erp_empresas')
             .select('id,razao_social,nome_fantasia')
