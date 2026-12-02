@@ -1117,9 +1117,9 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "4def48207c9b7d255bb1ae44c40562a6e8827e93",
+      "sha": "95fcbc7ea271e71159340bc0c7c74ed946cdb6fc",
       "autor": "FernandoSchu",
-      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "revisao": "REV-OP-UUID-RPC-20261202-02 — JSX corrigido; produto_id UUID, criação por erp_criar_ordem_producao_v2 e campos reais do ERP.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
