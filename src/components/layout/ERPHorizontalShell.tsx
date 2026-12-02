@@ -179,7 +179,7 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/cadastros/produtos',
   '/pageprincipal/estoque/validade',
   '/pageprincipal/vendas/novo-pedido',
-
+  '/pageprincipal/vendas/carteira',
   '/pageprincipal/pcp/pedidos-pendentes',
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
