@@ -98,7 +98,7 @@ export default function ListagemProdutos({ onOpenFicha }: { onOpenFicha: (id?: s
       localizacao_padrao_id: product.localizacao_padrao_id ?? '',
       ponto_reposicao: String(product.ponto_reposicao ?? 0),
       estoque_maximo: String(product.estoque_maximo ?? 0),
-      ativo: product.ativo,
+      ativo: Boolean(product.ativo),
     })
     setFormError('')
     setMessage('')
