@@ -69,3 +69,12 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Sem migration, sem alteração de schema/RPC/FK/RLS/Storage e sem dados fictícios.
 - Validação: revisão estática e introspecção read-only do Supabase realizadas; type-check, lint, build e teste autenticado/RLS ainda pendentes até execução do CI e sessão real. Não homologado e sem deploy declarado.
 
+## Central Fiscal — trilha real de liberação (2026-12-02)
+
+- Arquivo: `src/pages/Fiscal.tsx`.
+- Corrigida a consulta da trilha de liberação para a tabela real `erp_liberacoes_fiscais`, usando `pedido_venda_id`, `pedido_item_id`, `quantidade_liberada` e `status` existentes; não foi criada tabela paralela.
+- Mensagem de sucesso agora calcula o total liberado cumulativo e usa o saldo retornado pela RPC existente `erp_liberar_item_fiscal`; assinatura preservada.
+- O shell global evita sidebar e cabeçalho duplicados.
+- Banco consultado em modo somente leitura: tabela e colunas confirmadas; RPC `erp_liberar_item_fiscal(p_pedido_item_id uuid, p_quantidade numeric, p_tipo text, p_observacao text)` confirmada como `SECURITY DEFINER`.
+- Pendência de segurança identificada: Master ainda não tem contexto explícito de empresa nesta tela; `erp_current_empresa_id()` retorna NULL para Master e a RPC rejeita esse valor, apesar do ramo de permissão Master. Nenhuma alteração de RPC foi feita nesta revisão.
+

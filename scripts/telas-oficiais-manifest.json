@@ -877,11 +877,11 @@
     },
     {
       "path": "src/pages/Fiscal.tsx",
-      "sha": "dddcd68aa4e38d6b2d0a41f3c35614a86266fd53",
+      "sha": "ed9c25198b4f799d6a5e5727320d3e5fd3cfb9f1",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FISCAL-CENTRAL-20261202-02 — trilha real erp_liberacoes_fiscais, retorno JSONB da RPC e shell sem duplicação.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO DE CONTRATO DE LEITURA CONFIRMADA NO BANCO; MASTER E TESTES AUTENTICADOS PENDENTES."
     },
     {
       "path": "src/pages/FiscalCarteiraNFe.tsx",
