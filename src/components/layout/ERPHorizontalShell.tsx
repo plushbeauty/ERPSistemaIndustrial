@@ -310,13 +310,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     }
     // Ordem do proprietário (#108): o clique no módulo abre o tablet do SGQ em vez de navegar direto.
     if (item.action === 'sgqTablet') {
-      setSgqTabletKey('sgq')
+      setModuleTabletKey('sgq')
       setOpenMenu(null)
       return
     }
     // Ordem do proprietário (#104): cada módulo do menu ganha o seu painel flutuante com as rotinas do setor.
     if (item.action === 'moduleTablet') {
-      setSgqTabletKey(item.tabletKey ?? 'sgq')
+      setModuleTabletKey(item.tabletKey ?? 'sgq')
       setOpenMenu(null)
       return
     }
@@ -437,7 +437,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         </button>
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
-      <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
+      <ModuleTabletMenuModal moduleKey={moduleTabletKey} sessionNivel={sessionNivel} onClose={() => setModuleTabletKey(null)} onNavigate={(route) => { setModuleTabletKey(null); go(route) }} />
 
       <style>{`
         .erp-horizontal-shell{min-height:100vh;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%);color:#123b50}
