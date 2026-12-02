@@ -408,9 +408,9 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 ## Diagnóstico de contratos — K200, moagem, NF-e e Master (2026-12-01)
 
-- [ ] FISC-BK-002 — K200 continua bloqueado: as três tabelas candidatas de movimentação (erp_estoque_movimentos, estoque_movimentacoes, estoque_movimentos) retornaram zero registros no banco consultado. Não há base para inferir sinal/tipo de movimento ou saldo histórico; não gerar saldo fiscal fictício.
-- [ ] FISC-BK-003 — Moagem/industrialização de terceiros: nenhuma tabela com nomes/contratos de moagem, reaproveitamento ou terceirização foi localizada no schema público consultado. Definir e implementar as origens transacionais vinculadas a erp_ordens_producao antes de apurar crédito real.
-- [ ] COM-PED-005 — Migration aditiva 20261201220000_erp_expedicao_romaneio_fila_nfe_autorizada.sql preparada na branch: cria fila idempotente ligada a erp_documentos_fiscais e enfileira apenas na transição de NF-e modelo 55 para status autorizada, quando chave, destinatário e dados logísticos estão completos. Ainda falta mapear pedido/itens e integrar a fila à criação operacional de erp_expedicoes; migration não aplicada ao banco.
+- [ ] FISC-BK-002 — K200: mecanismo de snapshot mensal implantado em erp_bloco_k200_fechamentos/itens, a partir do cadastro fiscal erp_bloco_k_estoque, com validação IND_EST/COD_PART e fechamento apenas no último dia da competência. O cadastro e os livros de estoque consultados estão vazios; validar no próximo fechamento com saldos reais. Não reconstruir competências passadas.
+- [ ] FISC-BK-003 — Origens transacionais MOAGEM/TERCEIROS já implantadas em erp_producao_aproveitamento e ligadas à OP/produtos/lotes; formulário e aprovação adicionados em FinanceiroCustoOP.tsx; RPC de custo real consome apenas registros CONFIRMADO. Falta registrar/aprovar operações reais e homologar leiaute K250/K255.
+- [ ] COM-PED-005 — Fila automática de NF-e de saída modelo 55 autorizada aplicada ao banco; idempotência, CFOP 5/6/7, chave, destinatário, volumes e pesos validados. RPC de romaneio e telas existentes usam o mesmo gate fiscal. Falta teste ponta a ponta com NF-e autorizada real e confirmar pedido/itens; fila não libera saída automaticamente.
 - [ ] AUTH-MASTER-001 — AccessGate atualizado para aceitar MASTER e SUPER_ADMIN mantendo is_master=true, nivel_admin>=100, empresa_id=NULL, usuário ativo e não excluído. Banco confirma conta Master atual MASTER/100/is_master/sem empresa e helper erp_is_master() coerente. Falta typecheck e login E2E.
 
 
@@ -419,3 +419,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] FISC-BK-004 — Homologar fechamento K200 no último dia de competência com dados reais em erp_bloco_k_estoque; validar IND_EST/COD_PART por item e testar arquivo de prévia com PVA. Não reconstruir histórico anterior à implantação.
 - [ ] FISC-BK-005 — Homologar K250/K255 com apontamentos CONFIRMADO em erp_producao_aproveitamento e validar o leiaute fiscal oficial antes de liberar exportação SPED.
 - [ ] QA-ERP-ALL-002 — Executar typecheck, lint, build, teste de contratos, E2E de NF-e/romaneio, aprovação de moagem/terceiros e scanner em Android/iOS no HEAD final.
+
+
+- [ ] QA-ERP-ALL-003 — Repetir build Vercel depois da correção do conjunto de 18 rotas com selo laranja. Último build interrompeu no gate de selo (carteira de vendas ausente da lista); lista corrigida no commit cfbdd6e. Nova implantação está bloqueada pela quota diária Vercel (api-deployments-free-per-day, retry após 24h).
