@@ -64,12 +64,13 @@ export default function PCPTabletMenuModal({
 
   return (
     <div
-      className="fixed inset-0 z-[10001] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-[5px] sm:p-[18px]"
+      className="fixed inset-0 z-[10001] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-[5px] sm:p-[18px] pcp-tablet-menu-modal"
       role="dialog"
       aria-modal="true"
       aria-label="Central de módulos do PCP"
       onMouseDown={onClose}
     >
+      <style>{`@media (max-width: 1024px) { .pcp-tablet-menu-modal button { min-height: 40px !important; } }`}</style>
       <section
         className="flex max-h-[calc(100vh-32px)] w-full max-w-[1440px] flex-col overflow-hidden rounded-[3px] border border-[#405363] bg-[#1e222b] p-3 text-white shadow-[0_32px_100px_rgba(2,6,23,0.62)] sm:max-h-[calc(100vh-48px)] sm:p-5"
         onMouseDown={event => event.stopPropagation()}
