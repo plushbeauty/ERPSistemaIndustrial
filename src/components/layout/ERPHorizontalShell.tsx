@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
+import PageIntroCard from './PageIntroCard'
 import ConfiguracaoEtiquetaModal from '../print/ConfiguracaoEtiquetaModal'
 import NotificacoesSetorBell from './NotificacoesSetorBell'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
@@ -171,6 +172,29 @@ const ROTAS_ATUALIZADAS = new Set([
   '/pageprincipal/financeiro',
   '/pageprincipal/financeiro/fluxo-caixa',
 ])
+
+function resolveIntroModuleKey(moduleLabel: string, title: string): ModuleTabletKey {
+  const value = `${moduleLabel} ${title}`.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR')
+  if (/sysnqra|central de comando/.test(value)) return 'principal'
+  if (/qualidade|sgq|rnc|rpnc|metrologia|auditoria/.test(value)) return 'sgq'
+  if (/engenharia de produto|bom/.test(value)) return 'engenharia'
+  if (/pcp|engenharia|producao|processo|maquina/.test(value)) return 'pcp'
+  if (/financeiro|custo|contas a pagar|contas a receber/.test(value)) return 'financeiro'
+  if (/comissoes/.test(value)) return 'comissoes'
+  if (/controladoria|razao geral/.test(value)) return 'controladoria'
+  if (/cadastros|produto/.test(value)) return 'cadastros'
+  if (/rh|departamento pessoal|funcionario|pessoas/.test(value)) return 'rh'
+  if (/chao de fabrica|operador|apontamento/.test(value)) return 'chaoDeFabrica'
+  if (/compras|fornecedor|requisicao|recebimento/.test(value)) return 'compras'
+  if (/fiscal|nfe|nota fiscal/.test(value)) return 'fiscal'
+  if (/vendas|comercial|pedido|orcamento/.test(value)) return 'vendas'
+  if (/estoque/.test(value)) return 'estoque'
+  if (/almoxarifado/.test(value)) return 'almoxarifado'
+  if (/manutencao/.test(value)) return 'manutencao'
+  if (/relatorios|diretoria|indicadores/.test(value)) return 'relatorios'
+  if (/configuracoes|administracao/.test(value)) return 'configuracoes'
+  return 'principal'
+}
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
   const navigate = useNavigate()
@@ -344,6 +368,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   // Padrão de nome do link/aba, ordem do proprietário em 2026-11-04: sistema · empresa · módulo · tela.
   // O hostname da Vercel não muda pelo código — renaming do projeto é decisão do painel dele.
   const tituloDaTela = pageIntro?.title ?? menuLeafLabel ?? (contextualHelp.title === 'Ajuda da tela atual' ? '' : contextualHelp.title)
+  const introTabletKey = resolveIntroModuleKey(pageIntro?.module ?? introModule ?? 'SYSNQRA', pageIntro?.title ?? tituloDaTela)
   useEffect(() => {
     document.title = ['SYSNQRA ERP', sessionEmpresa, introModule, tituloDaTela].filter(Boolean).join(' · ')
   }, [sessionEmpresa, introModule, tituloDaTela])
@@ -419,6 +444,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           : 'BUILD SEM CARIMBO DE GIT: não é possível provar de qual commit este deploy saiu. Trate esta tela como não oficialmente publicada.'}
       </p>}
       <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
+        {pageIntro && <PageIntroCard {...pageIntro} onImageClick={() => setSgqTabletKey(introTabletKey)} />}
         {children}
       </main>
       <nav className="erp-windows-taskbar" aria-label="Barra de tarefas Windows 11">
