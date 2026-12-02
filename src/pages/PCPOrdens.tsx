@@ -48,6 +48,7 @@ type Machine = {
 type Mold = { id: string; codigo: string; nome: string; status: string; ativo: boolean }
 type FichaOperation = { id: string; ficha_id: string; sequencia: number; operacao: string; maquina_id: string | null; molde_id: string | null; setup_min: number; ciclo_seg: number }
 type AgendaOP = { id: string; ordem_producao_id: string; maquina_id: string; molde_id: string | null; data_hora_inicio: string; data_hora_fim: string; status: string }
+type OPReservation = { id: string; ordem_producao_id: string; material_codigo: string; material_descricao: string; quantidade_necessaria: number; quantidade_disponivel: number; quantidade_reservada: number; status_reserva: string }
 
 type Pedido = {
   id: string
@@ -69,6 +70,11 @@ type OP = {
   numero_op: number | string
   produto_id: string | null
   ficha_id?: string | null
+  molde_id?: string | null
+  data_inicio_prevista?: string | null
+  data_fim_prevista?: string | null
+  prazo_entrega?: string | null
+  status_material?: string
   pedido_venda_id: string | null
   pedido_item_id?: string | null
   cliente_id?: string | null
@@ -150,12 +156,13 @@ function normalizeStatus(value: string | undefined): 'PENDENTE' | 'EM_PROCESSO' 
 // Revisão IT-PCP-ORDENS-006 — 23/10/2026
 // Escopo: estabilização das dependências da sincronização da OP e do recálculo MRP.
 // Mantém layout, rotas, consultas multiempresa e ações existentes.
-export default function PCPOrdens() {
+export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: { canRunMRP?: boolean; canReadSales?: boolean }) {
   const [products, setProducts] = useState<Product[]>([])
   const [machines, setMachines] = useState<Machine[]>([])
   const [molds, setMolds] = useState<Mold[]>([])
   const [processOperations, setProcessOperations] = useState<FichaOperation[]>([])
   const [agendaSlots, setAgendaSlots] = useState<AgendaOP[]>([])
+  const [opReservations, setOpReservations] = useState<OPReservation[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
   const [orderItems, setOrderItems] = useState<OrderItem[]>([])
   const [ops, setOps] = useState<OP[]>([])
@@ -214,7 +221,7 @@ export default function PCPOrdens() {
       const companyId = String(companyRes.data)
       setEmpresaSessaoId(companyId)
 
-      const [ps, ms, os, salesOrders, salesItems, cls, processRows, moldRows, agendaRows] = await Promise.all([
+      const [ps, ms, os, salesOrders, salesItems, cls, processRows, moldRows, agendaRows, reservationRows] = await Promise.all([
         fetchAllPages<Product>((from, to) =>
           supabase
             .from('erp_produtos')
@@ -237,40 +244,22 @@ export default function PCPOrdens() {
           supabase
             .from('erp_ordens_producao')
             .select(
-              'id,numero_op,produto_id,ficha_id,pedido_venda_id,pedido_item_id,cliente_id,quantidade,quantidade_planejada,quantidade_produzida,status,prioridade,maquina_id,velocidade_nominal_hora,operacao_dupla,tempo_estimado_horas,data_prevista,observacoes,created_at',
+              'id,numero_op,produto_id,ficha_id,molde_id,data_inicio_prevista,data_fim_prevista,prazo_entrega,status_material,pedido_venda_id,pedido_item_id,cliente_id,quantidade,quantidade_planejada,quantidade_produzida,status,prioridade,maquina_id,velocidade_nominal_hora,operacao_dupla,tempo_estimado_horas,data_prevista,observacoes,created_at',
               { count: 'exact' }
             )
             .eq('empresa_id', companyId)
             .order('created_at', { ascending: false })
             .range(from, to)
         ),
-        fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
-          supabase
-            .from('erp_pedidos_venda')
-            .select('id,numero,cliente_id,status', { count: 'exact' })
-            .eq('empresa_id', companyId)
-            .order('numero', { ascending: false })
-            .range(from, to)
-        ),
-        fetchAllPages<OrderItem>((from, to) =>
-          supabase
-            .from('erp_pedidos_venda_itens')
-            .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
-            .eq('empresa_id', companyId)
-            .range(from, to)
-        ),
-        fetchAllPages<{ id: string; nome: string }>((from, to) =>
-          supabase
-            .from('erp_clientes')
-            .select('id,nome', { count: 'exact' })
-            .eq('empresa_id', companyId)
-            .eq('ativo', true)
-            .order('nome')
-            .range(from, to)
-        ),
+        canReadSales ? fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
+          supabase.from('erp_pedidos_venda').select('id,numero,cliente_id,status', { count: 'exact' }).eq('empresa_id', companyId).order('numero', { ascending: false }).range(from, to)
+        ) : Promise.resolve([] as { id: string; numero: number; cliente_id: string | null; status: string }[]),
+        canReadSales ? fetchAllPages<OrderItem>((from, to) => supabase.from('erp_pedidos_venda_itens').select('id,pedido_id,produto_id,quantidade', { count: 'exact' }).eq('empresa_id', companyId).range(from, to)) : Promise.resolve([] as OrderItem[]),
+        canReadSales ? fetchAllPages<{ id: string; nome: string }>((from, to) => supabase.from('erp_clientes').select('id,nome', { count: 'exact' }).eq('empresa_id', companyId).eq('ativo', true).order('nome').range(from, to)) : Promise.resolve([] as { id: string; nome: string }[]),
         fetchAllPages<FichaOperation>((from, to) => supabase.from('erp_ficha_operacoes').select('id,ficha_id,sequencia,operacao,maquina_id,molde_id,setup_min,ciclo_seg',{count:'exact'}).eq('empresa_id',companyId).order('sequencia').range(from,to)),
         fetchAllPages<Mold>((from, to) => supabase.from('erp_moldes').select('id,codigo,nome,status,ativo',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(from,to)),
-        fetchAllPages<AgendaOP>((from, to) => supabase.from('pcp_agenda_maquinas').select('id,ordem_producao_id,maquina_id,molde_id,data_hora_inicio,data_hora_fim,status',{count:'exact'}).eq('empresa_id',companyId).neq('status','cancelada').order('data_hora_inicio').range(from,to))
+        fetchAllPages<AgendaOP>((from, to) => supabase.from('pcp_agenda_maquinas').select('id,ordem_producao_id,maquina_id,molde_id,data_hora_inicio,data_hora_fim,status',{count:'exact'}).eq('empresa_id',companyId).neq('status','cancelada').order('data_hora_inicio').range(from,to)),
+        fetchAllPages<OPReservation>((from,to)=>supabase.from('erp_op_reservas_bom').select('id,ordem_producao_id,material_codigo,material_descricao,quantidade_necessaria,quantidade_disponivel,quantidade_reservada,status_reserva',{count:'exact'}).eq('empresa_id',companyId).order('created_at',{ascending:false}).range(from,to))
       ])
 
       const customerMap = new Map(cls.map(c => [c.id, c.nome]))
@@ -279,6 +268,7 @@ export default function PCPOrdens() {
       setMolds(moldRows)
       setProcessOperations(processRows)
       setAgendaSlots(agendaRows)
+      setOpReservations(reservationRows)
       setOps(os)
       setOrderItems(salesItems)
       setPedidos(
@@ -303,7 +293,7 @@ export default function PCPOrdens() {
 
   useEffect(() => {
     void loadData()
-  }, [])
+  }, [canReadSales])
 
   // Mapeamentos em memória
   const productMap = useMemo(() => new Map(products.map(p => [p.id, p])), [products])
@@ -319,7 +309,7 @@ export default function PCPOrdens() {
   const selectedProcessOperation = selectedOp?.ficha_id ? processOperationMap.get(selectedOp.ficha_id) : undefined
   const selectedMachineIdFromContract = selectedOp?.maquina_id || selectedSchedule?.maquina_id || selectedProcessOperation?.maquina_id || ''
   const selectedMachine = selectedMachineIdFromContract ? machineMap.get(selectedMachineIdFromContract) : null
-  const selectedMoldId = selectedSchedule?.molde_id || selectedProcessOperation?.molde_id || ''
+  const selectedMoldId = selectedOp?.molde_id || selectedSchedule?.molde_id || selectedProcessOperation?.molde_id || ''
   const selectedMold = selectedMoldId ? moldMap.get(selectedMoldId) : null
   const selectedPedido = selectedOp?.pedido_venda_id ? pedidoMap.get(selectedOp.pedido_venda_id) : null
 
@@ -331,7 +321,7 @@ export default function PCPOrdens() {
   const selectedRate = selectedOp?.velocidade_nominal_hora || 0
   const selectedDoubleOp = Boolean(selectedOp?.operacao_dupla)
   const selectedPriority = selectedOp?.prioridade || 'ALTA'
-  const selectedDueDate = selectedOp?.data_prevista || ''
+  const selectedDueDate = selectedOp?.prazo_entrega || selectedOp?.data_prevista || ''
   const selectedNotes = selectedOp?.observacoes || ''
   const selectedProducedQty = selectedOp?.quantidade_produzida || 0
   const selectedProductId = selectedOp?.produto_id || ''
@@ -529,13 +519,14 @@ export default function PCPOrdens() {
       const need = await supabase
         .from('erp_mrp_necessidades')
         .select('componente_id,quantidade_bruta,estoque_atual,reservado,necessidade_liquida,sugestao')
+        .eq('empresa_id', empresaSessaoId)
         .eq('run_id', String(run.data))
         .order('nivel')
       if (need.error) throw need.error
 
       const ids = (need.data ?? []).map(x => String(x.componente_id))
       const ps = ids.length
-        ? await supabase.from('erp_produtos').select('id,codigo,nome').in('id', ids)
+        ? await supabase.from('erp_produtos').select('id,codigo,nome').eq('empresa_id', empresaSessaoId).in('id', ids)
         : { data: [], error: null }
       if (ps.error) throw ps.error
 
@@ -558,20 +549,34 @@ export default function PCPOrdens() {
     } finally {
       setMrpLoading(false)
     }
-  }, [])
+  }, [empresaSessaoId])
 
   // MRP só é recalculado quando produto, quantidade planejada ou tipo de demanda
   // da OP selecionada realmente muda — nunca apenas porque mudou a referência do objeto.
   useEffect(() => {
+    if (!canRunMRP) { setMaterials([]); setMrpLoading(false); return }
     if (!selectedProductId) {
       setMaterials([])
       setMrpLoading(false)
       return
     }
     void explodeMRP(selectedProductId, Number(selectedPlannedQty), selectedDemandRef)
-  }, [selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
+  }, [canRunMRP, selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
 
   // Gravação dos parâmetros técnicos
+  async function liberarOPSelecionada() {
+    if (!selectedOp) return
+    if (selectedOp.status.toUpperCase() !== 'PLANEJADA') { setError('A RPC de liberação aceita somente OP com status PLANEJADA. Status atual: ' + selectedOp.status); return }
+    setSaving(true); setError(''); setMessage('')
+    try {
+      const result = await supabase.rpc('erp_pcp_liberar_op', { p_ordem_producao_id: selectedOp.id })
+      if (result.error) throw result.error
+      setMessage('Ordem de Produção liberada com sucesso.')
+      await loadData()
+    } catch (e) { setError(e instanceof Error ? e.message : 'Falha ao liberar a OP.') }
+    finally { setSaving(false) }
+  }
+
   async function saveTechnicalParameters() {
     if (!selectedOpId) {
       setError('Selecione uma ordem de produção para salvar.')
@@ -590,6 +595,7 @@ export default function PCPOrdens() {
           tempo_estimado_horas: estimatedHours,
           prioridade: priority,
           data_prevista: dueDate || null,
+          prazo_entrega: dueDate || null,
           observacoes: notes || null
         })
         .eq('empresa_id', empresaSessaoId)
@@ -742,7 +748,7 @@ export default function PCPOrdens() {
         (statusTab === 'PAUSADA' && st === 'PAUSADA')
 
       const matchMachine = !filterMachine || op.maquina_id === filterMachine || scheduleMap.get(op.id)?.maquina_id === filterMachine
-      const matchDueDate = !filterDueDate || Boolean(op.data_prevista && op.data_prevista <= filterDueDate)
+      const matchDueDate = !filterDueDate || Boolean((op.prazo_entrega || op.data_prevista) && (op.prazo_entrega || op.data_prevista)! <= filterDueDate)
 
       const prod = op.produto_id ? productMap.get(op.produto_id) : null
       const ped = op.pedido_venda_id ? pedidoMap.get(op.pedido_venda_id) : null
@@ -899,7 +905,7 @@ export default function PCPOrdens() {
                   void explodeMRP(selectedOp.produto_id, Number(selectedOp.quantidade_planejada || selectedOp.quantidade || 0), selectedDemandRef)
                   setActiveDetailTab('mrp')
                 }}
-                disabled={!selectedOp || mrpLoading}
+                disabled={!selectedOp || mrpLoading || !canRunMRP}
                 className={`${btnBase} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`}
                 title="Explodir a BOM/MRP da OP selecionada"
               >
@@ -1091,7 +1097,6 @@ export default function PCPOrdens() {
                       ) : (
                         filteredOps.map(op => {
                           const prod = op.produto_id ? productMap.get(op.produto_id) : null
-                          const ped = op.pedido_venda_id ? pedidoMap.get(op.pedido_venda_id) : null
                           const scheduled = scheduleMap.get(op.id)
                           const processOperation = op.ficha_id ? processOperationMap.get(op.ficha_id) : undefined
                           const machineForOp = op.maquina_id || scheduled?.maquina_id || processOperation?.maquina_id || null
@@ -1128,12 +1133,12 @@ export default function PCPOrdens() {
 
                               <td className="px-2 text-[10px] text-slate-700">
                                 <div className="font-semibold">{mach?.codigo ?? '—'}</div>
-                                <div className="text-[9px] text-slate-500">{moldMap.get(scheduleMap.get(op.id)?.molde_id || processOperationMap.get(op.ficha_id || '')?.molde_id || '')?.codigo ?? 'Molde não vinculado'}</div>
+                                <div className="text-[9px] text-slate-500">{moldMap.get(op.molde_id || scheduleMap.get(op.id)?.molde_id || processOperationMap.get(op.ficha_id || '')?.molde_id || '')?.codigo ?? 'Molde não vinculado'}</div>
                               </td>
                               <td className="px-2 text-[9px] text-slate-600 tabular-nums">
-                                {scheduleMap.get(op.id) ? <><span className="block">{dataHoraRelatorio(scheduleMap.get(op.id)!.inicio)}</span><span className="block">{dataHoraRelatorio(scheduleMap.get(op.id)!.fim)}</span></> : 'Sem programação'}
+                                {(op.data_inicio_prevista || scheduleMap.get(op.id)?.inicio) ? <><span className="block">{dataHoraRelatorio(op.data_inicio_prevista || scheduleMap.get(op.id)!.inicio)}</span><span className="block">{dataHoraRelatorio(op.data_fim_prevista || scheduleMap.get(op.id)!.fim)}</span></> : 'Sem programação'}
                               </td>
-                              <td className="px-2 text-[10px] text-slate-700">{op.data_prevista ? new Date(op.data_prevista).toLocaleDateString('pt-BR') : '—'}</td>
+                              <td className="px-2 text-[10px] text-slate-700">{(op.prazo_entrega || op.data_prevista) ? new Date((op.prazo_entrega || op.data_prevista) as string).toLocaleDateString('pt-BR') : '—'}</td>
 
                               <td className="px-2 text-right">
                                 <div className="flex flex-col items-end">
@@ -1174,7 +1179,7 @@ export default function PCPOrdens() {
 
                               <td className="px-2 text-center" onClick={e => e.stopPropagation()}>
                                 <div className="flex items-center justify-center gap-1">
-                                  {st !== 'EM_PROCESSO' && st !== 'CONCLUIDO' && (
+                                  {st !== 'EM_PROCESSO' && st !== 'CONCLUIDO' && op.status.toUpperCase() !== 'PLANEJADA' && (
                                     <button
                                       type="button"
                                       onClick={() => void updateOpStatus(op.id, 'em_producao')}
@@ -1242,7 +1247,7 @@ export default function PCPOrdens() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <button type="button" disabled title="Não existe RPC/transição de liberação homologada no contrato atual." className="h-[26px] cursor-not-allowed rounded border border-slate-200 bg-slate-100 px-2 text-[9px] font-bold uppercase text-slate-400">Liberar OP</button>
+                      <button type="button" onClick={() => void liberarOPSelecionada()} disabled={saving || selectedOp.status.toUpperCase() !== "PLANEJADA"} title={selectedOp.status.toUpperCase() === "PLANEJADA" ? "Liberação via erp_pcp_liberar_op" : "A RPC libera somente OP com status PLANEJADA"} className="h-[26px] rounded border border-[#2d8db8] bg-[#eaf6fa] px-2 text-[9px] font-bold uppercase text-[#123b50] disabled:cursor-not-allowed disabled:opacity-40">Liberar OP</button>
                       {normalizeStatus(selectedOp.status) === 'EM_PROCESSO' ? (
                         <button
                           type="button"
@@ -1451,7 +1456,7 @@ export default function PCPOrdens() {
                               )
                             }
                           }}
-                          disabled={mrpLoading}
+                          disabled={mrpLoading || !canRunMRP}
                           className="font-bold text-[#2D8DB8] hover:underline"
                         >
                           {mrpLoading ? 'Recalculando...' : 'Re-explodir MRP'}
@@ -1464,7 +1469,7 @@ export default function PCPOrdens() {
                             <tr className="h-6">
                               <th className="px-2 text-left font-bold uppercase text-[8px]">Insumo</th>
                               <th className="px-2 text-right font-bold uppercase text-[8px]">Necessário</th>
-                              <th className="px-2 text-right font-bold uppercase text-[8px]">Reservado</th>
+                              <th className="px-2 text-right font-bold uppercase text-[8px]">Reservado no estoque</th>
                               <th className="px-2 text-right font-bold uppercase text-[8px]">Estoque</th>
                               <th className="px-2 text-center font-bold uppercase text-[8px]">Situação</th>
                             </tr>
@@ -1473,9 +1478,7 @@ export default function PCPOrdens() {
                             {materials.length === 0 ? (
                               <tr>
                                 <td colSpan={5} className="p-4 text-center font-medium text-slate-400">
-                                  {mrpLoading
-                                    ? 'Calculando estrutura de materiais...'
-                                    : 'Nenhum insumo ou BOM cadastrada para este produto.'}
+                                  {!canRunMRP ? 'Seu perfil não possui as permissões de produção e compras necessárias para calcular o MRP.' : mrpLoading ? 'Calculando estrutura de materiais...' : 'Nenhum insumo ou BOM homologada para este produto.'}
                                 </td>
                               </tr>
                             ) : (
@@ -1511,6 +1514,8 @@ export default function PCPOrdens() {
                       </div>
                     </div>
                   )}
+
+                  {activeDetailTab === "mrp" && <section className="rounded border border-slate-200 bg-slate-50 p-2"><h3 className="mb-2 text-[9px] font-black uppercase tracking-wide text-[#123b50]">Reserva de Materiais da OP</h3><div className="overflow-x-auto"><table className="w-full min-w-[480px] text-[9px]"><thead><tr className="border-b border-slate-200 text-slate-500"><th className="py-1 text-left">Material</th><th className="py-1 text-right">Necessária</th><th className="py-1 text-right">Disponível</th><th className="py-1 text-right">Reservada</th><th className="py-1 text-left">Status</th></tr></thead><tbody>{opReservations.filter(x => x.ordem_producao_id === selectedOp.id).length === 0 ? <tr><td colSpan={5} className="py-3 text-center text-slate-500">Nenhuma reserva vinculada a esta OP.</td></tr> : opReservations.filter(x => x.ordem_producao_id === selectedOp.id).map(x => <tr key={x.id} className="border-b border-slate-100"><td className="py-1"><strong>{x.material_codigo}</strong><span className="ml-1 text-slate-500">{x.material_descricao}</span></td><td className="py-1 text-right tabular-nums">{Number(x.quantidade_necessaria).toLocaleString("pt-BR")}</td><td className="py-1 text-right tabular-nums">{Number(x.quantidade_disponivel).toLocaleString("pt-BR")}</td><td className="py-1 text-right tabular-nums">{Number(x.quantidade_reservada).toLocaleString("pt-BR")}</td><td className="py-1">{x.status_reserva}</td></tr>)}</tbody></table></div></section>}
 
                   {/* Aba 3: Apontamento Rápido */}
                   {activeDetailTab === 'apontamento' && (

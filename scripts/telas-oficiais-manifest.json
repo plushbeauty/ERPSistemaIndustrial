@@ -1119,7 +1119,7 @@
       "path": "src/pages/PCPAgendaMaquinas.tsx",
       "sha": "a6bd9257e8ed499cbfabf6940074d5037d3374d6",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-AGENDA-GANTT-20261202-01 — visualização Gantt compartilhada adicionada; agenda, calendário e relatório existentes preservados",
+      "revisao": "REV-PCP-AGENDA-GANTT-20261202-01 — Gantt compartilhado com agenda real e RPC transacional",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
@@ -1173,9 +1173,9 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "22dd7a5b9747d68ecdbbfd90afacfa251733e0fc",
+      "sha": "e81130ca17e6ca309535a11e1d8c9fed3cea14c4",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-OP-CONTRATOS-20261202-01 — tabela OP com máquina/molde e agenda reais, filtro de prazo, MRP/reservado e atualizações com empresa_id explícito",
+      "revisao": "REV-PCP-OP-CONTRATOS-20261202-02 — agenda, molde, reservas BOM, RBAC granular e empresa_id",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
@@ -1207,7 +1207,7 @@
       "path": "src/pages/PCPProgramacaoGantt.tsx",
       "sha": "eca5f967c23e82a6e6c9a0d35e51abd9b6561293",
       "autor": "FernandoSch",
-      "revisao": "PCP-GANTT-CONTRATO-AGENDA-REAL-001 — rota homologada preservada; implementação migrada para Gantt React com contrato pcp_agenda_maquinas",
+      "revisao": "PCP-GANTT-CONTRATO-AGENDA-REAL-001 — rota homologada com wrapper para implementação Gantt React",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1215,7 +1215,7 @@
       "path": "src/pages/PCPSequenciamento.tsx",
       "sha": "53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261202-01 — acesso à visualização Gantt compartilhada adicionado; RPC transacional preservada",
+      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261202-01 — acesso ao Gantt compartilhado preservando sequenciamento e RPC",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
-      "sha": "5f58703f3bd0c9a3085331c95eeb7eee4611aa01",
+      "sha": "8385b33ca6e6b5655e58f7f854d3bd6cbab0ef8b",
       "autor": "FernandoSchu",
       "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt com pcp_agenda_maquinas, calendário, capacidade por máquina e RPC de reordenação",
       "aprovadaEm": "2026-12-02",
@@ -1797,7 +1797,7 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "a25532da91e8bb37939558fee9141925fdbe025e",
+      "sha": "dfcde0461b02a504ffa1940de3a5e2d37cde1b8f",
       "autor": "FernandoSchu",
       "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React com RBAC, empresa ativa e fluxo PCP/MRP existente",
       "aprovadaEm": "2026-12-02",
