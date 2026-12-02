@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 229,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
+      "sha": "d0aeed145bf94ade3d563618dfe09549e888c350",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
+      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-01 — inclusão dos acessos de Moldes, Setup, Terminal e MES no painel touch de PCP.",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; atalhos existentes preservados e acessos operacionais vinculados às rotas oficiais."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -1100,12 +1100,28 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/pcp/capacidade-fabril/PCPCapacidadeFabril.tsx",
+      "sha": "c59c9662684ea93f511fd1c40212df44ad296911",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
       "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
       "autor": "FernandoSch",
       "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "4def48207c9b7d255bb1ae44c40562a6e8827e93",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1258,6 +1274,38 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "d1b622007a8bd1a8bd2a9886c8d80cf7231294fe",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "9237049865832ea2f94c43af844635a31851fd1b",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "810a8490996576f0427ea79aec874dc4c9358979",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "db44303aee500558dd17393fb057532f74e39f0d",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
