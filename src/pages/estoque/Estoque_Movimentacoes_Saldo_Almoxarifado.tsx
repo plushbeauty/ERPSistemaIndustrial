@@ -23,8 +23,8 @@ import {
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import {
   filterStockMovements,
   filterStockProductOptions,
@@ -34,9 +34,9 @@ import {
   summarizeStock,
   type StockMovement,
   type StockProduct,
-} from '../lib/stockControl'
-import StockScanner from '../components/StockScanner'
-import VendasLayout from './VendasLayout'
+} from '../../lib/stockControl'
+import StockScanner from '../../components/StockScanner'
+import VendasLayout from '../VendasLayout'
 import '../styles/synqra-industrial-cockpit-oklch.css'
 
 type Tab = 'saldo' | 'consulta' | 'entrada' | 'saida' | 'transferencia' | 'almox' | 'producao' | 'historico' | 'inventario'
