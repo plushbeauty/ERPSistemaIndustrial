@@ -108,7 +108,7 @@ export default function FinanceiroCustoPadrao() {
 
   const product = products.find(item => item.id === productId)
   const machine = machines.find(item => item.id === machineId)
-  const componentById = useMemo(() => new Map(componentProducts.map(item => [item.id, item])), [componentProducts])
+  const componentById = useMemo(() => new Map<string, Product>(componentProducts.map(item => [item.id, item] as const)), [componentProducts])
   const expandedSet = useMemo(() => new Set(expandedBomIds), [expandedBomIds])
   const leafNeeds = useMemo(() => needs.filter(item => !expandedSet.has(item.componente_id)), [needs, expandedSet])
 
@@ -127,6 +127,7 @@ export default function FinanceiroCustoPadrao() {
   const cycleSeconds = Number(cycle)
   const validCycle = Number.isFinite(cycleSeconds) && cycleSeconds > 0
   const machineUnit = machine && validCycle ? Number(machine.custo_hora || 0) * cycleSeconds / 3600 : 0
+  const validMachineRate = Boolean(machine && Number.isFinite(Number(machine.custo_hora)) && Number(machine.custo_hora) > 0)
   const fabricationUnit = Number(product?.custo_fabricacao || 0)
   const factoryUnit = materialUnit + fabricationUnit + machineUnit
   const marginValue = Number(margin)
@@ -139,7 +140,7 @@ export default function FinanceiroCustoPadrao() {
       || !Number.isFinite(Number(need.quantidade_bruta)) || Number(need.quantidade_bruta) <= 0
   }), [leafNeeds, componentById])
   const bomActive = Boolean(runId && needs.length && !calculating)
-  const canSave = Boolean(product && machine && bomActive && validQuantity && validCycle && validMargin
+  const canSave = Boolean(product && machine && validMachineRate && bomActive && validQuantity && validCycle && validMargin
     && factoryUnit > 0 && missingCostNeeds.length === 0 && !saving && !loading)
 
   const calculate = useCallback(async (id: string, amount: string) => {
@@ -192,7 +193,7 @@ export default function FinanceiroCustoPadrao() {
       }
 
       const componentIds = [...new Set(rows.map(row => row.componente_id).filter(Boolean))]
-      const [componentRows, activeBomRows] = await Promise.all([
+      const [componentRows, activeFichas] = await Promise.all([
         fetchAllPages<Product>((from, to) =>
           supabase.from('erp_produtos')
             .select('id,codigo,nome,descricao,custo_ultimo,custo_fabricacao,preco_venda,margem_percentual', { count: 'exact' })
@@ -201,16 +202,24 @@ export default function FinanceiroCustoPadrao() {
         ),
         fetchAllPages<{ produto_id: string }>((from, to) =>
           supabase.from('erp_fichas_tecnicas')
-            .select('produto_id', { count: 'exact' })
+            .select('id,produto_id', { count: 'exact' })
             .eq('empresa_id', empresa).eq('ativa', true).in('produto_id', componentIds)
-            .order('produto_id', { ascending: true }).range(from, to)
+            .order('produto_id', { ascending: true }).order('id', { ascending: true }).range(from, to)
         )
       ])
+      const activeFichaIds = activeFichas.map(row => row.id)
+      const activeFichaItems = activeFichaIds.length ? await fetchAllPages<{ ficha_id: string }>((from, to) =>
+        supabase.from('erp_ficha_itens')
+          .select('ficha_id', { count: 'exact' })
+          .eq('empresa_id', empresa).in('ficha_id', activeFichaIds)
+          .order('ficha_id', { ascending: true }).range(from, to)
+      ) : []
       if (sequence !== requestSequence.current) return
+      const populatedFichaIds = new Set(activeFichaItems.map(row => row.ficha_id))
       setRunId(currentRunId)
       setNeeds(rows)
       setComponentProducts(componentRows)
-      setExpandedBomIds([...new Set(activeBomRows.map(row => row.produto_id))])
+      setExpandedBomIds([...new Set(activeFichas.filter(row => populatedFichaIds.has(row.id)).map(row => row.produto_id))])
       if (!componentRows.length) setError('A explosão MRP retornou componentes, mas nenhum cadastro de produto foi localizado na empresa atual.')
     } catch (cause) {
       if (sequence !== requestSequence.current) return
@@ -231,6 +240,7 @@ export default function FinanceiroCustoPadrao() {
   const save = async () => {
     if (!product) { setError('Selecione o produto alvo.'); return }
     if (!machine) { setError('Selecione a máquina ou centro de custo cadastrado.'); return }
+    if (!validMachineRate) { setError('A máquina selecionada não possui custo_hora positivo cadastrado. Corrija o cadastro antes de gravar.'); return }
     if (!validQuantity) { setError('A quantidade projetada deve ser maior que zero.'); return }
     if (!validCycle) { setError('Informe o tempo de ciclo em segundos. O custo de máquina não pode ser presumido como zero.'); return }
     if (!validMargin) { setError('A margem deve estar entre 0% e menos de 100%.'); return }
