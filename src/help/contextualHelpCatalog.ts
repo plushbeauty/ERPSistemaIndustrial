@@ -71,6 +71,15 @@ const help: Record<string, ContextualHelp> = {
     tips: ['Não use esta tela para editar a BOM: a consulta exibe apenas a versão HOMOLOGADA.', 'A gravação do roteiro exige permissão de produção e posto/produto ativos da mesma empresa.', 'O custo é uma estimativa baseada em custo_medio; não substitui o custo real apurado da ordem de produção.'],
     verified: true,
   },
+  '/pageprincipal/pcp/mrp-ii': {
+    title: 'Explosão de MRP / Necessidade de Materiais',
+    purpose: 'Explodir a ficha técnica ativa em múltiplos níveis, consolidar o consumo dos componentes e calcular necessidade líquida considerando estoque disponível, reservas e compras abertas. A tela apresenta sugestões de compra ou fabricação; não cria pedidos nem ordens automaticamente.',
+    steps: ['Selecione o produto acabado que será a raiz da demanda.', 'Informe a quantidade a fabricar e, se houver, a referência do pedido, OP ou previsão.', 'Clique em Calcular MRP e aguarde a RPC transacional do PostgreSQL.', 'Confira os quatro indicadores e a lista de componentes com necessidade líquida maior que zero.', 'Abra uma execução anterior no histórico para consultar novamente sua explosão.', 'Encaminhe as sugestões para Compras ou PCP conforme o tipo; a criação de requisições e ordens ocorre nos respectivos fluxos autorizados.'],
+    fields: ['Produto raiz: produto ativo da empresa autenticada.', 'Quantidade demanda: quantidade positiva que será explodida.', 'Referência da demanda: pedido, OP ou previsão que originou o cálculo.', 'Necessidade bruta: consumo multinível calculado com as perdas técnicas da ficha ativa.', 'Estoque: saldo atual do componente.', 'Reservado: quantidade comprometida em reservas ativas.', 'Disponível: estoque menos reservas, nunca inferior a zero.', 'Necessidade líquida: necessidade bruta menos disponibilidade e compras abertas.', 'Sugestão: COMPRAR para componente adquirido, PRODUZIR para componente fabricado ou SEM_NECESSIDADE.'],
+    buttons: ['Calcular MRP: executa a RPC erp_mrp_explodir e grava o histórico.', 'Atualizar: consulta novamente produtos e execuções da empresa.', 'Abrir: carrega a explosão de uma execução do histórico.'],
+    tips: ['A explosão percorre a ficha técnica ativa e interrompe caminhos cíclicos; estruturas com ciclos devem ser corrigidas na Engenharia.', 'O cálculo não gera compra nem OP automaticamente; ele apresenta necessidades para os fluxos de aprovação.', 'O acesso e as gravações dependem das permissões production.read e production.create, além do isolamento RLS da empresa autenticada.'],
+    verified: true,
+  },
   '/pageprincipal/pcp/fichas-processo': {
     title: 'Fichas de Processo',
     purpose: 'Manter instruções e parâmetros operacionais que orientam a fabricação de um produto.',
