@@ -129,7 +129,7 @@ export default function TrocaMoldeSetup() {
           .from('erp_ordens_producao')
           .select('id, numero_op, maquina_id, molde_id, status')
           .eq('empresa_id', empresaId)
-          .in('status', ['PLANEJADA', 'LIBERADA', 'EM_PRODUCAO'])
+          .in('status', ['PLANEJADA', 'LIBERADA', 'EM_PRODUCAO', 'pendente', 'planejada', 'liberada', 'em_producao'])
           .order('created_at', { ascending: false }),
         supabase
           .from('erp_moldes')
@@ -413,7 +413,8 @@ const statusLabel = sessao
 : sessao.status
 : 'Aguardando'
 return (
-<div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+<div className="pcp-modern-page pcp-hosted-by-synqra pcp-setup-touch-controls" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+<style>{`@media (max-width: 1024px) { .pcp-setup-touch-controls button, .pcp-setup-touch-controls input, .pcp-setup-touch-controls select, .pcp-setup-touch-controls textarea { min-height: 40px !important; } }`}</style>
 {error && (
 <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
 {error}
