@@ -357,9 +357,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "080a95077eac4cdbad33ac72d20f760fee090886",
+      "sha": "5dfb539b7fe20f8b009690bea1a5ec9acd578633",
       "autor": "FernandoSch",
-      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — SKU varchar(50), precisão numérica de seis casas e preservação segura de localização não visível/inativa.",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-04 — SKU varchar(50), precisão numérica de seis casas e preservação explícita de endereço não visível/inativo.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
