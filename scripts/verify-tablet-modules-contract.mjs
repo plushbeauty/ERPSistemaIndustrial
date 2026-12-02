@@ -1,0 +1,54 @@
+import fs from 'node:fs'
+
+const read = path => fs.readFileSync(path, 'utf8')
+const app = read('src/AppEntryV2.tsx')
+const shell = read('src/components/layout/ERPHorizontalShell.tsx')
+const shared = read('src/components/TabletModulos/ModuleTabletMenuModal.tsx')
+const css = read('src/styles/module-tablet-panel.css')
+const files = [
+  'src/components/TabletModulos/Qualidade/qualityTabletModules.ts',
+  'src/components/TabletModulos/PCP/pcpTabletModules.ts',
+  'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts',
+  'src/components/TabletModulos/Fiscal/fiscalTabletModules.ts',
+  'src/components/TabletModulos/Estoque/estoqueTabletModules.ts',
+  'src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts',
+  'src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts',
+]
+const paths = new Set([...app.matchAll(/<Route\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\/+/, '')))
+const failures = []
+let checked = 0
+
+function normalize(route) {
+  return route.replace(/^\/+/, '').replace(/^pageprincipal\//, '')
+}
+
+for (const file of files) {
+  if (!fs.existsSync(file)) {
+    failures.push('Catálogo ausente: ' + file)
+    continue
+  }
+  const source = read(file)
+  for (const [, route] of source.matchAll(/route:\s*["']([^"']+)["']/g)) {
+    if (!route || route.startsWith('/pcp/')) continue
+    checked++
+    const normalized = normalize(route)
+    if (!paths.has(normalized) && !paths.has(route.replace(/^\/+/, ''))) failures.push(file + ' aponta para rota não registrada: ' + route)
+  }
+}
+
+for (const key of ['sgq', 'pcp', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes']) {
+  if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
+  if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
+}
+if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'moduleTablet'")) failures.push('Financeiro sem acesso ao painel Tablet no menu.')
+if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'")) failures.push('Renderizador compartilhado sem catálogo/acento financeiro.')
+if (!css.includes('.module-tablet-card-icon-orange')) failures.push('CSS do acento laranja financeiro ausente.')
+if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
+for (const file of ['src/components/layout/ModuleTabletMenuModal.tsx', 'src/components/quality/qualityTabletModules.ts', 'src/components/PCPTabletMenuModal.tsx']) {
+  if (!read(file).includes('TabletModulos')) failures.push('Wrapper legado não redireciona para TabletModulos: ' + file)
+}
+
+console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
+for (const failure of failures) console.error('FAIL: ' + failure)
+if (failures.length) process.exit(1)
+console.log('PASS: painéis centralizados, rotas registradas, compatibilidade preservada e Financeiro com ícones laranja.')
