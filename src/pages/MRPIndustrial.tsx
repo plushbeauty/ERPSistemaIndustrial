@@ -118,18 +118,26 @@ export default function MRPIndustrial() {
       const tenantId = String(tenant.data)
       const master = await supabase.rpc('erp_is_master')
       if (master.error) throw master.error
-      const permissionCodes = ['production.read', 'production.create', 'production.update', 'production.approve']
-      const permissionResults = await Promise.all(permissionCodes.map(p_code =>
-        supabase.rpc('erp_has_permission', { p_code }),
-      ))
-      const deniedOrFailed = permissionResults.find(result => result.error)
+      const productionCodes = ['production.read', 'production.create', 'production.update', 'production.approve']
+      const purchaseCodes = ['purchases.read', 'purchases.create', 'purchases.update', 'purchases.approve']
+      const [productionResults, purchaseResults, legacyPurchaseRead] = await Promise.all([
+        Promise.all(productionCodes.map(p_code => supabase.rpc('erp_has_permission', { p_code }))),
+        Promise.all(purchaseCodes.map(p_code => supabase.rpc('erp_has_permission', { p_code }))),
+        supabase.rpc('erp_has_permission', { p_modulo: 'compras', p_acao: 'ver' }),
+      ])
+      const deniedOrFailed = [...productionResults, ...purchaseResults, legacyPurchaseRead].find(result => result.error)
       if (deniedOrFailed?.error) throw deniedOrFailed.error
-      const hasProductionAccess = permissionResults.some(result => Boolean(result.data))
+      const hasProductionAccess = productionResults.some(result => Boolean(result.data))
       if (!master.data && !hasProductionAccess) {
         setCanCreate(false)
         throw new Error('Seu usuário não possui permissão de leitura ou execução do MRP (production.read/create/update/approve).')
       }
-      setCanCreate(Boolean(master.data) || Boolean(permissionResults[1]?.data))
+      const hasPurchaseRead = purchaseResults.some(result => Boolean(result.data)) || Boolean(legacyPurchaseRead.data)
+      const canExecute = Boolean(master.data) || (Boolean(productionResults[1]?.data) && hasPurchaseRead)
+      setCanCreate(canExecute)
+      if (!canExecute && productionResults[1]?.data) {
+        setMessage('Cálculo bloqueado: para considerar compras abertas sem subestimar a necessidade, o perfil também precisa de acesso de leitura a Compras.')
+      }
 
       const [productRows, runRows] = await Promise.all([
         fetchAllPages<Product>((from, to) =>
@@ -227,7 +235,7 @@ export default function MRPIndustrial() {
     setMessage('')
     const qty = Number(quantity)
     if (!canCreate) {
-      setError('Seu perfil não possui a permissão production.create para executar o cálculo MRP.')
+      setError('Para executar o MRP, o perfil precisa de production.create e acesso de leitura a Compras (purchases.read ou equivalente).')
       return
     }
     if (!companyId || !productId || !Number.isFinite(qty) || qty <= 0) {
