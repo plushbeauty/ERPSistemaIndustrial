@@ -180,25 +180,49 @@ const ROTAS_ATUALIZADAS = new Set([
 ])
 
 function resolveIntroModuleKey(moduleLabel: string, title: string): ModuleTabletKey {
-  const value = `${moduleLabel} ${title}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
-  if (/sysnqra|central de comando/.test(value)) return 'principal'
-  if (/qualidade|sgq|rnc|rpnc|metrologia|auditoria/.test(value)) return 'sgq'
-  if (/engenharia de produto|bom/.test(value)) return 'engenharia'
-  if (/pcp|engenharia|producao|processo|maquina/.test(value)) return 'pcp'
-  if (/financeiro|custo|contas a pagar|contas a receber/.test(value)) return 'financeiro'
-  if (/comissoes/.test(value)) return 'comissoes'
-  if (/controladoria|razao geral/.test(value)) return 'controladoria'
-  if (/cadastros|produto/.test(value)) return 'cadastros'
-  if (/rh|departamento pessoal|funcionario|pessoas/.test(value)) return 'rh'
-  if (/chao de fabrica|operador|apontamento/.test(value)) return 'chaoDeFabrica'
-  if (/compras|fornecedor|requisicao|recebimento/.test(value)) return 'compras'
-  if (/fiscal|nfe|nota fiscal/.test(value)) return 'fiscal'
-  if (/vendas|comercial|pedido|orcamento/.test(value)) return 'vendas'
-  if (/estoque/.test(value)) return 'estoque'
-  if (/almoxarifado/.test(value)) return 'almoxarifado'
-  if (/manutencao/.test(value)) return 'manutencao'
-  if (/relatorios|diretoria|indicadores/.test(value)) return 'relatorios'
-  if (/configuracoes|administracao/.test(value)) return 'configuracoes'
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
+  const module = normalize(moduleLabel)
+  const page = normalize(title)
+
+  // O setor declarado pela rota tem prioridade; o título da rotina nunca deve
+  // sequestrar o painel (ex.: "Auditoria de Saldos" continua no Estoque).
+  if (/sysnqra|central de comando/.test(module)) return 'principal'
+  if (/qualidade|sgq/.test(module)) return 'sgq'
+  if (/engenharia de produto|bom/.test(module)) return 'engenharia'
+  if (/engenharia e pcp|pcp/.test(module)) return 'pcp'
+  if (/financeiro/.test(module)) return 'financeiro'
+  if (/comissoes/.test(module)) return 'comissoes'
+  if (/controladoria/.test(module)) return 'controladoria'
+  if (/cadastros/.test(module)) return 'cadastros'
+  if (/rh|departamento pessoal/.test(module)) return 'rh'
+  if (/chao de fabrica/.test(module)) return 'chaoDeFabrica'
+  if (/compras/.test(module)) return 'compras'
+  if (/fiscal/.test(module)) return 'fiscal'
+  if (/vendas|comercial/.test(module)) return 'vendas'
+  if (/estoque/.test(module)) return 'estoque'
+  if (/almoxarifado/.test(module)) return 'almoxarifado'
+  if (/manutencao/.test(module)) return 'manutencao'
+  if (/relatorios/.test(module)) return 'relatorios'
+  if (/configuracoes|administracao|plataforma/.test(module)) return 'configuracoes'
+
+  // Fallback somente quando a rota ainda não declara um setor reconhecido.
+  if (/qualidade|sgq|rnc|rpnc|metrologia/.test(page)) return 'sgq'
+  if (/engenharia de produto|estrutura bom/.test(page)) return 'engenharia'
+  if (/pcp|engenharia|producao|processo|maquina/.test(page)) return 'pcp'
+  if (/financeiro|custos|contas a pagar|contas a receber/.test(page)) return 'financeiro'
+  if (/comissoes/.test(page)) return 'comissoes'
+  if (/controladoria|razao geral/.test(page)) return 'controladoria'
+  if (/cadastros|cadastro de produto/.test(page)) return 'cadastros'
+  if (/rh|departamento pessoal|funcionario|pessoas/.test(page)) return 'rh'
+  if (/chao de fabrica|operador|apontamento/.test(page)) return 'chaoDeFabrica'
+  if (/compras|fornecedor|requisicao|recebimento/.test(page)) return 'compras'
+  if (/fiscal|nfe|nota fiscal/.test(page)) return 'fiscal'
+  if (/vendas|comercial|pedido|orcamento/.test(page)) return 'vendas'
+  if (/estoque/.test(page)) return 'estoque'
+  if (/almoxarifado/.test(page)) return 'almoxarifado'
+  if (/manutencao/.test(page)) return 'manutencao'
+  if (/relatorios|diretoria|indicadores/.test(page)) return 'relatorios'
+  if (/configuracoes|administracao|evolucao/.test(page)) return 'configuracoes'
   return 'principal'
 }
 
