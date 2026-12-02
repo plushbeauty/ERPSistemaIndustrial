@@ -367,9 +367,9 @@
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
       "sha": "1c0bb5777e4b7c4d7ec9570aa4e1bd81cd5b6761",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-ENDERECAMENTO-20261202-01 — visão geral, produtos ativos, endereçamento/saldos e navegação de abas dentro do shell global.",
+      "revisao": "REV-PRODUTOS-ENDERECAMENTO-20261202-02 — navegação interna de seis abas renderizada dentro do shell global, sem duplicar cabeçalho ou sidebar.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
+      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; validar CI/build antes de publicação."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
