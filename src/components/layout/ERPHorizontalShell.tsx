@@ -86,6 +86,9 @@ const menus: MenuItem[] = [
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
+    { label: 'MES · Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Factory },
+    { label: 'Terminal da Máquina', route: '/pageprincipal/chao-de-fabrica/terminal-maquina', icon: Monitor },
+    { label: 'Tablet Chão de Fábrica (painel flutuante)', route: '/pageprincipal/chao-de-fabrica/mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao' },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
