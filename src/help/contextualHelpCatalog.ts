@@ -235,21 +235,59 @@ const help: Record<string, ContextualHelp> = {
   '/pageprincipal/controladoria/razao-geral': {
     title: 'Monitor do Razão Geral — GL',
     purpose: 'Auditar e acompanhar débitos e créditos registrados em uma conta bancária ou diário financeiro da empresa, com extrato detalhado e saldo consolidado consultado diretamente no banco.',
-    steps: ['Confira a empresa autenticada, preenchida automaticamente.', 'Selecione em Banco / Diário a conta que deseja consultar.', 'Clique em Filtrar para carregar as movimentações.', 'Analise Data, Documento, Descrição, Débito e Crédito.', 'Confira no rodapé os totais da grade e o saldo total do razão calculado sobre todo o histórico da conta.'],
+    steps: ['Confira a empresa autenticada, preenchida automaticamente.', 'Selecione em Banco / Diário a conta que deseja consultar.', 'Clique em Atualizar para carregar os 100 movimentos recentes e o saldo integral.', 'Analise Data / Hora, Documento, Descrição, Débito e Crédito.', 'Confira o saldo integral calculado pela RPC; se negativo, o Financeiro recebe alerta setorial.'],
     fields: ['Empresa: contexto da empresa autenticada na sessão; não é editável.', 'Banco / Diário: conta bancária ativa da empresa selecionada.', 'Data: data registrada para o lançamento.', 'Documento: identificador documental do lançamento, quando informado.', 'Descrição: histórico do lançamento.', 'Débito / Crédito: valores exibidos na grade para os lançamentos consultados.'],
-    buttons: ['Voltar: retorna à tela visitada anteriormente.', 'Filtrar: consulta os lançamentos da conta selecionada.'],
+    buttons: ['Voltar: retorna à tela visitada anteriormente.', 'Atualizar: consulta os 100 movimentos recentes e solicita o saldo integral ao servidor.'],
     tips: ['A grade exibe somente os 100 movimentos mais recentes.', 'O saldo total é obtido pela RPC erp_fiscal_saldo_razao no banco e considera o histórico integral da conta, não apenas as linhas exibidas.', 'Os totais de Débitos e Créditos no rodapé representam somente os lançamentos presentes na grade.', 'Se não houver conta selecionada, a grade permanece vazia; nenhum lançamento fictício é exibido.'],
     verified: true,
   },
   '/pageprincipal/fiscal/razao': {
     title: 'Fiscal — Razão Geral (GL)',
     purpose: 'Auditar e acompanhar débitos e créditos registrados em uma conta bancária ou diário financeiro da empresa, com extrato detalhado e saldo consolidado consultado diretamente no banco.',
-    steps: ['Confira a empresa autenticada, preenchida automaticamente.', 'Selecione em Banco / Diário a conta que deseja consultar.', 'Clique em Filtrar para carregar as movimentações.', 'Analise Data, Documento, Descrição, Débito e Crédito.', 'Confira no rodapé os totais da grade e o saldo total do razão calculado sobre todo o histórico da conta.'],
+    steps: ['Confira a empresa autenticada, preenchida automaticamente.', 'Selecione em Banco / Diário a conta que deseja consultar.', 'Clique em Atualizar para carregar os 100 movimentos recentes e o saldo integral.', 'Analise Data / Hora, Documento, Descrição, Débito e Crédito.', 'Confira o saldo integral calculado pela RPC; se negativo, o Financeiro recebe alerta setorial.'],
     fields: ['Empresa: contexto da empresa autenticada na sessão; não é editável.', 'Banco / Diário: conta bancária ativa da empresa selecionada.', 'Data: data registrada para o lançamento.', 'Documento: identificador documental do lançamento, quando informado.', 'Descrição: histórico do lançamento.', 'Débito / Crédito: valores exibidos na grade para os lançamentos consultados.'],
-    buttons: ['Voltar: retorna à tela visitada anteriormente.', 'Filtrar: consulta os lançamentos da conta selecionada.'],
+    buttons: ['Voltar: retorna à tela visitada anteriormente.', 'Atualizar: consulta os 100 movimentos recentes e solicita o saldo integral ao servidor.'],
     tips: ['A grade exibe somente os 100 movimentos mais recentes.', 'O saldo total é obtido pela RPC erp_fiscal_saldo_razao no banco e considera o histórico integral da conta, não apenas as linhas exibidas.', 'Os totais de Débitos e Créditos no rodapé representam somente os lançamentos presentes na grade.', 'Se não houver conta selecionada, a grade permanece vazia; nenhum lançamento fictício é exibido.'],
     verified: true,
   },
+
+  '/pageprincipal/fiscal/estorno': {
+    title: 'Estorno Documental',
+    purpose: 'Executar estorno contábil transacional de títulos financeiros ou notas de débito da empresa ativa, com validação de permissão, período, baixas e recorrência.',
+    steps: ['Selecione um título ou nota de débito da empresa ativa.', 'Informe a data do estorno usando a data do servidor como referência.', 'Escolha manter, reabrir ou cancelar o status do título.', 'Informe justificativa com pelo menos 25 caracteres.', 'Execute e confira o histórico e o status retornado pela RPC.'],
+    fields: ['Documento: título financeiro ou nota de débito existente.', 'Data: não pode ser futura nem pertencer a período fechado.', 'Ação do título: MANTER, REABRIR ou CANCELAR.', 'Justificativa: mínimo de 25 caracteres.'],
+    buttons: ['Atualizar: recarrega documentos e histórico da empresa.', 'Executar estorno: chama a RPC transacional validada pelo servidor.'],
+    tips: ['A rotina não cancela NF-e.', 'Títulos com baixas exigem a rotina específica de reversão de pagamentos.', 'A RPC ativa valida empresa, usuário, permissão, período fechado e estornos anteriores.'],
+    verified: true,
+  },
+  '/pageprincipal/fiscal/auditoria-documental': {
+    title: 'Auditoria Documental',
+    purpose: 'Consultar documentos fiscais da empresa ativa, cruzar pedido de origem, datas de venda, termo legal e presença de anexo digital.',
+    steps: ['Aguarde a identificação da empresa da sessão.', 'Informe o pedido de origem para localizar o documento correspondente.', 'Confira datas, termo legal, anexo e desconto.', 'Use Atualizar para recarregar os 100 documentos mais recentes.'],
+    fields: ['Pedido de origem: referência comercial do documento.', 'Datas de venda: datas associadas ao registro.', 'Termo legal: condição documental cadastrada.', 'Anexo digital: indicador de existência do arquivo.'],
+    buttons: ['Atualizar: recarrega os documentos da empresa.', 'Excluir sem pedido: exclui somente registros exibidos da empresa ativa após confirmação.'],
+    tips: ['A consulta e a exclusão filtram explicitamente empresa_id.', 'A exclusão é permanente; confirme o escopo antes de prosseguir.'],
+    verified: true,
+  },
+  '/pageprincipal/fiscal/classificacao': {
+    title: 'Classificação Fiscal',
+    purpose: 'Consultar e cadastrar classificações fiscais e NCM vinculados à empresa ativa, sem presumir alíquotas.',
+    steps: ['Confira a empresa da sessão.', 'Informe a descrição da classificação.', 'Digite o NCM com oito dígitos.', 'Informe explicitamente a alíquota e a data de vigência.', 'Clique em Adicionar e confira o registro na grade.'],
+    fields: ['Classificação: descrição fiscal.', 'NCM: código de oito dígitos.', 'Alíquota: percentual informado pelo responsável fiscal.', 'Vigência: início da validade da regra.'],
+    buttons: ['Adicionar: grava a classificação na empresa ativa.'],
+    tips: ['A tela não edita regras existentes nem vincula automaticamente a regra à NF-e.'],
+    verified: true,
+  },
+  '/pageprincipal/fiscal/ano': {
+    title: 'Ano Fiscal',
+    purpose: 'Abrir e fechar exercícios fiscais da empresa ativa, usando a data retornada pelo relógio do servidor.',
+    steps: ['Confira a empresa autenticada e a data do servidor.', 'Informe um ano entre 2000 e 2100.', 'Clique em Abrir Ano para criar um exercício inexistente.', 'Use Fechar apenas em exercício aberto e confira a data de fechamento.'],
+    fields: ['Ano: exercício fiscal.', 'Empresa: contexto da sessão, não editável.', 'Data de referência: relógio do servidor.', 'Status: ABERTO ou FECHADO.'],
+    buttons: ['Abrir Ano: cria um exercício novo; não reabre um já existente.', 'Fechar: fecha o exercício da empresa ativa.'],
+    tips: ['A consulta, abertura e fechamento são vinculados à empresa_id.', 'Exercícios fechados não são reabertos por esta tela.'],
+    verified: true,
+  },
+
 }
 
 
