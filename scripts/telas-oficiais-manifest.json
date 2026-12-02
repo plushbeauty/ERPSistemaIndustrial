@@ -605,7 +605,7 @@
     },
     {
       "path": "src/pages/configuracoes/ConfiguracoesADM.tsx",
-      "sha": "50b634d0f4c7975fa2f9b739c99608c0bdbd7947",
+      "sha": "3fbf1d8265df96e3e5d43b75531f4d5a4ab1b6d3",
       "autor": "FernandoSch",
       "revisao": "REV-CONFIGURACOES-ADM-20261201-01 — painel lateral responsivo e contexto seguro de empresa para Master",
       "aprovadaEm": "2026-12-01",
