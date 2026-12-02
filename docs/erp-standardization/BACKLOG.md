@@ -263,3 +263,15 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## Cadastro mestre de produtos — execução 2026-12-02
+
+- Branch: \`feat/cadastro-produtos-enderecamento-20261202\`.
+- Evolução da tela única existente \`/pageprincipal/cadastros/produtos\`; não foi criada uma rota duplicada. Abas adicionadas: Visão geral, Produtos ativos e Endereçamento / Saldos. Ficha Técnica, Código de Barras e Regras do Código foram preservadas.
+- Menu global: item Cadastro de Produtos destacado em laranja, sem alterar a paleta dos demais módulos.
+- Banco confirmado antes da alteração: \`erp_produtos\` já existia com 94 colunas, RLS, triggers de auditoria e proteção de permissão; \`erp_estoque_localizacoes\` já existia com vínculo obrigatório ao almoxarifado. Não houve recriação de tabela nem alteração de estoque/custos.
+- Migration versionada: \`supabase/migrations/20261202160000_erp_produtos_cadastro_transacional.sql\`. Aplicação no projeto Supabase \`zsklkydlawgvwgnvxwwx\` retornou sucesso. Inclui RPC \`erp_produtos_salvar\` SECURITY INVOKER, validação de empresa/permissão/localização, unicidade de SKU case-insensitive e atualização de \`updated_at\`; preserva \`estoque_atual\`, custos e unidades de compra/venda.
+- UI usa paginação integral por empresa para produtos e localizações. Indicadores são calculados de dados reais. Saldo atual é somente leitura; endereço exibido é a localização padrão, não saldo por endereço/lote.
+- Manifesto oficial atualizado de 223 para 225 artefatos protegidos, com hashes dos dois componentes novos e das telas alteradas. A validação \`verify:official-screens-lock\`, type-check, lint, build e teste funcional ainda precisam ser executados antes de marcar como concluído.
+- **Status:** IMPLEMENTADO NA BRANCH; AGUARDANDO CI/BUILD E VALIDAÇÃO FUNCIONAL. Não promover para produção enquanto houver falha no gate ou no build.
