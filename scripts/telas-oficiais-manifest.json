@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 222,
+  "totalTelas": 223,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -845,11 +845,11 @@
     },
     {
       "path": "src/pages/FinanceiroFluxoCaixa.tsx",
-      "sha": "b379ea788f449c326fcbff270ce8006bc2827f0a",
+      "sha": "fe63c939fc72069f0a470b673e47fd1cc63130a1",
       "autor": "FernandoSch",
-      "revisao": "REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL"
+      "revisao": "REV-FLUXO-CAIXA-PERIODO-REALIZADO-20261202-01 — filtros por período, distinção entre data de baixa e vencimento, saldo acumulado do fluxo e extrato paginado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; atualização funcional aditiva com preservação da tabela erp_fluxo_caixa, tenant, RLS e gravação existente."
     },
     {
       "path": "src/pages/FinanceiroGraficoDesvios.tsx",
@@ -1778,6 +1778,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/FinanceiroDREGerencial.tsx",
+      "sha": "fa92a468c364936f18b8502e0da1a3732a5f5977",
+      "autor": "FernandoSch",
+      "revisao": "REV-DRE-GERENCIAL-INTEGRADO-20261202-01 — demonstrativo gerencial por competência com baixas reais, filtro por centro de custo, paginação integral e exportação CSV.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "NOVA PÁGINA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; rota registrada no Financeiro e acesso destacado em laranja; leitura por empresa e RLS existentes."
     }
   ]
 }
