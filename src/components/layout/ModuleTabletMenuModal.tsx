@@ -58,7 +58,9 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
     description: 'Planejamento, processos, capacidade e execução da produção.',
     icon: Factory,
     items: [
-      { label: 'Central PCP', description: 'Ordens, processos, estrutura e apontamentos.', route: '/pageprincipal/pcp', icon: Gauge },
+      { label: 'Workspace PCP', description: 'Ordens, processos, estrutura e apontamentos por abas.', route: '/pageprincipal/pcp', icon: Gauge },
+      { label: 'Central PCP & Programação de OPs', description: 'Carteira de ordens, MRP, programação finita, máquinas e capacidade.', route: '/pageprincipal/pcp/industrial', icon: Factory },
+      { label: 'Terminal Touch do Chão de Fábrica', description: 'Identificação do operador, agenda, início/fim e ficha de processo aprovada.', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: ClipboardCheck },
       { label: 'Fichas de processo', description: 'Consulte e mantenha fichas de produção.', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
       { label: 'Roteiro de operações', description: 'Operações e roteiros de fabricação.', route: '/pageprincipal/pcp/roteiros', icon: Boxes },
       { label: 'Carga e capacidade', description: 'Acompanhe capacidade e carga produtiva.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
@@ -88,6 +90,7 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
       { label: 'Auditoria de saldos', description: 'Confira saldos registrados no estoque.', route: '/pageprincipal/estoque/auditoria-saldos', icon: ClipboardCheck },
       { label: 'Balanço de estoque', description: 'Consulte e execute o balanço disponível.', route: '/pageprincipal/estoque/balanco', icon: Boxes },
       { label: 'Regras de depreciação', description: 'Consulte as regras cadastradas.', route: '/pageprincipal/estoque/depreciacao', icon: Percent },
+      { label: 'Rastreabilidade, Genealogia & Bloqueios', description: 'Rastreie lotes recebidos, consumos, OPs, destinos e retenções de qualidade.', route: '/pageprincipal/estoque/rastreabilidade', icon: Boxes },
     ],
   },
   manutencao: {

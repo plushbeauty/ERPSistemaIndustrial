@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-INSPECOES-IMPORT-PLUS-20261108-01 — corrigido import do ícone Plus ausente; nenhuma alteração visual, de consulta ou de fluxo
+ * @REVISAO: REV-INSPECAO-FINAL-20261202-01 — entrada do SGQ abre diretamente o tipo produto_final por query; preservados RPC, especificações vigentes, RLS e consulta de histórico
  * @STATUS_APROVACAO: CORREÇÃO TÉCNICA NÃO VISUAL; APROVAÇÃO E CONTRATO VISUAL ANTERIORES PRESERVADOS
  */
 /**
@@ -27,6 +27,7 @@
  * Contrato de dados preservado: tabelas existentes, tenant ativo, RLS e RPC transacional.
  */
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { AlertTriangle, ClipboardCheck, Plus, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
@@ -70,6 +71,7 @@ const steelLabel = 'mb-1 block text-[9px] font-black uppercase tracking-wider te
 const gridTitleClass = 'mb-2.5 block border-b border-[#CFE1E7] pb-1 text-[9px] font-black uppercase tracking-widest text-[#176487]'
 
 export default function QualidadeInspecoesIndustrial() {
+  const location = useLocation()
   const [companyId, setCompanyId] = useState('')
   const [rows, setRows] = useState<InspectionRow[]>([])
   const [products, setProducts] = useState<ProductRow[]>([])
@@ -83,7 +85,7 @@ export default function QualidadeInspecoesIndustrial() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [tipo, setTipo] = useState<InspectionRow['tipo']>('recebimento')
+  const [tipo, setTipo] = useState<InspectionRow['tipo']>(() => new URLSearchParams(location.search).get('tipo') === 'produto_final' ? 'produto_final' : 'recebimento')
   const [produtoId, setProdutoId] = useState('')
   const [loteId, setLoteId] = useState('')
   const [quantidade, setQuantidade] = useState('1')
@@ -155,6 +157,9 @@ export default function QualidadeInspecoesIndustrial() {
   }
 
   useEffect(() => { void load() }, [])
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('tipo') === 'produto_final') setTipo('produto_final')
+  }, [location.search])
 
   const selectedSpecification = useMemo(() => {
     if (!produtoId) return null
@@ -291,7 +296,7 @@ export default function QualidadeInspecoesIndustrial() {
         <div className="flex items-center gap-2">
           <ShieldCheck size={18} className="text-[#176487]" />
           <div>
-            <p className="text-[9px] font-black uppercase tracking-[.18em] text-slate-500">MOLDPLÁS ERP INDUSTRIAL / SGQ</p><h1 className="text-sm font-black text-[#123B50]">Controle de inspeção de lotes</h1>
+            <p className="text-[9px] font-black uppercase tracking-[.18em] text-slate-500">SYSNQRA ERP INDUSTRIAL / SGQ</p><h1 className="text-sm font-black text-[#123B50]">{tipo === 'produto_final' ? 'Painel de Inspeção Final, Concessão & Liberação de Lote' : 'Controle de inspeção de lotes'}</h1>
             <p className="text-[10px] text-slate-500">Amostragem, critérios técnicos aprovados, laudos e rastreabilidade</p>
           </div>
         </div>
