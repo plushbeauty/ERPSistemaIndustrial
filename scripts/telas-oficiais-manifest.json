@@ -5,11 +5,11 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "68edbff01b020329c9e120cb9d95cd560f0a71c9",
+      "sha": "081b69d1b243baab63ae62282006dfaca75a72e6",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-02 — inclusão de atalhos de Moldes, Setup, Terminal e MES no painel touch de PCP, com ícones e rotas oficiais.",
+      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-02 — atalhos de Moldes, Setup, Terminal de Máquina e MES vinculados às rotas oficiais no painel touch.",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; atalhos existentes preservados e acessos operacionais vinculados às rotas oficiais."
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; rotas e atalhos touch homologados por revisão técnica."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
