@@ -837,11 +837,11 @@
     },
     {
       "path": "src/pages/FinanceiroCustoPadrao.tsx",
-      "sha": "6b8114eee8b53a8cd96bce70eff55e3af10756ab",
+      "sha": "83957ae67cda879f214ad15580c6a1c0eaa8d165",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CUSTO-PADRAO-CSV-20261110-02 — corrigido fechamento excedente que impedia o type-check; exportação CSV preservada.",
+      "revisao": "REV-FIN-CUSTO-PADRAO-MRP-REAL-20261202-01 — MRP recursivo com componentes de último nível, custos reais, ciclo obrigatório, concorrência protegida e margem sobre venda.",
       "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "TELA OFICIAL PRESERVADA; exportação CSV corrigida e hash sincronizado."
+      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA; rota independente preservada; hash sincronizado; homologação técnica pendente."
     },
     {
       "path": "src/pages/FinanceiroDashboardCaixa.tsx",
