@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
- * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-TABLET-MODULOS-GERAIS-20261202-01 — painéis flutuantes passam a cobrir os módulos do workspace e a abertura da página principal
+ * @STATUS_APROVACAO: REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-12-02; hash oficial atualizado para impedir retorno da navegação antiga
  */
 import { useEffect } from 'react'
 import {
