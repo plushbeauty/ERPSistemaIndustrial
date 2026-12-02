@@ -133,9 +133,9 @@
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "251108a72aa9126dd1739116f8a0f7cc1a8c2be3",
+      "sha": "b53251689e7c6760b4d5852cb7d5a26c932dd72d",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-02 — tenant explícito; exclusão permanente temporariamente bloqueada até correção RBAC no banco",
+      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261202-02 — exclusão com confirmação e RBAC após remoção da política permissiva redundante",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "CONSULTA INTEGRADA; EXCLUSAO BLOQUEADA ATE HARDENING RBAC E VALIDACAO CI"
     },
@@ -869,10 +869,10 @@
     },
     {
       "path": "src/pages/Fiscal.tsx",
-      "sha": "dddcd68aa4e38d6b2d0a41f3c35614a86266fd53",
+      "sha": "85b2b095fccad80e4d671042eafe653c21392518",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
+      "revisao": "REV-FISCAL-CENTRAL-20261202-02 — trilha de liberação alinhada ao esquema real e retorno da RPC",
+      "aprovadaEm": "2026-12-02",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
