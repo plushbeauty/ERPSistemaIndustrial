@@ -231,3 +231,57 @@
   color: #123b50 !important;
   box-shadow: none !important;
 }
+
+/* Botões de confirmação que ainda usam utilitários de cor semântica passam ao azul de ação. */
+.erp-horizontal-workspace button[class*="bg-emerald-500"],
+.erp-horizontal-workspace button[class*="bg-emerald-600"],
+.erp-horizontal-workspace button[class*="bg-emerald-700"],
+.erp-horizontal-workspace button[class*="bg-green-500"],
+.erp-horizontal-workspace button[class*="bg-green-600"],
+.erp-horizontal-workspace button[class*="bg-green-700"],
+.erp-horizontal-workspace button[class*="bg-teal-500"],
+.erp-horizontal-workspace button[class*="bg-teal-600"],
+.erp-horizontal-workspace button[class*="bg-teal-700"],
+.erp-horizontal-workspace button[class*="bg-sky-500"],
+.erp-horizontal-workspace button[class*="bg-sky-600"],
+.erp-horizontal-workspace button[class*="bg-sky-700"],
+.erp-horizontal-workspace button[class*="bg-blue-500"],
+.erp-horizontal-workspace button[class*="bg-blue-600"],
+.erp-horizontal-workspace button[class*="bg-blue-700"] {
+  border-color: #2d8db8 !important;
+  background: #2d8db8 !important;
+  color: #ffffff !important;
+}
+.erp-horizontal-workspace button[aria-pressed="true"],
+.erp-horizontal-workspace button.active,
+.erp-horizontal-workspace button.selected,
+.erp-horizontal-workspace button[class*="bg-slate-100"],
+.erp-horizontal-workspace button[class*="bg-gray-100"] {
+  border-color: #123b50 !important;
+  background: #123b50 !important;
+  color: #ffffff !important;
+}
+
+/* As exceções de 36px podem estar no próprio componente, dentro do workspace. */
+.erp-horizontal-workspace .nfe-page .erp-btn,
+.erp-horizontal-workspace .nfe-page .erp-btn-primary,
+.erp-horizontal-workspace .nfe-page .erp-btn-secondary,
+.erp-horizontal-workspace .nfe-page .ic-btn,
+.erp-horizontal-workspace .pcp-hosted-by-synqra .erp-btn,
+.erp-horizontal-workspace .pcp-hosted-by-synqra .erp-btn-primary,
+.erp-horizontal-workspace .pcp-hosted-by-synqra .erp-btn-secondary,
+.erp-horizontal-workspace .fiscal-workspace .erp-btn,
+.erp-horizontal-workspace .fiscal-workspace .erp-btn-primary,
+.erp-horizontal-workspace .fiscal-workspace .erp-btn-secondary {
+  min-height: 36px;
+  height: 36px;
+}
+.erp-horizontal-workspace .nfe-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace .nfe-page select,
+.erp-horizontal-workspace .pcp-hosted-by-synqra input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace .pcp-hosted-by-synqra select,
+.erp-horizontal-workspace .fiscal-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.erp-horizontal-workspace .fiscal-workspace select {
+  min-height: 36px;
+  height: 36px;
+}
