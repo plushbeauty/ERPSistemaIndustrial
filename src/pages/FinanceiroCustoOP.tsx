@@ -29,7 +29,7 @@ type Indireto = { id: string; tipo: string; valor: number; referencia: string | 
 type Aproveitamento = {
   id: string; tipo_operacao: 'MOAGEM' | 'TERCEIROS'; produto_entrada_id: string; produto_saida_id: string
   quantidade_entrada: number; quantidade_saida: number; valor_credito_real: number; custo_servico_real: number
-  terceiro_nome: string | null; referencia_origem: string; status: string; ocorrido_em: string
+  terceiro_nome: string | null; referencia_origem: string; documento_fiscal_referencia: string | null; status: string; ocorrido_em: string
 }
 
 const brl = (value: number | null | undefined) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0))
@@ -54,6 +54,7 @@ export default function FinanceiroCustoOP() {
   const [terceiroNome, setTerceiroNome] = useState('')
   const [terceiroDocumento, setTerceiroDocumento] = useState('')
   const [referenciaAproveitamento, setReferenciaAproveitamento] = useState('')
+  const [documentoFiscalAproveitamento, setDocumentoFiscalAproveitamento] = useState('')
   const [dataAproveitamento, setDataAproveitamento] = useState(new Date().toISOString().slice(0, 16))
   const [ordemId, setOrdemId] = useState('')
   const [materialId, setMaterialId] = useState('')
@@ -144,7 +145,7 @@ export default function FinanceiroCustoOP() {
           .in('tipo', ['ENERGIA', 'INDIRETO', 'TERCEIRIZACAO', 'EMBALAGEM', 'PERDA'])
           .order('ocorrido_em', { ascending: false }).range(from, to)),
         fetchAllPages<Aproveitamento>((from, to) => supabase.from('erp_producao_aproveitamento')
-          .select('id,tipo_operacao,produto_entrada_id,produto_saida_id,quantidade_entrada,quantidade_saida,valor_credito_real,custo_servico_real,terceiro_nome,referencia_origem,status,ocorrido_em', { count: 'exact' })
+          .select('id,tipo_operacao,produto_entrada_id,produto_saida_id,quantidade_entrada,quantidade_saida,valor_credito_real,custo_servico_real,terceiro_nome,referencia_origem,documento_fiscal_referencia,status,ocorrido_em', { count: 'exact' })
           .eq('empresa_id', empresaId).eq('ordem_producao_id', selectedOrder.id)
           .order('ocorrido_em', { ascending: false }).range(from, to)),
       ])
@@ -229,6 +230,7 @@ export default function FinanceiroCustoOP() {
         terceiro_nome: tipoAproveitamento === 'TERCEIROS' ? terceiroNome.trim() : null,
         terceiro_documento: tipoAproveitamento === 'TERCEIROS' ? terceiroDocumento.replace(/\\D/g, '') : null,
         referencia_origem: referenciaAproveitamento.trim(),
+        documento_fiscal_referencia: documentoFiscalAproveitamento.trim() || null,
         ocorrido_em: new Date(dataAproveitamento).toISOString(),
         status: 'PENDENTE',
       }
@@ -237,7 +239,7 @@ export default function FinanceiroCustoOP() {
       const result = await supabase.from('erp_producao_aproveitamento').insert(payload).select('id').single()
       if (result.error) throw result.error
       setQuantidadeEntrada(''); setQuantidadeSaida(''); setValorCreditoMoagem(''); setCustoServicoTerceiro('')
-      setTerceiroNome(''); setTerceiroDocumento(''); setReferenciaAproveitamento('')
+      setTerceiroNome(''); setTerceiroDocumento(''); setReferenciaAproveitamento(''); setDocumentoFiscalAproveitamento('')
       setNotice('Operação registrada como PENDENTE. O valor só entra na apuração após aprovação.')
       await loadDetail()
     } catch (cause) {
@@ -364,6 +366,7 @@ export default function FinanceiroCustoOP() {
             <label className={label}>CUSTO REAL DO SERVIÇO (R$)<input className={input} type="number" min="0.01" step="0.000001" value={custoServicoTerceiro} onChange={event => setCustoServicoTerceiro(event.target.value)} /></label>
             <label className={label}>TERCEIRO / FORNECEDOR<input className={input} maxLength={180} value={terceiroNome} onChange={event => setTerceiroNome(event.target.value)} /></label>
             <label className={label}>CPF/CNPJ DO TERCEIRO<input className={input} maxLength={18} value={terceiroDocumento} onChange={event => setTerceiroDocumento(event.target.value)} /></label>
+            <label className={label}>NF / DOCUMENTO FISCAL DO TERCEIRO (OPCIONAL)<input className={input} maxLength={80} value={documentoFiscalAproveitamento} onChange={event => setDocumentoFiscalAproveitamento(event.target.value)} /></label>
           </>}
           <label className={label}>REFERÊNCIA RASTREÁVEL (OP/ROMANEIO/NF)<input className={input} maxLength={100} value={referenciaAproveitamento} onChange={event => setReferenciaAproveitamento(event.target.value)} /></label>
         </div>
