@@ -6,8 +6,8 @@
 import { useMemo, useState } from 'react'
 import { Download, RefreshCw } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type Tipo = 'PAGAR' | 'RECEBER'
 type Movimento = { id: string; titulo_id: string; valor: number; ocorrido_em: string; titulo: { tipo: Tipo; categoria: string | null; centro_custo: string | null; descricao: string } }
