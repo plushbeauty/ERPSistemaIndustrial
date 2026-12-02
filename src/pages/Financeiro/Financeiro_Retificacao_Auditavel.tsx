@@ -5,8 +5,8 @@
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { RefreshCw, Save, Search } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type Title = { id: string; tipo: 'PAGAR' | 'RECEBER'; descricao: string; documento: string | null; categoria: string | null; centro_custo: string | null; data_emissao: string; valor_total: number; status: string; origem_tipo: string }
 type Parcela = { titulo_id: string; vencimento: string; saldo: number; status: string }
