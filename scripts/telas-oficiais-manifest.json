@@ -1285,25 +1285,25 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "9237049865832ea2f94c43af844635a31851fd1b",
+      "sha": "da9227d9a6bc4eb84758f2a0a53cbbb23060e9bb",
       "autor": "FernandoSchu",
-      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "revisao": "REV-MOLDES-FERRAMENTARIA-20261202-02 — JSX corrigido, campos alinhados a erp_moldes e controles touch.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
-      "sha": "810a8490996576f0427ea79aec874dc4c9358979",
+      "sha": "679747fa8e7bdb79932490c8f965277aee5905ee",
       "autor": "FernandoSchu",
-      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "revisao": "REV-TERMINAL-MAQUINA-20261202-02 — JSX corrigido e eventos BOAS/REFUGO/PARADA limitados à RPC transacional existente.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/producao/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "db44303aee500558dd17393fb057532f74e39f0d",
+      "sha": "f2acf2af1b316b74fdfa945ea03dd93ca991b76b",
       "autor": "FernandoSchu",
-      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — JSX corrigido, execução SMED, checklist e RPC de liberação preservados.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
