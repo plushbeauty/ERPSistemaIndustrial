@@ -18,6 +18,7 @@ import {
   FileText,
   Factory,
   Gauge,
+  Home,
   Landmark,
   Monitor,
   Percent,
@@ -54,6 +55,7 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
     description: 'Escolha o setor para abrir suas rotinas operacionais.',
     icon: Factory,
     items: [
+      { label: 'Início', description: 'Painel principal do SYSNQRA ERP.', route: '/pageprincipal', icon: Home },
       { label: 'Financeiro', description: 'Contas, caixa, extratos e custos.', route: '/pageprincipal/financeiro', icon: Landmark },
       { label: 'Comissões', description: 'Regras, cálculo e perfil de vendedores.', route: '/pageprincipal/comissoes', icon: Percent },
       { label: 'Controladoria', description: 'Lucratividade, razão e auditorias.', route: '/pageprincipal/controladoria', icon: BookOpen },
