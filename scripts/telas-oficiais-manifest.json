@@ -1837,9 +1837,9 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "38443e243de277b563d282ac2829142cfe5beca0",
+      "sha": "caf8ec904999d1dbf6ef1a9f273b833f5ca24eba",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — entrada do painel financeiro no menu e estado genérico dos painéis por módulo.",
+      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — entrada do painel financeiro no menu e estado genérico dos painéis por módulo.; rotas e painel Financeiro centralizados e validados",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
     },
@@ -1847,7 +1847,7 @@
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
       "sha": "e46694b80d13243528acc026ec4ce52e02d6d9f9",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — renderizador compartilhado para todos os painéis de módulo.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — renderizador compartilhado para todos os painéis de módulo.; rotas e painel Financeiro centralizados e validados",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
@@ -1863,7 +1863,7 @@
       "path": "src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx",
       "sha": "70d5a5b4f722429b916b4b83f48551ff36120fb0",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel PCP centralizado e com alvos touch >=40px.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel PCP centralizado e com alvos touch >=40px.; rotas e painel Financeiro centralizados e validados",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
@@ -1879,7 +1879,7 @@
       "path": "src/components/TabletModulos/index.ts",
       "sha": "b370f21a901364cfddb390e869efc7664bb70470",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — exports públicos dos catálogos por módulo.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — exports públicos dos catálogos por módulo.; rotas e painel Financeiro centralizados e validados",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
     },
