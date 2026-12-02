@@ -73,22 +73,28 @@ export default function PainelLucratividade() {
       const ids = orderRows.map(order => order.id)
       const clientIds = [...new Set(orderRows.map(order => order.cliente_id).filter((id): id is string => Boolean(id)))]
 
-      const itemGroups = await Promise.all(chunks(ids, CHUNK_SIZE).map(orderIds => fetchAllPages<Item>((from, to) => supabase
-        .from('erp_pedidos_venda_itens')
-        .select('id,pedido_id,descricao,quantidade,valor_unitario,total,preco_custo_industrial', { count: 'exact' })
-        .eq('empresa_id', tenant)
-        .in('pedido_id', orderIds)
-        .order('pedido_id', { ascending: true })
-        .range(from, to))))
-      const itemRows = itemGroups.flat()
+      const itemRows: Item[] = []
+      for (const orderIds of chunks(ids, CHUNK_SIZE)) {
+        const pageRows = await fetchAllPages<Item>((from, to) => supabase
+          .from('erp_pedidos_venda_itens')
+          .select('id,pedido_id,descricao,quantidade,valor_unitario,total,preco_custo_industrial', { count: 'exact' })
+          .eq('empresa_id', tenant)
+          .in('pedido_id', orderIds)
+          .order('pedido_id', { ascending: true })
+          .range(from, to))
+        itemRows.push(...pageRows)
+      }
 
-      const clientGroups = await Promise.all(chunks(clientIds, CHUNK_SIZE).map(clientChunk => fetchAllPages<Client>((from, to) => supabase
-        .from('erp_clientes')
-        .select('id,nome', { count: 'exact' })
-        .eq('empresa_id', tenant)
-        .in('id', clientChunk)
-        .range(from, to))))
-      const clientRows = clientGroups.flat()
+      const clientRows: Client[] = []
+      for (const clientChunk of chunks(clientIds, CHUNK_SIZE)) {
+        const pageRows = await fetchAllPages<Client>((from, to) => supabase
+          .from('erp_clientes')
+          .select('id,nome', { count: 'exact' })
+          .eq('empresa_id', tenant)
+          .in('id', clientChunk)
+          .range(from, to))
+        clientRows.push(...pageRows)
+      }
 
       const clientMap = new Map(clientRows.map(client => [client.id, client.nome]))
       const orderMap = new Map(orderRows.map(order => [order.id, order]))
