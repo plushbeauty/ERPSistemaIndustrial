@@ -94,11 +94,11 @@ export default function TrocaMoldeSetup() {
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
         const [{ data: permView }, { data: permEdit }] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'read' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
         ])
 
-        if (permView !== true) throw new Error('Perfil sem permissão para visualizar Troca de Molde / Setup.')
+        if (permView !== true) throw new Error('Perfil sem permissão production.read para visualizar Troca de Molde / Setup.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
