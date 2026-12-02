@@ -140,3 +140,15 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - O banco confirmou uma conta Master ativa com perfil MASTER; o helper SQL erp_is_master() já aceita MASTER e SUPER_ADMIN, com is_master=true, nivel_admin>=100 e empresa_id IS NULL.
 - K200 e crédito de moagem/terceiros permanecem pendentes: as três tabelas de movimentação consultadas estão vazias e não foram encontradas tabelas de origem para moagem/terceiros. Nenhum saldo ou crédito foi inventado.
 - Não foram executados typecheck, lint, build, E2E ou deploy nesta atualização.
+
+
+## Implementação complementar — K200, moagem, terceiros e expedição (2026-12-01)
+
+- Aplicadas ao Supabase as migrations: `erp_expedicao_romaneio_fila_nfe_autorizada_20261201`, `erp_k200_moagem_terceiros_op_20261201`, `erp_expedicao_romaneio_validacao_nfe_20261201`, `erp_k200_indicador_propriedade_20261201`, `erp_custo_op_status_concluido_20261201` e `erp_aproveitamento_documento_terceiro_check_20261201`.
+- NF-e: trigger AFTER UPDATE em `erp_documentos_fiscais` alimenta `erp_expedicao_romaneio_fila` apenas na transição para autorizada/autorizado/authorized, tipo NFe, modelo 55, CFOP de saída 5/6/7, chave de 44 dígitos, destinatário e logística preenchidos. Fila idempotente e RLS tenant/Master. O RPC existente de romaneio e a policy de vínculo fiscal agora validam o mesmo contrato. As telas `RomaneioCarga.tsx` e `ExpedicaoRoteirizacao.tsx` filtram apenas NF-e de saída completa e autorizada.
+- K200: criadas tabelas de fechamento/itens, RPC de snapshot e classificação IND_EST/COD_PART. Fechamento só ocorre no último dia da competência, com itens fiscais reais e propriedade/participante classificados. Banco consultado está sem linhas em `erp_bloco_k_estoque` e nos livros de estoque; nenhum K200 foi fechado e nenhum saldo histórico foi inventado.
+- Moagem/terceiros: criada `erp_producao_aproveitamento`, ligada a `erp_ordens_producao`, produtos e lotes, com idempotência, validação tenant, CPF/CNPJ do terceiro, aprovação por `production.update` e trilha de auditoria. A RPC de custo real agora soma custo de serviço de terceiros e deduz crédito real de moagem confirmado, bloqueando custo negativo. Reconhecimento do status real `CONCLUIDO` corrigido.
+- UI: `FinanceiroCustoOP.tsx` recebeu formulário de moagem/terceiros e aprovação por OP; `BlocoKCustoRealScreen.tsx` recebeu fechamento K200 e leitura de snapshot/terceiros. Exportação continua prévia técnica, não homologada como SPED/PVA.
+- Scanner mobile: câmera traseira preferencial via `facingMode: environment`, fallback por lista de dispositivos; o elemento já utiliza `autoPlay`, `muted` e `playsInline`.
+- AccessGate: aceita `MASTER` e `SUPER_ADMIN`, mantendo os demais critérios de segurança. Conta Master atual conferida no banco.
+- Homologação pendente: typecheck, lint, build, testes E2E, câmera em aparelhos reais, teste com NF-e autorizada e operações reais de moagem/terceiros. Não houve deploy de produção.
