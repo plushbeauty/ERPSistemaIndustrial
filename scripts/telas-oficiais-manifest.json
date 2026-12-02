@@ -5,11 +5,11 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "dc3cbef9e4ad4586e415ff203a6d0e867d59e359",
+      "sha": "27abb74051f84337964e45265284ae6e5a337f15",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-02 — acesso único ao roteiro no painel Engenharia; alias PCP redireciona",
+      "revisao": "REV-TABLET-MODULOS-GERAIS-20261202-03 — acesso único ao roteiro no painel Engenharia e atalho Início no painel Principal; rotas conferidas por verify-routes",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; rotas conferidas contra AppEntryV2"
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; sem duplicação de rotas ou itens"
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
