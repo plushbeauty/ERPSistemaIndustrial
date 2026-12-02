@@ -7,7 +7,7 @@
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
       "sha": "93714404af904cad5edd2b3f0927aeede6fd048d",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada; inclusão autorizada de Ordens de Produção (OP) no menu PCP; inclusão autorizada de Ordens de Produção (OP) no menu PCP",
+      "revisao": "REV-TABLET-PCP-OP-20261202-01 — item Ordens de Produção (OP) adicionado ao painel flutuante PCP",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
     },
@@ -1205,9 +1205,9 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "9f98fe2f83c55ff7ac4c941ce3d3b212cbc9766f",
+      "sha": "eca5f967c23e82a6e6c9a0d35e51abd9b6561293",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "PCP-GANTT-CONTRATO-AGENDA-REAL-001 — rota homologada preservada; implementação migrada para Gantt React com contrato pcp_agenda_maquinas",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1791,7 +1791,7 @@
       "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
       "sha": "5f58703f3bd0c9a3085331c95eeb7eee4611aa01",
       "autor": "FernandoSchu",
-      "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt baseado em pcp_agenda_maquinas e RPC transacional existente",
+      "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt com pcp_agenda_maquinas, calendário, capacidade por máquina e RPC de reordenação",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação visual pendente."
     },
@@ -1799,7 +1799,7 @@
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
       "sha": "a25532da91e8bb37939558fee9141925fdbe025e",
       "autor": "FernandoSchu",
-      "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React reutilizando fluxo PCP/MRP real com RBAC",
+      "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React com RBAC, empresa ativa e fluxo PCP/MRP existente",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação funcional pendente."
     }

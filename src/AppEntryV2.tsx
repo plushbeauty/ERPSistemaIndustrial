@@ -182,7 +182,7 @@ const PCPValidaFluxo = lazyPage(() => import('./pages/PCPValidaFluxo'), 'PCPVali
 const PCPParadas = lazyPage(() => import('./pages/PCPParadasMaquina'), 'PCPParadas')
 const PCPSequenciamento = lazyPage(() => import('./pages/PCPSequenciamento'), 'PCPSequenciamento')
 const PCPPlanejamentoIndustrial = lazyPage(() => import('./pages/PCPPlanejamentoIndustrial'), 'PCPPlanejamentoIndustrial')
-const PCPProgramacaoGantt = lazyPage(() => import('./pages/pcp/PCPProgramacaoGanttReal'), 'PCPProgramacaoGanttReal')
+const PCPProgramacaoGantt = lazyPage(() => import('./pages/PCPProgramacaoGantt'), 'PCPProgramacaoGantt')
 const PCPOrdensProducao = lazyPage(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'), 'PCPOrdensProducao')
 const PCPAgendaMaquinas = lazyPage(() => import('./pages/PCPAgendaMaquinas'), 'PCPAgendaMaquinas')
 const HelpPCPFichas = lazyPage(() => import('./pages/HelpPCPFichas'), 'HelpPCPFichas')
