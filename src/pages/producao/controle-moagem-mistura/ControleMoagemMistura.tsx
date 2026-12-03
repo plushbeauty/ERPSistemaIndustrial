@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-03
+ * @REVISAO: REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.
+ * @STATUS_APROVACAO: NOVA TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; integrada à rota, menu e painel Tablet de Produção.
+ */
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
