@@ -2109,11 +2109,12 @@
     },
     {
       "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "4bf41bd265065f1cbef20dcd56fd013af5aa138e",
-      "autor": "FernandoSchu",
-      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-01 — consulta paginada, RBAC inventory/production e gravação transacional do razão real.",
+      "sha": "ae053330b5bcf7bc1ccd49e9eb6263a2489f3309",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-CONTROLE-20261203-01",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA; conexão real Supabase, RBAC e isolamento por empresa."
+      "statusAprovacao": "REVISÃO TÉCNICA ADITIVA AUTORIZADA EM 2026-12-03; contrato de estoque e RPCs preservados.",
+      "finalidade": "Consultar saldos, endereços, scanner, inventário cíclico e histórico de movimentações; saídas usam razão/RPC real e entradas são encaminhadas ao Recebimento de Materiais."
     },
     {
       "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",

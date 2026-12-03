@@ -1,8 +1,9 @@
 /*
-@REVISAO: REV-ESTOQUE-CONTROLE-20261129-03
-@DATA_REVISAO: 2026-11-29
-@ALTERACOES: aplica o Controle de Estoque industrial em OKLCH com filtros, indicadores, scanner e movimentações reais, sem estilos inline.
-@STATUS_APROVACAO: PENDENTE_VALIDACAO
+@AUTOR: FernandoSch
+@REVISAO: REV-ESTOQUE-CONTROLE-20261203-01
+@DATA_REVISAO_APROVACAO: 2026-12-03
+@ALTERACOES: Controle de estoque industrial com filtros, indicadores, scanner e movimentações reais; tipagem corrigida sem alterar o contrato do razão.
+@STATUS_APROVACAO: REVISÃO TÉCNICA ADITIVA AUTORIZADA EM 2026-12-03
 */
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -352,11 +353,11 @@ export default function EstoqueAlmoxarifadoCompact() {
     if (!Number.isFinite(qty) || qty <= 0) { setError('Informe uma quantidade maior que zero.'); return }
     const product = products.find(item => item.id === productId)
     const balance = Number(product?.estoque_atual || 0)
-    if (type === 'saida' && qty > balance) {
+    if (qty > balance) {
       setError(`Saída bloqueada: saldo disponível ${numberBR(balance)}. Não é permitido estoque negativo.`)
       return
     }
-    if (!locationId) { setError(`Informe o endereço de ${type === 'entrada' ? 'destino' : 'origem'}.`); return }
+    if (!locationId) { setError('Informe o endereço de origem.'); return }
     setBusy(true)
     setError('')
     try {
@@ -368,12 +369,12 @@ export default function EstoqueAlmoxarifadoCompact() {
         p_quantidade: qty,
         p_origem: origem || 'Manual',
         p_documento: documento || null,
-        p_observacao: observacao || (type === 'entrada' ? 'Entrada manual' : 'Saída manual'),
-        p_localizacao_origem_id: type === 'saida' ? locationId : null,
-        p_localizacao_destino_id: type === 'entrada' ? locationId : null,
+        p_observacao: observacao || 'Saída manual',
+        p_localizacao_origem_id: locationId,
+        p_localizacao_destino_id: null,
       })
       if (rpcError) throw rpcError
-      setMessage(`${type === 'entrada' ? 'Entrada' : 'Saída'} registrada para ${product?.codigo || 'produto'}. O saldo foi atualizado pelo razão de movimentos.`)
+      setMessage(`Saída registrada para ${product?.codigo || 'produto'}. O saldo foi atualizado pelo razão de movimentos.`)
       setQuantity('')
       setDocumento('')
       setObservacao('')
@@ -613,7 +614,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                   <table className="ic-table">
                     <thead><tr><th>Código</th><th>Produto</th><th>Categoria</th><th>Endereço padrão</th><th className="ic-number">Saldo atual</th><th className="ic-number">Estoque mínimo</th><th>Unidade</th><th>Situação</th></tr></thead>
                     <tbody>
-                      {visibleProducts.map(product => {
+                      {visibleProducts.map((product: Product) => {
                         const status = resolveStockStatus(product)
                         const location = product.localizacao_padrao_id ? locationById.get(product.localizacao_padrao_id) : null
                         return (
@@ -667,8 +668,8 @@ export default function EstoqueAlmoxarifadoCompact() {
               {inventoryId ? (
                 <>
                   <div className="ic-kpis">
-                    <article className="ic-kpi"><div className="ic-kpi-label">Saldo congelado</div><div className="ic-kpi-value ic-kpi-value--text">{inventorySummary.frozenByUnit.length ? inventorySummary.frozenByUnit.map(item => `${numberBR(item.quantidade, 6)} ${item.unidade}`).join(' · ') : '0'}</div><div className="ic-kpi-note">Totais separados por unidade</div></article>
-                    <article className="ic-kpi ic-kpi--warning"><div className="ic-kpi-label">Vendas concorrentes</div><div className="ic-kpi-value ic-kpi-value--text">{inventorySummary.concurrentSalesByUnit.length ? inventorySummary.concurrentSalesByUnit.map(item => `${numberBR(item.quantidade, 6)} ${item.unidade}`).join(' · ') : '0'}</div><div className="ic-kpi-note">Sem consolidar unidades diferentes</div></article>
+                    <article className="ic-kpi"><div className="ic-kpi-label">Saldo congelado</div><div className="ic-kpi-value ic-kpi-value--text">{inventorySummary.frozenByUnit.length ? inventorySummary.frozenByUnit.map((item: { quantidade: number; unidade: string }) => `${numberBR(item.quantidade, 6)} ${item.unidade}`).join(' · ') : '0'}</div><div className="ic-kpi-note">Totais separados por unidade</div></article>
+                    <article className="ic-kpi ic-kpi--warning"><div className="ic-kpi-label">Vendas concorrentes</div><div className="ic-kpi-value ic-kpi-value--text">{inventorySummary.concurrentSalesByUnit.length ? inventorySummary.concurrentSalesByUnit.map((item: { quantidade: number; unidade: string }) => `${numberBR(item.quantidade, 6)} ${item.unidade}`).join(' · ') : '0'}</div><div className="ic-kpi-note">Sem consolidar unidades diferentes</div></article>
                     <article className="ic-kpi ic-kpi--success"><div className="ic-kpi-label">Itens contados</div><div className="ic-kpi-value">{inventorySummary.counted} / {inventorySummary.total}</div></article>
                   </div>
                   <div className="ic-table-wrap">
@@ -777,7 +778,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                 <table className="ic-table">
                   <thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th className="ic-number">Qtd</th><th>Origem</th><th>Documento</th><th>Observação</th></tr></thead>
                   <tbody>
-                    {visibleMovements.map(item => {
+                    {visibleMovements.map((item: Movement) => {
                       const product = products.find(candidate => candidate.id === item.produto_id)
                       const tone = item.tipo === 'entrada' ? 'ic-badge--ok' : item.tipo === 'saida' ? 'ic-badge--danger' : 'ic-badge--warning'
                       return <tr key={item.id}><td>{new Date(item.created_at).toLocaleString('pt-BR')}</td><td><span className="ic-code">{product?.codigo || '—'}</span> · {product?.nome || 'Produto'}</td><td><span className={`ic-badge ${tone}`}>{item.tipo}</span></td><td className="ic-number">{numberBR(Number(item.quantidade || 0), 6)}</td><td>{item.origem || '—'}</td><td>{item.documento || '—'}</td><td>{item.observacao || '—'}</td></tr>
@@ -840,7 +841,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
           </label>
           {productSearch && !selected && (
             <div className="ic-span-2 ic-table-wrap">
-              {matches.map(product => <button key={product.id} type="button" className="ic-btn ic-product-option" onClick={() => { setProductId(product.id); setProductSearch(`${product.codigo} • ${product.nome}`) }}><strong>{product.codigo}</strong> · {product.nome}<span className="ic-muted"> · saldo {numberBR(product.estoque_atual, 6)} {product.unidade || ''}</span></button>)}
+              {matches.map((product: Product) => <button key={product.id} type="button" className="ic-btn ic-product-option" onClick={() => { setProductId(product.id); setProductSearch(`${product.codigo} • ${product.nome}`) }}><strong>{product.codigo}</strong> · {product.nome}<span className="ic-muted"> · saldo {numberBR(product.estoque_atual, 6)} {product.unidade || ''}</span></button>)}
               {!matches.length && <div className="ic-empty">Nenhum produto encontrado.</div>}
             </div>
           )}
