@@ -237,6 +237,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function startInventory() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para iniciar inventário.'); return }
     setBusy(true)
     setError('')
     try {
@@ -255,6 +256,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function countInventory(item: InventoryItem) {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para registrar contagens.'); return }
     if (!inventoryId) return
     const counted = Number(countDraft[item.id])
     if (!Number.isFinite(counted) || counted < 0) {
@@ -280,6 +282,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function adjustInventory(item: InventoryItem) {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para ajustar saldos.'); return }
     if (!inventoryId) return
     setBusy(true)
     try {
@@ -299,6 +302,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function closeInventory() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para encerrar inventário.'); return }
     if (!inventoryId) return
     setBusy(true)
     try {
