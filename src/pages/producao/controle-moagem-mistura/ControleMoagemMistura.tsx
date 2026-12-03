@@ -340,7 +340,7 @@ export default function ControleMoagemMistura() {
             <select className="erp-input min-h-10" value={tipoOrigem} onChange={(event) => setTipoOrigem(event.target.value as LoteMoidoRow['tipo_origem'])}>
               <option value="GALHO_INJECAO">Galho de injeção</option>
               <option value="APARA">Apara / rebarba</option>
-              <option value="PECA_REFUGO">Peça refug ada</option>
+              <option value="PECA_REFUGO">Peça refugada</option>
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">Peso gerado (kg) *
