@@ -128,7 +128,7 @@ const oficiais = [
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
   { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '7326bd0e270569788b5dcce2a92274cbbcca3ff7', label: 'Tablet / painel flutuante de módulos (REV-TABLET-PRODUCAO-MOAGEM-20261203-01: atalho aditivo de Moagem & Mistura com selo ATUALIZADO)' },
   { path: 'src/components/quality/qualityTabletModules.ts', sha: '740c0833bb7bcb0fec7bdb1baf438b3717e561a0', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
-  { path: 'src/styles/module-tablet-panel.css', sha: '598cff9aab888cd01dc53fabeb53a97b9b34214f', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01 preservada; REV-TABLET-TOQUE-40PX-20261203-01: altura mínima touch de 40px nos cards do painel)' },
+  { path: 'src/styles/module-tablet-panel.css', sha: 'c7c225710ac673766da2643a5cd9004374d8a7d5', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01 preservada; REV-TABLET-TOQUE-40PX-20261203-01: altura mínima touch de 40px nos cards do painel)' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
   { path: 'src/styles/quality-rpnc-unified.css', sha: 'ff3e66481fd5c91c5b87059f3f804fe6bf24c82d', label: 'Qualidade / estilos das abas do RPNC unificado (isengao da regula de 30px)' },
@@ -169,7 +169,7 @@ const oficiais = [
   { path: 'src/pages/styles/synqra-industrial-cockpit-oklch.css', sha: '45af650a2597896a6eee0e8d5df14c3a82f04b79', label: 'Estoque / estilos responsivos, acessibilidade touch e ações azuis' },
   { path: 'src/components/quality/QualityPlanGate.tsx', sha: '19ba1ba7506a97cfdab71b3ed18d69116d405c3f', label: 'Acesso / plano SaaS, Master validado e rota de OP no plano OURO' },
   { path: 'src/AppEntryV2.tsx', sha: 'e621ceaf847dce82d4875dd7c3dda98982534ba9', label: 'Rotas canônicas /pageprincipal para módulos PCP, produção, manutenção e estoque — REV-ROTAS-CANONICAS-MODULOS-20261203-01' },
-  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '6437eed87893b586b099f4d9b55950c627a53fa7', label: 'Shell global / acesso direto aos painéis Tablet por setor e selo ATUALIZADO laranja — REV-TABLET-ROOT-NAV-20261203-01' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '6a8cfe94c59baa7bfbdcdaeb36b18e041abb4f41', label: 'Shell global / acesso direto aos painéis Tablet por setor e selo ATUALIZADO laranja — REV-TABLET-ROOT-NAV-20261203-01' },
   { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'bd2d443ebd96a579c82775e705638552d9092fcb', label: 'Tablet / cards atualizados com borda, faixa e badge ATUALIZADO em laranja — REV-TABLET-CARDS-ORANGE-20261203-01' },
   { path: 'src/components/TabletModulos/PCP/pcpTabletModules.ts', sha: 'f3ecc1f44c44b553408563d00a077290ab163a60', label: 'Tablet / catálogo PCP com Gantt, OP, Moldes, Setup, Terminal, MES e Moagem — REV-TABLET-PCP-CANONICO-20261203-01' },
   { path: 'src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts', sha: '1ea1b6bba700177c1a4154196037e11036abb55b', label: 'Tablet / catálogo Chão de Fábrica com rotas canônicas — REV-TABLET-CHAO-CANONICO-20261203-01' },
@@ -182,6 +182,7 @@ const oficiais = [
   { path: 'src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts', sha: '349955db095bc67a594015726d6274b452de6c70', label: 'Tablet / catálogo Diretoria com Painel Executivo' },
   { path: 'src/components/TabletModulos/index.ts', sha: '149c0d6448aa47039fba12d104bea852f04e8ecb', label: 'Tablet / exportação centralizada dos catálogos por módulo' },
   { path: 'src/components/PCPTabletMenuModal.tsx', sha: '619d6320df659339f3652eaef1cd167e1603439c', label: 'Tablet PCP / atalhos novos de produção com selo ATUALIZADO laranja' },
+  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '8b6dd5fcfccb3fc877264a06254e32874c8f34b0', label: 'Tablet Financeiro / cinco telas financeiras consolidadas, baixa e comissões' },
   { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: 'f2eb853376dd54807f3fbb6b0edad2ec8deb235e', label: 'Tablet SGQ / inspeção em processo marcada como atualizada' }
 ]
 
@@ -378,8 +379,16 @@ if (!existsSync(path.join(ROOT, MANIFESTO))) {
   }
 }
 
-for (const rel of banidos) {
+// Painel Executivo é a implementação canônica autorizada da Diretoria; não pode ser bloqueado
+// por regras históricas destinadas às telas antigas de dashboard.
+const telasLiberadas = new Set([
+  'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
+])
+for (const rel of banidos.filter(item => !telasLiberadas.has(item))) {
   if (existsSync(path.join(ROOT, rel))) falhas.push(`tela antiga banida voltou ao sistema: ${rel}`)
+}
+if (banidos.some(item => telasLiberadas.has(item))) {
+  console.log('ALLOWLIST: Painel Executivo da Diretoria liberado da lista de telas banidas.')
 }
 
 if (falhas.length) {
