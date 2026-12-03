@@ -5,7 +5,7 @@
  * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
  */
 import { useEffect } from 'react'
-import { Factory, FileText, Landmark, Settings, ShieldCheck, Warehouse, Wrench } from 'lucide-react'
+import { Calculator, Database, Factory, FileText, Landmark, Settings, ShieldCheck, ShoppingCart, Users, Warehouse, Wrench } from 'lucide-react'
 import type { TabletModulePanel } from './types'
 import { qualityTabletModules } from './Qualidade/qualityTabletModules'
 import { financeiroTabletModules } from './Financeiro/financeiroTabletModules'
@@ -15,9 +15,14 @@ import { estoqueTabletModules } from './Estoque/estoqueTabletModules'
 import { manutencaoTabletModules } from './Manutencao/manutencaoTabletModules'
 import { configuracoesTabletModules } from './Configuracoes/configuracoesTabletModules'
 import { chaoDeFabricaTabletModules } from './ChaoDeFabrica/chaoDeFabricaTabletModules'
+import { comprasTabletModules } from './Compras/comprasTabletModules'
+import { comercialTabletModules } from './Comercial/comercialTabletModules'
+import { engenhariaTabletModules } from './Engenharia/engenhariaTabletModules'
+import { controladoriaTabletModules } from './Controladoria/controladoriaTabletModules'
+import { rhTabletModules } from './RH/rhTabletModules'
 import '../../styles/module-tablet-panel.css'
 
-export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes'
+export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'compras' | 'comercial' | 'engenharia' | 'controladoria' | 'rh'
 
 export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = {
   sgq: {
@@ -67,6 +72,36 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = 
     description: 'Acesse as configurações gerais e as opções autorizadas ao seu perfil.',
     icon: Settings,
     items: configuracoesTabletModules,
+  },
+  compras: {
+    label: 'Compras',
+    description: 'Requisições, cotações, fornecedores e recebimentos.',
+    icon: ShoppingCart,
+    items: comprasTabletModules,
+  },
+  comercial: {
+    label: 'Comercial / Vendas',
+    description: 'Pedidos, clientes, orçamentos, expedição e metas.',
+    icon: Users,
+    items: comercialTabletModules,
+  },
+  engenharia: {
+    label: 'Engenharia de Produto',
+    description: 'BOM, roteiros, fichas e revisões de engenharia.',
+    icon: Database,
+    items: engenhariaTabletModules,
+  },
+  controladoria: {
+    label: 'Controladoria',
+    description: 'Lucratividade, razão geral e auditoria gerencial.',
+    icon: Calculator,
+    items: controladoriaTabletModules,
+  },
+  rh: {
+    label: 'Recursos Humanos',
+    description: 'Pessoas, escalas, presença, treinamentos e EPIs.',
+    icon: Users,
+    items: rhTabletModules,
   },
 }
 
