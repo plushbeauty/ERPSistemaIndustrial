@@ -1980,9 +1980,9 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "bd622430f5a368916ff10492317a11a652e73c5f",
+      "sha": "6437eed87893b586b099f4d9b55950c627a53fa7",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-ROOT-NAV-20261203-02 — navegação direta para painéis Tablet; atalhos de estoque e manutenção em rotas canônicas.",
+      "revisao": "REV-TABLET-ROOT-NAV-20261203-03 — painéis Tablet por setor, atalhos canônicos e sino de Engenharia/Qualidade/Estoque em violeta.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; shell global e cabeçalho preservados."
     },
