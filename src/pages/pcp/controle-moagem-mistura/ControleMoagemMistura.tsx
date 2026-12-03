@@ -1,521 +1,397 @@
-import { useEffect, useState } from 'react'
+/**
+ * @AUTOR: FernandoSchu
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-PCP-MOAGEM-MISTURA-REAL-20261202-02 — CRUD via RPCs reais, RLS por empresa, paginação completa e touch tablet.
+ * @STATUS_APROVACAO: Tela consolidada no módulo PCP; sem mocks ou tabelas paralelas.
+ */
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { AlertTriangle, CheckCircle2, Factory, Plus, RefreshCw, Recycle, Search, Trash2 } from 'lucide-react'
 import { supabase } from '../../../lib/supabaseClient'
 import { fetchAllPages } from '../../../lib/supabasePagination'
 
-type LoteMoidoRow = {
+type LoteMoido = {
   id: string
+  empresa_id: string
   codigo_lote_moido: string
   polimero_codigo: string
-  polimero_descricao: string
-  tipo_origem: 'GALHO_INJECAO' | 'APARA' | 'PECA_REFUGO'
+  polimero_descricao: string | null
+  tipo_origem: string
   lote_virgem_origem: string | null
   ordem_producao_origem: string | null
   maquina_origem: string | null
   peso_gerado_kg: number
   saldo_disponivel_kg: number
-  status: 'DISPONIVEL' | 'CONSUMIDO' | 'BLOQUEADO'
-  data_moagem: string
+  status: string
+  created_at: string
 }
 
-type ComponenteMisturaItem = {
-  tempId: string
-  tipo_material: 'VIRGEM' | 'RECICLADO'
-  lote_moido_id: string | null
-  codigo_lote: string
-  percentual: number
-  peso_kg: number
-  origem_rastreabilidade: string
-}
-
-type RastreabilidadeConsultaRow = {
+type RastreabilidadeMistura = {
+  empresa_id: string
   mistura_id: string
   codigo_lote_mistura: string
   lote_principal_virgem: string
   produto_destino_codigo: string | null
   peso_total_mistura_kg: number
   data_mistura: string
-  tipo_material: 'VIRGEM' | 'RECICLADO'
+  tipo_material: string
   codigo_lote_componente: string
   percentual: number
   peso_componente_kg: number
-  lote_virgem_origem: string | null
-  ordem_producao_origem: string | null
-  maquina_origem: string | null
 }
+
+type ComponenteReciclado = {
+  lote_moido_id: string
+  codigo_lote: string
+  percentual: number
+}
+
+const inputClass = 'erp-input w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900'
+const buttonClass = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50'
+const numberPt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })
+const datePt = (value?: string | null) => value ? new Date(value).toLocaleDateString('pt-BR') : '—'
 
 export default function ControleMoagemMistura() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
-  const [canEdit, setCanEdit] = useState<boolean>(false)
-  const [loading, setLoading] = useState<boolean>(true)
-  const [saving, setSaving] = useState<boolean>(false)
-  const [error, setError] = useState<string>('')
+  const [canEdit, setCanEdit] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [savingLote, setSavingLote] = useState(false)
+  const [savingMistura, setSavingMistura] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [lotesMoidos, setLotesMoidos] = useState<LoteMoido[]>([])
+  const [misturas, setMisturas] = useState<RastreabilidadeMistura[]>([])
+  const [busca, setBusca] = useState('')
+  const [filtroStatus, setFiltroStatus] = useState('TODOS')
 
-  // Filtros superiores
-  const [filtroBuscaLote, setFiltroBuscaLote] = useState<string>('')
-  const [filtroPolimero, setFiltroPolimero] = useState<string>('')
-  const [filtroStatus, setFiltroStatus] = useState<string>('TODOS')
+  const [codigoLoteMoido, setCodigoLoteMoido] = useState('')
+  const [polimeroCodigo, setPolimeroCodigo] = useState('')
+  const [tipoOrigem, setTipoOrigem] = useState('GALHO_INJECAO')
+  const [loteVirgemOrigem, setLoteVirgemOrigem] = useState('')
+  const [ordemProducaoOrigem, setOrdemProducaoOrigem] = useState('')
+  const [maquinaOrigem, setMaquinaOrigem] = useState('')
+  const [pesoGeradoKg, setPesoGeradoKg] = useState('')
 
-  // Dados reais
-  const [lotesMoidos, setLotesMoidos] = useState<LoteMoidoRow[]>([])
-  const [rastreabilidadeList, setRastreabilidadeList] = useState<RastreabilidadeConsultaRow[]>([])
+  const [codigoLoteMistura, setCodigoLoteMistura] = useState('')
+  const [lotePrincipalVirgem, setLotePrincipalVirgem] = useState('')
+  const [produtoDestinoCodigo, setProdutoDestinoCodigo] = useState('')
+  const [pesoTotalKg, setPesoTotalKg] = useState('')
+  const [loteRecicladoSelecionadoId, setLoteRecicladoSelecionadoId] = useState('')
+  const [percentualRecicladoAdd, setPercentualRecicladoAdd] = useState('')
+  const [recicladosAdicionados, setRecicladosAdicionados] = useState<ComponenteReciclado[]>([])
 
-  // Modal / Painel inline: Registrar Lote de Moagem (Galhos)
-  const [painelNovoMoidoAberto, setPainelNovoMoidoAberto] = useState<boolean>(false)
-  const [novoMoidoCodigo, setNovoMoidoCodigo] = useState<string>('')
-  const [novoMoidoPolimero, setNovoMoidoPolimero] = useState<string>('')
-  const [novoMoidoTipo, setNovoMoidoTipo] = useState<'GALHO_INJECAO' | 'APARA' | 'PECA_REFUGO'>('GALHO_INJECAO')
-  const [novoMoidoLoteVirgemOrigem, setNovoMoidoLoteVirgemOrigem] = useState<string>('')
-  const [novoMoidoOpOrigem, setNovoMoidoOpOrigem] = useState<string>('')
-  const [novoMoidoMaquinaOrigem, setNovoMoidoMaquinaOrigem] = useState<string>('')
-  const [novoMoidoPesoKg, setNovoMoidoPesoKg] = useState<string>('')
-
-  // Formulário Direita: Composição de Mistura (Lote Principal Virgem + % Lote Reciclado)
-  const [codigoLoteMistura, setCodigoLoteMistura] = useState<string>('')
-  const [lotePrincipalVirgem, setLotePrincipalVirgem] = useState<string>('')
-  const [percentualVirgem, setPercentualVirgem] = useState<string>('70')
-  const [pesoTotalMisturaKg, setPesoTotalMisturaKg] = useState<string>('100')
-  const [produtoDestinoCodigo, setProdutoDestinoCodigo] = useState<string>('')
-  const [loteRecicladoSelecionadoId, setLoteRecicladoSelecionadoId] = useState<string>('')
-  const [percentualRecicladoAdd, setPercentualRecicladoAdd] = useState<string>('30')
-  const [recicladosAdicionados, setRecicladosAdicionados] = useState<ComponenteMisturaItem[]>([])
-
-  useEffect(() => {
-    let alive = true
-    const init = async () => {
-      try {
-        const { data: authData, error: authErr } = await supabase.auth.getUser()
-        if (authErr) throw authErr
-        if (!authData.user) throw new Error('Sessão não autenticada.')
-
-        const { data: userRow, error: userErr } = await supabase
-          .from('erp_usuarios')
-          .select('empresa_id')
-          .eq('auth_user_id', authData.user.id)
-          .eq('ativo', true)
-          .is('deleted_at', null)
-          .maybeSingle()
-
-        if (userErr) throw userErr
-        if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
-
-        const [permView, permEdit] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
-        ])
-        for (const result of [permView, permEdit]) if (result.error) throw result.error
-        if (permView.data !== true) throw new Error('Perfil sem permissão para acessar Controle de Lotes de Moagem.')
-
-        if (alive) {
-          setEmpresaId(userRow.empresa_id)
-          setCanEdit(permEdit === true)
-        }
-      } catch (err) {
-        if (alive) setError(err instanceof Error ? err.message : 'Erro ao validar permissões.')
-      } finally {
-        if (alive) setLoading(false)
-      }
-    }
-    void init()
-    return () => { alive = false }
-  }, [])
-
-  const carregarDados = async () => {
-    if (!empresaId) return
+  const load = useCallback(async () => {
     setLoading(true)
     setError('')
     try {
-      const moidosData = await fetchAllPages<LoteMoidoRow>((from, to) => {
-        let query = supabase.from('erp_moagem_lotes').select('*', { count: 'exact' }).eq('empresa_id', empresaId).order('created_at', { ascending: false }).range(from, to)
-        if (filtroStatus !== 'TODOS') query = query.eq('status', filtroStatus)
-        if (filtroPolimero.trim()) query = query.ilike('polimero_codigo', '%' + filtroPolimero.trim() + '%')
-        if (filtroBuscaLote.trim()) {
-          const termo = filtroBuscaLote.trim()
-          query = query.or('codigo_lote_moido.ilike.%' + termo + '%,lote_virgem_origem.ilike.%' + termo + '%,ordem_producao_origem.ilike.%' + termo + '%')
-        }
-        return query
-      })
+      const [tenant, viewPermission, editPermission] = await Promise.all([
+        supabase.rpc('erp_current_empresa_id'),
+        supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+      ])
+      for (const result of [tenant, viewPermission, editPermission]) if (result.error) throw result.error
+      if (typeof tenant.data !== 'string' || !tenant.data) throw new Error('Empresa ativa não identificada na sessão.')
+      if (viewPermission.data !== true) throw new Error('Perfil sem permissão pcp.visualizar para acessar Moagem & Mistura.')
+      const id = tenant.data
+      setEmpresaId(id)
+      setCanEdit(editPermission.data === true)
 
-      const rastrData = await fetchAllPages<RastreabilidadeConsultaRow>((from, to) => {
-        let query = supabase.from('vw_pcp_rastreabilidade_mistura').select('*', { count: 'exact' }).eq('empresa_id', empresaId).order('data_mistura', { ascending: false }).range(from, to)
-        if (filtroBuscaLote.trim()) {
-          const termo = filtroBuscaLote.trim()
-          query = query.or('codigo_lote_mistura.ilike.%' + termo + '%,lote_principal_virgem.ilike.%' + termo + '%,codigo_lote_componente.ilike.%' + termo + '%')
-        }
-        return query
-      })
-
-      setLotesMoidos(moidosData)
-      setRastreabilidadeList(rastrData)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao carregar lotes de moagem e rastreabilidade.')
+      const [lotes, rastreabilidade] = await Promise.all([
+        fetchAllPages<LoteMoido>((from, to) => supabase
+          .from('erp_moagem_lotes')
+          .select('id,empresa_id,codigo_lote_moido,polimero_codigo,polimero_descricao,tipo_origem,lote_virgem_origem,ordem_producao_origem,maquina_origem,peso_gerado_kg,saldo_disponivel_kg,status,created_at', { count: 'exact' })
+          .eq('empresa_id', id)
+          .order('created_at', { ascending: false })
+          .range(from, to)),
+        fetchAllPages<RastreabilidadeMistura>((from, to) => supabase
+          .from('vw_pcp_rastreabilidade_mistura')
+          .select('empresa_id,mistura_id,codigo_lote_mistura,lote_principal_virgem,produto_destino_codigo,peso_total_mistura_kg,data_mistura,tipo_material,codigo_lote_componente,percentual,peso_componente_kg', { count: 'exact' })
+          .eq('empresa_id', id)
+          .order('data_mistura', { ascending: false })
+          .range(from, to)),
+      ])
+      setLotesMoidos(lotes)
+      setMisturas(rastreabilidade)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Falha ao carregar dados reais de moagem e mistura.')
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  useEffect(() => {
-    void carregarDados()
-  }, [empresaId, filtroStatus])
+  useEffect(() => { void load() }, [load])
 
-  const salvarNovoLoteMoido = async () => {
+  const lotesFiltrados = useMemo(() => {
+    const term = busca.trim().toLocaleLowerCase('pt-BR')
+    return lotesMoidos.filter(lote => {
+      const statusOk = filtroStatus === 'TODOS' || lote.status === filtroStatus
+      const termOk = !term || [lote.codigo_lote_moido, lote.polimero_codigo, lote.polimero_descricao, lote.lote_virgem_origem, lote.ordem_producao_origem]
+        .some(value => String(value ?? '').toLocaleLowerCase('pt-BR').includes(term))
+      return statusOk && termOk
+    })
+  }, [lotesMoidos, busca, filtroStatus])
+
+  const misturasFiltradas = useMemo(() => {
+    const term = busca.trim().toLocaleLowerCase('pt-BR')
+    return misturas.filter(item => !term || [item.codigo_lote_mistura, item.lote_principal_virgem, item.codigo_lote_componente, item.produto_destino_codigo]
+      .some(value => String(value ?? '').toLocaleLowerCase('pt-BR').includes(term)))
+  }, [misturas, busca])
+
+  const totalSaldo = lotesMoidos.reduce((sum, lote) => sum + Number(lote.saldo_disponivel_kg || 0), 0)
+  const lotesDisponiveis = lotesMoidos.filter(lote => lote.status === 'DISPONIVEL' && Number(lote.saldo_disponivel_kg) > 0).length
+  const percentualReciclado = recicladosAdicionados.reduce((sum, item) => sum + item.percentual, 0)
+  const percentualVirgem = 100 - percentualReciclado
+  const pesoTotalNum = Number(pesoTotalKg.replace(',', '.')) || 0
+  const pesoVirgemKg = pesoTotalNum * percentualVirgem / 100
+
+  async function registrarLoteMoido(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
     if (!empresaId || !canEdit) return
-    if (!novoMoidoCodigo.trim() || !novoMoidoPolimero.trim() || Number(novoMoidoPesoKg) <= 0) {
-      setError('Preencha Código do Lote Moído, Código do Polímero/Resina e Peso Gerado (kg).')
+    const peso = Number(pesoGeradoKg.replace(',', '.'))
+    if (!codigoLoteMoido.trim() || !polimeroCodigo.trim() || !Number.isFinite(peso) || peso <= 0) {
+      setError('Informe código do lote, código real do polímero e peso maior que zero.')
       return
     }
-    setSaving(true)
+    setSavingLote(true)
     setError('')
+    setMessage('')
     try {
-      const { error: rpcErr } = await supabase.rpc('erp_prod_registrar_lote_moagem', {
-        p_codigo_lote_moido: novoMoidoCodigo.trim(),
-        p_polimero_codigo: novoMoidoPolimero.trim(),
-        p_tipo_origem: novoMoidoTipo,
-        p_lote_virgem_origem: novoMoidoLoteVirgemOrigem.trim() || null,
-        p_ordem_producao_origem: novoMoidoOpOrigem.trim() || null,
-        p_maquina_origem: novoMoidoMaquinaOrigem.trim() || null,
-        p_peso_gerado_kg: Number(novoMoidoPesoKg),
+      const { error: rpcError } = await supabase.rpc('erp_prod_registrar_lote_moagem', {
+        p_codigo_lote_moido: codigoLoteMoido.trim(),
+        p_polimero_codigo: polimeroCodigo.trim(),
+        p_tipo_origem: tipoOrigem,
+        p_lote_virgem_origem: loteVirgemOrigem.trim() || null,
+        p_ordem_producao_origem: ordemProducaoOrigem.trim() || null,
+        p_maquina_origem: maquinaOrigem.trim() || null,
+        p_peso_gerado_kg: peso,
       })
-
-      if (rpcErr) throw rpcErr
-      setPainelNovoMoidoAberto(false)
-      setNovoMoidoCodigo('')
-      setNovoMoidoPolimero('')
-      setNovoMoidoLoteVirgemOrigem('')
-      setNovoMoidoOpOrigem('')
-      setNovoMoidoMaquinaOrigem('')
-      setNovoMoidoPesoKg('')
-      await carregarDados()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao registrar lote de moagem.')
+      if (rpcError) throw rpcError
+      setCodigoLoteMoido('')
+      setPolimeroCodigo('')
+      setLoteVirgemOrigem('')
+      setOrdemProducaoOrigem('')
+      setMaquinaOrigem('')
+      setPesoGeradoKg('')
+      setMessage('Lote moído registrado com rastreabilidade.')
+      await load()
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Não foi possível registrar o lote moído.')
     } finally {
-      setSaving(false)
+      setSavingLote(false)
     }
   }
 
-  const adicionarRecicladoNaMistura = () => {
-    const loteObj = lotesMoidos.find((l) => l.id === loteRecicladoSelecionadoId)
-    const pct = Number(percentualRecicladoAdd) || 0
-    const pesoTotal = Number(pesoTotalMisturaKg) || 0
-
-    if (!loteObj || pct <= 0 || pesoTotal <= 0) {
-      setError('Selecione um Lote Reciclado disponível e informe percentual e peso total válidos.')
-      return
-    }
-
-    const pesoNecessario = (pesoTotal * pct) / 100
-    if (pesoNecessario > loteObj.saldo_disponivel_kg) {
-      setError(`Saldo insuficiente no lote ${loteObj.codigo_lote_moido} (Disponível: ${loteObj.saldo_disponivel_kg.toFixed(2)} kg).`)
-      return
-    }
-
+  function adicionarReciclado() {
     setError('')
-    setRecicladosAdicionados((prev) => [
-      ...prev.filter((item) => item.lote_moido_id !== loteObj.id),
-      {
-        tempId: `${loteObj.id}-${Date.now()}`,
-        tipo_material: 'RECICLADO',
-        lote_moido_id: loteObj.id,
-        codigo_lote: loteObj.codigo_lote_moido,
-        percentual: pct,
-        peso_kg: Number(pesoNecessario.toFixed(3)),
-        origem_rastreabilidade: `OP: ${loteObj.ordem_producao_origem ?? '-'} | Virgem Origem: ${loteObj.lote_virgem_origem ?? '-'}`,
-      },
-    ])
+    const percentual = Number(percentualRecicladoAdd.replace(',', '.'))
+    const lote = lotesMoidos.find(item => item.id === loteRecicladoSelecionadoId)
+    if (!lote || lote.status !== 'DISPONIVEL' || Number(lote.saldo_disponivel_kg) <= 0) {
+      setError('Selecione um lote moído disponível com saldo positivo.')
+      return
+    }
+    if (!Number.isFinite(percentual) || percentual <= 0 || percentual >= 100 || percentualReciclado + percentual >= 100) {
+      setError('O percentual reciclado deve ser positivo e deixar pelo menos uma parcela virgem na mistura.')
+      return
+    }
+    if (recicladosAdicionados.some(item => item.lote_moido_id === lote.id)) {
+      setError('Esse lote reciclado já foi incluído na composição.')
+      return
+    }
+    const pesoPrevisto = pesoTotalNum * percentual / 100
+    if (pesoTotalNum > 0 && pesoPrevisto > Number(lote.saldo_disponivel_kg)) {
+      setError('O peso previsto supera o saldo disponível do lote reciclado.')
+      return
+    }
+    setRecicladosAdicionados(items => [...items, { lote_moido_id: lote.id, codigo_lote: lote.codigo_lote_moido, percentual }])
+    setLoteRecicladoSelecionadoId('')
+    setPercentualRecicladoAdd('')
   }
 
-  const removerRecicladoDaMistura = (tempId: string) => {
-    setRecicladosAdicionados((prev) => prev.filter((item) => item.tempId !== tempId))
-  }
-
-  const pesoTotalNum = Math.max(Number(pesoTotalMisturaKg) || 0, 0)
-  const pctVirgemNum = Math.max(Number(percentualVirgem) || 0, 0)
-  const pesoVirgemKg = Number(((pesoTotalNum * pctVirgemNum) / 100).toFixed(3))
-  const pctRecicladosSoma = recicladosAdicionados.reduce((acc, r) => acc + r.percentual, 0)
-  const percentualTotalMistura = pctVirgemNum + pctRecicladosSoma
-
-  const confirmarMisturaRastreavel = async () => {
+  async function registrarMistura(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
     if (!empresaId || !canEdit) return
-    if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0) {
-setError('Informe o Código do Lote de Mistura, o Lote Principal (Virgem) e o Peso Total (kg).')
-return
+    if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0 || !Number.isFinite(pesoTotalNum)) {
+      setError('Informe código da mistura, lote virgem rastreável e peso total positivo.')
+      return
+    }
+    if (recicladosAdicionados.length === 0 || percentualVirgem <= 0 || Math.abs(percentualVirgem + percentualReciclado - 100) > 0.01) {
+      setError('A composição precisa conter um lote virgem e pelo menos um lote reciclado, totalizando 100%.')
+      return
+    }
+
+    let pesoAlocado = 0
+    const componentes: Array<Record<string, string | number | null>> = [{
+      tipo_material: 'VIRGEM',
+      lote_moido_id: null,
+      codigo_lote: lotePrincipalVirgem.trim(),
+      percentual: Number(percentualVirgem.toFixed(3)),
+      peso_kg: Number(pesoVirgemKg.toFixed(3)),
+    }]
+    pesoAlocado += Number(pesoVirgemKg.toFixed(3))
+
+    for (let index = 0; index < recicladosAdicionados.length; index += 1) {
+      const item = recicladosAdicionados[index]
+      const lote = lotesMoidos.find(row => row.id === item.lote_moido_id)
+      if (!lote || lote.status !== 'DISPONIVEL') {
+        setError('Um dos lotes reciclados deixou de estar disponível. Atualize a lista e tente novamente.')
+        return
+      }
+      const peso = index === recicladosAdicionados.length - 1
+        ? Number((pesoTotalNum - pesoAlocado).toFixed(3))
+        : Number((pesoTotalNum * item.percentual / 100).toFixed(3))
+      if (peso <= 0 || peso > Number(lote.saldo_disponivel_kg)) {
+        setError('O saldo de um lote reciclado é insuficiente para a composição informada.')
+        return
+      }
+      componentes.push({
+        tipo_material: 'RECICLADO',
+        lote_moido_id: item.lote_moido_id,
+        codigo_lote: item.codigo_lote,
+        percentual: Number(item.percentual.toFixed(3)),
+        peso_kg: peso,
+      })
+      pesoAlocado += peso
+    }
+
+    setSavingMistura(true)
+    setError('')
+    setMessage('')
+    try {
+      const { error: rpcError } = await supabase.rpc('erp_prod_criar_mistura_rastreavel', {
+        p_codigo_lote_mistura: codigoLoteMistura.trim(),
+        p_lote_principal_virgem: lotePrincipalVirgem.trim(),
+        p_produto_destino_codigo: produtoDestinoCodigo.trim() || null,
+        p_peso_total_kg: pesoTotalNum,
+        p_componentes: componentes,
+      })
+      if (rpcError) throw rpcError
+      setCodigoLoteMistura('')
+      setLotePrincipalVirgem('')
+      setProdutoDestinoCodigo('')
+      setPesoTotalKg('')
+      setRecicladosAdicionados([])
+      setMessage('Mistura gravada; saldo dos lotes reciclados foi atualizado na mesma transação.')
+      await load()
+    } catch (cause) {
+      const detail = cause instanceof Error ? cause.message : 'Não foi possível registrar a mistura.'
+      setError(detail)
+    } finally {
+      setSavingMistura(false)
+    }
+  }
+
+  return (
+    <div className="pcp-modern-page pcp-hosted-by-synqra erp-horizontal-workspace pcp-moagem-touch" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <style>{`@media (max-width: 1024px) { .pcp-moagem-touch button, .pcp-moagem-touch input, .pcp-moagem-touch select, .pcp-moagem-touch textarea { min-height: 40px !important; } }`}</style>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><Factory size={15} /> Produção · PCP</div>
+          <h1 className="text-xl font-bold text-slate-900">Controle de Moagem & Mistura</h1>
+          <p className="text-sm text-slate-600">Lotes moídos, composição de resina e rastreabilidade por empresa.</p>
+        </div>
+        <button type="button" className={buttonClass + ' border border-slate-300 bg-white text-slate-700'} onClick={() => void load()} disabled={loading}>
+          <RefreshCw size={15} /> Atualizar dados
+        </button>
+      </header>
+
+      {error && <div role="alert" className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800"><AlertTriangle size={16} />{error}</div>}
+      {message && <div role="status" className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><CheckCircle2 size={16} />{message}</div>}
+      {!canEdit && empresaId && <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Perfil somente leitura. A gravação exige permissão pcp.editar.</div>}
+
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-4"><div className="text-xs text-slate-500">Lotes moídos cadastrados</div><div className="mt-1 text-2xl font-bold text-slate-900">{lotesMoidos.length}</div></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4"><div className="text-xs text-slate-500">Lotes disponíveis</div><div className="mt-1 text-2xl font-bold text-slate-900">{lotesDisponiveis}</div></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4"><div className="text-xs text-slate-500">Saldo reciclado disponível</div><div className="mt-1 text-2xl font-bold text-slate-900">{numberPt.format(totalSaldo)} kg</div></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4"><div className="text-xs text-slate-500">Linhas de rastreabilidade</div><div className="mt-1 text-2xl font-bold text-slate-900">{misturas.length}</div></div>
+      </section>
+
+      <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <form onSubmit={event => void registrarLoteMoido(event)} className="rounded-lg border border-slate-200 bg-white p-4">
+          <h2 className="mb-1 flex items-center gap-2 font-bold text-slate-900"><Recycle size={17} /> Registrar lote moído</h2>
+          <p className="mb-4 text-xs text-slate-500">O código do polímero deve existir no cadastro de produtos da empresa.</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="text-xs font-semibold text-slate-700">Código do lote moído<input className={inputClass} value={codigoLoteMoido} onChange={e => setCodigoLoteMoido(e.target.value)} required /></label>
+            <label className="text-xs font-semibold text-slate-700">Código do polímero<input className={inputClass} value={polimeroCodigo} onChange={e => setPolimeroCodigo(e.target.value)} required /></label>
+            <label className="text-xs font-semibold text-slate-700">Tipo de origem<select className={inputClass} value={tipoOrigem} onChange={e => setTipoOrigem(e.target.value)}><option value="GALHO_INJECAO">Galho de injeção</option><option value="APARA">Apara</option><option value="PECA_REFUGO">Peça refug ada</option></select></label>
+            <label className="text-xs font-semibold text-slate-700">Peso gerado (kg)<input className={inputClass} type="number" min="0.001" step="0.001" value={pesoGeradoKg} onChange={e => setPesoGeradoKg(e.target.value)} required /></label>
+            <label className="text-xs font-semibold text-slate-700">Lote virgem de origem<input className={inputClass} value={loteVirgemOrigem} onChange={e => setLoteVirgemOrigem(e.target.value)} placeholder="Lote aprovado/liberado no estoque" /></label>
+            <label className="text-xs font-semibold text-slate-700">Ordem de produção<input className={inputClass} value={ordemProducaoOrigem} onChange={e => setOrdemProducaoOrigem(e.target.value)} placeholder="Número real da OP" /></label>
+            <label className="text-xs font-semibold text-slate-700 sm:col-span-2">Máquina de origem<input className={inputClass} value={maquinaOrigem} onChange={e => setMaquinaOrigem(e.target.value)} placeholder="Código ou nome cadastrado" /></label>
+          </div>
+          <button type="submit" className={buttonClass + ' mt-4 bg-[#0e7c86] text-white'} disabled={!canEdit || savingLote || loading}>
+            <Plus size={15} /> {savingLote ? 'Gravando...' : 'Registrar lote moído'}
+          </button>
+        </form>
+
+        <form onSubmit={event => void registrarMistura(event)} className="rounded-lg border border-slate-200 bg-white p-4">
+          <h2 className="mb-1 flex items-center gap-2 font-bold text-slate-900"><Recycle size={17} /> Registrar mistura rastreável</h2>
+          <p className="mb-4 text-xs text-slate-500">O lote virgem é referência rastreável; a transação atualiza o saldo dos lotes reciclados selecionados.</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="text-xs font-semibold text-slate-700">Código do lote de mistura<input className={inputClass} value={codigoLoteMistura} onChange={e => setCodigoLoteMistura(e.target.value)} required /></label>
+            <label className="text-xs font-semibold text-slate-700">Lote principal virgem<input className={inputClass} value={lotePrincipalVirgem} onChange={e => setLotePrincipalVirgem(e.target.value)} required placeholder="Lote aprovado/liberado no estoque" /></label>
+            <label className="text-xs font-semibold text-slate-700">Produto de destino (opcional)<input className={inputClass} value={produtoDestinoCodigo} onChange={e => setProdutoDestinoCodigo(e.target.value)} placeholder="Código de produto cadastrado" /></label>
+            <label className="text-xs font-semibold text-slate-700">Peso total da mistura (kg)<input className={inputClass} type="number" min="0.001" step="0.001" value={pesoTotalKg} onChange={e => setPesoTotalKg(e.target.value)} required /></label>
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_120px_auto] sm:items-end">
+            <label className="text-xs font-semibold text-slate-700">Lote reciclado<select className={inputClass} value={loteRecicladoSelecionadoId} onChange={e => setLoteRecicladoSelecionadoId(e.target.value)}><option value="">Selecione um lote disponível</option>{lotesMoidos.filter(lote => lote.status === 'DISPONIVEL' && Number(lote.saldo_disponivel_kg) > 0).map(lote => <option key={lote.id} value={lote.id}>{lote.codigo_lote_moido} · {numberPt.format(Number(lote.saldo_disponivel_kg))} kg</option>)}</select></label>
+            <label className="text-xs font-semibold text-slate-700">% reciclado<input className={inputClass} type="number" min="0.001" max="99.999" step="0.001" value={percentualRecicladoAdd} onChange={e => setPercentualRecicladoAdd(e.target.value)} /></label>
+            <button type="button" className={buttonClass + ' bg-slate-100 text-slate-800'} onClick={adicionarReciclado} disabled={!canEdit || !loteRecicladoSelecionadoId || !percentualRecicladoAdd}><Plus size={14} /> Incluir</button>
+          </div>
+          <div className="mt-4 overflow-x-auto rounded-md border border-slate-200">
+            <table className="w-full min-w-[520px] text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600"><tr><th className="p-2">Tipo</th><th className="p-2">Lote</th><th className="p-2">%</th><th className="p-2">Peso calculado</th><th className="p-2">Ação</th></tr></thead>
+              <tbody>
+                <tr className="border-t border-slate-100"><td className="p-2 font-semibold">VIRGEM</td><td className="p-2">{lotePrincipalVirgem || '—'}</td><td className="p-2">{numberPt.format(percentualVirgem)}%</td><td className="p-2">{numberPt.format(pesoVirgemKg)} kg</td><td className="p-2">Principal</td></tr>
+                {recicladosAdicionados.map(item => {
+                  const lote = lotesMoidos.find(row => row.id === item.lote_moido_id)
+                  return <tr key={item.lote_moido_id} className="border-t border-slate-100"><td className="p-2 font-semibold">RECICLADO</td><td className="p-2">{item.codigo_lote}</td><td className="p-2">{numberPt.format(item.percentual)}%</td><td className="p-2">{numberPt.format(pesoTotalNum * item.percentual / 100)} kg</td><td className="p-2"><button type="button" className="text-red-700 disabled:opacity-50" onClick={() => setRecicladosAdicionados(rows => rows.filter(row => row.lote_moido_id !== item.lote_moido_id))} disabled={!canEdit || !lote}><Trash2 size={14} /></button></td></tr>
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className={'mt-3 flex items-center justify-between rounded-md border p-3 text-sm font-semibold ' + (Math.abs(percentualVirgem + percentualReciclado - 100) <= 0.01 && percentualVirgem > 0 ? 'border-teal-300 bg-teal-50 text-teal-900' : 'border-amber-300 bg-amber-50 text-amber-900')}>
+            <span>Composição total</span><span>{numberPt.format(percentualVirgem + percentualReciclado)}% · {numberPt.format(pesoTotalNum)} kg</span>
+          </div>
+          <button type="submit" className={buttonClass + ' mt-4 w-full bg-[#0e7c86] text-white'} disabled={!canEdit || savingMistura || loading || !codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0 || recicladosAdicionados.length === 0 || Math.abs(percentualVirgem + percentualReciclado - 100) > 0.01}>
+            {savingMistura ? 'Gravando...' : 'Gravar mistura e rastreabilidade'}
+          </button>
+        </form>
+      </section>
+
+      <section className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-bold text-slate-900">Lotes moídos · saldo real</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative"><Search className="absolute left-2 top-2.5 text-slate-400" size={14} /><input className={inputClass + ' pl-7'} value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar lote, polímero ou OP" /></div>
+            <select className={inputClass + ' w-auto'} value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)}><option value="TODOS">Todos os status</option><option value="DISPONIVEL">Disponível</option><option value="CONSUMIDO">Consumido</option><option value="BLOQUEADO">Bloqueado</option></select>
+          </div>
+        </div>
+        {loading ? <p className="py-6 text-center text-sm text-slate-500">Carregando lotes reais...</p> : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600"><tr><th className="p-2">Lote moído</th><th className="p-2">Polímero</th><th className="p-2">Origem</th><th className="p-2">Peso gerado</th><th className="p-2">Saldo disponível</th><th className="p-2">Status</th><th className="p-2">Data</th></tr></thead>
+              <tbody>
+                {lotesFiltrados.map(lote => <tr key={lote.id} className="border-t border-slate-100"><td className="p-2 font-semibold">{lote.codigo_lote_moido}</td><td className="p-2">{lote.polimero_codigo} · {lote.polimero_descricao || '—'}</td><td className="p-2">{lote.tipo_origem}<div className="text-slate-500">{lote.ordem_producao_origem || lote.maquina_origem || '—'}</div></td><td className="p-2">{numberPt.format(Number(lote.peso_gerado_kg))} kg</td><td className="p-2">{numberPt.format(Number(lote.saldo_disponivel_kg))} kg</td><td className="p-2">{lote.status}</td><td className="p-2">{datePt(lote.created_at)}</td></tr>)}
+                {lotesFiltrados.length === 0 && <tr><td colSpan={7} className="p-6 text-center text-slate-500">Nenhum lote real encontrado para os filtros.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className="rounded-lg border border-slate-200 bg-white p-4">
+        <h2 className="mb-3 font-bold text-slate-900">Rastreabilidade de misturas · histórico real</h2>
+        {loading ? <p className="py-6 text-center text-sm text-slate-500">Carregando rastreabilidade...</p> : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[820px] text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600"><tr><th className="p-2">Lote mistura</th><th className="p-2">Lote componente</th><th className="p-2">Tipo</th><th className="p-2">Produto destino</th><th className="p-2">Percentual</th><th className="p-2">Peso</th><th className="p-2">Total mistura</th><th className="p-2">Data</th></tr></thead>
+              <tbody>
+                {misturasFiltradas.map((item, index) => <tr key={item.mistura_id + ':' + item.codigo_lote_componente + ':' + index} className="border-t border-slate-100"><td className="p-2 font-semibold">{item.codigo_lote_mistura}<div className="text-slate-500">Virgem: {item.lote_principal_virgem}</div></td><td className="p-2">{item.codigo_lote_componente}</td><td className="p-2">{item.tipo_material}</td><td className="p-2">{item.produto_destino_codigo || '—'}</td><td className="p-2">{numberPt.format(Number(item.percentual))}%</td><td className="p-2">{numberPt.format(Number(item.peso_componente_kg))} kg</td><td className="p-2">{numberPt.format(Number(item.peso_total_mistura_kg))} kg</td><td className="p-2">{datePt(item.data_mistura)}</td></tr>)}
+                {misturasFiltradas.length === 0 && <tr><td colSpan={8} className="p-6 text-center text-slate-500">Nenhuma mistura real registrada.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  )
 }
-if (Math.abs(percentualTotalMistura - 100) > 0.01) {
-setError(`A soma das porcentagens da mistura deve ser exatamente 100% (Atual: ${percentualTotalMistura.toFixed(1)}%).`)
-return
-}
-setSaving(true)
-setError('')
-try {
-const componentesPayload = [
-{
-tipo_material: 'VIRGEM',
-lote_moido_id: null,
-codigo_lote: lotePrincipalVirgem.trim(),
-percentual: pctVirgemNum,
-peso_kg: pesoVirgemKg,
-},
-...recicladosAdicionados.map((r) => ({
-tipo_material: 'RECICLADO',
-lote_moido_id: r.lote_moido_id,
-codigo_lote: r.codigo_lote,
-percentual: r.percentual,
-peso_kg: r.peso_kg,
-})),
-]
-const { error: rpcErr } = await supabase.rpc('erp_prod_criar_mistura_rastreavel', {
-p_codigo_lote_mistura: codigoLoteMistura.trim(),
-p_lote_principal_virgem: lotePrincipalVirgem.trim(),
-p_produto_destino_codigo: produtoDestinoCodigo.trim() || null,
-p_peso_total_kg: pesoTotalNum,
-p_componentes: componentesPayload,
-})
-if (rpcErr) throw rpcErr
-setCodigoLoteMistura('')
-setLotePrincipalVirgem('')
-setProdutoDestinoCodigo('')
-setRecicladosAdicionados([])
-await carregarDados()
-} catch (err) {
-setError(err instanceof Error ? err.message : 'Erro ao gravar mistura rastreável.')
-} finally {
-setSaving(false)
-}
-}
-// Cálculo dos 4 KPIs reais
-const saldoMoidoTotalKg = lotesMoidos
-.filter((l) => l.status === 'DISPONIVEL')
-.reduce((acc, l) => acc + (Number(l.saldo_disponivel_kg) || 0), 0)
-const lotesAtivosCount = lotesMoidos.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0).length
-const misturasGeradasCount = new Set(rastreabilidadeList.map((r) => r.mistura_id)).size
-const mediaRecicladoPct =
-rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').length > 0
-? rastreabilidadeList
-.filter((r) => r.tipo_material === 'RECICLADO')
-.reduce((acc, r) => acc + Number(r.percentual), 0) /
-new Set(rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').map((r) => r.mistura_id)).size
-: 0
-return (
-<div className="pcp-modern-page pcp-hosted-by-synqra pcp-moagem-touch" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-{error && (
-<div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-{error}
-
-)}
-{/* Barra Superior de Filtros e Ação */}
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Rastrear Lote (Mistura / Reciclado / Virgem / OP)
-<input
-id="moag-busca"
-type="text"
-value={filtroBuscaLote}
-onChange={(e) => setFiltroBuscaLote(e.target.value)}
-onKeyDown={(e) => e.key === 'Enter' && void carregarDados()}
-style={{ width: 260 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Polímero / Resina
-<input
-id="moag-polimero"
-type="text"
-value={filtroPolimero}
-onChange={(e) => setFiltroPolimero(e.target.value)}
-onBlur={() => void carregarDados()}
-style={{ width: 160 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Status Lote Moído
-<select id="moag-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-Todos
-Disponível
-Consumido
-Bloqueado
-
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => setPainelNovoMoidoAberto((v) => !v)}
-disabled={!canEdit}
-style={{ width: 210 }}
->
-+ Registrar Moagem (Galhos)
-{/* Painel Inline para Registrar Lote de Moagem oriundo de Galhos/Aparas */}
-{painelNovoMoidoAberto && (
-<h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Lote de Moagem (Origem de Galhos / Aparas / Refugo)
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Lote Moído *
-<input id="nm-codigo" type="text" value={novoMoidoCodigo} onChange={(e) => setNovoMoidoCodigo(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Resina / Material *
-<input id="nm-polimero" type="text" value={novoMoidoPolimero} onChange={(e) => setNovoMoidoPolimero(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Origem do Resíduo
-<select id="nm-tipo" value={novoMoidoTipo} onChange={(e) => setNovoMoidoTipo(e.target.value as 'GALHO_INJECAO' | 'APARA' | 'PECA_REFUGO')}>
-Galho de Injeção
-Apara / Rebarba
-Peça Refugada Moída
-
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Virgem de Origem
-<input id="nm-virgem" type="text" value={novoMoidoLoteVirgemOrigem} onChange={(e) => setNovoMoidoLoteVirgemOrigem(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-OP de Origem
-<input id="nm-op" type="text" value={novoMoidoOpOrigem} onChange={(e) => setNovoMoidoOpOrigem(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Moinho
-<input id="nm-maq" type="text" value={novoMoidoMaquinaOrigem} onChange={(e) => setNovoMoidoMaquinaOrigem(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Moído (kg) *
-<input id="nm-peso" type="number" step="0.01" min="0" value={novoMoidoPesoKg} onChange={(e) => setNovoMoidoPesoKg(e.target.value)} />
-
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => setPainelNovoMoidoAberto(false)}>Cancelar
-<button type="button" className="erp-btn-primary" onClick={() => void salvarNovoLoteMoido()} disabled={saving}>Salvar Lote Moído
-
-)}
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Moído Disponível (kg)
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{saldoMoidoTotalKg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Lotes Moídos Ativos
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{lotesAtivosCount}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Misturas Rastreáveis
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{misturasGeradasCount}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>% Médio Reciclado na Mistura
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{mediaRecicladoPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-{/* Split Principal: Lotes de Moagem & Rastreabilidade (Flex 1.15) | Formular Mistura Virgem + % Reciclado (Flex 0.85) */}
-{/* Coluna Esquerda /}
-<div style={{ flex: 1.15, minWidth: 360, display: 'flex', flexDirection: 'column', gap: 16 }}>
-{/ Tabela 1: Estoque de Lotes Moídos (Galhos) */}
-<div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lotes de Moagem Disponíveis (Galhos & Aparas)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{lotesMoidos.length === 0 ? (
-) : (
-lotesMoidos.map((l) => (
-))
-)}
-
-Lote Moído	Polímero	Origem (OP / Lote Virgem)	Saldo (kg)	Status
-{loading ? 'Carregando lotes de moagem...' : 'Nenhum lote de moagem registrado'}
-{l.codigo_lote_moido}
-	{l.polimero_codigo}	OP: {l.ordem_producao_origem ?? '-'} | Virgem: {l.lote_virgem_origem ?? '-'}	{Number(l.saldo_disponivel_kg).toFixed(2)}	{l.status}
-
-{/* Tabela 2: Árvore de Rastreabilidade (Lote Mistura -> Lote Principal Virgem + Lotes Reciclados) */}
-<div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Rastreabilidade da Mistura (Origem Virgem & Reciclado)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{rastreabilidadeList.length === 0 ? (
-) : (
-rastreabilidadeList.map((r, idx) => (
-))
-)}
-
-Lote Mistura	Lote Principal (Virgem)	Componente	% Mistura	Peso (kg)	Origem Rastreável
-Nenhuma mistura formulada encontrada
-{r.codigo_lote_mistura}
-	{r.lote_principal_virgem}	{r.tipo_material}: {r.codigo_lote_componente}	{Number(r.percentual).toFixed(1)}%	{Number(r.peso_componente_kg).toFixed(2)}	{r.tipo_material === 'VIRGEM'
-? 'Lote Principal Virgem'
-: OP ${r.ordem_producao_origem ?? '-'} / Virgem ${r.lote_virgem_origem ?? '-'}}
-
-{/* Coluna Direita: Formular Mistura (Lote Principal Virgem + % Lotes Reciclados) */}
-<div className="pcp-modern-panel" style={{ flex: 0.85, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Formular Mistura (Virgem + % Reciclado)
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Novo Lote de Mistura *
-<input id="mist-codigo" type="text" value={codigoLoteMistura} onChange={(e) => setCodigoLoteMistura(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Total da Mistura (kg) *
-<input id="mist-peso-total" type="number" step="0.01" min="0" value={pesoTotalMisturaKg} onChange={(e) => setPesoTotalMisturaKg(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Principal (Material Virgem) *
-<input id="mist-lote-virgem" type="text" value={lotePrincipalVirgem} onChange={(e) => setLotePrincipalVirgem(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-% Virgem
-<input id="mist-pct-virgem" type="number" step="0.1" min="0" max="100" value={percentualVirgem} onChange={(e) => setPercentualVirgem(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Produto / OP Destino (Opcional)
-<input id="mist-prod-dest" type="text" value={produtoDestinoCodigo} onChange={(e) => setProdutoDestinoCodigo(e.target.value)} />
-{/* Adicionar Lote Reciclado na Mistura */}
-<div style={{ padding: 12, border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', flexDirection: 'column', gap: 8 }}>
-<strong style={{ fontSize: 12 }}>Adicionar Lote Reciclado / Moído na Mistura
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 90px auto', gap: 8, alignItems: 'flex-end' }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Reciclado
-<select id="mist-sel-rec" value={loteRecicladoSelecionadoId} onChange={(e) => setLoteRecicladoSelecionadoId(e.target.value)}>
-Selecione
-{lotesMoidos
-.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0)
-.map((l) => (
-
-{l.codigo_lote_moido} ({Number(l.saldo_disponivel_kg).toFixed(1)}kg)
-
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-% Rec.
-<input id="mist-pct-rec" type="number" step="0.1" min="0" max="100" value={percentualRecicladoAdd} onChange={(e) => setPercentualRecicladoAdd(e.target.value)} />
-+ Incluir
-
-
-{/* Resumo da Composição % */}
-<div style={{ border: '1px solid #d3e3ea', borderRadius: 6, overflow: 'hidden' }}>
-{recicladosAdicionados.map((r) => (
-))}
-
-Tipo	Lote	%	Peso (kg)	Ação
-VIRGEM
-	{lotePrincipalVirgem || '-'}	{pctVirgemNum.toFixed(1)}%	{pesoVirgemKg.toFixed(2)}	Principal
-RECICLADO
-	{r.codigo_lote}	{r.percentual.toFixed(1)}%	{r.peso_kg.toFixed(2)}	
-
-<div
-style={{
-padding: '8px 12px',
-borderRadius: 6,
-border: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '1px solid #2d8db8' : '1px solid #b42318',
-background: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '#eaf4f8' : '#fde8e8',
-display: 'flex',
-justifyContent: 'space-between',
-fontSize: 12,
-fontWeight: 700,
-}}
->
-Total da Formulação (Obrigatório 100%):
-{percentualTotalMistura.toFixed(1)}% ({pesoTotalNum.toFixed(2)} kg)
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void confirmarMisturaRastreavel()}
-disabled={!canEdit || saving || Math.abs(percentualTotalMistura - 100) > 0.01}
-style={{ width: '100%' }}
->
-Gravar Mistura & Amarrar Rastreabilidade
-
-
-
-)
-}<style>{`@media (max-width: 1024px) { .pcp-moagem-touch button, .pcp-moagem-touch input, .pcp-moagem-touch select, .pcp-moagem-touch textarea { min-height: 40px !important; } }`}</style>
-
