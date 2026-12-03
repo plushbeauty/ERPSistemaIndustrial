@@ -57,6 +57,7 @@ const menus: MenuItem[] = [
     { label: 'Cadastro de Decimais', route: '/pageprincipal/controladoria/cadastro-decimais', icon: Settings },
     { label: 'Estorno Documental', route: '/pageprincipal/controladoria/retificacao-assistente', icon: FileText },
     { label: 'Auditoria de Comissões', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: Calculator },
+    { label: 'Tablet Controladoria (painel flutuante)', route: '/pageprincipal/controladoria', icon: Monitor, action: 'moduleTablet', tabletKey: 'controladoria' },
   ] },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, children: [
     // Um link por tela (ordem do proprietario em 2026-11-04): ficha técnica, etiquetas e regras de código são
     // abas do Cadastro de Produtos; a tela antiga ficou apenas como cadastro fiscal.
@@ -68,6 +69,7 @@ const menus: MenuItem[] = [
     { label: 'Turnos e escalas', route: '/pageprincipal/rh/turnos', icon: Clock },
     { label: 'EPIs', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
     { label: 'Entregas de EPI', route: '/pageprincipal/rh/epis/entregas', icon: ClipboardList },
+    { label: 'Tablet RH (painel flutuante)', route: '/pageprincipal/rh', icon: Monitor, action: 'moduleTablet', tabletKey: 'rh' },
   ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
@@ -108,7 +110,8 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' },
+    { label: 'Tablet Compras (painel flutuante)', route: '/pageprincipal/compras', icon: Monitor, action: 'moduleTablet', tabletKey: 'compras' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, children: [
     { label: 'Configurações gerais', route: '/pageprincipal/administracao-configuracoes', icon: Settings },
     { label: 'Tablet Configurações (painel flutuante)', route: '/pageprincipal/administracao-configuracoes', icon: Monitor, action: 'moduleTablet', tabletKey: 'configuracoes' },
   ] },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
@@ -135,6 +138,7 @@ const menus: MenuItem[] = [
     { label: 'Orçamentos e análise de custos', route: '/pageprincipal/vendas/orcamentos' },
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
+    { label: 'Tablet Comercial (painel flutuante)', route: '/pageprincipal/vendas', icon: Monitor, action: 'moduleTablet', tabletKey: 'comercial' },
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
@@ -159,6 +163,7 @@ const menus: MenuItem[] = [
     { label: 'Estrutura BOM', route: '/pageprincipal/engenharia/bom-mestre' },
     { label: 'Roteiros de fabricação', route: '/pageprincipal/engenharia/roteiros' },
     { label: 'Revisões BOM', route: '/pageprincipal/engenharia/revisoes-bom' },
+    { label: 'Tablet Engenharia (painel flutuante)', route: '/pageprincipal/engenharia', icon: Monitor, action: 'moduleTablet', tabletKey: 'engenharia' },
   ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, children: [
     { label: 'Central de manutenção', route: '/pageprincipal/manutencao' },
     { label: 'Ordens de manutenção', route: '/pageprincipal/manutencao/ordens' },
