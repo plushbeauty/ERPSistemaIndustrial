@@ -1,7 +1,7 @@
 /**
- * @AUTOR: FernandoSchu
- * @DATA_REVISAO: 2026-12-02
- * @REVISAO: PCP-GANTT-AGENDA-REAL-001
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-03
+ * @REVISAO: REV-PCP-GANTT-REAL-20261203-02
  * Gantt sobre pcp_agenda_maquinas e contratos existentes.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -60,7 +60,7 @@ export default function PCPProgramacaoGanttReal(){
    if(typeof tenant.data!=='string'||!tenant.data)throw new Error('Empresa da sessão não identificada.')
    const companyId=tenant.data;setCompany(companyId)
    const until=new Date(end);until.setDate(until.getDate()+1)
-   const [m,o,ops,a,mo,su,c]=await Promise.all([
+   const [m,o,ops,a,setupsData,moldsData,c]=await Promise.all([
     fetchAllPages<Machine>((f,t)=>supabase.from('erp_maquinas').select('id,codigo,nome,setor,status,ativo,horas_capacidade_dia,dias_trabalho_semana',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(f,t)),
     fetchAllPages<Order>((f,t)=>supabase.from('erp_ordens_producao').select('id,numero_op,produto_id,ficha_id,status,data_prevista,prazo_entrega',{count:'exact'}).eq('empresa_id',companyId).order('numero_op',{ascending:false}).range(f,t)),
     fetchAllPages<Operation>((f,t)=>supabase.from('erp_ficha_operacoes').select('id,ficha_id,sequencia,operacao,maquina_id,molde_id,setup_min,ciclo_seg',{count:'exact'}).eq('empresa_id',companyId).order('sequencia').range(f,t)),
@@ -73,7 +73,7 @@ export default function PCPProgramacaoGanttReal(){
    const ids=Array.from(new Set(o.map(x=>x.produto_id).filter((x):x is string=>Boolean(x))))
    const pr:Product[]=[]
    for(let i=0;i<ids.length;i+=100){const r=await supabase.from('erp_produtos').select('id,codigo,nome').eq('empresa_id',companyId).in('id',ids.slice(i,i+100));if(r.error)throw r.error;pr.push(...((r.data??[]) as Product[]))}
-   setMachines(m);setOrders(o);setOperations(ops);setSlots(a);setSetups(su);setMolds(mo);setProducts(pr);if(c.data)setCalendar(c.data as Calendar)
+   setMachines(m);setOrders(o);setOperations(ops);setSlots(a);setSetups(setupsData);setMolds(moldsData);setProducts(pr);if(c.data)setCalendar(c.data as Calendar)
   }catch(e){setError(errorMessage(e))}
   finally{setBusy(false)}
  },[start,end])

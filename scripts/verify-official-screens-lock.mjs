@@ -156,7 +156,7 @@ const oficiais = [
   { path: 'src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx', sha: 'cbf23cd3b3d822f272a984c143ef009c7b5e2b20', label: 'Financeiro / REV-FINANCEIRO-DRE-GERENCIAL-20261203-01 — DRE gerencial realizado por competência com baixas financeiras reais e filtro de centro de custo.' },
   { path: 'src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx', sha: 'db2d48c0a15f3119035e954805b2d0eb60b07038', label: 'Financeiro / REV-FINANCEIRO-PLANO-CONTAS-20261203-01 — Estrutura hierárquica do plano de contas, códigos, natureza e situação por empresa.' },
   { path: 'src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx', sha: '6e8e8064d1b41210a81ec338bf482a11611a530b', label: 'Financeiro / REV-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261203-01 — Retificação auditável de títulos com fluxo transacional e trilha financeira imutável.' },
-  { path: 'src/pages/pcp/PCPProgramacaoGanttReal.tsx', sha: '8385b33ca6e6b5655e58f7f854d3bd6cbab0ef8b', label: 'PCP / Gantt real compartilhado com setup e capacidade' },
+  { path: 'src/pages/pcp/PCPProgramacaoGanttReal.tsx', sha: 'ad51e43950bd3592c3ed5adf7a460d2f1b95be2a', label: 'PCP / Gantt real compartilhado com setup e capacidade' },
   { path: 'src/pages/PCPAgendaMaquinas.tsx', sha: 'a6bd9257e8ed499cbfabf6940074d5037d3374d6', label: 'PCP / Agenda de máquinas com alternância Gantt' },
   { path: 'src/pages/PCPSequenciamento.tsx', sha: '53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44', label: 'PCP / Sequenciamento com alternância Gantt' },
   { path: 'src/pages/PCPProgramacaoGantt.tsx', sha: 'eca5f967c23e82a6e6c9a0d35e51abd9b6561293', label: 'PCP / Rota oficial do Gantt compartilhado' },
