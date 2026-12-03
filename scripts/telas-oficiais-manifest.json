@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 260,
+  "totalTelas": 261,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1117,11 +1117,11 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "b256390309bb72892829245985b0204725021372",
+      "sha": "dfcde0461b02a504ffa1940de3a5e2d37cde1b8f",
       "autor": "FernandoSchu",
-      "revisao": "REV-OP-UUID-RPC-20261202-02 — JSX corrigido; produto_id UUID, criação por erp_criar_ordem_producao_v2 e campos reais do ERP.",
-      "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+      "revisao": "REV-PCP-ORDENS-WRAPPER-20261203-01 — RBAC por pcp.visualizar/editar, production.read/create/update e compras.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1133,11 +1133,11 @@
     },
     {
       "path": "src/pages/PCPAgendaMaquinas.tsx",
-      "sha": "bc98634cc347f7c06a633c2598b7437b7f664d1a",
-      "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o relatório A4 da agenda semanal de máquinas montado pelo motor de relatório com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "sha": "a6bd9257e8ed499cbfabf6940074d5037d3374d6",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-AGENDA-GANTT-20261203-01 — alternância para Gantt compartilhado preservando agenda semanal e isolamento por empresa.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     },
     {
       "path": "src/pages/PCPAreaFuncionario.tsx",
@@ -1189,11 +1189,11 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
-      "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "sha": "e81130ca17e6ca309535a11e1d8c9fed3cea14c4",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-ORDENS-RBAC-MRP-20261203-01 — carteira de OPs com agenda, reservas BOM, MRP real e permissões específicas.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
@@ -1221,19 +1221,19 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "9f98fe2f83c55ff7ac4c941ce3d3b212cbc9766f",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "sha": "eca5f967c23e82a6e6c9a0d35e51abd9b6561293",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-GANTT-ROTA-20261203-01 — rota oficial passa a carregar o componente Gantt compartilhado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     },
     {
       "path": "src/pages/PCPSequenciamento.tsx",
-      "sha": "1465470147e8448737e3c0bede4082353f156e7b",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "sha": "53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261203-01 — alternância para Gantt compartilhado e consulta por empresa.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     },
     {
       "path": "src/pages/PCPTabletOperador.tsx",
@@ -2097,6 +2097,14 @@
       "revisao": "REV-TABLET-CONTRACT-DIRETORIA-20261203-01 — valida também o painel da Diretoria.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
+      "sha": "8385b33ca6e6b5655e58f7f854d3bd6cbab0ef8b",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-GANTT-REAL-20261203-01 — Gantt compartilhado com agenda, setup, capacidade e reordenação limitada à RPC real.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
     }
   ]
 }
