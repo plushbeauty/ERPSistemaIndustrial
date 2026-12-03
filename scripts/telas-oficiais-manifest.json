@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 267,
+  "totalTelas": 268,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -2156,6 +2156,14 @@
       "revisao": "REV-ESTOQUE-CONTROLE-20261203-02 — helpers tipados de filtro, situação, resumo e inventário sobre registros reais.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "CORREÇÃO TÉCNICA AUTORIZADA; validação CI pendente."
+    },
+    {
+      "path": "src/pages/styles/synqra-industrial-cockpit-oklch.css",
+      "sha": "45af650a2597896a6eee0e8d5df14c3a82f04b79",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-CSS-20261203-01 — estilo industrial responsivo, controles touch 40px e ações azuis/navy.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "ESTILO ADITIVO AUTORIZADO; alinhado ao padrão global."
     }
   ]
 }
