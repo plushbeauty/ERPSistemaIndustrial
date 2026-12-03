@@ -194,6 +194,7 @@ const TrocaMoldeSetup = lazyPage(() => import('./pages/producao/moldes/troca-mol
 const PCPAgendaMaquinas = lazyPage(() => import('./pages/PCPAgendaMaquinas'), 'PCPAgendaMaquinas')
 const ChaoFabricaMES = lazyPage(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'), 'ChaoFabricaMES')
 const TerminalMaquina = lazyPage(() => import('./pages/producao/terminal-maquina/TerminalMaquina'), 'TerminalMaquina')
+const ControleMoagemMistura = lazyPage(() => import('./pages/pcp/controle-moagem-mistura/ControleMoagemMistura'), 'ControleMoagemMistura')
 const EstoqueAlmoxarifadoMovimentacoes = lazyPage(() => import('./pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado'), 'EstoqueAlmoxarifadoCompact')
 const HelpPCPFichas = lazyPage(() => import('./pages/HelpPCPFichas'), 'HelpPCPFichas')
 const PCPDashboardOEE = lazyPage(() => import('./pages/PCPDashboardOEE'), 'PCPDashboardOEE')
@@ -465,6 +466,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/custos-industriais" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="pcp/ordens" element={<QualityPlanGate><PCPOrdensProducao /></QualityPlanGate>} />
               <Route path="pcp/ordens-producao" element={<QualityPlanGate><PCPOrdensProducao /></QualityPlanGate>} />
+               <Route path="pcp/controle-moagem-mistura" element={<QualityPlanGate><ControleMoagemMistura /></QualityPlanGate>} />
               <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
               <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
               <Route path="pcp/paradas" element={<QualityPlanGate><PCPParadas /></QualityPlanGate>} />
