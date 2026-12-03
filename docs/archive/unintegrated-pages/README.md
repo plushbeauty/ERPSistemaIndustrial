@@ -22,3 +22,5 @@ Também foram preservadas fora de `src/pages/` as 12 páginas recém-adicionadas
 - Qualidade: inspeção de processo.
 
 Nenhum desses componentes foi apagado; foram retirados do bundle ativo até que cada módulo receba rota, menu, contrato Supabase/RBAC e homologação próprios.
+
+Os 12 protótipos mais recentes continham JSX incompleto e foram arquivados como `.tsx.txt` para preservar o conteúdo sem incluí-los no TypeScript/ESLint. Para reativá-los, primeiro corrigir sintaxe, contratos de banco, RBAC, rotas e manifesto.
