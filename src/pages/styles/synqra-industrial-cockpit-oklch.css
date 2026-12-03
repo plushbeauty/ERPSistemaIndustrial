@@ -1,0 +1,58 @@
+/* SYSNQRA · Estoque industrial — painel compacto e responsivo */
+.ic-shell{display:flex;flex-direction:column;gap:12px;width:100%;max-width:100%;color:#123B50}
+.ic-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #D3E3EA;border-radius:12px;background:#F4FBFD}
+.ic-header h1,.ic-header h2{margin:0;color:#123B50;font-size:16px;font-weight:800}
+.ic-header p{margin:4px 0 0;color:#526b79;font-size:11px}
+.ic-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ic-kpi{min-width:0;padding:12px;border:1px solid #D3E3EA;border-radius:10px;background:#fff}
+.ic-kpi--warning{border-color:#E6A34A}.ic-kpi--success{border-color:#3A9D78}
+.ic-kpi-label{color:#607785;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.ic-kpi-value{margin-top:5px;color:#123B50;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.ic-kpi-value--text{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.ic-kpi-note{margin-top:4px;color:#718692;font-size:10px}
+.ic-panel{min-width:0;padding:12px;border:1px solid #D3E3EA;border-radius:10px;background:#fff}
+.ic-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ic-panel-actions,.ic-actions,.ic-mobile-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ic-panel-title{margin:0;color:#123B50;font-size:13px;font-weight:800}
+.ic-panel-note{margin:3px 0 0;color:#6b7f8b;font-size:10px;line-height:1.5}
+.ic-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #D3E3EA;padding-bottom:8px}
+.ic-tabs--spaced{margin:8px 0}
+.ic-tab{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;border:1px solid #D3E3EA;border-radius:8px;background:#fff;color:#123B50;font-size:10px;font-weight:700}
+.ic-tab[aria-selected=true]{border-color:#123B50;background:#123B50;color:#fff}
+.ic-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;margin:10px 0}
+.ic-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ic-field{display:flex;min-width:0;flex-direction:column;gap:5px}
+.ic-label{color:#526b79;font-size:10px;font-weight:800}
+.ic-field input,.ic-field select,.ic-field textarea,.ic-search input{width:100%;min-width:0;min-height:36px;border:1px solid #cbd9e0;border-radius:7px;background:#fff;padding:7px 9px;color:#123B50;font-size:11px}
+.ic-field input:focus,.ic-field select:focus,.ic-field textarea:focus,.ic-search input:focus{outline:2px solid #2D8DB8;outline-offset:1px}
+.ic-search{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid #cbd9e0;border-radius:7px;padding-left:8px;background:#fff;color:#607785}
+.ic-search input{border:0;outline:0}
+.ic-span-2{grid-column:span 2}
+.ic-actions{justify-content:flex-end}
+.ic-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 10px;border:1px solid #cbd9e0;border-radius:7px;background:#fff;color:#123B50;font-size:10px;font-weight:800}
+.ic-btn:hover{border-color:#2D8DB8;background:#F4FBFD}
+.ic-btn:disabled{cursor:not-allowed;opacity:.45}
+.ic-btn--primary,.ic-btn--action{border-color:#123B50;background:#123B50;color:#fff}
+.ic-btn--primary:hover,.ic-btn--action:hover{border-color:#2D8DB8;background:#2D8DB8;color:#fff}
+.ic-btn--danger{border-color:#D65B61;background:#D65B61;color:#fff}
+.ic-btn--sm{min-height:30px;padding:5px 8px}
+.ic-table-wrap{width:100%;overflow:auto;border:1px solid #e3ebef;border-radius:8px}
+.ic-table{width:100%;min-width:680px;border-collapse:collapse;font-size:10px}
+.ic-table th{position:sticky;top:0;background:#F4FBFD;color:#526b79;text-align:left;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.ic-table th,.ic-table td{padding:9px 10px;border-bottom:1px solid #e6eef2;white-space:nowrap}
+.ic-table tbody tr:hover{background:#F4FBFD}
+.ic-number{text-align:right;font-variant-numeric:tabular-nums}
+.ic-code{color:#123B50;font-weight:800;font-variant-numeric:tabular-nums}
+.ic-badge{display:inline-flex;align-items:center;min-height:20px;padding:3px 7px;border-radius:999px;background:#e6eef2;color:#526b79;font-size:9px;font-weight:800}
+.ic-badge--ok{background:#e8f5ef;color:#28734f}.ic-badge--info{background:#e8f3f8;color:#236f91}.ic-badge--warning{background:#fff4df;color:#94611c}.ic-badge--danger{background:#fbe9ea;color:#a63f46}
+.ic-alert{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid #D3E3EA;border-radius:8px;background:#F4FBFD;color:#526b79;font-size:10px;line-height:1.5}
+.ic-alert--warning{border-color:#E6A34A;background:#fff8eb;color:#79531b}.ic-alert--success{border-color:#3A9D78;background:#edf8f2;color:#28684f}.ic-alert--error{border-color:#D65B61;background:#fff0f0;color:#923b41}
+.ic-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;color:#607785;font-size:10px}
+.ic-empty{padding:22px!important;text-align:center;color:#718692}
+.ic-muted{color:#718692;font-size:10px}
+.ic-product-option{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #e6eef2}
+.ic-help{padding:10px;border:1px solid #D3E3EA;border-radius:8px;background:#F4FBFD;color:#526b79;font-size:10px}
+.ic-footer{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;color:#718692;font-size:9px}
+@media(max-width:1024px){.ic-shell{gap:10px}.ic-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-btn,.ic-tab,.ic-field input,.ic-field select{min-height:40px}.ic-mobile-actions{display:flex}}
+@media(max-width:640px){.ic-kpis{grid-template-columns:1fr}.ic-filters,.ic-form-grid{grid-template-columns:1fr}.ic-span-2{grid-column:auto}.ic-header,.ic-panel-head{flex-direction:column}.ic-footer{flex-direction:column}.ic-table{min-width:620px}}
+@media print{.no-print,.ic-tabs,.ic-filters,.ic-mobile-actions{display:none!important}.ic-panel,.ic-kpi{break-inside:avoid;box-shadow:none}.ic-table{min-width:0}}
