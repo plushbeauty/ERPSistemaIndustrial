@@ -59,7 +59,7 @@ const menus: MenuItem[] = [
     { label: 'Estorno Documental', route: '/pageprincipal/controladoria/retificacao-assistente', icon: FileText },
     { label: 'Auditoria de Comissões', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: Calculator },
     { label: 'Tablet Controladoria', route: '/pageprincipal/controladoria', icon: Monitor, action: 'moduleTablet', tabletKey: 'controladoria' },
-  ] },  { label: 'Diretoria', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3, action: 'moduleTablet', tabletKey: 'diretoria' },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, children: [
+  ] },  { label: 'Diretoria', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3, action: 'moduleTablet', tabletKey: 'diretoria' },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, action: 'moduleTablet', tabletKey: 'configuracoes', children: [
     // Um link por tela (ordem do proprietario em 2026-11-04): ficha técnica, etiquetas e regras de código são
     // abas do Cadastro de Produtos; a tela antiga ficou apenas como cadastro fiscal.
     { label: 'Cadastro de Produtos', route: '/pageprincipal/cadastros/produtos', icon: Boxes },
