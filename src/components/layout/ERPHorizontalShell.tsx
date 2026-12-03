@@ -356,7 +356,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     : notificationSector === 'PCP' ? '#DC2626'
     : notificationSector === 'FINANCEIRO' ? '#2563EB'
     : notificationSector === 'ALMOXARIFADO' ? '#7C3AED'
-    : notificationSector === 'SGQ' ? (pathname.includes('/engenharia') ? '#0891B2' : '#7C3AED')
+    : notificationSector === 'SGQ' ? '#7C3AED'
     : '#16A34A'
   const unreadNotifications = notifications.filter(item => !item.lida).length
 
