@@ -141,6 +141,16 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
+  { path: 'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx', sha: '2597418031a7a1941151bfaf032ea2b9d3bf4f82', label: 'SYSNQRA / diretoria / painel-executivo / DiretoriaPainelExecutivo — revisão oficial 2026-12-03' },
+  { path: 'src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx', sha: '10c8be2e2b34823d7a4268e1067263acca29bc70', label: 'SYSNQRA / comercial / pedidos-faturamento / ComercialPedidosFaturamento — revisão oficial 2026-12-03' },
+  { path: 'src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx', sha: '3d289996f59750e32afeaf8fd9afbbd4939f579f', label: 'SYSNQRA / compras / pedidos-recebimento / ComprasPedidosRecebimento — revisão oficial 2026-12-03' },
+  { path: 'src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx', sha: 'd983acab47d5fac5070d6dc1fb9541838959b95b', label: 'SYSNQRA / pcp / explosao-mrp / PCPExplosaoMRP — revisão oficial 2026-12-03' },
+  { path: 'src/pages/engenharia/roteiro-bom/EngenhariaRoteiroBOM.tsx', sha: 'd911e8ef1015578a4dfc645faeb876dded7fd0c0', label: 'SYSNQRA / engenharia / roteiro-bom / EngenhariaRoteiroBOM — revisão oficial 2026-12-03' },
+  { path: 'src/pages/producao/controle-reciclados/ControleReciclados.tsx', sha: 'bdd1ab2f8cf18ebe8dca9f21b579ea187fce5af0', label: 'SYSNQRA / producao / controle-reciclados / ControleReciclados — revisão oficial 2026-12-03' },
+  { path: 'src/pages/financeiro/dre-gerencial/FinanceiroDREGerencial.tsx', sha: '3bc91c5fa7ba079889d13e33bd6ecc3c46b78a3b', label: 'SYSNQRA / financeiro / dre-gerencial / FinanceiroDREGerencial — revisão oficial 2026-12-03' },
+  { path: 'src/pages/financeiro/plano-contas/FinanceiroPlanoContas.tsx', sha: '47ea51f5d5f0e838185dd0585b4ad2422332cf03', label: 'SYSNQRA / financeiro / plano-contas / FinanceiroPlanoContas — revisão oficial 2026-12-03' },
+  { path: 'src/pages/financeiro/centro-custos/FinanceiroCentroCustos.tsx', sha: '7c043d9c9d127000c7f1c8c670dc41b10a71b61e', label: 'SYSNQRA / financeiro / centro-custos / FinanceiroCentroCustos — revisão oficial 2026-12-03' },
+  { path: 'src/pages/financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx', sha: 'ac945ddcf16ccf88ef9087508886becea6f6e3c5', label: 'SYSNQRA / financeiro / baixa-titulo / FinanceiroBaixaTitulo — revisão oficial 2026-12-03' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.

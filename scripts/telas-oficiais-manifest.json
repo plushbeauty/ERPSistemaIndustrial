@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 230,
+  "totalTelas": 240,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1842,6 +1842,96 @@
       "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "NOVA TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; integrada à rota, menu e painel Tablet de Produção."
+    },
+    {
+      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
+      "sha": "2597418031a7a1941151bfaf032ea2b9d3bf4f82",
+      "autor": "FernandoSch",
+      "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Painel executivo: indicadores reais de produção, ordens, qualidade, OEE, faturamento e pendências."
+    },
+    {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "10c8be2e2b34823d7a4268e1067263acca29bc70",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Acompanhar carteira de pedidos, faturamento e metas comerciais com dados reais."
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "3d289996f59750e32afeaf8fd9afbbd4939f579f",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMPRAS-PEDIDOS-RECEBIMENTO-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Centralizar requisições, cotações, pedidos de compra e conferência de recebimentos."
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "d983acab47d5fac5070d6dc1fb9541838959b95b",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCPEXPLOSAO-MRP-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Calcular necessidades de materiais a partir de BOM, demanda, estoque e reservas."
+    },
+    {
+      "path": "src/pages/engenharia/roteiro-bom/EngenhariaRoteiroBOM.tsx",
+      "sha": "d911e8ef1015578a4dfc645faeb876dded7fd0c0",
+      "autor": "FernandoSch",
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Manter estrutura BOM, componentes, perdas, versões e dados técnicos de fabricação."
+    },
+    {
+      "path": "src/pages/producao/controle-reciclados/ControleReciclados.tsx",
+      "sha": "bdd1ab2f8cf18ebe8dca9f21b579ea187fce5af0",
+      "autor": "FernandoSch",
+      "revisao": "REV-CONTROLE-RECICLADOS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Consultar aproveitamento e reciclagem com rastreabilidade, quantidades, créditos, custos e aprovações."
+    },
+    {
+      "path": "src/pages/financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "3bc91c5fa7ba079889d13e33bd6ecc3c46b78a3b",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-DREGERENCIAL-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "DRE realizado a partir de baixas financeiras reais por competência e centro de custo."
+    },
+    {
+      "path": "src/pages/financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "47ea51f5d5f0e838185dd0585b4ad2422332cf03",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Administrar a hierarquia e classificação do plano de contas por empresa."
+    },
+    {
+      "path": "src/pages/financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "7c043d9c9d127000c7f1c8c670dc41b10a71b61e",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CENTRO-CUSTOS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Consultar centros de custos, rateios e custos industriais."
+    },
+    {
+      "path": "src/pages/financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "ac945ddcf16ccf88ef9087508886becea6f6e3c5",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
+      "finalidade": "Consultar títulos e parcelas e acessar o fluxo de baixa financeira autorizado."
     }
   ]
 }

@@ -54,6 +54,7 @@ import './styles/erp-action-contract-20261101.css'
 import './styles/erp-premium-global-20261108.css'
 // Sistema visual v2: chrome navy, superfície neutra e uma cor de ação (REV-INDUSTRIAL-DS-20261108-01).
 import './styles/erp-industrial-ds-20261108.css'
+import './styles/erp-padrao-visual-global-20261203.css'
 import './styles/rh-employee-wireframe.css'
 
 const PagePrincipal = lazy(() => import('./pages/PagePrincipal'))
@@ -90,9 +91,9 @@ const AccessControlSettings = lazy(() => import('./pages/AccessControlSettings')
 const CentralAjuda = lazy(() => import('./pages/CentralAjuda'))
 const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/FinanceiroWorkspace'))
 const FinanceiroCentralTitulos = lazyPage(() => import('./pages/Financeiro/Financeiro_Central_Titulos'), 'FinanceiroCentralTitulos')
-const FinanceiroCentroCustos = lazyPage(() => import('./pages/Financeiro/Financeiro_Centro_de_Custos'), 'FinanceiroCentroCustos')
-const FinanceiroDREGerencial = lazyPage(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'), 'FinanceiroDREGerencial')
-const FinanceiroPlanoContas = lazyPage(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'), 'FinanceiroPlanoContas')
+const FinanceiroCentroCustos = lazyPage(() => import('./pages/financeiro/centro-custos/FinanceiroCentroCustos'), 'FinanceiroCentroCustos')
+const FinanceiroDREGerencial = lazyPage(() => import('./pages/financeiro/dre-gerencial/FinanceiroDREGerencial'), 'FinanceiroDREGerencial')
+const FinanceiroPlanoContas = lazyPage(() => import('./pages/financeiro/plano-contas/FinanceiroPlanoContas'), 'FinanceiroPlanoContas')
 const FinanceiroRetificacaoAuditavel = lazyPage(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'), 'FinanceiroRetificacaoAuditavel')
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
@@ -178,6 +179,14 @@ const EngenhariaCentral = lazyPage(() => import('./pages/EngenhariaCentral'), 'E
 const CentraisIndustriais = lazyPage(() => import('./pages/CentraisIndustriais'), 'CentraisIndustriais')
 const MetrologiaIndustrial = lazyPage(() => import('./pages/qualidade/MetrologiaIndustrial'), 'MetrologiaIndustrial')
 const MRPIndustrial = lazyPage(() => import('./pages/MRPIndustrial'), 'MRPIndustrial')
+
+const DiretoriaPainelExecutivo = lazyPage(() => import('./pages/diretoria/painel-executivo/DiretoriaPainelExecutivo'), 'DiretoriaPainelExecutivo')
+const ComercialPedidosFaturamento = lazyPage(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'), 'ComercialPedidosFaturamento')
+const ComprasPedidosRecebimento = lazyPage(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'), 'ComprasPedidosRecebimento')
+const PCPExplosaoMRP = lazyPage(() => import('./pages/pcp/explosao-mrp/PCPExplosaoMRP'), 'PCPExplosaoMRP')
+const EngenhariaRoteiroBOM = lazyPage(() => import('./pages/engenharia/roteiro-bom/EngenhariaRoteiroBOM'), 'EngenhariaRoteiroBOM')
+const ControleReciclados = lazyPage(() => import('./pages/producao/controle-reciclados/ControleReciclados'), 'ControleReciclados')
+const FinanceiroBaixaTitulo = lazyPage(() => import('./pages/financeiro/baixa-titulo/FinanceiroBaixaTitulo'), 'FinanceiroBaixaTitulo')
 const OperacaoIndustrial = lazyPage(() => import('./pages/OperacaoIndustrial'), 'OperacaoIndustrial')
 const QualidadeIndustrial = lazyPage(() => import('./pages/QualidadeIndustrial'), 'QualidadeIndustrial')
 const QualidadeRNC = lazyPage(() => import('./pages/QualidadeRNC'), 'QualidadeRNC')
@@ -318,6 +327,13 @@ export default function AppEntryV2() {
                <Route path="financeiro/centro-custos" element={<QualityPlanGate><FinanceiroCentroCustos /></QualityPlanGate>} />
                <Route path="financeiro/dre-gerencial" element={<QualityPlanGate><FinanceiroDREGerencial /></QualityPlanGate>} />
                <Route path="financeiro/plano-contas" element={<QualityPlanGate><FinanceiroPlanoContas /></QualityPlanGate>} />
+               <Route path="financeiro/baixa-titulo" element={<QualityPlanGate><FinanceiroBaixaTitulo /></QualityPlanGate>} />
+               <Route path="diretoria/painel-executivo" element={<QualityPlanGate><DiretoriaPainelExecutivo /></QualityPlanGate>} />
+               <Route path="comercial/pedidos-faturamento" element={<QualityPlanGate><ComercialPedidosFaturamento /></QualityPlanGate>} />
+               <Route path="compras/pedidos-recebimento" element={<QualityPlanGate><ComprasPedidosRecebimento /></QualityPlanGate>} />
+               <Route path="pcp/explosao-mrp" element={<QualityPlanGate><PCPExplosaoMRP /></QualityPlanGate>} />
+               <Route path="pcp/controle-reciclados" element={<QualityPlanGate><ControleReciclados /></QualityPlanGate>} />
+               <Route path="engenharia/roteiro-bom" element={<QualityPlanGate><EngenhariaRoteiroBOM /></QualityPlanGate>} />
                <Route path="financeiro/retificacao-auditavel" element={<QualityPlanGate><FinanceiroRetificacaoAuditavel /></QualityPlanGate>} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
