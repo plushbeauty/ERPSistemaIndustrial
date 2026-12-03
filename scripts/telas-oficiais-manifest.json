@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 265,
+  "totalTelas": 266,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -2139,6 +2139,15 @@
       "revisao": "REV-QUALITY-PLAN-GATE-PCP-20261203-01 — rota canônica de OP alinhada ao plano OURO, mantendo validação de Master e tenant.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "CONSOLIDAÇÃO ADITIVA AUTORIZADA; sem duplicidade de catálogo."
+    },
+    {
+      "path": "scripts/verify-quality-tablet-contract.mjs",
+      "sha": "2d0a28aacc834cca3ec0d1f89a1afaa147d6ca2a",
+      "autor": "FernandoSch",
+      "revisao": "REV-QUALITY-TABLET-CONTRACT-20261203-02",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "ATUALIZAÇÃO DO GATE PARA O CATÁLOGO CANÔNICO AUTORIZADA EM 2026-12-03.",
+      "finalidade": "Validar navegação, acessibilidade e preservação do Tablet SGQ lendo o catálogo canônico de Qualidade."
     }
   ]
 }
