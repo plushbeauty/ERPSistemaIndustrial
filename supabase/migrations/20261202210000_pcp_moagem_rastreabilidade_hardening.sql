@@ -21,7 +21,7 @@ as $function$
 declare
   v_empresa_id uuid := public.erp_current_empresa_id();
   v_empresa_usuario uuid;
-  v_desc varchar(200);
+  v_desc text;
 begin
   if auth.uid() is null or v_empresa_id is null then
     raise exception 'Sessão e empresa ativa são obrigatórias.' using errcode = '42501';
@@ -173,6 +173,7 @@ begin
      or p_peso_total_kg is null
      or p_peso_total_kg <= 0
      or p_peso_total_kg::text in ('NaN', 'Infinity', '-Infinity')
+     or p_componentes is null
      or jsonb_typeof(p_componentes) <> 'array'
      or jsonb_array_length(p_componentes) < 2 then
     raise exception 'Código, lote virgem, peso positivo e componentes são obrigatórios.' using errcode = '22023';
