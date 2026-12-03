@@ -1837,7 +1837,7 @@
     },
     {
       "path": "src/pages/producao/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "7a96dbfada45e69958a6996576a147ef05985777",
+      "sha": "4525551fd48672ec7b125a5d7cc5e295cfaa1580",
       "autor": "FernandoSch",
       "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.",
       "aprovadaEm": "2026-12-03",
