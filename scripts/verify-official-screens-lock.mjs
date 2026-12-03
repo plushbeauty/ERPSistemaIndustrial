@@ -164,6 +164,7 @@ const oficiais = [
   { path: 'src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx', sha: 'dfcde0461b02a504ffa1940de3a5e2d37cde1b8f', label: 'PCP / Wrapper de OP com RBAC e tenant' },
   { path: 'src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx', sha: '4bf41bd265065f1cbef20dcd56fd013af5aa138e', label: 'Estoque / Movimentações e saldo com RBAC, paginação e razão real' },
   { path: 'src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx', sha: '44f0d4b4e01b38488d2ed967186c1b99b3e394ca', label: 'Estoque / Rota canônica da tela de movimentação e saldo' },
+  { path: 'src/help/contextualHelpCatalog.ts', sha: '33c4b4779d59ab29eb74eec3d15eac2ca05ca4a5', label: 'Ajuda contextual / finalidade, revisão, campos e ações das rotas oficiais 2026-12-03' },
   { path: 'src/AppEntryV2.tsx', sha: 'e621ceaf847dce82d4875dd7c3dda98982534ba9', label: 'Rotas canônicas /pageprincipal para módulos PCP, produção, manutenção e estoque — REV-ROTAS-CANONICAS-MODULOS-20261203-01' },
   { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: 'bd622430f5a368916ff10492317a11a652e73c5f', label: 'Shell global / acesso direto aos painéis Tablet por setor e selo ATUALIZADO laranja — REV-TABLET-ROOT-NAV-20261203-01' },
   { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'ff55c3f25d6bcf7ec6982d89346a625c22aae6f6', label: 'Tablet / cards atualizados com borda, faixa e badge ATUALIZADO em laranja — REV-TABLET-CARDS-ORANGE-20261203-01' },
