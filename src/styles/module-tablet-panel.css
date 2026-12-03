@@ -159,15 +159,24 @@
 }
 
 .module-tablet-card-updated {
-  border: 1px solid #9ed5ea;
-  background: linear-gradient(180deg, #fff 0%, #eff9fe 100%);
-  box-shadow: none;
+  border: 1px solid #F97316;
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%);
+  box-shadow: inset 0 0 0 1px rgb(249 115 22 / 10%);
 }
 
 .module-tablet-card-updated:hover {
-  border-color: #28a8d7;
-  background: #fff;
-  box-shadow: 0 8px 18px rgb(26 112 158 / 14%);
+  border-color: #EA580C;
+  background: linear-gradient(180deg, #FFEDD5 0%, #FED7AA 100%);
+  box-shadow: 0 8px 18px rgb(234 88 12 / 18%);
+}
+
+.module-tablet-card-updated .module-tablet-card-icon {
+  background: linear-gradient(145deg, #F97316, #C2410C 76%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 4px 9px rgb(194 65 12 / 20%);
+}
+
+.module-tablet-card-updated strong {
+  color: #9A3412;
 }
 
 .module-tablet-card-badge {
