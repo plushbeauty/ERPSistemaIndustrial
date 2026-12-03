@@ -36,7 +36,6 @@ import {
   type StockMovement,
   type StockProduct,
 } from '../../lib/stockControl'
-import StockScanner from '../../components/StockScanner'
 import VendasLayout from '../VendasLayout'
 import '../styles/synqra-industrial-cockpit-oklch.css'
 
@@ -650,7 +649,13 @@ export default function EstoqueAlmoxarifadoCompact() {
             </>
           )}
 
-          {tab === 'consulta' && <StockScanner companyId={companyId} />}
+          {tab === 'consulta' && (
+            <section className="ic-panel" aria-labelledby="scanner-title">
+              <div className="ic-panel-head"><div><h2 className="ic-panel-title" id="scanner-title">Consulta rápida / leitor de código</h2><p className="ic-panel-note">O leitor USB que funciona como teclado pode preencher este campo; a busca consulta somente produtos carregados do Supabase.</p></div></div>
+              <label className="ic-field"><span className="ic-label">Código ou descrição do produto</span><span className="ic-search"><Search size={14} /><input autoFocus aria-label="Código ou descrição do produto" value={productSearch} onChange={event => setProductSearch(event.target.value)} placeholder="Leia o código de barras ou digite o código" /></span></label>
+              <div className="ic-table-wrap"><table className="ic-table"><thead><tr><th>Código</th><th>Produto</th><th>Saldo</th><th>Unidade</th></tr></thead><tbody>{filterStockProductOptions(products, productSearch).map((product: Product) => <tr key={product.id}><td className="ic-code">{product.codigo}</td><td>{product.nome}</td><td className="ic-number">{numberBR(Number(product.estoque_atual || 0), 6)}</td><td>{product.unidade || '—'}</td></tr>)}{!filterStockProductOptions(products, productSearch).length && <tr><td colSpan={4} className="ic-empty">Nenhum produto encontrado.</td></tr>}</tbody></table></div>
+            </section>
+          )}
 
           {tab === 'inventario' && (
             <section className="ic-panel" aria-labelledby="inventory-title">
