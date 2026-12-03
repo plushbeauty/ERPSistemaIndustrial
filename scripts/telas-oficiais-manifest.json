@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -357,19 +357,19 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
-      "sha": "34b5a49ea60b62b926b9ff04ccb7ac2b5805459a",
+      "sha": "4409090b0e1f68ac95a73657003760f9e66b6f8d",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — o catálogo mestre parava em 2000 SKUs: produto acima disso sumia da listagem, da impressão e das opções de categoria/unidade/cliente. Leitura agora percorre todos os SKUs da empresa por paginação.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-07 — unidade via erp_unidades_medida, preserva endereço e unidade legados, mostra ausência de localização ativa e saldo nulo como desconhecido.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "1c0bb5777e4b7c4d7ec9570aa4e1bd81cd5b6761",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-ENDERECAMENTO-20261202-02 — navegação interna de seis abas renderizada dentro do shell global, sem duplicar cabeçalho ou sidebar.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; validar CI/build antes de publicação."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -1786,6 +1786,22 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/cadastro-produtos/ProdutosWorkspacePanels.tsx",
+      "sha": "4a3c7f343d58c118ace8a133bfbb284de7c751be",
+      "autor": "FernandoSch",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-03 — indicadores reais; saldo nulo permanece desconhecido e não é convertido em zero.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
+    },
+    {
+      "path": "src/pages/cadastro-produtos/useProdutosWorkspaceData.ts",
+      "sha": "18ddcadfe6d30a89aabdfa6a16906a2c781a142d",
+      "autor": "FernandoSch",
+      "revisao": "REV-CATALOGO-PRODUTOS-ENDERECAMENTO-20261202-04 — paginação tenant-scoped de produtos, localizações e catálogo de unidades de medida.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INCREMENTO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; manter contrato existente e validar CI antes de publicação."
     }
   ]
 }
