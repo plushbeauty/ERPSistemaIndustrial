@@ -44,8 +44,12 @@ type RastreabilidadeRow = {
 const fmtKg = (value: number) =>
   Number(value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })
 
-const fmtDate = (value: string) =>
-  value ? new Date(value).toLocaleDateString('pt-BR') : '—'
+const fmtDate = (value: string) => {
+  if (!value) return '—'
+  const dateOnly = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value)
+  if (dateOnly) return `${dateOnly[3]}/${dateOnly[2]}/${dateOnly[1]}`
+  return new Date(value).toLocaleDateString('pt-BR')
+}
 
 export default function ControleMoagemMistura() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
@@ -314,7 +318,7 @@ export default function ControleMoagemMistura() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 id="moagem-title" className="text-lg font-bold text-[#123B50]">Controle de Lotes de Moagem &amp; Mistura</h1>
-            <p className="text-sm text-slate-600">Rastreabilidade por empresa, saldo de material reciclado e balanço de massa</p>
+            <p className="text-sm text-slate-600">Rastreabilidade por empresa, saldo de material reciclado e balanço de massa · fluxo de resíduos de injeção separado da borracha prensada</p>
           </div>
           <button type="button" className="erp-btn-secondary min-h-10" onClick={() => void carregarDados()} disabled={loading}>Atualizar dados</button>
         </div>
