@@ -9,6 +9,11 @@ const files = [
   'src/components/TabletModulos/Qualidade/qualityTabletModules.ts',
   'src/components/TabletModulos/PCP/pcpTabletModules.ts',
   'src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts',
+  'src/components/TabletModulos/Compras/comprasTabletModules.ts',
+  'src/components/TabletModulos/Comercial/comercialTabletModules.ts',
+  'src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts',
+  'src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts',
+  'src/components/TabletModulos/RH/rhTabletModules.ts',
   'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts',
   'src/components/TabletModulos/Fiscal/fiscalTabletModules.ts',
   'src/components/TabletModulos/Estoque/estoqueTabletModules.ts',
@@ -37,7 +42,7 @@ for (const file of files) {
   }
 }
 
-for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes']) {
+for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh']) {
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
 }
