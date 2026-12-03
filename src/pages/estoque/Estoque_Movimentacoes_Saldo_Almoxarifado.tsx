@@ -23,8 +23,8 @@ import {
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import {
   filterStockMovements,
   filterStockProductOptions,
@@ -34,9 +34,9 @@ import {
   summarizeStock,
   type StockMovement,
   type StockProduct,
-} from '../lib/stockControl'
-import StockScanner from '../components/StockScanner'
-import VendasLayout from './VendasLayout'
+} from '../../lib/stockControl'
+import StockScanner from '../../components/StockScanner'
+import VendasLayout from '../VendasLayout'
 import '../styles/synqra-industrial-cockpit-oklch.css'
 
 type Tab = 'saldo' | 'consulta' | 'entrada' | 'saida' | 'transferencia' | 'almox' | 'producao' | 'historico' | 'inventario'
@@ -109,6 +109,9 @@ export default function EstoqueAlmoxarifadoCompact() {
   const [defectText, setDefectText] = useState('')
   const [selectedOp, setSelectedOp] = useState('')
   const [busy, setBusy] = useState(false)
+  const [canMove, setCanMove] = useState(false)
+  const [canManageInventory, setCanManageInventory] = useState(false)
+  const [canReadProduction, setCanReadProduction] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [showHelp, setShowHelp] = useState(false)
@@ -130,8 +133,29 @@ export default function EstoqueAlmoxarifadoCompact() {
     setBusy(true)
     setError('')
     try {
-      const company = await supabase.rpc('erp_current_empresa_id')
-      if (company.error || !company.data) throw company.error ?? new Error('Empresa da sessão não identificada.')
+      const [company, inventoryRead, inventoryCreate, inventoryUpdate, movePermission, managePermission, productionRead, productionCreate, productionUpdate, productsRead, purchasesRead, salesRead] = await Promise.all([
+        supabase.rpc('erp_current_empresa_id'),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.create' }),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.update' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'estoque', p_acao: 'movimentar' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'estoque', p_acao: 'editar' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.create' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.update' }),
+        supabase.rpc('erp_has_permission', { p_code: 'products.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'purchases.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'sales.read' }),
+      ])
+      for (const result of [company, inventoryRead, inventoryCreate, inventoryUpdate, movePermission, managePermission, productionRead, productionCreate, productionUpdate, productsRead, purchasesRead, salesRead]) if (result.error) throw result.error
+      if (!company.data) throw new Error('Empresa da sessão não identificada.')
+      if (inventoryRead.data !== true && inventoryCreate.data !== true && inventoryUpdate.data !== true) throw new Error('Perfil sem permissão para consultar o estoque (inventory.read).')
+      const canReadOPs = productionRead.data === true || productionCreate.data === true || productionUpdate.data === true
+      const canReadProducts = inventoryRead.data === true || productsRead.data === true || purchasesRead.data === true || salesRead.data === true || canReadOPs
+      if (!canReadProducts) throw new Error('Perfil sem permissão para consultar o catálogo de produtos.')
+      setCanMove(movePermission.data === true)
+      setCanManageInventory(managePermission.data === true)
+      setCanReadProduction(canReadOPs)
       const id = String(company.data)
       const [productRows, locationRows, warehouseRows, movementRows, opRows] = await Promise.all([
         fetchAllPages<Product>((rangeFrom, rangeTo) => supabase
@@ -161,12 +185,12 @@ export default function EstoqueAlmoxarifadoCompact() {
           .eq('empresa_id', id)
           .order('created_at', { ascending: false })
           .range(rangeFrom, rangeTo)),
-        fetchAllPages<OP>((rangeFrom, rangeTo) => supabase
+        canReadOPs ? fetchAllPages<OP>((rangeFrom, rangeTo) => supabase
           .from('erp_ordens_producao')
           .select('id,numero_op,produto_id,quantidade,status', { count: 'exact' })
           .eq('empresa_id', id)
           .order('created_at', { ascending: false })
-          .range(rangeFrom, rangeTo)),
+          .range(rangeFrom, rangeTo)) : Promise.resolve([] as OP[]),
       ])
       setCompanyId(id)
       setProducts(productRows)
@@ -213,6 +237,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function startInventory() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para iniciar inventário.'); return }
     setBusy(true)
     setError('')
     try {
@@ -231,6 +256,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function countInventory(item: InventoryItem) {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para registrar contagens.'); return }
     if (!inventoryId) return
     const counted = Number(countDraft[item.id])
     if (!Number.isFinite(counted) || counted < 0) {
@@ -256,6 +282,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function adjustInventory(item: InventoryItem) {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para ajustar saldos.'); return }
     if (!inventoryId) return
     setBusy(true)
     try {
@@ -275,6 +302,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function closeInventory() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para encerrar inventário.'); return }
     if (!inventoryId) return
     setBusy(true)
     try {
@@ -317,6 +345,8 @@ export default function EstoqueAlmoxarifadoCompact() {
   useEffect(() => { setInventoryPage(current => Math.min(current, inventoryPageCount - 1)) }, [inventoryPageCount])
 
   async function movement(type: 'entrada' | 'saida') {
+    if (type === 'entrada') { setError('Entrada manual bloqueada pela RPC do razão de estoque. Utilize Recebimento de Materiais para registrar entradas com documento fiscal.'); return }
+    if (!canMove) { setError('Permissão Estoque · Movimentar necessária para registrar saídas.'); return }
     const qty = Number(quantity)
     if (!productId) { setError('Selecione um produto.'); return }
     if (!Number.isFinite(qty) || qty <= 0) { setError('Informe uma quantidade maior que zero.'); return }
@@ -359,6 +389,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function transfer() {
+    if (!canMove) { setError('Permissão Estoque · Movimentar necessária para transferir materiais.'); return }
     const qty = Number(quantity)
     if (!productId || !locationId || !targetLocation || !Number.isFinite(qty) || qty <= 0) {
       setError('Informe produto, origem, destino e quantidade válida.')
@@ -392,6 +423,8 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function confirmProduction() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para conferir produção e lançar no estoque.'); return }
+    if (!canReadProduction) { setError('Perfil sem permissão production.read para consultar ordens de produção.'); return }
     if (!selectedOp) { setError('Selecione a OP.'); return }
     const foundQuantity = Number(found)
     const badQuantity = Number(bad)
@@ -473,7 +506,7 @@ export default function EstoqueAlmoxarifadoCompact() {
               <button type="button" className="ic-btn" onClick={() => void load()} disabled={busy}>
                 <RefreshCw size={14} /> {busy ? 'Atualizando…' : 'Atualizar'}
               </button>
-              <button type="button" className="ic-btn ic-btn--action" onClick={() => selectTab('entrada')}><PackagePlus size={14} /> Entrada</button>
+              <Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action"><PackagePlus size={14} /> Recebimento</Link>
             </div>
           </div>
         </section>
@@ -606,10 +639,10 @@ export default function EstoqueAlmoxarifadoCompact() {
                   <button type="button" className="ic-btn ic-btn--sm" disabled={stockPage + 1 >= stockPageCount} onClick={() => setStockPage(current => Math.min(stockPageCount - 1, current + 1))}>Próxima</button>
                 </div>
                 <div className="ic-mobile-actions no-print">
-                  <button type="button" className="ic-btn ic-btn--action" onClick={() => selectTab('entrada')}><PackagePlus size={14} /> Entrada</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('saida')}><PackageMinus size={14} /> Saída</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('transferencia')}><ArrowRightLeft size={14} /> Transferência</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('inventario')}><ClipboardCheck size={14} /> Inventário</button>
+                  <Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action"><PackagePlus size={14} /> Recebimento</Link>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('saida')} disabled={!canMove}><PackageMinus size={14} /> Saída</button>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('transferencia')} disabled={!canMove}><ArrowRightLeft size={14} /> Transferência</button>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('inventario')} disabled={!canManageInventory}><ClipboardCheck size={14} /> Inventário</button>
                 </div>
               </section>
               <div className="ic-alert ic-alert--warning"><AlertTriangle size={15} />O saldo é o total ERP do produto. O endereço exibido é o padrão cadastrado; não há saldo por endereço no contrato atual. O período filtra as movimentações.</div>
@@ -627,8 +660,8 @@ export default function EstoqueAlmoxarifadoCompact() {
                 </div>
                 <div className="ic-panel-actions no-print">
                   {!inventoryId
-                    ? <button type="button" className="ic-btn ic-btn--action" disabled={busy} onClick={() => void startInventory()}><ClipboardCheck size={14} /> Iniciar inventário</button>
-                    : <button type="button" className="ic-btn ic-btn--danger" disabled={busy} onClick={() => void closeInventory()}>Encerrar inventário</button>}
+                    ? <button type="button" className="ic-btn ic-btn--action" disabled={busy || !canManageInventory} onClick={() => void startInventory()}><ClipboardCheck size={14} /> Iniciar inventário</button>
+                    : <button type="button" className="ic-btn ic-btn--danger" disabled={busy || !canManageInventory} onClick={() => void closeInventory()}>Encerrar inventário</button>}
                 </div>
               </div>
               {inventoryId ? (
@@ -654,7 +687,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                               <td className="ic-number">{numberBR(expected, 6)}</td>
                               <td><input aria-label={`Quantidade contada de ${product?.codigo || item.produto_id}`} type="number" min="0" step="any" value={countDraft[item.id] ?? (item.quantidade_contada ?? '')} onChange={event => setCountDraft(current => ({ ...current, [item.id]: event.target.value }))} /></td>
                               <td><span className={`ic-badge ${item.divergencia === null ? '' : Number(item.divergencia) === 0 ? 'ic-badge--ok' : 'ic-badge--danger'}`}>{item.divergencia === null ? 'Pendente' : Number(item.divergencia) === 0 ? 'OK' : numberBR(Number(item.divergencia), 6)}</span></td>
-                              <td><div className="ic-actions"><button type="button" className="ic-btn ic-btn--sm" disabled={busy} onClick={() => void countInventory(item)}>Gravar contagem</button><button type="button" className="ic-btn ic-btn--sm" disabled={busy || item.quantidade_contada === null || item.ajustado || Number(item.divergencia || 0) === 0} onClick={() => void adjustInventory(item)}>Ajustar estoque</button></div></td>
+                              <td><div className="ic-actions"><button type="button" className="ic-btn ic-btn--sm" disabled={busy || !canManageInventory} onClick={() => void countInventory(item)}>Gravar contagem</button><button type="button" className="ic-btn ic-btn--sm" disabled={busy || !canManageInventory || item.quantidade_contada === null || item.ajustado || Number(item.divergencia || 0) === 0} onClick={() => void adjustInventory(item)}>Ajustar estoque</button></div></td>
                             </tr>
                           )
                         })}
@@ -671,8 +704,8 @@ export default function EstoqueAlmoxarifadoCompact() {
             </section>
           )}
 
-          {tab === 'entrada' && <MovementForm title="Dar entrada no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('entrada')} busy={busy} />}
-          {tab === 'saida' && <MovementForm title="Dar saída no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('saida')} busy={busy} />}
+          {tab === 'entrada' && <section className="ic-panel"><div className="ic-alert ic-alert--warning"><AlertTriangle size={15} />Entrada manual não é permitida pela RPC do razão de estoque. Registre entradas pelo Recebimento de Materiais, com documento de origem e validações fiscais.</div><div className="ic-actions"><Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action">Abrir Recebimento de Materiais</Link></div></section>}
+          {tab === 'saida' && <MovementForm title="Dar saída no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('saida')} busy={busy} canMove={canMove} />}
 
           {tab === 'transferencia' && (
             <section className="ic-panel" aria-labelledby="transfer-title">
@@ -682,7 +715,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                 <Select label="Origem" value={locationId} onChange={setLocationId} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <Select label="Destino" value={targetLocation} onChange={setTargetLocation} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <label className="ic-field"><span className="ic-label">Quantidade</span><input type="number" min="0" step="any" value={quantity} onChange={event => setQuantity(event.target.value)} /></label>
-                <div className="ic-actions ic-span-2"><button type="submit" className="ic-btn ic-btn--action" disabled={busy}><ArrowRightLeft size={14} /> Transferir</button></div>
+                <div className="ic-actions ic-span-2"><button type="submit" className="ic-btn ic-btn--action" disabled={busy || !canMove}><ArrowRightLeft size={14} /> Transferir</button></div>
               </form>
             </section>
           )}
@@ -717,7 +750,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                 <label className="ic-field"><span className="ic-label">Quantidade defeituosa</span><input type="number" min="0" step="any" value={bad} onChange={event => setBad(event.target.value)} /></label>
                 <Select label="Endereço das peças boas" value={locationId} onChange={setLocationId} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <label className="ic-field ic-span-2"><span className="ic-label">Defeitos para Qualidade</span><textarea rows={4} value={defectText} onChange={event => setDefectText(event.target.value)} placeholder={'Rebarba:200\nMancha:150\nDimensão fora:150:observação'} /></label>
-                <div className="ic-actions ic-span-2"><button type="button" className="ic-btn ic-btn--action" disabled={busy} onClick={() => void confirmProduction()}><ClipboardCheck size={14} /> Conferir e lançar</button></div>
+                <div className="ic-actions ic-span-2"><button type="button" className="ic-btn ic-btn--action" disabled={busy || !canManageInventory || !canReadProduction} onClick={() => void confirmProduction()}><ClipboardCheck size={14} /> Conferir e lançar</button></div>
               </div>
               <div className="ic-kpis">
                 <article className="ic-kpi"><div className="ic-kpi-label">Planejada</div><div className="ic-kpi-value">{ops.find(op => op.id === selectedOp)?.quantidade ?? '—'}</div></article>
@@ -768,7 +801,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   )
 }
 
-function MovementForm({ title, productId, setProductId, productSearch, setProductSearch, locationId, setLocationId, quantity, setQuantity, documento, setDocumento, origem, setOrigem, observacao, setObservacao, products, locations, action, busy }: {
+function MovementForm({ title, productId, setProductId, productSearch, setProductSearch, locationId, setLocationId, quantity, setQuantity, documento, setDocumento, origem, setOrigem, observacao, setObservacao, products, locations, action, busy, canMove }: {
   title: string
   productId: string
   setProductId: (value: string) => void
@@ -788,6 +821,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
   locations: Location[]
   action: () => void
   busy: boolean
+  canMove: boolean
 }) {
   const selected = products.find(product => product.id === productId)
   const matches = filterStockProductOptions(products, productSearch)
@@ -820,7 +854,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
           {selected && isEntry && qty > 0 && <div className="ic-alert ic-alert--success ic-span-2"><CheckCircle2 size={15} />Novo saldo estimado: {numberBR(balance + qty, 6)} {selected.unidade || ''}.</div>}
           <div className="ic-actions ic-span-2">
             <button type="button" className="ic-btn" onClick={() => { setProductSearch(''); setProductId(''); setLocationId(''); setQuantity(''); setDocumento(''); setObservacao('') }}><X size={14} /> Limpar formulário</button>
-            <button type="submit" className="ic-btn ic-btn--action" disabled={busy || !selected || !locationId || qty <= 0 || (!isEntry && qty > balance)}>{busy ? 'Gravando…' : title}</button>
+            <button type="submit" className="ic-btn ic-btn--action" disabled={busy || !canMove || !selected || !locationId || qty <= 0 || (!isEntry && qty > balance)}>{busy ? 'Gravando…' : title}</button>
           </div>
         </div>
       </form>
