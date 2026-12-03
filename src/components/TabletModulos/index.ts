@@ -14,3 +14,5 @@ export { comercialTabletModules } from './Comercial/comercialTabletModules'
 export { engenhariaTabletModules } from './Engenharia/engenhariaTabletModules'
 export { controladoriaTabletModules } from './Controladoria/controladoriaTabletModules'
 export { rhTabletModules } from './RH/rhTabletModules'
+
+export { default as PCPTabletMenuModal } from './PCP/PCPTabletMenuModal'
