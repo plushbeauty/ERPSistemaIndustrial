@@ -133,8 +133,29 @@ export default function EstoqueAlmoxarifadoCompact() {
     setBusy(true)
     setError('')
     try {
-      const company = await supabase.rpc('erp_current_empresa_id')
-      if (company.error || !company.data) throw company.error ?? new Error('Empresa da sessão não identificada.')
+      const [company, inventoryRead, inventoryCreate, inventoryUpdate, movePermission, managePermission, productionRead, productionCreate, productionUpdate, productsRead, purchasesRead, salesRead] = await Promise.all([
+        supabase.rpc('erp_current_empresa_id'),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.create' }),
+        supabase.rpc('erp_has_permission', { p_code: 'inventory.update' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'estoque', p_acao: 'movimentar' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'estoque', p_acao: 'editar' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.create' }),
+        supabase.rpc('erp_has_permission', { p_code: 'production.update' }),
+        supabase.rpc('erp_has_permission', { p_code: 'products.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'purchases.read' }),
+        supabase.rpc('erp_has_permission', { p_code: 'sales.read' }),
+      ])
+      for (const result of [company, inventoryRead, inventoryCreate, inventoryUpdate, movePermission, managePermission, productionRead, productionCreate, productionUpdate, productsRead, purchasesRead, salesRead]) if (result.error) throw result.error
+      if (!company.data) throw new Error('Empresa da sessão não identificada.')
+      if (inventoryRead.data !== true && inventoryCreate.data !== true && inventoryUpdate.data !== true) throw new Error('Perfil sem permissão para consultar o estoque (inventory.read).')
+      const canReadOPs = productionRead.data === true || productionCreate.data === true || productionUpdate.data === true
+      const canReadProducts = inventoryRead.data === true || productsRead.data === true || purchasesRead.data === true || salesRead.data === true || canReadOPs
+      if (!canReadProducts) throw new Error('Perfil sem permissão para consultar o catálogo de produtos.')
+      setCanMove(movePermission.data === true)
+      setCanManageInventory(managePermission.data === true)
+      setCanReadProduction(canReadOPs)
       const id = String(company.data)
       const [productRows, locationRows, warehouseRows, movementRows, opRows] = await Promise.all([
         fetchAllPages<Product>((rangeFrom, rangeTo) => supabase
@@ -164,12 +185,12 @@ export default function EstoqueAlmoxarifadoCompact() {
           .eq('empresa_id', id)
           .order('created_at', { ascending: false })
           .range(rangeFrom, rangeTo)),
-        fetchAllPages<OP>((rangeFrom, rangeTo) => supabase
+        canReadOPs ? fetchAllPages<OP>((rangeFrom, rangeTo) => supabase
           .from('erp_ordens_producao')
           .select('id,numero_op,produto_id,quantidade,status', { count: 'exact' })
           .eq('empresa_id', id)
           .order('created_at', { ascending: false })
-          .range(rangeFrom, rangeTo)),
+          .range(rangeFrom, rangeTo)) : Promise.resolve([] as OP[]),
       ])
       setCompanyId(id)
       setProducts(productRows)
@@ -320,6 +341,8 @@ export default function EstoqueAlmoxarifadoCompact() {
   useEffect(() => { setInventoryPage(current => Math.min(current, inventoryPageCount - 1)) }, [inventoryPageCount])
 
   async function movement(type: 'entrada' | 'saida') {
+    if (type === 'entrada') { setError('Entrada manual bloqueada pela RPC do razão de estoque. Utilize Recebimento de Materiais para registrar entradas com documento fiscal.'); return }
+    if (!canMove) { setError('Permissão Estoque · Movimentar necessária para registrar saídas.'); return }
     const qty = Number(quantity)
     if (!productId) { setError('Selecione um produto.'); return }
     if (!Number.isFinite(qty) || qty <= 0) { setError('Informe uma quantidade maior que zero.'); return }
@@ -362,6 +385,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function transfer() {
+    if (!canMove) { setError('Permissão Estoque · Movimentar necessária para transferir materiais.'); return }
     const qty = Number(quantity)
     if (!productId || !locationId || !targetLocation || !Number.isFinite(qty) || qty <= 0) {
       setError('Informe produto, origem, destino e quantidade válida.')
@@ -395,6 +419,8 @@ export default function EstoqueAlmoxarifadoCompact() {
   }
 
   async function confirmProduction() {
+    if (!canManageInventory) { setError('Permissão Estoque · Editar necessária para conferir produção e lançar no estoque.'); return }
+    if (!canReadProduction) { setError('Perfil sem permissão production.read para consultar ordens de produção.'); return }
     if (!selectedOp) { setError('Selecione a OP.'); return }
     const foundQuantity = Number(found)
     const badQuantity = Number(bad)
@@ -609,7 +635,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                   <button type="button" className="ic-btn ic-btn--sm" disabled={stockPage + 1 >= stockPageCount} onClick={() => setStockPage(current => Math.min(stockPageCount - 1, current + 1))}>Próxima</button>
                 </div>
                 <div className="ic-mobile-actions no-print">
-                  <button type="button" className="ic-btn ic-btn--action" onClick={() => selectTab('entrada')}><PackagePlus size={14} /> Entrada</button>
+                  <Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action"><PackagePlus size={14} /> Recebimento</Link>
                   <button type="button" className="ic-btn" onClick={() => selectTab('saida')} disabled={!canMove}><PackageMinus size={14} /> Saída</button>
                   <button type="button" className="ic-btn" onClick={() => selectTab('transferencia')} disabled={!canMove}><ArrowRightLeft size={14} /> Transferência</button>
                   <button type="button" className="ic-btn" onClick={() => selectTab('inventario')} disabled={!canManageInventory}><ClipboardCheck size={14} /> Inventário</button>
@@ -791,6 +817,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
   locations: Location[]
   action: () => void
   busy: boolean
+  canMove: boolean
 }) {
   const selected = products.find(product => product.id === productId)
   const matches = filterStockProductOptions(products, productSearch)
