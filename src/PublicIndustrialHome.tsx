@@ -283,6 +283,7 @@ export default function PublicIndustrialHome() {
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
+        <a className="ph-ghost cp-demo-launch" href="/tela-teste-cadastro-produto">TELA DE TESTE</a>
         <button className="ph-ghost" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
