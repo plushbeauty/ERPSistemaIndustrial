@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 244,
+  "totalTelas": 260,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1797,11 +1797,11 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "ea7cd5ef04a872e2848e5675ec919e915e00f5ec",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-COMPACTO-20261104-01 — ordem do proprietário: \"o tablet qualidade muito grande, diminuir ... arrumar os cards\".",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "AGUARDANDO APROVACAO VISUAL DO PROPRIETARIO no preview do Vercel"
+      "sha": "1a2be46f3929765e73213b34ae93531c3df39e60",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — tratamento laranja para cards novos/atualizados, preservando azul/navy nas ações.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
     },
     {
       "path": "src/styles/planos-industrial-20261106.css",
@@ -1969,6 +1969,134 @@
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
       "finalidade": "Retificação auditável de títulos com fluxo transacional e trilha financeira imutável."
+    },
+    {
+      "path": "src/AppEntryV2.tsx",
+      "sha": "19265db825a9f2ab3afa85cf0b06f5081720366f",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ROTAS-CANONICAS-MODULOS-20261203-01 — aliases /pageprincipal/pcp para Moldes, Setup, Terminal, MES, Moagem, manutenção e movimentação de estoque.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "f1c233ecf26a9e121842963257f53efa08ba15d6",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-ROOT-NAV-20261203-01 — entrada direta em painéis Tablet por setor e selo ATUALIZADO em laranja nos atalhos novos.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
+      "sha": "ff55c3f25d6bcf7ec6982d89346a625c22aae6f6",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — cards atualizados com borda/cabeçalho e selo ATUALIZADO em #EA580C.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
+      "sha": "96775a537ac04ee203a775abb8c0973191c1ca8e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-PCP-CANONICO-20261203-01 — cards Gantt, agenda, sequenciamento, OP, moldes, setup, terminal, MES, moagem e MRP.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+      "sha": "52714bee6e8de2d1e6f062f76932c668be26692b",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CHAO-CANONICO-20261203-01 — MES, terminal, setup e reciclados com rotas canônicas e acento laranja.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
+      "sha": "64db73472673d5043e4aac75c331d5c9e7dc3878",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-COMERCIAL-20261203-01 — Pedidos e Faturamento marcado como atualizado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Compras/comprasTabletModules.ts",
+      "sha": "0a22d05de4c72f2f0b80437363e7434e27ce2463",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-COMPRAS-20261203-01 — Pedidos e Recebimento marcado como atualizado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
+      "sha": "42b3fad6e2b8a073d3dce4d771cd750db177ad6d",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-ENGENHARIA-20261203-01 — Roteiro e BOM marcado como atualizado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
+      "sha": "8b9e5829c4db503915772c37d3e7b2109db60456",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-ESTOQUE-20261203-01 — movimentação de estoque apontando para alias canônico.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
+      "sha": "c7838cc373b78d42267f1496149cc131c4dbd5d3",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MANUTENCAO-20261203-01 — ordens TPM e central de manutenção no painel.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
+      "sha": "a501952f0df6b8ff16118bd6e7f7eb0c722a8cbe",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-ADMIN-20261203-01 — Cadastro de Produtos e Fiscal do Produto no painel Admin.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts",
+      "sha": "349955db095bc67a594015726d6274b452de6c70",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-DIRETORIA-20261203-01 — painel executivo com card atualizado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/index.ts",
+      "sha": "149c0d6448aa47039fba12d104bea852f04e8ecb",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-INDEX-20261203-01 — exportação centralizada dos catálogos por setor.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/PCPTabletMenuModal.tsx",
+      "sha": "619d6320df659339f3652eaef1cd167e1603439c",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-TABLET-ORANGE-20261203-01 — atalhos de produção novos com selo ATUALIZADO e contraste.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
+      "sha": "f2eb853376dd54807f3fbb6b0edad2ec8deb235e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-QUALIDADE-INSPECAO-20261203-01 — Inspeção em Processo marcada como tela atualizada.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+    },
+    {
+      "path": "scripts/verify-tablet-modules-contract.mjs",
+      "sha": "9e1c05905e25f7ca5fa77896b56de9ac2b4134da",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CONTRACT-DIRETORIA-20261203-01 — valida também o painel da Diretoria.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
     }
   ]
 }
