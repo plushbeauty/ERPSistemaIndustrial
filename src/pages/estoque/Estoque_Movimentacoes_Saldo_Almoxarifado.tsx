@@ -502,7 +502,7 @@ export default function EstoqueAlmoxarifadoCompact() {
               <button type="button" className="ic-btn" onClick={() => void load()} disabled={busy}>
                 <RefreshCw size={14} /> {busy ? 'Atualizando…' : 'Atualizar'}
               </button>
-              <button type="button" className="ic-btn ic-btn--action" onClick={() => { window.location.assign('/pageprincipal/estoque/recebimento-lotes') }}><PackagePlus size={14} /> Recebimento</button>
+              <Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action"><PackagePlus size={14} /> Recebimento</Link>
             </div>
           </div>
         </section>
