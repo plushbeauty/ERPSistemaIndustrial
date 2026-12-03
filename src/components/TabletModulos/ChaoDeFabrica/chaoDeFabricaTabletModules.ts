@@ -4,8 +4,8 @@ import type { TabletModuleItem } from '../types'
 
 export const chaoDeFabricaTabletModules: readonly TabletModuleItem[] = [
   { label: 'Controle de Reciclados', description: 'Consulte rastreabilidade de aproveitamento e transformação de materiais.', route: '/pageprincipal/pcp/controle-reciclados', icon: Recycle, accent: 'orange' },
-  { label: 'MES · Chão de Fábrica', description: 'Monitoramento de máquinas, OPs, produção, refugo e OEE.', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory, accent: 'orange' },
-  { label: 'Terminal da Máquina', description: 'Operação touch por máquina, apontamentos e paradas.', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor, accent: 'orange' },
+  { label: 'MES · Chão de Fábrica', description: 'Monitoramento de máquinas, OPs, produção, refugo e OEE.', route: '/pageprincipal/pcp/chao-fabrica-mes', icon: Factory, accent: 'orange' },
+  { label: 'Terminal da Máquina', description: 'Operação touch por máquina, apontamentos e paradas.', route: '/pageprincipal/pcp/terminal-maquina', icon: Monitor, accent: 'orange' },
   { label: 'Troca de Molde / Setup SMED', description: 'Troca de ferramental com cronômetro e checklist.', route: '/pageprincipal/pcp/troca-molde-setup', icon: Wrench, accent: 'orange' },
   { label: 'Portal do Operador', description: 'Acesso operacional com identificação por crachá.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: UserCheck },
   { label: 'Apontamento · Cartão de Ponto', description: 'Registro de apontamentos do operador.', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: ClipboardList },
