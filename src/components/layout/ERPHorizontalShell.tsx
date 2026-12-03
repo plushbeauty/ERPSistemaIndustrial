@@ -42,6 +42,11 @@ const menus: MenuItem[] = [
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
     { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' },
+    { label: 'Central de Títulos', route: '/pageprincipal/financeiro/central-titulos', icon: FileText },
+    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
+    { label: 'Retificação Financeira Auditável', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck },
     { label: 'Tablet Financeiro (painel flutuante)', route: '/pageprincipal/financeiro', icon: Monitor, action: 'moduleTablet', tabletKey: 'financeiro' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
