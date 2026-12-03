@@ -2093,7 +2093,7 @@
     },
     {
       "path": "scripts/verify-tablet-modules-contract.mjs",
-      "sha": "458941bb813806645162edb8a1a509267848b1ba",
+      "sha": "abfeb3dc42aeedc249a5a2a8acead1291ff90092",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-CONTRACT-ATUALIZADO-20261203-05",
       "aprovadaEm": "2026-12-03",
