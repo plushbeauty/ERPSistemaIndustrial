@@ -165,7 +165,7 @@ export default function ModuleTabletMenuModal({
                 key={label}
                 type="button"
                 disabled={!route}
-                className={`module-tablet-card ${route ? '' : 'module-tablet-card-disabled'}`}
+                className={`module-tablet-card ${route ? '' : 'module-tablet-card-disabled'} ${item.accent === 'orange' ? 'module-tablet-card-updated' : ''}`}
                 title={route ? description : `${description} Rota operacional ainda não integrada.`}
                 onClick={() => route && onNavigate(route)}
               >
