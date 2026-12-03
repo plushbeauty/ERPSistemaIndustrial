@@ -2,7 +2,7 @@ import { BarChart3, ClipboardList, FileText, PackageCheck, Search, ShoppingCart,
 import type { TabletModuleItem } from '../types'
 
 export const comprasTabletModules: readonly TabletModuleItem[] = [
-  { label: 'Pedidos e Recebimento', description: 'Pedidos de compra, conferência e recebimento de materiais.', route: '/pageprincipal/compras/pedidos-recebimento', icon: Truck },
+  { label: 'Pedidos e Recebimento', description: 'Pedidos de compra, conferência e recebimento de materiais.', route: '/pageprincipal/compras/pedidos-recebimento', icon: Truck, accent: 'orange' },
   { label: 'Central de Compras', description: 'Pedidos, requisições e acompanhamento de suprimentos.', route: '/pageprincipal/compras', icon: ShoppingCart },
   { label: 'Solicitação de Compra', description: 'Abra e acompanhe solicitações de compra.', route: '/pageprincipal/compras/solicitacao', icon: FileText },
   { label: 'Requisições', description: 'Consulte requisições e aprovações de materiais.', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
