@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import { ShieldCheck,
   Activity, BarChart3, Boxes, CalendarDays, ClipboardList, Factory, ShoppingCart,
-  FileSliders, Gauge, ListOrdered, PackageSearch, RefreshCw, Wrench, X,
+  FileSliders, Gauge, ListOrdered, PackageSearch, RefreshCw, Recycle, Wrench, X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -42,6 +42,8 @@ const modules: readonly ModuleItem[] = [
   { number: 'P13', label: 'AUDITORIA PCP', description: 'Registro de conformidade, erros e melhorias do PCP.', route: '/pcp/auditoria', icon: ShieldCheck },
   { number: 'P14', label: 'TABLET OPERADOR', description: 'Interface dedicada para apontamento no chão de fábrica.', route: '/pcp/tablet-operador', icon: Factory },
   { number: 'P15', label: 'PROGRAMAÇÃO GANTT', description: 'Programação visual das ordens por máquina e horário.', route: '/pcp/programacao-gantt', icon: CalendarDays },
+  { number: 'P19', label: 'EXPLOSÃO MRP', description: 'Explosão de demanda, disponibilidade e necessidades reais de materiais.', route: '/pageprincipal/pcp/explosao-mrp', icon: Boxes },
+  { number: 'P20', label: 'CONTROLE DE RECICLADOS', description: 'Rastreabilidade de aproveitamento, lotes, quantidades e créditos reais.', route: '/pageprincipal/pcp/controle-reciclados', icon: Recycle },
   { number: 'P18', label: 'CHÃO DE FÁBRICA', description: 'Portal do funcionário: programação individual, CPP e apontamento de produção.', route: '/pcp/portal-operador', icon: Factory },
 ]
 

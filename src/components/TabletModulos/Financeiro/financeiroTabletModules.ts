@@ -18,6 +18,7 @@ export const financeiroTabletModules: readonly FinanceiroTabletModule[] = [
   { label: 'Contas a Receber', description: 'Títulos e parcelas de clientes.', route: '/pageprincipal/financeiro/contas-receber', icon: FileCheck2, accent: 'orange' },
   { label: 'Caixa', description: 'Movimentação e fechamento do caixa.', route: '/pageprincipal/financeiro/caixa', icon: Wallet, accent: 'orange' },
   { label: 'Notas de Débito', description: 'Gestão de notas de débito e comprovantes.', route: '/pageprincipal/financeiro/notas-debito', icon: Archive, accent: 'orange' },
+  { label: 'Baixa de Título', description: 'Consulte títulos e parcelas e registre liquidações autorizadas.', route: '/pageprincipal/financeiro/baixa-titulo', icon: ClipboardList, accent: 'orange' },
   { label: 'Central de Títulos', description: 'Contas a pagar/receber, parcelas e baixas em uma carteira.', route: '/pageprincipal/financeiro/central-titulos', icon: FileText, accent: 'orange' },
   { label: 'Centro de Custos', description: 'Centros, custos fixos e custos industriais por produto.', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator, accent: 'orange' },
   { label: 'DRE Gerencial', description: 'Receitas, despesas e resultado por período e centro de custo.', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3, accent: 'orange' },

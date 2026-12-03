@@ -3,6 +3,8 @@ import { BarChart3, Boxes, ClipboardCheck, ClipboardList, Factory, Gauge, Recycl
 import type { TabletModuleItem } from '../types'
 
 export const pcpTabletModules: readonly TabletModuleItem[] = [
+  { label: 'Explosão MRP', description: 'Exploda a demanda em necessidades reais de materiais.', route: '/pageprincipal/pcp/explosao-mrp', icon: Boxes },
+  { label: 'Controle de Reciclados', description: 'Consulte rastreabilidade, entradas, saídas, créditos e custos reais.', route: '/pageprincipal/pcp/controle-reciclados', icon: Recycle },
   { label: 'Central PCP', description: 'Ordens, processos, estrutura e apontamentos.', route: '/pageprincipal/pcp', icon: Gauge },
   { label: 'Ordens de Produção (OP)', description: 'Listagem, cronograma, materiais BOM e explosão MRP.', route: '/pageprincipal/pcp/ordens-producao', icon: ClipboardList },
   { label: 'Cadastro de Moldes / Ferramentaria', description: 'Cadastro técnico, cavidades, vida útil e manutenção preventiva.', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Wrench },

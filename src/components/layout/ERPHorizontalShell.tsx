@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks } from 'lucide-react'
+import { Bot, Bell, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
@@ -32,6 +32,7 @@ const menus: MenuItem[] = [
   { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
     { label: 'Central de Títulos', route: '/pageprincipal/financeiro/central-titulos', icon: ClipboardList },
+    { label: 'Baixa de Título', route: '/pageprincipal/financeiro/baixa-titulo', icon: FileText, updated: true },
     { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator },
     { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
     { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
@@ -105,6 +106,7 @@ const menus: MenuItem[] = [
   { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sgqTablet' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, children: [
     { label: 'Cadastro e Homologação de Fornecedores', route: '/pageprincipal/cadastros/fornecedores', icon: Users },
     { label: 'Central de Compras', route: '/pageprincipal/compras', icon: ShoppingCart },
+    { label: 'Pedidos e Recebimento', route: '/pageprincipal/compras/pedidos-recebimento', icon: Package, updated: true },
     { label: 'Solicitação de Compra', route: '/pageprincipal/compras/solicitacao', icon: FilePlus2 },
     { label: 'Requisições de Compra', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
     { label: 'Central de compras / RFQ', route: '/pageprincipal/compras/rfq' },
@@ -194,6 +196,12 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const [sessionNivel, setSessionNivel] = useState(0)
   const [sessionPerfil, setSessionPerfil] = useState('')
   const [sessionEmpresa, setSessionEmpresa] = useState('')
+  const [sessionEmpresaId, setSessionEmpresaId] = useState('')
+  const [sessionIsMaster, setSessionIsMaster] = useState(false)
+  const [notificationOpen, setNotificationOpen] = useState(false)
+  const [notifications, setNotifications] = useState<Array<{id:string;titulo:string;mensagem:string;rota_destino:string|null;lida:boolean;created_at:string;setor_destino:string}>>([])
+  const [notificationLoading, setNotificationLoading] = useState(false)
+  const [notificationError, setNotificationError] = useState('')
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -223,6 +231,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       if (!ativo) return
       setSessionNivel(Number(usuario.data?.nivel_admin ?? 0))
       setSessionPerfil(String(usuario.data?.perfil ?? '').trim().toUpperCase())
+      const master = await supabase.rpc('erp_is_master')
+      if (ativo) setSessionIsMaster(master.data === true)
     })()
     return () => { ativo = false }
   }, [])
@@ -238,6 +248,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     void (async () => {
       const tenant = await supabase.rpc('erp_current_empresa_id')
       if (typeof tenant.data !== 'string' || !tenant.data) return
+      setSessionEmpresaId(tenant.data)
       const empresa = await supabase
         .from('erp_empresas')
         .select('nome_fantasia,razao_social')
@@ -333,6 +344,39 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     go(item.route)
   }
 
+  const notificationSector = pathname.includes('/compras') ? 'COMPRAS'
+    : pathname.includes('/financeiro') || pathname.includes('/fiscal') ? 'FINANCEIRO'
+    : pathname.includes('/estoque') ? 'ALMOXARIFADO'
+    : pathname.includes('/qualidade') || pathname.includes('/engenharia') ? 'SGQ'
+    : pathname.includes('/pcp') || pathname.includes('/producao') || pathname.includes('/chao-de-fabrica') || pathname.includes('/manutencao') ? 'PCP'
+    : pathname.includes('/vendas') || pathname.includes('/comercial') ? 'VENDAS'
+    : null
+  const notificationColor = sessionIsMaster || pathname.includes('/diretoria') ? '#16A34A'
+    : notificationSector === 'COMPRAS' ? '#EA580C'
+    : notificationSector === 'PCP' ? '#DC2626'
+    : notificationSector === 'FINANCEIRO' ? '#2563EB'
+    : notificationSector === 'ALMOXARIFADO' ? '#7C3AED'
+    : notificationSector === 'SGQ' ? (pathname.includes('/engenharia') ? '#0891B2' : '#7C3AED')
+    : '#16A34A'
+  const unreadNotifications = notifications.filter(item => !item.lida).length
+
+  useEffect(() => {
+    if (!notificationOpen || !sessionEmpresaId || (!sessionIsMaster && !notificationSector)) return
+    let active = true
+    setNotificationLoading(true)
+    setNotificationError('')
+    void (async () => {
+      let query = supabase.from('erp_notificacoes_setor').select('id,titulo,mensagem,rota_destino,lida,created_at,setor_destino').eq('empresa_id', sessionEmpresaId)
+      if (!sessionIsMaster && notificationSector) query = query.eq('setor_destino', notificationSector)
+      const result = await query.order('created_at', { ascending: false }).limit(30)
+      if (!active) return
+      if (result.error) { setNotificationError(result.error.message); setNotifications([]) }
+      else setNotifications((result.data ?? []) as Array<{id:string;titulo:string;mensagem:string;rota_destino:string|null;lida:boolean;created_at:string;setor_destino:string}>)
+      setNotificationLoading(false)
+    })()
+    return () => { active = false }
+  }, [notificationOpen, sessionEmpresaId, sessionIsMaster, notificationSector])
+
   const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
   const contextualPurpose = contextualHelp.title === 'Ajuda da tela atual' ? undefined : contextualHelp.purpose
@@ -356,9 +400,17 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
 
   const go = (route: string) => {
     setOpenMenu(null)
-    
-    
+    setNotificationOpen(false)
     navigate(route)
+  }
+
+  const openNotification = async (item: {id:string;rota_destino:string|null;lida:boolean}) => {
+    if (!item.lida && notificationSector && sessionEmpresaId) {
+      const result = await supabase.from('erp_notificacoes_setor').update({lida:true,lida_em:new Date().toISOString()}).eq('id',item.id).eq('empresa_id',sessionEmpresaId).eq('setor_destino',notificationSector).eq('lida',false)
+      if (result.error) { setNotificationError(result.error.message); return }
+      setNotifications(items => items.map(row => row.id === item.id ? {...row,lida:true} : row))
+    }
+    if (item.rota_destino) go(item.rota_destino)
   }
 
   return (
@@ -416,7 +468,22 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(now)} <span>·</span> {new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
           <button type="button" className="v7-top-tablet" title="Abrir modo Tablet de Produção" aria-label="Abrir modo Tablet de Produção" onClick={() => setSgqTabletKey('pcp')}><Monitor size={14} /> Tablet</button>
           <div className="erp-windows-user"><UserRound size={14} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span></div>
-          <button type="button" className="erp-windows-help" title="Ajuda da tela atual" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15} /></button>
+          <div className="erp-notification-anchor">
+            <button type="button" className="erp-notification-button" style={{color:notificationColor,borderColor:notificationColor}} title="Notificações do módulo/perfil atual" aria-label="Abrir notificações" aria-expanded={notificationOpen} onClick={()=>setNotificationOpen(value=>!value)}>
+              <Bell size={15}/><span>Notificações</span>{unreadNotifications>0&&<span className="erp-notification-count" style={{backgroundColor:notificationColor}}>{unreadNotifications>99?'99+':unreadNotifications}</span>}
+            </button>
+            {notificationOpen&&<section className="erp-notification-panel" role="dialog" aria-label="Notificações do setor">
+              <header className="flex items-center justify-between gap-2 border-b border-[#D3E3EA] p-3"><strong className="text-xs">Notificações · {sessionIsMaster?'Geral / Master':notificationSector??'Área atual'}</strong><button type="button" className="text-xs font-bold" onClick={()=>setNotificationOpen(false)} aria-label="Fechar notificações">×</button></header>
+              {notificationLoading&&<p className="p-3 text-xs text-slate-500">Consultando notificações reais…</p>}
+              {notificationError&&<p className="p-3 text-xs text-red-700" role="alert">{notificationError}</p>}
+              {!notificationLoading&&!notificationError&&notifications.length===0&&<p className="p-3 text-xs text-slate-500">{notificationSector||sessionIsMaster?'Nenhuma notificação registrada para esta empresa e área.':'Esta rota ainda não possui setor de notificação associado.'}</p>}
+              {notifications.map(item=><button key={item.id} type="button" className="erp-notification-item" aria-current={item.lida?'true':'false'} onClick={()=>void openNotification(item)}>
+                <span className="flex items-start justify-between gap-2"><strong className="text-xs">{item.titulo}</strong>{!item.lida&&<span className="h-2 w-2 shrink-0 rounded-full" style={{backgroundColor:notificationColor}}/>}</span>
+                <span className="mt-1 block text-[11px]">{item.mensagem}</span><small className="mt-1 block">{new Date(item.created_at).toLocaleString('pt-BR')} · {item.lida?'Lida':'Não lida'}</small>
+              </button>)}
+            </section>}
+          </div>
+          <button type="button" className="erp-windows-help" title="Ajuda da tela atual" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15}/><span>Ajuda</span></button>
           <button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13} /></button>
         </div>
 
@@ -434,7 +501,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         {helpOpen && <section className="erp-help-assistant-panel" role="dialog" aria-label={`Ajuda contextual: ${contextualHelp.title}`} aria-modal="false">
           <header><div className="erp-help-avatar"><Bot size={17}/></div><div><strong>Assistente SYSNQRA</strong><small>Ajuda desta tela</small></div><button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)}><X size={16}/></button></header>
           <div className="erp-help-assistant-content">
-            <h2>{contextualHelp.title}</h2><p>{contextualHelp.purpose}</p>
+            <h2>{contextualHelp.title}</h2>{contextualHelp.reviewedAt&&<small className="mb-2 block text-[10px] font-semibold text-slate-500">Revisado em {new Date(contextualHelp.reviewedAt+'T12:00:00').toLocaleDateString('pt-BR')} · {contextualHelp.revision}</small>}<p>{contextualHelp.purpose}</p>
             <strong>Como usar</strong><ol>{contextualHelp.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
             <strong>Campos e preenchimento</strong><ul>{contextualHelp.fields.map((field, index) => <li key={index}>{field}</li>)}</ul>
             {contextualHelp.buttons?.length ? <><strong>Botões e ações</strong><ul>{contextualHelp.buttons.map((button, index) => <li key={index}>{button}</li>)}</ul></> : null}
