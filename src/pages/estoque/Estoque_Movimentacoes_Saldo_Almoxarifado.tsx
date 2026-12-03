@@ -109,6 +109,9 @@ export default function EstoqueAlmoxarifadoCompact() {
   const [defectText, setDefectText] = useState('')
   const [selectedOp, setSelectedOp] = useState('')
   const [busy, setBusy] = useState(false)
+  const [canMove, setCanMove] = useState(false)
+  const [canManageInventory, setCanManageInventory] = useState(false)
+  const [canReadProduction, setCanReadProduction] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [showHelp, setShowHelp] = useState(false)
@@ -473,7 +476,7 @@ export default function EstoqueAlmoxarifadoCompact() {
               <button type="button" className="ic-btn" onClick={() => void load()} disabled={busy}>
                 <RefreshCw size={14} /> {busy ? 'Atualizando…' : 'Atualizar'}
               </button>
-              <button type="button" className="ic-btn ic-btn--action" onClick={() => selectTab('entrada')}><PackagePlus size={14} /> Entrada</button>
+              <button type="button" className="ic-btn ic-btn--action" onClick={() => { window.location.assign('/pageprincipal/estoque/recebimento-lotes') }}><PackagePlus size={14} /> Recebimento</button>
             </div>
           </div>
         </section>
@@ -607,9 +610,9 @@ export default function EstoqueAlmoxarifadoCompact() {
                 </div>
                 <div className="ic-mobile-actions no-print">
                   <button type="button" className="ic-btn ic-btn--action" onClick={() => selectTab('entrada')}><PackagePlus size={14} /> Entrada</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('saida')}><PackageMinus size={14} /> Saída</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('transferencia')}><ArrowRightLeft size={14} /> Transferência</button>
-                  <button type="button" className="ic-btn" onClick={() => selectTab('inventario')}><ClipboardCheck size={14} /> Inventário</button>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('saida')} disabled={!canMove}><PackageMinus size={14} /> Saída</button>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('transferencia')} disabled={!canMove}><ArrowRightLeft size={14} /> Transferência</button>
+                  <button type="button" className="ic-btn" onClick={() => selectTab('inventario')} disabled={!canManageInventory}><ClipboardCheck size={14} /> Inventário</button>
                 </div>
               </section>
               <div className="ic-alert ic-alert--warning"><AlertTriangle size={15} />O saldo é o total ERP do produto. O endereço exibido é o padrão cadastrado; não há saldo por endereço no contrato atual. O período filtra as movimentações.</div>
@@ -627,8 +630,8 @@ export default function EstoqueAlmoxarifadoCompact() {
                 </div>
                 <div className="ic-panel-actions no-print">
                   {!inventoryId
-                    ? <button type="button" className="ic-btn ic-btn--action" disabled={busy} onClick={() => void startInventory()}><ClipboardCheck size={14} /> Iniciar inventário</button>
-                    : <button type="button" className="ic-btn ic-btn--danger" disabled={busy} onClick={() => void closeInventory()}>Encerrar inventário</button>}
+                    ? <button type="button" className="ic-btn ic-btn--action" disabled={busy || !canManageInventory} onClick={() => void startInventory()}><ClipboardCheck size={14} /> Iniciar inventário</button>
+                    : <button type="button" className="ic-btn ic-btn--danger" disabled={busy || !canManageInventory} onClick={() => void closeInventory()}>Encerrar inventário</button>}
                 </div>
               </div>
               {inventoryId ? (
@@ -654,7 +657,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                               <td className="ic-number">{numberBR(expected, 6)}</td>
                               <td><input aria-label={`Quantidade contada de ${product?.codigo || item.produto_id}`} type="number" min="0" step="any" value={countDraft[item.id] ?? (item.quantidade_contada ?? '')} onChange={event => setCountDraft(current => ({ ...current, [item.id]: event.target.value }))} /></td>
                               <td><span className={`ic-badge ${item.divergencia === null ? '' : Number(item.divergencia) === 0 ? 'ic-badge--ok' : 'ic-badge--danger'}`}>{item.divergencia === null ? 'Pendente' : Number(item.divergencia) === 0 ? 'OK' : numberBR(Number(item.divergencia), 6)}</span></td>
-                              <td><div className="ic-actions"><button type="button" className="ic-btn ic-btn--sm" disabled={busy} onClick={() => void countInventory(item)}>Gravar contagem</button><button type="button" className="ic-btn ic-btn--sm" disabled={busy || item.quantidade_contada === null || item.ajustado || Number(item.divergencia || 0) === 0} onClick={() => void adjustInventory(item)}>Ajustar estoque</button></div></td>
+                              <td><div className="ic-actions"><button type="button" className="ic-btn ic-btn--sm" disabled={busy || !canManageInventory} onClick={() => void countInventory(item)}>Gravar contagem</button><button type="button" className="ic-btn ic-btn--sm" disabled={busy || !canManageInventory || item.quantidade_contada === null || item.ajustado || Number(item.divergencia || 0) === 0} onClick={() => void adjustInventory(item)}>Ajustar estoque</button></div></td>
                             </tr>
                           )
                         })}
@@ -671,8 +674,8 @@ export default function EstoqueAlmoxarifadoCompact() {
             </section>
           )}
 
-          {tab === 'entrada' && <MovementForm title="Dar entrada no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('entrada')} busy={busy} />}
-          {tab === 'saida' && <MovementForm title="Dar saída no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('saida')} busy={busy} />}
+          {tab === 'entrada' && <section className="ic-panel"><div className="ic-alert ic-alert--warning"><AlertTriangle size={15} />Entrada manual não é permitida pela RPC do razão de estoque. Registre entradas pelo Recebimento de Materiais, com documento de origem e validações fiscais.</div><div className="ic-actions"><Link to="/pageprincipal/estoque/recebimento-lotes" className="ic-btn ic-btn--action">Abrir Recebimento de Materiais</Link></div></section>}
+          {tab === 'saida' && <MovementForm title="Dar saída no estoque" productId={productId} setProductId={setProductId} productSearch={productSearch} setProductSearch={setProductSearch} documento={documento} setDocumento={setDocumento} origem={origem} setOrigem={setOrigem} observacao={observacao} setObservacao={setObservacao} locationId={locationId} setLocationId={setLocationId} quantity={quantity} setQuantity={setQuantity} products={products} locations={locations} action={() => void movement('saida')} busy={busy} canMove={canMove} />}
 
           {tab === 'transferencia' && (
             <section className="ic-panel" aria-labelledby="transfer-title">
@@ -682,7 +685,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                 <Select label="Origem" value={locationId} onChange={setLocationId} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <Select label="Destino" value={targetLocation} onChange={setTargetLocation} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <label className="ic-field"><span className="ic-label">Quantidade</span><input type="number" min="0" step="any" value={quantity} onChange={event => setQuantity(event.target.value)} /></label>
-                <div className="ic-actions ic-span-2"><button type="submit" className="ic-btn ic-btn--action" disabled={busy}><ArrowRightLeft size={14} /> Transferir</button></div>
+                <div className="ic-actions ic-span-2"><button type="submit" className="ic-btn ic-btn--action" disabled={busy || !canMove}><ArrowRightLeft size={14} /> Transferir</button></div>
               </form>
             </section>
           )}
@@ -717,7 +720,7 @@ export default function EstoqueAlmoxarifadoCompact() {
                 <label className="ic-field"><span className="ic-label">Quantidade defeituosa</span><input type="number" min="0" step="any" value={bad} onChange={event => setBad(event.target.value)} /></label>
                 <Select label="Endereço das peças boas" value={locationId} onChange={setLocationId} options={locations.map(location => [location.id, `${location.codigo} • ${location.nome}`])} />
                 <label className="ic-field ic-span-2"><span className="ic-label">Defeitos para Qualidade</span><textarea rows={4} value={defectText} onChange={event => setDefectText(event.target.value)} placeholder={'Rebarba:200\nMancha:150\nDimensão fora:150:observação'} /></label>
-                <div className="ic-actions ic-span-2"><button type="button" className="ic-btn ic-btn--action" disabled={busy} onClick={() => void confirmProduction()}><ClipboardCheck size={14} /> Conferir e lançar</button></div>
+                <div className="ic-actions ic-span-2"><button type="button" className="ic-btn ic-btn--action" disabled={busy || !canManageInventory || !canReadProduction} onClick={() => void confirmProduction()}><ClipboardCheck size={14} /> Conferir e lançar</button></div>
               </div>
               <div className="ic-kpis">
                 <article className="ic-kpi"><div className="ic-kpi-label">Planejada</div><div className="ic-kpi-value">{ops.find(op => op.id === selectedOp)?.quantidade ?? '—'}</div></article>
@@ -768,7 +771,7 @@ export default function EstoqueAlmoxarifadoCompact() {
   )
 }
 
-function MovementForm({ title, productId, setProductId, productSearch, setProductSearch, locationId, setLocationId, quantity, setQuantity, documento, setDocumento, origem, setOrigem, observacao, setObservacao, products, locations, action, busy }: {
+function MovementForm({ title, productId, setProductId, productSearch, setProductSearch, locationId, setLocationId, quantity, setQuantity, documento, setDocumento, origem, setOrigem, observacao, setObservacao, products, locations, action, busy, canMove }: {
   title: string
   productId: string
   setProductId: (value: string) => void
@@ -820,7 +823,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
           {selected && isEntry && qty > 0 && <div className="ic-alert ic-alert--success ic-span-2"><CheckCircle2 size={15} />Novo saldo estimado: {numberBR(balance + qty, 6)} {selected.unidade || ''}.</div>}
           <div className="ic-actions ic-span-2">
             <button type="button" className="ic-btn" onClick={() => { setProductSearch(''); setProductId(''); setLocationId(''); setQuantity(''); setDocumento(''); setObservacao('') }}><X size={14} /> Limpar formulário</button>
-            <button type="submit" className="ic-btn ic-btn--action" disabled={busy || !selected || !locationId || qty <= 0 || (!isEntry && qty > balance)}>{busy ? 'Gravando…' : title}</button>
+            <button type="submit" className="ic-btn ic-btn--action" disabled={busy || !canMove || !selected || !locationId || qty <= 0 || (!isEntry && qty > balance)}>{busy ? 'Gravando…' : title}</button>
           </div>
         </div>
       </form>
