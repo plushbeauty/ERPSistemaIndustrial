@@ -182,7 +182,7 @@ const oficiais = [
   { path: 'src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts', sha: '349955db095bc67a594015726d6274b452de6c70', label: 'Tablet / catálogo Diretoria com Painel Executivo' },
   { path: 'src/components/TabletModulos/index.ts', sha: '149c0d6448aa47039fba12d104bea852f04e8ecb', label: 'Tablet / exportação centralizada dos catálogos por módulo' },
   { path: 'src/components/PCPTabletMenuModal.tsx', sha: '619d6320df659339f3652eaef1cd167e1603439c', label: 'Tablet PCP / atalhos novos de produção com selo ATUALIZADO laranja' },
-  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '8b6dd5fcfccb3fc877264a06254e32874c8f34b0', label: 'Tablet Financeiro / cinco telas financeiras consolidadas, baixa e comissões' },
+  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '78be5d6198bb0775c7fc262c1a05f5172eb763e2', label: 'Tablet Financeiro / cinco telas financeiras consolidadas, baixa e comissões' },
   { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: 'f2eb853376dd54807f3fbb6b0edad2ec8deb235e', label: 'Tablet SGQ / inspeção em processo marcada como atualizada' }
 ]
 
