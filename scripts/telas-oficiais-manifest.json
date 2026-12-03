@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 266,
+  "totalTelas": 267,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -2109,11 +2109,11 @@
     },
     {
       "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "ae053330b5bcf7bc1ccd49e9eb6263a2489f3309",
+      "sha": "a8dbd8dfeec1c29ebdb92f2d720426d0f48faef8",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-CONTROLE-20261203-01",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-02 — consulta real tenant-scoped, RBAC, paginação e busca por leitor USB sem dependência externa.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "REVISÃO TÉCNICA ADITIVA AUTORIZADA EM 2026-12-03; contrato de estoque e RPCs preservados.",
+      "statusAprovacao": "CORREÇÃO TÉCNICA AUTORIZADA; validação CI pendente.",
       "finalidade": "Consultar saldos, endereços, scanner, inventário cíclico e histórico de movimentações; saídas usam razão/RPC real e entradas são encaminhadas ao Recebimento de Materiais."
     },
     {
@@ -2126,11 +2126,11 @@
     },
     {
       "path": "src/help/contextualHelpCatalog.ts",
-      "sha": "33c4b4779d59ab29eb74eec3d15eac2ca05ca4a5",
+      "sha": "05f66826ce25b341dae3cf27bf366bd1eef9b93a",
       "autor": "FernandoSchu",
-      "revisao": "REV-AJUDA-CONTEXTUAL-ROTAS-20261203-01 — finalidade, procedimentos, campos, ações, data e revisão cadastrados para as novas rotas canônicas.",
+      "revisao": "REV-AJUDA-CONTEXTUAL-ROTAS-20261203-02 — conciliação bancária consolidada sem chave duplicada; revisão e data visíveis.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "DOCUMENTAÇÃO OPERACIONAL AUTORIZADA; conteúdo revisado para telas novas."
+      "statusAprovacao": "CORREÇÃO TÉCNICA AUTORIZADA; validação CI pendente."
     },
     {
       "path": "src/components/quality/QualityPlanGate.tsx",
@@ -2148,6 +2148,14 @@
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "ATUALIZAÇÃO DO GATE PARA O CATÁLOGO CANÔNICO AUTORIZADA EM 2026-12-03.",
       "finalidade": "Validar navegação, acessibilidade e preservação do Tablet SGQ lendo o catálogo canônico de Qualidade."
+    },
+    {
+      "path": "src/lib/stockControl.ts",
+      "sha": "2eb90d5427e97b76b4ce62e721e86246487cc69c",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-CONTROLE-20261203-02 — helpers tipados de filtro, situação, resumo e inventário sobre registros reais.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CORREÇÃO TÉCNICA AUTORIZADA; validação CI pendente."
     }
   ]
 }
