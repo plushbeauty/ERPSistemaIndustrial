@@ -176,7 +176,7 @@ export default function ModuleTabletMenuModal({
                 title={route ? description : `${description} Rota operacional ainda não integrada.`}
                 onClick={() => route && onNavigate(route)}
               >
-                <span className={`module-tablet-card-icon ${item.accent === 'orange' ? 'module-tablet-card-icon-orange' : ''}`} aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
+                <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
                 <strong>{label}</strong>
                 {item.accent === 'orange' && <span className="module-tablet-card-badge">ATUALIZADO</span>}
                 <span>{route ? description : 'Rota ainda não integrada'}</span>

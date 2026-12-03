@@ -1797,7 +1797,7 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "a7f3b9434c7c3ed906d9b9f7b5fa00d99a5f431e",
+      "sha": "3e5ab5b68156c3802dae8b1edf310bdceb211a89",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — tratamento laranja para cards novos/atualizados, preservando azul/navy nas ações.",
       "aprovadaEm": "2026-12-03",
@@ -1927,7 +1927,7 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
-      "sha": "fdb74f743d5cdcb4d14067d3ec761a79417708e0",
+      "sha": "b05acf1a6c619f27d7c0d95f9f77937fd64060d3",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
@@ -1936,7 +1936,7 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
-      "sha": "fda6dfdc92a0b5f5a9ecf123bbf32abe835c5185",
+      "sha": "429605304ae36914df4267f9ce6813bca17b109a",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
@@ -1988,7 +1988,7 @@
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "4090c8965156ce5824b77715404e4f4a1dab0da7",
+      "sha": "bd2d443ebd96a579c82775e705638552d9092fcb",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-SELO-ATUALIZADO-20261203-04",
       "aprovadaEm": "2026-12-03",
