@@ -166,6 +166,7 @@ const oficiais = [
   { path: 'src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx', sha: '44f0d4b4e01b38488d2ed967186c1b99b3e394ca', label: 'Estoque / Rota canônica da tela de movimentação e saldo' },
   { path: 'src/help/contextualHelpCatalog.ts', sha: '05f66826ce25b341dae3cf27bf366bd1eef9b93a', label: 'Ajuda contextual / finalidade, revisão, campos e ações das rotas oficiais 2026-12-03' },
   { path: 'src/lib/stockControl.ts', sha: '2eb90d5427e97b76b4ce62e721e86246487cc69c', label: 'Estoque / filtros e resumos tipados de movimentos e inventário real' },
+  { path: 'src/pages/styles/synqra-industrial-cockpit-oklch.css', sha: '45af650a2597896a6eee0e8d5df14c3a82f04b79', label: 'Estoque / estilos responsivos, acessibilidade touch e ações azuis' },
   { path: 'src/components/quality/QualityPlanGate.tsx', sha: '19ba1ba7506a97cfdab71b3ed18d69116d405c3f', label: 'Acesso / plano SaaS, Master validado e rota de OP no plano OURO' },
   { path: 'src/AppEntryV2.tsx', sha: 'e621ceaf847dce82d4875dd7c3dda98982534ba9', label: 'Rotas canônicas /pageprincipal para módulos PCP, produção, manutenção e estoque — REV-ROTAS-CANONICAS-MODULOS-20261203-01' },
   { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '6437eed87893b586b099f4d9b55950c627a53fa7', label: 'Shell global / acesso direto aos painéis Tablet por setor e selo ATUALIZADO laranja — REV-TABLET-ROOT-NAV-20261203-01' },
