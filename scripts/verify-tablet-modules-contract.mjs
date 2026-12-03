@@ -51,16 +51,16 @@ for (const key of keys) {
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
   if (key !== 'sgq' && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
 }
-for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diretoria']]) {
-  const object = shell.split('{ label: ').find(part => part.startsWith("'" + label + "'"))
-  if (!object || !object.slice(0, 260).includes("action: 'moduleTablet'") || !object.slice(0, 260).includes("tabletKey: '" + key + "'")) failures.push('Clique no módulo não abre seu Tablet diretamente: ' + label)
-}
+const commissionsMenu = shell.includes("{ label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, action: 'moduleTablet', tabletKey: 'financeiro'")
+const reportsMenu = shell.includes("{ label: 'Relatórios', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3, action: 'moduleTablet', tabletKey: 'diretoria'")
+if (!commissionsMenu) failures.push('Clique no módulo não abre seu Tablet diretamente: Comissões')
+if (!reportsMenu) failures.push('Clique no módulo não abre seu Tablet diretamente: Relatórios')
 for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {
   const item = financeCatalog.split(/\r?\n/).find(line => line.includes("label: '" + label + "'"))
   if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)
 }
-if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-icon-orange')) failures.push('Renderizador compartilhado sem acento laranja nos cards atualizados.')
-if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-icon-orange') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C') || !css.includes('#F97316')) failures.push('Cards e ícones atualizados não estão destacados em laranja.')
+if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge')) failures.push('Renderizador compartilhado sem selo ATUALIZADO nos cards novos.')
+if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-badge') || !css.includes('background: #EA580C') || css.includes('.module-tablet-card-icon-orange') || css.includes('#F97316') || css.includes('#C2410C')) failures.push('O laranja deve existir exclusivamente no selo ATUALIZADO, sem colorir bordas, fundos ou ícones.')
 if (!design.includes('#123B50') || !design.includes('#2D8DB8') || !design.includes('#FFFFFF')) failures.push('Paleta azul/branco de navegação e abas ativas ausente.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
 if (!shell.includes("if (item.action === 'moduleTablet')") || !shell.includes('setSgqTabletKey(item.tabletKey')) failures.push('Clique do módulo não abre o painel Tablet imediatamente.')
@@ -73,4 +73,4 @@ if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuMod
 console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
 for (const failure of failures) console.error('FAIL: ' + failure)
 if (failures.length) process.exit(1)
-console.log('PASS: painéis por setor, abertura direta sem dropdown, cards novos em laranja, paleta azul ativa e barra global preservada.')
+console.log('PASS: painéis por setor, abertura direta sem dropdown, selo ATUALIZADO laranja exclusivo, paleta azul ativa e barra global preservada.')
