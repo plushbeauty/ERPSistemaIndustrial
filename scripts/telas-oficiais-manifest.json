@@ -5,7 +5,7 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "081b69d1b243baab63ae62282006dfaca75a72e6",
+      "sha": "2b20944a2ae2e26855b2614f5db1de41bb975fee",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-PRODUCAO-MES-20261202-02 — atalhos de Moldes, Setup, Terminal de Máquina e MES vinculados às rotas oficiais no painel touch.",
       "aprovadaEm": "2026-11-03",
@@ -1837,7 +1837,7 @@
     },
     {
       "path": "src/pages/producao/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "5d3dc2a3d4c457b2055a544541da26d563d31c68",
+      "sha": "88d1c20185302e37042656d2b3450a966d6c6c9a",
       "autor": "FernandoSchu",
       "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — tela React/TypeScript com lotes reais, rastreabilidade, RBAC e isolamento por empresa.",
       "aprovadaEm": "2026-12-03",
