@@ -20,6 +20,7 @@ import {
   Landmark,
   Monitor,
   Percent,
+  Package,
   Settings,
   ShieldCheck,
   UserCog,
@@ -167,7 +168,7 @@ export default function ModuleTabletMenuModal({
 
         {visibleItems.length > 0 ? (
           <nav className="module-tablet-grid" aria-label={`Módulos de ${panel.label}`}>
-            {visibleItems.map(({ label, description, route, icon: Icon }) => (
+            {visibleItems.map(({ label, description, route, icon: Icon, updated }) => (
               <button
                 key={label}
                 type="button"
@@ -177,7 +178,7 @@ export default function ModuleTabletMenuModal({
                 onClick={() => route && onNavigate(route)}
               >
                 <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
-                <strong>{label}{visibleItems.find((item) => item.label === label)?.updated && <small style={{ display: 'inline-block', marginLeft: 7, color: '#EA580C', fontSize: 10, fontWeight: 800 }}>ATUALIZADO</small>}</strong>
+                <strong>{label}{updated && <small style={{ display: 'inline-block', marginLeft: 7, color: '#EA580C', fontSize: 10, fontWeight: 800 }}>ATUALIZADO</small>}</strong>
                 <span>{route ? description : 'Rota ainda não integrada'}</span>
               </button>
             ))}
