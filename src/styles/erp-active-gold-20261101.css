@@ -1,14 +1,14 @@
 /*
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-01
- * @REVISAO: REV-CONTRATO-ATIVO-DOURADO-20261101-01 — aba/botão ativo dourado em todo o ERP
- * @STATUS_APROVACAO: DETERMINADO PELO PROPRIETARIO EM 2026-11-01 ("clicar neles muda para dourado,
+ * @REVISAO: REV-CONTRATO-ATIVO-AZUL-20261101-01 — aba ativa azul com texto branco em todo o ERP
+ * @STATUS_APROVACAO: DETERMINADO PELO PROPRIETARIO EM 2026-11-01 ("clicar neles muda para azul,
  *   ficar visível que ele que está ativo das abas — arruma todos os botões do sistema")
  *
  * Defeito que esta folha corrige: cada tela carregava a propria regra de aba ativa e o
  * erp-global-consistency-20261030.css pintava a ativa de BRANCO sobre barra branca. Ao clicar, o
  * rotulo deixava de ter fundo proprio e a descricao "sumia". O estado ativo passa a ser um so
- * dourado institucional, com tinta azul-marinho por cima, em toda area operacional.
+ * azul institucional, com tinta azul-marinho por cima, em toda area operacional.
  *
  * Escopo: apenas controles de aba/segmento. O rail azul dos modulos premium (.smp-rail-item),
  * o menu superior Windows 11 (.erp-windows-*) e os links de navegacao lateral ficam de fora
@@ -16,11 +16,11 @@
  * Os seletores levam !important porque duas telas ainda pinta a aba ativa com style={{}} inline.
  */
 :root {
-  --erp-active-gold: #C9961C;
-  --erp-active-gold-deep: #A87B12;
-  --erp-active-gold-soft: #F7EBC8;
-  --erp-active-ink: #123B50;
-  --erp-active-filete: #C9961C;
+  --erp-active-gold: #2D8DB8;
+  --erp-active-gold-deep: #123B50;
+  --erp-active-gold-soft: #EAF4F8;
+  --erp-active-ink: #FFFFFF;
+  --erp-active-filete: #2D8DB8;
 }
 
 /* 1) Padrão WAI-ARIA de aba e de Radix (tabs, toggle group, segmented). */
@@ -65,7 +65,7 @@
 }
 
 /* 4) Aba com sub-linha de descricao: o texto secundario tambem recebe a tinta do estado ativo,
-      senao a descricao fica cinza-claro sobre o dourado e continua "sumindo" ao clicar. */
+      senao a descricao fica cinza-claro sobre o azul e continua "sumindo" ao clicar. */
 .erp-global-surface [role="tab"][aria-selected="true"] span:not([class*="text-white"]),
 .erp-global-surface button[data-state="active"] span,
 .erp-global-surface .mw3-tabs button.active span,
@@ -74,7 +74,7 @@
   opacity: 1 !important;
 }
 
-/* 5) Aba inativa: sempre legível sobre a barra, com filete dourado no hover para anunciar o clique. */
+/* 5) Aba inativa: sempre legível sobre a barra, com filete azul no hover para anunciar o clique. */
 .erp-global-surface [role="tab"],
 .erp-global-surface .mw3-tabs button,
 .erp-global-surface .compras-tab,
@@ -108,7 +108,7 @@
   font-weight: 800 !important;
 }
 
-/* Foco visível dentro do dourado, sem depender só da cor. */
+/* Foco visível dentro do azul, sem depender só da cor. */
 .erp-global-surface [role="tab"][aria-selected="true"]:focus-visible,
 .erp-global-surface button[data-state="active"]:focus-visible {
   outline: 2px solid var(--erp-active-ink);
@@ -131,8 +131,8 @@
   .erp-global-surface button[data-state="active"],
   .erp-global-surface .mw3-tabs button.active,
   .erp-global-surface .compras-tab.is-active {
-    background: #fff !important;
-    color: #000 !important;
+    background: #123B50 !important;
+    color: #FFFFFF !important;
     box-shadow: none !important;
   }
 }
