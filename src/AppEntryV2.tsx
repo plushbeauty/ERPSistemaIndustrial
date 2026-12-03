@@ -234,6 +234,7 @@ const EstoqueAjustes = lazyPage(() => import('./pages/EstoqueAjustes'), 'Estoque
 const EstoqueSeparacao = lazyPage(() => import('./pages/EstoqueSeparacao'), 'EstoqueSeparacao')
 const EstoqueEtiquetas = lazyPage(() => import('./pages/EstoqueEtiquetas'), 'EstoqueEtiquetas')
 const EstoqueRecebimentoLotes = lazyPage(() => import('./pages/estoque/EstoqueRecebimentoLotes'), 'EstoqueRecebimentoLotes')
+const EstoqueMovimentacaoSaldo = lazy(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'))
 const InventarioValidade = lazyPage(() => import('./pages/estoque/InventarioValidade'), 'InventarioValidade')
 const AlmoxarifadoInventario = lazyPage(() => import('./pages/AlmoxarifadoInventario'), 'AlmoxarifadoInventario')
 const HelpEstoqueRecebimento = lazyPage(() => import('./pages/estoque/HelpEstoqueRecebimento'), 'HelpEstoqueRecebimento')
@@ -395,7 +396,7 @@ export default function AppEntryV2() {
               <Route path="pcp/chao-fabrica-mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
               <Route path="pcp/controle-moagem-mistura" element={<QualityPlanGate><ControleMoagemMistura /></QualityPlanGate>} />
               <Route path="manutencao/ordens-servico" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
-              <Route path="estoque/movimentacao-saldo" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
+              <Route path="estoque/movimentacao-saldo" element={<QualityPlanGate><EstoqueMovimentacaoSaldo /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
@@ -476,7 +477,7 @@ export default function AppEntryV2() {
               <Route path="engenharia/bom" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="engenharia/roteiros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="estoque/enderecos" element={<IndustrialDataWorkspace />} />
-              <Route path="estoque/movimentacoes" element={<IndustrialDataWorkspace />} />
+              <Route path="estoque/movimentacoes" element={<Navigate to="/pageprincipal/estoque/movimentacao-saldo" replace />} />
               <Route path="qualidade/especificacoes" element={<QualityPlanGate><QualidadeEspecificacoesTecnicas /></QualityPlanGate>} />
               <Route path="qualidade/fmea" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/ishikawa" element={<QualityPlanGate><QualidadeRNC initialTab="ishikawa" /></QualityPlanGate>} />
