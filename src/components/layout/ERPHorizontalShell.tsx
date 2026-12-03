@@ -48,7 +48,7 @@ const menus: MenuItem[] = [
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
     { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' },
-    { label: 'Tablet Financeiro', route: '/pageprincipal/financeiro', icon: Monitor, action: 'moduleTablet', tabletKey: 'financeiro' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
+    { label: 'Tablet Financeiro', route: '/pageprincipal/financeiro', icon: Monitor, action: 'moduleTablet', tabletKey: 'financeiro' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, action: 'moduleTablet', tabletKey: 'financeiro', children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
@@ -170,7 +170,7 @@ const menus: MenuItem[] = [
     { label: 'Cronograma', route: '/pageprincipal/manutencao/cronograma' },
     { label: 'Indicadores', route: '/pageprincipal/manutencao/indicadores' },
     { label: 'Tablet Manutenção (painel flutuante)', route: '/pageprincipal/manutencao', icon: Monitor, action: 'moduleTablet', tabletKey: 'manutencao' },
-  ] },  { label: 'Relatórios', route: '/pageprincipal/relatorios', icon: BarChart3, children: [
+  ] },  { label: 'Relatórios', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3, action: 'moduleTablet', tabletKey: 'diretoria', children: [
     { label: 'Painel da diretoria', route: '/pageprincipal/relatorios' },
     { label: 'Vendas · gráficos', route: '/pageprincipal/vendas/dashboard-graficos' },
     { label: 'PCP · dashboard OEE', route: '/pageprincipal/pcp/dashboard-oee' },
