@@ -23,12 +23,12 @@ const files = [
   'src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts',
   'src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts',
 ]
-const paths = new Set([...app.matchAll(/<Route\\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\\/+/, '')))
+const paths = new Set([...app.matchAll(/<Route\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\/+/, '')))
 const failures = []
 let checked = 0
 
 function normalize(route) {
-  return route.replace(/^\\/+/, '').replace(/^pageprincipal\\//, '')
+  return route.replace(/^\/+/, '').replace(/^pageprincipal\//, '')
 }
 
 for (const file of files) {
@@ -37,18 +37,18 @@ for (const file of files) {
     continue
   }
   const source = read(file)
-  for (const [, route] of source.matchAll(/route:\\s*["']([^"']+)["']/g)) {
+  for (const [, route] of source.matchAll(/route:\s*["']([^"']+)["']/g)) {
     if (!route || route.startsWith('/pcp/')) continue
     checked++
     const normalized = normalize(route)
-    if (!paths.has(normalized) && !paths.has(route.replace(/^\\/+/, ''))) failures.push(file + ' aponta para rota não registrada: ' + route)
+    if (!paths.has(normalized) && !paths.has(route.replace(/^\/+/, ''))) failures.push(file + ' aponta para rota não registrada: ' + route)
   }
 }
 
 const keys = ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'diretoria', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh']
 for (const key of keys) {
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
-  if (!new RegExp('\\\\b' + key + ':\\\\s*\\\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
+  if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
   if (key !== 'sgq' && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
 }
 for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diretoria']]) {
@@ -56,7 +56,7 @@ for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diret
   if (!object || !object.slice(0, 260).includes("action: 'moduleTablet'") || !object.slice(0, 260).includes("tabletKey: '" + key + "'")) failures.push('Clique no módulo não abre seu Tablet diretamente: ' + label)
 }
 for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {
-  const item = financeCatalog.split(/\\r?\\n/).find(line => line.includes("label: '" + label + "'"))
+  const item = financeCatalog.split(/\r?\n/).find(line => line.includes("label: '" + label + "'"))
   if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)
 }
 if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-icon-orange')) failures.push('Renderizador compartilhado sem acento laranja nos cards atualizados.')
