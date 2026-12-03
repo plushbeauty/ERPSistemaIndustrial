@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 261,
+  "totalTelas": 263,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1972,11 +1972,11 @@
     },
     {
       "path": "src/AppEntryV2.tsx",
-      "sha": "19265db825a9f2ab3afa85cf0b06f5081720366f",
+      "sha": "e621ceaf847dce82d4875dd7c3dda98982534ba9",
       "autor": "FernandoSchu",
-      "revisao": "REV-ROTAS-CANONICAS-MODULOS-20261203-01 — aliases /pageprincipal/pcp para Moldes, Setup, Terminal, MES, Moagem, manutenção e movimentação de estoque.",
+      "revisao": "REV-ROTAS-CANONICAS-MODULOS-20261203-02 — rotas /pageprincipal/pcp, manutenção e estoque ligadas às telas oficiais; movimentação agora usa componente real.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA; conexão real Supabase, RBAC e isolamento por empresa."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
@@ -2105,6 +2105,22 @@
       "revisao": "REV-PCP-GANTT-REAL-20261203-01 — Gantt compartilhado com agenda, setup, capacidade e reordenação limitada à RPC real.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "INCREMENTO PCP AUTORIZADO; contratos reais Supabase e validação CI pendente."
+    },
+    {
+      "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+      "sha": "4bf41bd265065f1cbef20dcd56fd013af5aa138e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-01 — consulta paginada, RBAC inventory/production e gravação transacional do razão real.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA; conexão real Supabase, RBAC e isolamento por empresa."
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "44f0d4b4e01b38488d2ed967186c1b99b3e394ca",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-01 — entrada canônica de rota para o componente de movimentação integrado.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA; conexão real Supabase, RBAC e isolamento por empresa."
     }
   ]
 }
