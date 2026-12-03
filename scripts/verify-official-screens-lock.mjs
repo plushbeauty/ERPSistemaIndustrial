@@ -131,7 +131,7 @@ const oficiais = [
   { path: 'src/styles/module-tablet-panel.css', sha: '0d7e9757e1fce0182224782324720e6503c9e0e6', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01 preservada; REV-TABLET-TOQUE-40PX-20261203-01: altura mínima touch de 40px nos cards do painel)' },
   { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '5f2c99710a8cd3a24df22406b20f831115b541da', label: 'Shell global / navegação e acesso aos tablets de cada módulo' },
   { path: 'src/components/TabletModulos/types.ts', sha: '36596c13abd7d2f47fa54908ca33278b815e12af', label: 'Tablet Modulos / tipos e contrato compartilhado' },
-  { path: 'src/components/TabletModulos/index.ts', sha: '32603375d9042aa74655dc4b634997635a18498b', label: 'Tablet Modulos / índice único dos catálogos por módulo' },
+  { path: 'src/components/TabletModulos/index.ts', sha: 'dce1b7b4f29acd62ffffd6bc295a80fe634b1733', label: 'Tablet Modulos / índice único dos catálogos por módulo' },
   { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'da9f95bd0eedf017f0d7bcbdeaf6eee77a27afd4', label: 'Tablet Modulos / painel flutuante compartilhado e ícones laranja do Financeiro' },
   { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet Modulos / catálogo SGQ' },
   { path: 'src/components/PCPTabletMenuModal.tsx', sha: 'fd7838e8149cea2f27aa83f72662765e85eab47a', label: 'Tablet PCP / export de compatibilidade para a pasta TabletModulos' },
