@@ -1980,11 +1980,11 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "f1c233ecf26a9e121842963257f53efa08ba15d6",
+      "sha": "bd622430f5a368916ff10492317a11a652e73c5f",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-ROOT-NAV-20261203-01 — entrada direta em painéis Tablet por setor e selo ATUALIZADO em laranja nos atalhos novos.",
+      "revisao": "REV-TABLET-ROOT-NAV-20261203-02 — navegação direta para painéis Tablet; atalhos de estoque e manutenção em rotas canônicas.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; shell global e cabeçalho preservados."
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
