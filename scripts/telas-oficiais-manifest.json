@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 229,
+  "totalTelas": 230,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1834,6 +1834,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/producao/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "5d3dc2a3d4c457b2055a544541da26d563d31c68",
+      "autor": "FernandoSchu",
+      "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — tela React/TypeScript com lotes reais, rastreabilidade, RBAC e isolamento por empresa.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; rota e atalhos de menu/tablet vinculados."
     }
   ]
 }
