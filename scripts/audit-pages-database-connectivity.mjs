@@ -17,7 +17,7 @@ function walk(dir) {
     if (ignore.has(entry.name)) continue
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) out.push(...walk(full))
-    else if (/\\.(tsx?|jsx?)$/.test(entry.name)) out.push(full)
+    else if (/\.(tsx?|jsx?)$/.test(entry.name)) out.push(full)
   }
   return out
 }
@@ -33,30 +33,30 @@ function resolveModule(fromFile, spec) {
 }
 
 const componentFiles = new Map()
-const lazyPattern = /(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*(?:lazyPage|lazy)\\([\\s\\S]{0,260}?import\\(["']([^"']+)["']\\)/g
+const lazyPattern = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:lazyPage|lazy)\([\s\S]{0,260}?import\(["']([^"']+)["']\)/g
 for (const match of app.matchAll(lazyPattern)) {
   const resolved = resolveModule(appFile, match[2])
   if (resolved) componentFiles.set(match[1], resolved)
 }
-const staticImportPattern = /import\\s+(?:([A-Za-z_$][\\w$]*)|\\{([^}]+)\\})\\s+from\\s+["']([^"']+)["']/g
+const staticImportPattern = /import\s+(?:([A-Za-z_$][\w$]*)|\{([^}]+)\})\s+from\s+["']([^"']+)["']/g
 for (const match of app.matchAll(staticImportPattern)) {
   const resolved = resolveModule(appFile, match[3])
   if (!resolved) continue
   if (match[1]) componentFiles.set(match[1], resolved)
   if (match[2]) for (const item of match[2].split(',')) {
-    const parts = item.trim().split(/\\s+as\\s+/)
+    const parts = item.trim().split(/\s+as\s+/)
     if (parts[0]) componentFiles.set((parts[1] || parts[0]).trim(), resolved)
   }
 }
 
 const wrapperNames = new Set(['QualityPlanGate', 'PCPRouteSecurityGate', 'MasterOnly', 'Suspense', 'PublicPage', 'ERPHorizontalShell', 'PagePrincipal'])
-const routePattern = /<Route\\s+path=["']([^"']+)["'][^>]*element=\\{([\\s\\S]*?)\\}\\s*\\/>/g
+const routePattern = /<Route\s+path=["']([^"']+)["'][^>]*element=\{([\s\S]*?)\}\s*\/>/g
 for (const match of app.matchAll(routePattern)) {
   const route = match[1]
   const element = match[2]
-  const components = [...element.matchAll(/<([A-Z][A-Za-z0-9_$]*)\\b/g)].map(item => item[1]).filter(name => !wrapperNames.has(name))
+  const components = [...element.matchAll(/<([A-Z][A-Za-z0-9_$]*)\b/g)].map(item => item[1]).filter(name => !wrapperNames.has(name))
   const component = components.find(name => name !== 'Navigate') || null
-  routeRows.push({ route, component, redirect: /<Navigate\\b/.test(element) })
+  routeRows.push({ route, component, redirect: /<Navigate\b/.test(element) })
 }
 
 function dependencyGraph(entry) {
@@ -68,8 +68,8 @@ function dependencyGraph(entry) {
     if (!file || visited.has(file) || !fs.existsSync(file)) continue
     visited.add(file)
     const content = fs.readFileSync(file, 'utf8')
-    if (!evidence && /\\.from\\s*\\(|\\.rpc\\s*\\(|\\.functions\\.invoke\\s*\\(|\\.storage\\.from\\s*\\(|supabase\\.auth\\b/.test(content)) evidence = relative(file)
-    for (const imported of content.matchAll(/(?:from\\s*|import\\s*\\(\\s*)["']([^"']+)["']/g)) {
+    if (!evidence && /\.from\s*\(|\.rpc\s*\(|\.functions\.invoke\s*\(|\.storage\.from\s*\(|supabase\.auth\b/.test(content)) evidence = relative(file)
+    for (const imported of content.matchAll(/(?:from\s*|import\s*\(\s*)["']([^"']+)["']/g)) {
       const resolved = resolveModule(file, imported[1])
       if (resolved && !visited.has(resolved)) queue.push(resolved)
     }
@@ -77,7 +77,7 @@ function dependencyGraph(entry) {
   return { evidence, visited }
 }
 
-const staticRoute = route => /^(?:ajuda|cadastros\\/ajuda|manual|dev\\/|catalogo-wireframes|termos|privacidade|blog|contato|planos)(?:\\/|$)/i.test(route)
+const staticRoute = route => /^(?:ajuda|cadastros\/ajuda|manual|dev\/|catalogo-wireframes|termos|privacidade|blog|contato|planos)(?:\/|$)/i.test(route)
 for (const row of routeRows) {
   if (row.redirect) { row.status = 'REDIRECT'; continue }
   if (!row.component) { row.status = 'UNRESOLVED_COMPONENT'; review.push(row); continue }
