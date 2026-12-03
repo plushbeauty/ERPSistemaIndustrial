@@ -397,8 +397,8 @@ export default function ControleMoagemMistura() {
           <p>Material reciclado: <strong>{percentualRecicladoNum.toFixed(1)}% · {fmtKg(pesoRecicladoKg)} kg</strong></p>
           <p>Balanço de massa: <strong>{fmtKg(pesoVirgemKg + pesoRecicladoKg)} / {fmtKg(pesoTotalNum)} kg</strong></p>
         </div>
-        {loteSelecionado && loteSelecionado.polimero_codigo !== polimeroCodigo.trim() && (
-          <p role="alert" className="text-sm font-medium text-red-700">Bloqueado: o lote reciclado pertence ao polímero {loteSelecionado.polimero_codigo}, diferente de {polimeroCodigo || 'não informado'}.</p>
+        {loteSelecionado && loteSelecionado.polimero_codigo !== polimeroMisturaCodigo.trim() && (
+          <p role="alert" className="text-sm font-medium text-red-700">Bloqueado: o lote reciclado pertence ao polímero {loteSelecionado.polimero_codigo}, diferente de {polimeroMisturaCodigo || 'não informado'}.</p>
         )}
         {loteSelecionado && pesoRecicladoKg > Number(loteSelecionado.saldo_disponivel_kg) && (
           <p role="alert" className="text-sm font-medium text-red-700">Saldo insuficiente no lote selecionado.</p>
