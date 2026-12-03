@@ -43,7 +43,7 @@ for (const file of files) {
   }
 }
 
-for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh']) {
+for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria']) {
   if (['compras', 'comercial', 'engenharia', 'controladoria', 'rh'].includes(key) && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
