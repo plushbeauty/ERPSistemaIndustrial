@@ -13,7 +13,7 @@ const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
 const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
-const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
+const sgqTablet = read('src/components/TabletModulos/Qualidade/qualityTabletModules.ts')
 const planGate = read('src/components/quality/QualityPlanGate.tsx')
 
 const requiredFiles = [
