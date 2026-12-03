@@ -99,6 +99,8 @@ jobs:
 
       - name: Quality tablet regression contract
         run: npm run verify:quality-tablet-contract
+      - name: Module tablets regression contract
+        run: npm run verify:tablet-modules-contract
       - name: Global horizontal shell regression contract
         run: npm run verify:global-horizontal-shell
       - name: Logo asset regression contract
