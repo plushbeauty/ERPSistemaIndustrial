@@ -127,6 +127,7 @@ const CadastroMoldesFerramentaria = lazyPage(() => import('./pages/producao/mold
 const TrocaMoldeSetup = lazyPage(() => import('./pages/producao/troca-molde/TrocaMoldeSetup'), 'TrocaMoldeSetup')
 const TerminalMaquina = lazyPage(() => import('./pages/producao/terminal-maquina/TerminalMaquina'), 'TerminalMaquina')
 const ChaoFabricaMES = lazyPage(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'), 'ChaoFabricaMES')
+const ControleMoagemMistura = lazyPage(() => import('./pages/producao/controle-moagem-mistura/ControleMoagemMistura'), 'ControleMoagemMistura')
 // Cadastro de Produtos — migrado em 2026-10-30 da branch legada para a origem única de código
 const ProdutosVendasIndustrial = lazy(() => import('./pages/ProdutosVendasIndustrial'))
 const ModuloCadastroProdutos = lazy(() => import('./pages/cadastro-produtos/ModuloCadastroProdutos'))
@@ -362,6 +363,7 @@ export default function AppEntryV2() {
               <Route path="producao/troca-molde" element={<QualityPlanGate><TrocaMoldeSetup /></QualityPlanGate>} />
               <Route path="producao/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
               <Route path="producao/chao-fabrica-mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
+              <Route path="producao/controle-moagem-mistura" element={<QualityPlanGate><ControleMoagemMistura /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
