@@ -61,6 +61,8 @@ import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
+import './styles/industrial-login-modal.css'
+import IndustrialLoginDirect from './IndustrialLoginDirect'
 
 type Module = { key: string; title: string; description: string; Icon: LucideIcon }
 type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
@@ -243,6 +245,19 @@ export default function PublicIndustrialHome() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
+  const [loginOpen, setLoginOpen] = useState(false)
+
+  useEffect(() => {
+    if (!loginOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setLoginOpen(false) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [loginOpen])
 
   const openModule = (m: Module) => {
     setSelectedModule(m)
@@ -268,7 +283,8 @@ export default function PublicIndustrialHome() {
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <a className="ph-ghost" href="/login">Entrar</a>
+        <a className="ph-ghost cp-demo-launch" href="/tela-teste-cadastro-produto">TELA DE TESTE</a>
+        <button className="ph-ghost" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
@@ -381,9 +397,21 @@ export default function PublicIndustrialHome() {
         <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
         <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial · FernandoSch_System</div>
       </div>
-      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
+      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <button className="ph-footer-login" type="button" onClick={() => setLoginOpen(true)}>Entrar</button></div>
     </footer>
 
+    {loginOpen && <div className="login-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
+      <section className="login-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+        <div className="login-modal-topline">
+          <div className="login-modal-brand"><span className="login-modal-mark">S</span><span><strong>SYSNQRA</strong><small>ERP INDUSTRIAL</small></span></div>
+          <button type="button" className="login-modal-close" aria-label="Fechar login" onClick={() => setLoginOpen(false)}><X size={19}/></button>
+        </div>
+        <h2 id="login-modal-title" className="login-modal-title">Acesse sua indústria</h2>
+        <p className="login-modal-subtitle">Entre com sua conta para abrir seu ambiente SYSNQRA com segurança.</p>
+        <IndustrialLoginDirect />
+        <div className="login-modal-bottom"><ShieldCheck size={15}/> Acesso protegido · Autenticação segura Supabase</div>
+      </section>
+    </div>}
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
     {helpOpen && <div className="ph-help-panel">
       <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
