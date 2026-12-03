@@ -14,9 +14,9 @@
  */
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Building2, ShieldCheck, Users, Puzzle, ScrollText, Save, RefreshCw, CheckCircle2, AlertTriangle, HardDrive, Image as ImageIcon } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import SystemInstallationSettings from '../components/administration/SystemInstallationSettings'
-import UsuariosAdmin from './UsuariosAdmin'
+import { supabase } from '../../lib/supabaseClient'
+import SystemInstallationSettings from '../../components/administration/SystemInstallationSettings'
+import UsuariosAdmin from '../UsuariosAdmin'
 
 type Section = 'empresa' | 'usuarios' | 'modulos' | 'logs' | 'instalacao'
 type CompanyRow = Record<string, unknown> & { id: string }
