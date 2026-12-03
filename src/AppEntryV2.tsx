@@ -186,7 +186,6 @@ const PCPExecucaoIndustrial = lazyPage(() => import('./pages/PCPExecucaoIndustri
 const CentralCustosIndustrial = lazyPage(() => import('./pages/CentralCustosIndustrial'), 'CentralCustosIndustrial')
 const PCPOrdens = lazyPage(() => import('./pages/PCPOrdens'), 'PCPOrdens')
 const PCPPedidosPendentes = lazyPage(() => import('./pages/PCPPedidosPendentes'), 'PCPPedidosPendentes')
-const PCPValidaFluxo = lazyPage(() => import('./pages/PCPValidaFluxo'), 'PCPValidaFluxo')
 const PCPParadas = lazyPage(() => import('./pages/PCPParadasMaquina'), 'PCPParadas')
 const PCPSequenciamento = lazyPage(() => import('./pages/PCPSequenciamento'), 'PCPSequenciamento')
 const PCPPlanejamentoIndustrial = lazyPage(() => import('./pages/PCPPlanejamentoIndustrial'), 'PCPPlanejamentoIndustrial')
@@ -461,7 +460,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/custos-industriais" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="pcp/ordens" element={<QualityPlanGate><PCPOrdens /></QualityPlanGate>} />
               <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
-              <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
+              <Route path="pcp/valida-fluxo" element={<Navigate to="/pageprincipal/pcp/ordens-producao" replace />} />
               <Route path="pcp/paradas" element={<QualityPlanGate><PCPParadas /></QualityPlanGate>} />
               <Route path="pcp/sequenciamento" element={<PCPRouteSecurityGate><QualityPlanGate><PCPSequenciamento /></QualityPlanGate></PCPRouteSecurityGate>} />
               <Route path="pcp/planejamento" element={<QualityPlanGate><PCPPlanejamentoIndustrial /></QualityPlanGate>} />
