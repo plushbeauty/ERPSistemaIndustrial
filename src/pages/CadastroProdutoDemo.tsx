@@ -5,7 +5,7 @@
  * @STATUS: DEMONSTRACAO VISUAL ISOLADA — NAO PERSISTE DADOS.
  * Réplica de referência visual da tela enviada pelo proprietário.
  */
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   ArrowLeft, Bell, Box, Boxes, Building2, Calculator, CalendarClock, Check,
   ChevronDown, ChevronRight, CircleDollarSign, ClipboardList, Cog, FileImage,
@@ -46,7 +46,7 @@ function Field({ label, value, required = false, select = false, width, muted = 
   </label>
 }
 
-function Panel({ title, Icon, children, className = '' }: { title: string; Icon: typeof Cog; children: React.ReactNode; className?: string }) {
+function Panel({ title, Icon, children, className = '' }: { title: string; Icon: typeof Cog; children: ReactNode; className?: string }) {
   return <section className={`cp-panel ${className}`}><h3><span><Icon size={17} /></span>{title}</h3>{children}</section>
 }
 
