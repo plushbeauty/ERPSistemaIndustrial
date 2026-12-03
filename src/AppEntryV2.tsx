@@ -643,6 +643,9 @@ export default function AppEntryV2() {
             <Route path="/documentos-qualidade" element={<Navigate to="/pageprincipal/qualidade/ged" replace />} />
             <Route path="/pcp/roteiros" element={<Navigate to="/pageprincipal/pcp/roteiros" replace />} />
             <Route path="/pcp/capacidade" element={<Navigate to="/pageprincipal/pcp/capacidade" replace />} />
+            <Route path="/pcp/agenda-maquinas" element={<Navigate to="/pageprincipal/pcp/agenda-maquinas" replace />} />
+            <Route path="/pcp/sequenciamento" element={<Navigate to="/pageprincipal/pcp/sequenciamento" replace />} />
+            <Route path="/pcp/programacao-gantt" element={<Navigate to="/pageprincipal/pcp/programacao-gantt" replace />} />
             <Route path="/pcp/ordens-producao" element={<Navigate to="/pageprincipal/pcp/ordens-producao" replace />} />
             <Route path="/producao/moldes" element={<Navigate to="/pageprincipal/producao/moldes" replace />} />
             <Route path="/producao/troca-molde" element={<Navigate to="/pageprincipal/producao/troca-molde" replace />} />
