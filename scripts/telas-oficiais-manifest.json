@@ -7,9 +7,9 @@
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
       "sha": "2b20944a2ae2e26855b2614f5db1de41bb975fee",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-PRODUCAO-MES-20261202-02 — atalhos de Moldes, Setup, Terminal de Máquina e MES vinculados às rotas oficiais no painel touch.",
+      "revisao": "REV-TABLET-PRODUCAO-MOAGEM-20261203-01 — atalho aditivo de Moagem & Mistura com selo ATUALIZADO e preservação dos destinos operacionais existentes.",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; rotas e atalhos touch homologados por revisão técnica."
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; altura mínima de toque de 40px."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -1837,11 +1837,11 @@
     },
     {
       "path": "src/pages/producao/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "88d1c20185302e37042656d2b3450a966d6c6c9a",
-      "autor": "FernandoSchu",
-      "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — tela React/TypeScript com lotes reais, rastreabilidade, RBAC e isolamento por empresa.",
+      "sha": "7a96dbfada45e69958a6996576a147ef05985777",
+      "autor": "FernandoSch",
+      "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; rota e atalhos de menu/tablet vinculados."
+      "statusAprovacao": "NOVA TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; integrada à rota, menu e painel Tablet de Produção."
     }
   ]
 }
