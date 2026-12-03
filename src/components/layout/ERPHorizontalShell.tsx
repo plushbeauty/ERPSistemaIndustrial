@@ -142,7 +142,7 @@ const menus: MenuItem[] = [
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, action: 'moduleTablet', tabletKey: 'estoque', children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
-    { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
+    { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacao-saldo', updated: true },
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
     { label: 'Separação', route: '/pageprincipal/estoque/separacao' },
     { label: 'Recebimento de lotes', route: '/pageprincipal/estoque/recebimento-lotes' },
