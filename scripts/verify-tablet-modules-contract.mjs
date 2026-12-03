@@ -5,6 +5,7 @@ const app = read('src/AppEntryV2.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const shared = read('src/components/TabletModulos/ModuleTabletMenuModal.tsx')
 const css = read('src/styles/module-tablet-panel.css')
+const design = read('src/styles/erp-design-system-2026.css')
 const financeCatalog = read('src/components/TabletModulos/Financeiro/financeiroTabletModules.ts')
 const files = [
   'src/components/TabletModulos/Qualidade/qualityTabletModules.ts',
@@ -22,12 +23,12 @@ const files = [
   'src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts',
   'src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts',
 ]
-const paths = new Set([...app.matchAll(/<Route\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\/+/, '')))
+const paths = new Set([...app.matchAll(/<Route\\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\\/+/, '')))
 const failures = []
 let checked = 0
 
 function normalize(route) {
-  return route.replace(/^\/+/, '').replace(/^pageprincipal\//, '')
+  return route.replace(/^\\/+/, '').replace(/^pageprincipal\\//, '')
 }
 
 for (const file of files) {
@@ -36,28 +37,35 @@ for (const file of files) {
     continue
   }
   const source = read(file)
-  for (const [, route] of source.matchAll(/route:\s*["']([^"']+)["']/g)) {
+  for (const [, route] of source.matchAll(/route:\\s*["']([^"']+)["']/g)) {
     if (!route || route.startsWith('/pcp/')) continue
     checked++
     const normalized = normalize(route)
-    if (!paths.has(normalized) && !paths.has(route.replace(/^\/+/, ''))) failures.push(file + ' aponta para rota não registrada: ' + route)
+    if (!paths.has(normalized) && !paths.has(route.replace(/^\\/+/, ''))) failures.push(file + ' aponta para rota não registrada: ' + route)
   }
 }
 
-for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria']) {
-  if (['compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria'].includes(key) && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
+const keys = ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'diretoria', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh']
+for (const key of keys) {
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
-  if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
+  if (!new RegExp('\\\\b' + key + ':\\\\s*\\\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
+  if (key !== 'sgq' && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
 }
-if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'moduleTablet'")) failures.push('Financeiro sem acesso ao painel Tablet no menu.')
-for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diretoria']]) {\n  const line = shell.split('\\n').find(value => value.includes("label: '" + label + "'"))\n  if (!line || !line.includes("action: 'moduleTablet'") || !line.includes("tabletKey: '" + key + "'")) failures.push('Clique no módulo não abre seu Tablet diretamente: ' + label)\n}
-if (!shell.includes("from('erp_notificacoes_setor')") || !shell.includes('erp-windows-help')) failures.push('Sino setorial ou botão Ajuda ausente na barra superior.')
-if (!shell.includes("if (item.action === 'moduleTablet')") || !shell.includes("setSgqTabletKey(item.tabletKey")) failures.push('Clique no módulo não abre o painel Tablet imediatamente.')
-if (!shell.includes('const hasChildren = Boolean(menu.children?.length) && !menu.action')) failures.push('Módulos com painel Tablet ainda podem abrir dropdown no clique principal.')
-if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge')) failures.push('Renderizador compartilhado sem selo ATUALIZADO nos cards novos de navegação.')
-for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {\n  const item = financeCatalog.split('\\n').find(line => line.includes("label: '" + label + "'"))\n  if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)\n}
+for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diretoria']]) {
+  const object = shell.split('{ label: ').find(part => part.startsWith("'" + label + "'"))
+  if (!object || !object.slice(0, 260).includes("action: 'moduleTablet'") || !object.slice(0, 260).includes("tabletKey: '" + key + "'")) failures.push('Clique no módulo não abre seu Tablet diretamente: ' + label)
+}
+for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {
+  const item = financeCatalog.split(/\\r?\\n/).find(line => line.includes("label: '" + label + "'"))
+  if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)
+}
+if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-icon-orange')) failures.push('Renderizador compartilhado sem acento laranja nos cards atualizados.')
 if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-icon-orange') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C') || !css.includes('#F97316')) failures.push('Cards e ícones atualizados não estão destacados em laranja.')
+if (!design.includes('#123B50') || !design.includes('#2D8DB8') || !design.includes('#FFFFFF')) failures.push('Paleta azul/branco de navegação e abas ativas ausente.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
+if (!shell.includes("if (item.action === 'moduleTablet')") || !shell.includes('setSgqTabletKey(item.tabletKey')) failures.push('Clique do módulo não abre o painel Tablet imediatamente.')
+if (!shell.includes('const hasChildren = Boolean(menu.children?.length) && !menu.action')) failures.push('Módulos com painel Tablet ainda podem abrir dropdown no clique principal.')
+if (!shell.includes("from('erp_notificacoes_setor')") || !shell.includes('erp-windows-help')) failures.push('Sino setorial ou botão Ajuda ausente na barra superior.')
 if (!read('src/components/layout/ModuleTabletMenuModal.tsx').includes('../TabletModulos/ModuleTabletMenuModal')) failures.push('O import legado do shell não delega ao painel central TabletModulos.')
 if (shell.includes("from '../PCPTabletMenuModal'") || shell.includes('<PCPTabletMenuModal')) failures.push('O shell ainda monta o painel PCP duplicado fora de TabletModulos.')
 if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuModal')) failures.push('O índice central TabletModulos não exporta o painel compartilhado.')
@@ -65,4 +73,4 @@ if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuMod
 console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
 for (const failure of failures) console.error('FAIL: ' + failure)
 if (failures.length) process.exit(1)
-console.log('PASS: painéis centralizados, rotas registradas, selo ATUALIZADO restrito aos cards novos de navegação.')
+console.log('PASS: painéis por setor, abertura direta sem dropdown, cards novos em laranja, paleta azul ativa e barra global preservada.')
