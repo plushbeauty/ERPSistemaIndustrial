@@ -56,6 +56,10 @@
     "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
     "src/components/TabletModulos/RH/rhTabletModules.ts",
     "supabase/migrations/20261202200000_financeiro_retificacao_auditavel_rpc.sql",
-    "supabase/migrations/20261202210000_pcp_moagem_rastreabilidade_hardening.sql"
+    "supabase/migrations/20261202210000_pcp_moagem_rastreabilidade_hardening.sql",
+    "src/AppEntryV2.tsx",
+    "src/components/layout/ERPHorizontalShell.tsx",
+    "src/pages/AdministracaoConfiguracoesGlobais.tsx",
+    "scripts/telas-oficiais-manifest.json"
   ]
 }
