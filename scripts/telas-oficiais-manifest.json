@@ -1797,7 +1797,7 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "1a2be46f3929765e73213b34ae93531c3df39e60",
+      "sha": "598cff9aab888cd01dc53fabeb53a97b9b34214f",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — tratamento laranja para cards novos/atualizados, preservando azul/navy nas ações.",
       "aprovadaEm": "2026-12-03",
@@ -1997,7 +1997,7 @@
     },
     {
       "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
-      "sha": "96775a537ac04ee203a775abb8c0973191c1ca8e",
+      "sha": "f3ecc1f44c44b553408563d00a077290ab163a60",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-PCP-CANONICO-20261203-01 — cards Gantt, agenda, sequenciamento, OP, moldes, setup, terminal, MES, moagem e MRP.",
       "aprovadaEm": "2026-12-03",
@@ -2005,7 +2005,7 @@
     },
     {
       "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
-      "sha": "52714bee6e8de2d1e6f062f76932c668be26692b",
+      "sha": "1ea1b6bba700177c1a4154196037e11036abb55b",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-CHAO-CANONICO-20261203-01 — MES, terminal, setup e reciclados com rotas canônicas e acento laranja.",
       "aprovadaEm": "2026-12-03",
