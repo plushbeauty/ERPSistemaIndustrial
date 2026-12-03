@@ -12,7 +12,7 @@ export type FinanceiroTabletModule = { label: string; description: string; route
 export const financeiroTabletModules: readonly FinanceiroTabletModule[] = [
   { label: 'Central Financeira', description: 'Visão geral de títulos, caixa e movimentações.', route: '/pageprincipal/financeiro', icon: Landmark },
   { label: 'Fluxo de Caixa', description: 'Entradas, saídas e projeções financeiras.', route: '/pageprincipal/financeiro/fluxo-caixa', icon: BarChart3 },
-  { label: 'Conciliação Bancária', description: 'Conferência de extratos e lançamentos.', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
+  { label: 'Conciliação Bancária', description: 'Conferência de extratos e lançamentos.', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList, accent: 'orange' },
   { label: 'Importar Extratos', description: 'Importação e conferência de extratos bancários.', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
   { label: 'Contas a Pagar', description: 'Títulos e parcelas de fornecedores.', route: '/pageprincipal/financeiro/contas-pagar', icon: FileText },
   { label: 'Contas a Receber', description: 'Títulos e parcelas de clientes.', route: '/pageprincipal/financeiro/contas-receber', icon: FileCheck2 },
@@ -23,6 +23,7 @@ export const financeiroTabletModules: readonly FinanceiroTabletModule[] = [
   { label: 'Centro de Custos', description: 'Centros, custos fixos e custos industriais por produto.', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator, accent: 'orange' },
   { label: 'DRE Gerencial', description: 'Receitas, despesas e resultado por período e centro de custo.', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3, accent: 'orange' },
   { label: 'Plano de Contas', description: 'Estrutura contábil e classificação financeira.', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen, accent: 'orange' },
+  { label: 'Custo padrão', description: 'Parâmetros de custo padrão e análise de desvios industriais.', route: '/pageprincipal/financeiro/custo-padrao', icon: Calculator, accent: 'orange' },
   { label: 'Retificação Auditável', description: 'Correção transacional de títulos com trilha imutável.', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck, accent: 'orange' },
   { label: 'Regras de Comissão', description: 'Configuração das regras comerciais de comissão.', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
   { label: 'Cálculo de Comissão', description: 'Apuração e consulta dos cálculos de comissão.', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
