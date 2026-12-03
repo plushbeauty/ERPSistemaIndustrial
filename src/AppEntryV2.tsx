@@ -389,6 +389,13 @@ export default function AppEntryV2() {
               <Route path="producao/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
               <Route path="producao/chao-fabrica-mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
               <Route path="producao/controle-moagem-mistura" element={<QualityPlanGate><ControleMoagemMistura /></QualityPlanGate>} />
+              <Route path="pcp/moldes-ferramentaria" element={<QualityPlanGate><CadastroMoldesFerramentaria /></QualityPlanGate>} />
+              <Route path="pcp/troca-molde-setup" element={<QualityPlanGate><TrocaMoldeSetup /></QualityPlanGate>} />
+              <Route path="pcp/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
+              <Route path="pcp/chao-fabrica-mes" element={<QualityPlanGate><ChaoFabricaMES /></QualityPlanGate>} />
+              <Route path="pcp/controle-moagem-mistura" element={<QualityPlanGate><ControleMoagemMistura /></QualityPlanGate>} />
+              <Route path="manutencao/ordens-servico" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
+              <Route path="estoque/movimentacao-saldo" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
               <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
