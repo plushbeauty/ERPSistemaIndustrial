@@ -50,9 +50,13 @@ for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'man
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
 }
 if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'moduleTablet'")) failures.push('Financeiro sem acesso ao painel Tablet no menu.')
+for (const [label, key] of [['Comissões', 'financeiro'], ['Relatórios', 'diretoria']]) {\n  const line = shell.split('\\n').find(value => value.includes("label: '" + label + "'"))\n  if (!line || !line.includes("action: 'moduleTablet'") || !line.includes("tabletKey: '" + key + "'")) failures.push('Clique no módulo não abre seu Tablet diretamente: ' + label)\n}
+if (!shell.includes("from('erp_notificacoes_setor')") || !shell.includes('erp-windows-help')) failures.push('Sino setorial ou botão Ajuda ausente na barra superior.')
+if (!shell.includes("if (item.action === 'moduleTablet')") || !shell.includes("setSgqTabletKey(item.tabletKey")) failures.push('Clique no módulo não abre o painel Tablet imediatamente.')
+if (!shell.includes('const hasChildren = Boolean(menu.children?.length) && !menu.action')) failures.push('Módulos com painel Tablet ainda podem abrir dropdown no clique principal.')
 if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge')) failures.push('Renderizador compartilhado sem selo ATUALIZADO nos cards novos de navegação.')
-if (financeCatalog.includes("accent: 'orange'") || financeCatalog.includes('accent: \'orange\'')) failures.push('Acento laranja aplicado indiscriminadamente ao catálogo Financeiro; usar somente em itens novos.')
-if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C')) failures.push('Sinalização ATUALIZADO ausente no menu Tablet.')
+for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {\n  const item = financeCatalog.split('\\n').find(line => line.includes("label: '" + label + "'"))\n  if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)\n}
+if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-icon-orange') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C') || !css.includes('#F97316')) failures.push('Cards e ícones atualizados não estão destacados em laranja.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
 if (!read('src/components/layout/ModuleTabletMenuModal.tsx').includes('../TabletModulos/ModuleTabletMenuModal')) failures.push('O import legado do shell não delega ao painel central TabletModulos.')
 if (shell.includes("from '../PCPTabletMenuModal'") || shell.includes('<PCPTabletMenuModal')) failures.push('O shell ainda monta o painel PCP duplicado fora de TabletModulos.')
