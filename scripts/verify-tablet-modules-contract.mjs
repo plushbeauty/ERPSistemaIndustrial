@@ -60,7 +60,7 @@ for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial',
   if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)
 }
 if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge') || !shared.includes('module-tablet-card-icon-orange')) failures.push('Renderizador compartilhado sem cards atualizados em laranja.')
-if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-icon-orange') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C') || !css.includes('#F97316')) failures.push('Cards e ícones atualizados não estão destacados em laranja.')
+if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-badge') || !css.includes('background: #EA580C') || css.includes('.module-tablet-card-icon-orange') || css.includes('#F97316') || css.includes('#C2410C')) failures.push('O laranja deve existir exclusivamente no selo ATUALIZADO, sem colorir bordas, fundos ou ícones.')
 if (!design.includes('#123B50') || !design.includes('#2D8DB8') || !design.includes('#FFFFFF')) failures.push('Paleta azul/branco de navegação e abas ativas ausente.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
 if (!shell.includes("if (item.action === 'moduleTablet')") || !shell.includes('setSgqTabletKey(item.tabletKey')) failures.push('Clique do módulo não abre o painel Tablet imediatamente.')
