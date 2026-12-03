@@ -31,6 +31,11 @@ const buildForaDaLinhagem = __SYNQRA_CARIMBO__.ambiente === 'production' && !__S
 const menus: MenuItem[] = [
   { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
+    { label: 'Central de Títulos', route: '/pageprincipal/financeiro/central-titulos', icon: ClipboardList },
+    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
+    { label: 'Retificação Auditável', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck },
     { label: 'Fluxo de Caixa', route: '/pageprincipal/financeiro/fluxo-caixa', icon: Wallet },
     { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
     { label: 'Importar Extratos', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
