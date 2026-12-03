@@ -107,6 +107,8 @@ import path from 'node:path'
  * Em 2026-12-02 o proprietário autorizou consolidar os painéis por módulo em src/components/TabletModulos,
  * preservando wrappers, catálogos SGQ/PCP, rotas e identidade visual. O painel Financeiro recebe o mesmo
  * layout compartilhado do SGQ e ícones laranja exclusivos; alvos touch ficam >=40px em <=1024px.
+ * Revisao global 2026-12-02: o proprietario autorizou consolidar aliases, atualizar catalogos Tablet por modulo
+ * e sincronizar hashes dos novos componentes sem alterar telas publicas ou remover contratos existentes.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -126,11 +128,19 @@ const oficiais = [
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
   { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '7326bd0e270569788b5dcce2a92274cbbcca3ff7', label: 'Tablet / wrapper de compatibilidade para renderizador central em TabletModulos' },
-  { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'd33b4e6020fe882e9921aa6719561927f709bd95', label: 'Tablet / renderizador central de painéis por módulo (SGQ, PCP, Financeiro, Fiscal, Estoque, Manutenção e Configurações)' },
+  { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'da9f95bd0eedf017f0d7bcbdeaf6eee77a27afd4', label: 'Tablet / renderizador central de painéis por módulo (SGQ, PCP, Financeiro, Fiscal, Estoque, Manutenção e Configurações)' },
   { path: 'src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx', sha: '70d5a5b4f722429b916b4b83f48551ff36120fb0', label: 'Tablet / painel de execução PCP centralizado' },
-  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '49f0941f7f4cc16a691a384c57f0c591eff20ef2', label: 'Tablet / catálogo financeiro com ícones laranja' },
+  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '47c55073c891f09185a692326e61f16e43a30255', label: 'Tablet / catálogo financeiro com ícones laranja' },
   { path: 'src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts', sha: '3f2970d5f339b8f6945e88a23b258eef7db696c1', label: 'Tablet / catálogo dedicado Chão de Fábrica MES e Terminal' },
-  { path: 'src/components/TabletModulos/index.ts', sha: 'ef6c00f5fbf77cf9ca23f7b3738553b7c51696fb', label: 'Tablet / exports canônicos dos painéis por módulo' },
+  { path: 'src/components/TabletModulos/PCP/pcpTabletModules.ts', sha: 'a5f7be3dfe5c8eb490a871ec4d6e28e467a3df2a', label: 'Tablet / catálogo PCP com OP, Gantt, Moldes, Setup e Moagem' },
+  { path: 'src/components/TabletModulos/Estoque/estoqueTabletModules.ts', sha: 'c877e4fd6115071ed249cd14388e2e0df67509a6', label: 'Tablet / catálogo Estoque com movimentações e recebimento' },
+  { path: 'src/components/TabletModulos/Fiscal/fiscalTabletModules.ts', sha: '2df9b8c6e838fca72bdf61df747f0b5a241a2af5', label: 'Tablet / catálogo Fiscal' },
+  { path: 'src/components/TabletModulos/Compras/comprasTabletModules.ts', sha: 'cb0f0681779d3ad4ae72744c59c165a3f83f3436', label: 'Tablet / catálogo Compras' },
+  { path: 'src/components/TabletModulos/Comercial/comercialTabletModules.ts', sha: '5dd8333829d3954d19c0c29f97fe2fc57ebda406', label: 'Tablet / catálogo Comercial e Vendas' },
+  { path: 'src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts', sha: '27ed50780d510db5de7600ba0e76b5bb3c0b6c01', label: 'Tablet / catálogo Engenharia' },
+  { path: 'src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts', sha: '80acead4d3497e75a46112157d96d946aa366d6a', label: 'Tablet / catálogo Controladoria' },
+  { path: 'src/components/TabletModulos/RH/rhTabletModules.ts', sha: '47567cc03f0d68df7fd3346415667b1142b072e7', label: 'Tablet / catálogo Recursos Humanos' },
+  { path: 'src/components/TabletModulos/index.ts', sha: '32603375d9042aa74655dc4b634997635a18498b', label: 'Tablet / exports canônicos dos painéis por módulo' },
   { path: 'src/components/quality/qualityTabletModules.ts', sha: '740c0833bb7bcb0fec7bdb1baf438b3717e561a0', label: 'Tablet / wrapper de compatibilidade para catálogo SGQ centralizado' },
   { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos APQP e templates versionados preservados' },
   { path: 'src/styles/module-tablet-panel.css', sha: 'b8dcd8866a173f2f2577681be561067cd1560cbe', label: 'Tablet / estilos compartilhados; acento laranja financeiro e alvos touch mínimos de 40px' },
