@@ -263,3 +263,32 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## Auditoria global de páginas e Tablets — 2026-12-03
+
+### Estrutura Tablet verificada e consolidada
+
+- [x] A estrutura já criada no branch de integração `src/components/TabletModulos/` foi preservada; não foi criada uma pasta concorrente.
+- [x] Os 13 catálogos por módulo permanecem separados: Qualidade, PCP, Chão de Fábrica, Compras, Comercial, Engenharia, Controladoria, RH, Financeiro, Fiscal, Estoque, Manutenção e Configurações.
+- [x] Painel Financeiro já integrado no menu lateral e no modal compartilhado; novos destinos recebem o acento laranja, no mesmo grid do SGQ.
+- [x] Componente PCP e catálogo SGQ centralizados em `TabletModulos`; caminhos antigos mantidos como exports de compatibilidade.
+- [x] Contrato `verify:tablet-modules-contract` valida catálogos, rotas do AppEntryV2, menu, acento laranja e alvos touch mínimos de 40px até 1024px.
+- [x] Atualizados `verify-quality-tablet-contract` e `verify-approved-ui-lock` para ler os catálogos canônicos em `TabletModulos`.
+
+### Financeiro / conectividade e schema real
+
+- [x] Cinco telas novas registradas no manifesto: Central de Títulos, Centro de Custos, DRE Gerencial, Plano de Contas e Retificação Auditável. Hashes oficiais das telas existentes foram atualizados com a ordem do proprietário.
+- [x] `CustomerDnSettings.tsx` refeito sobre `erp_financeiro_notas_debito_config`, `erp_contas_bancarias` e `erp_centros_custos`, com RBAC e empresa ativa.
+- [x] Rotas antigas de Notas de Débito redirecionadas para o fluxo canônico `erp_notas_debito_financeiras`; componentes legados incompatíveis removidos.
+- [x] Confirmado que `erp_notas_debito_clientes` não possui `empresa_id`, `descricao` ou `created_by`, estava vazia e tinha SELECT `USING (true)`. O bucket antigo `erp-clientes-pod` também não existe.
+- [x] Migration aditiva `20261203120000_lock_legacy_customer_debit_notes.sql` criada para revogar o acesso direto da API à tabela legada, sem apagar dados.
+- [ ] A migration de bloqueio da tabela legada ainda não foi aplicada ao banco remoto; aguarda release coordenado com os redirects do código.
+- [ ] A RPC `erp_financeiro_retificar_titulo` não existe no banco ativo. A migration `20261202200000_financeiro_retificacao_auditavel_rpc.sql` está no repositório, mas sua versão não aparece no histórico `supabase_migrations.schema_migrations`. A Retificação Auditável não deve ser considerada operacional até essa migration ser aplicada e validada.
+- [ ] Concluir auditoria dinâmica de todas as rotas marcadas por `audit:pages:database`; o script prova apenas presença estática de chamadas Supabase, não CRUD, RLS ou persistência em runtime.
+
+### Páginas removidas / proteção
+
+- [x] `PCPValidaFluxo.tsx` não tinha rota nem conexão Supabase e continha simulação local; removida do manifesto oficial e incluída na lista de arquivos banidos para impedir retorno.
+- [x] Manifesto oficial atualizado para 232 telas alcançáveis após incluir cinco telas financeiras e retirar três páginas legadas/orfãs.
+- [ ] Os PRs de novas telas permanecem empilhados/abertos; presença em branch ou manifesto não significa publicação em produção. Consolidar e validar o release completo antes do deploy.
