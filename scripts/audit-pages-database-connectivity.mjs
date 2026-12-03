@@ -49,7 +49,7 @@ for (const match of app.matchAll(staticImportPattern)) {
   }
 }
 
-const wrapperNames = new Set(['QualityPlanGate', 'PCPRouteSecurityGate', 'MasterOnly', 'Suspense', 'PublicPage', 'ERPHorizontalShell', 'PagePrincipal'])
+const wrapperNames = new Set(['QualityPlanGate', 'PCPRouteSecurityGate', 'MasterOnly', 'Suspense', 'PublicPage', 'ERPHorizontalShell', 'PagePrincipal', 'ComprasRoute'])
 const routePattern = /<Route\s+path=["']([^"']+)["'][^>]*element=\{([\s\S]*?)\}\s*\/>/g
 for (const match of app.matchAll(routePattern)) {
   const route = match[1]
@@ -80,6 +80,7 @@ function dependencyGraph(entry) {
 const staticRoute = route => /^(?:ajuda|cadastros\/ajuda|manual|dev\/|catalogo-wireframes|termos|privacidade|blog|contato|planos)(?:\/|$)/i.test(route)
 for (const row of routeRows) {
   if (row.redirect) { row.status = 'REDIRECT'; continue }
+  if (row.component === 'Route') { row.status = 'PARENT_LAYOUT'; continue }
   if (!row.component) { row.status = 'UNRESOLVED_COMPONENT'; review.push(row); continue }
   const entry = componentFiles.get(row.component)
   if (!entry) {
