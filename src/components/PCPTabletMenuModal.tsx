@@ -15,6 +15,7 @@ type ModuleItem = {
   description: string
   route: string
   icon: LucideIcon
+  updated?: boolean
 }
 
 const processSheetItems: readonly ModuleItem[] = [
@@ -32,7 +33,7 @@ const modules: readonly ModuleItem[] = [
   { number: 'P04', label: 'DEMANDA', description: 'Demanda comercial que alimenta o planejamento.', route: '/pcp/demanda', icon: PackageSearch },
   { number: 'P16', label: 'PEDIDOS PENDENTES', description: 'Carteira comercial, saldo de estoque e geração de OP vinculada ao pedido.', route: '/pcp/pedidos-pendentes', icon: ShoppingCart },
   { number: 'P05', label: 'AGENDA DE MÁQUINAS', description: 'Programação semanal por máquina e molde.', route: '/pcp/agenda-maquinas', icon: CalendarDays },
-  { number: 'P06', label: 'CAPACIDADE / GANTT', description: 'Carga de trabalho e recursos produtivos.', route: '/pcp/capacidade', icon: BarChart3 },
+  { number: 'P06', label: 'CAPACIDADE / GANTT', description: 'Carga de trabalho e recursos produtivos.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3, updated: true },
   { number: 'P07', label: 'SEQUENCIAMENTO', description: 'Fila e sequência de produção.', route: '/pcp/sequenciamento', icon: ListOrdered },
   { number: 'P08', label: 'MRP II', description: 'Necessidades de materiais e planejamento.', route: '/pcp/mrp-ii', icon: Boxes },
   { number: 'P09', label: 'FICHAS DE PROCESSO', description: 'Parâmetros técnicos, ferramentas e revisões.', route: '/pcp/fichas-processo', icon: FileSliders },
@@ -41,10 +42,15 @@ const modules: readonly ModuleItem[] = [
   { number: 'P12', label: 'OEE / INDICADORES', description: 'Indicadores de eficiência produtiva.', route: '/pcp/dashboard-oee', icon: RefreshCw },
   { number: 'P13', label: 'AUDITORIA PCP', description: 'Registro de conformidade, erros e melhorias do PCP.', route: '/pcp/auditoria', icon: ShieldCheck },
   { number: 'P14', label: 'TABLET OPERADOR', description: 'Interface dedicada para apontamento no chão de fábrica.', route: '/pcp/tablet-operador', icon: Factory },
-  { number: 'P15', label: 'PROGRAMAÇÃO GANTT', description: 'Programação visual das ordens por máquina e horário.', route: '/pcp/programacao-gantt', icon: CalendarDays },
-  { number: 'P19', label: 'EXPLOSÃO MRP', description: 'Explosão de demanda, disponibilidade e necessidades reais de materiais.', route: '/pageprincipal/pcp/explosao-mrp', icon: Boxes },
-  { number: 'P20', label: 'CONTROLE DE RECICLADOS', description: 'Rastreabilidade de aproveitamento, lotes, quantidades e créditos reais.', route: '/pageprincipal/pcp/controle-reciclados', icon: Recycle },
+  { number: 'P15', label: 'PROGRAMAÇÃO GANTT', description: 'Programação visual das ordens por máquina e horário.', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays, updated: true },
+  { number: 'P19', label: 'EXPLOSÃO MRP', description: 'Explosão de demanda, disponibilidade e necessidades reais de materiais.', route: '/pageprincipal/pcp/explosao-mrp', icon: Boxes, updated: true },
+  { number: 'P20', label: 'CONTROLE DE RECICLADOS', description: 'Rastreabilidade de aproveitamento, lotes, quantidades e créditos reais.', route: '/pageprincipal/pcp/controle-reciclados', icon: Recycle, updated: true },
   { number: 'P18', label: 'CHÃO DE FÁBRICA', description: 'Portal do funcionário: programação individual, CPP e apontamento de produção.', route: '/pcp/portal-operador', icon: Factory },
+  { number: 'P21', label: 'MOLDES / FERRAMENTARIA', description: 'Cadastro técnico, cavidades e manutenção preventiva.', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Wrench, updated: true },
+  { number: 'P22', label: 'TROCA DE MOLDE / SETUP', description: 'Execução de troca com cronômetro e checklist SMED.', route: '/pageprincipal/pcp/troca-molde-setup', icon: Wrench, updated: true },
+  { number: 'P23', label: 'TERMINAL DE MÁQUINA', description: 'Apontamento touch por máquina e operador.', route: '/pageprincipal/pcp/terminal-maquina', icon: Factory, updated: true },
+  { number: 'P24', label: 'CHÃO DE FÁBRICA MES', description: 'Monitoramento operacional e apontamentos reais.', route: '/pageprincipal/pcp/chao-fabrica-mes', icon: Activity, updated: true },
+  { number: 'P25', label: 'MOAGEM & MISTURA', description: 'Lotes rastreáveis de moagem e composição.', route: '/pageprincipal/pcp/controle-moagem-mistura', icon: Recycle, updated: true },
 ]
 
 export default function PCPTabletMenuModal({
@@ -107,13 +113,13 @@ export default function PCPTabletMenuModal({
                   if (!processSheetsOpen && module.number === 'P09') setProcessSheetsOpen(true)
                   else onNavigate(module.route)
                 }}
-                className="group flex min-h-[106px] min-w-0 flex-col items-start border border-[#3a4654] bg-[#272d38] p-3 text-left transition-colors hover:border-[#48B7C7] hover:bg-[#303947] focus:outline-none focus:ring-2 focus:ring-[#48B7C7]"
+                className={`group flex min-h-[106px] min-w-0 flex-col items-start border ${module.updated ? "border-[#EA580C] bg-[#fff7ed] text-[#123B50]" : "border-[#3a4654] bg-[#272d38] text-white"} p-3 text-left transition-colors hover:border-[#48B7C7] hover:bg-[#303947] focus:outline-none focus:ring-2 focus:ring-[#48B7C7]`}
               >
                 <span className="flex w-full items-center justify-between gap-2">
                   <span className="grid h-8 w-8 place-items-center border border-[#2D8DB8]/70 bg-[#123B50] text-[#9be4ef]">
                     <Icon size={17} />
                   </span>
-                  <span className="text-[9px] font-bold tracking-wider text-slate-400">{module.number}</span>
+                  <span className="flex items-center gap-1 text-[9px] font-bold tracking-wider text-slate-400">{module.updated && <small className="rounded-full bg-[#EA580C] px-2 py-1 text-[8px] font-black text-white">ATUALIZADO</small>}{module.number}</span>
                 </span>
                 <strong className="mt-2 text-[10px] font-bold tracking-wide text-white">{module.label}</strong>
                 <span className="mt-1 text-[10px] leading-4 text-slate-300">{module.description}</span>
