@@ -23,5 +23,8 @@ export const financeiroTabletModules: readonly FinanceiroTabletModule[] = [
   { label: 'Centro de Custos', description: 'Centros, custos fixos e custos industriais por produto.', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator, accent: 'orange' },
   { label: 'DRE Gerencial', description: 'Receitas, despesas e resultado por período e centro de custo.', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3, accent: 'orange' },
   { label: 'Plano de Contas', description: 'Estrutura contábil e classificação financeira.', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen, accent: 'orange' },
-  { label: 'Retificação Auditável', description: 'Correção transacional de títulos com trilha imutável.', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck },
+  { label: 'Retificação Auditável', description: 'Correção transacional de títulos com trilha imutável.', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck, accent: 'orange' },
+  { label: 'Regras de Comissão', description: 'Configuração das regras comerciais de comissão.', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
+  { label: 'Cálculo de Comissão', description: 'Apuração e consulta dos cálculos de comissão.', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
+  { label: 'Perfil do Vendedor', description: 'Configuração do perfil e vínculo de vendedores.', route: '/pageprincipal/comissoes/perfil', icon: Wallet },
 ]
