@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 230,
+  "totalTelas": 232,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "2b20944a2ae2e26855b2614f5db1de41bb975fee",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-PRODUCAO-MOAGEM-20261203-01 — atalho aditivo de Moagem & Mistura com selo ATUALIZADO e preservação dos destinos operacionais existentes.",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; altura mínima de toque de 40px."
+      "sha": "7326bd0e270569788b5dcce2a92274cbbcca3ff7",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261203-01 — painel compartilhado com catálogos por módulo e Financeiro laranja; hash oficial atualizado após a consolidação autorizada.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; contratos reais conferidos."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -636,28 +636,12 @@
       "statusAprovacao": "TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; fluxo financeiro integrado e preservação das rotas legadas como compatibilidade."
     },
     {
-      "path": "src/pages/CustomerDnList.tsx",
-      "sha": "9c2a2cd0b598aa912d409b43b07caf8f3e75b2c0",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
-    },
-    {
-      "path": "src/pages/CustomerDnPod.tsx",
-      "sha": "224aa5afd4cfe28aadac02df4fdf02a1afc57260",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
-    },
-    {
       "path": "src/pages/CustomerDnSettings.tsx",
-      "sha": "d5eb89c4f6ac9d761a58be708f6c8f71cb7d5e6b",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "sha": "ac2685461d36b320afc7d1fb658b82e65a76398a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-CONFIG-NOTAS-DEBITO-SCHEMA-REAL-20261203-01 — parâmetros da empresa em erp_financeiro_notas_debito_config, contas e centros reais, RBAC e empresa_id.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; contratos reais conferidos."
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
@@ -1242,14 +1226,6 @@
       "revisao": "REV-CONTRATO-BANCO-20261103-01 — o vencimento da calibração passou a ser conferido contra o relógio do servidor",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
-    },
-    {
-      "path": "src/pages/PCPValidaFluxo.tsx",
-      "sha": "eded1b8a4955f797fe85958a3781b9aa7a78c983",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "PADRAO UNICO DE COR APLICADO POR ORDEM DO PROPRIETARIO EM 2026-11-04"
     },
     {
       "path": "src/pages/PCPWorkspace.tsx",
@@ -1842,6 +1818,46 @@
       "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "NOVA TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; integrada à rota, menu e painel Tablet de Produção."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
+      "sha": "fdb74f743d5cdcb4d14067d3ec761a79417708e0",
+      "autor": "FernandoSch",
+      "revisao": "REV-CENTRAL-TITULOS-20261202-01 — carteira financeira com títulos, parcelas, baixas, paginação integral e RPC transacional.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tabelas e RPCs conferidas no Supabase."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
+      "sha": "fda6dfdc92a0b5f5a9ecf123bbf32abe835c5185",
+      "autor": "FernandoSch",
+      "revisao": "REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01 — centros, custos fixos e custo por produto com leitura/gravação em contratos existentes.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tabelas reais e RLS multiempresa conferidas."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
+      "sha": "cbf23cd3b3d822f272a984c143ef009c7b5e2b20",
+      "autor": "FernandoSch",
+      "revisao": "REV-DRE-GERENCIAL-REALIZADO-20261130-01 — demonstrativo por competência baseado em baixas financeiras reais, filtro por centro e exportação.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; origem de dados e RLS conferidas."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
+      "sha": "db2d48c0a15f3119035e954805b2d0eb60b07038",
+      "autor": "FernandoSch",
+      "revisao": "REV-PLANO-CONTAS-HIERARQUICO-20261130-01 — plano hierárquico por empresa com natureza e tipo de saldo.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tabela erp_fiscal_grupos_contabeis e RLS conferidas."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
+      "sha": "6e8e8064d1b41210a81ec338bf482a11611a530b",
+      "autor": "FernandoSch",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01 — retificação transacional de títulos manuais com histórico imutável e redistribuição do saldo aberto.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tela depende da migration RPC 20261202200000 ainda pendente no banco ativo."
     }
   ]
 }
