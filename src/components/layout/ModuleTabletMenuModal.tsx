@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-02
- * @REVISAO: REV-TABLET-PRODUCAO-MES-20261202-02 — atalhos de Moldes, Setup, Terminal de Máquina e MES vinculados às rotas oficiais no painel touch
+ * @REVISAO: REV-TABLET-PRODUCAO-MES-MOAGEM-20261203-01 — atalhos operacionais com selo ATUALIZADO e toque mínimo de 40px
  * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETARIO EM 2026-12-02; rotas e atalhos touch homologados por revisão técnica.
  */
 import { useEffect } from 'react'
