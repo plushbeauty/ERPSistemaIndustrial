@@ -117,10 +117,8 @@ const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocume
 const ClassificacaoFiscal = lazy(() => import('./features/fiscal/ClassificacaoFiscal'))
 const EstornoLancamentos = lazy(() => import('./features/fiscal/EstornoLancamentos'))
 const PainelRazaoGeral = lazy(() => import('./features/fiscal/PainelRazaoGeral'))
-const CustomerDnList = lazy(() => import('./pages/CustomerDnList'))
 const CustomerDnFinanceList = lazy(() => import('./pages/CustomerDnFinanceList'))
 const CustomerDnSettings = lazy(() => import('./pages/CustomerDnSettings'))
-const CustomerDnPod = lazy(() => import('./pages/CustomerDnPod'))
 const Master = lazy(() => import('./pages/Master'))
 const PCPAreaFuncionario = lazy(() => import('./pages/PCPAreaFuncionario'))
 // Terminal do operador por cartão de ponto: o protótipo visual foi substituído por leitura real do RH + PCP (2026-11-04).
@@ -394,9 +392,9 @@ export default function AppEntryV2() {
               <Route path="financeiro/retificacao" element={<QualityPlanGate><RetificacaoPedido /></QualityPlanGate>} />
               <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
               <Route path="financeiro/notas-debito" element={<QualityPlanGate><CustomerDnFinanceList /></QualityPlanGate>} />
-              <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><CustomerDnList /></QualityPlanGate>} />
+              <Route path="financeiro/notas-debito-clientes" element={<Navigate to="/pageprincipal/financeiro/notas-debito" replace />} />
               <Route path="financeiro/notas-debito/configuracoes" element={<QualityPlanGate><CustomerDnSettings /></QualityPlanGate>} />
-              <Route path="financeiro/notas-debito/:id/pod" element={<QualityPlanGate><CustomerDnPod /></QualityPlanGate>} />
+              <Route path="financeiro/notas-debito/:id/pod" element={<Navigate to="/pageprincipal/financeiro/notas-debito" replace />} />
               <Route path="fiscal/ano" element={<QualityPlanGate><AnoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><AuditoriaDocumental /></QualityPlanGate>} />
