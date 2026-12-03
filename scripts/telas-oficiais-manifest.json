@@ -1797,7 +1797,7 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "598cff9aab888cd01dc53fabeb53a97b9b34214f",
+      "sha": "a7f3b9434c7c3ed906d9b9f7b5fa00d99a5f431e",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — tratamento laranja para cards novos/atualizados, preservando azul/navy nas ações.",
       "aprovadaEm": "2026-12-03",
@@ -1980,7 +1980,7 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "6437eed87893b586b099f4d9b55950c627a53fa7",
+      "sha": "6a8cfe94c59baa7bfbdcdaeb36b18e041abb4f41",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-ROOT-NAV-20261203-03 — painéis Tablet por setor, atalhos canônicos e sino de Engenharia/Qualidade/Estoque em violeta.",
       "aprovadaEm": "2026-12-03",
@@ -1988,7 +1988,7 @@
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "bd2d443ebd96a579c82775e705638552d9092fcb",
+      "sha": "4090c8965156ce5824b77715404e4f4a1dab0da7",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-SELO-ATUALIZADO-20261203-04",
       "aprovadaEm": "2026-12-03",
@@ -2093,7 +2093,7 @@
     },
     {
       "path": "scripts/verify-tablet-modules-contract.mjs",
-      "sha": "4ff6387df85d4d5c43c298d0641d8ed62ec17467",
+      "sha": "a7d3c66fa08f0f603ea72639f49d4ab4e578cb68",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-CONTRACT-ATUALIZADO-20261203-05",
       "aprovadaEm": "2026-12-03",
