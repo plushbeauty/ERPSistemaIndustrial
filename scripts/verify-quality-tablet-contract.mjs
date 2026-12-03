@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 const shell = readFileSync('src/components/layout/ERPHorizontalShell.tsx', 'utf8')
 const app = readFileSync('src/AppEntryV2.tsx', 'utf8')
-const tablet = readFileSync('src/components/layout/ModuleTabletMenuModal.tsx', 'utf8')
+const tablet = readFileSync('src/components/TabletModulos/ModuleTabletMenuModal.tsx', 'utf8')
 const sgqItems = readFileSync('src/components/quality/qualityTabletModules.ts', 'utf8')
 const checks = [
   // A proibicao de 'Vendas' no menu era da fase 1. Ordem do proprietario (2026-11-02): trocar
