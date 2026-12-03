@@ -16,6 +16,7 @@ type MenuItem = {
   action?: 'pcpTablet' | 'sgqTablet' | 'moduleTablet'
   tabletKey?: ModuleTabletKey
   minNivel?: number
+  updated?: boolean
   children?: MenuItem[]
 }
 
@@ -88,6 +89,7 @@ const menus: MenuItem[] = [
     { label: 'Troca de Molde / Setup', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
     { label: 'Terminal de Máquina', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
     { label: 'Chão de Fábrica (MES)', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
+    { label: 'Controle de Lotes de Moagem & Mistura', route: '/pageprincipal/producao/controle-moagem-mistura', icon: Package, updated: true },
     { label: 'Tablet Produção', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'pcp' },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
@@ -389,7 +391,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     {hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
                   </div>
                   {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span></button> })}
+                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}{child.updated && <small style={{ marginLeft: 7, color: '#EA580C', fontSize: 9, fontWeight: 800, letterSpacing: '.04em' }}>ATUALIZADO</small>}</span></button> })}
                   </div>}
                 </div>
               })}
