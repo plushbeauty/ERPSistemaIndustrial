@@ -141,7 +141,7 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
-  { path:  sha: '2597418031a7a1941151bfaf032ea2b9d3bf4f82', label: 'SYSNQRA / diretoria / painel-executivo / DiretoriaPainelExecutivo — revisão oficial 2026-12-03' },
+  { path: 'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx', sha: '2597418031a7a1941151bfaf032ea2b9d3bf4f82', label: 'SYSNQRA / diretoria / painel-executivo / DiretoriaPainelExecutivo — revisão oficial 2026-12-03' },
   { path: 'src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx', sha: '10c8be2e2b34823d7a4268e1067263acca29bc70', label: 'SYSNQRA / comercial / pedidos-faturamento / ComercialPedidosFaturamento — revisão oficial 2026-12-03' },
   { path: 'src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx', sha: '3d289996f59750e32afeaf8fd9afbbd4939f579f', label: 'SYSNQRA / compras / pedidos-recebimento / ComprasPedidosRecebimento — revisão oficial 2026-12-03' },
   { path: 'src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx', sha: 'd983acab47d5fac5070d6dc1fb9541838959b95b', label: 'SYSNQRA / pcp / explosao-mrp / PCPExplosaoMRP — revisão oficial 2026-12-03' },
@@ -232,7 +232,7 @@ const banidos = [
   // Páginas órfãs adicionadas sem rota e sem contrato Supabase válido em 2026-12-03.
   // Manutenção canônica: ManutencaoOrdens.tsx; diretoria canônica: DiretoriaDashboard.tsx.
   'src/pages/manutencao/manutencao/rdensServico.tsx',
-  'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
+  
   // Validador local com dados fixos; o fluxo real é a carteira de OP/MRP.
   'src/pages/PCPValidaFluxo.tsx',
   // Codigo morto achado na auditoria de 2026-11-02 (#83): nenhum importador em src.
