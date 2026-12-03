@@ -51,9 +51,9 @@ if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'modu
 if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'")) failures.push('Renderizador compartilhado sem catálogo/acento financeiro.')
 if (!css.includes('.module-tablet-card-icon-orange')) failures.push('CSS do acento laranja financeiro ausente.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
-for (const file of ['src/components/layout/ModuleTabletMenuModal.tsx', 'src/components/quality/qualityTabletModules.ts', 'src/components/PCPTabletMenuModal.tsx']) {
-  if (!read(file).includes('TabletModulos')) failures.push('Wrapper legado não redireciona para TabletModulos: ' + file)
-}
+if (!read('src/components/layout/ModuleTabletMenuModal.tsx').includes('../TabletModulos/ModuleTabletMenuModal')) failures.push('O import legado do shell não delega ao painel central TabletModulos.')
+if (shell.includes("from '../PCPTabletMenuModal'") || shell.includes('<PCPTabletMenuModal')) failures.push('O shell ainda monta o painel PCP duplicado fora de TabletModulos.')
+if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuModal')) failures.push('O índice central TabletModulos não exporta o painel compartilhado.')
 
 console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
 for (const failure of failures) console.error('FAIL: ' + failure)
