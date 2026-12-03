@@ -49,6 +49,10 @@
     "src/pages/PCPOrdens.tsx",
     "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
     "supabase/migrations/20261202190000_pcp_mes_views_security_invoker.sql",
-    "src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts"
+    "src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts",
+    "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+    "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+    "src/AppEntryV2.tsx",
+    "src/components/layout/ERPHorizontalShell.tsx"
   ]
 }
