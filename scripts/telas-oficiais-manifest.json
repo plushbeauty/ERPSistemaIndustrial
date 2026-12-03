@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 245,
+  "totalTelas": 300,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
       "sha": "7326bd0e270569788b5dcce2a92274cbbcca3ff7",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — wrapper de compatibilidade para implementação central em TabletModulos.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — compatibilidade de import; implementação única em TabletModulos.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -261,11 +261,11 @@
     },
     {
       "path": "src/pages/AdministracaoConfiguracoesGlobais.tsx",
-      "sha": "9ff80eb4bd7dd3e8b83e0bea37dd43eed4be2eed",
-      "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-SUPABASE-20261106-01 — consultas administrativas alinhadas ao schema remoto confirmado: erp_usuarios sem login_nome; erp_permissions com code/name/description; erp_audit_logs com company_id/entity/user_id.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "sha": "5d899a29f9f8f6654667d048bb1961b505630e8e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ADMIN-CANONICO-20261202-01 — rota administrativa aponta para a implementação integrada.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/AdminLogs.tsx",
@@ -1118,10 +1118,10 @@
     {
       "path": "src/pages/PCPAgendaMaquinas.tsx",
       "sha": "a6bd9257e8ed499cbfabf6940074d5037d3374d6",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-AGENDA-GANTT-20261202-01 — Gantt compartilhado com agenda real e RPC transacional",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-AGENDA-20261202-02 — visualização Gantt compartilhada.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/PCPAreaFuncionario.tsx",
@@ -1174,10 +1174,10 @@
     {
       "path": "src/pages/PCPOrdens.tsx",
       "sha": "e81130ca17e6ca309535a11e1d8c9fed3cea14c4",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-OP-CONTRATOS-20261202-02 — agenda, molde, reservas BOM, RBAC granular e empresa_id",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-ORDENS-20261202-02 — página funcional de OP consolidada.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
@@ -1206,18 +1206,18 @@
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
       "sha": "eca5f967c23e82a6e6c9a0d35e51abd9b6561293",
-      "autor": "FernandoSch",
-      "revisao": "PCP-GANTT-CONTRATO-AGENDA-REAL-001 — rota homologada com wrapper para implementação Gantt React",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-GANTT-20261202-02 — exporta o Gantt compartilhado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/PCPSequenciamento.tsx",
       "sha": "53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261202-01 — acesso ao Gantt compartilhado preservando sequenciamento e RPC",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-SEQUENCIAMENTO-20261202-02 — visualização Gantt compartilhada.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/PCPTabletOperador.tsx",
@@ -1791,65 +1791,65 @@
       "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
       "sha": "8385b33ca6e6b5655e58f7f854d3bd6cbab0ef8b",
       "autor": "FernandoSchu",
-      "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt com pcp_agenda_maquinas, calendário, capacidade por máquina e RPC de reordenação",
+      "revisao": "REV-PCP-GANTT-20261202-02 — agenda real, setup e reordenação limitada à RPC existente.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação visual pendente."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
       "sha": "dfcde0461b02a504ffa1940de3a5e2d37cde1b8f",
       "autor": "FernandoSchu",
-      "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React com RBAC, empresa ativa e fluxo PCP/MRP existente",
+      "revisao": "REV-PCP-ORDENS-20261202-02 — OPs, reservas, MRP e permissões reais.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação funcional pendente."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/AppEntryV2.tsx",
-      "sha": "c6c2687a51db72bc1105249b089d1701c80ba08a",
+      "sha": "20341b03b807cca66f369462cb1a26d60cea68f3",
       "autor": "FernandoSchu",
-      "revisao": "REV-ROTAS-MES-TERMINAL-20261202-01 — rotas de MES, terminal de máquina e movimentações de estoque registradas.",
+      "revisao": "REV-ROTAS-GLOBAL-20261202-02 — rotas oficiais Financeiro, PCP, MES, Moagem e aliases compatíveis.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/PCPTabletMenuModal.tsx",
       "sha": "20ae0f02f0aca056fb41465b4531e8e807168335",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-01 — wrapper de compatibilidade; Tablet PCP canônico em TabletModulos/PCP.",
+      "revisao": "REV-PCP-TABLET-20261202-02 — compatibilidade para o painel PCP centralizado.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
       "sha": "79090ed1006455c8e8ac9d079c45221468d1f030",
-      "autor": "FernandoSch",
-      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-05 — CRUD e manutenção tenant-scoped; permissões production.read/create/update alinhadas às políticas RLS reais.",
+      "autor": "FernandoSchu",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-05 — cadastro tenant-scoped e manutenção real.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
       "sha": "e0053a74665c0bf4db04df3e1845433a1a33c357",
-      "autor": "FernandoSch",
-      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-03 — setup SMED e RPC transacional com RBAC pcp + production.read/create/update e controles touch.",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-03 — checklist SMED, RPC transacional, RBAC e touch.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "e641f24317994e7a2f824f72364466127dee7e1e",
+      "sha": "ff7154f74543c7733e43d850f92e30690efe56ea",
       "autor": "FernandoSchu",
-      "revisao": "REV-MENU-TABLET-MODULOS-20261202-02 — atalhos Tablet PCP, Financeiro, Chão de Fábrica e Configurações.",
+      "revisao": "REV-MENU-GLOBAL-TABLETS-20261202-02 — atalhos Tablet para todos os módulos com catálogos dedicados.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "d33b4e6020fe882e9921aa6719561927f709bd95",
+      "sha": "da9f95bd0eedf017f0d7bcbdeaf6eee77a27afd4",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-03 — renderizador compartilhado com painel Chão de Fábrica.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel único com catálogos independentes por módulo.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
@@ -1863,49 +1863,49 @@
       "path": "src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx",
       "sha": "70d5a5b4f722429b916b4b83f48551ff36120fb0",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel PCP centralizado e com alvos touch >=40px.; rotas e painel Financeiro centralizados e validados",
+      "revisao": "REV-PCP-TABLET-20261202-02 — painel PCP dentro da pasta TabletModulos.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
-      "sha": "49f0941f7f4cc16a691a384c57f0c591eff20ef2",
+      "sha": "47c55073c891f09185a692326e61f16e43a30255",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — catálogo financeiro com ícones laranja e rotas reais.",
+      "revisao": "REV-TABLET-FINANCEIRO-20261202-02 — novas telas financeiras no mesmo padrão da Qualidade, com acentos laranja.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/index.ts",
-      "sha": "ef6c00f5fbf77cf9ca23f7b3738553b7c51696fb",
+      "sha": "32603375d9042aa74655dc4b634997635a18498b",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-03 — exporta catálogo Chão de Fábrica e demais módulos.",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — exportação central de todos os catálogos.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
-      "sha": "3f4f37b0060ace7dee3e5fd41e173206c1efd787",
+      "sha": "a5f7be3dfe5c8eb490a871ec4d6e28e467a3df2a",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo de atalhos PCP separado.",
+      "revisao": "REV-TABLET-PCP-20261202-02 — Gantt, OP, Moldes, Setup e Moagem.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/Fiscal/fiscalTabletModules.ts",
-      "sha": "63828bd8113e9ccbfc41b31d9079b29630a3eb8e",
+      "sha": "2df9b8c6e838fca72bdf61df747f0b5a241a2af5",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Fiscal separado.",
+      "revisao": "REV-TABLET-FISCAL-20261202-02 — catálogo fiscal por módulo.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
-      "sha": "808142775e9e247df3f2208ded66e6595b725178",
+      "sha": "c877e4fd6115071ed249cd14388e2e0df67509a6",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Estoque separado.",
+      "revisao": "REV-TABLET-ESTOQUE-20261202-02 — movimentações e rotinas de estoque conectadas.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
@@ -1935,33 +1935,473 @@
       "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
       "sha": "3f2970d5f339b8f6945e88a23b258eef7db696c1",
       "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-CHAO-FABRICA-20261202-01 — catálogo próprio para MES, Terminal, Portal, Apontamento e Postos.",
+      "revisao": "REV-TABLET-CHAO-20261202-02 — MES e Terminal com acesso direto.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
       "sha": "ebe86508f9103f5a81571b8c2f605a1640bc8951",
       "autor": "FernandoSchu",
-      "revisao": "REV-MES-CHAO-FABRICA-20261202-01 — rota ativa, view real com filtro empresa, RBAC PCP + production.read.",
+      "revisao": "REV-MES-CHAO-FABRICA-20261202-02 — view real, tenant e RBAC.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
       "sha": "d365f5f69f78b5f0877a61284bee49403f576821",
       "autor": "FernandoSchu",
-      "revisao": "REV-TERMINAL-MAQUINA-20261202-01 — rota ativa, view real com filtro empresa, RPC transacional e RBAC.",
+      "revisao": "REV-TERMINAL-MAQUINA-20261202-02 — view real, tenant e RPCs transacionais.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
     {
       "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "d4b20a7a93e86353064acedf25edb88cc5f79554",
+      "sha": "4bf41bd265065f1cbef20dcd56fd013af5aa138e",
       "autor": "FernandoSchu",
-      "revisao": "REV-ESTOQUE-MOVIMENTACOES-20261202-01 — imports corrigidos e rota conectada ao menu/Tablet; validação de build pendente.",
+      "revisao": "REV-ESTOQUE-MOVIMENTACOES-20261202-02 — RBAC conforme RPCs, paginação e entrada manual redirecionada ao recebimento.",
       "aprovadaEm": "2026-12-02",
-      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Compras/comprasTabletModules.ts",
+      "sha": "cb0f0681779d3ad4ae72744c59c165a3f83f3436",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-COMPRAS-20261202-01 — catálogo próprio de compras.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
+      "sha": "5dd8333829d3954d19c0c29f97fe2fc57ebda406",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-COMERCIAL-20261202-01 — catálogo próprio de vendas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
+      "sha": "27ed50780d510db5de7600ba0e76b5bb3c0b6c01",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-ENGENHARIA-20261202-01 — catálogo próprio de engenharia.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
+      "sha": "80acead4d3497e75a46112157d96d946aa366d6a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CONTROLADORIA-20261202-01 — catálogo próprio de controladoria.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/RH/rhTabletModules.ts",
+      "sha": "47567cc03f0d68df7fd3346415667b1142b072e7",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-RH-20261202-01 — catálogo próprio de RH.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/LegacyPageAliases.tsx",
+      "sha": "46bae50ef09f152947c82fc66c2b9a5c8f1ff8c8",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REGISTRY-20261202-01 — roteador de aliases antigos para telas canônicas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
+      "sha": "808e22f629181792455ac7201856808518fbbebc",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ADMIN-ACESSO-EMPRESA-20261202-01 — administração master, imports corrigidos e shell global preservado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
+      "sha": "fdb74f743d5cdcb4d14067d3ec761a79417708e0",
+      "autor": "FernandoSchu",
+      "revisao": "REV-FIN-CENTRAL-TITULOS-20261202-01 — carteira real, paginação e RBAC financeiro.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
+      "sha": "fda6dfdc92a0b5f5a9ecf123bbf32abe835c5185",
+      "autor": "FernandoSchu",
+      "revisao": "REV-FIN-CENTRO-CUSTOS-20261202-01 — contratos reais e permissões alinhadas ao RLS.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
+      "sha": "cbf23cd3b3d822f272a984c143ef009c7b5e2b20",
+      "autor": "FernandoSchu",
+      "revisao": "REV-FIN-DRE-20261202-01 — leitura real de baixas, filtros por empresa e RBAC.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
+      "sha": "db2d48c0a15f3119035e954805b2d0eb60b07038",
+      "autor": "FernandoSchu",
+      "revisao": "REV-FIN-PLANO-CONTAS-20261202-01 — estrutura real e gravação protegida por RBAC.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
+      "sha": "ce8f56629f133b45ae46c8e9a5c2217d73624ba1",
+      "autor": "FernandoSchu",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261202-02 — snapshots reais e RPC transacional; migration pendente de aplicação.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "c89958ba1b9821749abafbea378585286ebb2f6b",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-MOAGEM-MISTURA-20261202-02 — tela reescrita com dados reais, paginação e validação transacional.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
+    },
+    {
+      "path": "src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx",
+      "sha": "075184eaec99cb864e08d4286da1d9f5a8f08a63",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria .tsx",
+      "sha": "cfd0397aa672a90f1087fa4f6ff332ec3d4dfd13",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria.tsx",
+      "sha": "049e7f0038912b7923ad330c80237ed7a80ac24d",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao .tsx",
+      "sha": "bd94afa16fb1624e8e0b7e05777284e92579e018",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao.tsx",
+      "sha": "7ea60d472f824e8a5aa4ee0aac3dfd0fdb2cfd24",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx",
+      "sha": "6ef5031d4f271b8af20d04c584741e22c0c134a5",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Fluxo_de_Caixa.tsx",
+      "sha": "4b4891051c97b1c2b74f028b25f1874c277bcf58",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx",
+      "sha": "ef1f9d957869d0845ece7298a0897f50c2af81dc",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Titulos_Receber_Baixa.tsx",
+      "sha": "8903039dc23252c5d918cbbaf5e504b33be12892",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "c0d5b7212b22245dbe0439ca721c3978e4098bef",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "0385828d20ca9aeb5b5593640feedefde5807123",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
+      "sha": "a7d2cd2480f4be64941ecabc5cd7f65abc0859c4",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
+      "sha": "bb2ceda5de5688915e4f1269ea4357577aa45b3c",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "a8494d38d753a3f73e0ecdd523426a9f52bf469a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "d43b7c42059c34176dd6335ad88a4d374c7487a2",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx",
+      "sha": "a38b16f22c9856bef4a787ba835147e22f6a57c5",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Auditoria_Documental.tsx",
+      "sha": "7b564ce8d1b208d7799ba3f14aa947e095f8ea3a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Carteira_NFe.tsx",
+      "sha": "9f4a1cab1082dcbb2878cae23fcafbdeda05df08",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Central_Integrada.tsx",
+      "sha": "f0282753730f54b0cfa95b82ed3cc1e4f29a6bf1",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Classificacao.tsx",
+      "sha": "18da3ce43eb90086a210594ca894e92bd827a7e5",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Emissao_NFe.tsx",
+      "sha": "85e5d6afb4d0bd917c84fcb7be0841ef99a85b2f",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx",
+      "sha": "d86ae583c75f61c05645ff85bb864156c0873cc1",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx",
+      "sha": "d707bb3b1dafb584b8dfc7173004a981517aa6bc",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx",
+      "sha": "9922c7437b6690bb88bd435c3973f82be9fc0862",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Razao_Geral.tsx",
+      "sha": "db530f811652dcc042de35ba8274930506263032",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx",
+      "sha": "887f5c4eece6181a32c3ba4d958770939f5ec953",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Validacao_Compras.tsx",
+      "sha": "a5373245f34c11650d75f611af1422a0a3c424e3",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "361cde1b0f0bc56e38fcb4a2108937e1cf864eba",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "a01b04e8d137efc3561cfabbbcf0ba5dadc70775",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "52b5d784f8dd6237e37ec6548459b4be52c3e2fa",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "d45631512b3d7c36b319d42977b88b9975fc80dd",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
+      "sha": "54b8e6b2c3ad040c628adecf29241bbe5d110dbe",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/Chao_de_Fabrica_Terminal_Operador.tsx",
+      "sha": "7a5f3de77a789c946f81c7b575af6b01561948f9",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx",
+      "sha": "f7d9c53dd72f9a65c1dda8c15dfd7a5985241b8a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx",
+      "sha": "8a4eda7b3d6af89daff89eb7ed88a8eece42653e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Industrial.tsx",
+      "sha": "9ad1255246776e6910a510c29323ae41774e1969",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",
+      "sha": "b87e4c2bd0b0430855d482af612b5c73b02eea4f",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx",
+      "sha": "9ac7998e2440b378f3fd5a3539fe5f3b622f871a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Setup_Paradas_Maquina.tsx",
+      "sha": "918928ee146a99796d86461792d83c582d4083a3",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/Producao_Moldes_Ferramentaria.tsx",
+      "sha": "e0ebe9a02075a8e97bc6e5a7e46deba44db72e06",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "717a45b1a8aa8eaacbd218f78919e40ce95f86b3",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
+    },
+    {
+      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
+      "sha": "d60c909d7a8728ef30352c073e78c02e08c18f84",
+      "autor": "FernandoSchu",
+      "revisao": "REV-LEGACY-REDIRECT-20261202-01 — alias compatível redireciona para tela canônica; código antigo não é executado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "LEGADO CONSOLIDADO; somente redirecionamento à rota oficial."
     }
   ]
 }
