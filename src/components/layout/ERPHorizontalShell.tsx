@@ -77,6 +77,7 @@ const menus: MenuItem[] = [
     { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens', icon: Factory },
     { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Wrench },
     { label: 'Troca de Molde / Setup', route: '/pageprincipal/pcp/troca-molde-setup', icon: Wrench },
+    { label: 'Controle de Moagem & Mistura', route: '/pageprincipal/pcp/controle-moagem-mistura', icon: Recycle },
     { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
     { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
     { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
