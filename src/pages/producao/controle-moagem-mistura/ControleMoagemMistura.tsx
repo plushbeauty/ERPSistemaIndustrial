@@ -57,6 +57,7 @@ export default function ControleMoagemMistura() {
 
   const [codigoLoteMoido, setCodigoLoteMoido] = useState('')
   const [polimeroCodigo, setPolimeroCodigo] = useState('')
+  const [polimeroMisturaCodigo, setPolimeroMisturaCodigo] = useState('')
   const [tipoOrigem, setTipoOrigem] = useState<LoteMoidoRow['tipo_origem']>('GALHO_INJECAO')
   const [loteVirgemOrigem, setLoteVirgemOrigem] = useState('')
   const [opOrigem, setOpOrigem] = useState('')
@@ -226,7 +227,7 @@ export default function ControleMoagemMistura() {
       setError('Informe o lote da mistura, o lote virgem, o peso total e selecione um lote moído disponível.')
       return
     }
-    if (loteSelecionado.polimero_codigo !== polimeroCodigo.trim()) {
+    if (loteSelecionado.polimero_codigo !== polimeroMisturaCodigo.trim()) {
       setError('Mistura bloqueada: o polímero do lote reciclado deve ser exatamente o mesmo polímero selecionado para a formulação.')
       return
     }
@@ -243,7 +244,7 @@ export default function ControleMoagemMistura() {
         .from('erp_produtos')
         .select('codigo')
         .eq('empresa_id', empresaId)
-        .eq('codigo', polimeroCodigo.trim())
+        .eq('codigo', polimeroMisturaCodigo.trim())
         .maybeSingle()
       if (produtoBaseError) throw produtoBaseError
       if (!produtoBase) throw new Error('O polímero informado não existe em erp_produtos para esta empresa.')
@@ -373,7 +374,7 @@ export default function ControleMoagemMistura() {
             <input className="erp-input min-h-10" value={loteVirgem} onChange={(event) => setLoteVirgem(event.target.value)} maxLength={100} />
           </label>
           <label className="flex flex-col gap-1 text-sm">Polímero / produto destino *
-            <input className="erp-input min-h-10" value={polimeroCodigo} onChange={(event) => setPolimeroCodigo(event.target.value)} maxLength={80} />
+            <input className="erp-input min-h-10" value={polimeroMisturaCodigo} onChange={(event) => setPolimeroMisturaCodigo(event.target.value)} maxLength={80} />
           </label>
           <label className="flex flex-col gap-1 text-sm">Produto destino (opcional)
             <input className="erp-input min-h-10" value={produtoDestino} onChange={(event) => setProdutoDestino(event.target.value)} maxLength={80} />
@@ -384,7 +385,7 @@ export default function ControleMoagemMistura() {
           <label className="flex flex-col gap-1 text-sm">Lote reciclado / moído *
             <select className="erp-input min-h-10" value={loteRecicladoId} onChange={(event) => setLoteRecicladoId(event.target.value)}>
               <option value="">Selecione um lote disponível</option>
-              {lotesDisponiveis.map((lote) => <option key={lote.id} value={lote.id}>{lote.codigo_lote_moido} · {lote.polimero_codigo} · saldo {fmtKg(Number(lote.saldo_disponivel_kg))} kg</option>)}
+              {lotesDisponiveis.filter((lote) => !polimeroMisturaCodigo.trim() || lote.polimero_codigo === polimeroMisturaCodigo.trim()).map((lote) => <option key={lote.id} value={lote.id}>{lote.codigo_lote_moido} · {lote.polimero_codigo} · saldo {fmtKg(Number(lote.saldo_disponivel_kg))} kg</option>)}
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">% reciclado
@@ -403,7 +404,7 @@ export default function ControleMoagemMistura() {
           <p role="alert" className="text-sm font-medium text-red-700">Saldo insuficiente no lote selecionado.</p>
         )}
         <div className="flex justify-end">
-          <button type="button" className="erp-btn-primary min-h-10" onClick={() => void registrarMistura()} disabled={!canEdit || saving || !loteSelecionado || pesoTotalNum <= 0 || percentualRecicladoNum <= 0 || pesoRecicladoKg > Number(loteSelecionado?.saldo_disponivel_kg ?? 0) || loteSelecionado?.polimero_codigo !== polimeroCodigo.trim()}>{saving ? 'Salvando…' : 'Confirmar mistura e rastreabilidade'}</button>
+          <button type="button" className="erp-btn-primary min-h-10" onClick={() => void registrarMistura()} disabled={!canEdit || saving || !loteSelecionado || pesoTotalNum <= 0 || percentualRecicladoNum <= 0 || Number(percentualReciclado) > 100 || pesoRecicladoKg > Number(loteSelecionado?.saldo_disponivel_kg ?? 0) || loteSelecionado?.polimero_codigo !== polimeroMisturaCodigo.trim()}>{saving ? 'Salvando…' : 'Confirmar mistura e rastreabilidade'}</button>
         </div>
       </section>
 
