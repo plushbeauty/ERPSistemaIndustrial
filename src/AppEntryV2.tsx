@@ -270,6 +270,8 @@ const SalaRNC = lazyPage(() => import('./pages/qualidade/sala-rnc'), 'SalaRNC')
 const ControleProcessoInjetora = lazyPage(() => import('./pages/pcp/ControleProcessoInjetora'), 'ControleProcessoInjetora')
 const ProcessoIndustrialPage = lazyPage(() => import('./pages/ProcessoIndustrialPage'), 'ProcessoIndustrialPage')
 
+const CadastroProdutoDemo = lazy(() => import('./pages/CadastroProdutoDemo'))
+
 function LoadingWorkspace() {
   return <main role="status" aria-live="polite" style={{ minHeight: '50vh', display: 'grid', placeItems: 'center', color: '#123b50', fontFamily: 'Inter,system-ui,sans-serif' }}>Carregando SYSNQRA ERP INDUSTRIAL…</main>
 }
@@ -296,6 +298,7 @@ function FlatWorkspaceRedirect() {
 
 export default function AppEntryV2() {
   const path = useLocation().pathname
+  if (path === '/tela-teste-cadastro-produto') return <Suspense fallback={<LoadingWorkspace />}><CadastroProdutoDemo /></Suspense>
   if (path === '/planos') return <PublicPage><PlanosIndustrial /></PublicPage>
   if (path === '/cadastro-empresa') return <PublicPage><CadastroEmpresa /></PublicPage>
   // Fora de .erp-global-surface: a grade compacta global reduziria os campos desta tela para 30px,
