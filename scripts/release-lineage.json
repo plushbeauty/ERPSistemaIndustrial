@@ -41,6 +41,14 @@
     "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
     "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
     "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
-    "src/components/TabletModulos/RH/rhTabletModules.ts"
+    "src/components/TabletModulos/RH/rhTabletModules.ts",
+    "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
+    "src/pages/PCPAgendaMaquinas.tsx",
+    "src/pages/PCPSequenciamento.tsx",
+    "src/pages/PCPProgramacaoGantt.tsx",
+    "src/pages/PCPOrdens.tsx",
+    "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+    "supabase/migrations/20261202190000_pcp_mes_views_security_invoker.sql",
+    "src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts"
   ]
 }
