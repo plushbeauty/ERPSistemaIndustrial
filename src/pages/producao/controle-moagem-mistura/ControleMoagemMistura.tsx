@@ -239,6 +239,15 @@ export default function ControleMoagemMistura() {
     setError('')
     setNotice('')
     try {
+      const { data: produtoBase, error: produtoBaseError } = await supabase
+        .from('erp_produtos')
+        .select('codigo')
+        .eq('empresa_id', empresaId)
+        .eq('codigo', polimeroCodigo.trim())
+        .maybeSingle()
+      if (produtoBaseError) throw produtoBaseError
+      if (!produtoBase) throw new Error('O polímero informado não existe em erp_produtos para esta empresa.')
+
       const { data: saldoAtual, error: saldoError } = await supabase
         .from('erp_moagem_lotes')
         .select('id,saldo_disponivel_kg,status')
