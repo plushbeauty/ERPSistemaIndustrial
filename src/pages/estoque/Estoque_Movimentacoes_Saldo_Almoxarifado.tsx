@@ -846,7 +846,7 @@ function MovementForm({ title, productId, setProductId, productSearch, setProduc
           </label>
           {productSearch && !selected && (
             <div className="ic-span-2 ic-table-wrap">
-              {matches.map((product: Product) => <button key={product.id} type="button" className="ic-btn ic-product-option" onClick={() => { setProductId(product.id); setProductSearch(`${product.codigo} • ${product.nome}`) }}><strong>{product.codigo}</strong> · {product.nome}<span className="ic-muted"> · saldo {numberBR(product.estoque_atual, 6)} {product.unidade || ''}</span></button>)}
+              {matches.map((product: Product) => <button key={product.id} type="button" className="ic-btn ic-product-option" onClick={() => { setProductId(product.id); setProductSearch(`${product.codigo} • ${product.nome}`) }}><strong>{product.codigo}</strong> · {product.nome}<span className="ic-muted"> · saldo {numberBR(product.estoque_atual ?? 0, 6)} {product.unidade || ''}</span></button>)}
               {!matches.length && <div className="ic-empty">Nenhum produto encontrado.</div>}
             </div>
           )}

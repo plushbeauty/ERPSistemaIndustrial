@@ -2111,7 +2111,7 @@
     },
     {
       "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "a8dbd8dfeec1c29ebdb92f2d720426d0f48faef8",
+      "sha": "9c496122a1063aabdd075f4b3a58ad3bc2f69e61",
       "autor": "FernandoSch",
       "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-02 — consulta real tenant-scoped, RBAC, paginação e busca por leitor USB sem dependência externa.",
       "aprovadaEm": "2026-12-03",
