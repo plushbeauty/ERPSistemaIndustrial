@@ -20,6 +20,7 @@ const files = [
   'src/components/TabletModulos/Estoque/estoqueTabletModules.ts',
   'src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts',
   'src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts',
+  'src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts',
 ]
 const paths = new Set([...app.matchAll(/<Route\s+path=["']([^"']+)["']/g)].map(match => match[1].replace(/^\/+/, '')))
 const failures = []
@@ -44,13 +45,14 @@ for (const file of files) {
 }
 
 for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria']) {
-  if (['compras', 'comercial', 'engenharia', 'controladoria', 'rh'].includes(key) && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
+  if (['compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria'].includes(key) && (!shell.includes("tabletKey: '" + key + "'") || !shell.includes("action: 'moduleTablet'"))) failures.push('Menu sem acesso ao Tablet do módulo: ' + key)
   if (!shared.includes("'" + key + "'")) failures.push('ModuleTabletKey ausente: ' + key)
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
 }
 if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'moduleTablet'")) failures.push('Financeiro sem acesso ao painel Tablet no menu.')
-if (!shared.includes('financeiroTabletModules') || shared.includes("item.accent === 'orange'")) failures.push('Renderizador compartilhado sem catálogo financeiro azul.')
-if (financeCatalog.includes("accent: 'orange'") || financeCatalog.includes('accent: \'orange\'') || css.includes('.module-tablet-card-icon-orange')) failures.push('Acento laranja encontrado em cartão/botão Tablet; laranja fica reservado ao selo ATUALIZADO do menu.')
+if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge')) failures.push('Renderizador compartilhado sem selo ATUALIZADO nos cards novos de navegação.')
+if (financeCatalog.includes("accent: 'orange'") || financeCatalog.includes('accent: \'orange\'')) failures.push('Acento laranja aplicado indiscriminadamente ao catálogo Financeiro; usar somente em itens novos.')
+if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-badge') || !css.includes('#EA580C')) failures.push('Sinalização ATUALIZADO ausente no menu Tablet.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
 if (!read('src/components/layout/ModuleTabletMenuModal.tsx').includes('../TabletModulos/ModuleTabletMenuModal')) failures.push('O import legado do shell não delega ao painel central TabletModulos.')
 if (shell.includes("from '../PCPTabletMenuModal'") || shell.includes('<PCPTabletMenuModal')) failures.push('O shell ainda monta o painel PCP duplicado fora de TabletModulos.')
@@ -59,4 +61,4 @@ if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuMod
 console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
 for (const failure of failures) console.error('FAIL: ' + failure)
 if (failures.length) process.exit(1)
-console.log('PASS: painéis centralizados, rotas registradas, compatibilidade preservada e ações Tablet sem laranja.')
+console.log('PASS: painéis centralizados, rotas registradas, selo ATUALIZADO restrito aos cards novos de navegação.')

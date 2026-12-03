@@ -1988,11 +1988,12 @@
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "ff55c3f25d6bcf7ec6982d89346a625c22aae6f6",
-      "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — cards atualizados com borda/cabeçalho e selo ATUALIZADO em #EA580C.",
+      "sha": "bd2d443ebd96a579c82775e705638552d9092fcb",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-SELO-ATUALIZADO-20261203-04",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03.",
+      "finalidade": "Painel Tablet compartilhado por módulo, com selo ATUALIZADO nos cards novos de navegação."
     },
     {
       "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
@@ -2092,11 +2093,12 @@
     },
     {
       "path": "scripts/verify-tablet-modules-contract.mjs",
-      "sha": "9e1c05905e25f7ca5fa77896b56de9ac2b4134da",
-      "autor": "FernandoSchu",
-      "revisao": "REV-TABLET-CONTRACT-DIRETORIA-20261203-01 — valida também o painel da Diretoria.",
+      "sha": "4ff6387df85d4d5c43c298d0641d8ed62ec17467",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-CONTRACT-ATUALIZADO-20261203-05",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; validação CI em andamento."
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03.",
+      "finalidade": "Gate de regressão dos catálogos Tablet, rotas, acessibilidade touch e sinalização ATUALIZADO."
     },
     {
       "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
