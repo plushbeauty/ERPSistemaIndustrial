@@ -121,8 +121,8 @@ export default function PCPTabletMenuModal({
                   </span>
                   <span className="flex items-center gap-1 text-[9px] font-bold tracking-wider text-slate-400">{module.updated && <small className="rounded-full bg-[#EA580C] px-2 py-1 text-[8px] font-black text-white">ATUALIZADO</small>}{module.number}</span>
                 </span>
-                <strong className="mt-2 text-[10px] font-bold tracking-wide text-white">{module.label}</strong>
-                <span className="mt-1 text-[10px] leading-4 text-slate-300">{module.description}</span>
+                <strong className={`mt-2 text-[10px] font-bold tracking-wide ${module.updated ? "text-[#123B50]" : "text-white"}`}>{module.label}</strong>
+                <span className={`mt-1 text-[10px] leading-4 ${module.updated ? "text-slate-700" : "text-slate-300"}`}>{module.description}</span>
               </button>
             )
           })}
