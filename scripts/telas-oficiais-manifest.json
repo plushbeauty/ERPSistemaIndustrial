@@ -1837,7 +1837,7 @@
     },
     {
       "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
-      "sha": "2597418031a7a1941151bfaf032ea2b9d3bf4f82",
+      "sha": "716791fee790ee9148dd15909e741692fd301fba",
       "autor": "FernandoSch",
       "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1846,7 +1846,7 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "10c8be2e2b34823d7a4268e1067263acca29bc70",
+      "sha": "f34c4fea59ed82c56c9d8cf1ae67c11c441c34e7",
       "autor": "FernandoSch",
       "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1855,7 +1855,7 @@
     },
     {
       "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
-      "sha": "3d289996f59750e32afeaf8fd9afbbd4939f579f",
+      "sha": "c4259bc1c42e293152bfff209f61ab0d5235a856",
       "autor": "FernandoSch",
       "revisao": "REV-COMPRAS-PEDIDOS-RECEBIMENTO-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1864,7 +1864,7 @@
     },
     {
       "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
-      "sha": "d983acab47d5fac5070d6dc1fb9541838959b95b",
+      "sha": "63c23ecf65f711c6840ae9169c00607b9db7327b",
       "autor": "FernandoSch",
       "revisao": "REV-PCPEXPLOSAO-MRP-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1873,7 +1873,7 @@
     },
     {
       "path": "src/pages/engenharia/roteiro-bom/EngenhariaRoteiroBOM.tsx",
-      "sha": "d911e8ef1015578a4dfc645faeb876dded7fd0c0",
+      "sha": "725052484c4a5d11d1e68bf32bed11d206cd52e7",
       "autor": "FernandoSch",
       "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1891,7 +1891,7 @@
     },
     {
       "path": "src/pages/financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "3bc91c5fa7ba079889d13e33bd6ecc3c46b78a3b",
+      "sha": "e26ae489895e33b75921666ac45dfca370f8ff55",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-DREGERENCIAL-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1900,7 +1900,7 @@
     },
     {
       "path": "src/pages/financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "47ea51f5d5f0e838185dd0585b4ad2422332cf03",
+      "sha": "1d0230f831a879f9d57e146c3a02a0d90cdc8a32",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1909,7 +1909,7 @@
     },
     {
       "path": "src/pages/financeiro/centro-custos/FinanceiroCentroCustos.tsx",
-      "sha": "7c043d9c9d127000c7f1c8c670dc41b10a71b61e",
+      "sha": "09b1ce7ad0809d02d1aef8841816a158e82b7f89",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-CENTRO-CUSTOS-20261203-01",
       "aprovadaEm": "2026-12-03",
@@ -1918,7 +1918,7 @@
     },
     {
       "path": "src/pages/financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "ac945ddcf16ccf88ef9087508886becea6f6e3c5",
+      "sha": "26a36d38b5d710a3bbba3fc60f52695e8447e417",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-BAIXA-TITULO-20261203-01",
       "aprovadaEm": "2026-12-03",

@@ -5,4 +5,9 @@
  * @FINALIDADE: Manter estrutura BOM, componentes, perdas, versões e dados técnicos de fabricação.
  * @STATUS_APROVACAO: INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03.
  */
-export { default } from '../../EngenhariaBOM'
+import { ModulePermissionGate } from '../../../components/security/ModulePermissionGate'
+import ModulePage from '../../EngenhariaBOM'
+
+export default function EngenhariaRoteiroBOM() {
+  return <ModulePermissionGate permissionCode="products.read"><ModulePage /></ModulePermissionGate>
+}

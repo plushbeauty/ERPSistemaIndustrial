@@ -5,4 +5,9 @@
  * @FINALIDADE: Consolidar indicadores reais de produção, ordens, qualidade, OEE, faturamento e pendências para acompanhamento gerencial.
  * @STATUS_APROVACAO: INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03.
  */
-export { default } from '../../DiretoriaDashboard'
+import { ModulePermissionGate } from '../../../components/security/ModulePermissionGate'
+import ModulePage from '../../DiretoriaDashboard'
+
+export default function DiretoriaPainelExecutivo() {
+  return <ModulePermissionGate permissionCode="reports.read"><ModulePage /></ModulePermissionGate>
+}
