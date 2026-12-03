@@ -28,8 +28,14 @@ export default function FinanceiroDREGerencial() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(period)) { setError('Informe o início da competência.'); return }
     setBusy(true); setError(''); setLoaded(false)
     try {
-      const tenant = await supabase.rpc('erp_current_empresa_id')
-      if (tenant.error || !tenant.data) throw tenant.error ?? new Error('Empresa da sessão não identificada.')
+      const [tenant, financeRead, financeiroView] = await Promise.all([
+        supabase.rpc('erp_current_empresa_id'),
+        supabase.rpc('erp_has_permission', { p_code: 'finance.read' }),
+        supabase.rpc('erp_has_permission', { p_modulo: 'financeiro', p_acao: 'ver' }),
+      ])
+      for (const result of [tenant, financeRead, financeiroView]) if (result.error) throw result.error
+      if (!tenant.data) throw new Error('Empresa da sessão não identificada.')
+      if (financeRead.data !== true && financeiroView.data !== true) throw new Error('Perfil sem permissão para consultar o DRE financeiro.')
       const end = lastDay(period.slice(0, 7))
       const rows = await fetchAllPages<Movimento>((from, to) => supabase.from('erp_financeiro_baixas').select('id,titulo_id,valor,ocorrido_em,titulo:erp_financeiro_titulos!inner(tipo,categoria,centro_custo,descricao)', { count: 'exact' }).eq('empresa_id', String(tenant.data)).gte('ocorrido_em', `${period}T00:00:00`).lte('ocorrido_em', `${end}T23:59:59.999`).order('ocorrido_em').range(from, to) as never)
       setMoves(rows); setLoaded(true)
