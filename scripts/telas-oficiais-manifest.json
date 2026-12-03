@@ -2053,9 +2053,9 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
-      "sha": "ce8f56629f133b45ae46c8e9a5c2217d73624ba1",
+      "sha": "9c18444bd3f93c5dcc58819e17f2ee1d70770e53",
       "autor": "FernandoSchu",
-      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261202-02 — snapshots reais e RPC transacional; migration pendente de aplicação.",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261202-03 — snapshots reais toleram estrutura anterior e atual; RPC transacional em migration pendente.",
       "aprovadaEm": "2026-12-02",
       "statusAprovacao": "IMPLEMENTAÇÃO/AUDITORIA AUTORIZADA; validação de CI pendente."
     },
