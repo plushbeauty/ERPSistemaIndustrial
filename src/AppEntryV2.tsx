@@ -94,6 +94,7 @@ const FinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/Financeiro_
 const FinanceiroDREGerencial = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'))
 const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'))
 const FinanceiroRetificacaoAuditavel = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
+const LegacyPageAliases = lazyPage(() => import('./pages/LegacyPageAliases'), 'LegacyPageAliases')
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -602,6 +603,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/compras" element={<QualityPlanGate><ComprasRoute><FiscalCompras /></ComprasRoute></QualityPlanGate>} />
               <Route path="pcp/fichas-processo-mestre" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
               <Route path="pcp/industrial" element={<QualityPlanGate><PCPIndustrial /></QualityPlanGate>} />
+              <Route path="legacy-pages/*" element={<LegacyPageAliases />} />
               <Route path="compras/pedido" element={<Navigate to="/pageprincipal/compras" replace />} />
               <Route path="qualidade/rpnc-multiorigem" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
               <Route path="*" element={<Navigate to="/pageprincipal" replace />} />
