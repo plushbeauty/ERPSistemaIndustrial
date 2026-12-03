@@ -126,9 +126,26 @@ const oficiais = [
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
-  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '2b20944a2ae2e26855b2614f5db1de41bb975fee', label: 'Tablet / painel flutuante de módulos (REV-TABLET-PRODUCAO-MOAGEM-20261203-01: atalho aditivo de Moagem & Mistura com selo ATUALIZADO)' },
+  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '7326bd0e270569788b5dcce2a92274cbbcca3ff7', label: 'Tablet / painel flutuante de módulos (REV-TABLET-PRODUCAO-MOAGEM-20261203-01: atalho aditivo de Moagem & Mistura com selo ATUALIZADO)' },
   { path: 'src/components/quality/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
   { path: 'src/styles/module-tablet-panel.css', sha: '0d7e9757e1fce0182224782324720e6503c9e0e6', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01 preservada; REV-TABLET-TOQUE-40PX-20261203-01: altura mínima touch de 40px nos cards do painel)' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '5f2c99710a8cd3a24df22406b20f831115b541da', label: 'Shell global / navegação e acesso aos tablets de cada módulo' },
+  { path: 'src/components/TabletModulos/types.ts', sha: '36596c13abd7d2f47fa54908ca33278b815e12af', label: 'Tablet Modulos / tipos e contrato compartilhado' },
+  { path: 'src/components/TabletModulos/index.ts', sha: '32603375d9042aa74655dc4b634997635a18498b', label: 'Tablet Modulos / índice único dos catálogos por módulo' },
+  { path: 'src/components/TabletModulos/ModuleTabletMenuModal.tsx', sha: 'da9f95bd0eedf017f0d7bcbdeaf6eee77a27afd4', label: 'Tablet Modulos / painel flutuante compartilhado e ícones laranja do Financeiro' },
+  { path: 'src/components/TabletModulos/Qualidade/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet Modulos / catálogo SGQ' },
+  { path: 'src/components/TabletModulos/PCP/pcpTabletModules.ts', sha: 'a5f7be3dfe5c8eb490a871ec4d6e28e467a3df2a', label: 'Tablet Modulos / catálogo PCP' },
+  { path: 'src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts', sha: '3f2970d5f339b8f6945e88a23b258eef7db696c1', label: 'Tablet Modulos / catálogo Chão de Fábrica' },
+  { path: 'src/components/TabletModulos/Compras/comprasTabletModules.ts', sha: 'cb0f0681779d3ad4ae72744c59c165a3f83f3436', label: 'Tablet Modulos / catálogo Compras' },
+  { path: 'src/components/TabletModulos/Comercial/comercialTabletModules.ts', sha: '5dd8333829d3954d19c0c29f97fe2fc57ebda406', label: 'Tablet Modulos / catálogo Comercial' },
+  { path: 'src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts', sha: '27ed50780d510db5de7600ba0e76b5bb3c0b6c01', label: 'Tablet Modulos / catálogo Engenharia' },
+  { path: 'src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts', sha: '80acead4d3497e75a46112157d96d946aa366d6a', label: 'Tablet Modulos / catálogo Controladoria' },
+  { path: 'src/components/TabletModulos/RH/rhTabletModules.ts', sha: '47567cc03f0d68df7fd3346415667b1142b072e7', label: 'Tablet Modulos / catálogo RH' },
+  { path: 'src/components/TabletModulos/Financeiro/financeiroTabletModules.ts', sha: '47c55073c891f09185a692326e61f16e43a30255', label: 'Tablet Modulos / catálogo Financeiro com ícones laranja' },
+  { path: 'src/components/TabletModulos/Fiscal/fiscalTabletModules.ts', sha: '2df9b8c6e838fca72bdf61df747f0b5a241a2af5', label: 'Tablet Modulos / catálogo Fiscal' },
+  { path: 'src/components/TabletModulos/Estoque/estoqueTabletModules.ts', sha: 'c877e4fd6115071ed249cd14388e2e0df67509a6', label: 'Tablet Modulos / catálogo Estoque' },
+  { path: 'src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts', sha: 'c4d0a10807d8d912fd917c171b196d6e1fb97717', label: 'Tablet Modulos / catálogo Manutenção' },
+  { path: 'src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts', sha: 'b2e4d079b98635ace2e4fd47d8e35541644e8dca', label: 'Tablet Modulos / catálogo Configurações' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
   { path: 'src/styles/quality-rpnc-unified.css', sha: 'ff3e66481fd5c91c5b87059f3f804fe6bf24c82d', label: 'Qualidade / estilos das abas do RPNC unificado (isengao da regula de 30px)' },
@@ -218,8 +235,12 @@ const banidos = [
   // Manutenção canônica: ManutencaoOrdens.tsx; diretoria canônica: DiretoriaDashboard.tsx.
   'src/pages/manutencao/manutencao/rdensServico.tsx',
   'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
-  // Validador local com dados fixos; o fluxo real é a carteira de OP/MRP.
+  // Páginas sem rota e sem integração Supabase; removidas na auditoria global de 2026-12-03.
   'src/pages/PCPValidaFluxo.tsx',
+  // Fluxo legado de notas de débito sem empresa_id e com colunas inexistentes; substituído pelo fluxo financeiro canônico.
+  'src/pages/CustomerDnList.tsx',
+  'src/pages/CustomerDnPod.tsx',
+  // Validador local com dados fixos; o fluxo real é a carteira de OP/MRP.
   // Codigo morto achado na auditoria de 2026-11-02 (#83): nenhum importador em src.
   // Sao shells antigos de login/menu/tablet e uma segunda origem de autenticacao; recriar reprova.
   'src/auth/AuthProvider.tsx',
