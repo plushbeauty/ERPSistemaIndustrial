@@ -81,7 +81,8 @@ export default function FinanceiroRetificacao() {
       setMessage('Retificação gravada; valores anteriores, novos e comprovante foram preservados na trilha de auditoria.'); setSelectedId(''); setAttachment(null); await load()
     } catch (cause) {
       if (anexoPath) await supabase.storage.from('documentos-erp').remove([anexoPath])
-      setError(cause instanceof Error ? cause.message : 'Não foi possível concluir a retificação.')
+      const detail = cause instanceof Error ? cause.message : 'Não foi possível concluir a retificação.'
+      setError(detail.includes('erp_financeiro_retificar_titulo') ? `${detail} Aplique a migração 20261202200000_financeiro_retificacao_auditavel_rpc.sql.` : detail)
     }
     setBusy(false)
   }
