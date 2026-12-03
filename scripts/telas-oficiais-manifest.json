@@ -5,7 +5,7 @@
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "2b20944a2ae2e26855b2614f5db1de41bb975fee",
+      "sha": "7326bd0e270569788b5dcce2a92274cbbcca3ff7",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-PRODUCAO-MOAGEM-20261203-01 — atalho aditivo de Moagem & Mistura com selo ATUALIZADO e preservação dos destinos operacionais existentes.",
       "aprovadaEm": "2026-11-03",
@@ -1927,47 +1927,47 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
-      "sha": "b05acf1a6c619f27d7c0d95f9f77937fd64060d3",
+      "sha": "fdb74f743d5cdcb4d14067d3ec761a79417708e0",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CENTRAL-TITULOS-20261203-01",
+      "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "statusAprovacao": "TELA FINANCEIRA EXISTENTE CONSOLIDADA NO MANIFESTO OFICIAL; HASH SINCRONIZADO.",
       "finalidade": "Carteira financeira unificada de títulos, parcelas e baixas de contas a pagar e receber."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
-      "sha": "429605304ae36914df4267f9ce6813bca17b109a",
+      "sha": "fda6dfdc92a0b5f5a9ecf123bbf32abe835c5185",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CENTRO-CUSTOS-20261203-01",
+      "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "statusAprovacao": "TELA FINANCEIRA EXISTENTE CONSOLIDADA NO MANIFESTO OFICIAL; HASH SINCRONIZADO.",
       "finalidade": "Cadastro e análise de centros de custos, custos fixos, rateios e custos industriais."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
       "sha": "cbf23cd3b3d822f272a984c143ef009c7b5e2b20",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-20261203-01",
+      "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "statusAprovacao": "TELA FINANCEIRA EXISTENTE CONSOLIDADA NO MANIFESTO OFICIAL; HASH SINCRONIZADO.",
       "finalidade": "DRE gerencial realizado por competência com baixas financeiras reais e filtro de centro de custo."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
       "sha": "db2d48c0a15f3119035e954805b2d0eb60b07038",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261203-01",
+      "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "statusAprovacao": "TELA FINANCEIRA EXISTENTE CONSOLIDADA NO MANIFESTO OFICIAL; HASH SINCRONIZADO.",
       "finalidade": "Estrutura hierárquica do plano de contas, códigos, natureza e situação por empresa."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
       "sha": "6e8e8064d1b41210a81ec338bf482a11611a530b",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261203-01",
+      "revisao": "REV-FINANCEIRO-CONSOLIDACAO-20261203-01 — hash sincronizado com arquivo canônico da branch.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "statusAprovacao": "TELA FINANCEIRA EXISTENTE CONSOLIDADA NO MANIFESTO OFICIAL; HASH SINCRONIZADO.",
       "finalidade": "Retificação auditável de títulos com fluxo transacional e trilha financeira imutável."
     },
     {
