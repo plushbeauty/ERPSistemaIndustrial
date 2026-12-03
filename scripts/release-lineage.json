@@ -24,6 +24,23 @@
     "src/pages/NFeEmissao.tsx",
     "src/pages/AccessControlSettings.tsx",
     "src/pages/AtivarAcesso.tsx",
-    "scripts/audit-pages-database-connectivity.mjs"
+    "scripts/audit-pages-database-connectivity.mjs",
+    "scripts/verify-tablet-modules-contract.mjs",
+    "src/components/TabletModulos/types.ts",
+    "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
+    "src/components/TabletModulos/index.ts",
+    "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
+    "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
+    "src/components/TabletModulos/PCP/pcpTabletModules.ts",
+    "src/components/TabletModulos/Fiscal/fiscalTabletModules.ts",
+    "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
+    "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
+    "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
+    "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+    "src/components/TabletModulos/Compras/comprasTabletModules.ts",
+    "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
+    "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
+    "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
+    "src/components/TabletModulos/RH/rhTabletModules.ts"
   ]
 }
