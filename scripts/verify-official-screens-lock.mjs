@@ -162,7 +162,7 @@ const oficiais = [
   { path: 'src/pages/PCPProgramacaoGantt.tsx', sha: 'eca5f967c23e82a6e6c9a0d35e51abd9b6561293', label: 'PCP / Rota oficial do Gantt compartilhado' },
   { path: 'src/pages/PCPOrdens.tsx', sha: 'e81130ca17e6ca309535a11e1d8c9fed3cea14c4', label: 'PCP / Ordens de Produção com reservas e MRP real' },
   { path: 'src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx', sha: 'dfcde0461b02a504ffa1940de3a5e2d37cde1b8f', label: 'PCP / Wrapper de OP com RBAC e tenant' },
-  { path: 'src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx', sha: 'ae053330b5bcf7bc1ccd49e9eb6263a2489f3309', label: 'Estoque / Movimentações e saldo com RBAC, paginação e razão real' },
+  { path: 'src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx', sha: 'a8dbd8dfeec1c29ebdb92f2d720426d0f48faef8', label: 'Estoque / Movimentações e saldo com RBAC, paginação e razão real — revisão 2026-12-03' },
   { path: 'src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx', sha: '44f0d4b4e01b38488d2ed967186c1b99b3e394ca', label: 'Estoque / Rota canônica da tela de movimentação e saldo' },
   { path: 'src/help/contextualHelpCatalog.ts', sha: '05f66826ce25b341dae3cf27bf366bd1eef9b93a', label: 'Ajuda contextual / finalidade, revisão, campos e ações das rotas oficiais 2026-12-03' },
   { path: 'src/lib/stockControl.ts', sha: '2eb90d5427e97b76b4ce62e721e86246487cc69c', label: 'Estoque / filtros e resumos tipados de movimentos e inventário real' },
