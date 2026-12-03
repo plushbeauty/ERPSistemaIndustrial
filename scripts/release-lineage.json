@@ -53,6 +53,8 @@
     "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
     "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
     "src/AppEntryV2.tsx",
-    "src/components/layout/ERPHorizontalShell.tsx"
+    "src/components/layout/ERPHorizontalShell.tsx",
+    "src/help/contextualHelpCatalog.ts",
+    "docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md"
   ]
 }
