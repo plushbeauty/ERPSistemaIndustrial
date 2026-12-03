@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 263,
+  "totalTelas": 264,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -2122,6 +2122,14 @@
       "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261203-01 — entrada canônica de rota para o componente de movimentação integrado.",
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA; conexão real Supabase, RBAC e isolamento por empresa."
+    },
+    {
+      "path": "src/help/contextualHelpCatalog.ts",
+      "sha": "33c4b4779d59ab29eb74eec3d15eac2ca05ca4a5",
+      "autor": "FernandoSchu",
+      "revisao": "REV-AJUDA-CONTEXTUAL-ROTAS-20261203-01 — finalidade, procedimentos, campos, ações, data e revisão cadastrados para as novas rotas canônicas.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "DOCUMENTAÇÃO OPERACIONAL AUTORIZADA; conteúdo revisado para telas novas."
     }
   ]
 }
