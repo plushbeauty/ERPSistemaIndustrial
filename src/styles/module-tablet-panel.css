@@ -132,10 +132,10 @@
   padding: 12px 0 0;
 }
 
-.module-tablet-card {
+ .module-tablet-card {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 40px;
   align-items: center;
   justify-content: flex-start;
   gap: 5px;
