@@ -89,6 +89,11 @@ const AdministracaoConfiguracoesGlobais = lazy(() => import('./pages/Administrac
 const AccessControlSettings = lazy(() => import('./pages/AccessControlSettings'))
 const CentralAjuda = lazy(() => import('./pages/CentralAjuda'))
 const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/FinanceiroWorkspace'))
+const FinanceiroCentralTitulos = lazy(() => import('./pages/Financeiro/Financeiro_Central_Titulos'))
+const FinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/Financeiro_Centro_de_Custos'))
+const FinanceiroDREGerencial = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'))
+const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'))
+const FinanceiroRetificacaoAuditavel = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -308,6 +313,11 @@ export default function AppEntryV2() {
             <Route path="/pageprincipal" element={<PagePrincipal />}>
               <Route path="ajuda" element={<CentralAjuda />} />
               <Route path="financeiro" element={<FinanceiroWorkspace />} />
+              <Route path="financeiro/central-titulos" element={<QualityPlanGate><FinanceiroCentralTitulos /></QualityPlanGate>} />
+              <Route path="financeiro/centro-custos" element={<QualityPlanGate><FinanceiroCentroCustos /></QualityPlanGate>} />
+              <Route path="financeiro/dre-gerencial" element={<QualityPlanGate><FinanceiroDREGerencial /></QualityPlanGate>} />
+              <Route path="financeiro/plano-contas" element={<QualityPlanGate><FinanceiroPlanoContas /></QualityPlanGate>} />
+              <Route path="financeiro/retificacao-auditavel" element={<QualityPlanGate><FinanceiroRetificacaoAuditavel /></QualityPlanGate>} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
