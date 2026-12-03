@@ -1797,7 +1797,7 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "233384ce38d85e74a0f1bc22e3a6230366cedb8f",
+      "sha": "3e5ab5b68156c3802dae8b1edf310bdceb211a89",
       "autor": "FernandoSchu",
       "revisao": "REV-TABLET-CARDS-ORANGE-20261203-01 — tratamento laranja para cards novos/atualizados, preservando azul/navy nas ações.",
       "aprovadaEm": "2026-12-03",
@@ -1988,7 +1988,7 @@
     },
     {
       "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
-      "sha": "4090c8965156ce5824b77715404e4f4a1dab0da7",
+      "sha": "bd2d443ebd96a579c82775e705638552d9092fcb",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-SELO-ATUALIZADO-20261203-04",
       "aprovadaEm": "2026-12-03",
@@ -2093,7 +2093,7 @@
     },
     {
       "path": "scripts/verify-tablet-modules-contract.mjs",
-      "sha": "abfeb3dc42aeedc249a5a2a8acead1291ff90092",
+      "sha": "4c20e55806563165da85149a96c63a6a895cc0e1",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-CONTRACT-ATUALIZADO-20261203-05",
       "aprovadaEm": "2026-12-03",
