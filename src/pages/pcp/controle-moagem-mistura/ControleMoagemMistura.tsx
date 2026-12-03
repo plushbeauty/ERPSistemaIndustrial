@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
+import { fetchAllPages } from '../../../lib/supabasePagination'
 
 type LoteMoidoRow = {
   id: string
@@ -97,12 +98,12 @@ export default function ControleMoagemMistura() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
+        const [permView, permEdit] = await Promise.all([
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
         ])
-
-        if (permView !== true) throw new Error('Perfil sem permissão para acessar Controle de Lotes de Moagem.')
+        for (const result of [permView, permEdit]) if (result.error) throw result.error
+        if (permView.data !== true) throw new Error('Perfil sem permissão para acessar Controle de Lotes de Moagem.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
@@ -123,45 +124,28 @@ export default function ControleMoagemMistura() {
     setLoading(true)
     setError('')
     try {
-      let qMoidos = supabase
-        .from('erp_moagem_lotes')
-        .select('*')
-        .eq('empresa_id', empresaId)
-        .order('created_at', { ascending: false })
+      const moidosData = await fetchAllPages<LoteMoidoRow>((from, to) => {
+        let query = supabase.from('erp_moagem_lotes').select('*', { count: 'exact' }).eq('empresa_id', empresaId).order('created_at', { ascending: false }).range(from, to)
+        if (filtroStatus !== 'TODOS') query = query.eq('status', filtroStatus)
+        if (filtroPolimero.trim()) query = query.ilike('polimero_codigo', '%' + filtroPolimero.trim() + '%')
+        if (filtroBuscaLote.trim()) {
+          const termo = filtroBuscaLote.trim()
+          query = query.or('codigo_lote_moido.ilike.%' + termo + '%,lote_virgem_origem.ilike.%' + termo + '%,ordem_producao_origem.ilike.%' + termo + '%')
+        }
+        return query
+      })
 
-      if (filtroStatus !== 'TODOS') qMoidos = qMoidos.eq('status', filtroStatus)
-      if (filtroPolimero.trim()) qMoidos = qMoidos.ilike('polimero_codigo', `%${filtroPolimero.trim()}%`)
-      if (filtroBuscaLote.trim()) {
-        const termo = filtroBuscaLote.trim()
-        qMoidos = qMoidos.or(
-          `codigo_lote_moido.ilike.%${termo}%,lote_virgem_origem.ilike.%${termo}%,ordem_producao_origem.ilike.%${termo}%`
-        )
-      }
+      const rastrData = await fetchAllPages<RastreabilidadeConsultaRow>((from, to) => {
+        let query = supabase.from('vw_pcp_rastreabilidade_mistura').select('*', { count: 'exact' }).eq('empresa_id', empresaId).order('data_mistura', { ascending: false }).range(from, to)
+        if (filtroBuscaLote.trim()) {
+          const termo = filtroBuscaLote.trim()
+          query = query.or('codigo_lote_mistura.ilike.%' + termo + '%,lote_principal_virgem.ilike.%' + termo + '%,codigo_lote_componente.ilike.%' + termo + '%')
+        }
+        return query
+      })
 
-      let qRastr = supabase
-        .from('vw_pcp_rastreabilidade_mistura')
-        .select('*')
-        .eq('empresa_id', empresaId)
-        .order('data_mistura', { ascending: false })
-        .limit(50)
-
-      if (filtroBuscaLote.trim()) {
-        const termo = filtroBuscaLote.trim()
-        qRastr = qRastr.or(
-          `codigo_lote_mistura.ilike.%${termo}%,lote_principal_virgem.ilike.%${termo}%,codigo_lote_componente.ilike.%${termo}%`
-        )
-      }
-
-      const [{ data: moidosData, error: moidosErr }, { data: rastrData, error: rastrErr }] = await Promise.all([
-        qMoidos,
-        qRastr,
-      ])
-
-      if (moidosErr) throw moidosErr
-      if (rastrErr) throw rastrErr
-
-      setLotesMoidos((moidosData as LoteMoidoRow[]) ?? [])
-      setRastreabilidadeList((rastrData as RastreabilidadeConsultaRow[]) ?? [])
+      setLotesMoidos(moidosData)
+      setRastreabilidadeList(rastrData)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao carregar lotes de moagem e rastreabilidade.')
     } finally {
@@ -252,12 +236,11 @@ export default function ControleMoagemMistura() {
   const confirmarMisturaRastreavel = async () => {
     if (!empresaId || !canEdit) return
     if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0) {
-Use o código com cuidado.
 setError('Informe o Código do Lote de Mistura, o Lote Principal (Virgem) e o Peso Total (kg).')
 return
 }
 if (Math.abs(percentualTotalMistura - 100) > 0.01) {
-setError(A soma das porcentagens da mistura deve ser exatamente 100% (Atual: ${percentualTotalMistura.toFixed(1)}%).)
+setError(`A soma das porcentagens da mistura deve ser exatamente 100% (Atual: ${percentualTotalMistura.toFixed(1)}%).`)
 return
 }
 setSaving(true)
@@ -312,7 +295,7 @@ rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').length > 0
 new Set(rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').map((r) => r.mistura_id)).size
 : 0
 return (
-<div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+<div className="pcp-modern-page pcp-hosted-by-synqra pcp-moagem-touch" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 {error && (
 <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
 {error}
@@ -534,4 +517,5 @@ Gravar Mistura & Amarrar Rastreabilidade
 
 
 )
-}
+}<style>{`@media (max-width: 1024px) { .pcp-moagem-touch button, .pcp-moagem-touch input, .pcp-moagem-touch select, .pcp-moagem-touch textarea { min-height: 40px !important; } }`}</style>
+
