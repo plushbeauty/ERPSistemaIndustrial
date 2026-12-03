@@ -38,6 +38,7 @@ type ModuleTabletItem = {
   route: string | null
   icon: LucideIcon
   minNivel?: number
+  updated?: boolean
 }
 
 type ModuleTabletPanel = {
@@ -69,6 +70,7 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
       { label: 'Troca de Molde / Setup', description: 'Execução e encerramento de setup com checklist.', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
       { label: 'Terminal de Máquina', description: 'Apontamento touch de produção, refugo e paradas.', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
       { label: 'Chão de Fábrica (MES)', description: 'Monitoramento de máquinas e indicadores reais.', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
+      { label: 'Controle de Lotes de Moagem & Mistura', description: 'Registre lotes moídos e misturas com saldo e rastreabilidade por empresa.', route: '/pageprincipal/producao/controle-moagem-mistura', icon: Package, updated: true },
     ],
   },
   fiscal: {
@@ -175,7 +177,7 @@ export default function ModuleTabletMenuModal({
                 onClick={() => route && onNavigate(route)}
               >
                 <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
-                <strong>{label}</strong>
+                <strong>{label}{visibleItems.find((item) => item.label === label)?.updated && <small style={{ display: 'inline-block', marginLeft: 7, color: '#EA580C', fontSize: 10, fontWeight: 800 }}>ATUALIZADO</small>}</strong>
                 <span>{route ? description : 'Rota ainda não integrada'}</span>
               </button>
             ))}
