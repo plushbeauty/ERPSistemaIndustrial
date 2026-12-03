@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FICHA-PENTE-FINO-20261127-01 — hash sincronizado com a revisão autorizada pelo proprietário em 2026-11-27; sem alteração de código nesta auditoria.",
+      "aprovadaEm": "2026-11-27",
+      "statusAprovacao": "ORDEM DO PROPRIETÁRIO EM 2026-11-27; HASH SINCRONIZADO SEM ALTERAÇÃO DE CÓDIGO."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "e5ed70a7e2a8d4e30e1bab86b1e9f8de43c2d05f",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — hash sincronizado com a revisão autorizada pelo proprietário em 2026-11-27; sem alteração de código nesta auditoria.",
+      "aprovadaEm": "2026-11-27",
+      "statusAprovacao": "ORDEM DO PROPRIETÁRIO EM 2026-11-27; HASH SINCRONIZADO SEM ALTERAÇÃO DE CÓDIGO."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
