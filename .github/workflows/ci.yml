@@ -82,6 +82,9 @@ jobs:
       - name: Interaction audit
         run: npm run audit:interactions
 
+      - name: Routed pages database connectivity audit
+        run: npm run audit:pages:database
+
       - name: Lazy imports
         run: npm run verify:lazy-imports
 

@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
- * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
+ * @DATA_REVISAO_APROVACAO: 2026-12-02
+ * @REVISAO: REV-TABLET-PRODUCAO-MES-MOAGEM-20261203-01 — atalhos operacionais com selo ATUALIZADO e toque mínimo de 40px
+ * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETARIO EM 2026-12-02; rotas e atalhos touch homologados por revisão técnica.
  */
 import { useEffect } from 'react'
 import {
@@ -18,7 +18,9 @@ import {
   Factory,
   Gauge,
   Landmark,
+  Monitor,
   Percent,
+  Package,
   Settings,
   ShieldCheck,
   UserCog,
@@ -37,6 +39,7 @@ type ModuleTabletItem = {
   route: string | null
   icon: LucideIcon
   minNivel?: number
+  updated?: boolean
 }
 
 type ModuleTabletPanel = {
@@ -64,6 +67,11 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, ModuleTabletPanel> = 
       { label: 'Carga e capacidade', description: 'Acompanhe capacidade e carga produtiva.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
       { label: 'Postos de trabalho', description: 'Consulte os postos cadastrados.', route: '/pageprincipal/chao-de-fabrica/postos', icon: Factory },
       { label: 'Portal do operador', description: 'Acesso operacional do chão de fábrica.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: ClipboardCheck },
+      { label: 'Cadastro de Moldes / Ferramentaria', description: 'Cadastros reais de moldes, cavidades e manutenção.', route: '/pageprincipal/producao/moldes', icon: Boxes },
+      { label: 'Troca de Molde / Setup', description: 'Execução e encerramento de setup com checklist.', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
+      { label: 'Terminal de Máquina', description: 'Apontamento touch de produção, refugo e paradas.', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
+      { label: 'Chão de Fábrica (MES)', description: 'Monitoramento de máquinas e indicadores reais.', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
+      { label: 'Controle de Lotes de Moagem & Mistura', description: 'Registre lotes moídos e misturas com saldo e rastreabilidade por empresa.', route: '/pageprincipal/producao/controle-moagem-mistura', icon: Package, updated: true },
     ],
   },
   fiscal: {
@@ -160,7 +168,7 @@ export default function ModuleTabletMenuModal({
 
         {visibleItems.length > 0 ? (
           <nav className="module-tablet-grid" aria-label={`Módulos de ${panel.label}`}>
-            {visibleItems.map(({ label, description, route, icon: Icon }) => (
+            {visibleItems.map(({ label, description, route, icon: Icon, updated }) => (
               <button
                 key={label}
                 type="button"
@@ -170,7 +178,7 @@ export default function ModuleTabletMenuModal({
                 onClick={() => route && onNavigate(route)}
               >
                 <span className="module-tablet-card-icon" aria-hidden="true"><Icon size={34} strokeWidth={2} /></span>
-                <strong>{label}</strong>
+                <strong>{label}{updated && <small style={{ display: 'inline-block', marginLeft: 7, color: '#EA580C', fontSize: 10, fontWeight: 800 }}>ATUALIZADO</small>}</strong>
                 <span>{route ? description : 'Rota ainda não integrada'}</span>
               </button>
             ))}

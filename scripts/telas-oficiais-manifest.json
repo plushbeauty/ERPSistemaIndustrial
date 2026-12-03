@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 230,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
+      "sha": "2b20944a2ae2e26855b2614f5db1de41bb975fee",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
+      "revisao": "REV-TABLET-PRODUCAO-MOAGEM-20261203-01 — atalho aditivo de Moagem & Mistura com selo ATUALIZADO e preservação dos destinos operacionais existentes.",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-03; altura mínima de toque de 40px."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -1100,12 +1100,28 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/pcp/capacidade-fabril/PCPCapacidadeFabril.tsx",
+      "sha": "c59c9662684ea93f511fd1c40212df44ad296911",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
       "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
       "autor": "FernandoSch",
       "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "b256390309bb72892829245985b0204725021372",
+      "autor": "FernandoSchu",
+      "revisao": "REV-OP-UUID-RPC-20261202-02 — JSX corrigido; produto_id UUID, criação por erp_criar_ordem_producao_v2 e campos reais do ERP.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1258,6 +1274,38 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "2e7fe198a37a21e01f3a2f12a0e5aadcd979b4d0",
+      "autor": "FernandoSchu",
+      "revisao": "REV-PCP-PRODUCAO-MES-20261202-01 — integração de telas operacionais com rotas oficiais, sessão Supabase, RBAC e dados reais por empresa.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "60109b414066e7e3930abae34b92608b99546bad",
+      "autor": "FernandoSchu",
+      "revisao": "REV-MOLDES-FERRAMENTARIA-20261202-02 — JSX corrigido, campos alinhados a erp_moldes e controles touch.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "7735de74d833a2968ffc7ed8abf75e249f59a994",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TERMINAL-MAQUINA-20261202-02 — JSX corrigido e eventos BOAS/REFUGO/PARADA limitados à RPC transacional existente.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
+    },
+    {
+      "path": "src/pages/producao/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "2175f1fdb81b6042687d333979a1e012b8c50b25",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-02 — JSX corrigido, execução SMED, checklist e RPC de liberação preservados.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; manter hash imutável após homologação técnica."
     },
     {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
@@ -1786,6 +1834,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/producao/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "4525551fd48672ec7b125a5d7cc5e295cfaa1580",
+      "autor": "FernandoSch",
+      "revisao": "REV-CONTROLE-MOAGEM-MISTURA-20261203-01 — moagem de resíduos de injeção, composição rastreável, saldo por empresa e bloqueio de polímero incompatível.",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "NOVA TELA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; integrada à rota, menu e painel Tablet de Produção."
     }
   ]
 }

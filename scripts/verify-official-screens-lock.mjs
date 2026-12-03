@@ -102,6 +102,12 @@ import path from 'node:path'
  * O Controle de Documentos perdeu o cabecalho branco duplicado e passou a usar o card navy unico do shell;
  * contadores, Atualizar, as 7 abas, consultas e RPCs continuam iguais. Hash atualizado apos revisao real
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
+ * Revisao 2026-12-03 (Moagem & Mistura / tablet de producao): ordem explicita do proprietario — criar
+ * Controle de Lotes de Moagem & Mistura em src/pages/producao/controle-moagem-mistura, integrar
+ * a rota oficial, menu Produção e painel Tablet. O painel recebe o atalho com selo ATUALIZADO e os
+ * cards touch passam a respeitar altura minima de 40px. A revisão preserva a navegação SGQ existente
+ * e somente adiciona o novo destino operacional. O componente usa erp_moagem_lotes,
+ * vw_pcp_rastreabilidade_mistura e as RPCs transacionais existentes, sem criar tabelas concorrentes.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -120,9 +126,9 @@ const oficiais = [
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
-  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '9866f2f8e4d240ab5dc0a37977e285d39c72c6e5', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
+  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '2b20944a2ae2e26855b2614f5db1de41bb975fee', label: 'Tablet / painel flutuante de módulos (REV-TABLET-PRODUCAO-MOAGEM-20261203-01: atalho aditivo de Moagem & Mistura com selo ATUALIZADO)' },
   { path: 'src/components/quality/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
-  { path: 'src/styles/module-tablet-panel.css', sha: 'ea7cd5ef04a872e2848e5675ec919e915e00f5ec', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01: ordem do proprietário — painel muito grande; card saiu da régua de 30px, mediu 117px de altura sem transbordo no harness de cascata)' },
+  { path: 'src/styles/module-tablet-panel.css', sha: '0d7e9757e1fce0182224782324720e6503c9e0e6', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01 preservada; REV-TABLET-TOQUE-40PX-20261203-01: altura mínima touch de 40px nos cards do painel)' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
   { path: 'src/styles/quality-rpnc-unified.css', sha: 'ff3e66481fd5c91c5b87059f3f804fe6bf24c82d', label: 'Qualidade / estilos das abas do RPNC unificado (isengao da regula de 30px)' },

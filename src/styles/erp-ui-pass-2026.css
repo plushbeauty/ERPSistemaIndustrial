@@ -8,7 +8,7 @@ html,body,#root{font-size:16px!important}
 .v7-top-context{min-width:230px!important;padding:10px 14px!important}.v7-top-context span{font-size:11px!important}.v7-top-context b{font-size:15px!important}
 .v7-top-search{height:50px!important}.v7-top-search input{font-size:16px!important}
 .v7-top-date{font-size:14px!important}.v7-top-lang,.v7-top-tablet,.v7-top-user,.v7-top-exit{height:48px!important;padding:0 14px!important;font-size:14px!important}
-.v7-top-tablet{background:#ea6a0a!important;color:#fff!important;border-color:#ea6a0a!important;font-weight:950!important}.v7-top-tablet svg{width:21px!important;height:21px!important}
+.v7-top-tablet{height:40px!important;min-height:40px!important;background:#123B50!important;color:#fff!important;border-color:#123B50!important;font-weight:800!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}.v7-top-tablet svg{width:18px!important;height:18px!important}
 .v7-top-user{max-width:220px!important}.v7-top-user svg{width:21px!important;height:21px!important}
 .v7-header.v7-page-header{padding:25px 30px 15px!important}.v7-header.v7-page-header h1{font-size:32px!important}.v7-header.v7-page-header>div:first-child>span{font-size:12px!important}.v7-header.v7-page-header p{font-size:16px!important}.v7-user{padding:13px 16px!important}.v7-user b{font-size:16px!important}.v7-user small{font-size:13px!important}
 .v7-content{padding:12px 30px 0!important}
