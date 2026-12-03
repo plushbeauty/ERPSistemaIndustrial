@@ -5,6 +5,7 @@ const app = read('src/AppEntryV2.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const shared = read('src/components/TabletModulos/ModuleTabletMenuModal.tsx')
 const css = read('src/styles/module-tablet-panel.css')
+const financeCatalog = read('src/components/TabletModulos/Financeiro/financeiroTabletModules.ts')
 const files = [
   'src/components/TabletModulos/Qualidade/qualityTabletModules.ts',
   'src/components/TabletModulos/PCP/pcpTabletModules.ts',
@@ -48,8 +49,8 @@ for (const key of ['sgq', 'pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'man
   if (!new RegExp('\\b' + key + ':\\s*\\{').test(shared)) failures.push('Painel sem configuração: ' + key)
 }
 if (!shell.includes("tabletKey: 'financeiro'") || !shell.includes("action: 'moduleTablet'")) failures.push('Financeiro sem acesso ao painel Tablet no menu.')
-if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'")) failures.push('Renderizador compartilhado sem catálogo/acento financeiro.')
-if (!css.includes('.module-tablet-card-icon-orange')) failures.push('CSS do acento laranja financeiro ausente.')
+if (!shared.includes('financeiroTabletModules') || shared.includes("item.accent === 'orange'")) failures.push('Renderizador compartilhado sem catálogo financeiro azul.')
+if (financeCatalog.includes("accent: 'orange'") || financeCatalog.includes('accent: \'orange\'') || css.includes('.module-tablet-card-icon-orange')) failures.push('Acento laranja encontrado em cartão/botão Tablet; laranja fica reservado ao selo ATUALIZADO do menu.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
 if (!read('src/components/layout/ModuleTabletMenuModal.tsx').includes('../TabletModulos/ModuleTabletMenuModal')) failures.push('O import legado do shell não delega ao painel central TabletModulos.')
 if (shell.includes("from '../PCPTabletMenuModal'") || shell.includes('<PCPTabletMenuModal')) failures.push('O shell ainda monta o painel PCP duplicado fora de TabletModulos.')
@@ -58,4 +59,4 @@ if (!read('src/components/TabletModulos/index.ts').includes('ModuleTabletMenuMod
 console.log('TABLET MODULOS | catálogos verificados: ' + files.length + ' | destinos verificados: ' + checked)
 for (const failure of failures) console.error('FAIL: ' + failure)
 if (failures.length) process.exit(1)
-console.log('PASS: painéis centralizados, rotas registradas, compatibilidade preservada e Financeiro com ícones laranja.')
+console.log('PASS: painéis centralizados, rotas registradas, compatibilidade preservada e ações Tablet sem laranja.')

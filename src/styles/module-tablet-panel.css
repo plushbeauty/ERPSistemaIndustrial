@@ -305,3 +305,8 @@
     transition: none;
   }
 }
+
+@media (max-width: 1024px) {
+  .module-tablet-card { min-height: 40px; }
+  .module-tablet-close { min-width: 40px; min-height: 40px; }
+}
