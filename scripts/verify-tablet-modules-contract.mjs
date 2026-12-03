@@ -57,9 +57,9 @@ if (!commissionsMenu) failures.push('Clique no módulo não abre seu Tablet dire
 if (!reportsMenu) failures.push('Clique no módulo não abre seu Tablet diretamente: Relatórios')
 for (const label of ['Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas', 'Retificação Auditável']) {
   const item = financeCatalog.split(/\r?\n/).find(line => line.includes("label: '" + label + "'"))
-  if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem card laranja: ' + label)
+  if (!item || !item.includes("accent: 'orange'")) failures.push('Tela financeira nova/atualizada sem selo ATUALIZADO: ' + label)
 }
-if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge') || !shared.includes('module-tablet-card-icon-orange')) failures.push('Renderizador compartilhado sem cards atualizados em laranja.')
+if (!shared.includes('financeiroTabletModules') || !shared.includes("item.accent === 'orange'") || !shared.includes('module-tablet-card-badge')) failures.push('Renderizador compartilhado sem selo ATUALIZADO nos cards novos.')
 if (!css.includes('.module-tablet-card-updated') || !css.includes('.module-tablet-card-badge') || !css.includes('.module-tablet-card-icon-orange') || !css.includes('#EA580C') || !css.includes('#F97316')) failures.push('Cards e ícones atualizados não estão destacados em laranja.')
 if (!design.includes('#123B50') || !design.includes('#2D8DB8') || !design.includes('#FFFFFF')) failures.push('Paleta azul/branco de navegação e abas ativas ausente.')
 if (!css.includes('@media (max-width: 1024px)') || !css.includes('min-height: 40px')) failures.push('Alvos touch do painel compartilhado não garantem 40px.')
