@@ -55,6 +55,7 @@
     "src/AppEntryV2.tsx",
     "src/components/layout/ERPHorizontalShell.tsx",
     "src/help/contextualHelpCatalog.ts",
-    "docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md"
+    "docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md",
+    "src/components/quality/QualityPlanGate.tsx"
   ]
 }
