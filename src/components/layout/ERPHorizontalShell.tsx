@@ -3,7 +3,6 @@ import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, F
 import type { LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
-import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
 import PageIntroCard from './PageIntroCard'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
@@ -13,7 +12,7 @@ type MenuItem = {
   label: string
   route: string
   icon?: LucideIcon
-  action?: 'pcpTablet' | 'sgqTablet' | 'moduleTablet'
+  action?: 'sgqTablet' | 'moduleTablet'
   tabletKey?: ModuleTabletKey
   minNivel?: number
   updated?: boolean
@@ -42,7 +41,8 @@ const menus: MenuItem[] = [
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
-    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
+    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' },
+    { label: 'Tablet Financeiro', route: '/pageprincipal/financeiro', icon: Monitor, action: 'moduleTablet', tabletKey: 'financeiro' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
@@ -52,6 +52,7 @@ const menus: MenuItem[] = [
     { label: 'Cadastro de Decimais', route: '/pageprincipal/controladoria/cadastro-decimais', icon: Settings },
     { label: 'Estorno Documental', route: '/pageprincipal/controladoria/retificacao-assistente', icon: FileText },
     { label: 'Auditoria de Comissões', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: Calculator },
+    { label: 'Tablet Controladoria', route: '/pageprincipal/controladoria', icon: Monitor, action: 'moduleTablet', tabletKey: 'controladoria' },
   ] },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, children: [
     // Um link por tela (ordem do proprietario em 2026-11-04): ficha técnica, etiquetas e regras de código são
     // abas do Cadastro de Produtos; a tela antiga ficou apenas como cadastro fiscal.
@@ -63,6 +64,7 @@ const menus: MenuItem[] = [
     { label: 'Turnos e escalas', route: '/pageprincipal/rh/turnos', icon: Clock },
     { label: 'EPIs', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
     { label: 'Entregas de EPI', route: '/pageprincipal/rh/epis/entregas', icon: ClipboardList },
+    { label: 'Tablet RH', route: '/pageprincipal/rh', icon: Monitor, action: 'moduleTablet', tabletKey: 'rh' },
   ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
@@ -83,7 +85,7 @@ const menus: MenuItem[] = [
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
-
+    { label: 'Tablet Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao' },
   ] },  { label: 'Produção', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory, children: [
     { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/producao/moldes', icon: Boxes },
     { label: 'Troca de Molde / Setup', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
@@ -104,7 +106,8 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' },
+    { label: 'Tablet Compras', route: '/pageprincipal/compras', icon: Monitor, action: 'moduleTablet', tabletKey: 'compras' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
@@ -128,6 +131,7 @@ const menus: MenuItem[] = [
     { label: 'Orçamentos e análise de custos', route: '/pageprincipal/vendas/orcamentos' },
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
+    { label: 'Tablet Comercial', route: '/pageprincipal/vendas', icon: Monitor, action: 'moduleTablet', tabletKey: 'comercial' },
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
@@ -152,6 +156,7 @@ const menus: MenuItem[] = [
     { label: 'Estrutura BOM', route: '/pageprincipal/engenharia/bom-mestre' },
     { label: 'Roteiros de fabricação', route: '/pageprincipal/engenharia/roteiros' },
     { label: 'Revisões BOM', route: '/pageprincipal/engenharia/revisoes-bom' },
+    { label: 'Tablet Engenharia', route: '/pageprincipal/engenharia', icon: Monitor, action: 'moduleTablet', tabletKey: 'engenharia' },
   ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, children: [
     { label: 'Central de manutenção', route: '/pageprincipal/manutencao' },
     { label: 'Ordens de manutenção', route: '/pageprincipal/manutencao/ordens' },
@@ -177,7 +182,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const [startMenuOpen, setStartMenuOpen] = useState(false)
   const [moduleSearch, setModuleSearch] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
-  const [pcpTabletOpen, setPcpTabletOpen] = useState(false)
   const [sgqTabletKey, setSgqTabletKey] = useState<ModuleTabletKey | null>(null)
   const [now, setNow] = useState(() => new Date())
   const [sessionOperator, setSessionOperator] = useState('Usuário ERP')
@@ -309,11 +313,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     setStartMenuOpen(false)
   }, [pathname])
   const openMenuItem = (item: Pick<MenuItem, 'route' | 'action' | 'tabletKey'>) => {
-    if (item.action === 'pcpTablet') {
-      setPcpTabletOpen(true)
-      setOpenMenu(null)
-      return
-    }
     // Ordem do proprietário (#108): o clique no módulo abre o tablet do SGQ em vez de navegar direto.
     if (item.action === 'sgqTablet') {
       setSgqTabletKey('sgq')
@@ -443,7 +442,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           <span className="erp-help-floating-avatar"><Bot size={20}/></span><span className="erp-help-floating-label">Ajuda</span>
         </button>
       </div>
-      <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
 
       <style>{`
