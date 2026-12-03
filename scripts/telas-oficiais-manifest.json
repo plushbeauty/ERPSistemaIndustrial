@@ -1821,19 +1821,19 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
-      "sha": "fdb74f743d5cdcb4d14067d3ec761a79417708e0",
-      "autor": "FernandoSch",
-      "revisao": "REV-CENTRAL-TITULOS-20261202-01 — carteira financeira com títulos, parcelas, baixas, paginação integral e RPC transacional.",
+      "sha": "b05acf1a6c619f27d7c0d95f9f77937fd64060d3",
+      "autor": "FernandoSchu",
+      "revisao": "REV-CENTRAL-TITULOS-20261202-01 — paginação completa de títulos e parcelas; hash normalizado conforme contrato de aprovação.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tabelas e RPCs conferidas no Supabase."
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; dados e RLS verificados."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
-      "sha": "fda6dfdc92a0b5f5a9ecf123bbf32abe835c5185",
-      "autor": "FernandoSch",
-      "revisao": "REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01 — centros, custos fixos e custo por produto com leitura/gravação em contratos existentes.",
+      "sha": "429605304ae36914df4267f9ce6813bca17b109a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-CENTRAL-CUSTOS-INDUSTRIAL-20261202-01 — custos reais por produto e centro; hash normalizado conforme contrato de aprovação.",
       "aprovadaEm": "2026-12-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO; tabelas reais e RLS multiempresa conferidas."
+      "statusAprovacao": "REVISÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; dados e RLS verificados."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
