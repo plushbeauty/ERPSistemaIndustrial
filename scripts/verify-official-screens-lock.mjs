@@ -218,6 +218,8 @@ const banidos = [
   // Manutenção canônica: ManutencaoOrdens.tsx; diretoria canônica: DiretoriaDashboard.tsx.
   'src/pages/manutencao/manutencao/rdensServico.tsx',
   'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
+  // Validador local com dados fixos; o fluxo real é a carteira de OP/MRP.
+  'src/pages/PCPValidaFluxo.tsx',
   // Codigo morto achado na auditoria de 2026-11-02 (#83): nenhum importador em src.
   // Sao shells antigos de login/menu/tablet e uma segunda origem de autenticacao; recriar reprova.
   'src/auth/AuthProvider.tsx',
