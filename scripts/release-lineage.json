@@ -41,6 +41,21 @@
     "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
     "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
     "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-    "supabase/migrations/20261202190000_pcp_mes_views_security_invoker.sql"
+    "supabase/migrations/20261202190000_pcp_mes_views_security_invoker.sql",
+    "src/pages/LegacyPageAliases.tsx",
+    "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
+    "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+    "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
+    "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
+    "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
+    "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
+    "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
+    "src/components/TabletModulos/Compras/comprasTabletModules.ts",
+    "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
+    "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
+    "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
+    "src/components/TabletModulos/RH/rhTabletModules.ts",
+    "supabase/migrations/20261202200000_financeiro_retificacao_auditavel_rpc.sql",
+    "supabase/migrations/20261202210000_pcp_moagem_rastreabilidade_hardening.sql"
   ]
 }
