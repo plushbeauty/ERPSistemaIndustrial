@@ -36,6 +36,9 @@
 - Botão primário: azul petróleo ou navy com texto branco.
 - Botão secundário: branco ou `#F4FBFD`, borda `#D3E3EA` e texto `#123B50`.
 - Laranja não é cor de ação. `#EA580C` / `#F97316` fica reservado ao selo `ATUALIZADO` dos itens novos no menu.
+- Cards novos/atualizados nos Painéis Tablet usam borda/faixa laranja `#EA580C`, ícone `#F97316` e selo `ATUALIZADO`; fundo claro `#FFF7ED` e texto navy `#123B50`.
+- O destaque laranja identifica a tela no painel; dentro da tela, botões e ações permanecem exclusivamente azul petróleo/navy (`#2D8DB8` / `#123B50`).
+- Clicar no nome de um módulo com painel Tablet abre diretamente o painel daquele setor; os links operacionais ficam nos cards do painel, sem dropdown duplicado.
 
 ## Ajuda, acessibilidade e dados
 
