@@ -208,6 +208,10 @@ const banidos = [
   'src/pages/financeiro/IncorrectlyClearedEntries.tsx',
   'src/pages/manutencao/ManutencaoOrdens.tsx',
   'src/pages/manutencao/ManutencaoPreventivas.tsx',
+  // Telas órfãs adicionadas sem rota e sem contrato Supabase válido em 2026-12-03.
+  // Manutenção usa src/pages/ManutencaoOrdens.tsx (contrato real); Diretoria usa DiretoriaDashboard.tsx.
+  'src/pages/manutencao/manutencao/rdensServico.tsx',
+  'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
   // Codigo morto achado na auditoria de 2026-11-02 (#83): nenhum importador em src.
   // Sao shells antigos de login/menu/tablet e uma segunda origem de autenticacao; recriar reprova.
   'src/auth/AuthProvider.tsx',
