@@ -2,7 +2,7 @@ import { BarChart3, ClipboardList, FileText, Package, ShoppingCart, Store, Users
 import type { TabletModuleItem } from '../types'
 
 export const comercialTabletModules: readonly TabletModuleItem[] = [
-  { label: 'Pedidos e Faturamento', description: 'Acompanhe carteira de pedidos, faturamento e metas comerciais.', route: '/pageprincipal/comercial/pedidos-faturamento', icon: ClipboardList },
+  { label: 'Pedidos e Faturamento', description: 'Acompanhe carteira de pedidos, faturamento e metas comerciais.', route: '/pageprincipal/comercial/pedidos-faturamento', icon: ClipboardList, accent: 'orange' },
   { label: 'Dashboard Comercial', description: 'Visão geral de vendas, pedidos e metas.', route: '/pageprincipal/vendas', icon: BarChart3 },
   { label: 'Novo Pedido', description: 'Registre pedidos de venda na carteira oficial.', route: '/pageprincipal/vendas/novo-pedido', icon: FileText },
   { label: 'Status do Pedido', description: 'Acompanhe andamento e situação dos pedidos.', route: '/pageprincipal/vendas/status', icon: ClipboardList },
