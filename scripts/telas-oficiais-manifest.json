@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 240,
+  "totalTelas": 244,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1244,14 +1244,6 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/PCPValidaFluxo.tsx",
-      "sha": "eded1b8a4955f797fe85958a3781b9aa7a78c983",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "PADRAO UNICO DE COR APLICADO POR ORDEM DO PROPRIETARIO EM 2026-11-04"
-    },
-    {
       "path": "src/pages/PCPWorkspace.tsx",
       "sha": "c88effc1827b665641938640255b4eb64507104a",
       "autor": "FernandoSch",
@@ -1932,6 +1924,51 @@
       "aprovadaEm": "2026-12-03",
       "statusAprovacao": "INTEGRAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; finalidade e rota canônica registradas.",
       "finalidade": "Consultar títulos e parcelas e acessar o fluxo de baixa financeira autorizado."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
+      "sha": "b05acf1a6c619f27d7c0d95f9f77937fd64060d3",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CENTRAL-TITULOS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "finalidade": "Carteira financeira unificada de títulos, parcelas e baixas de contas a pagar e receber."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
+      "sha": "429605304ae36914df4267f9ce6813bca17b109a",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CENTRO-CUSTOS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "finalidade": "Cadastro e análise de centros de custos, custos fixos, rateios e custos industriais."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
+      "sha": "cbf23cd3b3d822f272a984c143ef009c7b5e2b20",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "finalidade": "DRE gerencial realizado por competência com baixas financeiras reais e filtro de centro de custo."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
+      "sha": "db2d48c0a15f3119035e954805b2d0eb60b07038",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "finalidade": "Estrutura hierárquica do plano de contas, códigos, natureza e situação por empresa."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
+      "sha": "6e8e8064d1b41210a81ec338bf482a11611a530b",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261203-01",
+      "aprovadaEm": "2026-12-03",
+      "statusAprovacao": "CONSOLIDAÇÃO OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-03; tela existente preservada e finalidade registrada.",
+      "finalidade": "Retificação auditável de títulos com fluxo transacional e trilha financeira imutável."
     }
   ]
 }
