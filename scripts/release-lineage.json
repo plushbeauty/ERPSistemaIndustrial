@@ -57,6 +57,7 @@
     "src/help/contextualHelpCatalog.ts",
     "docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md",
     "src/components/quality/QualityPlanGate.tsx",
-    "src/lib/stockControl.ts"
+    "src/lib/stockControl.ts",
+    "src/pages/styles/synqra-industrial-cockpit-oklch.css"
   ]
 }
