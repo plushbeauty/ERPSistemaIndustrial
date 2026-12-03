@@ -29,21 +29,21 @@ const dataDoCommit = __SYNQRA_CARIMBO__.quando.slice(0, 10)
 const buildForaDaLinhagem = __SYNQRA_CARIMBO__.ambiente === 'production' && !__SYNQRA_CARIMBO__.branchesDeProducaoPermitidas.includes(__SYNQRA_CARIMBO__.branch)
 
 const menus: MenuItem[] = [
-  { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
+  { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, action: 'moduleTablet', tabletKey: 'financeiro', children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
     { label: 'Central de Títulos', route: '/pageprincipal/financeiro/central-titulos', icon: ClipboardList },
     { label: 'Baixa de Título', route: '/pageprincipal/financeiro/baixa-titulo', icon: FileText, updated: true },
-    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator },
-    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
-    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
+    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator, updated: true },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3, updated: true },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen, updated: true },
     { label: 'Retificação Auditável', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck },
     { label: 'Fluxo de Caixa', route: '/pageprincipal/financeiro/fluxo-caixa', icon: Wallet },
-    { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
+    { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList, updated: true },
     { label: 'Importar Extratos', route: '/pageprincipal/financeiro/importar-extratos', icon: FileText },
     { label: 'Retificação de Pedido', route: '/pageprincipal/financeiro/retificacao', icon: RotateCcw },
     { label: 'Notas de Débito', route: '/pageprincipal/financeiro/notas-debito', icon: FileWarning },
     { label: 'Configurações de Notas de Débito', route: '/pageprincipal/financeiro/notas-debito/configuracoes', icon: Settings },
-    { label: 'Custo padrão', route: '/pageprincipal/financeiro/custo-padrao' },
+    { label: 'Custo padrão', route: '/pageprincipal/financeiro/custo-padrao', updated: true },
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
@@ -52,58 +52,58 @@ const menus: MenuItem[] = [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
-  ] },  { label: 'Controladoria', route: '/pageprincipal/controladoria', icon: BookOpen, children: [
+  ] },  { label: 'Controladoria', route: '/pageprincipal/controladoria', icon: BookOpen, action: 'moduleTablet', tabletKey: 'controladoria', children: [
     { label: 'Lucratividade e Margens', route: '/pageprincipal/controladoria/lucratividade', icon: ClipboardList },
     { label: 'Razão Geral', route: '/pageprincipal/controladoria/razao-geral', icon: Landmark },
     { label: 'Cadastro de Decimais', route: '/pageprincipal/controladoria/cadastro-decimais', icon: Settings },
     { label: 'Estorno Documental', route: '/pageprincipal/controladoria/retificacao-assistente', icon: FileText },
     { label: 'Auditoria de Comissões', route: '/pageprincipal/controladoria/auditoria-comissoes', icon: Calculator },
     { label: 'Tablet Controladoria', route: '/pageprincipal/controladoria', icon: Monitor, action: 'moduleTablet', tabletKey: 'controladoria' },
-  ] },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, children: [
+  ] },  { label: 'Diretoria', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3, action: 'moduleTablet', tabletKey: 'diretoria' },  { label: 'Principal', route: '/pageprincipal', icon: Home },  { label: 'Cadastros Mestres', route: '/pageprincipal/cadastros/produtos', icon: Boxes, children: [
     // Um link por tela (ordem do proprietario em 2026-11-04): ficha técnica, etiquetas e regras de código são
     // abas do Cadastro de Produtos; a tela antiga ficou apenas como cadastro fiscal.
     { label: 'Cadastro de Produtos', route: '/pageprincipal/cadastros/produtos', icon: Boxes },
     { label: 'Cadastro Fiscal do Produto', route: '/pageprincipal/cadastros/produtos/fiscal', icon: Percent },
-  ] },  { label: 'RH / Departamento Pessoal', route: '/pageprincipal/rh', icon: Users, children: [
+  ] },  { label: 'RH / Departamento Pessoal', route: '/pageprincipal/rh', icon: Users, action: 'moduleTablet', tabletKey: 'rh', children: [
     { label: 'Gestão de pessoas', route: '/pageprincipal/rh', icon: Users },
     { label: 'Funcionários', route: '/pageprincipal/rh/funcionarios', icon: UserRound },
     { label: 'Turnos e escalas', route: '/pageprincipal/rh/turnos', icon: Clock },
     { label: 'EPIs', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
     { label: 'Entregas de EPI', route: '/pageprincipal/rh/epis/entregas', icon: ClipboardList },
     { label: 'Tablet RH', route: '/pageprincipal/rh', icon: Monitor, action: 'moduleTablet', tabletKey: 'rh' },
-  ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
+  ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, action: 'moduleTablet', tabletKey: 'pcp', children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
     
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
-    { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
-    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens-producao', icon: Factory },
-    { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
-    { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
-    { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
+    { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3, updated: true },
+    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens-producao', icon: Factory, updated: true },
+    { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays, updated: true },
+    { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar, updated: true },
+    { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered, updated: true },
     { label: 'Planejamento', route: '/pageprincipal/pcp/planejamento', icon: ClipboardList },
     { label: 'MRP II', route: '/pageprincipal/pcp/mrp-ii', icon: Calculator },
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
-  ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
+  ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao', children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
     { label: 'Tablet Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao' },
-  ] },  { label: 'Produção', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory, children: [
-    { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/producao/moldes', icon: Boxes },
-    { label: 'Troca de Molde / Setup', route: '/pageprincipal/producao/troca-molde', icon: Wrench },
-    { label: 'Terminal de Máquina', route: '/pageprincipal/producao/terminal-maquina', icon: Monitor },
-    { label: 'Chão de Fábrica (MES)', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Factory },
-    { label: 'Controle de Lotes de Moagem & Mistura', route: '/pageprincipal/producao/controle-moagem-mistura', icon: Package, updated: true },
+  ] },  { label: 'Produção', route: '/pageprincipal/pcp/chao-fabrica-mes', icon: Factory, action: 'moduleTablet', tabletKey: 'pcp', children: [
+    { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Boxes, updated: true },
+    { label: 'Troca de Molde / Setup', route: '/pageprincipal/pcp/troca-molde-setup', icon: Wrench, updated: true },
+    { label: 'Terminal de Máquina', route: '/pageprincipal/pcp/terminal-maquina', icon: Monitor, updated: true },
+    { label: 'Chão de Fábrica (MES)', route: '/pageprincipal/pcp/chao-fabrica-mes', icon: Factory, updated: true },
+    { label: 'Controle de Lotes de Moagem & Mistura', route: '/pageprincipal/pcp/controle-moagem-mistura', icon: Package, updated: true },
     { label: 'Tablet Produção', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'pcp' },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
      (com cada rota conferida contra o roteador desta branch) esta em components/quality/qualityTabletModules.ts. */
-  { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sgqTablet' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, children: [
+  { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sgqTablet' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, action: 'moduleTablet', tabletKey: 'compras', children: [
     { label: 'Cadastro e Homologação de Fornecedores', route: '/pageprincipal/cadastros/fornecedores', icon: Users },
     { label: 'Central de Compras', route: '/pageprincipal/compras', icon: ShoppingCart },
     { label: 'Pedidos e Recebimento', route: '/pageprincipal/compras/pedidos-recebimento', icon: Package, updated: true },
@@ -114,7 +114,7 @@ const menus: MenuItem[] = [
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
     { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' },
-    { label: 'Tablet Compras', route: '/pageprincipal/compras', icon: Monitor, action: 'moduleTablet', tabletKey: 'compras' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
+    { label: 'Tablet Compras', route: '/pageprincipal/compras', icon: Monitor, action: 'moduleTablet', tabletKey: 'compras' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, action: 'moduleTablet', tabletKey: 'configuracoes' },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, action: 'moduleTablet', tabletKey: 'fiscal', children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
@@ -127,7 +127,7 @@ const menus: MenuItem[] = [
     { label: 'Previsão de caixa', route: '/pageprincipal/fiscal/previsao-caixa' },
     { label: 'Parâmetros fiscais', route: '/pageprincipal/fiscal/parametros' },
     { label: 'Pendências fiscais', route: '/pageprincipal/fiscal/pendencias' },
-    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
+    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, action: 'moduleTablet', tabletKey: 'comercial', children: [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
     { label: 'Novo pedido', route: '/pageprincipal/vendas/novo-pedido' },
@@ -139,7 +139,7 @@ const menus: MenuItem[] = [
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
     { label: 'Tablet Comercial', route: '/pageprincipal/vendas', icon: Monitor, action: 'moduleTablet', tabletKey: 'comercial' },
-  ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
+  ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, action: 'moduleTablet', tabletKey: 'estoque', children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
@@ -154,17 +154,17 @@ const menus: MenuItem[] = [
     { label: 'Regras de Depreciação', route: '/pageprincipal/estoque/depreciacao', icon: Percent },
     { label: 'Rastreabilidade de Lotes', route: '/pageprincipal/estoque/rastreabilidade', icon: Search },
     { label: 'Tablet Estoque (painel flutuante)', route: '/pageprincipal/estoque', icon: Monitor, action: 'moduleTablet', tabletKey: 'estoque' },
-  ] },  { label: 'Almoxarifado', route: '/pageprincipal/almoxarifado/inventario-mestre', icon: Warehouse, children: [
+  ] },  { label: 'Almoxarifado', route: '/pageprincipal/almoxarifado/inventario-mestre', icon: Warehouse, action: 'moduleTablet', tabletKey: 'estoque', children: [
     { label: 'Inventário mestre / FIFO e lotes', route: '/pageprincipal/almoxarifado/inventario-mestre' },
     { label: 'Controle e Saída de Material', route: '/pageprincipal/almoxarifado/saida-material', icon: LogOut },
-  ] },  { label: 'Engenharia de Produto (BOM)', route: '/pageprincipal/engenharia', icon: Database, children: [
+  ] },  { label: 'Engenharia de Produto (BOM)', route: '/pageprincipal/engenharia', icon: Database, action: 'moduleTablet', tabletKey: 'engenharia', children: [
     { label: 'Central de Engenharia', route: '/pageprincipal/engenharia' },
     { label: 'Catálogo de itens', route: '/pageprincipal/engenharia/produtos' },
     { label: 'Estrutura BOM', route: '/pageprincipal/engenharia/bom-mestre' },
     { label: 'Roteiros de fabricação', route: '/pageprincipal/engenharia/roteiros' },
     { label: 'Revisões BOM', route: '/pageprincipal/engenharia/revisoes-bom' },
     { label: 'Tablet Engenharia', route: '/pageprincipal/engenharia', icon: Monitor, action: 'moduleTablet', tabletKey: 'engenharia' },
-  ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, children: [
+  ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, action: 'moduleTablet', tabletKey: 'manutencao', children: [
     { label: 'Central de manutenção', route: '/pageprincipal/manutencao' },
     { label: 'Ordens de manutenção', route: '/pageprincipal/manutencao/ordens' },
     { label: 'Cronograma', route: '/pageprincipal/manutencao/cronograma' },
@@ -433,8 +433,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             <div className="erp-windows-menu-list">
               {searchedMenus.map(menu => {
                 const Icon = menu.icon ?? Home
-                const hasChildren = Boolean(menu.children?.length)
-                const expanded = openMenu === menu.label || Boolean(normalizedSearch && menu.children?.length)
+                const hasChildren = Boolean(menu.children?.length) && !menu.action
+                const expanded = !menu.action && (openMenu === menu.label || Boolean(normalizedSearch && menu.children?.length))
                 return <div className="erp-windows-menu-group" key={menu.label}>
                   <div className={`erp-windows-menu-row ${current?.label === menu.label ? 'is-active' : ''}`}>
                     <button type="button" className="erp-windows-menu-main" onClick={() => {
