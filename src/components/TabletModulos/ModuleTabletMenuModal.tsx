@@ -5,7 +5,7 @@
  * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
  */
 import { useEffect } from 'react'
-import { Calculator, Database, Factory, FileText, Landmark, Settings, ShieldCheck, ShoppingCart, Users, Warehouse, Wrench } from 'lucide-react'
+import { Building2, Calculator, Database, Factory, FileText, Landmark, Settings, ShieldCheck, ShoppingCart, Users, Warehouse, Wrench } from 'lucide-react'
 import type { TabletModulePanel } from './types'
 import { qualityTabletModules } from './Qualidade/qualityTabletModules'
 import { financeiroTabletModules } from './Financeiro/financeiroTabletModules'
@@ -20,9 +20,10 @@ import { comercialTabletModules } from './Comercial/comercialTabletModules'
 import { engenhariaTabletModules } from './Engenharia/engenhariaTabletModules'
 import { controladoriaTabletModules } from './Controladoria/controladoriaTabletModules'
 import { rhTabletModules } from './RH/rhTabletModules'
+import { diretoriaTabletModules } from './Diretoria/diretoriaTabletModules'
 import '../../styles/module-tablet-panel.css'
 
-export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'compras' | 'comercial' | 'engenharia' | 'controladoria' | 'rh'
+export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'diretoria' | 'compras' | 'comercial' | 'engenharia' | 'controladoria' | 'rh'
 
 export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = {
   sgq: {
@@ -102,6 +103,12 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = 
     description: 'Pessoas, escalas, presença, treinamentos e EPIs.',
     icon: Users,
     items: rhTabletModules,
+  },
+  diretoria: {
+    label: 'Diretoria',
+    description: 'Indicadores estratégicos e acompanhamento executivo.',
+    icon: Building2,
+    items: diretoriaTabletModules,
   },
 }
 
