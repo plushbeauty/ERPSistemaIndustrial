@@ -24,7 +24,7 @@ function requiredPlan(path: string): Plan {
   const goldRoutes = [
     '/qualidade/sala-rnc', '/qualidade/controle-injetora',
     '/qualidade/especificacoes', '/qualidade/fmea', '/qualidade/pfmea', '/qualidade/plano-controle', '/qualidade/mapa-processo', '/qualidade/rnc-capa',
-    '/engenharia/bom', '/pcp/engenharia-bom', '/pcp/ordens', '/pcp/ordens-industriais',
+    '/engenharia/bom', '/pcp/engenharia-bom', '/pcp/ordens', '/pcp/ordens-producao', '/pcp/ordens-industriais',
     '/pcp/apontamentos', '/pcp/painel-ordens',
   ]
   if (goldRoutes.includes(path)) return 'OURO'
