@@ -86,10 +86,12 @@ export default function FiscalIbsCbsScreen(){
  const saveProducts=async()=>{
   const changed=products.filter(p=>drafts[p.id]);if(!changed.length){setMessage('Nenhuma alteração pendente.');return}
   setSavingProducts(true);setError('');setMessage('');let ok=0;const failed:string[]=[]
-  for(const p of changed){try{await saveProduct(p);ok++}catch(e){failed.push(p.codigo+': '+(e instanceof Error?e.message:'erro'))}}
-  if(ok){const fresh=await fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,c_ativ_sn,cst_ibs_cbs,c_class_trib',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(from,to));setProducts(fresh);setDrafts({})}
-  if(failed.length)setError(ok+' salvo(s); '+failed.length+' falha(s): '+failed.join(' | '));else setMessage(ok+' produto(s) atualizado(s).')
-  setSavingProducts(false)
+  try{
+   for(const p of changed){try{await saveProduct(p);ok++}catch(e){failed.push(p.codigo+': '+(e instanceof Error?e.message:'erro'))}}
+   if(ok){const fresh=await fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,c_ativ_sn,cst_ibs_cbs,c_class_trib',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(from,to));setProducts(fresh);setDrafts({})}
+   if(failed.length)setError(ok+' salvo(s); '+failed.length+' falha(s): '+failed.join(' | '));else setMessage(ok+' produto(s) atualizado(s).')
+  }catch(e){setError(e instanceof Error?e.message:'Falha ao atualizar os produtos. Revise os registros e tente novamente.')}
+  finally{setSavingProducts(false)}
  }
  const exportCsv=()=>{
   const cols=['pedido_origem','tp_regime_ibs_cbs','v_bc_ibs_cbs','v_ibs','v_cbs','evento_tributacao_sn','criado_em']
