@@ -22,3 +22,14 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Artefato: `erp-ui-standardization-audit` (ID `13865828141`), gerado em 2026-11-11 15:01 UTC e inspecionado.
 - Métricas: 244 arquivos analisados; 334 declarações de rota; 3 arquivos importam tokens compartilhados; 94 apresentam estilos locais; 208 possuem controles sem altura estática detectada.
 - Limites: a análise é estática por regex; não comprova altura renderizada, responsividade, alinhamento, comportamento de negócio ou correspondência rota-componente. Essas verificações permanecem no backlog.
+
+
+## REV-AUDITORIA-GLOBAL-SYSNQRA-20261204-01 — Registro documental
+
+- **Concluído:** criado `docs/erp-standardization/AUDITORIA-GLOBAL-SYSNQRA.md` com governança, ciclo LOOP, critérios de aceite, fases, inventário de domínios, política de preservação e registro de revisões.
+- **Concluído:** consolidado `docs/erp-standardization/LOOP.md` como ponto de entrada para o documento mestre.
+- **Branch:** `chore/auditoria-global-loop-20261204`.
+- **Commits:** `aa576b64fe258528dde15218e04bcd9f4629d200` (documento mestre); `24753ebaabf6b46cfab69006f15102173a62bd8c` (LOOP único).
+- **Validação:** conteúdo criado/atualizado via GitHub e branch confirmada. Build, type-check, testes, inventário de rotas, protótipo e auditoria de páginas NÃO executados nesta etapa.
+- **Limites:** não foi apagado nenhum documento ou módulo de auditoria. A exclusão indiscriminada poderia remover auditorias funcionais, trilhas de auditoria, scripts CI, migrations e políticas de segurança. A classificação e remoção apenas de documentos temporários substituídos permanecem pendentes em GLOB-003/GLOB-004.
+- **Não declarar:** nenhuma página ERP ou etapa de auditoria funcional está concluída.
