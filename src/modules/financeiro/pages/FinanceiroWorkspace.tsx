@@ -18,7 +18,8 @@ import { fetchAllPages } from '../../../lib/supabasePagination'
 
 type Kind = 'PAGAR' | 'RECEBER'
 type Title = { id:string; tipo:Kind; parceiro_tipo:string; parceiro_id:string; descricao:string; documento:string|null; categoria:string|null; centro_custo:string|null; data_emissao:string; valor_total:number; status:string; criado_em:string }
-type Installment = { id:string; titulo_id:string; numero:number; vencimento:string; valor:number; saldo:number; status:string }\ntype Baixa = { id:string; titulo_id:string; parcela_id:string; valor:number; ocorrido_em:string; forma_pagamento:string; referencia:string|null }
+type Installment = { id:string; titulo_id:string; numero:number; vencimento:string; valor:number; saldo:number; status:string }
+type Baixa = { id:string; titulo_id:string; parcela_id:string; valor:number; ocorrido_em:string; forma_pagamento:string; referencia:string|null }
 type Partner = { id:string; tipo_parceiro:Kind; razao_social?:string; nome_fantasia?:string; codigo?:string }
 type PartnerRow = { id:string; razao_social:string; nome_fantasia:string|null; codigo:string|null }
 const input='h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
@@ -31,7 +32,8 @@ export default function FinanceiroWorkspace(){
  const [tab,setTab]=useState<'RESUMO'|Kind|'BAIXAS'>('RESUMO')
  const [company,setCompany]=useState('')
  const [titles,setTitles]=useState<Title[]>([])
- const [installments,setInstallments]=useState<Installment[]>([])\n const [baixas,setBaixas]=useState<Baixa[]>([])
+ const [installments,setInstallments]=useState<Installment[]>([])
+ const [baixas,setBaixas]=useState<Baixa[]>([])
  const [partners,setPartners]=useState<Partner[]>([])
  const [loading,setLoading]=useState(true)
  const [busy,setBusy]=useState(false)
@@ -81,7 +83,8 @@ export default function FinanceiroWorkspace(){
  },[])
  useEffect(()=>{void load()},[load])
  const filtered=titles.filter(t=>(tab==='PAGAR'||tab==='RECEBER'?t.tipo===tab:true)&&[t.descricao,t.documento??'',t.categoria??'',t.status].join(' ').toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR')))
- const activeTitleIds=new Set(titles.filter(t=>t.status.toUpperCase()!=='CANCELADO').map(t=>t.id))\n const openParts=installments.filter(p=>Number(p.saldo)>0&&p.status.toUpperCase()!=='CANCELADO'&&activeTitleIds.has(p.titulo_id))
+ const activeTitleIds=new Set(titles.filter(t=>t.status.toUpperCase()!=='CANCELADO').map(t=>t.id))
+ const openParts=installments.filter(p=>Number(p.saldo)>0&&p.status.toUpperCase()!=='CANCELADO'&&activeTitleIds.has(p.titulo_id))
  const totalPay=installments.filter(p=>p.saldo>0&&titles.some(t=>t.id===p.titulo_id&&t.tipo==='PAGAR'&&t.status!=='CANCELADO')).reduce((s,p)=>s+Number(p.saldo),0)
  const totalReceive=installments.filter(p=>p.saldo>0&&titles.some(t=>t.id===p.titulo_id&&t.tipo==='RECEBER'&&t.status!=='CANCELADO')).reduce((s,p)=>s+Number(p.saldo),0)
  const totalOpen=openParts.reduce((s,p)=>s+Number(p.saldo),0)
