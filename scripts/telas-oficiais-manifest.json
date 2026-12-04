@@ -237,7 +237,7 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "094b1fd3822262a33198c16998f59d5a87e1541d",
+      "sha": "79972366d3d601ec1031e0d4af6f5b32b8e8884b",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-BAIXAS-PAGINACAO-20261204-01 — histórico de baixas e parcelas carregados integralmente por paginação; removido limite silencioso de 1000 liquidações; parcelas de títulos cancelados/orfãos não entram no saldo aberto.",
       "aprovadaEm": "2026-10-30",
@@ -1205,7 +1205,7 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "b4ed563f918c095730ab6778d7d745773281173b",
+      "sha": "43900191ad04d799c60512357eb0c5e084ce8546",
       "autor": "FernandoSch",
       "revisao": "REV-PCP-GANTT-PRAZO-DATA-20261204-01 — prazo date-only comparado pelo dia local do término planejado; OP concluída não permanece atrasada; timestamp validado.",
       "aprovadaEm": "2026-10-30",
