@@ -2170,6 +2170,46 @@
       "revisao": "REV-FISCAL-COMPRAS-20261130-01 — removido o título interno duplicado, mantidos busca, decisão fiscal e atualização pelo shell global",
       "aprovadaEm": "2026-11-30",
       "statusAprovacao": "VALIDAÇÃO FISCAL POR RPC E LIMITES DE APROVAÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+    },
+    {
+      "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
+      "sha": "326377cd61faf72179e605c982677cb090887c23",
+      "autor": "FernandoSch",
+      "revisao": "REV-COLUNAS-BANCO-20261104-01 — ordem do proprietário \"telas travadas vc destrava\": a lista de OPs do apontamento ordenava por 'criado_em', coluna que não existe em erp_ordens_producao; a query falhava e travava a tela. Leitura corrigida para 'created_at'.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/pcp/Chao_de_Fabrica_Terminal_Operador.tsx",
+      "sha": "7197147c771627927fe4f49fcccac319d1829dfd",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-TERMINAL-OPERADOR-20261130-01 — removido título duplicado no shell, estados de conexão com contraste adequado e altura adaptada ao espaço de trabalho.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FILA OFFLINE, ESCOPO DE EMPRESA E APONTAMENTO OPERACIONAL PRESERVADOS."
+    },
+    {
+      "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "6013c953c46e916104d9271c917f0c50156bf926",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-LEGACY-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "TELA PCP LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx",
+      "sha": "2f3c5b9446257680a26c788ea6243b76d93239b6",
+      "autor": "FernandoSch",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "aprovadaEm": "2026-10-30",
+      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx",
+      "sha": "250cfa5eee09c5d5e3cb7a2acb7182a6a050d110",
+      "autor": "FernandoSch",
+      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
+      "aprovadaEm": "2026-12-01",
+      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     }
   ]
 }
