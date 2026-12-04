@@ -1165,9 +1165,9 @@
     },
     {
       "path": "src/pages/PCPIndustrial.tsx",
-      "sha": "e4b15dbf6e6141b5ea094c813287312345717311",
+      "sha": "576022c4c3aac0e88c14ee5a6b863494f619f665",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-CHIPE-DE-BANCO-REAL-20261105-01 — o selo fixo 'DADOS SUPABASE' passou a refletir sessao, empresa e retorno da consulta",
+      "revisao": "REV-PCP-GRAVACAO-CONFERENCIA-ROTA-DATA-20261204-01 — validação dos defeitos conforme contrato transacional, seleção correta da aba por rota e comparação de datas no calendário local",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
     },
