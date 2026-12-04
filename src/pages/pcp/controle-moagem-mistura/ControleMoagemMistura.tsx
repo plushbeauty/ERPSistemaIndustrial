@@ -252,9 +252,6 @@ export default function ControleMoagemMistura() {
   const confirmarMisturaRastreavel = async () => {
     if (!empresaId || !canEdit) return
     if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0) {
-  const confirmarMisturaRastreavel = async () => {
-    if (!empresaId || !canEdit) return
-    if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0) {
       setError('Informe o código do lote de mistura, o lote principal virgem e o peso total.')
       return
     }

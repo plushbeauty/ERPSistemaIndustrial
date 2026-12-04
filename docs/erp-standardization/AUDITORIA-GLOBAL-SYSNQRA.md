@@ -183,3 +183,8 @@ Somente documentos temporários comprovadamente substituídos por este mestre po
 - Três páginas foram reconectadas às implementações canônicas já existentes (DashboardComercial, ComprasWorkspace e Estoque_Movimentacoes_Saldo_Almoxarifado) com seus gates de permissão originais.
 - As quatro páginas operacionais restantes tiveram o JSX reparado, preservando handlers e chamadas Supabase/RPC já existentes.
 - A validação Vercel ainda é obrigatória; não fechar até READY e testes funcionais.
+
+
+## REV-MOAGEM-MISTURA-SINTAXE-20261204-01
+- Corrigida a declaração duplicada/incompleta do handler de confirmação da mistura rastreável, preservando a RPC `erp_prod_criar_mistura_rastreavel` e as validações de 100% da composição.
+- O preview anterior isolou este como o último erro de parsing do lint; aguardar o novo ciclo para confirmar os gates seguintes.

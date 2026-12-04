@@ -301,3 +301,5 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] BUILD-005 — Reexecutar lint e resolver todos os erros restantes.
 - [ ] BUILD-006 — Confirmar type-check, auditorias, build e rotas.
 - [ ] BUILD-007 — Testar fluxos Comercial, Compras, Estoque e Manutenção após reconexão às páginas canônicas.
+
+- [ ] BUILD-008 — Confirmar lint sem erros após corrigir a declaração do handler de mistura rastreável.

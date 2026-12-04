@@ -57,3 +57,8 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Reconectadas as entradas de Comercial, Compras e Estoque às páginas canônicas já existentes com gates sales.read, purchases.read e export default preservados.
 - Reconstruídas as áreas JSX de Ordens de Serviço, Moagem/Mistura e Setup SMED; corrigida a interpolação de exportação da Capacidade Fabril.
 - Aguardando novo resultado do Vercel para identificar o próximo gate sem desativar validações.
+
+
+## REV-MOAGEM-MISTURA-SINTAXE-20261204-01
+- Corrigida a declaração duplicada/incompleta do handler de confirmação da mistura rastreável, preservando a RPC `erp_prod_criar_mistura_rastreavel` e as validações de 100% da composição.
+- O preview anterior isolou este como o último erro de parsing do lint; aguardar o novo ciclo para confirmar os gates seguintes.
