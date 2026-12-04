@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-02
+ * @REVISAO: REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-03
  * @FINALIDADE: Registrar baixa parcial ou total de título financeiro com validação de saldo, empresa e permissão.
- * @STATUS_APROVACAO: CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
+ * @STATUS_APROVACAO: CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
  */
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -90,7 +90,120 @@ export default function FinanceiroBaixaTitulo() {
       }
     }
     void init()
-    return (
+    return () => { alive = false }
+  }, [])
+
+  useEffect(() => {
+    if (!empresaId) return
+    let alive = true
+
+    const carregarContexto = async () => {
+      setLoading(true)
+      setError('')
+      try {
+        const { data: contasData } = await supabase
+          .from('erp_contas_bancarias')
+          .select('id, banco_nome, agencia, conta_numero')
+          .eq('empresa_id', empresaId)
+          .eq('ativo', true)
+          .order('banco_nome')
+
+        if (!alive) return
+        setContasBancarias(
+          (contasData ?? []).map((c) => ({
+            id: c.id,
+            label: `${c.banco_nome} • Ag ${c.agencia ?? '-'} / Cc ${c.conta_numero ?? '-'}`,
+          }))
+        )
+
+        if (!tituloIdParam) {
+          setTitulo(null)
+          return
+        }
+
+        const { data: tituloData, error: titErr } = await supabase
+          .from('vw_fin_titulos_pagar_receber')
+          .select('*')
+          .eq('empresa_id', empresaId)
+          .eq('id', tituloIdParam)
+          .maybeSingle()
+
+        if (titErr) throw titErr
+        if (!alive) return
+
+        const det = (tituloData as TituloFinanceiroDetalhe) ?? null
+        setTitulo(det)
+        if (det) {
+          setValorPrincipal(String(det.saldo_aberto ?? det.valor_original ?? 0))
+        }
+      } catch (err) {
+        if (alive) setError(err instanceof Error ? err.message : 'Erro ao carregar dados do título.')
+      } finally {
+        if (alive) setLoading(false)
+      }
+    }
+
+    void carregarContexto()
+    return () => { alive = false }
+  }, [empresaId, tituloIdParam])
+
+  const principalNum = Math.max(Number(valorPrincipal) || 0, 0)
+  const jurosNum = Math.max(Number(jurosMulta) || 0, 0)
+  const descontoNum = Math.max(Number(desconto) || 0, 0)
+  const valorTotalLiquidado = Math.max(principalNum + jurosNum - descontoNum, 0)
+
+  const confirmarBaixa = async () => {
+    if (!empresaId || !canEdit || !titulo) return
+    if (!dataBaixa || !contaBancariaId || principalNum <= 0) {
+      setError('Informe Data da Baixa, Conta Bancária / Caixa e Valor Principal maior que zero.')
+      return
+    }
+    if (principalNum > titulo.saldo_aberto) {
+      setError('O Valor Principal não pode ser maior que o Saldo Devedor / Aberto do título.')
+      return
+    }
+
+    setSaving(true)
+    setError('')
+    try {
+      let comprovantePath: string | null = null
+      if (arquivoComprovante) {
+        const cleanName = arquivoComprovante.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+        const storagePath = `${empresaId}/baixas/${titulo.id}/${Date.now()}_${cleanName}`
+        const { error: uploadErr } = await supabase.storage
+          .from('financeiro-comprovantes')
+          .upload(storagePath, arquivoComprovante, { upsert: true })
+
+        if (uploadErr) throw uploadErr
+        comprovantePath = storagePath
+      }
+
+      const { error: rpcErr } = await supabase.rpc('erp_fin_confirmar_baixa_titulo', {
+        p_titulo_id: titulo.id,
+        p_data_baixa: dataBaixa,
+        p_conta_bancaria_id: contaBancariaId,
+        p_forma_pagamento: formaPagamento,
+        p_valor_principal: principalNum,
+        p_juros_multa: jurosNum,
+        p_desconto: descontoNum,
+        p_baixa_parcial: baixaParcial,
+        p_comprovante_path: comprovantePath,
+        p_observacoes: observacoesBaixa.trim() || null,
+      })
+
+      if (rpcErr) throw rpcErr
+      navigate('/financeiro/contas-pagar-receber')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao confirmar liquidação / baixa do título.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const formatBRL = (val: number) =>
+    (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+  return (
     <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading || saving}>
       <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
         <div>

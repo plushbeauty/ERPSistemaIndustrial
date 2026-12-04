@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-02
+ * @REVISAO: REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-03
  * @FINALIDADE: Apurar e manter custo padrão de produtos e componentes com dados reais do ERP.
- * @STATUS_APROVACAO: CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
+ * @STATUS_APROVACAO: CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
  */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
@@ -90,7 +90,184 @@ export default function FinanceiroCustoPadrao() {
       }
     }
     void init()
-    return (
+    return () => { alive = false }
+  }, [])
+
+  useEffect(() => {
+    if (!empresaId) return
+    let alive = true
+    const loadCentros = async () => {
+      const { data } = await supabase
+        .from('erp_centros_custo')
+        .select('id, codigo, descricao, custo_hora_operacao')
+        .eq('empresa_id', empresaId)
+        .eq('ativo', true)
+        .order('codigo')
+
+      if (!alive) return
+      setCentrosMaquinas(
+        (data ?? []).map((c) => ({
+          id: c.id,
+          label: c.codigo ? `${c.codigo} - ${c.descricao}` : c.descricao,
+          custo_hora: Number(c.custo_hora_operacao) || 0,
+        }))
+      )
+    }
+    void loadCentros()
+    return () => { alive = false }
+  }, [empresaId])
+
+  const carregarEstruturaProduto = async () => {
+    if (!empresaId || !codigoProduto.trim()) {
+      setProdutoAtual(null)
+      setItensBom([])
+      return
+    }
+    setLoading(true)
+    setError('')
+    try {
+      const { data: prodData, error: prodErr } = await supabase
+        .from('erp_produtos')
+        .select('id, codigo, descricao, custo_fabricacao_cadastrado, tempo_ciclo_padrao_seg, margem_desejada_pct, preco_venda_sugerido')
+        .eq('empresa_id', empresaId)
+        .eq('codigo', codigoProduto.trim())
+        .maybeSingle()
+
+      if (prodErr) throw prodErr
+      if (!prodData) {
+        setProdutoAtual(null)
+        setItensBom([])
+        setError('Produto não encontrado para o código informado.')
+        return
+      }
+
+      const resumo: ProdutoCustoResumo = {
+        id: prodData.id,
+        codigo: prodData.codigo,
+        descricao: prodData.descricao,
+        custo_fabricacao_cadastrado: Number(prodData.custo_fabricacao_cadastrado) || 0,
+        tempo_ciclo_padrao_seg: Number(prodData.tempo_ciclo_padrao_seg) || 0,
+        margem_desejada_pct: prodData.margem_desejada_pct != null ? Number(prodData.margem_desejada_pct) : 50,
+        preco_venda_sugerido: Number(prodData.preco_venda_sugerido) || 0,
+      }
+
+      setProdutoAtual(resumo)
+      if (resumo.tempo_ciclo_padrao_seg > 0) setTempoCicloSeg(String(resumo.tempo_ciclo_padrao_seg))
+      setMargemDesejadaPct(String(resumo.margem_desejada_pct))
+
+      const { data: bomData, error: bomErr } = await supabase
+        .from('erp_produto_custo_bom')
+        .select('id, material_codigo, material_descricao, quantidade_unidade, unidade_medida, custo_unitario')
+        .eq('empresa_id', empresaId)
+        .eq('produto_id', prodData.id)
+        .order('material_codigo')
+
+      if (bomErr) throw bomErr
+
+      const lote = Math.max(Number(quantidadeLote) || 1, 0)
+      setItensBom(
+        (bomData ?? []).map((item) => {
+          const qtdUnit = Number(item.quantidade_unidade) || 0
+          const custoUnit = Number(item.custo_unitario) || 0
+          return {
+            id: item.id,
+            material_codigo: item.material_codigo,
+            material_descricao: item.material_descricao,
+            quantidade_unidade: qtdUnit,
+            unidade_medida: item.unidade_medida ?? 'UN',
+            custo_unitario: custoUnit,
+            subtotal: qtdUnit * lote * custoUnit,
+          }
+        })
+      )
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao carregar estrutura MRP e custos.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const recalcularCustos = () => {
+    const lote = Math.max(Number(quantidadeLote) || 1, 0)
+    setItensBom((prev) =>
+      prev.map((item) => ({
+        ...item,
+        subtotal: item.quantidade_unidade * lote * item.custo_unitario,
+      }))
+    )
+  }
+
+  const salvarPreco = async (aplicarNaTabelaPreco: boolean) => {
+    if (!empresaId || !canEdit || !produtoAtual) return
+    setSaving(true)
+    setError('')
+    try {
+      const updatePayload: Record<string, unknown> = {
+        tempo_ciclo_padrao_seg: Number(tempoCicloSeg) || 0,
+        margem_desejada_pct: Number(margemDesejadaPct) || 0,
+        preco_venda_sugerido: precoSugerido,
+      }
+
+      if (aplicarNaTabelaPreco) {
+        updatePayload.preco_venda = precoSugerido
+      }
+
+      const { error: updErr } = await supabase
+        .from('erp_produtos')
+        .update(updatePayload)
+        .eq('id', produtoAtual.id)
+        .eq('empresa_id', empresaId)
+
+      if (updErr) throw updErr
+      await carregarEstruturaProduto()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao salvar formação de preço.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const emitirPlanilhaCsv = () => {
+    if (!produtoAtual) return
+    const header = ['Codigo_MP', 'Descricao_Material', 'Qtd_Unit', 'Unidade', 'Custo_Unitario', 'Subtotal']
+    const rows = itensBom.map((i) => [
+      i.material_codigo,
+      `"${(i.material_descricao ?? '').replace(/"/g, '""')}"`,
+      i.quantidade_unidade,
+      i.unidade_medida,
+      i.custo_unitario.toFixed(4),
+      i.subtotal.toFixed(2),
+    ])
+    const csv = [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `custo-padrao-${produtoAtual.codigo}.csv`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  // Cálculos da Engenharia do Preço de Venda
+  const custoMateriaPrimaBom = itensBom.reduce((acc, i) => acc + i.subtotal, 0)
+  const custoFabricacaoCadastrado = produtoAtual?.custo_fabricacao_cadastrado ?? 0
+
+  const centroSelecionado = centrosMaquinas.find((c) => c.id === maquinaCentroId)
+  const custoHora = centroSelecionado?.custo_hora ?? 0
+  const loteNum = Math.max(Number(quantidadeLote) || 1, 0)
+  const cicloSegNum = Math.max(Number(tempoCicloSeg) || 0, 0)
+  const custoHoraMaquinaAplicado = ((cicloSegNum * loteNum) / 3600) * custoHora
+
+  const custoFabricaTotal = custoMateriaPrimaBom + custoFabricacaoCadastrado + custoHoraMaquinaAplicado
+  const margemPctNum = Math.max(Number(margemDesejadaPct) || 0, 0)
+  const precoSugerido = custoFabricaTotal * (1 + margemPctNum / 100)
+
+  const formatBRL = (val: number) =>
+    (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+  return (
     <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading || saving}>
       <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
         <div>

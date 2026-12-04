@@ -1797,11 +1797,11 @@
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "5dffbd25f62b134c708139084849c0ae5a15e74c",
+      "sha": "c29f0fc3e0893b49b478114c7063603343e3682d",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-02",
+      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
@@ -1821,19 +1821,19 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "e1f0aa3f5697314f0643d3a781d65aea95fbc1b1",
+      "sha": "662b2c840eaf3e8f2eb09a5d41158c16d09b9d00",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-02",
+      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "af09fb81be9ff45be6b41ddfab3cecb502a7eaef",
+      "sha": "02b6ef8f6f45fbae92e11563a8562d0e8960b6bc",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-02",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",

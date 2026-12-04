@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-02
+ * @REVISAO: REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-03
  * @FINALIDADE: Manter plano de contas hierárquico e natureza contábil por empresa.
- * @STATUS_APROVACAO: CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
+ * @STATUS_APROVACAO: CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
  */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
@@ -91,7 +91,162 @@ export default function FinanceiroPlanoContas() {
       }
     }
     void init()
-    return (
+    return () => { alive = false }
+  }, [])
+
+  useEffect(() => {
+    if (!empresaId) return
+    let alive = true
+    const loadCentros = async () => {
+      const { data } = await supabase
+        .from('erp_centros_custo')
+        .select('id, codigo, descricao')
+        .eq('empresa_id', empresaId)
+        .eq('ativo', true)
+        .order('codigo')
+
+      if (!alive) return
+      setCentrosCusto(
+        (data ?? []).map((c) => ({
+          id: c.id,
+          label: c.codigo ? `${c.codigo} - ${c.descricao}` : c.descricao,
+        }))
+      )
+    }
+    void loadCentros()
+    return () => { alive = false }
+  }, [empresaId])
+
+  const carregarContas = async () => {
+    if (!empresaId) return
+    setLoading(true)
+    setError('')
+    try {
+      let query = supabase
+        .from('erp_plano_contas')
+        .select('*')
+        .eq('empresa_id', empresaId)
+        .order('codigo_estruturado', { ascending: true })
+
+      if (filtroStatus === 'ATIVAS') query = query.eq('ativa', true)
+      if (filtroStatus === 'INATIVAS') query = query.eq('ativa', false)
+      if (filtroGrupoSuperior) query = query.eq('conta_superior_id', filtroGrupoSuperior)
+      if (filtroBusca.trim()) {
+        const termo = filtroBusca.trim()
+        query = query.or(`codigo_estruturado.ilike.%${termo}%,nome_conta.ilike.%${termo}%`)
+      }
+
+      const { data, error: queryErr } = await query
+      if (queryErr) throw queryErr
+
+      setContas((data as PlanoContaRow[]) ?? [])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao carregar Plano de Contas.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    void carregarContas()
+  }, [empresaId, filtroStatus, filtroGrupoSuperior])
+
+  const selecionarConta = (conta: PlanoContaRow) => {
+    setSelectedConta(conta)
+    setCodigoEstruturado(conta.codigo_estruturado)
+    setAtiva(Boolean(conta.ativa))
+    setNomeConta(conta.nome_conta)
+    setNaturezaTipo(conta.natureza_tipo)
+    setContaSuperiorId(conta.conta_superior_id ?? '')
+    setTipoSaldo(conta.tipo_saldo)
+    setNivelHierarquico(Number(conta.nivel_hierarquico) || 1)
+    setCentroCustoPadraoId(conta.centro_custo_padrao_id ?? '')
+    setRegrasObservacoes(conta.regras_observacoes ?? '')
+  }
+
+  const novaConta = () => {
+    setSelectedConta(null)
+    setCodigoEstruturado('')
+    setAtiva(true)
+    setNomeConta('')
+    setNaturezaTipo('RECEITA')
+    setContaSuperiorId('')
+    setTipoSaldo('ANALITICA')
+    setNivelHierarquico(1)
+    setCentroCustoPadraoId('')
+    setRegrasObservacoes('')
+  }
+
+  const salvarConta = async () => {
+    if (!empresaId || !canEdit) return
+    if (!codigoEstruturado.trim() || !nomeConta.trim()) {
+      setError('Preencha o Código Estruturado e o Nome da Conta.')
+      return
+    }
+    setSaving(true)
+    setError('')
+    try {
+      const payload = {
+        empresa_id: empresaId,
+        codigo_estruturado: codigoEstruturado.trim(),
+        nome_conta: nomeConta.trim(),
+        natureza_tipo: naturezaTipo,
+        tipo_saldo: tipoSaldo,
+        nivel_hierarquico: nivelHierarquico,
+        conta_superior_id: contaSuperiorId || null,
+        centro_custo_padrao_id: centroCustoPadraoId || null,
+        regras_observacoes: regrasObservacoes.trim() || null,
+        ativa,
+      }
+
+      if (selectedConta?.id) {
+        const { error: updErr } = await supabase
+          .from('erp_plano_contas')
+          .update(payload)
+          .eq('id', selectedConta.id)
+          .eq('empresa_id', empresaId)
+        if (updErr) throw updErr
+      } else {
+        const { error: insErr } = await supabase
+          .from('erp_plano_contas')
+          .insert(payload)
+        if (insErr) throw insErr
+      }
+
+      await carregarContas()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao salvar conta contábil/gerencial.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const exportarCsv = () => {
+    if (contas.length === 0) return
+    const header = ['Codigo_Estruturado', 'Nome_Conta', 'Natureza', 'Tipo_Saldo', 'Nivel', 'Ativa']
+    const rows = contas.map((c) => [
+      c.codigo_estruturado,
+      `"${(c.nome_conta ?? '').replace(/"/g, '""')}"`,
+      c.natureza_tipo,
+      c.tipo_saldo,
+      c.nivel_hierarquico,
+      c.ativa ? 'SIM' : 'NAO',
+    ])
+    const csv = [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'plano-de-contas.csv'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  const contasSinteticas = contas.filter((c) => c.tipo_saldo === 'SINTETICA')
+
+  return (
     <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading || saving}>
       <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
         <div>
