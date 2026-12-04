@@ -175,11 +175,17 @@
   white-space: nowrap;
 }
 
+.erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) td {
   color: var(--prem-ink-2);
 }
 
- .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) tbody tr:nth-child(even):not([class*='bg-']) {
+.erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) tbody tr:nth-child(even):not([class*='bg-']) {
   background: var(--prem-row-alt);
 }
 
@@ -355,6 +361,13 @@
     --prem-control: 38px;
   }
 
+  .erp-global-surface .erp-horizontal-workspace td input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([multiple]),
+  .erp-global-surface .erp-horizontal-workspace td select:not([multiple]),
+  .erp-global-surface .erp-horizontal-workspace td button:not(.v7-top-tablet):not(.v7-top-exit):not(.vendas-tablet-head button):not(.module-tablet-panel *):not(.operator-demo *):not(.erp-rpnc-abas *):not(.synqra-module-card):not(.erp-page-intro *) {
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+
   .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) :is(th, td) {
     padding: 4px 6px !important;
   }
@@ -454,7 +467,7 @@
 }
 
 /*
- * REV-PREMIUM-GLOBAL-20261108-03 — rodada de abrangência pedida pelo proprietário em 2026-11-08:
+ * REV-PREMIUM-GLOBAL-20261204-01 — refinamento de ergonomia e legibilidade solicitado pelo proprietário em 2026-12-04:
  * "olhar e melhorar, deixar turbo com as telas que falta". Medido no código depois da revisão -02:
  * 1) Rótulo de campo não tinha régua global; cada tela escolhia 8, 9, 10 ou 11px. Entra 9px, que é
  *    a régua aprovada, sem mexer em cor/peso de cada tela.
