@@ -263,3 +263,21 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+---
+
+## REV-AUDITORIA-GLOBAL-SYSNQRA-20261204-01 — Governança global
+
+- [ ] GLOB-001 — Confirmar branch oficial de produção e linhagem autorizada; a branch de trabalho foi criada isoladamente a partir de `main`, sem deploy/merge.
+- [ ] GLOB-002 — Extrair 100% das rotas do roteador real, mapear arquivo/componente/menu/permissão e preencher a matriz rota por rota no documento mestre.
+- [ ] GLOB-003 — Inventariar todos os documentos de auditoria antigos e suas referências/dependências; classificar temporários, históricos, especificações, scripts/CI e módulos operacionais.
+- [ ] GLOB-004 — Consolidar somente documentos temporários comprovadamente substituídos; preservar auditorias funcionais, scripts, migrations, RLS, logs e evidências históricas.
+- [ ] GLOB-005 — Auditar e consolidar a fundação visual global conforme o padrão visual vigente, preservando locks e telas homologadas.
+- [ ] GLOB-006 — Pesquisar, especificar, prototipar e auditar integralmente Cadastro de Produto antes da implementação real.
+- [ ] GLOB-007 — Executar o LOOP individualmente em todas as rotas e registrar revisão/data/evidências em cada página.
+- [ ] GLOB-008 — Regressão global, acessibilidade WCAG 2.2 AA, multiempresa/RLS, type-check, lint, testes, build e verificações oficiais.
+
+**Documento mestre:** [AUDITORIA-GLOBAL-SYSNQRA.md](./AUDITORIA-GLOBAL-SYSNQRA.md)
+
+**Estado real em 2026-12-04:** documento mestre e ponto de entrada LOOP criados na branch `chore/auditoria-global-loop-20261204`. Nenhuma página funcional foi auditada/concluída nesta revisão. Nenhum documento antigo foi apagado nesta etapa, pois a classificação de dependências ainda está pendente. Itens anteriores deste backlog permanecem abertos até nova evidência.
