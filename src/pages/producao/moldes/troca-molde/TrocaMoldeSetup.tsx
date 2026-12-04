@@ -13,7 +13,7 @@
  * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
  */
 import { useEffect, useState } from 'react'
-import { supabase } from ../../../../lib/supabaseClient'
+import { supabase } from '../../../../lib/supabaseClient'
 
 type SelectOption = {
   id: string

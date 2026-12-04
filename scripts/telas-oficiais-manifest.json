@@ -1885,7 +1885,7 @@
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "9a25ea2d632c242f479dde730ba8a5f385a88fbb",
+      "sha": "5e8d31b5a436bc7d0dfb6f11466ea1e2930d638d",
       "autor": "FernandoSch",
       "revisao": "REV-PRODUCAO-TROCA-MOLDE-IMPORTS-20261204-02",
       "aprovadaEm": "2026-12-04",
@@ -1933,7 +1933,7 @@
     },
     {
       "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
-      "sha": "63027dee269751ab353a112af26cefc0c2f5ceb1",
+      "sha": "d4b10908719bcfff11516008c2237bfea0cb3d0a",
       "autor": "FernandoSch",
       "revisao": "REV-ADMIN-ACESSO-IMPORTS-20261204-02",
       "aprovadaEm": "2026-12-04",
