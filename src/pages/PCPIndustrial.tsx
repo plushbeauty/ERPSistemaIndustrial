@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-PCP-CHIPE-DE-BANCO-REAL-20261105-01 — o selo fixo 'DADOS SUPABASE' passou a refletir sessao, empresa e retorno da consulta
+ * @REVISAO: REV-PCP-GRAVACAO-CONFERENCIA-ROTA-DATA-20261204-01 — validação dos defeitos conforme contrato transacional, seleção correta da aba por rota e comparação de datas no calendário local
  * @STATUS_APROVACAO: REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — "NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO"
  */
 /**
@@ -59,7 +59,7 @@ const ganttTopBucket=(index:number)=>index%3===0?'top-2':index%3===1?'top-10':'t
 export default function PCPIndustrial(){
  const location = useLocation()
  const hostedBySynqra = useSynqraLayout()
- const routeTabMap: Partial<Record<string, Tab>> = {
+ const routeTabMap = useMemo<Partial<Record<string, Tab>>>(() => ({
   '/pcp': 'visao',
   '/pcp/ordens': 'ops',
   '/pcp/demanda': 'pedidos',
@@ -67,7 +67,7 @@ export default function PCPIndustrial(){
   '/pcp/programacao': 'programacao',
   '/pcp/apontamento': 'producao',
   '/pcp/nova-op': 'novaop'
- }
+ }), [])
  const [tab,setTab]=useState<Tab>(() => new URLSearchParams(location.search).get('tab') === 'novaop' ? 'novaop' : (routeTabMap[location.pathname] ?? 'visao')),[modal,setModal]=useState<Modal>(null)
  const [ops,setOps]=useState<OP[]>([])
  const [companyId,setCompanyId]=useState('')
@@ -168,7 +168,8 @@ export default function PCPIndustrial(){
   e.preventDefault();const qty=Number(progForm.quantidade),cycle=Number(progForm.ciclo_seg),cav=Math.max(1,Number(progForm.cavidades_ativas)),eff=Math.min(100,Math.max(1,Number(progForm.eficiencia))),turnos=Math.max(1,Number(progForm.turnos)),horasTurno=Math.max(.5,Number(progForm.horas_turno)),setup=Math.max(0,Number(progForm.setup_min))
   if(!companyId){setError('A empresa da sessão ainda não foi carregada.');return}
   if(!progForm.ordem_producao_id||!progForm.maquina_id||!progForm.inicio||!progForm.fim||qty<=0){setError('OP, máquina, início, fim e quantidade são obrigatórios.');return}
-  if(new Date(progForm.fim)<=new Date(progForm.inicio)){setError('O fim deve ser posterior ao início.');return}
+  const startDate=new Date(progForm.inicio),endDate=new Date(progForm.fim)
+  if(!Number.isFinite(startDate.getTime())||!Number.isFinite(endDate.getTime())||endDate<=startDate){setError('Informe datas válidas e um fim posterior ao início.');return}
   const op=ops.find(x=>x.id===progForm.ordem_producao_id)
   const machine=machines.find(x=>x.id===progForm.maquina_id)
   if(machine?.status?.toUpperCase().includes('MANUT')){setError('A máquina selecionada está em manutenção e não pode receber programação.');return}
@@ -182,7 +183,7 @@ export default function PCPIndustrial(){
   if(machineConflict){setError('Conflito de horário: a injetora já possui uma programação nesse intervalo.');return}
   const moldConflict=Boolean(progForm.molde_id)&&activePrograms.some(p=>p.molde_id===progForm.molde_id&&overlaps(p))
   if(moldConflict){setError('Conflito de horário: o mesmo molde já está programado nesse intervalo.');return}
-  const dayKey=(value:Date)=>value.toISOString().slice(0,10)
+  const dayKey=(value:Date)=>`${value.getFullYear()}-${String(value.getMonth()+1).padStart(2,'0')}-${String(value.getDate()).padStart(2,'0')}`
   const sameMachineDay=activePrograms.filter(p=>p.maquina_id===progForm.maquina_id&&dayKey(new Date(p.inicio_planejado))===dayKey(start))
   const distinctMolds=new Set(sameMachineDay.map(p=>p.molde_id).filter((id):id is string=>Boolean(id)))
   if(progForm.molde_id)distinctMolds.add(progForm.molde_id)
@@ -217,6 +218,11 @@ export default function PCPIndustrial(){
    setError('Detalhe de qualidade inválido na linha '+invalidDefect.line+'. Use: defeito:quantidade:observação.')
    return
   }
+  const defectsTotal=parsedDefects.reduce((sum,item)=>sum+(item.valid?item.quantidade:0),0)
+  if(Math.abs(defectsTotal-b)>0.000001){
+   setError('A soma dos defeitos detalhados ('+defectsTotal.toLocaleString('pt-BR')+') precisa ser igual à quantidade defeituosa informada ('+b.toLocaleString('pt-BR')+').')
+   return
+  }
   const defectsJson=parsedDefects.map(({defeito,quantidade,observacao})=>({defeito,quantidade,observacao}))
   setBusy(true);setError('')
   try{
@@ -241,10 +247,6 @@ export default function PCPIndustrial(){
  const openOps=ops.filter(o=>!['concluída','concluida','finalizada','cancelada','concluído','concluido'].includes(String(o.status||'').toLowerCase())).length
  const totalGood=programs.reduce((s,p)=>s+Math.max(0,Number(p.quantidade_produzida||0)-Number(p.quantidade_refugada||0)),0)
  const totalScrap=programs.reduce((s,p)=>s+Number(p.quantidade_refugada||0),0)
- useEffect(()=>{
-  const next = routeTabMap[location.pathname] ?? 'visao'
-  setTab((current)=> current === next ? current : next)
- },[location.pathname, routeTabMap])
  function selectTab(next:Tab){setTab(next);setError('');setMessage('')} const widthBucket=(ratio:number)=>{
  const pct=Math.max(0,Math.min(100,ratio*100))
  if(pct<=0)return 'w-0'
