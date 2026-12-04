@@ -1805,19 +1805,19 @@
     },
     {
       "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
-      "sha": "66d2d8647ad8b0b75ff23d0336cdc1f2f6fab868",
+      "sha": "3d9fb22bff85cf6f3519775d2780e053153aab92",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CENTROS-CUSTO-20261204-01",
+      "revisao": "REV-FINANCEIRO-CENTROS-CUSTO-JSX-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
-      "sha": "746a5df37c7088dd6c6a6cc1a3e1194d6f3a707d",
+      "sha": "0c54901c4de8da645fff500cb1eebbaa5267a50a",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CONCILIACAO-DETALHADA-20261204-01",
+      "revisao": "REV-FINANCEIRO-CONCILIACAO-DETALHADA-JSX-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",

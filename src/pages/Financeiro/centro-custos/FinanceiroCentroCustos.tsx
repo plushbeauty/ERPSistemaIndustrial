@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FINANCEIRO-CENTROS-CUSTO-20261204-01
+ * @REVISAO: REV-FINANCEIRO-CENTROS-CUSTO-JSX-20261204-02
  * @FINALIDADE: Cadastrar e manter centros de custo da empresa, orçamento e critérios de rateio conforme contrato existente.
- * @STATUS_APROVACAO: ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ * @STATUS_APROVACAO: CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
  */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
@@ -219,130 +219,69 @@ export default function FinanceiroCentroCustos() {
     (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+    <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading || saving}>
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-[#2d8db8]">Financeiro • Controladoria</p>
+          <h1 className="text-xl font-extrabold text-[#102b45]">Centros de Custo</h1>
+          <p className="text-xs text-[#476273]">Estrutura, orçamento mensal, custo-hora e critérios de rateio da empresa.</p>
         </div>
-      )}
+        <span className={canEdit ? "rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-800" : "rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold text-slate-600"}>
+          {canEdit ? "Edição autorizada" : "Somente leitura"}
+        </span>
+      </header>
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-busca">Código / Nome Centro</label>
-            <input
-              id="cc-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarCentros()}
-              style={{ width: 220 }}
-            />
-          </div>
+      {error && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">{error}</div>}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-depto">Tipo / Departamento</label>
-            <select id="cc-filtro-depto" value={filtroDepartamento} onChange={(e) => setFiltroDepartamento(e.target.value)} style={{ width: 200 }}>
-              <option value="">Todos</option>
-              <option value="PRODUCAO">Produção / Industrial</option>
-              <option value="MANUTENCAO">Manutenção / Ferramentaria</option>
-              <option value="QUALIDADE">Qualidade / Engenharia</option>
-              <option value="LOGISTICA">Logística / Almoxarifado</option>
-              <option value="ADMINISTRATIVO">Administrativo / Comercial</option>
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-status">Status</label>
-            <select id="cc-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 150 }}>
-              <option value="TODOS">Todos</option>
-              <option value="ATIVOS">Ativos</option>
-              <option value="INATIVOS">Inativos</option>
-            </select>
-          </div>
+      <section className="overflow-hidden rounded-lg border border-[#cbdce4] bg-white shadow-sm">
+        <div className="bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">Pesquisa e comandos</div>
+        <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_180px_auto] xl:items-end">
+          <div><label htmlFor="cc-filtro-busca" className="mb-1 block text-[11px] font-semibold text-[#234657]">Código / Nome do centro</label><input id="cc-filtro-busca" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void carregarCentros()} /></div>
+          <div><label htmlFor="cc-filtro-depto" className="mb-1 block text-[11px] font-semibold text-[#234657]">Departamento / Setor</label><select id="cc-filtro-depto" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={filtroDepartamento} onChange={(e) => setFiltroDepartamento(e.target.value)}><option value="">Todos</option><option value="PRODUCAO">Produção / Industrial</option><option value="MANUTENCAO">Manutenção / Ferramentaria</option><option value="QUALIDADE">Qualidade / Engenharia</option><option value="LOGISTICA">Logística / Almoxarifado</option><option value="ADMINISTRATIVO">Administrativo / Comercial</option></select></div>
+          <div><label htmlFor="cc-filtro-status" className="mb-1 block text-[11px] font-semibold text-[#234657]">Status</label><select id="cc-filtro-status" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)}><option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="INATIVOS">Inativos</option></select></div>
+          <div className="flex flex-wrap gap-2"><button type="button" className="erp-btn-secondary h-8" onClick={() => void carregarCentros()} disabled={loading}>Atualizar</button><button type="button" className="erp-btn-secondary h-8" onClick={exportarCsv} disabled={centros.length === 0}>Exportar CSV</button><button type="button" className="erp-btn-primary h-8" onClick={novoCentro} disabled={!canEdit}>Novo centro</button></div>
         </div>
+      </section>
 
-Use o código com cuidado.
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={centros.length === 0} style={{ width: 130 }}>
-Exportar
+      <section className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-[1.1fr_0.9fr]">
+        <article className="min-w-0 overflow-hidden rounded-lg border border-[#cbdce4] bg-white shadow-sm">
+          <div className="bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">Estrutura e listagem de centros de custo</div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px] border-collapse text-xs">
+              <thead className="bg-[#dcecf2] text-[#17445a]"><tr><th className="px-3 py-2 text-left">Código</th><th className="px-3 py-2 text-left">Descrição</th><th className="px-3 py-2 text-left">Departamento</th><th className="px-3 py-2 text-right">Custo hora</th><th className="px-3 py-2 text-center">Status</th></tr></thead>
+              <tbody>
+                {loading ? <tr><td colSpan={5} className="px-3 py-8 text-center text-[#5b7480]">Carregando centros de custo...</td></tr> : centros.length === 0 ? <tr><td colSpan={5} className="px-3 py-8 text-center text-[#5b7480]">Nenhum centro de custo encontrado.</td></tr> : centros.map((cc) => {
+                  const isSelected = selectedCentro?.id === cc.id
+                  return <tr key={cc.id} className={isSelected ? "bg-[#eaf4f8] font-semibold text-[#123b50]" : "border-b border-[#edf2f5] text-[#234657] hover:bg-[#f4fafc]"}>
+                    <td className="px-3 py-2"><button type="button" className="font-semibold underline-offset-2 hover:underline" onClick={() => selecionarCentro(cc)}>{cc.codigo}</button></td><td className="px-3 py-2">{cc.descricao}</td><td className="px-3 py-2">{cc.tipo_departamento ?? "—"}</td><td className="px-3 py-2 text-right tabular-nums">{formatBRL(cc.custo_hora_operacao)}</td><td className="px-3 py-2 text-center">{cc.ativo ? "Ativo" : "Inativo"}</td>
+                  </tr>
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="border-t border-[#d5e1e8] bg-[#f5f9fb] px-3 py-2 text-[10px] text-[#5b7480]">{centros.length} centro(s) no resultado atual</div>
+        </article>
 
-<button type="button" className="erp-btn-primary" onClick={novoCentro} disabled={!canEdit} style={{ width: 170 }}>
-+ Novo Centro
-
-{/* Split Principal (Flex 1 vs Flex 1, Gap 16px) */}
-{/* Coluna Esquerda: Estrutura e Listagem de Centros de Custo */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Estrutura e Listagem de Centros de Custo
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{centros.length === 0 ? (
-) : (
-centros.map((cc) => {
-const isSelected = selectedCentro?.id === cc.id
-return (
-)})
-)}
-
-Código	Descrição Centro de Custo	Departamento / Setor	Custo Hora (R$)	Status
-{loading ? 'Carregando centros de custo...' : 'Nenhum centro de custo cadastrado'}
-{cc.codigo}
-	{cc.descricao}	{cc.tipo_departamento ?? '-'}	{formatBRL(cc.custo_hora_operacao)}	{cc.ativo ? 'Ativo' : 'Inativo'}
-
-{/* Coluna Direita: Cadastro / Detalhes do Centro de Custo */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Cadastro / Detalhes do Centro de Custo
-<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Centro de Custo
-<input id="cc-form-codigo" type="text" value={codigo} onChange={(e) => setCodigo(e.target.value)} style={{ width: 180 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Descrição do Centro de Custo
-<input id="cc-form-desc" type="text" value={descricao} onChange={(e) => setDescricao(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Departamento / Setor Vinculado
-<select id="cc-form-depto" value={tipoDepartamento} onChange={(e) => setTipoDepartamento(e.target.value)}>
-Selecione
-Produção / Industrial
-Manutenção / Ferramentaria
-Qualidade / Engenharia
-Logística / Almoxarifado
-Administrativo / Comercial
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Responsável / Gestor
-<input id="cc-form-gestor" type="text" value={responsavelGestor} onChange={(e) => setResponsavelGestor(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Custo Hora Máquina / Operação (R$)
-<input id="cc-form-custo-hora" type="number" step="0.01" min="0" value={custoHoraOperacao} onChange={(e) => setCustoHoraOperacao(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Orçamento Mensal Previsto (R$)
-<input id="cc-form-orcamento" type="number" step="0.01" min="0" value={orcamentoMensalPrevisto} onChange={(e) => setOrcamentoMensalPrevisto(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Rateio / Critério de Absorção
-<select id="cc-form-rateio" value={criterioRateio} onChange={(e) => setCriterioRateio(e.target.value)}>
-Direto (Sem Rateio)
-Horas Máquina Trabalhadas
-Horas Mão de Obra Direta (MOD)
-Volume / Peças Produzidas
-Proporcional ao Faturamento
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações
-<textarea id="cc-form-obs" rows={3} value={observacoes} onChange={(e) => setObservacoes(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={novoCentro} disabled={saving} style={{ width: 120 }}>
-Cancelar
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarCentro()} disabled={!canEdit || saving} style={{ width: 180 }}>
-Salvar Centro
-
-
-
-
-)
+        <article className="min-w-0 overflow-hidden rounded-lg border border-[#cbdce4] bg-white shadow-sm">
+          <div className="bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">{selectedCentro ? "Detalhes do centro selecionado" : "Cadastro de centro de custo"}</div>
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
+            <div><label htmlFor="cc-form-codigo" className="mb-1 block text-[11px] font-semibold text-[#234657]">Código</label><input id="cc-form-codigo" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={codigo} onChange={(e) => setCodigo(e.target.value)} disabled={!canEdit || saving} /></div>
+            <div><label htmlFor="cc-form-desc" className="mb-1 block text-[11px] font-semibold text-[#234657]">Descrição</label><input id="cc-form-desc" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={descricao} onChange={(e) => setDescricao(e.target.value)} disabled={!canEdit || saving} /></div>
+            <div><label htmlFor="cc-form-depto" className="mb-1 block text-[11px] font-semibold text-[#234657]">Departamento / Setor</label><select id="cc-form-depto" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={tipoDepartamento} onChange={(e) => setTipoDepartamento(e.target.value)} disabled={!canEdit || saving}><option value="">Selecione</option><option value="PRODUCAO">Produção / Industrial</option><option value="MANUTENCAO">Manutenção / Ferramentaria</option><option value="QUALIDADE">Qualidade / Engenharia</option><option value="LOGISTICA">Logística / Almoxarifado</option><option value="ADMINISTRATIVO">Administrativo / Comercial</option></select></div>
+            <div><label htmlFor="cc-form-gestor" className="mb-1 block text-[11px] font-semibold text-[#234657]">Responsável / Gestor</label><input id="cc-form-gestor" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={responsavelGestor} onChange={(e) => setResponsavelGestor(e.target.value)} disabled={!canEdit || saving} /></div>
+            <div><label htmlFor="cc-form-custo-hora" className="mb-1 block text-[11px] font-semibold text-[#234657]">Custo hora operação (R$)</label><input id="cc-form-custo-hora" type="number" min="0" step="0.01" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={custoHoraOperacao} onChange={(e) => setCustoHoraOperacao(e.target.value)} disabled={!canEdit || saving} /></div>
+            <div><label htmlFor="cc-form-orcamento" className="mb-1 block text-[11px] font-semibold text-[#234657]">Orçamento mensal (R$)</label><input id="cc-form-orcamento" type="number" min="0" step="0.01" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={orcamentoMensalPrevisto} onChange={(e) => setOrcamentoMensalPrevisto(e.target.value)} disabled={!canEdit || saving} /></div>
+            <div className="sm:col-span-2"><label htmlFor="cc-form-rateio" className="mb-1 block text-[11px] font-semibold text-[#234657]">Critério de rateio / absorção</label><select id="cc-form-rateio" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={criterioRateio} onChange={(e) => setCriterioRateio(e.target.value)} disabled={!canEdit || saving}><option value="">Selecione</option><option value="DIRETO">Direto (sem rateio)</option><option value="HORAS_MAQUINA">Horas máquina trabalhadas</option><option value="MOD">Horas mão de obra direta (MOD)</option><option value="VOLUME">Volume / peças produzidas</option><option value="FATURAMENTO">Proporcional ao faturamento</option></select></div>
+            <div className="sm:col-span-2"><label htmlFor="cc-form-obs" className="mb-1 block text-[11px] font-semibold text-[#234657]">Observações</label><textarea id="cc-form-obs" rows={3} className="w-full rounded-md border border-[#b8cdd5] p-2 text-xs" value={observacoes} onChange={(e) => setObservacoes(e.target.value)} disabled={!canEdit || saving} /></div>
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#234657]"><input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} disabled={!canEdit || saving} /> Centro ativo</label>
+          </div>
+          <div className="flex flex-wrap justify-end gap-2 border-t border-[#d5e1e8] bg-[#f5f9fb] p-3">
+            <button type="button" className="erp-btn-secondary h-8" onClick={novoCentro} disabled={saving}>Limpar / Novo</button>
+            <button type="button" className="erp-btn-primary h-8" onClick={() => void salvarCentro()} disabled={!canEdit || saving}>{saving ? "Salvando..." : "Salvar centro"}</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  )
 }
+
