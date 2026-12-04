@@ -2021,59 +2021,59 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx",
-      "sha": "0f93b180ce33011f5deaedc164a648e65c16a0cf",
+      "sha": "f498c927cd55e9de09169e6d09fe69ee94fb19a4",
       "autor": "FernandoSch",
-      "revisao": "REV-DRE-GERENCIAL-REALIZADO-20261130-01 — demonstrativo por competência com títulos baixados reais, filtro por centro e exportação.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "TELA LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+      "revisao": "REV-FINANCEIRO-LEGACY-DRE-SPACE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
-      "sha": "0f93b180ce33011f5deaedc164a648e65c16a0cf",
+      "sha": "6b201d16d2d4947be20c730db803d738a7cd5b0d",
       "autor": "FernandoSch",
-      "revisao": "REV-DRE-GERENCIAL-REALIZADO-20261130-01 — demonstrativo por competência com títulos baixados reais, filtro por centro e exportação.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "TELA LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+      "revisao": "REV-FINANCEIRO-LEGACY-DRE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Fluxo_de_Caixa.tsx",
-      "sha": "9e5dd718d26ef1f7066d5ee122196ef584788851",
+      "sha": "291bd2bec7975bce461a5d72188826a1b80c7945",
       "autor": "FernandoSch",
-      "revisao": "REV-FLUXO-CAIXA-PAINEL-20261130-01 — filtros por período, resumo, gráfico agregado real e extrato alinhado ao modelo visual; preserva paginação, tenant e gravação existentes",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-30"
+      "revisao": "REV-FINANCEIRO-LEGACY-FLUXO-CAIXA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
-      "sha": "751140edccb4c959993a24e86de52539ab79f101",
+      "sha": "b43c0d47da5707e07e97c6e5b2ad996ba7984399",
       "autor": "FernandoSch",
-      "revisao": "REV-PLANO-CONTAS-HIERARQUICO-20261130-01 — cadastro editável por empresa, hierarquia e natureza contábil.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "TELA LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+      "revisao": "REV-FINANCEIRO-LEGACY-PLANO-CONTAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
-      "sha": "e83286691ea45deff42742b5c5c2b194bd92e6b1",
+      "sha": "ad473502dbeb0846ae4f01bf7a7ca0232a8fc92e",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01 — retificação segura de títulos manuais com histórico imutável e redistribuição do saldo aberto.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "TELA LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+      "revisao": "REV-FINANCEIRO-LEGACY-RETIFICACAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx",
-      "sha": "4fde0bc1d9f942d1a9bd3f989703c5c07c557da5",
+      "sha": "82607c2aea6035b5000dd9519c3e82093f90867c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-PAGAR-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Titulos_Receber_Baixa.tsx",
-      "sha": "6e43ad92b31753d2301f74e59f936ab2106ef745",
+      "sha": "f8d357c70b407093cf9a14290ed01ba6c3404ebf",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-RECEBER-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx",
