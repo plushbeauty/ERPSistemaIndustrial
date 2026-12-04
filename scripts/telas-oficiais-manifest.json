@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 224,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1786,6 +1786,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/FiscalIbsCbsScreen.tsx",
+      "sha": "0fd97685c91b83231479f9b087a66cbf20f5a8eb",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-01 — apuração, auditoria, parametrização e acesso multiempresa para NT 2026.005",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "NOVA TELA E ROTA AUTORIZADAS PELO PROPRIETARIO EM 2026-12-04; HOMOLOGAÇÃO TÉCNICA E TESTE AUTENTICADO PENDENTES"
     }
   ]
 }
