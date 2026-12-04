@@ -1,5 +1,6 @@
 /**
  * @REVISAO: REV-CONTRATO-SUPABASE-20261106-01 — consultas administrativas alinhadas ao schema remoto confirmado: erp_usuarios sem login_nome; erp_permissions com code/name/description; erp_audit_logs com company_id/entity/user_id.
+ * @FINALIDADE: Administrar empresa, usuários, módulos e auditoria respeitando tenant e fluxo server-side.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-01
  * @REVISAO: REV-ADMIN-ACESSO-EMPRESA-20261201-01 — central de identidade empresarial, logotipo, convite seguro de usuários e auditoria sob navegação administrativa revisada.

@@ -1,4 +1,11 @@
 /**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-ENGENHARIA-ROTEIRO-BOM-20261204-01
+ * @FINALIDADE: Consultar BOM homologada e manter roteiro de operações associado ao produto e empresa.
+ * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ */
+/**
  * SYSNQRA — Engenharia | Roteiro de operações e consulta da BOM homologada.
  * Revisão visual/funcional: 2026-12-01.
  * Os dados são sempre limitados à empresa autenticada; BOM é somente leitura aqui.

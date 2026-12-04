@@ -1914,6 +1914,46 @@
       "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/manutencao/manutencao/rdensServico.tsx",
+      "sha": "683477348a0aff489ce26da431fa579cae718358",
+      "autor": "FernandoSch",
+      "revisao": "REV-MANUTENCAO-ORDENS-SERVICO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "caca66c3308927eb2ed30346cce4636a99444af7",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "19647dc802c962182414ef45950685a45efd33b4",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMPRAS-PEDIDOS-RECEBIMENTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
+      "sha": "aa93b7eb7de7fed484d6172358d19decca72631b",
+      "autor": "FernandoSch",
+      "revisao": "REV-ADMIN-ACESSO-EMPRESA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx",
+      "sha": "3a6ed79e1751e4a03a676a406cb18320c08aafbc",
+      "autor": "FernandoSch",
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     }
   ]
 }
