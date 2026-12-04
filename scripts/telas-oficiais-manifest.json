@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "0434441ff093092e4c0a79e5909894987b42d64b",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
+      "revisao": "REV-FICHA-INTERACOES-20261127-01 — proteção contra duplo clique, submissão por Enter e confirmação de sucesso",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-27: AUDITORIA COMPLETA E CORRECAO INTEGRAL"
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
