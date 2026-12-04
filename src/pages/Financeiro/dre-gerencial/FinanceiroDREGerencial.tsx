@@ -7,7 +7,7 @@
  * @STATUS_APROVACAO: ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04.
  */
 import { useEffect, useState } from 'react'
-import { BarChart3, Download, RefreshCw, FileSpreadsheet, CalendarDays, Building2, Layers3 } from 'lucide-react'
+import { BarChart3, Download, RefreshCw, CalendarDays, Building2, Layers3 } from 'lucide-react'
 import { supabase } from '../../../lib/supabaseClient'
 
 type ContaDRERow = {
@@ -59,13 +59,12 @@ export default function FinanceiroDREGerencial() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView, error: permViewErr }, { data: permEdit, error: permEditErr }] = await Promise.all([
+        const [{ data: permView, error: permViewErr }, { data: permEdit }] = await Promise.all([
           supabase.rpc('erp_has_permission', { p_modulo: 'financeiro', p_acao: 'visualizar' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'financeiro', p_acao: 'editar' }),
         ])
 
         if (permViewErr) throw permViewErr
-        if (permEditErr) throw permEditErr
         if (permView !== true) throw new Error('Perfil sem permissão para visualizar o DRE Gerencial.')
 
         if (alive) {
