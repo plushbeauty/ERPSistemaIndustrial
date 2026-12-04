@@ -1254,3 +1254,11 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - As cópias independentes em docs/auditoria/ foram removidas nesta revisão após a incorporação integral do conteúdo.
 - Referência cruzada em docs/banco/PASSOS-BANCO-2026-11-08.md atualizada para apontar ao documento mestre.
 - Scripts, manifests, locks, migrations, policies, auditorias operacionais e demais documentos fora de docs/auditoria/ não foram removidos.
+
+
+## REV-DRE-GERENCIAL-ROTA-VISUAL-20261204-02
+
+- A implementação visual da DRE Gerencial foi conectada ao roteador autenticado em `/pageprincipal/financeiro/dre-gerencial`; o atalho legado `/financeiro/dre-gerencial` redireciona para a rota canônica.
+- O componente mantém a validação de sessão, empresa ativa, permissões financeiras e a RPC `erp_fin_gerar_dre_gerencial`; não foi criado um gate alternativo porque `ModulePermissionGate` não existe nesta branch.
+- O arquivo protegido `FormFichaTecnica.tsx` foi restaurado byte a byte ao blob aprovado do lock (SHA Git blob esperado `1e9647f8c85e27143455d300326322871587f3ee`).
+- Esta revisão corrige a rota e restaura o lock; a validação CI/Vercel ainda precisa confirmar os gates subsequentes. Não declarar a DRE homologada antes do preview funcional.

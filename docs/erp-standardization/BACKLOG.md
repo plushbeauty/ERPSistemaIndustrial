@@ -317,3 +317,9 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] UI-GLOBAL-008 — Corrigir o fluxo de build/preview e obter verify:production, checks GitHub e deployment Vercel READY antes de liberar qualquer alteração.
 
 **Critério de saída:** não marcar esta iniciativa como concluída por padronização CSS global isolada. Cada rota deve ter evidência funcional, visual e de segurança registrada em AUDITORIA-GLOBAL-SYSNQRA.md e somente então ser movida para COMPLETED.
+
+
+## Execução incremental — 2026-12-04
+
+- [ ] FIN-001 — Validar no preview a rota `/pageprincipal/financeiro/dre-gerencial`, permissões, filtro de competência/centro/rateio, RPC e exportação CSV.
+- [ ] BUILD-009 — Reexecutar o gate oficial após restaurar o hash aprovado de `FormFichaTecnica.tsx` e conectar a rota DRE; classificar individualmente as demais telas sem alcance apontadas pelo lock.
