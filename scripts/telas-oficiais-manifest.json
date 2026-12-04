@@ -1794,6 +1794,46 @@
       "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-VISUAL-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; VALIDAÇÃO FUNCIONAL E HOMOLOGAÇÃO PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "85147570a7436e3258d23c12d082ffe5595640e2",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "66d2d8647ad8b0b75ff23d0336cdc1f2f6fab868",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CENTROS-CUSTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
+      "sha": "746a5df37c7088dd6c6a6cc1a3e1194d6f3a707d",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CONCILIACAO-DETALHADA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
+      "sha": "4cde1e745ed4260305e8faae761e56b8e9fc78f6",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "28212f8331b24c6e2fed0482911f0921dccc8c37",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     }
   ]
 }

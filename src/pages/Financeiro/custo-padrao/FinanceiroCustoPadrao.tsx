@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-FINANCEIRO-CUSTO-PADRAO-20261204-01
+ * @FINALIDADE: Apurar e manter custo padrão de produtos e componentes com dados reais do ERP.
+ * @STATUS_APROVACAO: ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
