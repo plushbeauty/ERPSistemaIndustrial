@@ -1941,7 +1941,7 @@
     },
     {
       "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
-      "sha": "aa93b7eb7de7fed484d6172358d19decca72631b",
+      "sha": "1419546c153a796866f3e3f64aaf9e47e28f4eac",
       "autor": "FernandoSch",
       "revisao": "REV-ADMIN-ACESSO-EMPRESA-20261204-01",
       "aprovadaEm": "2026-12-04",
@@ -1954,6 +1954,14 @@
       "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+      "sha": "0b74b51df9536c56d1907dc60c25df5b12299769",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA ADITIVA AUTORIZADA EM 2026-12-04; VALIDAÇÃO VISUAL E FUNCIONAL PENDENTES."
     }
   ]
 }
