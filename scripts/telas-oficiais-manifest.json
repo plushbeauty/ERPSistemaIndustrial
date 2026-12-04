@@ -2106,6 +2106,38 @@
       "revisao": "REV-FISCAL-CENTRAL-20261130-01 — removido o menu/cabeçalho duplicado quando integrado ao shell; abas, campos e ações atualizados para leitura e padrão azul",
       "aprovadaEm": "2026-11-30",
       "statusAprovacao": "CONSULTAS E OPERAÇÕES EXISTENTES PRESERVADAS; REVISÃO VISUAL DA CENTRAL CONCLUÍDA EM 2026-11-30"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Classificacao.tsx",
+      "sha": "dec9c94722fa099a73cced8fc0e7841607a1ce60",
+      "autor": "FernandoSch",
+      "revisao": "REV-CLASSIFICACAO-FISCAL-20261130-01 — removida a faixa de título redundante, ação de cadastro azul com texto e data de vigência formatada; consulta e cadastro continuam escopados por empresa.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "CADASTRO E RLS PRESERVADOS; EDIÇÃO E VÍNCULO AUTOMÁTICO À NF-E SEGUEM FORA DO ESCOPO DESTA TELA."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Emissao_NFe.tsx",
+      "sha": "5f55e38010ba7e611f677bcbacb039009f68ce33",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-NFE-EMISSOR-20261130-01 — refinamento visual isolado: leitura mínima de 11–12 px, campos e ações com 36 px, melhor hierarquia dos painéis e espaçamento responsivo; preservadas as regras fiscais, gravação, transmissão e travas já existentes",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx",
+      "sha": "ceed5ebef954beda61a87489b36089c0706a6dca",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTORNO-CONTABIL-SOLICITACAO-20261130-01 — removido cabeçalho interno redundante; formulário, trilha de solicitações e limitação operacional preservados.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "SOLICITAÇÃO REGISTRADA VIA RPC; NÃO REVERTE LANÇAMENTO CONTÁBIL NEM CANCELA NF-E."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx",
+      "sha": "b739f6316a21e7f7f3030d48ddff36d8509c298d",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
     }
   ]
 }
