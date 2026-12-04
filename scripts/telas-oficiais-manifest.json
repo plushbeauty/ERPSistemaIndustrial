@@ -2210,6 +2210,46 @@
       "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
       "aprovadaEm": "2026-12-01",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/pcp/PCP_Industrial.tsx",
+      "sha": "359c1872c7ca148d2834712a15c1e8403ffb4b38",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-INDUSTRIAL-UI-20261130-01 — revisão individual da visão geral: padronização azul das rotinas, ações e campos mais legíveis no shell compartilhado e preservação do cabeçalho único do sistema",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
+    },
+    {
+      "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",
+      "sha": "c1d7cfd2a3dff9a9bfff745f794b03eeab61049c",
+      "autor": "FernandoSch",
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
+      "aprovadaEm": "2026-11-05",
+      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx",
+      "sha": "2c8e074d3ec7a72576982d97f4eedf5e9940cc5e",
+      "autor": "FernandoSch",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "aprovadaEm": "2026-10-30",
+      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/pcp/PCP_Setup_Paradas_Maquina.tsx",
+      "sha": "d29b674791eab7b01addba141dd2274614e5f7e9",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-PARADAS-20261130-01 — barra interna reduzida a ações, campos e botões ampliados, tabela com leitura mínima de 12px; impressão A4 e fluxo persistido preservados.",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/pcp/Producao_Moldes_Ferramentaria.tsx",
+      "sha": "72a93167735521721f68ac713876e0dca1933775",
+      "autor": "FernandoSch",
+      "revisao": "REV-FERRAMENTARIA-PAINEL-20261130-01 — filtros por código/família/status/local, cadastro de molde e exportação CSV; mantém manutenção com trilha versionada e escopo da empresa ativa",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     }
   ]
 }
