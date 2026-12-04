@@ -1,5 +1,12 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-FINANCEIRO-FLUXO-CAIXA-PADRAO-OURO-20261204-02
+ * @FINALIDADE: Ajustar densidade, campos, cartões e painéis do fluxo de caixa ao padrão visual SYSNQRA de 32px, preservando paginação e isolamento por empresa.
+ * @STATUS_APROVACAO: AJUSTE VISUAL AUTORIZADO PELO PROPRIETÁRIO; VALIDAÇÃO CI PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-08
  * @REVISAO: REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos
  * @STATUS_APROVACAO: REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL
@@ -193,7 +200,7 @@ export default function FinanceiroFluxoCaixa() {
 
   return (
     <SynqraLayoutProvider>
-      <div className="ips-page" data-synqra-density="30px">
+      <div className="ips-page" data-synqra-density="32px">
         <header className="ips-bar">
           <div className="ips-bar-title">
             <span className="ips-eyebrow">SYSNQRA ERP INDUSTRIAL <span>/</span> FINANCEIRO</span>
