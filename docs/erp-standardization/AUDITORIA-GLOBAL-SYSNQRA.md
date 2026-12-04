@@ -1286,3 +1286,10 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - Arquivados os fontes legados de Movimentações de Estoque e Terminal de Operador que dependiam de módulos inexistentes (`stockControl`, `StockScanner`, `pcpTabletApontamento`). Os originais foram preservados em `docs/archive/legacy-pages/`.
 - Os endereços de compatibilidade agora apontam para `EstoqueAlmoxarifadoCompact` e `PCPTabletOperador`, respectivamente.
 - Corrigida a duplicidade de rota/import de Inspeção de Processo; a implementação candidata permanece em rota de auditoria separada, sem sobrescrever a tela versionada existente.
+
+
+## REV-LAZY-IMPORT-RESOLVER-20261204-01
+
+- Corrigido o resolvedor de `verify:lazy-imports`: agora ignora candidatos que são diretórios e só lê arquivos regulares; mantém a validação de casing e export default.
+- O import do workspace Fiscal em `AppEntryV2.tsx` passou a declarar `.tsx` explicitamente porque existe também o diretório `src/pages/Fiscal/`.
+- A verificação não foi desativada nem relaxada; o gate continua validando os imports locais.

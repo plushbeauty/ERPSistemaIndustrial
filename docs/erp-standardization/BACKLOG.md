@@ -336,3 +336,6 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] GLOB-011 — Validar visual e fluxo da rota de estoque redirecionada para `EstoqueAlmoxarifadoCompact`.
 - [ ] GLOB-012 — Validar visual e fluxo do terminal redirecionado para `PCPTabletOperador`.
 - [ ] GLOB-013 — Comparar Inspeção de Processo candidata com a versão versionada antes de escolher uma única tela canônica.
+
+
+- [ ] GLOB-014 — Reexecutar CI após correção do resolvedor de lazy imports; confirmar produção, rotas e regressões de UI.

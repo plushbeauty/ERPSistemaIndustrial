@@ -58,7 +58,7 @@ import './styles/rh-employee-wireframe.css'
 
 const PagePrincipal = lazy(() => import('./pages/PagePrincipal'))
 const AppIndustrial = lazy(() => import('./AppIndustrialV7'))
-const Fiscal = lazy(() => import('./pages/Fiscal'))
+const Fiscal = lazy(() => import('./pages/Fiscal.tsx'))
 const NFeEmissao = lazy(() => import('./pages/NFeEmissao'))
 const SetupADMInicial = lazy(() => import('./pages/SetupADMInicial'))
 const PCPWorkspace = lazy(() => import('./pages/PCPWorkspace'))

@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-VERIFY-LAZY-IMPORTS-FILE-RESOLUTION-20261204-01
+ * @FINALIDADE: Validar lazy imports locais com resolução segura de arquivos e diretórios sem tentar ler diretórios como fonte.
+ */
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -51,7 +57,7 @@ function resolveLocalImport(file, spec) {
     ...EXTENSIONS.map(ext => path.join(base, `index${ext}`)),
   ]
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       return { path: candidate, exactCase: exactCaseExists(candidate) }
     }
   }
@@ -62,7 +68,8 @@ function resolveLocalImport(file, spec) {
     const names = fs.readdirSync(directory)
     const insensitive = names.find(name => name.toLowerCase() === wanted.toLowerCase())
     if (insensitive) {
-      return { path: path.join(directory, insensitive), exactCase: false }
+      const candidate = path.join(directory, insensitive)
+      if (fs.statSync(candidate).isFile()) return { path: candidate, exactCase: false }
     }
   }
   return null
