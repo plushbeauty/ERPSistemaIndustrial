@@ -4,6 +4,12 @@
 - Revisão: UI-BACKLOG-R2
 - Este arquivo contém somente trabalho pendente. Retirar item apenas quando houver evidência e registrar em COMPLETED.md.
 
+## P0 — Reconciliação da linha de release (2026-12-04)
+
+- [ ] REL-001 — Reconciliar o `verify:official-screens-lock` na linha `main`: o run 47396388869 encontrou fontes de páginas sem alcançabilidade e divergência nos hashes oficiais de `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`. Recuperar os blobs aprovados e o grafo legítimo de imports/rotas sem recalcular hashes, sem adicionar rotas artificiais e sem contornar o gate.
+- [ ] REL-002 — Validar a correção do resolvedor de imports lazy do PR #354 contra o HEAD atual; o run 47391147690 registrou `EISDIR`. Não mesclar sem CI completo e autorização do fluxo oficial.
+- [ ] REL-003 — Reexecutar o Production Gate completo no mesmo SHA candidato após REL-001/REL-002; registrar cada passo, status de preview Vercel e teste autenticado/RLS. O sucesso anterior do run 47399144458 no SHA 2f6e4a5 não substitui a validação do HEAD atual.
+
 ## P0 — Fundação e medição
 
 - [x] UI-001 — Executar `audit:ui-standardization` no CI e revisar o artefato `erp-ui-standardization-audit` (run 43044102410, 11/11/2026). Evidência: 244 arquivos, 334 declarações de rota, 3 arquivos usando tokens compartilhados, 94 com estilos locais e 208 com controles sem altura estática detectada. Limitações de análise regex e inspeção visual registradas; isso não homologa telas.
