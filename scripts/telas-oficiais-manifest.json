@@ -1797,11 +1797,11 @@
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "85147570a7436e3258d23c12d082ffe5595640e2",
+      "sha": "5dffbd25f62b134c708139084849c0ae5a15e74c",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-20261204-01",
+      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
@@ -1821,19 +1821,19 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "4cde1e745ed4260305e8faae761e56b8e9fc78f6",
+      "sha": "e1f0aa3f5697314f0643d3a781d65aea95fbc1b1",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-20261204-01",
+      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "28212f8331b24c6e2fed0482911f0921dccc8c37",
+      "sha": "af09fb81be9ff45be6b41ddfab3cecb502a7eaef",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261204-01",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO SINTÁTICA JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
