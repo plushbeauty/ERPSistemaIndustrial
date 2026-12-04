@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-DIRETORIA-PAINEL-EXECUTIVO-20261204-01
+ * @FINALIDADE: Apresentar indicadores executivos consolidados da empresa autenticada, com origem nos módulos operacionais.
+ * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ */
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../../lib/supabaseClient'

@@ -1834,6 +1834,46 @@
       "revisao": "REV-FINANCEIRO-PLANO-CONTAS-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "ROTA E IDENTIFICAÇÃO DOCUMENTAL AUTORIZADAS PELO PROPRIETÁRIO EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
+      "sha": "6f70d4c6c3e14466b1e4ff8af981b3cf7a4d376e",
+      "autor": "FernandoSch",
+      "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "a65fab6daa2721e0495c9e497c7d7bf0de728c1c",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-MOAGEM-MISTURA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "ef9cfc9d518b716b548e70a65706004d79f74571",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-EXPLOSAO-MRP-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "4295aa41451de5ecee800645c4ef84d145e93477",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-ORDENS-PRODUCAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "5d7319cc5b88302aeabbac6c915af3495cbb2975",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-CHAO-FABRICA-MES-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     }
   ]
 }

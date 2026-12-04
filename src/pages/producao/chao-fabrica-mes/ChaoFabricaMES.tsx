@@ -2,6 +2,7 @@
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-MES-RESTAURACAO-20261204-01
+ * @FINALIDADE: Monitorar máquinas, ordens, produção, refugo e apontamentos do chão de fábrica.
  * @STATUS_APROVACAO: restauracao de implementacao funcional validada; contratos e permissões preservados.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
