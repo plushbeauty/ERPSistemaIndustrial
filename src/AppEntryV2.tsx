@@ -95,6 +95,21 @@ const FinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/centro-cust
 const FinanceiroConciliacaoDetalhada = lazy(() => import('./pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria'))
 const FinanceiroCustoPadraoDetalhado = lazy(() => import('./pages/Financeiro/custo-padrao/FinanceiroCustoPadrao'))
 const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/plano-contas/FinanceiroPlanoContas'))
+const EngenhariaRoteiroBOM = lazy(() => import('./pages/engenharia/Engenharia_Roteiro_Producao_BOM '))
+const AdministracaoAcessoEmpresa = lazy(() => import('./pages/configuracoes/Administracao_Acesso_Empresa'))
+const ComprasPedidosRecebimento = lazy(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'))
+const ComercialPedidosFaturamento = lazy(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'))
+const ManutencaoOrdensServico = lazy(() => import('./pages/manutencao/manutencao/rdensServico'))
+const EstoqueMovimentacaoSaldo = lazy(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'))
+const QualidadeInspecaoProcesso = lazy(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'))
+const TerminalMaquina = lazy(() => import('./pages/producao/terminal-maquina/TerminalMaquina'))
+const TrocaMoldeSetup = lazy(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'))
+const CadastroMoldesFerramentaria = lazy(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'))
+const ChaoFabricaMES = lazy(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'))
+const PCPOrdensProducaoPage = lazy(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'))
+const PCPExplosaoMRPPage = lazy(() => import('./pages/pcp/explosao-mrp/PCPExplosaoMRP'))
+const ControleMoagemMistura = lazy(() => import('./pages/pcp/controle-moagem-mistura/ControleMoagemMistura'))
+const DiretoriaPainelExecutivo = lazy(() => import('./pages/diretoria/painel-executivo/DiretoriaPainelExecutivo'))
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -315,6 +330,21 @@ export default function AppEntryV2() {
               <Route path="financeiro/conciliacao-contas" element={<FinanceiroConciliacaoDetalhada />} />
               <Route path="financeiro/custo-padrao-composicao" element={<FinanceiroCustoPadraoDetalhado />} />
               <Route path="financeiro/plano-contas" element={<FinanceiroPlanoContas />} />
+              <Route path="engenharia/roteiro-producao-bom" element={<EngenhariaRoteiroBOM />} />
+              <Route path="configuracoes/acesso-empresa" element={<AdministracaoAcessoEmpresa />} />
+              <Route path="compras/pedidos-recebimento" element={<ComprasPedidosRecebimento />} />
+              <Route path="comercial/pedidos-faturamento" element={<ComercialPedidosFaturamento />} />
+              <Route path="manutencao/ordens-servico" element={<ManutencaoOrdensServico />} />
+              <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldo />} />
+              <Route path="qualidade/inspecao-processo" element={<QualidadeInspecaoProcesso />} />
+              <Route path="producao/troca-molde-setup" element={<TrocaMoldeSetup />} />
+              <Route path="producao/moldes" element={<CadastroMoldesFerramentaria />} />
+              <Route path="chao-de-fabrica/terminal-maquina" element={<TerminalMaquina />} />
+              <Route path="chao-de-fabrica/mes" element={<ChaoFabricaMES />} />
+              <Route path="pcp/ordens-producao" element={<PCPOrdensProducaoPage />} />
+              <Route path="pcp/explosao-mrp" element={<PCPExplosaoMRPPage />} />
+              <Route path="pcp/controle-moagem-mistura" element={<ControleMoagemMistura />} />
+              <Route path="diretoria/painel-executivo" element={<DiretoriaPainelExecutivo />} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
