@@ -99,7 +99,7 @@ Marcar rota por rota a partir do roteador real. Esta lista é agrupamento de aud
 - [ ] Padronizar shell, cabeçalhos, navegação, abas, cards, formulários, tabelas, modais e feedback.
 - [ ] Validar contraste, foco, densidade e responsividade.
 - [ ] Capturar baseline antes/depois.
-
+- [ ] USAR COMO VISUAL DO SISTEMA https://github.com/plushbeauty/ERPSistemaIndustrial/tree/98150d0749e907e9842f682f9f55b472f29f2f76/src/styles
 ### Fase 2 — Protótipo mestre de Cadastro de Produto
 - [ ] Pesquisar cadastro mestre industrial, fiscal, comercial, estoque, qualidade e engenharia.
 - [ ] Mapear contratos reais e campos já persistidos.
