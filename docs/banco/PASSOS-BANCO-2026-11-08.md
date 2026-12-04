@@ -503,7 +503,7 @@ Depois da aplicação pelo proprietário:
 
 ### Complemento de auditoria de rotas e telas — 08/11/2026
 
-- Relatório CMP-002/003/004: `docs/auditoria/CMP-002-003-004-20261108.md`.
+- Relatório CMP-002/003/004: conteúdo integral consolidado no `docs/erp-standardization/AUDITORIA-GLOBAL-SYSNQRA.md`, Anexo Histórico 3.
 - Matriz de 24 telas: `docs/banco/MATRIZ-DESBLOQUEIO-24-TELAS.md`.
 - CMP-003 classificou as 11 rotas diretas de `IndustrialDataWorkspace`: 3 cobertas pelo genérico para uso limitado e 8 que precisam de tela própria ou redirecionamento. Nenhuma rota foi removida.
 - CMP-002 encontrou 322 rotas no `AppEntryV2.tsx`, 114 rotas únicas no menu horizontal, 113 correspondências diretas e 209 rotas sem link direto. Estas últimas incluem subrotas, aliases e fluxos do SGQ tablet; não foram tratadas automaticamente como órfãs.
