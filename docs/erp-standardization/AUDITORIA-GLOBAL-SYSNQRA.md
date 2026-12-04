@@ -242,7 +242,7 @@ Para cada rota real, registrar screenshot desktop/tablet/mobile; nome do compone
 
 O proprietário determinou um documento global único. Os documentos em docs/auditoria/ devem ser consolidados neste documento antes de sua remoção: preservar achados, prioridades, evidências, hashes, referências e pendências não duplicadas. Não apagar logs de auditoria funcionais do ERP, scripts/fixtures de CI, locks/manifests, migrations, políticas RLS, trilhas de auditoria ou documentos operacionais exigidos por workflows. Antes de excluir um Markdown antigo, pesquisar referências no repositório e migrar seu conteúdo útil; registrar os caminhos e hashes removidos no histórico deste documento.
 
-**Status nesta revisão:** consolidação iniciada; remoção dos cinco Markdown antigos ainda não executada porque a revisão integral de seus conteúdos e referências cruzadas precisa ser concluída primeiro.
+**Status nesta revisão:** consolidação documental registrada como concluída nesta branch: os cinco conteúdos históricos foram incorporados aos anexos deste documento e as cópias independentes em `docs/auditoria/` não estão presentes nesta árvore. A referência em `docs/banco/PASSOS-BANCO-2026-11-08.md` foi atualizada. A remoção não abrange scripts, fixtures, evidências de CI, auditorias operacionais, migrations, policies, tabelas ou trilhas de auditoria.
 
 
 # ANEXOS HISTÓRICOS CONSOLIDADOS — DOCUMENTOS DE docs/auditoria
@@ -1307,3 +1307,14 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - Official Screens Lock: aprovado; 26 telas protegidas por hash, 84 telas antigas banidas e 269 telas alcançáveis.
 - Build: TypeScript e Vite concluídos; 3.502 módulos transformados. Um aviso de referência de imagem não resolvida permanece aberto no BACKLOG.
 - Escopo desta evidência: etapa Financeiro, correções de imports/rotas e recuperação dos gates; não certifica a padronização visual integral de todas as páginas.
+
+
+## REV-BASELINE-GATES-20261204-02 — reconciliação de evidências do CI
+
+- Branch de auditoria: `chore/auditoria-global-loop-20261204`. A execução GitHub Actions `ERP Industrial CI`, run [47399144458](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47399144458), no commit `2f6e4a55264231e329c35af4b77ff150fbf51ff9`, terminou em **success**. Os passos observados incluem lock oficial, migration SQL, Auth Master, public naming, Supabase guards, TypeScript, ESLint, auditorias, lazy imports, build, build output, rotas, shell, logo e contratos de UI.
+- A linha `main` tem execução posterior com falha no run [47396388869](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47396388869): `verify:official-screens-lock` bloqueou antes dos demais gates. O log lista fontes em `src/pages` sem alcançabilidade a partir dos entrypoints e duas divergências de hash em telas protegidas: `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`. Isso não autoriza recalcular hashes; é necessário reconciliar a origem aprovada e o grafo real de imports/rotas.
+- Outro run da linha principal [47391147690](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47391147690) registrou `EISDIR` no resolvedor de imports lazy. O PR [#354](https://github.com/plushbeauty/ERPSistemaIndustrial/pull/354) contém correção específica, mas permanece aberto; não foi mesclado nesta revisão.
+- O run [47396388869] é evidência de bloqueio atual da linha `main`, não invalida retroativamente o sucesso do commit `2f6e4a5` na branch de auditoria. Não promover nem mesclar até validar o HEAD candidato completo.
+- **Estado:** evidência registrada; correção de reachability/hash e validação integrada continuam pendentes. Nenhuma tela foi declarada concluída por este registro.
+
+**Revisão:** REV-BASELINE-GATES-20261204-02 — Autor FernandoSch — Data 2026-12-04 — Status REGISTRO DE EVIDÊNCIA; NÃO HOMOLOGA RELEASE.
