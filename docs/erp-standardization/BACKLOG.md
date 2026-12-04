@@ -263,3 +263,13 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+## FISCAL-IBS-CBS-001 — NT 2026.005 (2026-12-04)
+- [x] Criar tela com abas de documentos, parametrização de produtos e parâmetros do emitente.
+- [x] Registrar rota /pageprincipal/fiscal/ibs-cbs e item no menu Fiscal.
+- [x] Usar erp_current_empresa_id e fetchAllPages para registros fiscais e produtos ativos, sem dados fictícios.
+- [x] Criar migration aditiva com ADD COLUMN IF NOT EXISTS e preservar as policies RLS existentes.
+- [ ] Confirmar CI, type-check, lint, auditorias, verificação de rotas e npm run build no commit final.
+- [ ] Validar sessão autenticada e permissões finance.read/create/update e products.read/update; testar isolamento entre empresas.
+- [ ] Validar responsividade, exportação, retificação e salvamento em lote no navegador.
+- **Estado:** implementação em branch de feature; NÃO HOMOLOGADA até concluir os itens pendentes.
