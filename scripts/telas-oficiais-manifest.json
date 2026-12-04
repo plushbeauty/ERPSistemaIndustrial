@@ -2138,6 +2138,38 @@
       "revisao": "REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos",
       "aprovadaEm": "2026-11-30",
       "statusAprovacao": "FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx",
+      "sha": "5681e4bd5c6c902d24765d66651773fa40207d01",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-PREVISAO-CAIXA-20261130-01 — removido cabeçalho duplicado no shell, atualização preservada e títulos já liquidados excluídos também do detalhamento",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "CONTROLE DE ACESSO E CONSULTA FINANCEIRA PRESERVADOS; VALORES DO DETALHE ALINHADOS AOS KPIs"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Razao_Geral.tsx",
+      "sha": "56c2f82f16d175b2f569d67e684bd19e068c03bd",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-RAZAO-COMPLETO-20261130-01",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "REVISÃO VISUAL E DE CÓDIGO CONCLUÍDA; DADOS DEPENDEM DAS CONTAS E LANÇAMENTOS CADASTRADOS."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx",
+      "sha": "8edc869034e7d51f58722453894e9400ab1d810e",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-REGRAS-TRIBUTARIAS-20261130-01 — removidos menu e título redundantes no shell; mantidos cadastro, alteração, exclusão e avisos sobre alíquotas não presumidas",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "CONSULTAS, GRAVAÇÃO E RLS EXISTENTES PRESERVADAS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Validacao_Compras.tsx",
+      "sha": "08d18e1efa0410a835a5922e4825da146add9b9b",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-COMPRAS-20261130-01 — removido o título interno duplicado, mantidos busca, decisão fiscal e atualização pelo shell global",
+      "aprovadaEm": "2026-11-30",
+      "statusAprovacao": "VALIDAÇÃO FISCAL POR RPC E LIMITES DE APROVAÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
     }
   ]
 }
