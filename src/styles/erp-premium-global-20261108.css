@@ -19,7 +19,7 @@
  *    o painel flutuante do tablet, o Portal do Operador, as abas do RPNC e as folhas A4 de
  *    impressão têm contrato próprio e ficam FORA desta folha de propósito.
  *
- * Régua aplicada: controle 30px, campo 11px, rótulo 9px, célula 11px, linha 30px, raio 2px,
+ * Régua aplicada: controle 30px no desktop, 36px no tablet e 38px no celular; campo/célula 12px, cabeçalho 10px, linha 30px no desktop, raio 2px,
  * navy #123B50, borda #D5E1E8, cabeçalho de tabela #EAF4F8. Em telas de toque o controle sobe
  * para 34px (≤1024px) e 38px (≤640px), porque 30px não é alvo confortável no dedo.
  *
@@ -35,12 +35,14 @@
   --prem-line: #d5e1e8;
   --prem-line-soft: #e6eef2;
   --prem-soft: #eaf4f8;
+  --prem-row-alt: #f9fcfd;
+  --prem-row-hover: #eff7fa;
   --prem-brand: #2d8db8;
   --prem-brand-deep: #216f96;
   --prem-radius: 2px;
   --prem-control: 30px;
   color: var(--prem-ink-2);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -48,8 +50,8 @@
 }
 
 .erp-global-surface .erp-horizontal-workspace small {
-  font-size: 10px !important;
-  line-height: 1.4 !important;
+  font-size: 10.5px !important;
+  line-height: 1.35 !important;
 }
 
 /* Campos: a mesma régua do ERP aprovado, agora com borda e foco únicos. */
@@ -63,8 +65,8 @@
   border-radius: var(--prem-radius) !important;
   background: #fff;
   color: var(--prem-ink-2) !important;
-  font-size: 11px !important;
-  line-height: 14px !important;
+  font-size: 12px !important;
+  line-height: 15px !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace textarea {
@@ -75,8 +77,8 @@
   border-radius: var(--prem-radius) !important;
   background: #fff;
   color: var(--prem-ink-2) !important;
-  font-size: 11px !important;
-  line-height: 15px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
   resize: vertical;
 }
 
@@ -121,6 +123,7 @@
   line-height: 14px !important;
   white-space: nowrap;
   vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
 }
 
 .erp-global-surface .erp-horizontal-workspace button:disabled {
@@ -137,7 +140,7 @@
    longa continua crescendo em vez de ser cortada pelo servidor de estilo. */
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) {
   border-collapse: collapse;
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) thead tr,
@@ -148,23 +151,26 @@
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) :is(th, td) {
   box-sizing: border-box;
   height: 30px !important;
-  padding: 0 8px !important;
+  padding: 4px 8px !important;
   border-bottom: 1px solid var(--prem-line-soft) !important;
-  font-size: 11px !important;
-  line-height: 14px !important;
+  font-size: 12px !important;
+  line-height: 15px !important;
   vertical-align: middle !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) thead:not([class*='bg-']):not([class*='dark']) th:not([class*='bg-']) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   background: var(--prem-soft) !important;
   color: #17445a !important;
   border-bottom: 1px solid #cfe1e7 !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) th {
-  font-size: 9px !important;
+  font-size: 10px !important;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -173,25 +179,29 @@
   color: var(--prem-ink-2);
 }
 
-.erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) tbody tr:hover {
-  background: #f3f8fb;
+ .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) tbody tr:nth-child(even):not([class*='bg-']) {
+  background: var(--prem-row-alt);
+}
+
+.erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) tbody tr:hover:not([class*='bg-']) {
+  background: var(--prem-row-hover) !important;
 }
 
 /* Controles dentro de célula não podem estourar a linha. */
 .erp-global-surface .erp-horizontal-workspace td input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([multiple]),
 .erp-global-surface .erp-horizontal-workspace td select:not([multiple]) {
-  height: 24px !important;
-  min-height: 24px !important;
-  font-size: 11px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  font-size: 12px !important;
   vertical-align: middle;
 }
 
 .erp-global-surface .erp-horizontal-workspace td button:not(.v7-top-tablet):not(.v7-top-exit):not(.vendas-tablet-head button):not(.module-tablet-panel *):not(.operator-demo *):not(.erp-rpnc-abas *):not(.synqra-module-card):not(.erp-page-intro *) {
-  height: 24px !important;
-  min-height: 24px !important;
+  height: 30px !important;
+  min-height: 30px !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-  font-size: 10px !important;
+  font-size: 11.5px !important;
   vertical-align: middle;
 }
 
@@ -321,22 +331,22 @@
 /* Tablet: alvo de toque maior sem mudar o desktop aprovado. */
 @media (max-width: 1024px) {
   .erp-global-surface .erp-horizontal-workspace {
-    --prem-control: 34px;
+    --prem-control: 36px;
   }
 
   .erp-global-surface .erp-horizontal-workspace button:not(.v7-top-tablet):not(.v7-top-exit):not(.vendas-tablet-head button):not(.module-tablet-panel *):not(.operator-demo *):not(.erp-rpnc-abas *):not(.synqra-module-card):not(.erp-page-intro *) {
     font-size: 12px !important;
   }
 
-  .erp-global-surface .erp-horizontal-workspace table :is(th, td) {
-    height: 34px !important;
+  .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) :is(th, td) {
+    height: 36px !important;
   }
 
   .erp-global-surface .erp-horizontal-workspace td input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([multiple]),
   .erp-global-surface .erp-horizontal-workspace td select:not([multiple]),
   .erp-global-surface .erp-horizontal-workspace td button:not(.v7-top-tablet):not(.v7-top-exit):not(.vendas-tablet-head button):not(.module-tablet-panel *):not(.operator-demo *):not(.erp-rpnc-abas *):not(.synqra-module-card):not(.erp-page-intro *) {
-    height: 28px !important;
-    min-height: 28px !important;
+    height: 36px !important;
+    min-height: 36px !important;
   }
 }
 
@@ -346,7 +356,7 @@
   }
 
   .erp-global-surface .erp-horizontal-workspace table:where(:not(.sr-body *):not(.ficha-print-sheet *):not(.cep-print-sheet *):not(.op-print-sheet *):not(.cq-print *):not(.print-area *)) :is(th, td) {
-    padding: 0 6px !important;
+    padding: 4px 6px !important;
   }
 }
 
