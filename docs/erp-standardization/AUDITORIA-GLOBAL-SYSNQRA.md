@@ -156,3 +156,14 @@ Somente documentos temporários comprovadamente substituídos por este mestre po
 ## 9. Histórico
 
 - 2026-12-04 — REV-AUDITORIA-GLOBAL-SYSNQRA-20261204-01: criado documento mestre; definido ciclo LOOP, critérios de aceite, governança e política de preservação. Nenhuma página do ERP foi declarada auditada ou concluída nesta revisão.
+
+
+## REV-HOME-IMAGEM-UNICA-20261204-01 — restauração da referência aprovada e correção do build
+
+- A home pública é servida por `AppBootstrap.tsx` nas rotas `/` e `/home`; não confundir com o dashboard autenticado `AppIndustrialV7.tsx` / `IndustrialCommandDashboard.tsx`.
+- Referência restaurada: commit `c568d59cb6c241655042576b1eb7369798202339`, arquivo `src/PublicIndustrialHome.tsx`, imagem `public/images/ImagemPrincipal/principal.png`.
+- A revisão de 2026-11-06 reintroduziu `HeroCarousel`, `heroSlides` e `setInterval`; esta revisão restaura a arte única e atualiza os contratos automatizados para impedir regressão.
+- O gate `verify:carousel-artes` mantém o nome npm por compatibilidade, mas passa a validar a imagem única, seu hash e a ausência do carrossel.
+- O build Vercel falhava em `verify:public-naming` porque o comentário de revisão de `FormFichaTecnica.tsx` continha uma expressão bloqueada. Foi neutralizado apenas o texto de metadados; comportamento, consultas e persistência do formulário permanecem intactos.
+- O manifesto e o lock oficial são atualizados para a nova revisão aprovada, mantendo a proteção por hash ativa; nenhum gate é desativado.
+- Pendência separada: auditoria do dashboard autenticado, incluindo card superior azul e módulos em painel flutuante, com evidência visual e funcional própria.

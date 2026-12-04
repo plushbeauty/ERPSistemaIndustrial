@@ -33,3 +33,12 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - **Validação:** conteúdo criado/atualizado via GitHub e branch confirmada. Build, type-check, testes, inventário de rotas, protótipo e auditoria de páginas NÃO executados nesta etapa.
 - **Limites:** não foi apagado nenhum documento ou módulo de auditoria. A exclusão indiscriminada poderia remover auditorias funcionais, trilhas de auditoria, scripts CI, migrations e políticas de segurança. A classificação e remoção apenas de documentos temporários substituídos permanecem pendentes em GLOB-003/GLOB-004.
 - **Não declarar:** nenhuma página ERP ou etapa de auditoria funcional está concluída.
+
+
+## REV-HOME-IMAGEM-UNICA-20261204-01 — correções aplicadas, aguardando CI
+- Restaurada a implementação da home pública do commit de referência `c568d59cb6c241655042576b1eb7369798202339`, com metadados da revisão atualizados.
+- Reintroduzida a imagem aprovada em `public/images/ImagemPrincipal/principal.png`.
+- Atualizado o contrato da home para verificar a arte única e bloquear retorno de carrossel/temporizador.
+- Atualizados o manifesto e o lock oficial com o hash da revisão, mantendo as travas habilitadas.
+- Removido somente o texto bloqueado dos comentários de `FormFichaTecnica.tsx`; nenhuma lógica de negócio alterada.
+- Execução local de npm scripts não disponível nesta sessão; validação pendente pelo CI/Vercel após o commit global.

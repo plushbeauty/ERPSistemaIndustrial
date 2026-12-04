@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "af4780d651b0797d1c1b99ba14446b5ab04392ba",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-CORRECAO-CABECALHO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORRECAO DE CABECALHO DE DOCUMENTACAO PARA RESTABELECER COMPILACAO; fluxo e integracoes preservados"
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "233e8968246373253a0905c7ad763656ed19d052",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261204-01 — arte unica aprovada, sem rotacao automatica",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ORDEM EXPLICITA DO PROPRIETARIO EM 2026-12-04 — restaurar a arte unica aprovada e impedir retorno do carrossel"
     },
     {
       "path": "src/styles/industrial-login.css",

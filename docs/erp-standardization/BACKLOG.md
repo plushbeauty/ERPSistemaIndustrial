@@ -281,3 +281,10 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 **Documento mestre:** [AUDITORIA-GLOBAL-SYSNQRA.md](./AUDITORIA-GLOBAL-SYSNQRA.md)
 
 **Estado real em 2026-12-04:** documento mestre e ponto de entrada LOOP criados na branch `chore/auditoria-global-loop-20261204`. Nenhuma página funcional foi auditada/concluída nesta revisão. Nenhum documento antigo foi apagado nesta etapa, pois a classificação de dependências ainda está pendente. Itens anteriores deste backlog permanecem abertos até nova evidência.
+
+
+## REV-HOME-IMAGEM-UNICA-20261204-01
+- [ ] HOM-001 — Validar no Vercel a home pública com arte única e contrato estático atualizado.
+- [ ] HOM-002 — Validar o dashboard autenticado separadamente: card superior azul, alinhamento de usuário, cards/imagens clicáveis e painel flutuante por módulo.
+- [ ] HOM-003 — Executar `npm run verify:production` e resolver todos os gates, type-check, lint, auditorias, build e rotas.
+- [ ] HOM-004 — Inspecionar deployment READY e logs; registrar evidências antes de fechar a revisão.
