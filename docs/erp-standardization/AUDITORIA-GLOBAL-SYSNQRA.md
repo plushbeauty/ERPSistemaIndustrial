@@ -1310,6 +1310,8 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 
 
 ## REV-BASELINE-GATES-20261204-02 — reconciliação de evidências do CI
+- **Conferência cruzada da pasta solicitada:** os cinco Markdown históricos foram lidos em `main` (HEAD consultado `33c8b3aefee2e1b62e149d1a88db78f754afa407`) e seus títulos/seções principais foram localizados nos anexos deste documento mestre da branch de auditoria. A pasta `docs/auditoria/` ainda existe em `main`; sua ausência nesta branch significa que a consolidação ainda não foi integrada à linha principal. Não apagar os originais de `main` nem presumir consolidação global antes da revisão/integração autorizada.
+
 
 - Branch de auditoria: `chore/auditoria-global-loop-20261204`. A execução GitHub Actions `ERP Industrial CI`, run [47399144458](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47399144458), no commit `2f6e4a55264231e329c35af4b77ff150fbf51ff9`, terminou em **success**. Os passos observados incluem lock oficial, migration SQL, Auth Master, public naming, Supabase guards, TypeScript, ESLint, auditorias, lazy imports, build, build output, rotas, shell, logo e contratos de UI.
 - A linha `main` tem execução posterior com falha no run [47396388869](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47396388869): `verify:official-screens-lock` bloqueou antes dos demais gates. O log lista fontes em `src/pages` sem alcançabilidade a partir dos entrypoints e duas divergências de hash em telas protegidas: `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`. Isso não autoriza recalcular hashes; é necessário reconciliar a origem aprovada e o grafo real de imports/rotas.
