@@ -1,12 +1,19 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PRODUCAO-TROCA-MOLDE-IMPORTS-20261204-02
+ * @FINALIDADE: Corrigir dependência Supabase do fluxo de troca de molde e setup.
+ * @STATUS_APROVACAO: CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-PRODUCAO-TROCA-MOLDE-SETUP-20261204-01
  * @FINALIDADE: Controlar setup e troca de molde com checklist SMED, tempos e validação da primeira peça.
  * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
  */
 import { useEffect, useState } from 'react'
-import { supabase } from '../../../lib/supabaseClient'
+import { supabase } from ../../../../lib/supabaseClient'
 
 type SelectOption = {
   id: string

@@ -1885,11 +1885,11 @@
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "b1995bfb0a99dde103e3c2061605c36b75c28cab",
+      "sha": "9a25ea2d632c242f479dde730ba8a5f385a88fbb",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-TROCA-MOLDE-SETUP-20261204-01",
+      "revisao": "REV-PRODUCAO-TROCA-MOLDE-IMPORTS-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
@@ -1941,11 +1941,11 @@
     },
     {
       "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
-      "sha": "1419546c153a796866f3e3f64aaf9e47e28f4eac",
+      "sha": "63027dee269751ab353a112af26cefc0c2f5ceb1",
       "autor": "FernandoSch",
-      "revisao": "REV-ADMIN-ACESSO-EMPRESA-20261204-01",
+      "revisao": "REV-ADMIN-ACESSO-IMPORTS-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx",
