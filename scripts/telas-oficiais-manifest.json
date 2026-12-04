@@ -237,7 +237,7 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "79972366d3d601ec1031e0d4af6f5b32b8e8884b",
+      "sha": "efd576114d392fac44cb2613308a552c3feacdbc",
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-BAIXAS-PAGINACAO-20261204-01 — histórico de baixas e parcelas carregados integralmente por paginação; removido limite silencioso de 1000 liquidações; parcelas de títulos cancelados/orfãos não entram no saldo aberto.",
       "aprovadaEm": "2026-10-30",
@@ -365,9 +365,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "56a9d48f4e0866c16bf2e7a6fe45d2d10adf4931",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
+      "revisao": "REV-PRODUTOS-CABECALHO-COMENTARIO-20261204-01 — abertura do comentário de metadados restaurada para compilar; comportamento de abas preservado.",
       "aprovadaEm": "2026-11-04",
       "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
     },
