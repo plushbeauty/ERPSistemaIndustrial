@@ -2077,99 +2077,99 @@
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx",
-      "sha": "8d7bac18962b301fad688599c7fcda170236964a",
+      "sha": "c67866522e89791d8c7d5a1c6d1b96961f70f012",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-ANO-FECHADO-20261130-01",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "REVISÃO VISUAL E DE FLUXO CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-ANO-FISCAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Auditoria_Documental.tsx",
-      "sha": "e2e35a40ec9e0545244bc73c55905154f5cdb7f3",
+      "sha": "8c2ce449f5da848fcdde1d2437c914e4e0973388",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-AUDITORIA-DOCUMENTAL-20261130-01 — controles legíveis, tabela responsiva, estados de carregamento e ação de limpeza limitada aos 100 registros exibidos.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CONSULTA E RLS POR EMPRESA PRESERVADAS; EXCLUSÃO PERMANENTE EXIGE CONFIRMAÇÃO."
+      "revisao": "REV-FISCAL-LEGACY-AUDITORIA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Carteira_NFe.tsx",
-      "sha": "3ff4431a809d72b113524583a777b56056150445",
+      "sha": "b6a088b7c560598aa18c5411dbbcd479f060c1c8",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-CARTEIRA-NFE-20261130-01 — ocultado o menu e título redundantes no shell, com filtros, lista e detalhes preservados",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CONSULTA E ACESSO A XML/DANFE PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-CARTEIRA-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Central_Integrada.tsx",
-      "sha": "c456aeadddad6c9fa8355348816f5852d9b07b06",
+      "sha": "607d8dd2e142c3318b66aadbc2232cd4f5a5dc44",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-CENTRAL-20261130-01 — removido o menu/cabeçalho duplicado quando integrado ao shell; abas, campos e ações atualizados para leitura e padrão azul",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CONSULTAS E OPERAÇÕES EXISTENTES PRESERVADAS; REVISÃO VISUAL DA CENTRAL CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-CENTRAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Classificacao.tsx",
-      "sha": "dec9c94722fa099a73cced8fc0e7841607a1ce60",
+      "sha": "cfd682c43aaf2dd0ccdab89a2f28847394fb63ff",
       "autor": "FernandoSch",
-      "revisao": "REV-CLASSIFICACAO-FISCAL-20261130-01 — removida a faixa de título redundante, ação de cadastro azul com texto e data de vigência formatada; consulta e cadastro continuam escopados por empresa.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CADASTRO E RLS PRESERVADOS; EDIÇÃO E VÍNCULO AUTOMÁTICO À NF-E SEGUEM FORA DO ESCOPO DESTA TELA."
+      "revisao": "REV-FISCAL-LEGACY-CLASSIFICACAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Emissao_NFe.tsx",
-      "sha": "5f55e38010ba7e611f677bcbacb039009f68ce33",
+      "sha": "7f108eaadf77bf8243dd3e9de30518b50922d212",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-NFE-EMISSOR-20261130-01 — refinamento visual isolado: leitura mínima de 11–12 px, campos e ações com 36 px, melhor hierarquia dos painéis e espaçamento responsivo; preservadas as regras fiscais, gravação, transmissão e travas já existentes",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE"
+      "revisao": "REV-FISCAL-LEGACY-EMISSAO-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx",
-      "sha": "ceed5ebef954beda61a87489b36089c0706a6dca",
+      "sha": "0c449fb4c48f50c7ef8ef99e5df8ab830866ccb0",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTORNO-CONTABIL-SOLICITACAO-20261130-01 — removido cabeçalho interno redundante; formulário, trilha de solicitações e limitação operacional preservados.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "SOLICITAÇÃO REGISTRADA VIA RPC; NÃO REVERTE LANÇAMENTO CONTÁBIL NEM CANCELA NF-E."
+      "revisao": "REV-FISCAL-LEGACY-ESTORNO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx",
-      "sha": "b739f6316a21e7f7f3030d48ddff36d8509c298d",
+      "sha": "488d4535ad1038822268be21db081983d4e42990",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-PENDENCIAS-20261130-01 — removidos menu e título redundantes no shell e aplicado estado visual legível para a fila de documentos",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "FILTRO, CONSULTA POR EMPRESA E LINKS DE AÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-PENDENCIAS-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx",
-      "sha": "5681e4bd5c6c902d24765d66651773fa40207d01",
+      "sha": "ac28d1b31d4977782a448513131c3b5445c6a49f",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-PREVISAO-CAIXA-20261130-01 — removido cabeçalho duplicado no shell, atualização preservada e títulos já liquidados excluídos também do detalhamento",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CONTROLE DE ACESSO E CONSULTA FINANCEIRA PRESERVADOS; VALORES DO DETALHE ALINHADOS AOS KPIs"
+      "revisao": "REV-FISCAL-LEGACY-PREVISAO-CAIXA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Razao_Geral.tsx",
-      "sha": "56c2f82f16d175b2f569d67e684bd19e068c03bd",
+      "sha": "fe135d67d9063cd27c51066cf7e026c8b3496e53",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-RAZAO-COMPLETO-20261130-01",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "REVISÃO VISUAL E DE CÓDIGO CONCLUÍDA; DADOS DEPENDEM DAS CONTAS E LANÇAMENTOS CADASTRADOS."
+      "revisao": "REV-FISCAL-LEGACY-RAZAO-GERAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx",
-      "sha": "8edc869034e7d51f58722453894e9400ab1d810e",
+      "sha": "34b469b93b463bffa0f2f2c759fd61276ab8a84e",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-REGRAS-TRIBUTARIAS-20261130-01 — removidos menu e título redundantes no shell; mantidos cadastro, alteração, exclusão e avisos sobre alíquotas não presumidas",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "CONSULTAS, GRAVAÇÃO E RLS EXISTENTES PRESERVADAS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-REGRAS-TRIBUTARIAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/Fiscal/Fiscal_Validacao_Compras.tsx",
-      "sha": "08d18e1efa0410a835a5922e4825da146add9b9b",
+      "sha": "58d94271191e41f2d81d19cf1f954fd1b5db19a7",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-COMPRAS-20261130-01 — removido o título interno duplicado, mantidos busca, decisão fiscal e atualização pelo shell global",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "VALIDAÇÃO FISCAL POR RPC E LIMITES DE APROVAÇÃO PRESERVADOS; REVISÃO VISUAL CONCLUÍDA EM 2026-11-30"
+      "revisao": "REV-FISCAL-LEGACY-VALIDACAO-COMPRAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
