@@ -1,9 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-01
- * @FINALIDADE: Expor a tela canônica de movimentações e saldos do almoxarifado.
- * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ * @REVISAO: REV-ESTOQUE-MOVIMENTACAO-SALDO-CANONICO-20261204-04
+ * @FINALIDADE: Preservar o endereço de movimentações do almoxarifado usando a implementação canônica homologável.
+ * @STATUS_APROVACAO: ROTA DE COMPATIBILIDADE REDIRECIONADA PARA EstoqueAlmoxarifadoCompact; VALIDAÇÃO VISUAL PENDENTE.
  */
-/** @AUTOR: FernandoSchu · REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-01 — entrada canônica para a tela integrada de movimentações. */
-export { default } from '../Estoque_Movimentacoes_Saldo_Almoxarifado'
+export { default } from '../../EstoqueAlmoxarifadoCompact'

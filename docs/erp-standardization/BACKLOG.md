@@ -331,3 +331,8 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] LEGACY-001 — Comparar as rotas de compatibilidade Financeiro/Fiscal/PCP com os módulos canônicos; decidir individualmente manter, consolidar ou arquivar sem perda de funcionalidade.
 - [ ] LEGACY-002 — Não expor rotas `/pageprincipal/legacy/*` nos menus; remover apenas após evidência de equivalência e atualização do manifesto.
+
+
+- [ ] GLOB-011 — Validar visual e fluxo da rota de estoque redirecionada para `EstoqueAlmoxarifadoCompact`.
+- [ ] GLOB-012 — Validar visual e fluxo do terminal redirecionado para `PCPTabletOperador`.
+- [ ] GLOB-013 — Comparar Inspeção de Processo candidata com a versão versionada antes de escolher uma única tela canônica.

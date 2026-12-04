@@ -123,7 +123,6 @@ const LegacyFiscalRazao = lazy(() => import('./pages/Fiscal/Fiscal_Razao_Geral')
 const LegacyFiscalRegrasTributarias = lazy(() => import('./pages/Fiscal/Fiscal_Regras_Tributarias'))
 const LegacyFiscalValidacaoCompras = lazy(() => import('./pages/Fiscal/Fiscal_Validacao_Compras'))
 const LegacyPCPMES = lazy(() => import('./pages/pcp/Chao_de_Fabrica_MES'))
-const LegacyPCPTerminalOperador = lazy(() => import('./pages/pcp/Chao_de_Fabrica_Terminal_Operador'))
 const LegacyPCPEngenhariaBOM = lazy(() => import('./pages/pcp/Engenharia_Roteiro_Producao_BOM'))
 const LegacyPCPCapacidade = lazy(() => import('./pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina'))
 const LegacyPCPMRP = lazy(() => import('./pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais'))
@@ -137,7 +136,7 @@ const ComprasPedidosRecebimento = lazy(() => import('./pages/compras/pedidos-rec
 const ComercialPedidosFaturamento = lazy(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'))
 const ManutencaoOrdensServico = lazy(() => import('./pages/manutencao/manutencao/rdensServico'))
 const EstoqueMovimentacaoSaldo = lazy(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'))
-const QualidadeInspecaoProcesso = lazy(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'))
+const QualidadeInspecaoProcessoCandidate = lazy(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'))
 const TerminalMaquina = lazy(() => import('./pages/producao/terminal-maquina/TerminalMaquina'))
 const TrocaMoldeSetup = lazy(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'))
 const CadastroMoldesFerramentaria = lazy(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'))
@@ -375,7 +374,7 @@ export default function AppEntryV2() {
               <Route path="legacy/pcp/explosao-mrp-legado" element={<LegacyPCPMRP />} />
               <Route path="legacy/pcp/capacidade-fabril-legado" element={<LegacyPCPCapacidade />} />
               <Route path="legacy/pcp/engenharia-bom-legado" element={<LegacyPCPEngenhariaBOM />} />
-              <Route path="legacy/pcp/terminal-operador-legado" element={<LegacyPCPTerminalOperador />} />
+              <Route path="legacy/pcp/terminal-operador-legado" element={<QualityPlanGate><PCPTabletOperador /></QualityPlanGate>} />
               <Route path="legacy/pcp/chao-de-fabrica-mes-legado" element={<LegacyPCPMES />} />
               <Route path="legacy/fiscal/validacao-compras" element={<LegacyFiscalValidacaoCompras />} />
               <Route path="legacy/fiscal/regras-tributarias" element={<LegacyFiscalRegrasTributarias />} />
@@ -408,7 +407,7 @@ export default function AppEntryV2() {
               <Route path="comercial/pedidos-faturamento" element={<ComercialPedidosFaturamento />} />
               <Route path="manutencao/ordens-servico" element={<ManutencaoOrdensServico />} />
               <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldo />} />
-              <Route path="qualidade/inspecao-processo" element={<QualidadeInspecaoProcesso />} />
+              <Route path="legacy/qualidade/inspecao-processo-candidato" element={<QualidadeInspecaoProcessoCandidate />} />
               <Route path="producao/troca-molde-setup" element={<TrocaMoldeSetup />} />
               <Route path="producao/moldes" element={<CadastroMoldesFerramentaria />} />
               <Route path="chao-de-fabrica/terminal-maquina" element={<TerminalMaquina />} />

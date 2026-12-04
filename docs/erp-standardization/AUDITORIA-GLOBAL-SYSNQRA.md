@@ -1279,3 +1279,10 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - Essas rotas ficam sob `/pageprincipal/legacy/*`; não substituem as rotas canônicas nem são novas entradas de menu. Servem para comparar funcionalidades, contratos e evidências antes de consolidar ou arquivar cada duplicata.
 - Não foram alteradas as consultas, RPCs, tabelas ou políticas das páginas legadas nesta etapa.
 - A permanência dessas rotas é temporária até a auditoria funcional e a decisão documentada de consolidação/arquivamento. O padrão visual global ainda precisa ser aplicado a cada página aprovada.
+
+
+## REV-ARQUIVAMENTO-COMPATIBILIDADE-20261204-01
+
+- Arquivados os fontes legados de Movimentações de Estoque e Terminal de Operador que dependiam de módulos inexistentes (`stockControl`, `StockScanner`, `pcpTabletApontamento`). Os originais foram preservados em `docs/archive/legacy-pages/`.
+- Os endereços de compatibilidade agora apontam para `EstoqueAlmoxarifadoCompact` e `PCPTabletOperador`, respectivamente.
+- Corrigida a duplicidade de rota/import de Inspeção de Processo; a implementação candidata permanece em rota de auditoria separada, sem sobrescrever a tela versionada existente.

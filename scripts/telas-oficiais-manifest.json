@@ -1908,14 +1908,6 @@
       "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
-      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
-      "sha": "005eaedfef22885f93c5a28b1a35348955763bcf",
-      "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
       "path": "src/pages/manutencao/manutencao/rdensServico.tsx",
       "sha": "683477348a0aff489ce26da431fa579cae718358",
       "autor": "FernandoSch",
@@ -1954,14 +1946,6 @@
       "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "cc84ab44be87d784506e3b579856055e02e5024f",
-      "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-MOVIMENTACAO-IMPORTS-20261204-03",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS; VALIDAÇÃO DE TIPAGEM E FUNCIONALIDADE PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx",
@@ -2180,14 +2164,6 @@
       "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
-      "path": "src/pages/pcp/Chao_de_Fabrica_Terminal_Operador.tsx",
-      "sha": "e22ae70000cb12ca71447a6177b90117dd375a03",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-TERMINAL-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
       "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
       "sha": "6013c953c46e916104d9271c917f0c50156bf926",
       "autor": "FernandoSch",
@@ -2250,6 +2226,14 @@
       "revisao": "REV-PRODUCAO-MOLDES-IMPORTS-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "837279428698c279efd560471042fa45eb74f9a9",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-CANONICO-20261204-04",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE REDIRECIONADA PARA EstoqueAlmoxarifadoCompact; VALIDAÇÃO VISUAL PENDENTE."
     }
   ]
 }
