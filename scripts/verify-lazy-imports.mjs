@@ -43,6 +43,14 @@ function exactCaseExists(target) {
   return fs.existsSync(target)
 }
 
+function isFile(file) {
+  try {
+    return fs.statSync(file).isFile()
+  } catch {
+    return false
+  }
+}
+
 function resolveLocalImport(file, spec) {
   const base = path.resolve(path.dirname(file), spec)
   const candidates = [
@@ -51,7 +59,8 @@ function resolveLocalImport(file, spec) {
     ...EXTENSIONS.map(ext => path.join(base, `index${ext}`)),
   ]
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    // A directory may exist at the bare specifier; only files can be read as modules.
+    if (isFile(candidate)) {
       return { path: candidate, exactCase: exactCaseExists(candidate) }
     }
   }
@@ -62,7 +71,19 @@ function resolveLocalImport(file, spec) {
     const names = fs.readdirSync(directory)
     const insensitive = names.find(name => name.toLowerCase() === wanted.toLowerCase())
     if (insensitive) {
-      return { path: path.join(directory, insensitive), exactCase: false }
+      const matched = path.join(directory, insensitive)
+      if (isFile(matched)) return { path: matched, exactCase: false }
+      if (fs.existsSync(matched) && fs.statSync(matched).isDirectory()) {
+        const indexNames = fs.readdirSync(matched)
+        const wantedIndexes = EXTENSIONS.map(ext => `index${ext}`)
+        const indexMatch = indexNames.find(name =>
+          wantedIndexes.some(indexName => name.toLowerCase() === indexName.toLowerCase()),
+        )
+        if (indexMatch) {
+          const target = path.join(matched, indexMatch)
+          return { path: target, exactCase: exactCaseExists(target) && insensitive === wanted }
+        }
+      }
     }
   }
   return null
