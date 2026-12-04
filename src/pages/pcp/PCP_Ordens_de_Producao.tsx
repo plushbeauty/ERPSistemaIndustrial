@@ -1,6 +1,13 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-ORDENS-STYLES-20261204-02
+ * @FINALIDADE: Corrigir importação do stylesheet global da tela PCP a partir do diretório correto.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-PCP-ORDENS-IMPORTS-20261204-01
  * @FINALIDADE: Gerenciar OPs, itens, máquina, programação, apontamento e ficha operacional com escopo multiempresa.
  * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
@@ -35,7 +42,7 @@ import EntityCodeLookup from '../../components/industrial/EntityCodeLookup'
 import { fetchAllPages } from '../../lib/supabasePagination'
 import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
 import type { Bloco } from '../../lib/report/documento'
-import '../styles/synqra-premium.css'
+import '../../styles/synqra-premium.css'
 
 type Product = {
   id: string

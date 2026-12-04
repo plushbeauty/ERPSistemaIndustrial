@@ -2189,19 +2189,19 @@
     },
     {
       "path": "src/pages/pcp/PCP_Industrial.tsx",
-      "sha": "51a9b0994b5a8b56c1c9b0a7d00a37ee4e0091a5",
+      "sha": "7758c53595a8debdb308b39d2ddeb438bf955f14",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-INDUSTRIAL-IMPORTS-20261204-01",
+      "revisao": "REV-PCP-INDUSTRIAL-STYLES-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",
-      "sha": "a0a15e971b1b59719102a653ad01bbe19038050c",
+      "sha": "71b3699255a68f2fda4566646c854258ec6852f7",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-ORDENS-IMPORTS-20261204-01",
+      "revisao": "REV-PCP-ORDENS-STYLES-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx",
