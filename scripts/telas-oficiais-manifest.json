@@ -237,9 +237,9 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "9f1f50e8e5ea4327e7fd8d9ac93f75eb8958e0b8",
+      "sha": "094b1fd3822262a33198c16998f59d5a87e1541d",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — \"A pagar/A receber\" somavam apenas as parcelas cujo título estava dentro do teto de 1000 títulos e 5000 parcelas carregados: carteira maior que isso mostrava valor menor que o real, sem aviso. Títulos, parcelas, fornecedores e clientes passam a ser lidos por paginação completa.",
+      "revisao": "REV-FINANCEIRO-BAIXAS-PAGINACAO-20261204-01 — histórico de baixas e parcelas carregados integralmente por paginação; removido limite silencioso de 1000 liquidações; parcelas de títulos cancelados/orfãos não entram no saldo aberto.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1205,9 +1205,9 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "9f98fe2f83c55ff7ac4c941ce3d3b212cbc9766f",
+      "sha": "b4ed563f918c095730ab6778d7d745773281173b",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PCP-GANTT-PRAZO-DATA-20261204-01 — prazo date-only comparado pelo dia local do término planejado; OP concluída não permanece atrasada; timestamp validado.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
