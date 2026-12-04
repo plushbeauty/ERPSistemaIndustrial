@@ -2173,19 +2173,19 @@
     },
     {
       "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
-      "sha": "326377cd61faf72179e605c982677cb090887c23",
+      "sha": "1d743525ecf0467723d771c284ce72d8c8456129",
       "autor": "FernandoSch",
-      "revisao": "REV-COLUNAS-BANCO-20261104-01 — ordem do proprietário \"telas travadas vc destrava\": a lista de OPs do apontamento ordenava por 'criado_em', coluna que não existe em erp_ordens_producao; a query falhava e travava a tela. Leitura corrigida para 'created_at'.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PCP-MES-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/pcp/Chao_de_Fabrica_Terminal_Operador.tsx",
-      "sha": "7197147c771627927fe4f49fcccac319d1829dfd",
+      "sha": "e22ae70000cb12ca71447a6177b90117dd375a03",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-TERMINAL-OPERADOR-20261130-01 — removido título duplicado no shell, estados de conexão com contraste adequado e altura adaptada ao espaço de trabalho.",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "FILA OFFLINE, ESCOPO DE EMPRESA E APONTAMENTO OPERACIONAL PRESERVADOS."
+      "revisao": "REV-PCP-TERMINAL-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
@@ -2197,27 +2197,27 @@
     },
     {
       "path": "src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx",
-      "sha": "2f3c5b9446257680a26c788ea6243b76d93239b6",
+      "sha": "2d73f3a29db9093862be18c80fb90b9677b0f2df",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PCP-CAPACIDADE-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx",
-      "sha": "250cfa5eee09c5d5e3cb7a2acb7182a6a050d110",
+      "sha": "b268549b08d177de5448208a19040cef4cf71e15",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
-      "aprovadaEm": "2026-12-01",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PCP-MRP-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/pcp/PCP_Industrial.tsx",
-      "sha": "359c1872c7ca148d2834712a15c1e8403ffb4b38",
+      "sha": "51a9b0994b5a8b56c1c9b0a7d00a37ee4e0091a5",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-INDUSTRIAL-UI-20261130-01 — revisão individual da visão geral: padronização azul das rotinas, ações e campos mais legíveis no shell compartilhado e preservação do cabeçalho único do sistema",
-      "aprovadaEm": "2026-11-30",
-      "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
+      "revisao": "REV-PCP-INDUSTRIAL-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",

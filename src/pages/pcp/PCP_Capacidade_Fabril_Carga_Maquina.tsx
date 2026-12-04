@@ -1,5 +1,12 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-CAPACIDADE-IMPORTS-20261204-01
+ * @FINALIDADE: Planejar capacidade fabril e carga de máquina com dados reais de OP e centros.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
@@ -16,8 +23,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, BarChart3, Download, HelpCircle, RefreshCw, Save } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type Machine = {
   id: string
