@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
+ * @REVISAO: REV-PCP-GANTT-PRAZO-DATA-20261204-01 — prazo de OP date-only comparado pelo dia local do término planejado; OP concluída não permanece atrasada; validação de timestamp.
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -29,12 +29,31 @@ const startOfDay = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0);
 const norm = (s: string | null | undefined) => (s ?? '').toUpperCase()
 
 type Tone = 'ok' | 'run' | 'stop' | 'late'
+const dateKey = (date: Date) => [
+  date.getFullYear(),
+  String(date.getMonth() + 1).padStart(2, '0'),
+  String(date.getDate()).padStart(2, '0'),
+].join('-')
+
 const toneOf = (p: Program, order?: Order): Tone => {
   const s = norm(p.status)
   if (s.includes('PARAD') || s.includes('PAUS')) return 'stop'
-  const end = new Date(p.fim_planejado).getTime()
+
   const done = s.includes('CONCL') || s.includes('FINAL')
-  if (!done && (end < Date.now() || (order?.data_prevista && new Date(order.data_prevista).getTime() < end))) return 'late'
+  if (done) return 'ok'
+
+  const end = new Date(p.fim_planejado).getTime()
+  const endIsValid = Number.isFinite(end)
+  const plannedEndDay = endIsValid ? dateKey(new Date(end)) : ''
+  const dueDay = order?.data_prevista?.slice(0, 10)
+  const dueDateExceeded = Boolean(
+    dueDay &&
+    /^\d{4}-\d{2}-\d{2}$/.test(dueDay) &&
+    plannedEndDay &&
+    dueDay < plannedEndDay
+  )
+
+  if (!done && ((endIsValid && end < Date.now()) || dueDateExceeded)) return 'late'
   if (s.includes('PRODU') || s.includes('ANDAM') || s.includes('INICI')) return 'run'
   return 'ok'
 }

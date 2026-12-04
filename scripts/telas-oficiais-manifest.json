@@ -237,9 +237,9 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "9f1f50e8e5ea4327e7fd8d9ac93f75eb8958e0b8",
+      "sha": "efd576114d392fac44cb2613308a552c3feacdbc",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — \"A pagar/A receber\" somavam apenas as parcelas cujo título estava dentro do teto de 1000 títulos e 5000 parcelas carregados: carteira maior que isso mostrava valor menor que o real, sem aviso. Títulos, parcelas, fornecedores e clientes passam a ser lidos por paginação completa.",
+      "revisao": "REV-FINANCEIRO-BAIXAS-PAGINACAO-20261204-01 — histórico de baixas e parcelas carregados integralmente por paginação; removido limite silencioso de 1000 liquidações; parcelas de títulos cancelados/orfãos não entram no saldo aberto.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "0434441ff093092e4c0a79e5909894987b42d64b",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
+      "revisao": "REV-FICHA-INTERACOES-20261127-01 — proteção contra duplo clique, submissão por Enter e confirmação de sucesso",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-27: AUDITORIA COMPLETA E CORRECAO INTEGRAL"
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -365,9 +365,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "56a9d48f4e0866c16bf2e7a6fe45d2d10adf4931",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
+      "revisao": "REV-PRODUTOS-CABECALHO-COMENTARIO-20261204-01 — abertura do comentário de metadados restaurada para compilar; comportamento de abas preservado.",
       "aprovadaEm": "2026-11-04",
       "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
     },
@@ -1165,9 +1165,9 @@
     },
     {
       "path": "src/pages/PCPIndustrial.tsx",
-      "sha": "e4b15dbf6e6141b5ea094c813287312345717311",
+      "sha": "576022c4c3aac0e88c14ee5a6b863494f619f665",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-CHIPE-DE-BANCO-REAL-20261105-01 — o selo fixo 'DADOS SUPABASE' passou a refletir sessao, empresa e retorno da consulta",
+      "revisao": "REV-PCP-GRAVACAO-CONFERENCIA-ROTA-DATA-20261204-01 — validação dos defeitos conforme contrato transacional, seleção correta da aba por rota e comparação de datas no calendário local",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
     },
@@ -1205,9 +1205,9 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "9f98fe2f83c55ff7ac4c941ce3d3b212cbc9766f",
+      "sha": "43900191ad04d799c60512357eb0c5e084ce8546",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PCP-GANTT-PRAZO-DATA-20261204-01 — prazo date-only comparado pelo dia local do término planejado; OP concluída não permanece atrasada; timestamp validado.",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
