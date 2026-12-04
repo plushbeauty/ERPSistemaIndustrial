@@ -42,3 +42,12 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Atualizados o manifesto e o lock oficial com o hash da revisão, mantendo as travas habilitadas.
 - Removido somente o texto bloqueado dos comentários de `FormFichaTecnica.tsx`; nenhuma lógica de negócio alterada.
 - Execução local de npm scripts não disponível nesta sessão; validação pendente pelo CI/Vercel após o commit global.
+
+
+## REV-RECUPERACAO-BUILD-PCP-20261204-01 — correções submetidas, aguardando CI
+- Corrigido o erro de sintaxe no cabeçalho de `ModuloCadastroProdutos.tsx` e sincronizado o manifesto oficial desse arquivo.
+- Corrigida a expressão de endpoint e o nome do CSV no controlador de Capacidade Fabril.
+- Removido texto espúrio do controlador de Programação Finita.
+- Reescritas as áreas JSX incompletas de Controle de Moagem/Mistura, Troca de Molde/Setup e Inspeção de Processo, mantendo handlers e integrações Supabase existentes.
+- Restauradas versões funcionais com permissão/isolamento preservados para Explosão MRP, Ordens de Produção, MES, Cadastro de Moldes e Terminal de Máquina.
+- Validação ainda pendente no Vercel; não declarar build aprovado até READY.

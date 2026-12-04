@@ -554,4 +554,36 @@ Finalizar Setup e Liberar OP
 }
 
 
-    
+      return (
+    <section className="pcp-modern-page pcp-hosted-by-synqra flex flex-col gap-4">
+      {error&&<div role="alert" className="rounded border border-rose-300 bg-rose-50 p-3 text-sm">{error}</div>}
+      <section className="grid grid-cols-1 gap-3 rounded border bg-white p-3 md:grid-cols-2 xl:grid-cols-4">
+        <label>Máquina<select className="h-8 w-full rounded border px-2" value={maquinaId} onChange={e=>setMaquinaId(e.target.value)}><option value="">Selecione</option>{maquinas.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>
+        <label>Ordem de produção<select className="h-8 w-full rounded border px-2" value={ordemProducaoId} onChange={e=>setOrdemProducaoId(e.target.value)}><option value="">Selecione</option>{ordens.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>
+        <label>Molde atual<select className="h-8 w-full rounded border px-2" value={moldeAtualId} onChange={e=>setMoldeAtualId(e.target.value)}><option value="">Nenhum / livre</option>{moldes.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>
+        <label>Próximo molde<select className="h-8 w-full rounded border px-2" value={moldeProximoId} onChange={e=>setMoldeProximoId(e.target.value)}><option value="">Selecione</option>{moldes.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>
+      </section>
+      <div className="flex justify-end"><button type="button" className="erp-btn-primary" onClick={()=>void iniciarSetup()} disabled={!canEdit||saving||!maquinaId||!ordemProducaoId||!moldeProximoId}>{sessao?.status==='PAUSADO'?'Retomar Setup':'Iniciar Setup'}</button></div>
+      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <article className="pcp-dash-card p-3"><small>Tempo atual</small><strong className="block text-xl">{formatSecondsToHHMMSS(elapsedSeconds)}</strong></article>
+        <article className="pcp-dash-card p-3"><small>Meta SMED</small><strong className="block text-xl">{formatSecondsToHHMMSS(metaSegundos)}</strong></article>
+        <article className="pcp-dash-card p-3"><small>Status</small><strong className="block text-xl">{statusLabel}</strong></article>
+        <article className="pcp-dash-card p-3"><small>Eficiência SMED</small><strong className="block text-xl">{eficienciaSmed.toFixed(1)}%</strong></article>
+      </section>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <section className="rounded border bg-white p-3"><h2 className="mb-2 font-bold">Checklist SMED</h2><div className="overflow-x-auto"><table className="w-full text-xs"><thead><tr><th>Etapa</th><th>Atividade</th><th>Tipo</th><th>Tempo</th><th>Concluído</th></tr></thead><tbody>
+        {checklist.map(item=><tr key={item.id} className="border-t"><td>{item.etapa_seq}</td><td>{item.atividade_procedimento}</td><td>{item.tipo_smed}</td><td>{formatSecondsToHHMMSS(item.tempo_padrao_segundos)}</td><td><input type="checkbox" checked={item.concluido} onChange={()=>void toggleChecklistItem(item)} disabled={!canEdit}/></td></tr>)}
+        {checklist.length===0&&<tr><td colSpan={5}>Checklist não carregado para esta máquina/molde.</td></tr>}</tbody></table></div></section>
+        <section className="rounded border bg-white p-4 flex flex-col gap-3"><h2 className="font-bold">Execução e parâmetros</h2>
+          <label>Operador / crachá<input className="h-8 w-full rounded border px-2" value={operadorCracha} onChange={e=>setOperadorCracha(e.target.value)}/></label>
+          <label>Cavidades ativas<input className="h-8 w-full rounded border px-2" type="number" min="0" value={cavidadesAtivas} onChange={e=>setCavidadesAtivas(e.target.value)}/></label>
+          <label>Motivo da troca<select className="h-8 w-full rounded border px-2" value={motivoTroca} onChange={e=>setMotivoTroca(e.target.value)}><option value="">Selecione</option><option value="PROGRAMACAO_OP">Programação de OP</option><option value="MANUTENCAO_MOLDE">Manutenção de molde</option><option value="AJUSTE_QUALIDADE">Ajuste qualidade/processo</option><option value="PRIORIDADE">Prioridade</option></select></label>
+          <label>Ciclo padrão (seg.)<input className="h-8 w-full rounded border px-2" type="number" min="0" step="any" value={cicloPadraoSeg} onChange={e=>setCicloPadraoSeg(e.target.value)}/></label>
+          <label>Observações técnicas<textarea className="w-full rounded border p-2" rows={3} value={observacoesTecnicas} onChange={e=>setObservacoesTecnicas(e.target.value)}/></label>
+          <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={validacaoQualidade} onChange={e=>setValidacaoQualidade(e.target.checked)}/> Primeira peça validada pela Qualidade</label>
+          <div className="flex flex-wrap gap-2"><button type="button" className="erp-btn-secondary" onClick={()=>void pausarSetup()} disabled={!canEdit||saving||sessao?.status!=='EM_ANDAMENTO'}>Pausar</button><button type="button" className="erp-btn-primary" onClick={()=>void finalizarSetupLiberarOP()} disabled={!canEdit||saving||!sessao}>Finalizar setup e liberar OP</button></div>
+        </section>
+      </div>
+    </section>
+  )
+}

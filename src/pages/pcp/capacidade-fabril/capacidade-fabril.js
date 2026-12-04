@@ -271,7 +271,7 @@
 
     setLoadingState(true);
     try {const query = buildQueryParams();
-const data = await apiRequest(/analise?${query});
+const data = await apiRequest(`/analise?${query}`);
 state.recursos = Array.isArray(data.recursos) ? data.recursos : [];
 renderKPIs(data.kpis || {});
 renderHistograma();
@@ -356,7 +356,7 @@ const blob = await response.blob();
 const downloadUrl = URL.createObjectURL(blob);
 const anchor = document.createElement('a');
 anchor.href = downloadUrl;
-anchor.download = capacidade-fabril-${dom.filtroPeriodo.value}.csv;
+anchor.download = `capacidade-fabril-${dom.filtroPeriodo.value}.csv`;
 document.body.appendChild(anchor);
 anchor.click();
 anchor.remove();

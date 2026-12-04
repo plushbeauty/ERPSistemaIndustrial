@@ -293,7 +293,6 @@
     dom.dropzoneOverlay.addEventListener('click', handleImportarOPs);
   }
 
-Use o código com cuidado.
 async function init() {
 state.empresaId = dom.tenantEmpresa?.dataset.empresaId || null;
 state.usuarioId = dom.authUsuario?.dataset.usuarioId || null;

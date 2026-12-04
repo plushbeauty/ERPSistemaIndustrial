@@ -167,3 +167,12 @@ Somente documentos temporários comprovadamente substituídos por este mestre po
 - O build Vercel falhava em `verify:public-naming` porque o comentário de revisão de `FormFichaTecnica.tsx` continha uma expressão bloqueada. Foi neutralizado apenas o texto de metadados; comportamento, consultas e persistência do formulário permanecem intactos.
 - O manifesto e o lock oficial são atualizados para a nova revisão aprovada, mantendo a proteção por hash ativa; nenhum gate é desativado.
 - Pendência separada: auditoria do dashboard autenticado, incluindo card superior azul e módulos em painel flutuante, com evidência visual e funcional própria.
+
+
+## REV-RECUPERACAO-BUILD-PCP-20261204-01 — erros de parse encontrados no Vercel
+
+- O preview executou `verify:production`, Supabase environment/guard, contratos globais, `verify:carousel-artes` e `verify:public-naming` com PASS.
+- O gate de lint revelou erros de parsing em dez arquivos PCP/Produção/Qualidade. Cinco foram restaurados de uma revisão funcional anterior com RBAC/RLS e consultas reais preservadas; cinco receberam correções de sintaxe e reconstrução do JSX com os campos/ações já definidos no componente.
+- O erro TypeScript inicial de `ModuloCadastroProdutos.tsx` foi corrigido com a abertura correta do comentário de arquivo e metadados de revisão.
+- A correção não altera migrations, tabelas, RPCs, políticas RLS ou dados.
+- Aguardar novo preview para confirmar lint, type-check, audit:all, build e verify-routes. Não marcar a recuperação como concluída até o deployment READY.

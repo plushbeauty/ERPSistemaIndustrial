@@ -288,3 +288,10 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] HOM-002 — Validar o dashboard autenticado separadamente: card superior azul, alinhamento de usuário, cards/imagens clicáveis e painel flutuante por módulo.
 - [ ] HOM-003 — Executar `npm run verify:production` e resolver todos os gates, type-check, lint, auditorias, build e rotas.
 - [ ] HOM-004 — Inspecionar deployment READY e logs; registrar evidências antes de fechar a revisão.
+
+
+## REV-RECUPERACAO-BUILD-PCP-20261204-01
+- [ ] BUILD-001 — Validar no Vercel o novo commit: lint, type-check, audit:all, build e verify-routes.
+- [ ] BUILD-002 — Corrigir novos bloqueios revelados pelos gates seguintes até todos passarem.
+- [ ] BUILD-003 — Verificar funcionalmente as dez páginas PCP/Produção/Qualidade restauradas/corrigidas, incluindo contratos Supabase e RBAC/RLS.
+- [ ] BUILD-004 — Conferir deployment READY, logs completos e registrar evidências.
