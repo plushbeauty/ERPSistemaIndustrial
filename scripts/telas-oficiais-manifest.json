@@ -1786,6 +1786,14 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "ffc52b05b5bf5821d41f586529e2e9644a695019",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-VISUAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; VALIDAÇÃO FUNCIONAL E HOMOLOGAÇÃO PENDENTES."
     }
   ]
 }
