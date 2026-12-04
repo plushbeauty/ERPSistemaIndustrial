@@ -1,5 +1,12 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-SETUP-PARADAS-IMPORTS-20261204-01
+ * @FINALIDADE: Registrar setup, paradas e tempos de máquina com relatório e histórico persistido.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-30
  * @REVISAO: REV-PCP-PARADAS-20261130-01 — barra interna reduzida a ações, campos e botões ampliados, tabela com leitura mínima de 12px; impressão A4 e fluxo persistido preservados.
  * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
@@ -13,10 +20,10 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Clock3, FileSpreadsheet, History, PauseCircle, PlayCircle, Printer, RefreshCw, Search, Square, X } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import { abrirRelatorio } from '../lib/report/abrirRelatorio'
-import type { Bloco } from '../lib/report/documento'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
+import type { Bloco } from '../../lib/report/documento'
 
 type Machine = { id: string; codigo: string; nome: string; status?: string | null }
 type Order = { id: string; numero_op?: string | number | null; status?: string | null }

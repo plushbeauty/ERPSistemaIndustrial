@@ -1,5 +1,12 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-ORDENS-IMPORTS-20261204-01
+ * @FINALIDADE: Gerenciar OPs, itens, máquina, programação, apontamento e ficha operacional com escopo multiempresa.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-05
  * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco
  * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
@@ -23,11 +30,11 @@ import {
   PackageCheck,
   ExternalLink
 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import EntityCodeLookup from '../components/industrial/EntityCodeLookup'
-import { fetchAllPages } from '../lib/supabasePagination'
-import { abrirRelatorio } from '../lib/report/abrirRelatorio'
-import type { Bloco } from '../lib/report/documento'
+import { supabase } from '../../lib/supabaseClient'
+import EntityCodeLookup from '../../components/industrial/EntityCodeLookup'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
+import type { Bloco } from '../../lib/report/documento'
 import '../styles/synqra-premium.css'
 
 type Product = {
