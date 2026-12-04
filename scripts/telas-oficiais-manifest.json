@@ -1874,6 +1874,46 @@
       "revisao": "REV-PRODUCAO-CHAO-FABRICA-MES-20261204-01",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "534657fa52347d611e51ee84a80e672183ed1190",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-MOLDES-FERRAMENTARIA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "b1995bfb0a99dde103e3c2061605c36b75c28cab",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-TROCA-MOLDE-SETUP-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "346b51a897ee2da0317ce759803429c9035d9335",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-TERMINAL-MAQUINA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
+      "sha": "5f6e5b97775c341fccf6d17efa6099e6c6f22fc8",
+      "autor": "FernandoSch",
+      "revisao": "REV-QUALIDADE-INSPECAO-PROCESSO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "005eaedfef22885f93c5a28b1a35348955763bcf",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     }
   ]
 }

@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PRODUCAO-TROCA-MOLDE-SETUP-20261204-01
+ * @FINALIDADE: Controlar setup e troca de molde com checklist SMED, tempos e validação da primeira peça.
+ * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 

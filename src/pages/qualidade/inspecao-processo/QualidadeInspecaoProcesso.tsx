@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-QUALIDADE-INSPECAO-PROCESSO-20261204-01
+ * @FINALIDADE: Registrar inspeções de processo e medições dimensionais ligadas à OP e máquina.
+ * @STATUS_APROVACAO: INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES.
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 

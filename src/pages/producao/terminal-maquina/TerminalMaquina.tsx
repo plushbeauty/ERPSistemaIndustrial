@@ -2,6 +2,7 @@
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-TERMINAL-RESTAURACAO-20261204-01
+ * @FINALIDADE: Permitir apontamento touch de produção, refugo e paradas na máquina vinculada.
  * @STATUS_APROVACAO: restauracao de implementacao funcional validada; contratos e permissões preservados.
  */
 import { useEffect, useState } from 'react'

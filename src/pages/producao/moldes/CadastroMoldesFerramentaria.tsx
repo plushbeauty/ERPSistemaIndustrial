@@ -2,6 +2,7 @@
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-MOLDES-RESTAURACAO-20261204-01
+ * @FINALIDADE: Manter cadastro, vida útil, ciclos e manutenção de moldes e ferramentais.
  * @STATUS_APROVACAO: restauracao de implementacao funcional validada; contratos e permissões preservados.
  */
 import { useEffect, useState } from 'react'
