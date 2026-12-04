@@ -62,3 +62,31 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 ## REV-MOAGEM-MISTURA-SINTAXE-20261204-01
 - Corrigida a declaração duplicada/incompleta do handler de confirmação da mistura rastreável, preservando a RPC `erp_prod_criar_mistura_rastreavel` e as validações de 100% da composição.
 - O preview anterior isolou este como o último erro de parsing do lint; aguardar o novo ciclo para confirmar os gates seguintes.
+
+
+## REV-FINANCEIRO-PADRAO-OURO-20261204-01 — primeira entrega validada
+
+- DRE Gerencial: cabeçalho, filtros, indicadores, grade e análise de rentabilidade alinhados ao padrão SYSNQRA; RPC `erp_fin_gerar_dre_gerencial`, competência, centro de custo, rateio, empresa e permissões preservados.
+- Baixa de Título, Custo Padrão, Plano de Contas, Centros de Custo e Conciliação Bancária: JSX reparado e estrutura visual compacta padronizada; fluxos Supabase existentes preservados.
+- PCPOrdens: permissões `canRunMRP` e `canReadSales` aplicadas ao cálculo MRP e às consultas comerciais; consultas de vendas não são executadas para perfis sem permissão.
+- Rotas históricas Financeiro/Fiscal consolidadas por re-export para páginas canônicas. Fontes legados quebrados de estoque e terminal arquivados com conteúdo preservado; compatibilidade redirecionada para `EstoqueAlmoxarifadoCompact` e `PCPTabletOperador`.
+- `verify-lazy-imports`: resolução corrigida para não tratar diretórios como arquivos; o gate segue ativo.
+
+### Evidências de validação
+
+- GitHub Actions run `47399144458`: concluído com sucesso no commit testado `2f6e4a55264231e329c35af4b77ff150fbf51ff9`.
+- TypeScript, ESLint, auditoria global, auditoria rigorosa, auditoria de interações, lazy imports, rotas e Official Screens Lock: aprovados.
+- Auditoria global: 1.057 arquivos / 424 fontes; `FINDINGS NONE`.
+- Auditoria de interações: 339 arquivos analisados; 0 bloqueios estáticos.
+- Rotas: 15 verificadas; 0 falhas.
+- Official Screens Lock: 26 telas protegidas por hash, 84 telas antigas banidas e 269 telas alcançáveis.
+- Build Vercel preview: <https://erp-sistema-industrial-hl0ikm8ey-plushbeauty.vercel.app> — deployment `dpl_7n5gr9pYieWTnaNuNUFg9gvfrpaH`, estado READY.
+
+### Pendências identificadas na auditoria visual global
+
+- 105 arquivos ainda contêm estilos locais detectados.
+- 231 arquivos possuem controles sem altura estática detectável.
+- 10 avisos de padronização/limpeza permanecem registrados no BACKLOG; não foram mascarados.
+- O build reportou referência de imagem `/images/sgq/sgq-erp-dashboard.png` não resolvida durante a compilação. A referência precisa ser localizada e confirmada antes de substituir/remover o asset.
+
+Esta entrega valida apenas a primeira etapa de correção e o segmento Financeiro/rotas. Não representa a conclusão da padronização de todas as 392 declarações de rota.

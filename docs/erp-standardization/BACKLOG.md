@@ -338,4 +338,15 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] GLOB-013 — Comparar Inspeção de Processo candidata com a versão versionada antes de escolher uma única tela canônica.
 
 
-- [ ] GLOB-014 — Reexecutar CI após correção do resolvedor de lazy imports; confirmar produção, rotas e regressões de UI.
+- [x] GLOB-014 — Corrigir resolvedor de lazy imports e reexecutar CI: TypeScript, ESLint, auditorias, rotas e Official Screens Lock aprovados; preview Vercel READY no deployment `dpl_7n5gr9pYieWTnaNuNUFg9gvfrpaH`.
+
+
+## Pendências abertas pela auditoria visual global — 2026-12-04
+
+- [ ] UI-001 — Padronizar botões/ações de edição em `src/pages/RHSubmodules.tsx`, `src/pages/PCPFichasProcesso.tsx`, `src/pages/AccessControlSettings.tsx`, `src/features/comissoes/PerfilVendedor.tsx`, `src/pages/QualidadeAuditoriasPlanta.tsx` e `src/pages/DocumentosQualidadeControle.tsx`.
+- [ ] UI-002 — Compactar controles de `src/pages/NovoPedido.tsx` que ainda usam alturas h-10/h-11/h-12.
+- [ ] UI-003 — Revisar marcadores TODO/FIXME/mock/fake em `VendasDashboardGraficos.tsx`, `CentralEvolucao.tsx` e `DiretoriaDashboard.tsx`; distinguir comentário histórico de comportamento real e remover somente o que for comprovadamente obsoleto.
+- [ ] UI-004 — Reduzir estilos locais e aplicar tokens compartilhados; auditoria atual encontrou 105 arquivos com dicas de estilo local.
+- [ ] UI-005 — Revisar 231 arquivos com controles sem altura estática detectável e aplicar altura compacta conforme padrão, sem alterar telas protegidas sem autorização específica.
+- [ ] ASSET-001 — Localizar referência `/images/sgq/sgq-erp-dashboard.png`, confirmar se existe asset equivalente e corrigir a origem sem inventar imagem nem mascarar aviso.
+- [ ] GLOB-015 — Continuar a padronização página por página das demais áreas e rotas; esta etapa ainda não fecha a auditoria global.

@@ -1293,3 +1293,17 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - Corrigido o resolvedor de `verify:lazy-imports`: agora ignora candidatos que são diretórios e só lê arquivos regulares; mantém a validação de casing e export default.
 - O import do workspace Fiscal em `AppEntryV2.tsx` passou a declarar `.tsx` explicitamente porque existe também o diretório `src/pages/Fiscal/`.
 - A verificação não foi desativada nem relaxada; o gate continua validando os imports locais.
+
+
+## SNAPSHOT DE EVIDÊNCIAS — 2026-12-04
+
+- Commit testado: `2f6e4a55264231e329c35af4b77ff150fbf51ff9`.
+- GitHub Actions: run `47399144458` aprovado.
+- Vercel preview: deployment `dpl_7n5gr9pYieWTnaNuNUFg9gvfrpaH` READY; URL <https://erp-sistema-industrial-hl0ikm8ey-plushbeauty.vercel.app>.
+- Auditoria global: 1.057 arquivos, 424 fontes, nenhum finding.
+- Auditoria de interações: 339 arquivos, zero bloqueios.
+- Auditoria estrutural: 13 arquivos requeridos, 15 rotas verificadas, zero falhas, dez avisos registrados no BACKLOG.
+- UI standardization audit: 303 fontes analisadas, 392 declarações de rota, 3 arquivos usando tokens compartilhados de formulário, 105 arquivos com estilos locais e 231 arquivos com controles sem altura estática detectável.
+- Official Screens Lock: aprovado; 26 telas protegidas por hash, 84 telas antigas banidas e 269 telas alcançáveis.
+- Build: TypeScript e Vite concluídos; 3.502 módulos transformados. Um aviso de referência de imagem não resolvida permanece aberto no BACKLOG.
+- Escopo desta evidência: etapa Financeiro, correções de imports/rotas e recuperação dos gates; não certifica a padronização visual integral de todas as páginas.
