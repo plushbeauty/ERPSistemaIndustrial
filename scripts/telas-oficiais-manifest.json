@@ -1173,11 +1173,11 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "c7c5e669e00d5cc47d6dd02aa49c758d03bba083",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-PCP-ORDENS-RBAC-MRP-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE ESCOPO RBAC E CONSULTAS COMERCIAIS; VALIDAÇÃO CI PENDENTE."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
@@ -1957,11 +1957,11 @@
     },
     {
       "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
-      "sha": "0b74b51df9536c56d1907dc60c25df5b12299769",
+      "sha": "cc84ab44be87d784506e3b579856055e02e5024f",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-02",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-IMPORTS-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA ADITIVA AUTORIZADA EM 2026-12-04; VALIDAÇÃO VISUAL E FUNCIONAL PENDENTES."
+      "statusAprovacao": "CORREÇÃO DE IMPORTS; VALIDAÇÃO DE TIPAGEM E FUNCIONALIDADE PENDENTE."
     },
     {
       "path": "src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx",

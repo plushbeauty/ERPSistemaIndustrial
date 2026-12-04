@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-ESTOQUE-MOVIMENTACAO-SALDO-20261204-02
+ * @REVISAO: REV-ESTOQUE-MOVIMENTACAO-IMPORTS-20261204-03
  * @FINALIDADE: Operar consulta e movimentações do almoxarifado com saldos e registros reais por empresa.
- * @STATUS_APROVACAO: ROTA ADITIVA AUTORIZADA EM 2026-12-04; VALIDAÇÃO VISUAL E FUNCIONAL PENDENTES.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS; VALIDAÇÃO DE TIPAGEM E FUNCIONALIDADE PENDENTE.
  */
 /*
 @REVISAO: REV-ESTOQUE-CONTROLE-20261129-03
@@ -30,8 +30,8 @@ import {
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import {
   filterStockMovements,
   filterStockProductOptions,
@@ -41,9 +41,9 @@ import {
   summarizeStock,
   type StockMovement,
   type StockProduct,
-} from '../lib/stockControl'
-import StockScanner from '../components/StockScanner'
-import VendasLayout from './VendasLayout'
+} from '../../lib/stockControl'
+import StockScanner from '../../components/StockScanner'
+import VendasLayout from '../VendasLayout'
 import '../styles/synqra-industrial-cockpit-oklch.css'
 
 type Tab = 'saldo' | 'consulta' | 'entrada' | 'saida' | 'transferencia' | 'almox' | 'producao' | 'historico' | 'inventario'
