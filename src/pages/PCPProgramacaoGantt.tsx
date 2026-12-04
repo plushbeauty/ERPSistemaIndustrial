@@ -48,7 +48,7 @@ const toneOf = (p: Program, order?: Order): Tone => {
   const dueDay = order?.data_prevista?.slice(0, 10)
   const dueDateExceeded = Boolean(
     dueDay &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(dueDay) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(dueDay) &&
     plannedEndDay &&
     dueDay < plannedEndDay
   )
