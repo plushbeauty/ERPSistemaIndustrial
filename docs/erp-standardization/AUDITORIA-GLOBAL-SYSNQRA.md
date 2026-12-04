@@ -1262,3 +1262,12 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - O componente mantém a validação de sessão, empresa ativa, permissões financeiras e a RPC `erp_fin_gerar_dre_gerencial`; não foi criado um gate alternativo porque `ModulePermissionGate` não existe nesta branch.
 - O arquivo protegido `FormFichaTecnica.tsx` foi restaurado byte a byte ao blob aprovado do lock (SHA Git blob esperado `1e9647f8c85e27143455d300326322871587f3ee`).
 - Esta revisão corrige a rota e restaura o lock; a validação CI/Vercel ainda precisa confirmar os gates subsequentes. Não declarar a DRE homologada antes do preview funcional.
+
+
+## REV-FINANCEIRO-ROTAS-OPERACIONAIS-20261204-01
+
+- Conectadas ao roteador autenticado cinco páginas financeiras já existentes e com validação de empresa/permissão dentro dos próprios componentes: baixa de título, centros de custo, conciliação detalhada, custo padrão e plano de contas.
+- Rotas: `/pageprincipal/financeiro/baixa-titulo`, `/pageprincipal/financeiro/centros-custo`, `/pageprincipal/financeiro/conciliacao-contas`, `/pageprincipal/financeiro/custo-padrao-composicao` e `/pageprincipal/financeiro/plano-contas`.
+- Não foram alteradas tabelas, RPCs, migrations ou policies; os componentes existentes e suas verificações Supabase foram mantidos.
+- Os nomes de rota preservam as rotas financeiras que já existiam, evitando sobrescrever a conciliação bancária e o custo padrão legados antes de uma comparação funcional completa.
+- A validação do lock, TypeScript, lint e build continua pendente; não marcar como homologado até os resultados do CI/Vercel.

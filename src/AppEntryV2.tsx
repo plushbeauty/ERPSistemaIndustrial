@@ -90,6 +90,11 @@ const AccessControlSettings = lazy(() => import('./pages/AccessControlSettings')
 const CentralAjuda = lazy(() => import('./pages/CentralAjuda'))
 const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/FinanceiroWorkspace'))
 const FinanceiroDREGerencial = lazy(() => import('./pages/Financeiro/dre-gerencial/FinanceiroDREGerencial'))
+const FinanceiroBaixaTitulo = lazy(() => import('./pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo'))
+const FinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/centro-custos/FinanceiroCentroCustos'))
+const FinanceiroConciliacaoDetalhada = lazy(() => import('./pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria'))
+const FinanceiroCustoPadraoDetalhado = lazy(() => import('./pages/Financeiro/custo-padrao/FinanceiroCustoPadrao'))
+const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/plano-contas/FinanceiroPlanoContas'))
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -305,6 +310,11 @@ export default function AppEntryV2() {
               <Route path="ajuda" element={<CentralAjuda />} />
               <Route path="financeiro" element={<FinanceiroWorkspace />} />
               <Route path="financeiro/dre-gerencial" element={<FinanceiroDREGerencial />} />
+              <Route path="financeiro/baixa-titulo" element={<FinanceiroBaixaTitulo />} />
+              <Route path="financeiro/centros-custo" element={<FinanceiroCentroCustos />} />
+              <Route path="financeiro/conciliacao-contas" element={<FinanceiroConciliacaoDetalhada />} />
+              <Route path="financeiro/custo-padrao-composicao" element={<FinanceiroCustoPadraoDetalhado />} />
+              <Route path="financeiro/plano-contas" element={<FinanceiroPlanoContas />} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />

@@ -323,3 +323,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] FIN-001 — Validar no preview a rota `/pageprincipal/financeiro/dre-gerencial`, permissões, filtro de competência/centro/rateio, RPC e exportação CSV.
 - [ ] BUILD-009 — Reexecutar o gate oficial após restaurar o hash aprovado de `FormFichaTecnica.tsx` e conectar a rota DRE; classificar individualmente as demais telas sem alcance apontadas pelo lock.
+
+
+- [ ] FIN-002 — Auditar visual, fluxos e dados das cinco páginas financeiras recém-conectadas; comparar com as páginas legadas antes de decidir consolidação ou remoção.
+- [ ] FIN-003 — Expor as novas rotas financeiras nos menus/atalhos apropriados após validar permissões e navegação.
