@@ -347,7 +347,7 @@ setLoadingState(false);
 async function handleExportarRelatorio() {
 if (!dom.filtroPeriodo.value) return;
 const query = buildQueryParams();
-const response = await fetch(${API_BASE}/exportar?${query}, {
+const response = await fetch(`${API_BASE}/exportar?${query}`, {
 headers: getHeaders(),
 credentials: 'same-origin'
 });

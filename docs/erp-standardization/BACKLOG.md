@@ -295,3 +295,9 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] BUILD-002 — Corrigir novos bloqueios revelados pelos gates seguintes até todos passarem.
 - [ ] BUILD-003 — Verificar funcionalmente as dez páginas PCP/Produção/Qualidade restauradas/corrigidas, incluindo contratos Supabase e RBAC/RLS.
 - [ ] BUILD-004 — Conferir deployment READY, logs completos e registrar evidências.
+
+
+## REV-RECUPERACAO-LINT-20261204-02
+- [ ] BUILD-005 — Reexecutar lint e resolver todos os erros restantes.
+- [ ] BUILD-006 — Confirmar type-check, auditorias, build e rotas.
+- [ ] BUILD-007 — Testar fluxos Comercial, Compras, Estoque e Manutenção após reconexão às páginas canônicas.

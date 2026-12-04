@@ -238,170 +238,36 @@ export default function ManutencaoOrdensServico() {
 
   const listaAtivosAtual = tipoAtivo === 'MAQUINA' ? maquinas : moldes
 
-  return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
-
-      {/* Barra Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="manut-busca">Nº OM / Máquina / Molde</label>
-            <input
-              id="manut-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarOrdens()}
-              style={{ width: 240 }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Use o código com cuidado.
-Tipo Ativo
-<select id="manut-tipo-ativo" value={filtroTipoAtivo} onChange={(e) => setFiltroTipoAtivo(e.target.value)} style={{ width: 160 }}>
-Todos
-Máquinas / Prensas
-Moldes / Ferramentaria
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Status OM
-<select id="manut-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-Todos
-Aberta
-Em Execução
-Concluída
-
-
-<button type="button" className="erp-btn-primary" onClick={novaOm} disabled={!canEdit} style={{ width: 180 }}>
-+ Abrir Ordem Manutenção
-{/* 4 KPIs */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>OMs em Aberto
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{abertasCount}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Paradas Críticas
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{criticasCount}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>OMs Concluídas
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{concluidasCount}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Custo Total Manutenção
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(custoTotalManutencao)}
-{/* Split Principal */}
-{/* Coluna Esquerda: Carteira de Ordens de Manutenção */}
-<div className="pcp-modern-panel" style={{ flex: 1.15, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Carteira de Ordens de Manutenção (TPM)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{ordens.length === 0 ? (
-) : (
-ordens.map((om) => {
-const isSelected = selectedOm?.id === om.id
 return (
-)})
-)}
-
-Nº OM	Ativo (Máquina / Molde)	Tipo	Prioridade	Custo (R$)	Status
-{loading ? 'Carregando ordens de manutenção...' : 'Nenhuma ordem de manutenção registrada'}
-{om.numero_om}
-	{om.ativo_nome}	{om.tipo_manutencao}	{om.prioridade}	{formatBRL(om.custo_pecas_servicos)}	{om.status}
-
-{/* Coluna Direita: Detalhes & Liberação do Ativo */}
-<div className="pcp-modern-panel" style={{ flex: 0.85, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>
-{selectedOm ? Atendimento OM ${selectedOm.numero_om} : 'Nova Ordem de Manutenção'}
-<div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tipo de Ativo
-<select
-id="om-tipo-ativo"
-value={tipoAtivo}
-onChange={(e) => {
-setTipoAtivo(e.target.value as 'MAQUINA' | 'MOLDE')
-setAtivoId('')
-}}
-disabled={Boolean(selectedOm)}
->
-Máquina
-Molde
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Selecione o Ativo *
-<select id="om-ativo" value={ativoId} onChange={(e) => setAtivoId(e.target.value)} disabled={Boolean(selectedOm)}>
-Selecione
-{listaAtivosAtual.map((a) => (
-{a.label}
-))}
-
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tipo Manutenção
-<select
-id="om-tipo-manut"
-value={tipoManutencao}
-onChange={(e) => setTipoManutencao(e.target.value as 'PREVENTIVA' | 'CORRETIVA' | 'PREDITIVA')}
->
-Corretiva
-Preventiva
-Preditiva
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prioridade
-<select
-id="om-prioridade"
-value={prioridade}
-onChange={(e) => setPrioridade(e.target.value as 'BAIXA' | 'MEDIA' | 'ALTA' | 'CRITICA')}
->
-Baixa
-Média
-Alta
-Crítica (Parada Total)
-
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 150px', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Técnico / Ferramenteiro
-<input id="om-tecnico" type="text" value={tecnicoResponsavel} onChange={(e) => setTecnicoResponsavel(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Custo Peças/Serv. (R$)
-<input id="om-custo" type="number" step="0.01" min="0" value={custoPecasServicos} onChange={(e) => setCustoPecasServicos(e.target.value)} />
-
-{!selectedOm && (
-)}
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Descrição da Falha / Laudo Técnico *
-<textarea id="om-desc" rows={3} value={descricaoServico} onChange={(e) => setDescricaoServico(e.target.value)} />
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void salvarOuAbrirOm()}
-disabled={!canEdit || saving || selectedOm?.status === 'CONCLUIDA'}
-style={{ flex: 1 }}
->
-{selectedOm ? 'Atualizar OM' : 'Abrir OM'}
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void concluirOm()}
-disabled={!canEdit || saving || !selectedOm || selectedOm.status === 'CONCLUIDA'}
-style={{ flex: 1 }}
->
-Concluir & Liberar Ativo
-
-
-
-
-)
+    <section className="pcp-modern-page pcp-hosted-by-synqra flex flex-col gap-4">
+      {error&&<div role="alert" className="rounded border border-rose-300 bg-rose-50 p-3 text-sm">{error}</div>}
+      <section className="grid grid-cols-1 gap-3 rounded border bg-white p-3 md:grid-cols-3">
+        <label>Buscar OM / ativo<input className="h-8 w-full rounded border px-2" value={filtroBusca} onChange={e=>setFiltroBusca(e.target.value)} onKeyDown={e=>e.key==='Enter'&&void carregarOrdens()}/></label>
+        <label>Tipo de ativo<select className="h-8 w-full rounded border px-2" value={filtroTipoAtivo} onChange={e=>setFiltroTipoAtivo(e.target.value)}><option value="TODOS">Todos</option><option value="MAQUINA">Máquina</option><option value="MOLDE">Molde</option></select></label>
+        <label>Status<select className="h-8 w-full rounded border px-2" value={filtroStatus} onChange={e=>setFiltroStatus(e.target.value)}><option value="TODOS">Todos</option><option value="ABERTA">Aberta</option><option value="EM_EXECUCAO">Em execução</option><option value="CONCLUIDA">Concluída</option><option value="CANCELADA">Cancelada</option></select></label>
+      </section>
+      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <article className="pcp-dash-card p-3"><small>Ordens de manutenção</small><strong className="block text-xl">{ordens.length}</strong></article>
+        <article className="pcp-dash-card p-3"><small>Paradas críticas</small><strong className="block text-xl">{criticasCount}</strong></article>
+        <article className="pcp-dash-card p-3"><small>OMs concluídas</small><strong className="block text-xl">{concluidasCount}</strong></article>
+        <article className="pcp-dash-card p-3"><small>Custo total</small><strong className="block text-xl">{formatBRL(custoTotalManutencao)}</strong></article>
+      </section>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.2fr_1fr]">
+        <section className="rounded border bg-white p-3"><h2 className="mb-2 font-bold">Ordens de manutenção</h2><div className="overflow-x-auto"><table className="w-full min-w-[650px] text-xs"><thead><tr><th>Nº OM</th><th>Ativo</th><th>Tipo</th><th>Prioridade</th><th>Custo</th><th>Status</th></tr></thead><tbody>
+        {ordens.map(om=><tr key={om.id} className={'border-t cursor-pointer '+(selectedOm?.id===om.id?'bg-sky-50':'')} onClick={()=>selecionarOm(om)}><td>{om.numero_om}</td><td>{om.ativo_nome}</td><td>{om.tipo_manutencao}</td><td>{om.prioridade}</td><td>{formatBRL(om.custo_pecas_servicos)}</td><td>{om.status}</td></tr>)}
+        {ordens.length===0&&<tr><td colSpan={6}>{loading?'Carregando...':'Nenhuma ordem encontrada.'}</td></tr>}</tbody></table></div></section>
+        <section className="rounded border bg-white p-4 flex flex-col gap-3"><h2 className="font-bold">{selectedOm?'Atendimento da OM '+selectedOm.numero_om:'Nova ordem de manutenção'}</h2>
+          <label>Tipo de ativo<select className="h-8 w-full rounded border px-2" value={tipoAtivo} onChange={e=>{setTipoAtivo(e.target.value as 'MAQUINA'|'MOLDE');setAtivoId('')}} disabled={Boolean(selectedOm)}><option value="MAQUINA">Máquina</option><option value="MOLDE">Molde</option></select></label>
+          <label>Ativo<select className="h-8 w-full rounded border px-2" value={ativoId} onChange={e=>setAtivoId(e.target.value)} disabled={Boolean(selectedOm)}><option value="">Selecione</option>{listaAtivosAtual.map(a=><option key={a.id} value={a.id}>{a.label}</option>)}</select></label>
+          <label>Tipo de manutenção<select className="h-8 w-full rounded border px-2" value={tipoManutencao} onChange={e=>setTipoManutencao(e.target.value as 'PREVENTIVA'|'CORRETIVA'|'PREDITIVA')}><option value="CORRETIVA">Corretiva</option><option value="PREVENTIVA">Preventiva</option><option value="PREDITIVA">Preditiva</option></select></label>
+          <label>Prioridade<select className="h-8 w-full rounded border px-2" value={prioridade} onChange={e=>setPrioridade(e.target.value as 'BAIXA'|'MEDIA'|'ALTA'|'CRITICA')}><option value="BAIXA">Baixa</option><option value="MEDIA">Média</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option></select></label>
+          <label>Técnico responsável<input className="h-8 w-full rounded border px-2" value={tecnicoResponsavel} onChange={e=>setTecnicoResponsavel(e.target.value)}/></label>
+          <label>Custo peças / serviços (R$)<input className="h-8 w-full rounded border px-2" type="number" min="0" step="0.01" value={custoPecasServicos} onChange={e=>setCustoPecasServicos(e.target.value)}/></label>
+          {!selectedOm&&<label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={bloquearMaquinaProducao} onChange={e=>setBloquearMaquinaProducao(e.target.checked)}/> Bloquear máquina durante a manutenção</label>}
+          <label>Descrição da falha / laudo técnico<textarea className="w-full rounded border p-2" rows={3} value={descricaoServico} onChange={e=>setDescricaoServico(e.target.value)}/></label>
+          <div className="flex flex-wrap gap-2"><button type="button" className="erp-btn-primary" onClick={()=>void salvarOuAbrirOm()} disabled={!canEdit||saving||selectedOm?.status==='CONCLUIDA'}>{selectedOm?'Atualizar OM':'Abrir OM'}</button><button type="button" className="erp-btn-secondary" onClick={()=>void concluirOm()} disabled={!canEdit||saving||!selectedOm||selectedOm.status==='CONCLUIDA'}>Concluir e liberar ativo</button><button type="button" className="erp-btn-secondary" onClick={novaOm}>Nova OM</button></div>
+        </section>
+      </div>
+    </section>
+  )
 }

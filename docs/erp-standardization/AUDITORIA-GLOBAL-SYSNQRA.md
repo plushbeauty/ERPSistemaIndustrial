@@ -176,3 +176,10 @@ Somente documentos temporários comprovadamente substituídos por este mestre po
 - O erro TypeScript inicial de `ModuloCadastroProdutos.tsx` foi corrigido com a abertura correta do comentário de arquivo e metadados de revisão.
 - A correção não altera migrations, tabelas, RPCs, políticas RLS ou dados.
 - Aguardar novo preview para confirmar lint, type-check, audit:all, build e verify-routes. Não marcar a recuperação como concluída até o deployment READY.
+
+
+## REV-RECUPERACAO-LINT-20261204-02
+- Vercel confirmou sete bloqueios de parsing adicionais em Comercial, Compras, Estoque, Manutenção, Capacidade Fabril, Controle de Moagem/Mistura e Troca de Molde.
+- Três páginas foram reconectadas às implementações canônicas já existentes (DashboardComercial, ComprasWorkspace e Estoque_Movimentacoes_Saldo_Almoxarifado) com seus gates de permissão originais.
+- As quatro páginas operacionais restantes tiveram o JSX reparado, preservando handlers e chamadas Supabase/RPC já existentes.
+- A validação Vercel ainda é obrigatória; não fechar até READY e testes funcionais.

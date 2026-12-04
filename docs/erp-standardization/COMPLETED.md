@@ -51,3 +51,9 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Reescritas as áreas JSX incompletas de Controle de Moagem/Mistura, Troca de Molde/Setup e Inspeção de Processo, mantendo handlers e integrações Supabase existentes.
 - Restauradas versões funcionais com permissão/isolamento preservados para Explosão MRP, Ordens de Produção, MES, Cadastro de Moldes e Terminal de Máquina.
 - Validação ainda pendente no Vercel; não declarar build aprovado até READY.
+
+
+## REV-RECUPERACAO-LINT-20261204-02 — correções submetidas, aguardando CI
+- Reconectadas as entradas de Comercial, Compras e Estoque às páginas canônicas já existentes com gates sales.read, purchases.read e export default preservados.
+- Reconstruídas as áreas JSX de Ordens de Serviço, Moagem/Mistura e Setup SMED; corrigida a interpolação de exportação da Capacidade Fabril.
+- Aguardando novo resultado do Vercel para identificar o próximo gate sem desativar validações.
