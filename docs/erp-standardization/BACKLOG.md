@@ -327,3 +327,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] FIN-002 — Auditar visual, fluxos e dados das cinco páginas financeiras recém-conectadas; comparar com as páginas legadas antes de decidir consolidação ou remoção.
 - [ ] FIN-003 — Expor as novas rotas financeiras nos menus/atalhos apropriados após validar permissões e navegação.
+
+
+- [ ] LEGACY-001 — Comparar as rotas de compatibilidade Financeiro/Fiscal/PCP com os módulos canônicos; decidir individualmente manter, consolidar ou arquivar sem perda de funcionalidade.
+- [ ] LEGACY-002 — Não expor rotas `/pageprincipal/legacy/*` nos menus; remover apenas após evidência de equivalência e atualização do manifesto.

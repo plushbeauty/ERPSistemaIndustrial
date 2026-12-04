@@ -96,6 +96,42 @@ const FinanceiroConciliacaoDetalhada = lazy(() => import('./pages/Financeiro/con
 const FinanceiroCustoPadraoDetalhado = lazy(() => import('./pages/Financeiro/custo-padrao/FinanceiroCustoPadrao'))
 const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/plano-contas/FinanceiroPlanoContas'))
 const EngenhariaRoteiroBOM = lazy(() => import('./pages/engenharia/Engenharia_Roteiro_Producao_BOM '))
+const LegacyControladoriaLucratividade = lazy(() => import('./pages/Financeiro/Controladoria_Lucratividade_Margens '))
+const LegacyFinanceiroCentralTitulos = lazy(() => import('./pages/Financeiro/Financeiro_Central_Titulos'))
+const LegacyFinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/Financeiro_Centro_de_Custos'))
+const LegacyFinanceiroConciliacaoSpace = lazy(() => import('./pages/Financeiro/Financeiro_Conciliacao_Bancaria '))
+const LegacyFinanceiroConciliacao = lazy(() => import('./pages/Financeiro/Financeiro_Conciliacao_Bancaria'))
+const LegacyFinanceiroCustoPadraoSpace = lazy(() => import('./pages/Financeiro/Financeiro_Custo_Padrao '))
+const LegacyFinanceiroCustoPadrao = lazy(() => import('./pages/Financeiro/Financeiro_Custo_Padrao'))
+const LegacyFinanceiroDRESpace = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial '))
+const LegacyFinanceiroDRE = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'))
+const LegacyFinanceiroFluxoCaixa = lazy(() => import('./pages/Financeiro/Financeiro_Fluxo_de_Caixa'))
+const LegacyFinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'))
+const LegacyFinanceiroRetificacao = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
+const LegacyFinanceiroTitulosPagar = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Pagar'))
+const LegacyFinanceiroTitulosReceber = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Receber_Baixa'))
+const LegacyFiscalAnoFiscal = lazy(() => import('./pages/Fiscal/Fiscal_Ano_Fiscal '))
+const LegacyFiscalAuditoria = lazy(() => import('./pages/Fiscal/Fiscal_Auditoria_Documental'))
+const LegacyFiscalCarteiraNFe = lazy(() => import('./pages/Fiscal/Fiscal_Carteira_NFe'))
+const LegacyFiscalCentral = lazy(() => import('./pages/Fiscal/Fiscal_Central_Integrada'))
+const LegacyFiscalClassificacao = lazy(() => import('./pages/Fiscal/Fiscal_Classificacao'))
+const LegacyFiscalEmissao = lazy(() => import('./pages/Fiscal/Fiscal_Emissao_NFe'))
+const LegacyFiscalEstorno = lazy(() => import('./pages/Fiscal/Fiscal_Estorno_Lancamentos'))
+const LegacyFiscalPendencias = lazy(() => import('./pages/Fiscal/Fiscal_Pendencias_NFe'))
+const LegacyFiscalPrevisaoCaixa = lazy(() => import('./pages/Fiscal/Fiscal_Previsao_Caixa'))
+const LegacyFiscalRazao = lazy(() => import('./pages/Fiscal/Fiscal_Razao_Geral'))
+const LegacyFiscalRegrasTributarias = lazy(() => import('./pages/Fiscal/Fiscal_Regras_Tributarias'))
+const LegacyFiscalValidacaoCompras = lazy(() => import('./pages/Fiscal/Fiscal_Validacao_Compras'))
+const LegacyPCPMES = lazy(() => import('./pages/pcp/Chao_de_Fabrica_MES'))
+const LegacyPCPTerminalOperador = lazy(() => import('./pages/pcp/Chao_de_Fabrica_Terminal_Operador'))
+const LegacyPCPEngenhariaBOM = lazy(() => import('./pages/pcp/Engenharia_Roteiro_Producao_BOM'))
+const LegacyPCPCapacidade = lazy(() => import('./pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina'))
+const LegacyPCPMRP = lazy(() => import('./pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais'))
+const LegacyPCPIndustrial = lazy(() => import('./pages/pcp/PCP_Industrial'))
+const LegacyPCPOrdens = lazy(() => import('./pages/pcp/PCP_Ordens_de_Producao'))
+const LegacyPCPGantt = lazy(() => import('./pages/pcp/PCP_Programacao_Finita_Gantt'))
+const LegacyPCPSetupParadas = lazy(() => import('./pages/pcp/PCP_Setup_Paradas_Maquina'))
+const LegacyProducaoMoldes = lazy(() => import('./pages/pcp/Producao_Moldes_Ferramentaria'))
 const AdministracaoAcessoEmpresa = lazy(() => import('./pages/configuracoes/Administracao_Acesso_Empresa'))
 const ComprasPedidosRecebimento = lazy(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'))
 const ComercialPedidosFaturamento = lazy(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'))
@@ -331,6 +367,42 @@ export default function AppEntryV2() {
               <Route path="financeiro/custo-padrao-composicao" element={<FinanceiroCustoPadraoDetalhado />} />
               <Route path="financeiro/plano-contas" element={<FinanceiroPlanoContas />} />
               <Route path="engenharia/roteiro-producao-bom" element={<EngenhariaRoteiroBOM />} />
+              <Route path="legacy/pcp/moldes-ferramentaria-legado" element={<LegacyProducaoMoldes />} />
+              <Route path="legacy/pcp/setup-paradas-maquina" element={<LegacyPCPSetupParadas />} />
+              <Route path="legacy/pcp/programacao-finita-gantt" element={<LegacyPCPGantt />} />
+              <Route path="legacy/pcp/ordens-producao-legado" element={<LegacyPCPOrdens />} />
+              <Route path="legacy/pcp/industrial-legado" element={<LegacyPCPIndustrial />} />
+              <Route path="legacy/pcp/explosao-mrp-legado" element={<LegacyPCPMRP />} />
+              <Route path="legacy/pcp/capacidade-fabril-legado" element={<LegacyPCPCapacidade />} />
+              <Route path="legacy/pcp/engenharia-bom-legado" element={<LegacyPCPEngenhariaBOM />} />
+              <Route path="legacy/pcp/terminal-operador-legado" element={<LegacyPCPTerminalOperador />} />
+              <Route path="legacy/pcp/chao-de-fabrica-mes-legado" element={<LegacyPCPMES />} />
+              <Route path="legacy/fiscal/validacao-compras" element={<LegacyFiscalValidacaoCompras />} />
+              <Route path="legacy/fiscal/regras-tributarias" element={<LegacyFiscalRegrasTributarias />} />
+              <Route path="legacy/fiscal/razao-geral" element={<LegacyFiscalRazao />} />
+              <Route path="legacy/fiscal/previsao-caixa" element={<LegacyFiscalPrevisaoCaixa />} />
+              <Route path="legacy/fiscal/pendencias-nfe" element={<LegacyFiscalPendencias />} />
+              <Route path="legacy/fiscal/estorno-lancamentos" element={<LegacyFiscalEstorno />} />
+              <Route path="legacy/fiscal/emissao-nfe" element={<LegacyFiscalEmissao />} />
+              <Route path="legacy/fiscal/classificacao" element={<LegacyFiscalClassificacao />} />
+              <Route path="legacy/fiscal/central-integrada" element={<LegacyFiscalCentral />} />
+              <Route path="legacy/fiscal/carteira-nfe" element={<LegacyFiscalCarteiraNFe />} />
+              <Route path="legacy/fiscal/auditoria-documental" element={<LegacyFiscalAuditoria />} />
+              <Route path="legacy/fiscal/ano-fiscal" element={<LegacyFiscalAnoFiscal />} />
+              <Route path="legacy/financeiro/titulos-receber-baixa" element={<LegacyFinanceiroTitulosReceber kind="RECEBER" />} />
+              <Route path="legacy/financeiro/titulos-pagar" element={<LegacyFinanceiroTitulosPagar kind="PAGAR" />} />
+              <Route path="legacy/financeiro/retificacao-auditavel" element={<LegacyFinanceiroRetificacao />} />
+              <Route path="legacy/financeiro/plano-contas" element={<LegacyFinanceiroPlanoContas />} />
+              <Route path="legacy/financeiro/fluxo-caixa" element={<LegacyFinanceiroFluxoCaixa />} />
+              <Route path="legacy/financeiro/dre-gerencial-direto" element={<LegacyFinanceiroDRE />} />
+              <Route path="legacy/financeiro/dre-gerencial-space" element={<LegacyFinanceiroDRESpace />} />
+              <Route path="legacy/financeiro/custo-padrao" element={<LegacyFinanceiroCustoPadrao />} />
+              <Route path="legacy/financeiro/custo-padrao-space" element={<LegacyFinanceiroCustoPadraoSpace />} />
+              <Route path="legacy/financeiro/conciliacao-bancaria" element={<LegacyFinanceiroConciliacao />} />
+              <Route path="legacy/financeiro/conciliacao-bancaria-space" element={<LegacyFinanceiroConciliacaoSpace />} />
+              <Route path="legacy/financeiro/centros-custo" element={<LegacyFinanceiroCentroCustos />} />
+              <Route path="legacy/financeiro/central-titulos" element={<LegacyFinanceiroCentralTitulos />} />
+              <Route path="legacy/financeiro/lucratividade-margens" element={<LegacyControladoriaLucratividade />} />
               <Route path="configuracoes/acesso-empresa" element={<AdministracaoAcessoEmpresa />} />
               <Route path="compras/pedidos-recebimento" element={<ComprasPedidosRecebimento />} />
               <Route path="comercial/pedidos-faturamento" element={<ComercialPedidosFaturamento />} />

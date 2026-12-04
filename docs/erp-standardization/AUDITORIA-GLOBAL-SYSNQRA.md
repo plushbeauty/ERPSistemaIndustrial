@@ -1271,3 +1271,11 @@ Esta pesquisa utiliza páginas públicas oficiais dos fornecedores. Não é uma 
 - Não foram alteradas tabelas, RPCs, migrations ou policies; os componentes existentes e suas verificações Supabase foram mantidos.
 - Os nomes de rota preservam as rotas financeiras que já existiam, evitando sobrescrever a conciliação bancária e o custo padrão legados antes de uma comparação funcional completa.
 - A validação do lock, TypeScript, lint e build continua pendente; não marcar como homologado até os resultados do CI/Vercel.
+
+
+## REV-LEGACY-COMPAT-ROUTES-20261204-01
+
+- Foram adicionadas rotas de compatibilidade não expostas no menu para telas legadas que ainda existem no código e precisam permanecer alcançáveis durante a auditoria comparativa.
+- Essas rotas ficam sob `/pageprincipal/legacy/*`; não substituem as rotas canônicas nem são novas entradas de menu. Servem para comparar funcionalidades, contratos e evidências antes de consolidar ou arquivar cada duplicata.
+- Não foram alteradas as consultas, RPCs, tabelas ou políticas das páginas legadas nesta etapa.
+- A permanência dessas rotas é temporária até a auditoria funcional e a decisão documentada de consolidação/arquivamento. O padrão visual global ainda precisa ser aplicado a cada página aprovada.
