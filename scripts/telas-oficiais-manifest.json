@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/FiscalIbsCbsScreen.tsx",
-      "sha": "0fd97685c91b83231479f9b087a66cbf20f5a8eb",
+      "sha": "cd1cb18c6605f37a9bbe2cf33aec0c923d344440",
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-01 — apuração, auditoria, parametrização e acesso multiempresa para NT 2026.005",
       "aprovadaEm": "2026-12-04",
