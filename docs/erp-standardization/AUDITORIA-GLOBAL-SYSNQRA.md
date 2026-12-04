@@ -188,3 +188,58 @@ Somente documentos temporários comprovadamente substituídos por este mestre po
 ## REV-MOAGEM-MISTURA-SINTAXE-20261204-01
 - Corrigida a declaração duplicada/incompleta do handler de confirmação da mistura rastreável, preservando a RPC `erp_prod_criar_mistura_rastreavel` e as validações de 100% da composição.
 - O preview anterior isolou este como o último erro de parsing do lint; aguardar o novo ciclo para confirmar os gates seguintes.
+
+
+## 10. CONTRATO VISUAL GLOBAL OBRIGATÓRIO — REFERÊNCIAS DO PROPRIETÁRIO (2026-12-04)
+
+**Autoridade visual:** duas imagens anexadas pelo proprietário em 2026-12-04. A imagem 1 define o shell global autenticado do ERP; a imagem 2 define a anatomia interna do Cadastro de Produto. A imagem 2 é o modelo de composição dos cadastros, não uma lista de campos a copiar para outros módulos.
+
+### 10.1 Shell global (imagem 1 como referência)
+
+- Barra superior navy/azul ocupando toda a largura, com lockup SYSNQRA ERP INDUSTRIAL + Plastibor à esquerda, divisor vertical, pesquisa global central, notificações com contador, ajuda, configurações e usuário autenticado à direita.
+- Navegação lateral vertical em navy, largura estável no desktop, grupos e subitens com hierarquia clara; item ativo em ciano/azul mais luminoso, sem duplicar menus dentro das páginas.
+- Conteúdo sobre superfície muito clara azul-acinzentada; identidade, empresa ativa, filial, ambiente e estado de conexão apresentados sem dados fixos ou fictícios.
+- Rodapé global navy com conexão, versão/build verificáveis e atalhos rápidos por módulos autorizados. Nunca exibir build ou estado de conexão inventado.
+- A home pública e o dashboard autenticado permanecem rotas e experiências distintas; não misturar seus componentes nem substituir uma pela outra.
+
+### 10.2 Estrutura de página e cadastro (imagem 2 como referência principal)
+
+1. **Abertura da página:** ícone de módulo, título forte, subtítulo funcional e feedback/status no lado oposto. Fundo branco ou azul muito claro, borda discreta e alinhamento consistente.
+2. **Navegação por abas:** abas horizontais compactas com ícone e rótulo, aba ativa em azul/ciano; todas as abas precisam trocar conteúdo real e manter estado/URL quando aplicável.
+3. **Identificação:** primeiro painel com código/identificador, descrição, status e agrupadores essenciais; campos obrigatórios claramente marcados.
+4. **Classificação e unidades:** categoria, família, subfamília, NCM/CEST quando aplicável, unidades comercial/estoque/compra, pesos e dimensões com larguras proporcionais ao dado.
+5. **Blocos de domínio:** Comercial, Produção/PCP, Fiscal, Estoque/Lotes/Validade, Qualidade, Fornecedores/Clientes, Anexos, Histórico e Observações. Exibir somente se fizer sentido ao módulo e houver contrato/funcionalidade real.
+6. **Grades:** cabeçalho contrastante, linhas claras, ações de linha visíveis e acessíveis, textos à esquerda e valores/quantidades/pesos à direita com números tabulares; não substituir tabelas operacionais por cartões decorativos.
+7. **Barra de ações:** ações persistentes no topo ou rodapé conforme fluxo; Novo, Salvar, Atualizar, Excluir/Inativar, Duplicar, Imprimir e Voltar somente quando suportadas pela regra de negócio e permissão. Excluir exige confirmação; Salvar tem loading e feedback.
+8. **Painel lateral de contexto:** status, disponibilidade, validações, última alteração e responsável apenas quando esses dados vierem do sistema; sem indicadores inventados.
+
+### 10.3 Geometria, densidade e comportamento
+
+- Base desktop: canvas 1536×1024 das referências; o layout deve adaptar-se sem corte em 1366px, 1440px, tablet e celular.
+- Controles de formulário padrão: 32px (h-8); exceções documentadas por ergonomia, leitura, toque ou componente especializado. Não reduzir alvos de toque em tablet/mobile para cumprir densidade.
+- Tipografia funcional compacta: labels em torno de 10–11px, conteúdo de campos em torno de 12–13px; títulos de página com hierarquia de 22–26px no desktop. Preservar legibilidade e WCAG 2.2 AA.
+- Grids com colunas responsivas, min-width: 0, larguras por função e alinhamento label/campo/lookup; nunca forçar mesma largura para código, descrição, data, valor, quantidade ou identificador.
+- Painéis com fundo branco, borda azul-acinzentada fina, radius discreto e sombra leve; cabeçalhos de seção navy/teal ou marcador vertical azul, conforme a composição da imagem de referência.
+- Cores de ação semânticas: navy/azul para ação primária, ciano/teal para navegação/seleção, verde para sucesso/ativo, âmbar para alerta/pendência, vermelho para exclusão/erro/bloqueio. Cor nunca substitui rótulo textual.
+- Barra de ações e rodapé devem respeitar fluxo de teclado, foco visível, contraste, estados disabled/loading e ordem lógica de leitura.
+- Estados obrigatórios por página: carregando, vazio, erro, sucesso, sem permissão, offline e conflito/concorrência quando aplicável.
+
+### 10.4 Regras de adaptação por domínio
+
+- Não copiar campos de Produto para Clientes, Fornecedores, Serviços, BOM, Ferramentais, Financeiro, Fiscal, RH, PCP ou Qualidade.
+- Antes de desenhar, mapear tabela/view/RPC, campos, FKs, constraints, RLS, empresa_id, RBAC, validações, ações e consumidores do dado.
+- Se um campo não existir no contrato, não o exibir como se persistisse; registrar lacuna e propor mudança de banco separadamente, sem migration automática.
+- A aparência é uniforme; o conteúdo, as abas e as ações são específicos ao processo.
+- Não criar mocks, dados de exemplo ou mensagens de sucesso sem confirmação de persistência.
+
+### 10.5 Matriz de evidência visual por rota
+
+Para cada rota real, registrar screenshot desktop/tablet/mobile; nome do componente efetivamente renderizado; shell; abas; seções; geometria; ações; estados; acessibilidade; integração; status do lock; e referência de comparação. Uma rota só recebe status CONCLUÍDA depois de todas as abas/estados aplicáveis terem evidência.
+
+**Revisão:** REV-PADRAO-VISUAL-GLOBAL-20261204-01 — Autor FernandoSch — Data 2026-12-04 — Status REFERÊNCIA VISUAL OBRIGATÓRIA; implementação global pendente de auditoria por rota.
+
+## 11. CONSOLIDAÇÃO DOS DOCUMENTOS DE AUDITORIA ANTERIORES
+
+O proprietário determinou um documento global único. Os documentos em docs/auditoria/ devem ser consolidados neste documento antes de sua remoção: preservar achados, prioridades, evidências, hashes, referências e pendências não duplicadas. Não apagar logs de auditoria funcionais do ERP, scripts/fixtures de CI, locks/manifests, migrations, políticas RLS, trilhas de auditoria ou documentos operacionais exigidos por workflows. Antes de excluir um Markdown antigo, pesquisar referências no repositório e migrar seu conteúdo útil; registrar os caminhos e hashes removidos no histórico deste documento.
+
+**Status nesta revisão:** consolidação iniciada; remoção dos cinco Markdown antigos ainda não executada porque a revisão integral de seus conteúdos e referências cruzadas precisa ser concluída primeiro.

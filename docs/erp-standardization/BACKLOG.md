@@ -303,3 +303,17 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] BUILD-007 — Testar fluxos Comercial, Compras, Estoque e Manutenção após reconexão às páginas canônicas.
 
 - [ ] BUILD-008 — Confirmar lint sem erros após corrigir a declaração do handler de mistura rastreável.
+
+
+## P0 — Padrão visual global do proprietário (2026-12-04)
+
+- [ ] UI-GLOBAL-001 — Aplicar o shell da imagem 1 e a anatomia de cadastro da imagem 2 como contrato visual para todas as rotas elegíveis, preservando home pública e dashboard autenticado separados.
+- [ ] UI-GLOBAL-002 — Gerar inventário atualizado de 100% das rotas e componentes renderizados; identificar aliases, wrappers, páginas órfãs e rotas que compartilham componente sem presumir equivalência funcional.
+- [ ] UI-GLOBAL-003 — Classificar as 223 telas atualmente protegidas pelo manifesto (baseline do contrato SYNQRA-R-20261103-01) e demais páginas; não editar nem recalcular hashes protegidos sem revisão explícita e compatível com os gates.
+- [ ] UI-GLOBAL-004 — Auditar cada aba, modal, grade, estado, ação e breakpoint de cada rota, com evidência desktop/tablet/mobile e verificação funcional.
+- [ ] UI-GLOBAL-005 — Consolidar documentos em docs/auditoria/ no documento mestre antes de remover os Markdown históricos, após busca de referências; preservar scripts, locks, migrations, políticas e auditoria operacional.
+- [ ] UI-GLOBAL-006 — Corrigir o gate verify:official-screens-lock: os arquivos listados sem rota precisam ser classificados e conectados ao roteador correto ou tratados conforme contrato; não remover entradas nem desativar o verificador.
+- [ ] UI-GLOBAL-007 — Resolver o hash divergente de src/pages/cadastro-produtos/FormFichaTecnica.tsx em relação ao lock oficial por procedimento aprovado, sem atualizar hash para mascarar falha.
+- [ ] UI-GLOBAL-008 — Corrigir o fluxo de build/preview e obter verify:production, checks GitHub e deployment Vercel READY antes de liberar qualquer alteração.
+
+**Critério de saída:** não marcar esta iniciativa como concluída por padronização CSS global isolada. Cada rota deve ter evidência funcional, visual e de segurança registrada em AUDITORIA-GLOBAL-SYSNQRA.md e somente então ser movida para COMPLETED.
