@@ -122,3 +122,44 @@ Estado lido diretamente no código do SHA `511c4d2f9b512ed21ffea53ede42da53bd88e
 | SYS-008 | Auditoria e limpeza de telas/documentos legados | PENDENTE | Dependências, rotas, imports, histórico e locks conferidos antes de remoção |
 
 Atualizar os estados acima somente com evidência. Acrescentar linhas de histórico em cada commit relevante; não apagar entradas antigas.
+
+
+## 10. Revisão funcional da Home e governança documental — 2026-12-04
+
+### REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02
+- Arquivo alterado: `src/PublicIndustrialHome.tsx`.
+- Asset preservado: `public/images/ImagemPrincipal/principal.png`; nenhum carrossel foi reintroduzido.
+- Implementação: oito hotspots sobre os cartões da arte (PCP, Qualidade, Estoque, Compras, Vendas, Expedição, RH e Relatórios); clique abre modal acessível com detalhes, fluxo e resultados; Esc/backdrop fecham e o foco retorna; removido o `scrollIntoView` como ação do clique.
+- Rotas dos oito cartões conferidas no roteador `src/AppEntryV2.tsx`: `/pcp`, `/qualidade`, `/estoque`, `/compras`, `/vendas`, `/expedicao/portaria`, `/rh`, `/relatorios`.
+- CSS novo: `src/styles/home-module-hotspots-20261204.css`.
+- Lock oficial atualizado em ambos os contratos: `scripts/telas-oficiais-manifest.json` e a lista `oficiais` em `scripts/verify-official-screens-lock.mjs`. Hash Git blob da Home: `c5733072b1b33388117b5b806dae3c1f7f382d9b`. A atualização foi restrita à Home, por ordem explícita do proprietário; nenhum outro hash foi alterado.
+- Commits: `5c74556b0574e19613e8c5806d1f8926a917ec27` (Home); `b56c54238e879176ec00ebe95136bbe7a70d59a6` (CSS); `b62785913064396f581ebc901f46d89d87f716c1` (import CSS); `9064497f5594cbe76bac1ddbb1c6a7c5424ca373` (manifesto); `ed9c0fe7abf3fc0199e6c35f5ab09b169a089c32` (lock executável).
+- Falha CI observada no SHA `9064497f5594cbe76bac1ddbb1c6a7c5424ca373`: `verify:official-screens-lock` ainda continha o hash anterior em uma lista hardcoded separada; o manifesto sozinho não era suficiente. Corrigido no commit `ed9c0fe7`. O novo CI e o novo Preview ainda precisam confirmar o resultado.
+- Último Preview após a correção do lock, no momento do registro: deployment `dpl_8e71a4ZxsHzS1Yhj6pktfp4LhHJG`, URL `https://erp-sistema-industrial-420n1plkz-plushbeauty.vercel.app`, estado QUEUED. Não declarar build validado.
+
+### REV-PADRAO-VISUAL-SYSNQRA-OURO-2026-02
+- Documento preservado e consolidado: `docs/visual-redesign-2026.md`.
+- Conteúdo consolidado: paleta navy/teal, dimensões do shell e taskbar, controles 32px, raio 8px, hierarquia tipográfica compacta, ações azul/teal, Home com arte única, modal de módulos/login, tablets por setor e WCAG 2.2 AA.
+- Commit: `f0b2fccef0b8bac1be0074cc7a207c5cad50769f`.
+- Instruções permanentes atualizadas: `AGENTS.md` commit `22f06471952569665ba78da0f3cbf129223353b4`; `.github/copilot-instructions.md` commit `f0c5978f1b169c8a25f7436b9c39db149ba41493`. Ambas exigem consultar este registro e gravar a revisão na própria página e neste histórico.
+
+### Inventário de documentação para limpeza solicitada
+- Inventário recursivo desta branch encontrou **171 itens** sob `docs/`, entre arquivos e diretórios.
+- A árvore contém documentos antigos de arquitetura, auditoria, erros/backlog, matrizes de rota/teste, instruções de banco, SQL auxiliar e arquivos Vue legados arquivados.
+- O proprietário ordenou remover a documentação antiga, preservando o Padrão Visual e este registro operacional. A limpeza ainda não foi executada: antes de excluir, concluir a consolidação das informações de segurança, contratos de banco, pendências, aprovações e evidências que ainda não foram resumidas aqui. Não apagar migrations ativas em `supabase/migrations`, scripts de CI, manifestos, políticas ou código-fonte.
+- Referências de continuidade encontradas nos documentos antigos:
+  - Auditoria estática anterior: 392 declarações de rota; 243 fontes de página em `src/pages`; 223 telas no manifesto oficial.
+  - Auditoria visual anterior: 105 arquivos com estilos locais detectados e 231 arquivos com controles sem altura estática detectável; são alertas heurísticos, não falhas visuais comprovadas.
+  - Backlog de 2026-12-04 aponta reconciliação da branch `main`: run 47396388869 falhou no lock por páginas sem alcançabilidade e hashes divergentes em `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`; não recalcular esses hashes.
+  - Run 47391147690 registrou `EISDIR` no resolvedor de imports lazy; PR #354 está aberto e deve ser avaliado contra a branch-base antes de integrar.
+  - Run 47399144458 teve sucesso no SHA `2f6e4a55264231e329c35af4b77ff150fbf51ff9`; é evidência daquele SHA, não do HEAD atual.
+  - PRs relevantes consultados em 2026-12-04: #331 (Home hotspots, draft), #338 (Home aprovada/lock), #352 (tablets, draft), #353 (login modal/tela teste, draft), #349 (PCP/MES), #354 (lazy imports) e #275 (Planos/cadastro). Todos estavam abertos e não mesclados no momento da consulta; suas bases são diferentes e não podem ser mescladas em lote sem reavaliar diffs/dependências.
+- Assets existentes em `public/images` no inventário atual: 16 arquivos; a imagem principal está presente. Não foram encontrados assets próprios por plano Start/Industrial/Enterprise nem imagens de cada módulo em `public/images/tela-principal/modulos`; as pastas criadas no PR #331 tinham apenas placeholders. O acervo pesquisado na Library trouxe capturas de Cadastro de Produto, não as artes dos planos. Não inventar ou substituir por imagens fictícias; localizar os originais enviados antes de concluir os tiles de planos.
+
+### Estado após esta revisão
+- Home: código corrigido e commitado; validação CI/Preview pendente após a correção do lock hardcoded.
+- Planos com imagens próprias: pendente por ausência de assets confirmados.
+- Login modal central: pendente; PR #353 contém uma tentativa ainda não integrada.
+- Tablets por setor: pendente de integração e validação; PR #352 draft.
+- Auditoria completa de 392 rotas e testes autenticados: pendente.
+- Limpeza de 171 itens de documentação: pendente de consolidação final e execução controlada.
