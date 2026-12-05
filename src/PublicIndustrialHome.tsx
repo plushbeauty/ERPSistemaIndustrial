@@ -1,9 +1,10 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-HOME-IMAGEM-UNICA-20261204-01
- * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO — restaurar a abertura aprovada com imagem única e manter
- * uma imagem estática na abertura da página pública.
+ * @REVISAO: REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02
+ * @FINALIDADE: Exibir a arte institucional única e permitir abrir detalhes flutuantes dos módulos.
+ * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04.
+ * @REGISTRO_MUDANCAS: Hotspots acessíveis sobre os oito cartões da arte; modal de detalhes com rotas reais verificadas; removido scroll forçado para a seção de detalhes.
  *
  * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
  * Não há rotação automática, temporizador, indicadores ou slides alternados.
@@ -12,7 +13,7 @@
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -56,6 +57,7 @@ const modules: Module[] = [
   { key: 'fiscal', title: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
   { key: 'financeiro', title: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
   { key: 'compras', title: 'Compras e Fornecedores', description: 'Solicitações, requisições, cotações e pedidos.', Icon: Truck },
+  { key: 'vendas', title: 'Vendas', description: 'Clientes, pedidos, orçamentos e acompanhamento comercial.', Icon: BarChart3 },
   { key: 'comissoes', title: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
   { key: 'rh', title: 'RH e Departamento Pessoal', description: 'Colaboradores, jornada, custo de hora e competências.', Icon: Users },
   { key: 'engenharia', title: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
@@ -73,6 +75,36 @@ const plans = [
 ] as const
 
 const productMenuModules: Module[] = modules.slice(0, 9)
+
+// Destinos confirmados no roteador atual (src/AppEntryV2.tsx). Não usar caminhos de protótipos antigos.
+const moduleRoutes: Record<string, string> = {
+  pcp: '/pcp',
+  qualidade: '/qualidade',
+  estoque: '/estoque',
+  compras: '/compras',
+  vendas: '/vendas',
+  expedicao: '/expedicao/portaria',
+  rh: '/rh',
+  indicadores: '/relatorios',
+  financeiro: '/financeiro',
+  fiscal: '/fiscal',
+  recebimento: '/compras/pedidos-recebimento',
+  metrologia: '/qualidade/metrologia',
+  documentos: '/qualidade/documentos',
+  'chao-fabrica': '/pcp/tablet-operador',
+  comissoes: '/financeiro/comissoes',
+}
+
+const imageHotspots = [
+  { key: 'pcp', left: 2, top: 57.7 },
+  { key: 'qualidade', left: 26.1, top: 57.7 },
+  { key: 'estoque', left: 50.4, top: 57.7 },
+  { key: 'compras', left: 74.7, top: 57.7 },
+  { key: 'vendas', left: 2, top: 74.3 },
+  { key: 'expedicao', left: 26.1, top: 74.3 },
+  { key: 'rh', left: 50.4, top: 74.3 },
+  { key: 'indicadores', left: 74.7, top: 74.3 },
+] as const
 
 type ModuleDetail = { items: string[]; flow: string[]; results: string[] }
 
@@ -133,7 +165,7 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-function StaticHeroImage() {
+function StaticHeroImage({ onSelectModule }: { onSelectModule: (module: Module) => void }) {
   return (
     <section id="inicio" className="ph-static-hero" aria-label="SYSNQRA ERP Industrial">
       <img
@@ -145,6 +177,23 @@ function StaticHeroImage() {
         fetchPriority="high"
         decoding="async"
       />
+      <div className="ph-home-hotspots" aria-label="Áreas clicáveis dos módulos na imagem principal">
+        {imageHotspots.map(hotspot => {
+          const module = modules.find(item => item.key === hotspot.key)
+          if (!module) return null
+          return (
+            <button
+              key={hotspot.key}
+              className="ph-home-hotspot"
+              type="button"
+              style={{ left: `${hotspot.left}%`, top: `${hotspot.top}%` }}
+              aria-label={`Abrir detalhes do módulo ${module.title}`}
+              title={`Abrir ${module.title}`}
+              onClick={() => onSelectModule(module)}
+            />
+          )
+        })}
+      </div>
     </section>
   )
 }
@@ -153,12 +202,31 @@ export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
+  const [moduleDialogOpen, setModuleDialogOpen] = useState(false)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
+  const moduleDialogCloseRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!moduleDialogOpen) return
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.body.style.overflow = 'hidden'
+    moduleDialogCloseRef.current?.focus()
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setModuleDialogOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [moduleDialogOpen])
 
   const openModule = (m: Module) => {
     setSelectedModule(m)
     setMenuOpen(false)
-    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    setModuleDialogOpen(true)
   }
 
   return <main className="sgq-public-home">
@@ -184,7 +252,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <StaticHeroImage />
+    <StaticHeroImage onSelectModule={openModule} />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -305,5 +373,53 @@ export default function PublicIndustrialHome() {
       <a href="#planos">Ver planos</a>
       <a href="/contato">Falar com atendimento</a>
     </div>}
+
+    {moduleDialogOpen && selectedModule && (() => {
+      const m = selectedModule
+      const Icon = m.Icon
+      const detail = moduleDetails[m.key] ?? genericDetail(m)
+      const route = moduleRoutes[m.key]
+      return (
+        <div
+          className="ph-module-modal-backdrop"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) setModuleDialogOpen(false)
+          }}
+        >
+          <section className="ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title">
+            <header className="ph-module-modal-header">
+              <span className="ph-module-icon"><Icon size={22} aria-hidden="true" /></span>
+              <div>
+                <span className="ph-module-modal-eyebrow">MÓDULO DO SYSNQRA ERP INDUSTRIAL</span>
+                <h2 id="ph-module-modal-title">{m.title}</h2>
+              </div>
+              <button ref={moduleDialogCloseRef} className="ph-module-modal-close" type="button" aria-label="Fechar detalhes do módulo" onClick={() => setModuleDialogOpen(false)}><X size={19} /></button>
+            </header>
+            <p className="ph-module-modal-summary">{m.description}</p>
+            <div className="ph-module-modal-grid">
+              <article>
+                <h3>O que este módulo contempla</h3>
+                <ul>{detail.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+              <article>
+                <h3>Fluxo de trabalho</h3>
+                <ol>{detail.flow.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, '0')}</b>{item}</li>)}</ol>
+              </article>
+              <article>
+                <h3>O que você acompanha</h3>
+                <ul>{detail.results.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+            </div>
+            <footer className="ph-module-modal-footer">
+              <span>Apresentação do módulo · Operações reais exigem autenticação e permissão da empresa.</span>
+              {route
+                ? <a href={`/login?returnTo=${encodeURIComponent(route)}`}>Acessar módulo <ArrowRight size={15} /></a>
+                : <span className="ph-module-modal-unavailable">Acesso disponível pelo menu após entrar no ERP</span>}
+            </footer>
+          </section>
+        </div>
+      )
+    })()}
   </main>
 }
