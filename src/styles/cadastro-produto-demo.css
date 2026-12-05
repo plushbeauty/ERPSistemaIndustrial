@@ -1,4 +1,4 @@
-/* @AUTOR: FernandoSch | REV-TELA-TESTE-CADASTRO-PRODUTO-20261203-01 */
+/* @AUTOR: FernandoSch | REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-02 */
 .cp-demo{--cp-navy:#003e5b;--cp-blue:#006b96;--cp-cyan:#12a9c4;--cp-line:#d5e2ee;--cp-ink:#10243d;min-height:100vh;background:#edf4fb;color:var(--cp-ink);font:13px Inter,Arial,sans-serif;padding-bottom:0}
 .cp-demo *{box-sizing:border-box}.cp-demo button{font:inherit;cursor:pointer}
 .cp-demo-ribbon{height:25px;display:flex;justify-content:center;align-items:center;gap:18px;background:#fff4d8;color:#855b10;font-size:10px;font-weight:800}.cp-demo-ribbon span{display:flex;align-items:center;gap:5px}.cp-demo-ribbon b{font-weight:700}
