@@ -16,3 +16,5 @@ export { controladoriaTabletModules } from './Controladoria/controladoriaTabletM
 export { rhTabletModules } from './RH/rhTabletModules'
 
 export { default as PCPTabletMenuModal } from './PCP/PCPTabletMenuModal'
+
+export { diretoriaTabletModules } from './Diretoria/diretoriaTabletModules'
