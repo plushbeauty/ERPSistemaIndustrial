@@ -282,3 +282,19 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [ ] CAD-FICHA-001 — Main ainda contém o texto interno antigo no cabeçalho de `FormFichaTecnica.tsx` e divergência de hash oficial.
 - [ ] PCP-REV-001 — Main mantém a revisão anterior em `PCPIndustrial.tsx`; a revisão nova do commit `6f9c7d4` está somente na cadeia de branch. Recuperar o código funcional do commit pai antes de atualizar registro.
 - [ ] QA-LOCK-001 — Run `47459120586`: reset/tenant contract PASS; official screens lock FAIL (59 caminhos sem alcance e 2 hashes divergentes); gates posteriores SKIPPED. Sem evidência de TypeScript/lint/build/rotas.
+
+
+## Auditoria dos deployments ERROR — atualização 2026-12-05
+
+A análise dos commits de Preview está registrada em `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md` §§9–12.
+
+- [ ] IBS/CBS: migração e tela existem em commits/branches, mas a rota protegida não está em main; o commit de rota usa caminho diferente e permissionCode `finance.read`, a confirmar no módulo Fiscal.
+- [ ] Login modal: implementado na branch de recuperação e preservado o `LoginBootstrap`/Supabase session gate; aguarda Preview e teste browser.
+- [ ] Tela teste de produto: componente e CSS de demonstração estão apenas na cadeia de Preview; ainda não integrados em main. Não substitui cadastro real e não persiste.
+- [ ] Ficha Técnica: correção de cabeçalho público e revisão técnica ainda não aplicadas em main; a sincronização de hash é posterior e não constitui correção funcional.
+- [ ] Home: a referência do deployment READY `3C2o8WXYV` foi restaurada em componente separado; o commit `e31b805` em si apenas sincronizou hashes de recebimento/separação. A Home e modal estão na PR #360, ainda sem Preview READY.
+- [ ] Financeiro: histórico de baixas/paginação e correção JSX do commit `4c4f6d5` não foram aplicados em main.
+- [ ] Cadastro de Produtos: cabeçalho TSX inválido permanece em main; commit de correção está apenas na cadeia de Preview.
+- [ ] PCP: correção de validação de quantidade defeituosa, aba por rota e datas locais está no commit pai `b8558e85`, mas não em main; commit `6f9c7d4` só sincronizou manifesto.
+- [ ] CI: no HEAD atual da recuperação, reset/tenant PASS; official screens lock FAIL com 59 fontes sem rota e 2 hashes divergentes; gates TypeScript/lint/build/rotas não executaram.
+- [ ] Vercel: sem Preview READY para HEAD da recuperação; limitação de build-rate-limit observada.
