@@ -269,3 +269,16 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - [ ] UI-002 — Reaberto como bloqueador P0 de integração: o workflow `ERP Industrial CI` run `47457237233`, commit base `33c8b3aefee2e1b62e149d1a88db78f754afa407`, falhou em `verify:official-screens-lock` antes dos gates TypeScript/ESLint/build. O log identificou 59 arquivos sem alcançabilidade pelo grafo de imports dos entrypoints e 2 divergências de hash em telas do Cadastro de Produtos. Lista literal, hashes e estado dos checks: `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md`. **Não concluído:** falta classificar cada arquivo e decidir integração/arquivo histórico com preservação de funcionalidade; hashes não foram alterados.
 - [ ] QA-040 — Pendente: os gates posteriores foram `SKIPPED` nesse run; não há evidência desse commit para type-check, lint, auditorias, lazy imports, build, verify:build, rotas ou Preview.
+
+
+## Atualização — auditoria da intenção dos deployments (2026-12-05)
+
+- [ ] HOME-001 — Home aprovada no deployment `3C2o8WXYV` foi restaurada em componente separado e apontada em `AppBootstrap`; contrato reset passou no run `47459120586`. Pendente: Preview Vercel e teste visual/funcional real. Referência: `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md`.
+- [ ] AUTH-001 — Login central em modal não está aplicado em main. Implementar sem retirar `LoginBootstrap`, `supabase.auth.getSession()` ou AccessGate.
+- [ ] DEMO-001 — Tela de Teste de Cadastro de Produto e CSS responsivo existem somente na branch de origem; main não tem página, CSS ou rota. Integrar como demonstração sem persistência.
+- [ ] FISCAL-IBSCBS-001 — Main contém `src/pages/Fiscal/FiscalIbsCbsScreen.tsx`, mas não contém rota IBS/CBS. O commit de rota usa caminho diferente e permissão `finance.read`; confirmar permissionamento Fiscal antes de adaptar.
+- [ ] FIN-BAIXAS-001 — A seção de histórico de baixas e correção JSX do commit `4c4f6d5` não estão aplicadas em main. A aba atual mostra parcelas abertas sem histórico.
+- [ ] CAD-PROD-001 — Main ainda tem cabeçalho TSX inválido em `ModuloCadastroProdutos.tsx` (ausência de `/**`) e divergência de hash oficial.
+- [ ] CAD-FICHA-001 — Main ainda contém o texto interno antigo no cabeçalho de `FormFichaTecnica.tsx` e divergência de hash oficial.
+- [ ] PCP-REV-001 — Main mantém a revisão anterior em `PCPIndustrial.tsx`; a revisão nova do commit `6f9c7d4` está somente na cadeia de branch. Recuperar o código funcional do commit pai antes de atualizar registro.
+- [ ] QA-LOCK-001 — Run `47459120586`: reset/tenant contract PASS; official screens lock FAIL (59 caminhos sem alcance e 2 hashes divergentes); gates posteriores SKIPPED. Sem evidência de TypeScript/lint/build/rotas.
