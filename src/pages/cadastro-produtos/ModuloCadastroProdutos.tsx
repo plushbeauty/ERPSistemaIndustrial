@@ -1,3 +1,4 @@
+/**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-27
  * @REVISAO: REV-PRODUTOS-TELA-UNICA-20261127-02 — aba sincronizada com a URL (?aba=), menu de abas único,
