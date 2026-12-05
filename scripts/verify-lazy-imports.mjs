@@ -64,7 +64,18 @@ function resolveLocalImport(file, spec) {
     const names = fs.readdirSync(directory)
     const insensitive = names.find(name => name.toLowerCase() === wanted.toLowerCase())
     if (insensitive) {
-      return { path: path.join(directory, insensitive), exactCase: false }
+      const matched = path.join(directory, insensitive)
+      const matchedStat = fs.statSync(matched)
+      if (matchedStat.isDirectory()) {
+        for (const ext of ['.tsx', '.ts', '.jsx', '.js']) {
+          const indexFile = path.join(matched, `index${ext}`)
+          if (fs.existsSync(indexFile) && fs.statSync(indexFile).isFile()) {
+            return { path: indexFile, exactCase: false }
+          }
+        }
+      } else if (matchedStat.isFile()) {
+        return { path: matched, exactCase: false }
+      }
     }
   }
   return null
