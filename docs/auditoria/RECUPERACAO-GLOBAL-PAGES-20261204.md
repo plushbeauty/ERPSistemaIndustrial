@@ -219,3 +219,42 @@ Foram restaurados, sem sobrescrever a página pública congelada:
 - A validação em navegador (clique real em cada hotspot, abertura/fechamento do modal, foco/teclado, redirecionamento com sessão e responsividade) ainda depende do Preview deste branch.
 - O status READY do deployment de referência é stale e não valida o código restaurado nesta branch.
 - Não alterar o hash congelado de `src/PublicIndustrialHome.tsx`; ele permanece intacto.
+
+
+## 9. Auditoria de intenção — commits associados aos deployments ERROR enviados pelo proprietário
+
+A descrição do commit foi tratada como requisito funcional a conferir, não como prova de conclusão. O status abaixo compara os arquivos do commit com a árvore atual de `main` (`33c8b3a...`) e, quando possível, a rota/código atual.
+
+| Commit / intenção declarada | Evidência no commit | Estado em main | Decisão |
+|---|---|---|---|
+| `52cdb23` — integrar rota protegida IBS/CBS | Adiciona import lazy de `FiscalIbsCbsScreen`, gate `finance.read` e rota `/pageprincipal/fiscal/ibs-cbs`; o commit contém `src/pages/FiscalIbsCbsScreen.tsx` no caminho raiz | Main contém outra implementação em `src/pages/Fiscal/FiscalIbsCbsScreen.tsx`, mas não há import/rota IBS-CBS em `AppEntryV2` | NÃO APLICADO. Antes de integrar, confirmar permissão fiscal correta e usar o caminho canônico existente; não criar segunda implementação |
+| `18761fa`, `a5a9809`, `879381b` — login central em modal na Home | `a5a9809` implementa estado, foco, Escape, trap de Tab e usa `IndustrialLoginDirect`; `879381b` cria CSS; `18761fa` faz `/login` renderizar a Home | Main mantém `LoginBootstrap` como tela separada e a Home ativa é a versão antiga; não há `industrial-login-modal.css` | NÃO APLICADO. A alteração de `18761fa` isoladamente remove o `getSession()` do bootstrap e quebraria o lock; implementar modal sem remover o gate de sessão |
+| `14abf7e`, `0ca09db` — Tela de Teste de Cadastro de Produto | Cria `CadastroProdutoDemo.tsx` e CSS responsivo; a própria tela declara que é demonstração sem persistência | Main não contém a página, CSS ou rota | NÃO APLICADO. Se integrada, deve ficar claramente marcada como demonstração, sem substituir o cadastro real |
+| `424a7d6`, `f694286` — preservar fonte IBS/CBS fora do build | Remove a implementação do runtime e a arquiva em `docs/archive/pending-pages/FiscalIbsCbsScreen.tsx.txt` | Main ainda mantém `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` como TSX válido e não roteado | NÃO REPRODUZIDO. Não arquivar automaticamente: a implementação atual é diferente e deve ser revisada para integração segura |
+| `9064497` — sincronizar hash da Home após revisão autorizada | Atualiza hash do manifesto para `PublicIndustrialHome.tsx` na branch de origem | Main conserva o arquivo antigo e o hash antigo; o contrato `verify:approved-ui-lock` também congela esse arquivo | NÃO APLICADO. A restauração da Home de referência foi feita em componente separado, preservando o arquivo congelado |
+| `c6da750`, `f943959`, `dce9f10` — remover termo interno e revisar Ficha Técnica | Atualiza cabeçalho/revisão e remove expressão interna do metadado; commit posterior ajusta hash oficial | Main ainda contém a expressão antiga no cabeçalho e a divergência de hash permanece | NÃO APLICADO. Correção pontual identificada; precisa integrar código e revisão correspondentes antes de sincronizar o manifesto |
+| `83991ca`, `16346fa` — corrigir cabeçalho TSX de Cadastro de Produtos e registrar revisão | Restaura abertura `/**`, atualiza revisão para correção sintática; manifesto da branch passa a apontar para o novo blob | Main ainda começa com `* @AUTOR` sem `/**` e mantém hash divergente | NÃO APLICADO. Bloqueador de sintaxe confirmado; correção tem que preceder os gates de TypeScript |
+| `4c4f6d5`, `16346fa` — Financeiro: fechar seção e exibir histórico de baixas | Adiciona seção de histórico de liquidações na aba BAIXAS e corrige fechamento JSX; manifesto da branch aponta para o blob corrigido | Main mostra parcelas em aberto, mas não mostra a seção de histórico de baixas; blob diverge do commit corrigido | NÃO APLICADO. Requisito funcional ausente em main, não apenas erro de build |
+| `6f9c7d4` — revisão de PCP Industrial (gravação, conferência, rota e datas) | Atualiza manifesto para revisão `REV-PCP-GRAVACAO-CONFERENCIA-ROTA-DATA-20261204-01`; o código correspondente está no commit pai `b8558e85...` | Main mantém blob e revisão antigos `REV-PCP-CHIPE-DE-BANCO-REAL-20261105-01` | NÃO APLICADO. Buscar e revisar o código do commit pai antes de integrar; o commit de hash sozinho não implementa a correção |
+| `b95166a`, `ea6e8b0`, `511c4d2`, `829597b` — consolidação documental | Alteram apenas documentos de engenharia/auditoria no branch de consolidação | Não constituem implementação funcional das páginas; a branch documental não é `main` | DOCUMENTAÇÃO, NÃO FEATURE. Manter os documentos como evidência; não contar como correção funcional |
+
+### 9.1 Conclusão da auditoria de intenção
+
+As mensagens dos commits representam entregas funcionais específicas. Em `main`, as entregas de Home, login modal, tela de teste, rota IBS/CBS, correção de Financeiro, correção do cabeçalho de Cadastro de Produtos, revisão da Ficha Técnica e revisão de PCP não estão integralmente aplicadas. Algumas existem somente em branches de Preview que aparecem como ERROR ou READY/STALE; isso não as torna integradas à linha principal.
+
+### 9.2 Próxima sequência de implementação
+
+1. Concluir e validar a restauração da Home aprovada na branch atual.
+2. Implementar login modal na Home mantendo o bootstrap de sessão Supabase e o contrato de autenticação.
+3. Integrar Tela de Teste em rota pública separada, sem persistência nem substituição do cadastro real.
+4. Corrigir os dois bloqueadores do Cadastro de Produtos com revisão correspondente; reconciliar o manifesto apenas com a revisão autorizada e conteúdo exato.
+5. Integrar a seção de histórico de baixas do Financeiro e validar paginação/valores reais.
+6. Recuperar a correção PCP do commit pai de `6f9c7d4`, com teste de gravação, rota e data.
+7. Integrar IBS/CBS após validar caminho canônico, permissão de Fiscal e escopo RLS; manter `PENDENTE_VALIDACAO` até homologação.
+8. Reexecutar os gates na ordem, sem promover branch que pare no lock oficial.
+
+## 10. Resultado de CI da restauração da Home
+
+- Run `47458965409` no commit `38b2d442...`: falhou no contrato de reset porque o script antigo exigia a importação da Home congelada como componente ativo. A Home congelada foi preservada; o contrato foi atualizado para verificar a nova Home aprovada como rota ativa.
+- Run `47459120586` no commit `3e391a78...`: **Reset and tenant contract PASS**; falhou no passo seguinte, `verify:official-screens-lock`, pelas mesmas 59 fontes sem alcançabilidade e pelas duas divergências de hash de `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`. Todos os gates posteriores, inclusive TypeScript, ESLint, build e rotas, foram pulados.
+- A listagem Vercel para a branch `fix/auditoria-pages-recovery-20261204` ainda não retornou Preview. Logo, não há validação visual/funcional em Vercel para esta restauração.
