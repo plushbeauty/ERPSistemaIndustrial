@@ -145,7 +145,6 @@ const ChaoFabricaMES = lazy(() => import('./pages/producao/chao-fabrica-mes/Chao
 const PCPOrdensProducaoPage = lazy(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'))
 const PCPExplosaoMRPPage = lazy(() => import('./pages/pcp/explosao-mrp/PCPExplosaoMRP'))
 const ControleMoagemMistura = lazy(() => import('./pages/pcp/controle-moagem-mistura/ControleMoagemMistura'))
-const DiretoriaPainelExecutivo = lazy(() => import('./pages/diretoria/painel-executivo/DiretoriaPainelExecutivo'))
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -418,7 +417,7 @@ export default function AppEntryV2() {
               <Route path="pcp/ordens-producao" element={<PCPOrdensProducaoPage />} />
               <Route path="pcp/explosao-mrp" element={<PCPExplosaoMRPPage />} />
               <Route path="pcp/controle-moagem-mistura" element={<ControleMoagemMistura />} />
-              <Route path="diretoria/painel-executivo" element={<DiretoriaPainelExecutivo />} />
+              <Route path="diretoria/painel-executivo" element={<Navigate to="/pageprincipal/relatorios" replace />} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
@@ -647,7 +646,7 @@ export default function AppEntryV2() {
               <Route path="tabela-precos" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
               <Route path="tabelas-preco" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
               <Route path="catalogo" element={<Navigate to="/pageprincipal/vendas/catalogo-digital" replace />} />
-              <Route path="relatorios" element={<DiretoriaDashboard />} />
+              <Route path="relatorios" element={<ModulePermissionGate permissionCode="reports.read"><DiretoriaDashboard /></ModulePermissionGate>} />
               <Route path="fiscal/previsao-caixa" element={<QualityPlanGate><FiscalPrevisaoCaixa /></QualityPlanGate>} />
               <Route path="fiscal/carteira-nfe" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="fiscal/impostos" element={<QualityPlanGate><FiscalImpostos /></QualityPlanGate>} />
