@@ -1,7 +1,7 @@
 /*
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-04
- * @REVISAO: REV-TABLET-COMPACTO-20261104-01 — ordem do proprietário: "o tablet qualidade muito grande, diminuir ... arrumar os cards".
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-TABLET-COMPACTO-20261204-02 — ordem do proprietário: "o tablet qualidade muito grande, diminuir ... arrumar os cards".
  *           O botão-cartão deixou de ser esmagado pela régua de 30px (exclusão :not(.module-tablet-panel *) em
  *           erp-design-system-2026.css e erp-compact-global.css) e o desenho encolheu: painel 1120px, coluna 142px,
  *           ícone 34px, card ~124px de altura e a descrição cabe na coluna (antes max-width 190px > 170px estourava a linha).
@@ -135,7 +135,7 @@
 .module-tablet-card {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 40px;
   align-items: center;
   justify-content: flex-start;
   gap: 5px;
