@@ -286,3 +286,14 @@ Para cada commit listado no histórico de deployments, o relatório deve conter:
 8. pendência e próximo passo.
 
 Não contar commits de manifesto/documentação como feature implementada. Commit que apenas sincroniza hash não comprova correção funcional. Commit de tela de demonstração não equivale ao cadastro produtivo. Remover arquivo do build e arquivá-lo não equivale a entregar a funcionalidade. Status READY/STALE não comprova que a funcionalidade foi validada na versão atual.
+
+
+## 13. Correção sintática reconciliada em 2026-12-05
+
+- A revisão do histórico confirmou que o commit assinado e verificado `97a3e17bcf464c699d0b67003d2ea0bcce42b83f` removeu acidentalmente o delimitador inicial `/**` de `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx` (diff de 119 linhas: 60 adições e 59 remoções). A alteração de 2026-11-27 foi preservada; somente o delimitador foi restaurado.
+- A correção foi registrada no commit `812211b43f8c95412fdcf4d85ad42e49bf5078f4`. O hash de conteúdo retornado pelo GitHub foi aplicado literalmente ao manifesto no commit `17b1dc04f67d040f249d44b7473fd65d09f61530`; nenhum hash foi calculado ou inventado manualmente.
+- A entrada do manifesto descreve a correção e mantém a validação de build pendente. A reconciliação não declara homologação visual/funcional.
+- Os dois workflows acionados pelo push foram cancelados pela política de concorrência antes da execução dos gates. Portanto, esta correção ainda não possui resultado de CI.
+- A divergência de `FormFichaTecnica.tsx` continua sem reconciliação. As 59 páginas sem alcançabilidade continuam classificadas como pendência; não foram criadas rotas ou permissões artificiais.
+- A rota e os arquivos da demonstração `CadastroProdutoDemo`/CSS não foram encontrados nesta branch nos caminhos verificados. Integração pendente; não foi criado CSS vazio nem substituído o cadastro real.
+- Os comandos ESLint, TypeScript, `audit:all` e build continuam sem resultado neste SHA, pois o gate anterior interrompeu a execução antes deles.
