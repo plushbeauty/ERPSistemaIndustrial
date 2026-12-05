@@ -179,3 +179,43 @@ Comparação de `main` (`33c8b3aefee2e1b62e149d1a88db78f754afa407`) com `fix/mes
 - O branch contém correções relevantes de PCP/MES e integrações, mas a estratégia de arquivamento/remoção e o histórico divergente não podem ser incorporados em bloco porque a ordem atual exige preservar conteúdo e funcionalidades, sem apagar páginas apenas para satisfazer o gate.
 - Decisão desta auditoria: **não mesclar PR #349 nem sua cadeia (#351/#352/#353) às cegas**. Reaproveitar somente correções isoladas após comparar cada arquivo com o main, preservar código completo em histórico quando comprovadamente substituído, validar a página canônica e revisar o impacto em rotas/menu/segurança.
 - A existência de arquivos stubs, mesmo que importáveis, não comprova que as páginas estejam funcionais. Os caminhos substitutos precisam ser avaliados pelo conteúdo real e pela persistência Supabase.
+
+
+## 8. Auditoria de intenção do deployment de referência — Home aprovada
+
+### Fonte e evidência
+
+- Deployment Vercel: `dpl_3C2o8WXYVhKLj9VCopkCwugFdHvm`
+- URL Preview READY (stale): `https://erp-sistema-industrial-72vpebojp-plushbeauty.vercel.app`
+- Branch de origem: `feat/moagem-reaproveitamento-it-ac-001-20261201`
+- Commit de origem: `e31b8055c0929e0f8c8de1fa05a78b354b8e00ad`
+- Mensagem real do commit: `chore(manifest): sincroniza revisões de recebimento e separação`
+- Diff real do commit: somente `scripts/telas-oficiais-manifest.json`, duas entradas de hash para `EstoqueSeparacao.tsx` e `RecebimentoMateriais.tsx`. Portanto, o commit em si não foi um commit de implementação da Home; o deployment é a referência de estado da aplicação naquele SHA.
+- No snapshot desse deployment, `src/AppBootstrap.tsx` roteava `/` e `/home` para `PublicIndustrialHomeRedesign`, envolvido pelo `PublicSiteShell`.
+- A Home dessa referência era `src/PublicIndustrialHomeRedesign.tsx` com revisão anterior `REV-HOME-IMAGEM-UNICA-20261129-01`, imagem única sem carrossel, oito hotspots clicáveis e modal de detalhes com navegação para os módulos.
+- A arte `public/images/ImagemPrincipal/principal.png` no snapshot de referência tem Git blob SHA `cead4a9ca7c82013b0ae1d4be44bc7304f7efa98`. O arquivo atual em main `public/images/principal.png` tem o mesmo blob SHA e tamanho (2.194.233 bytes), logo a arte é idêntica; o caminho mudou.
+
+### Regressão confirmada em main
+
+No `main` auditado:
+- `src/PublicIndustrialHomeRedesign.tsx`, `src/components/layout/PublicSiteShell.tsx` e os dois CSS correspondentes não existiam.
+- `src/AppBootstrap.tsx` direcionava `/` e `/home` para `PublicIndustrialHome` (versão pública antiga, com carrossel/estrutura distinta).
+- `src/PublicIndustrialHome.tsx` é arquivo congelado no contrato visual; foi preservado sem alteração.
+
+### Correção aplicada na branch de recuperação
+
+Foram restaurados, sem sobrescrever a página pública congelada:
+- `src/PublicIndustrialHomeRedesign.tsx`, com cabeçalho de revisão `REV-HOME-IMAGEM-UNICA-DEPLOY-3C2O8WXYV-20261204-01`, finalidade, autoria, data, fonte de referência e status explicitamente em validação.
+- `src/components/layout/PublicSiteShell.tsx` e `src/styles/public-site-shell.css`.
+- `src/styles/public-industrial-home-redesign.css`.
+- `src/AppBootstrap.tsx` agora aponta `/` e `/home` para a Home restaurada, envolvida pelo shell público. O fluxo `/login`, LoginBootstrap, sessão Supabase e AccessGate foram mantidos.
+- A referência de imagem foi ajustada para `/images/principal.png`, caminho existente no main com o mesmo blob SHA da arte original.
+- Os caminhos de imagens ilustrativas dos modais são opcionais; o componente já oculta a imagem quando o asset não existe, preservando o conteúdo e o modal.
+- Criado `tests/public-home-redesign.test.mjs` para validar a imagem, oito hotspots, presença da página na rota pública, alvos de rotas e fallback de imagem opcional.
+
+### Limites da validação
+
+- A comparação estática confirmou que os oito alvos existem como rotas aninhadas no `AppEntryV2` atual.
+- A validação em navegador (clique real em cada hotspot, abertura/fechamento do modal, foco/teclado, redirecionamento com sessão e responsividade) ainda depende do Preview deste branch.
+- O status READY do deployment de referência é stale e não valida o código restaurado nesta branch.
+- Não alterar o hash congelado de `src/PublicIndustrialHome.tsx`; ele permanece intacto.
