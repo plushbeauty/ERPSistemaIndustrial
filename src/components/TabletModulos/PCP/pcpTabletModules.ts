@@ -1,5 +1,5 @@
 /** @AUTOR: FernandoSchu · REV-TABLET-MODULOS-20261202-02 — catálogo de atalhos PCP centralizado. */
-import { BarChart3, Boxes, ClipboardCheck, ClipboardList, Factory, Gauge, Recycle, Wrench } from 'lucide-react'
+import { BarChart3, Boxes, ClipboardList, Gauge, Recycle, Wrench } from 'lucide-react'
 import type { TabletModuleItem } from '../types'
 
 export const pcpTabletModules: readonly TabletModuleItem[] = [
@@ -11,6 +11,4 @@ export const pcpTabletModules: readonly TabletModuleItem[] = [
   { label: 'Fichas de processo', description: 'Consulte e mantenha fichas de produção.', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
   { label: 'Roteiro de operações', description: 'Operações e roteiros de fabricação.', route: '/pageprincipal/pcp/roteiros', icon: Boxes },
   { label: 'Carga e capacidade', description: 'Acompanhe capacidade e carga produtiva.', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
-  { label: 'Postos de trabalho', description: 'Consulte os postos cadastrados.', route: '/pageprincipal/chao-de-fabrica/postos', icon: Factory },
-  { label: 'Portal do operador', description: 'Acesso operacional do chão de fábrica.', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: ClipboardCheck },
 ]
