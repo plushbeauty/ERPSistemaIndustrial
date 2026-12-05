@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 280,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -388,6 +388,14 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/CadastroProdutoDemo.tsx",
+      "sha": "87e830b8d07d59bea804267f57c66fe202894d41",
+      "autor": "FernandoSch",
+      "revisao": "REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "DEMONSTRAÇÃO VISUAL ISOLADA — NÃO PERSISTE DADOS."
+    },
+    {
       "path": "src/pages/CalibracaoIndustrial.tsx",
       "sha": "592c2cde29b2893c3de0ddebdf010a686de2e624",
       "autor": "FernandoSch",
@@ -444,12 +452,28 @@
       "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-09 — commit individual registrado; build e validação em produção pendentes."
     },
     {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "caca66c3308927eb2ed30346cce4636a99444af7",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
       "path": "src/pages/ComercialSuprimentos.tsx",
       "sha": "f0ed6797e75e4fb30caf8009f2998d207c0f633c",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "19647dc802c962182414ef45950685a45efd33b4",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMPRAS-PEDIDOS-RECEBIMENTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
       "path": "src/pages/ComprasAjuda.tsx",
@@ -538,6 +562,14 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
+      "sha": "d4b10908719bcfff11516008c2237bfea0cb3d0a",
+      "autor": "FernandoSch",
+      "revisao": "REV-ADMIN-ACESSO-IMPORTS-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/configuracoes/ConfiguracaoBackups.tsx",
@@ -668,6 +700,14 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
+      "sha": "6f70d4c6c3e14466b1e4ff8af981b3cf7a4d376e",
+      "autor": "FernandoSch",
+      "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
       "path": "src/pages/DiretoriaDashboard.tsx",
       "sha": "87967dda3dea183adfdbd5520dac154fae8cc34a",
       "autor": "FernandoSch",
@@ -682,6 +722,14 @@
       "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08 (\"vc ficou de arrumar a page controle de documentos\"): o cabeçalho branco duplicado saiu e a abertura passa a ser o card navy padrão do shell; contadores e Atualizar ficam na barra de seleção; as três tabelas entram na régua clara global. Consultas, RPCs e as 7 abas não mudaram.",
       "aprovadaEm": "2026-11-02",
       "statusAprovacao": "ESTRUTURA DE 7 ABAS AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-02"
+    },
+    {
+      "path": "src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx",
+      "sha": "3a6ed79e1751e4a03a676a406cb18320c08aafbc",
+      "autor": "FernandoSch",
+      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
       "path": "src/pages/EngenhariaBOM.tsx",
@@ -730,6 +778,14 @@
       "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
       "aprovadaEm": "2026-11-02",
       "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "837279428698c279efd560471042fa45eb74f9a9",
+      "autor": "FernandoSch",
+      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-CANONICO-20261204-04",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE REDIRECIONADA PARA EstoqueAlmoxarifadoCompact; VALIDAÇÃO VISUAL PENDENTE."
     },
     {
       "path": "src/pages/EstoqueAjustes.tsx",
@@ -828,6 +884,166 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "c29f0fc3e0893b49b478114c7063603343e3682d",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-03",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "3d9fb22bff85cf6f3519775d2780e053153aab92",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CENTROS-CUSTO-JSX-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
+      "sha": "0c54901c4de8da645fff500cb1eebbaa5267a50a",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CONCILIACAO-DETALHADA-JSX-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx",
+      "sha": "1a228110d21990ddf03bb2683589eaab9b4cc191",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-LUCRATIVIDADE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
+      "sha": "662b2c840eaf3e8f2eb09a5d41158c16d09b9d00",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-03",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "ffc52b05b5bf5821d41f586529e2e9644a695019",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-VISUAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; VALIDAÇÃO FUNCIONAL E HOMOLOGAÇÃO PENDENTES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
+      "sha": "68a1ca8f841e9c3d15c2dd9b0412aec0ad4a859d",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CENTRAL-TITULOS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
+      "sha": "1e1870989a561471722ea9b21d76c75acdf1f845",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CENTROS-CUSTO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria .tsx",
+      "sha": "b961c7407a8681cfa828191b5b358a38040e8de0",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CONCILIACAO-SPACE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria.tsx",
+      "sha": "37212d79a255d3710c7a406160c7f72af34816c8",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CONCILIACAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao .tsx",
+      "sha": "8ae53c1d9502d61d32c197b309bf3c376171498f",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CUSTO-PADRAO-SPACE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao.tsx",
+      "sha": "133f6b3e15dca93c05e84bd19495349f7d27d70e",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-CUSTO-PADRAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx",
+      "sha": "f498c927cd55e9de09169e6d09fe69ee94fb19a4",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-DRE-SPACE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
+      "sha": "6b201d16d2d4947be20c730db803d738a7cd5b0d",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-DRE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Fluxo_de_Caixa.tsx",
+      "sha": "291bd2bec7975bce461a5d72188826a1b80c7945",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-FLUXO-CAIXA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
+      "sha": "b43c0d47da5707e07e97c6e5b2ad996ba7984399",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-PLANO-CONTAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
+      "sha": "ad473502dbeb0846ae4f01bf7a7ca0232a8fc92e",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-RETIFICACAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx",
+      "sha": "82607c2aea6035b5000dd9519c3e82093f90867c",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-PAGAR-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/Financeiro_Titulos_Receber_Baixa.tsx",
+      "sha": "f8d357c70b407093cf9a14290ed01ba6c3404ebf",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-RECEBER-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "02b6ef8f6f45fbae92e11563a8562d0e8960b6bc",
+      "autor": "FernandoSch",
+      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-03",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
+    },
+    {
       "path": "src/pages/FinanceiroCustoOP.tsx",
       "sha": "7d6bfa3917cd28e759c9193210e4d0ff0beb8715",
       "autor": "FernandoSch",
@@ -882,6 +1098,102 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx",
+      "sha": "c67866522e89791d8c7d5a1c6d1b96961f70f012",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-ANO-FISCAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Auditoria_Documental.tsx",
+      "sha": "8c2ce449f5da848fcdde1d2437c914e4e0973388",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-AUDITORIA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Carteira_NFe.tsx",
+      "sha": "b6a088b7c560598aa18c5411dbbcd479f060c1c8",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-CARTEIRA-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Central_Integrada.tsx",
+      "sha": "607d8dd2e142c3318b66aadbc2232cd4f5a5dc44",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-CENTRAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Classificacao.tsx",
+      "sha": "cfd682c43aaf2dd0ccdab89a2f28847394fb63ff",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-CLASSIFICACAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Emissao_NFe.tsx",
+      "sha": "7f108eaadf77bf8243dd3e9de30518b50922d212",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-EMISSAO-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx",
+      "sha": "0c449fb4c48f50c7ef8ef99e5df8ab830866ccb0",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-ESTORNO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx",
+      "sha": "488d4535ad1038822268be21db081983d4e42990",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-PENDENCIAS-NFE-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx",
+      "sha": "ac28d1b31d4977782a448513131c3b5445c6a49f",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-PREVISAO-CAIXA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Razao_Geral.tsx",
+      "sha": "fe135d67d9063cd27c51066cf7e026c8b3496e53",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-RAZAO-GERAL-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx",
+      "sha": "34b469b93b463bffa0f2f2c759fd61276ab8a84e",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-REGRAS-TRIBUTARIAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+    },
+    {
+      "path": "src/pages/Fiscal/Fiscal_Validacao_Compras.tsx",
+      "sha": "58d94271191e41f2d81d19cf1f954fd1b5db19a7",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-LEGACY-VALIDACAO-COMPRAS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
     {
       "path": "src/pages/FiscalCarteiraNFe.tsx",
@@ -986,6 +1298,14 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/manutencao/manutencao/rdensServico.tsx",
+      "sha": "683477348a0aff489ce26da431fa579cae718358",
+      "autor": "FernandoSch",
+      "revisao": "REV-MANUTENCAO-ORDENS-SERVICO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
       "path": "src/pages/manutencao/ManutencaoIndicadores.tsx",
@@ -1100,6 +1420,22 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
+      "sha": "1d743525ecf0467723d771c284ce72d8c8456129",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-MES-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "a65fab6daa2721e0495c9e497c7d7bf0de728c1c",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-MOAGEM-MISTURA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
       "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
       "autor": "FernandoSch",
@@ -1108,12 +1444,92 @@
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
     {
+      "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "6013c953c46e916104d9271c917f0c50156bf926",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-LEGACY-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "TELA PCP LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "ef9cfc9d518b716b548e70a65706004d79f74571",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-EXPLOSAO-MRP-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "4295aa41451de5ecee800645c4ef84d145e93477",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-ORDENS-PRODUCAO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx",
+      "sha": "2d73f3a29db9093862be18c80fb90b9677b0f2df",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-CAPACIDADE-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx",
+      "sha": "b268549b08d177de5448208a19040cef4cf71e15",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-MRP-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Industrial.tsx",
+      "sha": "7758c53595a8debdb308b39d2ddeb438bf955f14",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-INDUSTRIAL-STYLES-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",
+      "sha": "71b3699255a68f2fda4566646c854258ec6852f7",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-ORDENS-STYLES-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx",
+      "sha": "7c7643ec419729bcb9580b877f6c218af1e26578",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-GANTT-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/pcp/PCP_Setup_Paradas_Maquina.tsx",
+      "sha": "0391875a1ca0ccf9fbc6075e15ed9f9f4e80dc0a",
+      "autor": "FernandoSch",
+      "revisao": "REV-PCP-SETUP-PARADAS-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
       "sha": "04ee3c957e9bd3b880e868bf1316435985b04198",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/pcp/Producao_Moldes_Ferramentaria.tsx",
+      "sha": "fdc892817f9ad65478e88976c3cf00aeb1865cf1",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-MOLDES-IMPORTS-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
     },
     {
       "path": "src/pages/PCPAgendaMaquinas.tsx",
@@ -1260,6 +1676,38 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "5d7319cc5b88302aeabbac6c915af3495cbb2975",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-CHAO-FABRICA-MES-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "534657fa52347d611e51ee84a80e672183ed1190",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-MOLDES-FERRAMENTARIA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "5e8d31b5a436bc7d0dfb6f11466ea1e2930d638d",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-TROCA-MOLDE-IMPORTS-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "346b51a897ee2da0317ce759803429c9035d9335",
+      "autor": "FernandoSch",
+      "revisao": "REV-PRODUCAO-TERMINAL-MAQUINA-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
+    },
+    {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
       "sha": "e1675b1679a560e455ca63efa925c4f1d5c4c9fd",
       "autor": "FernandoSch",
@@ -1290,6 +1738,14 @@
       "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o documento controlado A4 com a revisão, o conteúdo e a trilha de versões gravados no banco",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
+      "sha": "5f6e5b97775c341fccf6d17efa6099e6c6f22fc8",
+      "autor": "FernandoSch",
+      "revisao": "REV-QUALIDADE-INSPECAO-PROCESSO-20261204-01",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
       "path": "src/pages/qualidade/MetrologiaIndustrial.tsx",
@@ -1786,454 +2242,6 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
-    },
-    {
-      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "ffc52b05b5bf5821d41f586529e2e9644a695019",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-DRE-GERENCIAL-VISUAL-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; VALIDAÇÃO FUNCIONAL E HOMOLOGAÇÃO PENDENTES."
-    },
-    {
-      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "c29f0fc3e0893b49b478114c7063603343e3682d",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-03",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
-      "sha": "3d9fb22bff85cf6f3519775d2780e053153aab92",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CENTROS-CUSTO-JSX-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
-      "sha": "0c54901c4de8da645fff500cb1eebbaa5267a50a",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CONCILIACAO-DETALHADA-JSX-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "662b2c840eaf3e8f2eb09a5d41158c16d09b9d00",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-CUSTO-PADRAO-JSX-20261204-03",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "02b6ef8f6f45fbae92e11563a8562d0e8960b6bc",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-PLANO-CONTAS-JSX-20261204-03",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
-      "sha": "6f70d4c6c3e14466b1e4ff8af981b3cf7a4d376e",
-      "autor": "FernandoSch",
-      "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "a65fab6daa2721e0495c9e497c7d7bf0de728c1c",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-MOAGEM-MISTURA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
-      "sha": "ef9cfc9d518b716b548e70a65706004d79f74571",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-EXPLOSAO-MRP-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "4295aa41451de5ecee800645c4ef84d145e93477",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-ORDENS-PRODUCAO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
-      "sha": "5d7319cc5b88302aeabbac6c915af3495cbb2975",
-      "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-CHAO-FABRICA-MES-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "534657fa52347d611e51ee84a80e672183ed1190",
-      "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-MOLDES-FERRAMENTARIA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "5e8d31b5a436bc7d0dfb6f11466ea1e2930d638d",
-      "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-TROCA-MOLDE-IMPORTS-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
-      "sha": "346b51a897ee2da0317ce759803429c9035d9335",
-      "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-TERMINAL-MAQUINA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
-      "sha": "5f6e5b97775c341fccf6d17efa6099e6c6f22fc8",
-      "autor": "FernandoSch",
-      "revisao": "REV-QUALIDADE-INSPECAO-PROCESSO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/manutencao/manutencao/rdensServico.tsx",
-      "sha": "683477348a0aff489ce26da431fa579cae718358",
-      "autor": "FernandoSch",
-      "revisao": "REV-MANUTENCAO-ORDENS-SERVICO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "caca66c3308927eb2ed30346cce4636a99444af7",
-      "autor": "FernandoSch",
-      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
-      "sha": "19647dc802c962182414ef45950685a45efd33b4",
-      "autor": "FernandoSch",
-      "revisao": "REV-COMPRAS-PEDIDOS-RECEBIMENTO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/configuracoes/Administracao_Acesso_Empresa.tsx",
-      "sha": "d4b10908719bcfff11516008c2237bfea0cb3d0a",
-      "autor": "FernandoSch",
-      "revisao": "REV-ADMIN-ACESSO-IMPORTS-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx",
-      "sha": "3a6ed79e1751e4a03a676a406cb18320c08aafbc",
-      "autor": "FernandoSch",
-      "revisao": "REV-ENGENHARIA-ROTEIRO-BOM-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
-      "path": "src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx",
-      "sha": "1a228110d21990ddf03bb2683589eaab9b4cc191",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-LUCRATIVIDADE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Central_Titulos.tsx",
-      "sha": "68a1ca8f841e9c3d15c2dd9b0412aec0ad4a859d",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CENTRAL-TITULOS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx",
-      "sha": "1e1870989a561471722ea9b21d76c75acdf1f845",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CENTROS-CUSTO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria .tsx",
-      "sha": "b961c7407a8681cfa828191b5b358a38040e8de0",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CONCILIACAO-SPACE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Conciliacao_Bancaria.tsx",
-      "sha": "37212d79a255d3710c7a406160c7f72af34816c8",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CONCILIACAO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao .tsx",
-      "sha": "8ae53c1d9502d61d32c197b309bf3c376171498f",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CUSTO-PADRAO-SPACE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Custo_Padrao.tsx",
-      "sha": "133f6b3e15dca93c05e84bd19495349f7d27d70e",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-CUSTO-PADRAO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx",
-      "sha": "f498c927cd55e9de09169e6d09fe69ee94fb19a4",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-DRE-SPACE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx",
-      "sha": "6b201d16d2d4947be20c730db803d738a7cd5b0d",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-DRE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Fluxo_de_Caixa.tsx",
-      "sha": "291bd2bec7975bce461a5d72188826a1b80c7945",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-FLUXO-CAIXA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx",
-      "sha": "b43c0d47da5707e07e97c6e5b2ad996ba7984399",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-PLANO-CONTAS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
-      "sha": "ad473502dbeb0846ae4f01bf7a7ca0232a8fc92e",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-RETIFICACAO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx",
-      "sha": "82607c2aea6035b5000dd9519c3e82093f90867c",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-PAGAR-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Financeiro/Financeiro_Titulos_Receber_Baixa.tsx",
-      "sha": "f8d357c70b407093cf9a14290ed01ba6c3404ebf",
-      "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-TITULOS-RECEBER-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx",
-      "sha": "c67866522e89791d8c7d5a1c6d1b96961f70f012",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-ANO-FISCAL-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Auditoria_Documental.tsx",
-      "sha": "8c2ce449f5da848fcdde1d2437c914e4e0973388",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-AUDITORIA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Carteira_NFe.tsx",
-      "sha": "b6a088b7c560598aa18c5411dbbcd479f060c1c8",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-CARTEIRA-NFE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Central_Integrada.tsx",
-      "sha": "607d8dd2e142c3318b66aadbc2232cd4f5a5dc44",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-CENTRAL-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Classificacao.tsx",
-      "sha": "cfd682c43aaf2dd0ccdab89a2f28847394fb63ff",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-CLASSIFICACAO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Emissao_NFe.tsx",
-      "sha": "7f108eaadf77bf8243dd3e9de30518b50922d212",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-EMISSAO-NFE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx",
-      "sha": "0c449fb4c48f50c7ef8ef99e5df8ab830866ccb0",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-ESTORNO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx",
-      "sha": "488d4535ad1038822268be21db081983d4e42990",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-PENDENCIAS-NFE-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx",
-      "sha": "ac28d1b31d4977782a448513131c3b5445c6a49f",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-PREVISAO-CAIXA-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Razao_Geral.tsx",
-      "sha": "fe135d67d9063cd27c51066cf7e026c8b3496e53",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-RAZAO-GERAL-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx",
-      "sha": "34b469b93b463bffa0f2f2c759fd61276ab8a84e",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-REGRAS-TRIBUTARIAS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/Fiscal/Fiscal_Validacao_Compras.tsx",
-      "sha": "58d94271191e41f2d81d19cf1f954fd1b5db19a7",
-      "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-LEGACY-VALIDACAO-COMPRAS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
-    },
-    {
-      "path": "src/pages/pcp/Chao_de_Fabrica_MES.tsx",
-      "sha": "1d743525ecf0467723d771c284ce72d8c8456129",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-MES-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx",
-      "sha": "6013c953c46e916104d9271c917f0c50156bf926",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-LEGACY-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "TELA PCP LEGADA EM AUDITORIA COM ROTA DE COMPATIBILIDADE; HOMOLOGAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx",
-      "sha": "2d73f3a29db9093862be18c80fb90b9677b0f2df",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-CAPACIDADE-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx",
-      "sha": "b268549b08d177de5448208a19040cef4cf71e15",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-MRP-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Industrial.tsx",
-      "sha": "7758c53595a8debdb308b39d2ddeb438bf955f14",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-INDUSTRIAL-STYLES-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Ordens_de_Producao.tsx",
-      "sha": "71b3699255a68f2fda4566646c854258ec6852f7",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-ORDENS-STYLES-20261204-02",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx",
-      "sha": "7c7643ec419729bcb9580b877f6c218af1e26578",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-GANTT-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/PCP_Setup_Paradas_Maquina.tsx",
-      "sha": "0391875a1ca0ccf9fbc6075e15ed9f9f4e80dc0a",
-      "autor": "FernandoSch",
-      "revisao": "REV-PCP-SETUP-PARADAS-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/pcp/Producao_Moldes_Ferramentaria.tsx",
-      "sha": "fdc892817f9ad65478e88976c3cf00aeb1865cf1",
-      "autor": "FernandoSch",
-      "revisao": "REV-PRODUCAO-MOLDES-IMPORTS-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE."
-    },
-    {
-      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
-      "sha": "837279428698c279efd560471042fa45eb74f9a9",
-      "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-MOVIMENTACAO-SALDO-CANONICO-20261204-04",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE REDIRECIONADA PARA EstoqueAlmoxarifadoCompact; VALIDAÇÃO VISUAL PENDENTE."
     }
   ]
 }
