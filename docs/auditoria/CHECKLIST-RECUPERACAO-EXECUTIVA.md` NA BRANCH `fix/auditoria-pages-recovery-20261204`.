@@ -1,0 +1,61 @@
+# CHECKLIST EXECUTIVO DE RECUPERAÇÃO — SYSNQRA ERP INDUSTRIAL
+**Branch:** `fix/auditoria-pages-recovery-20261204`
+**Projeto Supabase:** `zsklkydlawgvwgnvxwwx`
+**Padrão Visual:** `docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md` + `Padrao_Visual_Azul_Global.css`
+
+## REGRAS DE EXECUÇÃO PARA O AGENTE
+1. **ZERO RODEIOS NO CHAT:** Não escreva relatórios longos nem justificativas na conversa. Execute as alterações diretamente nos arquivos, marque `[x]` neste checklist e registre qualquer nota técnica exclusivamente na seção **Diário Técnico** abaixo.
+2. **ZERO DADOS FICTÍCIOS:** Nunca use mocks ou colunas inexistentes. Mantenha isolamento por `empresa_id` e RLS real.
+3. **PROIBIDO FALSIFICAR HASHES:** Nunca altere hashes para mascarar divergências.
+4. **NFS-e TRAVADA:** Manter `docs/fiscal/ESPECIFICACAO-NFSE-PADRAO-NACIONAL-20261108.md` como **NÃO IMPLEMENTAR** até conclusão desta recuperação.
+
+---
+
+## FASE 1 — CONTRATOS BASE E ERROS DE COMPILAÇÃO
+- [x] Cabeçalho TSX de `ModuloCadastroProdutos.tsx` corrigido
+- [x] Hashes de `ModuloCadastroProdutos.tsx` e `FormFichaTecnica.tsx` auditados e reconciliados
+- [x] `PublicIndustrialHomeRedesign` e `LoginBootstrap` (modal `/login`) alinhados nos contratos
+- [x] Gate de nomenclatura pública (`verify:public-naming`) aprovado
+- [x] Remoção do wrapper incompatível `PCPOrdensProducao.tsx` e restauração de `PCPOrdens.tsx`
+- [ ] Resgatar `CadastroProdutoDemo` e seu CSS em rota pública separada (sem misturar com o cadastro real)
+
+---
+
+## FASE 2 — RECONCILIAÇÃO DAS 57 PÁGINAS SEM ALCANÇABILIDADE (`verify:official-screens-lock`)
+> Para cada arquivo pendente: (a) se for evolução válida, gravar na página canônica, conectar rota + menu + permissão RBAC e excluir versão velha duplicada; (b) se for arquivo morto/legado já substituído, confirmar zero referências e excluir.
+
+### Lote A — Fiscal (13 arquivos, incluindo IBS/CBS)
+- [ ] Conectar `FiscalIbsCbsScreen.tsx` na rota oficial, menu Fiscal e permissão RBAC (validando `erp_empresas`, `erp_produtos`, `erp_fiscal_documentos` e RLS por `empresa_id`)
+- [ ] Reconciliar ou remover os demais 12 arquivos pendentes do módulo Fiscal
+
+### Lote B — Financeiro (20 arquivos)
+- [ ] Reconciliar ou remover os 20 arquivos pendentes do módulo Financeiro (conectando rotas, menu e RBAC nas telas válidas)
+
+### Lote C — PCP (12 arquivos) e Produção (4 arquivos)
+- [ ] Reconciliar ou remover os 12 arquivos pendentes de PCP e 4 de Produção
+
+### Lote D — Demais Módulos (8 arquivos)
+- [ ] Estoque (2 arquivos)
+- [ ] Comercial (1 arquivo)
+- [ ] Compras (1 arquivo)
+- [ ] Configurações (1 arquivo)
+- [ ] Diretoria (1 arquivo)
+- [ ] Engenharia (1 arquivo)
+- [ ] Manutenção (1 arquivo)
+
+---
+
+## FASE 3 — GATES FINAIS E HOMOLOGAÇÃO VERCEL
+- [ ] `verify:official-screens-lock` PASS (0 arquivos órfãos)
+- [ ] `tsc --noEmit` PASS (0 erros)
+- [ ] `eslint` PASS (0 erros e 0 warnings)
+- [ ] `audit:all` (`audit:brutal`, `audit:global`, `audit:interactions`) PASS
+- [ ] `npm run build:vercel` PASS
+- [ ] Preview Vercel da branch `fix/auditoria-pages-recovery-20261204` com status **READY**
+- [ ] Validação no navegador: Home (`PublicIndustrialHomeRedesign`), Login Modal, IBS/CBS, Financeiro, PCP/MES e isolamento multi-empresa
+- [ ] Merge seguro na branch `main`
+
+---
+
+## DIÁRIO TÉCNICO DO AGENTE (REGISTRAR AQUI EM VEZ DE FALAR NO CHAT)
+- *Agente: registre aqui de forma objetiva o que foi alterado, removido ou corrigido em cada lote.*
