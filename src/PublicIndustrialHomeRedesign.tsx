@@ -8,6 +8,7 @@
  * A arte original foi preservada byte a byte; no main ela existe em /images/principal.png (mesmo Git blob SHA).
  */
 import { useEffect, useRef, useState } from 'react'
+import IndustrialLoginDirect from './IndustrialLoginDirect'
 import {
   ArrowUpRight,
   BarChart3,
@@ -21,6 +22,7 @@ import {
   X,
 } from 'lucide-react'
 import './styles/public-industrial-home-redesign.css'
+import './styles/industrial-login-modal.css'
 
 const modules = [
   {
@@ -126,8 +128,14 @@ const hotspots = [
 
 export default function PublicIndustrialHomeRedesign() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [loginOpen, setLoginOpen] = useState(() => window.location.pathname === '/login')
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
+  const loginCloseRef = useRef<HTMLButtonElement>(null)
+  const loginDialogRef = useRef<HTMLElement>(null)
+  const loginParams = new URLSearchParams(window.location.search)
+  const loginReturnTo = loginParams.get('returnTo') || undefined
+  const loginMasterMode = loginParams.get('mode') === 'master'
   const selectedModule = modules.find(module => module.key === selectedKey)
 
   useEffect(() => {
@@ -158,6 +166,45 @@ export default function PublicIndustrialHomeRedesign() {
       previousFocus?.focus()
     }
   }, [selectedModule])
+
+  const closeLogin = () => {
+    setLoginOpen(false)
+    if (window.location.pathname === '/login') window.history.replaceState(window.history.state, '', '/')
+  }
+
+  useEffect(() => {
+    if (!loginOpen) return
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.body.style.overflow = 'hidden'
+    loginCloseRef.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeLogin()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusable = Array.from(loginDialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      ) ?? []).filter(element => element.getAttribute('aria-hidden') !== 'true')
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [loginOpen])
 
   return (
     <main className="synqra-home-redesign">
@@ -255,6 +302,30 @@ export default function PublicIndustrialHomeRedesign() {
           </div>
         )
       })()}
+
+      {loginOpen && (
+        <div
+          className="login-modal-backdrop"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) closeLogin()
+          }}
+        >
+          <section ref={loginDialogRef} className="login-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+            <div className="login-modal-topline">
+              <div className="login-modal-brand">
+                <span className="login-modal-mark" aria-hidden="true">S</span>
+                <span><strong>SYSNQRA</strong><small>ERP INDUSTRIAL</small></span>
+              </div>
+              <button ref={loginCloseRef} className="login-modal-close" type="button" aria-label="Fechar login" onClick={closeLogin}><X size={18} /></button>
+            </div>
+            <h2 id="login-modal-title" className="login-modal-title">Acesse seu ambiente</h2>
+            <p className="login-modal-subtitle">Entre com suas credenciais para continuar no SYSNQRA ERP Industrial.</p>
+            <IndustrialLoginDirect returnTo={loginReturnTo} masterMode={loginMasterMode} />
+            <div className="login-modal-bottom"><ShieldCheck size={14} /> Autenticação segura · Acesso conforme perfil e empresa</div>
+          </section>
+        </div>
+      )}
     </main>
   )
 }
