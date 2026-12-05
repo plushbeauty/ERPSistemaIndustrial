@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "c534d36ef197495c68bf72da59537bdd0c5af409",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-FICHA-VALIDACAO-FUNCIONAL-20261127-01 + REV-NOME-PUBLICO-20261202-01 — trava contra duplo clique, validação numérica e confirmação de gravação preservadas; nomenclatura interna removida.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "CORREÇÃO DE NOMENCLATURA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-02; lógica de persistência e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "fac9f3dde9b0c72b3804f8a39410fe16a5ab5f28",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 + REV-RECUPERACAO-PRODUTOS-20261202-01 — navegação de abas sincronizada com URL; cabeçalho TypeScript restaurado sem alterar o fluxo funcional.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "AJUSTE DE COMPILAÇÃO E INTEGRIDADE AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-02; contrato funcional preservado."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "e040f512dbb711b7d789a6dc524698661a76e255",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 — preservada exatamente conforme o deployment READY 5fd2Q8u6u (commit c568d59cb6c241655042576b1eb7369798202339); imagem principal estática, sem carrossel.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "VERSÃO APROVADA PELO PROPRIETÁRIO — fonte canônica: deployment READY 5fd2Q8u6u; hash SHA-1 Git blob fixado. Nenhuma tela/carrossel anterior pode substituir esta versão."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1775,9 +1775,9 @@
       "path": "src/styles/public-home-premium-20261101.css",
       "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 (\"TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO\", \"ARRUMAR TAMANHO PADRAO 13PX\" NO MENU DO TOPO)"
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 — folha de estilo preservada exatamente conforme deployment READY 5fd2Q8u6u; estilos aprovados da home estática.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "FOLHA DE ESTILO DA HOME APROVADA PELO PROPRIETÁRIO — hash do deployment READY 5fd2Q8u6u fixado."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
