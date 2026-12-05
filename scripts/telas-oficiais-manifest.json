@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
+      "sha": "89cb831c7269e736424b59bea94fadf9ee6ca659",
       "autor": "FernandoSch",
-      "revisao": "REV-FICHA-PENTE-FINO-20261127-01 — trava contra duplo clique, Enter salva, confirmação preservada, validação numérica e aviso sem regra de código; commit assinado 3901d400",
+      "revisao": "REV-FICHA-VALIDACAO-20261127-01 — trava contra duplo clique, Enter salva, confirmação preservada, validação numérica e aviso sem regra de código; commit assinado 3901d400",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-27 (ordem de pente-fino); commit 3901d400 verificado. Hash reconciliado com o conteúdo versionado; validação integral do build ainda pendente."
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-27 (ordem de revisão e correção integral); commit 3901d400 verificado. Hash reconciliado com o conteúdo versionado; validação integral do build ainda pendente."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
