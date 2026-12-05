@@ -201,3 +201,11 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - Aviso de build: `src/styles/industrial-public-restoration.css` referencia `/images/sgq/sgq-erp-dashboard.png`, asset inexistente no repositório. O arquivo CSS contém apenas seletores legados `.home-v2`; a busca por referências de markup encontrou apenas imports de CSS, sem uso da classe em páginas. Corrigir removendo o CSS legado e seu import, após conferir os imports globais.
 - Aviso npm: configuração `cache-dir` desconhecida/depreciada. Não bloqueou o build.
 - ESLint: warnings de variáveis/imports não usados em páginas existentes; não bloquearam o build. Não tratar warnings como erros nem aplicar Find/Replace global.
+
+
+## 13. Correção do gate após migração do login para modal — 2026-12-04
+- O deployment `dpl_5XfBXNogEmPgzTPam97BkxruS7sv` (commit `18761fa8eecfe1341acfb28d4f59804ad92c3b49`) falhou em `verify:approved-ui-lock`, porque o teste antigo exigia `IndustrialLoginDirect` dentro de `AppBootstrap` (arquitetura de página inteira).
+- A falha não foi causada por remoção do Supabase Auth; o componente `IndustrialLoginDirect` foi movido para o modal da Home, e o gate `AccessGate` continuou consultando `supabase.auth.getSession()`.
+- O teste foi corrigido de forma semântica: agora exige `/login` → Home + modal acessível, `returnTo`, modo Master, `signInWithPassword`, `AccessGate` e sessão Supabase. Também verifica a rota pública da Tela de Teste e sua declaração de não persistência. Não removeu nenhuma verificação de segurança.
+- Arquivo alterado: `scripts/verify-approved-ui-lock.mjs`; commit `dd1b1eb4eb8d01037b41d6fea4fa15bac32ba0ed`.
+- CI e novo Preview para o commit corretivo: aguardando execução; não marcar como aprovado até ambos terminarem.
