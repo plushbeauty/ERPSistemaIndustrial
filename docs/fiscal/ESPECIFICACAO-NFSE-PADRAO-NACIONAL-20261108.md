@@ -5,6 +5,33 @@
 **Status:** ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO  
 **Escopo:** DPS, emissão, consulta, eventos, carteira e integração com faturamento.
 1. 
+1. Pré-Requisitos Fiscais e Credenciamento da Empresa
+
+• Certificado Digital e-CNPJ A1 (.pfx / .p12): Deve estar válido, dentro do prazo e com a senha administrativa disponível para gravação criptografada no cofre do servidor.
+• Cadastro no Portal Nacional da NFS-e: Acesse o portal oficial (nfse.gov.br/EmissorNacional) com o certificado A1 da empresa (ex: Plastibor) e preencha os dados cadastrais obrigatórios (e-mail, telefone, regime tributário e opção pelo Simples Nacional, se aplicável).
+• Convênio Municipal Ativo: Verifique na consulta de parâmetros municipais se o município prestador já está integrado ao Ambiente de Dados Nacional (ADN) para emissão via API da SEFIN Nacional.
+• Habilitação da API: Como a comunicação direta usa autenticação mútua TLS (mTLS) com o próprio certificado A1 da empresa, não há necessidade de solicitar token manual a terceiros, mas o primeiro acesso no Portal Nacional ativa o perfil do contribuinte no ambiente.
+
+2. Arquitetura Técnica no Supabase (Multi-Empresa e Segura)
+
+• Cofre de Certificados (Edge Function Secrets + Storage Privado): Armazene o arquivo .pfx criptografado (AES-256) por empresa_id no bucket privado e mantenha a chave de descriptografia exclusivamente nos segredos das Edge Functions.
+• Sequenciador Transacional (erp_fiscal_dps_sequencias): Crie a RPC PostgreSQL (SECURITY DEFINER) usando SELECT ... FOR UPDATE para gerar o número sequencial da DPS por empresa_id + ambiente + serie, impedindo numeração duplicada ou buracos.
+• Assinatura XMLDSig e Compactação GZip: A Edge Function deve assinar a tag <infDPS> com RSA-SHA256, compactar o XML em GZip, converter para Base64 (dpsXmlGZipB64) e enviar via Deno.createHttpClient com cert e key extraídos do A1 em memória.
+• Idempotência de Envio: Salve a chave de idempotência e o identificador da DPS (idDPS) antes de disparar o POST /nfse. Em caso de timeout ou erro 5xx, consulte obrigatoriamente GET /dps/{idDPS} antes de qualquer nova tentativa.
+
+3. Roteiro de Testes Obrigatórios (Produção Restrita → Produção)
+
+Antes de virar a chave para Produção (sefin.nfse.gov.br), valide estes 6 cenários no ambiente de Produção Restrita (sefin.producaorestrita.nfse.gov.br):
+1. Consulta de Parâmetros Municipais: Validar alíquota de ISS, código de tributação nacional (LC 116) e exigência de retenção no município do tomador/prestador.
+2. Emissão de DPS Válida: Gerar DPS a partir de um faturamento/ordem de serviço, assinar, transmitir e confirmar o retorno da Chave de Acesso da NFS-e e do XML autorizado.
+3. Download de XML e DANFSe: Baixar o XML oficial autorizado e o PDF da DANFSe a partir do cofre imutável no Storage (fiscal-nfse-vault/{empresa_id}/...).
+4. Rejeição Controlada: Enviar uma DPS com código de serviço inválido para confirmar que o sistema grava o código/mensagem de rejeição sem marcar a nota como autorizada e sem gerar título financeiro.
+5. Cancelamento via Evento (e101101): Assinar e enviar o evento de cancelamento de uma NFS-e autorizada, confirmando o estorno auditável no Contas a Receber.
+6. Isolamento Multi-Empresa: Confirmar que uma empresa logada não visualiza DPS, NFS-e, certificados ou sequências numéricas de outra empresa.
+
+Próximo Passo Imediato
+
+Agora que o roteiro da SEFIN Nacional já está documentado e pronto para a fase fiscal, mantenha o foco no agente que está rodando a recuperação da branch fix/auditoria-pages-recovery-20261204.
 	• A Seção 2.1 cita apenas "ISS devido/retido e demais tributos previstos no leiaute vigente".
 	• Melhoria: Exigir explicitamente colunas e tags XML compatíveis com o período de transição da Reforma Tributária (IBS Estadual/Municipal, CBS Federal, CST/cClassTrib e alíquotas de teste), alinhando a NFS-e com a tela FiscalIbsCbsScreen.tsx que já existe no seu projeto.
 2. Sequenciador Transacional Sem Buracos (erp_fiscal_dps_sequencias)
