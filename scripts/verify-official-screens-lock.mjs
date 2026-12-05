@@ -335,4 +335,5 @@ if (falhas.length) {
   process.exit(1)
 }
 const navegaveis = arquivosSrc.filter(f => TELAS.some(prefix => relOf(f).startsWith(prefix)))
-console.log(`CONTRATO DAS TELAS OFICIAIS (PRODUCAO) PASS — ${oficiais.length} telas travadas por hash, ${banidos.length} telas antigas banidas, ${navegaveis.length} telas alcancaveis.`)
+const registrosNoManifesto = JSON.parse(readFileSync(path.join(ROOT, MANIFESTO), 'utf8')).telas?.length ?? 0
+console.log(`CONTRATO DAS TELAS OFICIAIS (PRODUCAO) PASS — ${registrosNoManifesto} arquivos com hash no manifesto, ${oficiais.length} locks criticos redundantes, ${banidos.length} telas antigas banidas, ${navegaveis.length} telas alcancaveis.`)
