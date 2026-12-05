@@ -188,6 +188,7 @@ const HelpParametrosCodigo = lazy(() => import('./pages/cadastro-produtos/HelpPa
 const PainelRazaoGeralControladoria = lazy(() => import('./features/controladoria/PainelRazaoGeral'))
 // Experiencia publica nova (home com carrossel, planos, cadastro de empresa, blog, contato) — comando de 2026-11-02
 const PlanosIndustrial = lazy(() => import('./pages/PlanosIndustrial'))
+const CadastroProdutoDemo = lazyPage(() => import('./pages/CadastroProdutoDemo'), 'CadastroProdutoDemo')
 const CadastroEmpresa = lazy(() => import('./pages/CadastroEmpresa'))
 const Blog = lazy(() => import('./pages/Blog'))
 const Contato = lazy(() => import('./pages/Contato'))
@@ -343,6 +344,7 @@ function FlatWorkspaceRedirect() {
 
 export default function AppEntryV2() {
   const path = useLocation().pathname
+  if (path === '/tela-teste-cadastro-produto') return <Suspense fallback={<LoadingWorkspace />}><CadastroProdutoDemo /></Suspense>
   if (path === '/planos') return <PublicPage><PlanosIndustrial /></PublicPage>
   if (path === '/cadastro-empresa') return <PublicPage><CadastroEmpresa /></PublicPage>
   // Fora de .erp-global-surface: a grade compacta global reduziria os campos desta tela para 30px,
