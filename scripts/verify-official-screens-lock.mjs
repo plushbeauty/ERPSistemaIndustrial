@@ -193,6 +193,8 @@ const banidos = [
   'src/pages/VendasPedidosMestre.tsx',
   'src/pages/VendasStatusPedidos.tsx',
   'src/pages/VirtualGuide.tsx',
+  'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
+  'src/pages/manutencao/manutencao/rdensServico.tsx',
   'src/pages/configuracoes/Backups.tsx',
   'src/pages/configuracoes/CodificacaoAreas.tsx',
   'src/pages/configuracoes/ConfiguracoesEngenhariaLayout.tsx',
