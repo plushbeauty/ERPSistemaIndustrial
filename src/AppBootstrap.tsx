@@ -1,6 +1,5 @@
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import IndustrialLoginDirect from './IndustrialLoginDirect'
 import PublicSiteShell from './components/layout/PublicSiteShell'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 
@@ -70,7 +69,7 @@ function LoginBootstrap() {
   if (!ready) return <Loading label="Preparando acesso seguro…" />
   const params = new URLSearchParams(window.location.search)
   const returnTo = params.get('returnTo') ?? ''
-  return <IndustrialLoginDirect returnTo={returnTo || undefined} masterMode={params.get('mode') === 'master'} />
+  return <PublicSiteShell><Suspense fallback={<Loading label="Abrindo Home e login seguro…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell>
 }
 
 function AccessGate({ children }: { children: ReactNode }) {
