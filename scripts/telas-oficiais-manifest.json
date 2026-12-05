@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "71dd92112cbbdf9356aebd9dbfe2b965d111d5eb",
+      "sha": "0b7ecae81a6d3cf88f0007273a90953e0bf39fd7",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros",
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — abas sincronizadas com URL, ficha nova/edição separadas, rota da mesa centralizada; cabeçalho TSX reparado sem alteração funcional (reconciliação autorizada em 2026-12-05)",
       "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-04: \"MANDEI TELA NOVA E NAO FOI APLICADO\" e \"NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS\""
+      "statusAprovacao": "ALTERAÇÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-27; correção sintática do delimitador de comentário em 2026-12-05, sem alteração de lógica. Validação de build pendente."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
