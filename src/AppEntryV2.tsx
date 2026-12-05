@@ -135,7 +135,6 @@ const LegacyProducaoMoldes = lazy(() => import('./pages/pcp/Producao_Moldes_Ferr
 const AdministracaoAcessoEmpresa = lazy(() => import('./pages/configuracoes/Administracao_Acesso_Empresa'))
 const ComprasPedidosRecebimento = lazy(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'))
 const ComercialPedidosFaturamento = lazy(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'))
-const ManutencaoOrdensServico = lazy(() => import('./pages/manutencao/manutencao/rdensServico'))
 const EstoqueMovimentacaoSaldo = lazy(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'))
 const QualidadeInspecaoProcessoCandidate = lazy(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'))
 const TerminalMaquina = lazy(() => import('./pages/producao/terminal-maquina/TerminalMaquina'))
@@ -409,7 +408,7 @@ export default function AppEntryV2() {
               <Route path="configuracoes/acesso-empresa" element={<AdministracaoAcessoEmpresa />} />
               <Route path="compras/pedidos-recebimento" element={<ComprasPedidosRecebimento />} />
               <Route path="comercial/pedidos-faturamento" element={<ComercialPedidosFaturamento />} />
-              <Route path="manutencao/ordens-servico" element={<ManutencaoOrdensServico />} />
+              <Route path="manutencao/ordens-servico" element={<Navigate to="/pageprincipal/manutencao/ordens" replace />} />
               <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldo />} />
               <Route path="legacy/qualidade/inspecao-processo-candidato" element={<QualidadeInspecaoProcessoCandidate />} />
               <Route path="producao/troca-molde-setup" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TrocaMoldeSetup /></ModulePermissionGate></QualityPlanGate>} />
@@ -669,11 +668,11 @@ export default function AppEntryV2() {
               <Route path="custos" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="ajuda/assistente" element={<AssistenteAjudaERP />} />
               <Route path="compras-solicitacao" element={<ComprasSolicitacaoManual />} />
-              <Route path="manutencao" element={<QualityPlanGate><ManutencaoCentral /></QualityPlanGate>} />
-              <Route path="manutencao/cronograma" element={<QualityPlanGate><ManutencaoCronograma /></QualityPlanGate>} />
+              <Route path="manutencao" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoCentral /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="manutencao/cronograma" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoCronograma /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="manutencao/plano-mestre" element={<Navigate to="/pageprincipal/manutencao/cronograma" replace />} />
-              <Route path="manutencao/indicadores" element={<QualityPlanGate><ManutencaoIndicadores /></QualityPlanGate>} />
-              <Route path="manutencao/ordens" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
+              <Route path="manutencao/indicadores" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoIndicadores /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="manutencao/ordens" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoOrdens /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="fiscal/carteira" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="qualidade/rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
               <Route path="qualidade/sala-rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
