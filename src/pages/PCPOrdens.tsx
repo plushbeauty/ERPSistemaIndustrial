@@ -145,9 +145,7 @@ function normalizeStatus(value: string | undefined): 'PENDENTE' | 'EM_PROCESSO' 
 // Revisão IT-PCP-ORDENS-006 — 23/10/2026
 // Escopo: estabilização das dependências da sincronização da OP e do recálculo MRP.
 // Mantém layout, rotas, consultas multiempresa e ações existentes.
-type PCPOrdensProps = { canRunMRP: boolean; canReadSales: boolean }
-
-export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
+export default function PCPOrdens() {
   const [products, setProducts] = useState<Product[]>([])
   const [machines, setMachines] = useState<Machine[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
@@ -237,36 +235,30 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
             .order('created_at', { ascending: false })
             .range(from, to)
         ),
-        canReadSales
-          ? fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda')
-                .select('id,numero,cliente_id,status', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .order('numero', { ascending: false })
-                .range(from, to)
-            )
-          : Promise.resolve([]),
-        canReadSales
-          ? fetchAllPages<OrderItem>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda_itens')
-                .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .range(from, to)
-            )
-          : Promise.resolve([]),
-        canReadSales
-          ? fetchAllPages<{ id: string; nome: string }>((from, to) =>
-              supabase
-                .from('erp_clientes')
-                .select('id,nome', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .eq('ativo', true)
-                .order('nome')
-                .range(from, to)
-            )
-          : Promise.resolve([])
+        fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda')
+            .select('id,numero,cliente_id,status', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .order('numero', { ascending: false })
+            .range(from, to)
+        ),
+        fetchAllPages<OrderItem>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda_itens')
+            .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .range(from, to)
+        ),
+        fetchAllPages<{ id: string; nome: string }>((from, to) =>
+          supabase
+            .from('erp_clientes')
+            .select('id,nome', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .eq('ativo', true)
+            .order('nome')
+            .range(from, to)
+        )
       ])
 
       const customerMap = new Map(cls.map(c => [c.id, c.nome]))
@@ -497,18 +489,6 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
     quantidade: number,
     demandaRef: string
   ) => {
-    if (!canRunMRP) {
-
-      setMaterials([])
-
-      setMrpLoading(false)
-
-      setError('Seu perfil não possui permissão para executar a explosão MRP.')
-
-      return
-
-    }
-
     if (!produtoId || quantidade <= 0) {
       setMaterials([])
       setMrpLoading(false)
@@ -555,16 +535,11 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
     } finally {
       setMrpLoading(false)
     }
-  }, [canRunMRP])
+  }, [])
 
   // MRP só é recalculado quando produto, quantidade planejada ou tipo de demanda
   // da OP selecionada realmente muda — nunca apenas porque mudou a referência do objeto.
   useEffect(() => {
-    if (!canRunMRP) {
-      setMaterials([])
-      setMrpLoading(false)
-      return
-    }
     if (!selectedProductId) {
       setMaterials([])
       setMrpLoading(false)
@@ -722,9 +697,7 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
       setSelectedOpId(row.id)
       setMessage(`OP-${row.numero_op} gerada com sucesso e integrada ao PCP!`)
       await loadData()
-      if (canRunMRP) {
-        void explodeMRP(newProdutoId, quantidade, newOpType === 'PEDIDO' ? 'PCP_OP_PEDIDO' : 'PCP_OP')
-      }
+      void explodeMRP(newProdutoId, quantidade, newOpType === 'PEDIDO' ? 'PCP_OP_PEDIDO' : 'PCP_OP')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Falha ao criar a ordem de produção.')
     } finally {
@@ -1275,8 +1248,7 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
                     </button>
                     <button
                       type="button"
-                      disabled={!canRunMRP}
-                        onClick={() => setActiveDetailTab('mrp')}
+                      onClick={() => setActiveDetailTab('mrp')}
                       className={`px-2.5 py-1 border-b-2 transition-all ${
                         activeDetailTab === 'mrp'
                           ? 'border-[#2D8DB8] text-[#2D8DB8]'
@@ -1439,7 +1411,7 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
                               )
                             }
                           }}
-                          disabled={!canRunMRP || mrpLoading}
+                          disabled={mrpLoading}
                           className="font-bold text-[#2D8DB8] hover:underline"
                         >
                           {mrpLoading ? 'Recalculando...' : 'Re-explodir MRP'}
@@ -1809,7 +1781,7 @@ export default function PCPOrdens({ canRunMRP, canReadSales }: PCPOrdensProps) {
                   className={`${btnBase} bg-[#2D8DB8] text-white hover:bg-[#25769b]`}
                 >
                   <Zap size={13} />
-                  <span>{saving ? 'Criando OP...' : canRunMRP ? 'Gerar OP &amp; Explodir MRP' : 'Gerar OP'}</span>
+                  <span>{saving ? 'Criando OP...' : 'Gerar OP &amp; Explodir MRP'}</span>
                 </button>
               </div>
             </form>
