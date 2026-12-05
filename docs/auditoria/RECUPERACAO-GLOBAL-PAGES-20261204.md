@@ -297,3 +297,5 @@ Não contar commits de manifesto/documentação como feature implementada. Commi
 - A divergência de `FormFichaTecnica.tsx` continua sem reconciliação. As 59 páginas sem alcançabilidade continuam classificadas como pendência; não foram criadas rotas ou permissões artificiais.
 - A rota e os arquivos da demonstração `CadastroProdutoDemo`/CSS não foram encontrados nesta branch nos caminhos verificados. Integração pendente; não foi criado CSS vazio nem substituído o cadastro real.
 - Os comandos ESLint, TypeScript, `audit:all` e build continuam sem resultado neste SHA, pois o gate anterior interrompeu a execução antes deles.
+
+- A segunda divergência protegida também foi reconciliada sem falsificação: o commit assinado/verificado `3901d400a34ce2a7c70b2c56f7558fa40779854a` registra a ordem de pente-fino de 2026-11-27 na `FormFichaTecnica.tsx` (trava de duplo clique, envio por Enter, confirmação, validação numérica e ausência de regra de SKU). O manifesto agora aponta para o blob exato existente `d55af9e1217d7feff50861a669bf4baa26bda355`, com validação integral ainda pendente.
