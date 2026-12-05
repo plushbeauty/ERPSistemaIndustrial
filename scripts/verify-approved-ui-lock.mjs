@@ -11,6 +11,9 @@ import { existsSync, readFileSync } from 'node:fs'
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
+const home = read('src/PublicIndustrialHome.tsx')
+const auth = read('src/IndustrialLoginDirect.tsx')
+const demo = read('src/pages/CadastroProdutoDemo.tsx')
 const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
@@ -18,6 +21,9 @@ const planGate = read('src/components/quality/QualityPlanGate.tsx')
 
 const requiredFiles = [
   'src/IndustrialLoginDirect.tsx',
+  'src/pages/CadastroProdutoDemo.tsx',
+  'src/styles/industrial-login-modal.css',
+  'src/styles/cadastro-produto-demo.css',
   'src/PublicIndustrialHome.tsx',
   'src/AppIndustrialV7.tsx',
   'src/pages/PagePrincipal.tsx',
@@ -41,7 +47,8 @@ const requiredFiles = [
 const checks = [
   ['PagePrincipal is a shared Outlet workspace, without a second shell', page.includes('Outlet') && !page.includes('ERPHorizontalShell')],
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
-  ['Login and Supabase session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && bootstrap.includes('IndustrialLoginDirect') && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate')],
+  ['Login opens as a central modal while Supabase Auth and the session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && home.includes('IndustrialLoginDirect') && home.includes('login-modal-dialog') && home.includes('loginOpen') && home.includes('loginReturnTo') && home.includes('loginMasterMode') && home.includes('aria-modal="true"') && bootstrap.includes("path === '/login'") && bootstrap.includes('<PublicIndustrialHome />') && bootstrap.includes("'/login'") && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate') && auth.includes('supabase.auth.signInWithPassword')],
+  ['Tela de Teste remains public, explicitly non-persistent and registered in the approval manifest', bootstrap.includes("'/tela-teste-cadastro-produto'") && app.includes("path === '/tela-teste-cadastro-produto'") && demo.includes('@STATUS_APROVACAO') && demo.includes('NÃO PERSISTE DADOS') && !demo.includes('Plastibor') && !demo.includes('supabase')],
   ['Tenant isolation and Master identity contract remain present', bootstrap.includes("from('erp_usuarios')") && bootstrap.includes("from('erp_empresas')") && bootstrap.includes('empresa_id') && bootstrap.includes('nivel_admin') && bootstrap.includes('is_master')],
   ['PCP, Paquímetro, Fiscal, Compras and Configurações are nested under PagePrincipal', app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="compras"') && app.includes('path="administracao-configuracoes"')],
   ['RH, Compras, RPNC and Fichas de Processo remain registered after login', app.includes('path="rh"') && app.includes('path="qualidade/rpnc"') && app.includes('path="compras/solicitacao"') && app.includes('path="compras/requisicoes"') && app.includes('path="pcp/fichas-processo"')],
