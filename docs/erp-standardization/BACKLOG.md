@@ -263,3 +263,38 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - Foram encontrados `196` especificadores de imports locais (incluindo imports dinâmicos), `195` caminhos únicos; todos resolvem para arquivos existentes na árvore Git. As `57` declarações lazy identificadas também têm caminho resolvido e referência textual no arquivo.
 - Não foram encontrados caminhos literais repetidos na amostra de rotas de linha única. O relatório gerado também registra rotas aninhadas, aliases e wrappers que exigem análise de AST/normalização de caminhos antes de classificação definitiva.
 - **UI-002 permanece aberto:** este cruzamento estático não prova que todos os elementos `Route` renderizam o componente esperado, não classifica completamente aliases/rotas órfãs/catch-all e não verifica re-exports indiretos nem navegação em runtime. Nenhuma rota foi removida ou alterada.
+
+
+## Atualização de baseline — recuperação global de Pages (2026-12-04)
+
+- [ ] UI-002 — Reaberto como bloqueador P0 de integração: o workflow `ERP Industrial CI` run `47457237233`, commit base `33c8b3aefee2e1b62e149d1a88db78f754afa407`, falhou em `verify:official-screens-lock` antes dos gates TypeScript/ESLint/build. O log identificou 59 arquivos sem alcançabilidade pelo grafo de imports dos entrypoints e 2 divergências de hash em telas do Cadastro de Produtos. Lista literal, hashes e estado dos checks: `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md`. **Não concluído:** falta classificar cada arquivo e decidir integração/arquivo histórico com preservação de funcionalidade; hashes não foram alterados.
+- [ ] QA-040 — Pendente: os gates posteriores foram `SKIPPED` nesse run; não há evidência desse commit para type-check, lint, auditorias, lazy imports, build, verify:build, rotas ou Preview.
+
+
+## Atualização — auditoria da intenção dos deployments (2026-12-05)
+
+- [ ] HOME-001 — Home aprovada no deployment `3C2o8WXYV` foi restaurada em componente separado e apontada em `AppBootstrap`; contrato reset passou no run `47459120586`. Pendente: Preview Vercel e teste visual/funcional real. Referência: `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md`.
+- [ ] AUTH-001 — Login central em modal não está aplicado em main. Implementar sem retirar `LoginBootstrap`, `supabase.auth.getSession()` ou AccessGate.
+- [ ] DEMO-001 — Tela de Teste de Cadastro de Produto e CSS responsivo existem somente na branch de origem; main não tem página, CSS ou rota. Integrar como demonstração sem persistência.
+- [ ] FISCAL-IBSCBS-001 — Main contém `src/pages/Fiscal/FiscalIbsCbsScreen.tsx`, mas não contém rota IBS/CBS. O commit de rota usa caminho diferente e permissão `finance.read`; confirmar permissionamento Fiscal antes de adaptar.
+- [ ] FIN-BAIXAS-001 — A seção de histórico de baixas e correção JSX do commit `4c4f6d5` não estão aplicadas em main. A aba atual mostra parcelas abertas sem histórico.
+- [ ] CAD-PROD-001 — Main ainda tem cabeçalho TSX inválido em `ModuloCadastroProdutos.tsx` (ausência de `/**`) e divergência de hash oficial.
+- [ ] CAD-FICHA-001 — Main ainda contém o texto interno antigo no cabeçalho de `FormFichaTecnica.tsx` e divergência de hash oficial.
+- [ ] PCP-REV-001 — Main mantém a revisão anterior em `PCPIndustrial.tsx`; a revisão nova do commit `6f9c7d4` está somente na cadeia de branch. Recuperar o código funcional do commit pai antes de atualizar registro.
+- [ ] QA-LOCK-001 — Run `47459120586`: reset/tenant contract PASS; official screens lock FAIL (59 caminhos sem alcance e 2 hashes divergentes); gates posteriores SKIPPED. Sem evidência de TypeScript/lint/build/rotas.
+
+
+## Auditoria dos deployments ERROR — atualização 2026-12-05
+
+A análise dos commits de Preview está registrada em `docs/auditoria/RECUPERACAO-GLOBAL-PAGES-20261204.md` §§9–12.
+
+- [ ] IBS/CBS: migração e tela existem em commits/branches, mas a rota protegida não está em main; o commit de rota usa caminho diferente e permissionCode `finance.read`, a confirmar no módulo Fiscal.
+- [ ] Login modal: implementado na branch de recuperação e preservado o `LoginBootstrap`/Supabase session gate; aguarda Preview e teste browser.
+- [ ] Tela teste de produto: componente e CSS de demonstração estão apenas na cadeia de Preview; ainda não integrados em main. Não substitui cadastro real e não persiste.
+- [ ] Ficha Técnica: correção de cabeçalho público e revisão técnica ainda não aplicadas em main; a sincronização de hash é posterior e não constitui correção funcional.
+- [ ] Home: a referência do deployment READY `3C2o8WXYV` foi restaurada em componente separado; o commit `e31b805` em si apenas sincronizou hashes de recebimento/separação. A Home e modal estão na PR #360, ainda sem Preview READY.
+- [ ] Financeiro: histórico de baixas/paginação e correção JSX do commit `4c4f6d5` não foram aplicados em main.
+- [ ] Cadastro de Produtos: cabeçalho TSX inválido permanece em main; commit de correção está apenas na cadeia de Preview.
+- [ ] PCP: correção de validação de quantidade defeituosa, aba por rota e datas locais está no commit pai `b8558e85`, mas não em main; commit `6f9c7d4` só sincronizou manifesto.
+- [ ] CI: no HEAD atual da recuperação, reset/tenant PASS; official screens lock FAIL com 59 fontes sem rota e 2 hashes divergentes; gates TypeScript/lint/build/rotas não executaram.
+- [ ] Vercel: sem Preview READY para HEAD da recuperação; limitação de build-rate-limit observada.

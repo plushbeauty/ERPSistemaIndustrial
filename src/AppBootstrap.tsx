@@ -1,6 +1,6 @@
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import IndustrialLoginDirect from './IndustrialLoginDirect'
+import PublicSiteShell from './components/layout/PublicSiteShell'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 
 
@@ -22,7 +22,7 @@ import './styles/public-home-v2.css'
 import './styles/industrial-public-restoration.css'
 import './styles/visual-showcase-2026.css'
 
-const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'PublicIndustrialHome')
+const PublicIndustrialHomeRedesign = lazyPage(() => import('./PublicIndustrialHomeRedesign'), 'PublicIndustrialHomeRedesign')
 const AppEntryV2 = lazyPage(() => import('./AppEntryV2'), 'AppEntryV2')
 const SetupADMInicial = lazyPage(() => import('./pages/SetupADMInicial'), 'SetupADMInicial')
 const StaffOperatorLogin = lazyPage(() => import('./pages/StaffOperatorLogin'), 'StaffOperatorLogin')
@@ -69,7 +69,7 @@ function LoginBootstrap() {
   if (!ready) return <Loading label="Preparando acesso seguro…" />
   const params = new URLSearchParams(window.location.search)
   const returnTo = params.get('returnTo') ?? ''
-  return <IndustrialLoginDirect returnTo={returnTo || undefined} masterMode={params.get('mode') === 'master'} />
+  return <PublicSiteShell><Suspense fallback={<Loading label="Abrindo Home e login seguro…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell>
 }
 
 function AccessGate({ children }: { children: ReactNode }) {
@@ -130,7 +130,7 @@ export default function AppBootstrap() {
   if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
   if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
-  if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
+  if (path === '/' || path === '/home') return <BootstrapBoundary><PublicSiteShell><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell></BootstrapBoundary>
   const app = <BootstrapBoundary><Suspense fallback={<Loading />}><AppEntryV2 /></Suspense></BootstrapBoundary>
   const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
   return isPublic ? app : <AccessGate>{app}</AccessGate>
