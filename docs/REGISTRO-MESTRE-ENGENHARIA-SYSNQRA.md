@@ -209,3 +209,13 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - O teste foi corrigido de forma semântica: agora exige `/login` → Home + modal acessível, `returnTo`, modo Master, `signInWithPassword`, `AccessGate` e sessão Supabase. Também verifica a rota pública da Tela de Teste e sua declaração de não persistência. Não removeu nenhuma verificação de segurança.
 - Arquivo alterado: `scripts/verify-approved-ui-lock.mjs`; commit `dd1b1eb4eb8d01037b41d6fea4fa15bac32ba0ed`.
 - CI e novo Preview para o commit corretivo: aguardando execução; não marcar como aprovado até ambos terminarem.
+
+
+## 14. Correção do import da Tela de Teste — 2026-12-04
+- Deployment `dpl_7ZH9KtEkHRTgYMobtuTqTqbNJutu`, commit `a5a9809e0328c764c892cc3e43625da03a715036`, falhou no gate `verify:lazy-imports`: a página `src/pages/CadastroProdutoDemo.tsx` importava `./cadastro-produto-demo.css`, mas o CSS foi versionado em `src/styles/cadastro-produto-demo.css`.
+- Corrigido o caminho relativo para `../styles/cadastro-produto-demo.css`; cabeçalho da página avançado para `REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-03`.
+- Hash Git blob atualizado no manifesto para `ddec946cfb518edb6db43e5d3330de63cc649a53`; commits `d8c767007bf979913ab303e63268ad1329e6e98b` (caminho) e `e9a9cfb4559d16210b19d2f96e0fc885c96cb215` (cabeçalho), manifesto `856e50d70b86b4b027a2ed8dd5061503ee247354` e `3f90c1a7212f4056b976f081ff1447a49916bd96`.
+- Nenhuma alteração no banco, Supabase ou regras de negócio. O CI e o Preview do HEAD atual precisam reexecutar todos os gates.
+
+### Nota de continuidade — bootstrap da sessão
+- Commit `bfc13889cfa5b40b37847eec1c53b091f6066d00` acrescentou `LoginBootstrap` que aguarda `supabase.auth.getSession()` antes de montar a Home com modal em `/login`. Manter essa leitura de sessão; não simplificar para montar a Home sem bootstrap.
