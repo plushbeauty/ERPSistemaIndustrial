@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-ESTORNO-DOCUMENTAL-COMPLIANCE-20261204-02 — localização multiorigem, conferência somente leitura, checklist de compliance e grade de auditoria real.
- * @STATUS_APROVACAO: IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; gravação limitada à RPC auditável existente; não simula lançamentos inversos.
+ * @REVISAO: REV-ESTORNO-DOCUMENTAL-TRANSACIONAL-20261204-03 — títulos e notas de débito, RPC de oito parâmetros, lançamento inverso e log auditável.
+ * @STATUS_APROVACAO: IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; estorno transacional somente para títulos e notas de débito; baixas, NF-e e upload de comprovantes permanecem fora do escopo.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Search, RotateCcw, ShieldAlert, FileText, RefreshCw, LockKeyhole } from 'lucide-react'
@@ -135,11 +135,11 @@ export default function AssistenteRetificacao() {
       } else {
         const fields = 'id,empresa_id,numero_nota,documento_ref,entidade_nome,valor_total,data_emissao,conta_bancaria_id,centro_custo_id,status'
         let q = await supabase.from('erp_notas_debito_financeiras').select(fields)
-          .eq('empresa_id', companyId).eq('numero_nota', docNumber.trim()).limit(1).maybeSingle()
+          .eq('empresa_id', companyId).eq('numero_nota', docNumber.trim()).order('created_at', { ascending: false }).limit(1).maybeSingle()
         if (q.error) throw q.error
         if (!q.data) {
           q = await supabase.from('erp_notas_debito_financeiras').select(fields)
-            .eq('empresa_id', companyId).eq('documento_ref', docNumber.trim()).limit(1).maybeSingle()
+            .eq('empresa_id', companyId).eq('documento_ref', docNumber.trim()).order('created_at', { ascending: false }).limit(1).maybeSingle()
           if (q.error) throw q.error
         }
         if (q.data) row = {
@@ -237,7 +237,7 @@ export default function AssistenteRetificacao() {
           <div className="mb-4 flex items-center gap-2"><ShieldAlert size={16} className="text-[#D18A28]"/><h2 className="text-sm font-bold">3. Parâmetros de compliance e justificativa</h2></div>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(280px,1.2fr)_160px_minmax(260px,1fr)]">
             <label><span className={label}>Motivo padronizado (Compliance) *</span><select className={control} value={reason} onChange={e=>setReason(e.target.value)}><option value="">Selecione o motivo…</option><option>Lançamento em duplicidade</option><option>Erro de valor / alíquota</option><option>Devolução total</option><option>Cancelamento operacional</option><option>Documento emitido incorretamente</option><option>Outros</option></select></label>
-            <label><span className={label}>Data contábil do estorno *</span><input className={control} type="date" value={reversalDate} onChange={e=>setReversalDate(e.target.value)}/></label>
+            <label><span className={label}>Data contábil do estorno *</span><input className={control} type="date" max={new Date().toISOString().slice(0, 10)} value={reversalDate} onChange={e=>setReversalDate(e.target.value)}/></label>
             <label><span className={label}>Ação nos títulos vinculados *</span><select className={control} value={linkedAction} onChange={e=>setLinkedAction(e.target.value)}><option value="REABRIR">Reabrir título em aberto</option><option value="CANCELAR">Cancelar título definitivamente</option><option value="MANTER">Manter título vinculado</option></select></label>
           </div>
           <div className="mt-4">
