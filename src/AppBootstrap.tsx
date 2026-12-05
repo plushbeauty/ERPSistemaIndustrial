@@ -58,6 +58,10 @@ function Loading({ label = 'Carregando SYSNQRA ERP & SGQ INDUSTRIAL…' }: { lab
   </div>
 }
 
+/**
+ * /login abre o modal dentro da Home restaurada; esta barreira consulta a sessão Supabase
+ * antes de renderizar a Home e não substitui a validação de perfil/empresa do AccessGate.
+ */
 function LoginBootstrap() {
   const [ready,setReady] = useState(false)
   useEffect(() => {
