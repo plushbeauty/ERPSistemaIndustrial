@@ -77,11 +77,11 @@
     },
     {
       "path": "src/features/controladoria/AssistenteRetificacao.tsx",
-      "sha": "b3e9b82824d9bc1098c14cf983bc6e112a21f394",
+      "sha": "9b702fd1a599d103d7ecdd149db512a2c90d0f45",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTORNO-DOCUMENTAL-COMPLIANCE-20261110-01 — localização multiorigem, conferência somente leitura, checklist de compliance e grade de auditoria real; limitações da RPC registradas na interface.",
+      "revisao": "REV-ESTORNO-DOCUMENTAL-TRANSACIONAL-20261204-03",
       "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; registro auditável integrado; operações contábeis/fiscais inversas e anexos não habilitados até integração transacional própria."
+      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; estorno transacional somente para títulos e notas de débito; baixas, NF-e e upload de comprovantes permanecem fora do escopo."
     },
     {
       "path": "src/features/controladoria/AuditoriaComissoes.tsx",
@@ -1013,9 +1013,9 @@
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx",
-      "sha": "ad473502dbeb0846ae4f01bf7a7ca0232a8fc92e",
+      "sha": "94af6a646e62708acd5eddb80da82eb90e828df6",
       "autor": "FernandoSch",
-      "revisao": "REV-FINANCEIRO-LEGACY-RETIFICACAO-20261204-01",
+      "revisao": "REV-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261204-02",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
     },
