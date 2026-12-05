@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "c5733072b1b33388117b5b806dae3c1f7f382d9b",
+      "sha": "c2e0f94ee01af3145071828c4eaa0a57f88b2e71",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02 — hotspots acessíveis sobre a arte única e detalhes flutuantes com rotas verificadas",
+      "revisao": "REV-HOME-HOTSPOTS-LOGIN-MODAL-20261204-03 — hotspots acessíveis, detalhes flutuantes e login central com Supabase Auth",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ALTERAÇÃO EXPLICITAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; arte única preservada, sem carrossel"
+      "statusAprovacao": "ALTERAÇÃO EXPLICITAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; imagem única preservada, sem carrossel"
     },
     {
       "path": "src/styles/industrial-login.css",
