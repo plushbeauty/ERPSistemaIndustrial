@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-TABLET-MODULOS-SETORIAIS-20261204-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
  * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
  */
 import { useEffect } from 'react'
