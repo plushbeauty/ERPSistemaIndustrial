@@ -3,11 +3,13 @@ import fs from 'node:fs'
 const read = (path) => fs.readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
+const publicHome = read('src/PublicIndustrialHome.tsx')
+const redesignedHome = read('src/PublicIndustrialHomeRedesign.tsx')
 const dashboard = read('src/AppIndustrialV7.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 
 const checks = [
-  ['Home/logo pública preservada', fs.existsSync('src/PublicIndustrialHome.tsx') && bootstrap.includes("import('./PublicIndustrialHome')")],
+  ['Home pública aprovada preservada e ativa; referência anterior mantida', fs.existsSync('src/PublicIndustrialHome.tsx') && publicHome.includes('@REVISAO:') && bootstrap.includes("import('./PublicIndustrialHomeRedesign')") && redesignedHome.includes('src="/images/principal.png"') && redesignedHome.includes('className="synqra-home-redesign__hotspot"') && redesignedHome.includes('role="dialog"')],
   ['Dashboard aprovado preservado', dashboard.includes("IndustrialCommandDashboard")],
   ['Barra Windows 11 deletada e topbar do menu preservada', !shell.includes('BarraWindows11') && !fs.existsSync('src/components/layout/BarraWindows11.tsx') && shell.includes('erp-windows-topbar')],
   ['Fiscal aprovada preservada como referência', fs.existsSync('src/pages/Fiscal.tsx') && app.includes('path="fiscal"') && app.includes('path="/fiscal"')],
