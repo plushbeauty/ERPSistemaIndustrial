@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: erp-industrial-ci-${{ github.ref }}
+  group: erp-industrial-ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:

@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
+const home = read('src/PublicIndustrialHomeRedesign.tsx')
 const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
@@ -41,7 +42,7 @@ const requiredFiles = [
 const checks = [
   ['PagePrincipal is a shared Outlet workspace, without a second shell', page.includes('Outlet') && !page.includes('ERPHorizontalShell')],
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
-  ['Login and Supabase session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && bootstrap.includes('IndustrialLoginDirect') && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate')],
+  ['Home login modal uses IndustrialLoginDirect and /login keeps Supabase session bootstrap', existsSync('src/IndustrialLoginDirect.tsx') && home.includes('IndustrialLoginDirect') && home.includes('returnTo={loginReturnTo}') && home.includes('masterMode={loginMasterMode}') && bootstrap.includes('function LoginBootstrap') && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate')],
   ['Tenant isolation and Master identity contract remain present', bootstrap.includes("from('erp_usuarios')") && bootstrap.includes("from('erp_empresas')") && bootstrap.includes('empresa_id') && bootstrap.includes('nivel_admin') && bootstrap.includes('is_master')],
   ['PCP, Paquímetro, Fiscal, Compras and Configurações are nested under PagePrincipal', app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="compras"') && app.includes('path="administracao-configuracoes"')],
   ['RH, Compras, RPNC and Fichas de Processo remain registered after login', app.includes('path="rh"') && app.includes('path="qualidade/rpnc"') && app.includes('path="compras/solicitacao"') && app.includes('path="compras/requisicoes"') && app.includes('path="pcp/fichas-processo"')],

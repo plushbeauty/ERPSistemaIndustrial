@@ -1,734 +1,147 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FISCAL-NT2026005-IBSCBS-20261204-01 — Tela de Apuração, Parametrização e Auditoria Fiscal IBS/CBS (NT 2026.005 v1.00).
- * @STATUS_APROVACAO: PENDENTE_VALIDACAO
+ * @DATA_REVISAO_APROVACAO: 2026-12-05
+ * @REVISAO: REV-FISCAL-IBS-CBS-RECUPERACAO-20261205-01
+ * @FINALIDADE: Consultar e parametrizar dados IBS/CBS reais por empresa, preservando isolamento multiempresa e RLS.
+ * @STATUS_APROVACAO: PENDENTE_VALIDACAO — não homologada; rota/menu e manifesto aguardam correção do gate RBAC de erp_empresas.
+ * @ORIGEM_RECUPERACAO: conteúdo íntegro do commit 52cdb23, com imports ajustados ao diretório canônico src/pages/Fiscal.
  */
-/**
- * SYSNQRA ERP INDUSTRIAL — Adequação Fiscal NT 2026.005 (IBS / CBS)
- * Utiliza exclusivamente colunas reais de erp_empresas, erp_produtos e erp_fiscal_documentos; isolamento via RLS e erp_current_empresa_id().
- * Não utiliza dados fictícios ou valores simulados.
- */
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import {
-  Building2,
-  CheckCircle2,
-  CircleHelp,
-  FilePlus2,
-  FileSpreadsheet,
-  Package,
-  Pencil,
-  RefreshCw,
-  Save,
-  Search,
-  ShieldCheck,
-  X,
-} from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Download, FileCheck2, Plus, RefreshCw, Save, Settings2, ShieldCheck, X } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { fetchAllPages } from '../../lib/supabasePagination'
-
-type Tab = 'DOCUMENTOS' | 'PRODUTOS' | 'EMITENTE'
-
-type FiscalDoc = {
-  id: string
-  pedido_origem: string | null
-  datas_venda: string | null
-  termo_legal: string | null
-  tp_regime_ibs_cbs: string | null
-  v_bc_ibs_cbs: number
-  v_ibs: number
-  v_cbs: number
-  evento_tributacao_sn: string | null
-  criado_em?: string
-}
-
-type FiscalProduct = {
-  id: string
-  codigo: string
-  nome: string
-  c_ativ_sn: string | null
-  cst_ibs_cbs: string | null
-  c_class_trib: string | null
-}
-
-type EmpresaFiscal = {
-  id: string
-  razao_social?: string
-  nome_fantasia?: string
-  crt: string | null
-  tp_regime_ibs_cbs: string | null
-}
-
-const input = 'h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
-const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500'
-const button = 'inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50'
-
-const money = (v: number) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v || 0))
-
-const errText = (e: unknown) =>
-  e instanceof Error ? e.message : 'Não foi possível concluir a operação fiscal.'
-
-const regimeLabel = (code: string | null) => {
-  if (code === '1') return '1 — Regime Único SN (DAS)'
-  if (code === '2') return '2 — Regime Regular IBS/CBS'
-  return code || 'Não informado'
-}
-
-export default function FiscalIbsCbsScreen() {
-  const [tab, setTab] = useState<Tab>('DOCUMENTOS')
-  const [companyId, setCompanyId] = useState('')
-  const [empresa, setEmpresa] = useState<EmpresaFiscal | null>(null)
-  const [docs, setDocs] = useState<FiscalDoc[]>([])
-  const [products, setProducts] = useState<FiscalProduct[]>([])
-  const [loading, setLoading] = useState(true)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
-  const [showHelp, setShowHelp] = useState(false)
-
-  // Filtros Aba Documentos
-  const [searchDoc, setSearchDoc] = useState('')
-  const [regimeFilter, setRegimeFilter] = useState('TODOS')
-  const [docPage, setDocPage] = useState(0)
-  const PAGE_SIZE = 25
-
-  // Modal Lançamento / Edição Documento IBS/CBS
-  const [showDocModal, setShowDocModal] = useState(false)
-  const [editingDocId, setEditingDocId] = useState<string | null>(null)
-  const [pedidoOrigem, setPedidoOrigem] = useState('')
-  const [datasVenda, setDatasVenda] = useState('')
-  const [termoLegal, setTermoLegal] = useState('')
-  const [docRegime, setDocRegime] = useState('')
-  const [vBcIbsCbs, setVBcIbsCbs] = useState('0')
-  const [vIbs, setVIbs] = useState('0')
-  const [vCbs, setVCbs] = useState('0')
-  const [eventoSn, setEventoSn] = useState('')
-
-  // Filtros e Edição Aba Produtos
-  const [searchProd, setSearchProd] = useState('')
-  const [prodPage, setProdPage] = useState(0)
-  const [prodDrafts, setProdDrafts] = useState<
-    Record<string, { c_ativ_sn: string; cst_ibs_cbs: string; c_class_trib: string }>
-  >({})
-
-  // Form Aba Emitente
-  const [crtInput, setCrtInput] = useState('')
-  const [regimeEmitenteInput, setRegimeEmitenteInput] = useState('')
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError('')
-    try {
-      const companyRes = await supabase.rpc('erp_current_empresa_id')
-      if (companyRes.error) throw companyRes.error
-      if (typeof companyRes.data !== 'string' || !companyRes.data) {
-        throw new Error('Empresa ativa não identificada. Confira a sessão e o vínculo do usuário.')
-      }
-      const id = companyRes.data
-      setCompanyId(id)
-
-      const [empRes, docRows, prodRows] = await Promise.all([
-        supabase
-          .from('erp_empresas')
-          .select('id,razao_social,nome_fantasia,crt,tp_regime_ibs_cbs')
-          .eq('id', id)
-          .maybeSingle(),
-        fetchAllPages<FiscalDoc>((from, to) =>
-          supabase
-            .from('erp_fiscal_documentos')
-            .select(
-              'id,pedido_origem,datas_venda,termo_legal,tp_regime_ibs_cbs,v_bc_ibs_cbs,v_ibs,v_cbs,evento_tributacao_sn,criado_em',
-              { count: 'exact' }
-            )
-            .eq('empresa_id', id)
-            .order('criado_em', { ascending: false })
-            .order('id', { ascending: false })
-            .range(from, to)
-        ),
-        fetchAllPages<FiscalProduct>((from, to) =>
-          supabase
-            .from('erp_produtos')
-            .select('id,codigo,nome,c_ativ_sn,cst_ibs_cbs,c_class_trib', { count: 'exact' })
-            .eq('empresa_id', id)
-            .eq('ativo', true)
-            .order('codigo', { ascending: true })
-            .order('id', { ascending: true })
-            .range(from, to)
-        ),
-      ])
-
-      if (empRes.error) throw empRes.error
-      const empData = (empRes.data as EmpresaFiscal | null) ?? null
-      setEmpresa(empData)
-      setCrtInput(empData?.crt ?? '')
-      setRegimeEmitenteInput(empData?.tp_regime_ibs_cbs ?? '')
-      setDocs(docRows)
-      setProducts(prodRows)
-    } catch (e) {
-      setError(errText(e))
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    void load()
-  }, [load])
-
-  const kpis = useMemo(() => {
-    const totalBc = docs.reduce((s, d) => s + Number(d.v_bc_ibs_cbs || 0), 0)
-    const totalIbs = docs.reduce((s, d) => s + Number(d.v_ibs || 0), 0)
-    const totalCbs = docs.reduce((s, d) => s + Number(d.v_cbs || 0), 0)
-    return {
-      regime: empresa?.tp_regime_ibs_cbs ? regimeLabel(empresa.tp_regime_ibs_cbs) : 'Não configurado',
-      totalBc,
-      totalIbs,
-      totalCbs,
-    }
-  }, [docs, empresa])
-
-  const filteredDocs = useMemo(() => {
-    const term = searchDoc.trim().toLowerCase()
-    return docs.filter((d) => {
-      if (regimeFilter !== 'TODOS' && (d.tp_regime_ibs_cbs ?? '') !== regimeFilter) return false
-      if (!term) return true
-      return [d.pedido_origem ?? '', d.termo_legal ?? '', d.evento_tributacao_sn ?? '']
-        .join(' ')
-        .toLowerCase()
-        .includes(term)
-    })
-  }, [docs, searchDoc, regimeFilter])
-
-  const docTotalPages = Math.max(1, Math.ceil(filteredDocs.length / PAGE_SIZE))
-  const paginatedDocs = useMemo(() => {
-    const safe = Math.min(docPage, docTotalPages - 1)
-    return filteredDocs.slice(safe * PAGE_SIZE, (safe + 1) * PAGE_SIZE)
-  }, [filteredDocs, docPage, docTotalPages])
-
-  const filteredProducts = useMemo(() => {
-    const term = searchProd.trim().toLowerCase()
-    if (!term) return products
-    return products.filter((p) =>
-      [p.codigo, p.nome, p.c_ativ_sn ?? '', p.cst_ibs_cbs ?? '', p.c_class_trib ?? '']
-        .join(' ')
-        .toLowerCase()
-        .includes(term)
-    )
-  }, [products, searchProd])
-
-  const prodTotalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE))
-  const paginatedProducts = useMemo(() => {
-    const safe = Math.min(prodPage, prodTotalPages - 1)
-    return filteredProducts.slice(safe * PAGE_SIZE, (safe + 1) * PAGE_SIZE)
-  }, [filteredProducts, prodPage, prodTotalPages])
-
-  function openNewDoc() {
-    setEditingDocId(null)
-    setPedidoOrigem('')
-    setDatasVenda('')
-    setTermoLegal('')
-    setDocRegime(empresa?.tp_regime_ibs_cbs ?? '')
-    setVBcIbsCbs('0')
-    setVIbs('0')
-    setVCbs('0')
-    setEventoSn('')
-    setError('')
-    setNotice('')
-    setShowDocModal(true)
-  }
-
-  function openEditDoc(doc: FiscalDoc) {
-    setEditingDocId(doc.id)
-    setPedidoOrigem(doc.pedido_origem ?? '')
-    setDatasVenda(doc.datas_venda ?? '')
-    setTermoLegal(doc.termo_legal ?? '')
-    setDocRegime(doc.tp_regime_ibs_cbs ?? '')
-    setVBcIbsCbs(String(doc.v_bc_ibs_cbs ?? 0))
-    setVIbs(String(doc.v_ibs ?? 0))
-    setVCbs(String(doc.v_cbs ?? 0))
-    setEventoSn(doc.evento_tributacao_sn ?? '')
-    setError('')
-    setNotice('')
-    setShowDocModal(true)
-  }
-
-  async function saveDocument(e: FormEvent) {
-    e.preventDefault()
-    if (!companyId) return
-    const bc = Number(vBcIbsCbs)
-    const ibs = Number(vIbs)
-    const cbs = Number(vCbs)
-    if (!Number.isFinite(bc) || bc < 0 || !Number.isFinite(ibs) || ibs < 0 || !Number.isFinite(cbs) || cbs < 0) {
-      setError('Os valores de Base de Cálculo, IBS e CBS não podem ser negativos.')
-      return
-    }
-
-    setBusy(true)
-    setError('')
-    setNotice('')
-    try {
-      const payload = {
-        empresa_id: companyId,
-        pedido_origem: pedidoOrigem.trim() || null,
-        datas_venda: datasVenda.trim() || null,
-        termo_legal: termoLegal.trim() || null,
-        tp_regime_ibs_cbs: docRegime || null,
-        v_bc_ibs_cbs: Number(bc.toFixed(2)),
-        v_ibs: Number(ibs.toFixed(2)),
-        v_cbs: Number(cbs.toFixed(2)),
-        evento_tributacao_sn: eventoSn.trim() || null,
-      }
-
-      if (editingDocId) {
-        const res = await supabase
-          .from('erp_fiscal_documentos')
-          .update(payload)
-          .eq('id', editingDocId)
-          .eq('empresa_id', companyId)
-        if (res.error) throw res.error
-        setNotice('Registro fiscal IBS/CBS atualizado com sucesso.')
-      } else {
-Use o código com cuidado.
-const res = await supabase.from('erp_fiscal_documentos').insert(payload)
-if (res.error) throw res.error
-setNotice('Registro fiscal IBS/CBS gravado com sucesso.')
-}
-setShowDocModal(false)
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-async function saveProductRow(prod: FiscalProduct) {
-if (!companyId) return
-const draft = prodDrafts[prod.id] ?? {
-c_ativ_sn: prod.c_ativ_sn ?? '',
-cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
-c_class_trib: prod.c_class_trib ?? '',
-}
-setBusy(true)
-setError('')
-setNotice('')
-try {
-const res = await supabase
-.from('erp_produtos')
-.update({
-c_ativ_sn: draft.c_ativ_sn.trim() || null,
-cst_ibs_cbs: draft.cst_ibs_cbs.trim() || null,
-c_class_trib: draft.c_class_trib.trim() || null,
-})
-.eq('id', prod.id)
-.eq('empresa_id', companyId)
-if (res.error) throw res.error
-setNotice(Parâmetros NT 2026.005 salvos para o produto ${prod.codigo}.)
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-async function saveEmitente(e: FormEvent) {
-e.preventDefault()
-if (!companyId) return
-setBusy(true)
-setError('')
-setNotice('')
-try {
-const res = await supabase
-.from('erp_empresas')
-.update({
-crt: crtInput.trim() || null,
-tp_regime_ibs_cbs: regimeEmitenteInput || null,
-})
-.eq('id', companyId)
-if (res.error) throw res.error
-setNotice('Parâmetros tributários do emitente (NT 2026.005) atualizados.')
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-function exportCsv() {
-const rows = [
-['Pedido Origem', 'Regime IBS/CBS (C21a)', 'Base Calculo (W03)', 'Valor IBS', 'Valor CBS', 'Evento SN (412140)', 'Data'],
-...filteredDocs.map((d) => [
-d.pedido_origem ?? '',
-d.tp_regime_ibs_cbs ?? '',
-String(d.v_bc_ibs_cbs ?? 0),
-String(d.v_ibs ?? 0),
-String(d.v_cbs ?? 0),
-d.evento_tributacao_sn ?? '',
-d.criado_em ? new Date(d.criado_em).toLocaleDateString('pt-BR') : '',
-]),
-]
-const csv = '\ufeff' + rows.map((r) => r.map((c) => "${String(c).replace(/"/g, '""')}").join(';')).join('\r\n')
-const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-const url = URL.createObjectURL(blob)
-const a = document.createElement('a')
-a.href = url
-a.download = apuracao-ibs-cbs-nt2026005.csv
-a.click()
-setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-return (
-
-
-{/* Cabeçalho Padrão SYSNQRA */}
-FISCAL & TRIBUTÁRIO
-
-
-
-Adequação NT 2026.005 (IBS / CBS)
-Registros fiscais Grupo W03, classificação por item (I17d/UB) e regime do emitente (C21a)
-<button
-type="button"
-onClick={() => setShowHelp((v) => !v)}
-className={${button} h-7 border border-white/25 bg-white/10 text-white}
->
- Ajuda
-
-<button
-type="button"
-onClick={() => void load()}
-disabled={loading || busy}
-className={${button} h-7 border border-white/25 bg-white/10 text-white}
->
-<RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Atualizar
-
-
-{/* Navegação de Abas */}
-
-{[
-['DOCUMENTOS', 'Registros Fiscais IBS/CBS (W03)'],
-['PRODUTOS', 'Parametrização Produtos (I17d / UB)'],
-['EMITENTE', 'Parâmetros Emitente (C21a)'],
-].map(([id, text]) => (
-<button
-key={id}
-type="button"
-onClick={() => {
-setTab(id as Tab)
-setError('')
-setNotice('')
-}}
-className={${button} ${ tab === id ? 'bg-[#123B50] text-white' : 'bg-white text-slate-600 hover:bg-slate-50' }}
->
-{text}
-
-))}
-{showHelp && (
-
-
-Guia Rápido — NT 2026.005 (LC nº 214/2025)
-<button type="button" onClick={() => setShowHelp(false)}>
-
-
-Configure primeiro o CRT e o tpRegimeIBSCBS (Tag C21a) na aba Emitente,
-vincule o código de atividade (cAtivSN — Tag I17d) e CST/cClassTrib nos produtos, e confira
-os totalizadores (Grupo W03) e eventos de apuração assistida (412140) nos
-documentos fiscais.
-)}
-{error && (
-
-{error}
-
-)}
-{notice && (
-
- {notice}
-
-)}
-{/* 4 KPIs Superiores */}
-Regime IBS/CBS Ativo (C21a)
-
-{kpis.regime}
-
-
-
-Base de Cálculo IBS/CBS (W03)
-
-
-{money(kpis.totalBc)}
-
-
-
-
-Total IBS Apurado
-
-
-{money(kpis.totalIbs)}
-
-
-
-
-Total CBS Apurado
-
-
-{money(kpis.totalCbs)}
-
-{/* ABA 1: REGISTROS FISCAIS IBS/CBS */}
-{tab === 'DOCUMENTOS' && (
-Registros de Documentos Fiscais — Grupo W03 & Eventos SN
-Paginação completa em erp_fiscal_documentos · empresa ativa
-<button
-type="button"
-onClick={exportCsv}
-disabled={filteredDocs.length === 0}
-className={${button} border border-slate-200 bg-white text-slate-700 hover:bg-slate-50}
->
- Exportar CSV
-
-<button
-type="button"
-onClick={openNewDoc}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
- Novo Registro NF
-
-
-<input
-className={${input} pl-8}
-value={searchDoc}
-onChange={(e) => {
-setSearchDoc(e.target.value)
-setDocPage(0)
-}}
-placeholder="Pesquisar pedido de origem, termo legal ou evento 412140..."
-/>
-
-<select
-className={input}
-value={regimeFilter}
-onChange={(e) => {
-setRegimeFilter(e.target.value)
-setDocPage(0)
-}}
->
-Todos os regimes (C21a)
-1 — Regime Único SN (DAS)
-2 — Regime Regular IBS/CBS
-
-{paginatedDocs.map((doc) => (
-))}
-{!loading && paginatedDocs.length === 0 && (
-)}
-
-Pedido / Origem	Regime (C21a)	Base Cálculo (W03)	Valor IBS	Valor CBS	Evento SN	Data	Ação
-{doc.pedido_origem || 'Sem pedido'}
-	{regimeLabel(doc.tp_regime_ibs_cbs)}	{money(doc.v_bc_ibs_cbs)}	{money(doc.v_ibs)}	{money(doc.v_cbs)}	{doc.evento_tributacao_sn || '—'}	{doc.criado_em ? new Date(doc.criado_em).toLocaleDateString('pt-BR') : '—'}	
-Nenhum registro fiscal IBS/CBS encontrado para a empresa ativa.
-
-Exibindo {paginatedDocs.length} de {filteredDocs.length} documentos
-
-
-<button
-type="button"
-disabled={docPage === 0}
-onClick={() => setDocPage((p) => Math.max(0, p - 1))}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Anterior
-
-
-Página {Math.min(docPage + 1, docTotalPages)} de {docTotalPages}
-
-<button
-type="button"
-disabled={docPage + 1 >= docTotalPages}
-onClick={() => setDocPage((p) => p + 1)}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Próxima
-
-
-
-)}
-{/* ABA 2: PARAMETRIZAÇÃO FISCAL POR PRODUTO (TAG I17d E GRUPO UB) */}
-{tab === 'PRODUTOS' && (
-Classificação Tributária por Item (Tag I17d & Grupo UB)
-Defina cAtivSN, CST IBS/CBS e cClassTrib diretamente nos produtos ativos de erp_produtos
-<input
-className={${input} pl-8}
-value={searchProd}
-onChange={(e) => {
-setSearchProd(e.target.value)
-setProdPage(0)
-}}
-placeholder="Filtrar código ou nome do produto..."
-/>
-
-{paginatedProducts.map((prod) => {
-const draft = prodDrafts[prod.id] ?? {
-c_ativ_sn: prod.c_ativ_sn ?? '',
-cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
-c_class_trib: prod.c_class_trib ?? '',
-}
-return (
-)
-})}
-{!loading && paginatedProducts.length === 0 && (
-)}
-
-Código	Produto	cAtivSN (Tag I17d)	CST IBS/CBS (Grupo UB)	cClassTrib	Gravar
-{prod.codigo}
-	{prod.nome}				
-Nenhum produto ativo encontrado para parametrização.
-
-Exibindo {paginatedProducts.length} de {filteredProducts.length} produtos
-
-
-<button
-type="button"
-disabled={prodPage === 0}
-onClick={() => setProdPage((p) => Math.max(0, p - 1))}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Anterior
-
-
-Página {Math.min(prodPage + 1, prodTotalPages)} de {prodTotalPages}
-
-<button
-type="button"
-disabled={prodPage + 1 >= prodTotalPages}
-onClick={() => setProdPage((p) => p + 1)}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Próxima
-
-
-
-)}
-{/* ABA 3: PARÂMETROS DO EMITENTE (TAG C21a) */}
-{tab === 'EMITENTE' && (
-Configuração Tributária do Emitente — Tag C21a (tpRegimeIBSCBS)
-Empresa ativa: {empresa?.razao_social || empresa?.nome_fantasia || companyId}
-<form onSubmit={(e) => void saveEmitente(e)} className="grid max-w-2xl gap-4 sm:grid-cols-2">
-Código de Regime Tributário (CRT)
-<select className={input} value={crtInput} onChange={(e) => setCrtInput(e.target.value)}>
-Selecione o CRT
-1 — Simples Nacional
-2 — Simples Nacional (Excesso Sublimite)
-3 — Regime Normal (Lucro Presumido / Real)
-4 — Simples Nacional (MEI)
-
-Regime de Apuração IBS/CBS (Tag C21a)
-<select
-className={input}
-value={regimeEmitenteInput}
-onChange={(e) => setRegimeEmitenteInput(e.target.value)}
->
-Não definido
-1 — Recolhimento pelo Regime Único (DAS)
-2 — Apuração pelo Regime Regular IBS/CBS
-
-<button
-type="submit"
-disabled={busy}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
- {busy ? 'Salvando...' : 'Salvar Parâmetros do Emitente'}
-
-
-
-)}
- Isolamento multi-empresa ativo via RLS e erp_current_empresa_id().
-
-{/* MODAL DE LANÇAMENTO / EDIÇÃO DE DOCUMENTO FISCAL IBS/CBS */}
-{showDocModal && (
-{editingDocId ? 'Editar Registro Fiscal IBS/CBS' : 'Novo Registro Fiscal IBS/CBS (NT 2026.005)'}
-Persistência direta em erp_fiscal_documentos da empresa ativa
-<button type="button" onClick={() => setShowDocModal(false)} className="text-white/80 hover:text-white">
-
-
-<form onSubmit={(e) => void saveDocument(e)} className="space-y-3 p-4">
-
-Pedido / Documento de Origem
-<input
-className={input}
-value={pedidoOrigem}
-onChange={(e) => setPedidoOrigem(e.target.value)}
-placeholder="Ex: PV-00124 ou NF 4510"
-/>
-
-Regime IBS/CBS (Tag C21a)
-<select className={input} value={docRegime} onChange={(e) => setDocRegime(e.target.value)}>
-Não informado
-1 — Regime Único SN (DAS)
-2 — Regime Regular IBS/CBS
-
-
-Base de Cálculo IBS/CBS — Grupo W03 (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vBcIbsCbs}
-onChange={(e) => setVBcIbsCbs(e.target.value)}
-/>
-
-Evento Tributação SN (Ex: 412140)
-<input
-className={input}
-value={eventoSn}
-onChange={(e) => setEventoSn(e.target.value)}
-placeholder="412140"
-/>
-
-Valor Total IBS (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vIbs}
-onChange={(e) => setVIbs(e.target.value)}
-/>
-
-Valor Total CBS (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vCbs}
-onChange={(e) => setVCbs(e.target.value)}
-/>
-
-Datas de Venda Vinculadas
-<input className={input} value={datasVenda} onChange={(e) => setDatasVenda(e.target.value)} />
-
-Termo Legal / Referência Devolução
-<input className={input} value={termoLegal} onChange={(e) => setTermoLegal(e.target.value)} />
-
-<button
-type="button"
-onClick={() => setShowDocModal(false)}
-className={${button} border border-slate-200 bg-white text-slate-600}
->
-Cancelar
-
-<button
-type="submit"
-disabled={busy}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
-{busy ? 'Salvando...' : 'Gravar Registro Fiscal'}
-
-
-
-
-)}
-
-)
+import FiscalSidebar from '../../components/fiscal/FiscalSidebar'
+
+type Tab = 'documentos' | 'produtos' | 'emitente'
+type Doc = { id:string; empresa_id:string; pedido_origem:string|null; tp_regime_ibs_cbs:string|null; v_bc_ibs_cbs:number|null; v_ibs:number|null; v_cbs:number|null; evento_tributacao_sn:string|null; criado_em:string }
+type Product = { id:string; codigo:string; nome:string; c_ativ_sn:string|null; cst_ibs_cbs:string|null; c_class_trib:string|null }
+type Company = { id:string; razao_social:string; crt:string|null; tp_regime_ibs_cbs:string|null }
+type Draft = { id:string|null; pedido_origem:string; tp_regime_ibs_cbs:string; v_bc_ibs_cbs:string; v_ibs:string; v_cbs:string; evento_tributacao_sn:string }
+const blank=():Draft=>({id:null,pedido_origem:'',tp_regime_ibs_cbs:'',v_bc_ibs_cbs:'',v_ibs:'',v_cbs:'',evento_tributacao_sn:''})
+const money=(v:number)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0)
+const num=(v:string)=>{if(!v.trim())return null;const n=Number(v.replace(',','.'));return Number.isFinite(n)&&n>=0?n:null}
+const input='h-9 w-full rounded-lg border border-[#c6d8e1] bg-white px-2.5 text-xs text-[#123B50] outline-none focus:border-[#2D8DB8] focus:ring-2 focus:ring-[#2D8DB8]/15'
+const label='mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#496779]'
+const primary='inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#2D8DB8] bg-[#2D8DB8] px-3 text-xs font-bold text-white disabled:opacity-50'
+const secondary='inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#c6d8e1] bg-white px-3 text-xs font-bold text-[#123B50] disabled:opacity-50'
+const panel='rounded-xl border border-[#d5e3e9] bg-white p-3 shadow-sm'
+
+export default function FiscalIbsCbsScreen(){
+ const [tab,setTab]=useState<Tab>('documentos'),[companyId,setCompanyId]=useState(''),[company,setCompany]=useState<Company|null>(null)
+ const [docs,setDocs]=useState<Doc[]>([]),[products,setProducts]=useState<Product[]>([]),[drafts,setDrafts]=useState<Record<string,Partial<Product>>>({})
+ const [crt,setCrt]=useState(''),[regime,setRegime]=useState(''),[start,setStart]=useState(''),[end,setEnd]=useState(''),[pedido,setPedido]=useState(''),[regimeFilter,setRegimeFilter]=useState('')
+ const [search,setSearch]=useState(''),[docPage,setDocPage]=useState(1),[productPage,setProductPage]=useState(1)
+ const [form,setForm]=useState<Draft>(blank()),[modal,setModal]=useState(false),[busy,setBusy]=useState(false),[savingProducts,setSavingProducts]=useState(false)
+ const [error,setError]=useState(''),[message,setMessage]=useState('')
+ const load=useCallback(async()=>{
+  setBusy(true);setError('');setMessage('')
+  try{
+   const {data:cid,error:ce}=await supabase.rpc('erp_current_empresa_id')
+   if(ce)throw ce
+   if(!cid)throw new Error('Empresa ativa não identificada pela sessão.')
+   const id=String(cid)
+   const [co,ds,ps]=await Promise.all([
+    supabase.from('erp_empresas').select('id,razao_social,crt,tp_regime_ibs_cbs').eq('id',id).single(),
+    fetchAllPages<Doc>((from,to)=>supabase.from('erp_fiscal_documentos').select('id,empresa_id,pedido_origem,tp_regime_ibs_cbs,v_bc_ibs_cbs,v_ibs,v_cbs,evento_tributacao_sn,criado_em',{count:'exact'}).eq('empresa_id',id).order('criado_em',{ascending:false}).range(from,to)),
+    fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,c_ativ_sn,cst_ibs_cbs,c_class_trib',{count:'exact'}).eq('empresa_id',id).eq('ativo',true).order('codigo').range(from,to))
+   ])
+   if(co.error)throw co.error
+   setCompanyId(id);setCompany(co.data as Company);setCrt(co.data.crt??'');setRegime(co.data.tp_regime_ibs_cbs??'')
+   setDocs(ds);setProducts(ps);setDrafts({})
+  }catch(e){setCompanyId('');setCompany(null);setDocs([]);setProducts([]);setDrafts({});setError(e instanceof Error?e.message:'Falha ao carregar dados fiscais.')}
+  finally{setBusy(false)}
+ },[])
+ useEffect(()=>{void load()},[load])
+ const filteredDocs=useMemo(()=>docs.filter(d=>{
+  const date=d.criado_em?.slice(0,10)??''
+  return (!start||date>=start)&&(!end||date<=end)&&(!pedido||String(d.pedido_origem??'').toLowerCase().includes(pedido.toLowerCase()))&&(!regimeFilter||d.tp_regime_ibs_cbs===regimeFilter)
+ }),[docs,start,end,pedido,regimeFilter])
+ const filteredProducts=useMemo(()=>products.filter(p=>!search||(p.codigo+' '+p.nome).toLowerCase().includes(search.toLowerCase())),[products,search])
+ const totals=useMemo(()=>docs.reduce((a,d)=>({base:a.base+Number(d.v_bc_ibs_cbs??0),ibs:a.ibs+Number(d.v_ibs??0),cbs:a.cbs+Number(d.v_cbs??0)}),{base:0,ibs:0,cbs:0}),[docs])
+ const size=20,docPages=Math.max(1,Math.ceil(filteredDocs.length/size)),productPages=Math.max(1,Math.ceil(filteredProducts.length/size))
+ const visibleDocs=filteredDocs.slice((docPage-1)*size,docPage*size),visibleProducts=filteredProducts.slice((productPage-1)*size,productPage*size)
+ useEffect(()=>setDocPage(1),[start,end,pedido,regimeFilter]);useEffect(()=>setProductPage(1),[search])
+ const edit=(d:Doc)=>{setForm({id:d.id,pedido_origem:d.pedido_origem??'',tp_regime_ibs_cbs:d.tp_regime_ibs_cbs??'',v_bc_ibs_cbs:String(d.v_bc_ibs_cbs??''),v_ibs:String(d.v_ibs??''),v_cbs:String(d.v_cbs??''),evento_tributacao_sn:d.evento_tributacao_sn??''});setModal(true);setError('')}
+ const saveDoc=async()=>{
+  const base=num(form.v_bc_ibs_cbs),ibs=num(form.v_ibs),cbs=num(form.v_cbs)
+  if(!companyId||base===null||ibs===null||cbs===null){setError('Informe empresa ativa e valores numéricos válidos, não negativos.');return}
+  setBusy(true);setError('');setMessage('')
+  try{
+   const payload={pedido_origem:form.pedido_origem.trim()||null,tp_regime_ibs_cbs:form.tp_regime_ibs_cbs.trim()||null,v_bc_ibs_cbs:base,v_ibs:ibs,v_cbs:cbs,evento_tributacao_sn:form.evento_tributacao_sn.trim()||null}
+   const r=form.id?await supabase.from('erp_fiscal_documentos').update(payload).eq('id',form.id).eq('empresa_id',companyId).select('id').single():await supabase.from('erp_fiscal_documentos').insert({...payload,empresa_id:companyId}).select('id').single()
+   if(r.error)throw r.error;if(!r.data?.id)throw new Error('O banco não confirmou a gravação.')
+   setModal(false);setMessage(form.id?'Registro fiscal retificado.':'Registro fiscal lançado.');await load()
+  }catch(e){setError(e instanceof Error?e.message:'Falha ao salvar registro. Verifique finance.create/update.')}
+  finally{setBusy(false)}
+ }
+ const saveCompany=async()=>{
+  if(!companyId)return;if(crt==='4'&&regime.trim()){setError('CRT 4 (MEI) não deve informar tpRegimeIBSCBS conforme a NT 2026.005.');return}setBusy(true);setError('');setMessage('')
+  try{const r=await supabase.from('erp_empresas').update({crt:crt.trim()||null,tp_regime_ibs_cbs:regime.trim()||null}).eq('id',companyId).select('id,razao_social,crt,tp_regime_ibs_cbs').single();if(r.error)throw r.error;if(!r.data?.id)throw new Error('O banco não confirmou a atualização.');setCompany(r.data as Company);setMessage('Parâmetros do emitente salvos.')}
+  catch(e){setError(e instanceof Error?e.message:'Falha ao salvar parâmetros do emitente.')}finally{setBusy(false)}
+ }
+ const saveProduct=async(p:Product)=>{
+  const d=drafts[p.id];if(!d||!companyId)return
+  const r=await supabase.from('erp_produtos').update({c_ativ_sn:d.c_ativ_sn??p.c_ativ_sn,cst_ibs_cbs:d.cst_ibs_cbs??p.cst_ibs_cbs,c_class_trib:d.c_class_trib??p.c_class_trib}).eq('id',p.id).eq('empresa_id',companyId).select('id').single()
+  if(r.error)throw r.error;if(!r.data?.id)throw new Error('Banco não confirmou o produto '+p.codigo)
+ }
+ const saveProducts=async()=>{
+  const changed=products.filter(p=>drafts[p.id]);if(!changed.length){setMessage('Nenhuma alteração pendente.');return}
+  setSavingProducts(true);setError('');setMessage('');let ok=0;const failed:string[]=[]
+  try{
+   for(const p of changed){try{await saveProduct(p);ok++}catch(e){failed.push(p.codigo+': '+(e instanceof Error?e.message:'erro'))}}
+   if(ok){const fresh=await fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,c_ativ_sn,cst_ibs_cbs,c_class_trib',{count:'exact'}).eq('empresa_id',companyId).eq('ativo',true).order('codigo').range(from,to));setProducts(fresh);setDrafts({})}
+   if(failed.length)setError(ok+' salvo(s); '+failed.length+' falha(s): '+failed.join(' | '));else setMessage(ok+' produto(s) atualizado(s).')
+  }catch(e){setError(e instanceof Error?e.message:'Falha ao atualizar os produtos. Revise os registros e tente novamente.')}
+  finally{setSavingProducts(false)}
+ }
+ const exportCsv=()=>{
+  const cols=['pedido_origem','tp_regime_ibs_cbs','v_bc_ibs_cbs','v_ibs','v_cbs','evento_tributacao_sn','criado_em']
+  const rows=[cols.join(';'),...filteredDocs.map(d=>cols.map(k=>'"'+String(d[k as keyof Doc]??'').replaceAll('"','""')+'"').join(';'))]
+  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='relatorio-fiscal-ibs-cbs.csv';a.click();URL.revokeObjectURL(url)
+ }
+ const configured=company?.tp_regime_ibs_cbs||company?.crt
+ const snEligible=['1','2'].includes(company?.crt??'')||(company?.crt==='3'&&['2','3','4'].includes(company?.tp_regime_ibs_cbs??''))
+ return <main className="min-h-full bg-[#F4FBFD] p-3 text-[#123B50]">
+  <header className="mb-3 flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-xl bg-[#123B50] px-4 py-3 text-white">
+   <div><div className="text-[9px] font-bold tracking-widest text-[#b9dbe8]">FISCAL &amp; TRIBUTÁRIO &gt; ADEQUAÇÃO NT 2026.005 (IBS / CBS)</div><h1 className="mt-1 text-sm font-extrabold">Apuração e Auditoria Fiscal IBS / CBS</h1><p className="text-[10px] text-slate-200">Empresa ativa · dados reais do Supabase</p></div>
+   <div className="flex flex-wrap gap-2"><button className={secondary} onClick={()=>void load()} disabled={busy}><RefreshCw size={13}/>Atualizar</button><button className={secondary} onClick={()=>void load().then(()=>setMessage('Parâmetros sincronizados por nova leitura do banco.'))} disabled={busy}><Settings2 size={13}/>Sincronizar Parâmetros da Empresa</button><button className={secondary} onClick={exportCsv} disabled={!filteredDocs.length}><Download size={13}/>Exportar Relatório Fiscal</button></div>
+  </header>
+  <FiscalSidebar/>
+  {error&&<div role="alert" className="my-3 rounded-lg border border-red-200 bg-red-50 p-2 text-xs text-red-800">{error}</div>}
+  {message&&<div role="status" className="my-3 rounded-lg border border-emerald-200 bg-emerald-50 p-2 text-xs text-emerald-800">{message}</div>}
+  <section className="my-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+   {[['Regime IBS/CBS Ativo',busy?'Consultando…':configured||'Não configurado',company?.crt?'CRT '+company.crt:'CRT não informado'],['Total Base Cálculo IBS/CBS',money(totals.base),'Soma integral da empresa'],['Total IBS Apurado',money(totals.ibs),'Soma integral da empresa'],['Total CBS Apurado',money(totals.cbs),'Soma integral da empresa']].map(([title,value,sub])=><article className={panel} key={title}><div className="text-[10px] font-bold uppercase text-[#527184]">{title}</div><div className="mt-2 text-lg font-extrabold tabular-nums">{value}</div><div className="mt-1 text-[10px] text-slate-500">{sub}</div></article>)}
+  </section>
+  <div className="mb-3 flex flex-wrap gap-1 rounded-xl border border-[#d5e3e9] bg-white p-1">
+   {([['documentos','Registros Fiscais IBS/CBS',FileCheck2],['produtos','Parametrização Fiscal por Produto',Settings2],['emitente','Parâmetros do Emitente',ShieldCheck]] as const).map(([id,title,Icon])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)} className={'inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-bold '+(tab===id?'bg-[#123B50] text-white':'text-[#456678] hover:bg-[#edf6f9]')}><Icon size={13}/>{title}</button>)}
+  </div>
+  {tab==='documentos'&&<section className={panel}>
+   <div className="mb-3 flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-sm font-extrabold">Registros Fiscais IBS/CBS</h2><p className="text-[10px] text-slate-500">{filteredDocs.length} resultado(s) · {docs.length} registros da empresa</p></div><button className={primary} onClick={()=>{setForm(blank());setModal(true);setError('')}} disabled={!companyId||busy}><Plus size={13}/>Lançar registro</button></div>
+   <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+    <label><span className={label}>Data inicial</span><input className={input} type="date" value={start} onChange={e=>setStart(e.target.value)}/></label><label><span className={label}>Data final</span><input className={input} type="date" value={end} onChange={e=>setEnd(e.target.value)}/></label>
+    <label><span className={label}>Pedido de origem</span><input className={input} value={pedido} onChange={e=>setPedido(e.target.value)}/></label>
+    <label><span className={label}>Regime (C21a)</span><select className={input} value={regimeFilter} onChange={e=>setRegimeFilter(e.target.value)}><option value="">Todos</option>{Array.from(new Set(docs.map(d=>d.tp_regime_ibs_cbs).filter((v):v is string=>!!v))).sort().map(v=><option key={v}>{v}</option>)}</select></label>
+   </div>
+   <div className="overflow-x-auto rounded-lg border border-[#d9e5eb]"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-[#123B50] text-[10px] uppercase text-white"><tr>{['Pedido / Documento','Regime (C21a)','Base Cálculo (W03)','Valor IBS','Valor CBS','Evento SN (412140)','Data',''].map(h=><th key={h} className="px-2 py-2">{h}</th>)}</tr></thead><tbody>
+    {visibleDocs.map(d=><tr key={d.id} className="border-b border-[#e5edf1] odd:bg-white even:bg-[#f6fbfd]"><td className="px-2 py-2 font-semibold">{d.pedido_origem||'Sem pedido'}<div className="text-[9px] text-slate-400">{d.id.slice(0,8)}</div></td><td className="px-2 py-2">{d.tp_regime_ibs_cbs||'—'}</td><td className="px-2 py-2 text-right">{money(Number(d.v_bc_ibs_cbs??0))}</td><td className="px-2 py-2 text-right">{money(Number(d.v_ibs??0))}</td><td className="px-2 py-2 text-right">{money(Number(d.v_cbs??0))}</td><td className="px-2 py-2">{d.evento_tributacao_sn||'—'}</td><td className="px-2 py-2">{new Date(d.criado_em).toLocaleDateString('pt-BR')}</td><td className="px-2 py-2"><button className={secondary} onClick={()=>edit(d)}>Retificar</button></td></tr>)}
+    {!visibleDocs.length&&<tr><td colSpan={8} className="px-3 py-10 text-center text-xs text-slate-500">{busy?'Carregando…':docs.length?'Nenhum registro corresponde aos filtros.':'Ainda não existem registros fiscais IBS/CBS lançados para esta empresa.'}</td></tr>}
+   </tbody></table></div>
+   <div className="mt-3 flex items-center justify-between text-[10px]"><span>Página {docPage} de {docPages}</span><div className="flex gap-1"><button className={secondary} disabled={docPage<=1} onClick={()=>setDocPage(p=>p-1)}>Anterior</button><button className={secondary} disabled={docPage>=docPages} onClick={()=>setDocPage(p=>p+1)}>Próxima</button></div></div>
+  </section>}
+  {tab==='produtos'&&<section className={panel}>
+   <div className="mb-3 flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-sm font-extrabold">Parametrização Fiscal por Produto</h2><p className="text-[10px] text-slate-500">{products.length} produtos ativos carregados integralmente</p></div><button className={primary} onClick={()=>void saveProducts()} disabled={!Object.keys(drafts).length||savingProducts}><Save size={13}/>Salvar alterações ({Object.keys(drafts).length})</button></div>
+   <label className="mb-3 block max-w-sm"><span className={label}>Pesquisar produto</span><input className={input} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Código ou descrição"/></label>
+   <div className="overflow-x-auto rounded-lg border border-[#d9e5eb]"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-[#123B50] text-[10px] uppercase text-white"><tr>{['Código','Produto','c_ativ_sn · I17d','cst_ibs_cbs · UB','c_class_trib','Ação'].map(h=><th key={h} className="px-2 py-2">{h}</th>)}</tr></thead><tbody>
+    {visibleProducts.map(p=><tr key={p.id} className="border-b border-[#e5edf1] odd:bg-white even:bg-[#f6fbfd]"><td className="px-2 py-2 font-semibold">{p.codigo}</td><td className="px-2 py-2">{p.nome}</td>{(['c_ativ_sn','cst_ibs_cbs','c_class_trib'] as const).map(k=><td key={k} className="px-2 py-2">{k==='c_ativ_sn'?<select className={input} aria-label={k+' '+p.codigo} disabled={!snEligible} value={String(drafts[p.id]?.[k]??p[k]??'')} onChange={e=>setDrafts(prev=>({...prev,[p.id]:{...prev[p.id],[k]:e.target.value||null}}))}><option value="">Não informado</option>{[['01','Revenda / mercadorias industrializadas — Anexo I'],['02','Demais bens materiais sem ICMS — Anexo I'],['03','Industrialização incentivada ZFM — Anexo II'],['04','Demais bens materiais ZFM sem ICMS — Anexo II'],['90','Operações não tributáveis']].map(([v,t])=><option key={v} value={v}>{v} — {t}</option>)}</select>:<input className={input} aria-label={k+' '+p.codigo} value={String(drafts[p.id]?.[k]??p[k]??'')} onChange={e=>setDrafts(prev=>({...prev,[p.id]:{...prev[p.id],[k]:e.target.value||null}}))}/>}</td>)}<td className="px-2 py-2"><button className={secondary} disabled={!drafts[p.id]||savingProducts} onClick={()=>void saveProduct(p).then(()=>{const d=drafts[p.id]??{};setProducts(prev=>prev.map(x=>x.id===p.id?{...x,...d}:x));setDrafts(prev=>{const n={...prev};delete n[p.id];return n});setMessage('Produto '+p.codigo+' salvo e atualizado na tela.')}).catch(e=>setError(e instanceof Error?e.message:'Falha ao salvar produto.'))}>Salvar</button></td></tr>)}
+    {!visibleProducts.length&&<tr><td colSpan={6} className="px-3 py-10 text-center text-xs text-slate-500">{busy?'Carregando…':products.length?'Nenhum produto encontrado.':'Não há produtos ativos cadastrados para esta empresa.'}</td></tr>}
+   </tbody></table></div>
+   <div className="mt-3 flex items-center justify-between text-[10px]"><span>Página {productPage} de {productPages} · {filteredProducts.length} produto(s)</span><div className="flex gap-1"><button className={secondary} disabled={productPage<=1} onClick={()=>setProductPage(p=>p-1)}>Anterior</button><button className={secondary} disabled={productPage>=productPages} onClick={()=>setProductPage(p=>p+1)}>Próxima</button></div></div>
+  </section>}
+  {tab==='emitente'&&<section className={panel}><div className="mb-3"><h2 className="text-sm font-extrabold">Parâmetros do Emitente</h2><p className="text-[10px] text-slate-500">{company?.razao_social||'Empresa ativa não identificada'}</p></div><div className="grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2"><label><span className={label}>CRT — Código de Regime Tributário</span><select className={input} value={crt} onChange={e=>{setCrt(e.target.value);if(e.target.value==='4')setRegime('')}}><option value="">Não informado</option><option value="1">1 — Simples Nacional</option><option value="2">2 — Simples Nacional, excesso sublimite</option><option value="3">3 — Regime Normal</option><option value="4">4 — MEI</option></select></label><label><span className={label}>Regime IBS/CBS (C21a)</span><select className={input} value={regime} disabled={crt==='4'} onChange={e=>setRegime(e.target.value)}><option value="">Não informar / não aplicável</option><option value="1">1 — SN optante pelo regime regular</option><option value="2">2 — CRT 3 com opção pendente CRT 1</option><option value="3">3 — CRT 3 com opção pendente CRT 2</option><option value="4">4 — CRT 3 com opção pendente e regime regular</option></select></label></div><div className="mt-4 flex gap-2"><button className={primary} onClick={()=>void saveCompany()} disabled={busy||!companyId}><Save size={13}/>Salvar parâmetros</button><button className={secondary} onClick={()=>{setCrt(company?.crt??'');setRegime(company?.tp_regime_ibs_cbs??'')}}>Descartar alterações</button></div><p className="mt-3 text-[10px] text-slate-500">Informe somente o enquadramento fiscal confirmado pela contabilidade. A tela não presume o regime.</p></section>}
+  {modal&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-3" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false)}}><section role="dialog" aria-modal="true" aria-labelledby="ibs-modal-title" className="w-full max-w-2xl rounded-xl border border-[#d5e3e9] bg-white p-4 shadow-2xl"><div className="mb-4 flex items-center justify-between"><div><h2 id="ibs-modal-title" className="text-sm font-extrabold">{form.id?'Retificar registro fiscal IBS/CBS':'Lançar registro fiscal IBS/CBS'}</h2><p className="text-[10px] text-slate-500">Empresa ativa · gravação protegida por RLS</p></div><button className={secondary} aria-label="Fechar" onClick={()=>setModal(false)}><X size={14}/></button></div><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+   <label><span className={label}>Pedido / Documento</span><input className={input} value={form.pedido_origem} onChange={e=>setForm(f=>({...f,pedido_origem:e.target.value}))}/></label><label><span className={label}>Regime (C21a)</span><select className={input} value={form.tp_regime_ibs_cbs} disabled={company?.crt==='4'} onChange={e=>setForm(f=>({...f,tp_regime_ibs_cbs:e.target.value}))}><option value="">Não informado</option><option value="1">1 — SN com regime regular</option><option value="2">2 — CRT 3 / opção pendente CRT 1</option><option value="3">3 — CRT 3 / opção pendente CRT 2</option><option value="4">4 — CRT 3 / opção pendente com regime regular</option></select></label>
+   <label><span className={label}>Base de cálculo (W03) · R$</span><input className={input} inputMode="decimal" value={form.v_bc_ibs_cbs} onChange={e=>setForm(f=>({...f,v_bc_ibs_cbs:e.target.value}))}/></label><label><span className={label}>Valor IBS · R$</span><input className={input} inputMode="decimal" value={form.v_ibs} onChange={e=>setForm(f=>({...f,v_ibs:e.target.value}))}/></label>
+   <label><span className={label}>Valor CBS · R$</span><input className={input} inputMode="decimal" value={form.v_cbs} onChange={e=>setForm(f=>({...f,v_cbs:e.target.value}))}/></label><label><span className={label}>Evento SN (412140)</span><input className={input+" bg-slate-100"} value={form.evento_tributacao_sn} readOnly aria-readonly="true"/><span className="text-[9px] text-slate-500">Evento gerado automaticamente pela Administração Tributária; este campo é somente de consulta.</span></label>
+  </div><div className="mt-4 flex justify-end gap-2"><button className={secondary} onClick={()=>setModal(false)}>Cancelar</button><button className={primary} onClick={()=>void saveDoc()} disabled={busy}><Save size={13}/>{busy?'Salvando…':'Salvar registro'}</button></div></section></div>}
+ </main>
 }

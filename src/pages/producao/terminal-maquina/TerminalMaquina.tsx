@@ -1,3 +1,11 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-05
+ * @REVISAO: REV-TERMINAL-MAQUINA-RECUPERACAO-20261205-01
+ * @FINALIDADE: Restaurar implementação React válida do terminal de máquina, com consulta real ao Supabase e controles de permissão.
+ * @STATUS_APROVACAO: PENDENTE_VALIDACAO
+ * @ORIGEM_RECUPERACAO: versão íntegra recuperada da branch fix/mes-pcp-routes-build-20261202; validação de build e integração ainda pendentes.
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
@@ -20,7 +28,7 @@ type OpAtivaRow = {
   status: string
 }
 
-type ModoAcaoTouch = 'BOAS' | 'REFUGO' | 'PARADA' | 'TROCA_OPERADOR' | 'LOGIN_CRACHA' | null
+type ModoAcaoTouch = 'BOAS' | 'REFUGO' | 'PARADA' | null
 
 export default function TerminalMaquina() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
@@ -60,11 +68,11 @@ export default function TerminalMaquina() {
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
         const [{ data: permView }, { data: permEdit }] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'production', p_acao: 'read' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
         ])
 
-        if (permView !== true) throw new Error('Perfil sem permissão para acessar o Terminal de Máquina.')
+        if (permView !== true) throw new Error('Perfil sem permissão production.read para acessar o Terminal de Máquina.')
 
         if (alive) {
           setEmpresaId(userRow.empresa_id)
@@ -141,13 +149,12 @@ export default function TerminalMaquina() {
 
   const finalizarApontamento = async () => {
     if (!empresaId || !canEdit || !maquinaId || !modoAcao) return
-
-    if ((modoAcao === 'TROCA_OPERADOR' || modoAcao === 'LOGIN_CRACHA') && !motivoObservacao.trim()) {
-      setError('Informe o código/crachá do operador no campo abaixo.')
+    const quantidade = Number(qtdProduzidaInput) || 0
+    if (modoAcao === 'PARADA' && !motivoObservacao.trim()) {
+      setError('Informe o motivo da parada antes de registrar.')
       return
     }
-
-    if ((modoAcao === 'BOAS' || modoAcao === 'REFUGO') && (!opAtual || Number(qtdProduzidaInput) <= 0)) {
+    if (modoAcao !== 'PARADA' && (!opAtual || quantidade <= 0)) {
       setError('Selecione uma OP ativa e informe uma quantidade maior que zero.')
       return
     }
@@ -155,21 +162,14 @@ export default function TerminalMaquina() {
     setSaving(true)
     setError('')
     try {
-      if (modoAcao === 'TROCA_OPERADOR' || modoAcao === 'LOGIN_CRACHA') {
-        setOperadorCracha(motivoObservacao.trim())
-        cancelarAcao()
-        return
-      }
-
       const { error: rpcErr } = await supabase.rpc('erp_pcp_registrar_apontamento_terminal', {
         p_maquina_id: maquinaId,
         p_ordem_producao_id: opAtual?.id ?? null,
         p_tipo_evento: modoAcao,
-        p_quantidade: Number(qtdProduzidaInput) || 0,
-        p_operador_cracha: operadorCracha || null,
+        p_quantidade: modoAcao === 'PARADA' ? 0 : quantidade,
+        p_operador_cracha: operadorCracha.trim() || null,
         p_motivo: motivoObservacao.trim() || null,
       })
-
       if (rpcErr) throw rpcErr
       cancelarAcao()
       await carregarOpDaMaquina()
@@ -181,258 +181,76 @@ export default function TerminalMaquina() {
   }
 
   const labelAcaoSelecionada =
-    modoAcao === 'BOAS'
-      ? 'Ação ativa: Registrar Peças Boas'
-      : modoAcao === 'REFUGO'
-        ? 'Ação ativa: Registrar Refugo'
-        : modoAcao === 'PARADA'
-          ? 'Ação ativa: Registrar Parada de Máquina'
-          : modoAcao === 'TROCA_OPERADOR'
-            ? 'Ação ativa: Troca de Operador (digite o crachá no campo Motivo)'
-            : modoAcao === 'LOGIN_CRACHA'
-              ? 'Ação ativa: Login Crachá (digite o crachá no campo Motivo)'
-              : 'Selecione uma ação para iniciar'
+    modoAcao === 'BOAS' ? 'Registrar Peças Boas'
+      : modoAcao === 'REFUGO' ? 'Registrar Refugo'
+        : modoAcao === 'PARADA' ? 'Registrar Parada de Máquina'
+          : 'Selecione uma ação para iniciar'
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+    <section className="pcp-modern-page pcp-hosted-by-synqra flex flex-col gap-4">
+      {error && <div role="alert" className="rounded border border-[#D3E3EA] bg-[#F4FBFD] p-3 text-sm text-[#123B50]">{error}</div>}
+
+      <div className="grid grid-cols-1 gap-3 rounded border border-[#D3E3EA] bg-white p-4 lg:grid-cols-[minmax(240px,1fr)_minmax(220px,1fr)_auto]">
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Máquina / Injetora / Prensa
+          <select className="min-h-[48px] rounded border border-[#D3E3EA] px-3 text-sm" value={maquinaId} onChange={e => setMaquinaId(e.target.value)}>
+            <option value="">Selecione a máquina</option>
+            {maquinas.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Operador / Crachá
+          <input className="min-h-[48px] rounded border border-[#D3E3EA] px-3 text-sm" value={operadorCracha} onChange={e => setOperadorCracha(e.target.value)} maxLength={32} />
+        </label>
+        <div className="flex items-end">
+          <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-4 text-sm font-bold text-[#123B50] disabled:opacity-50" onClick={() => void carregarOpDaMaquina()} disabled={!maquinaId || loading}>Atualizar OP</button>
         </div>
+      </div>
+
+      {loading ? (
+        <div className="flex min-h-[160px] items-center justify-center rounded border border-[#D3E3EA] bg-white text-sm text-[#123B50]" role="status">Carregando máquina e OP ativa...</div>
+      ) : opAtual ? (
+        <article className="grid grid-cols-1 gap-3 rounded border border-[#D3E3EA] bg-white p-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div><span className="text-xs text-[#2D8DB8]">Ordem de Produção</span><strong className="block text-xl text-[#123B50]">{opAtual.numero_op}</strong></div>
+          <div><span className="text-xs text-[#2D8DB8]">Produto</span><strong className="block text-sm text-[#123B50]">{opAtual.produto_codigo ?? '—'} · {opAtual.produto_descricao ?? '—'}</strong></div>
+          <div><span className="text-xs text-[#2D8DB8]">Produzido / Planejado</span><strong className="block text-lg text-[#123B50]">{Number(opAtual.quantidade_produzida || 0).toLocaleString('pt-BR')} / {Number(opAtual.quantidade_planejada || 0).toLocaleString('pt-BR')}</strong></div>
+          <div><span className="text-xs text-[#2D8DB8]">Refugo · Ciclo · OEE</span><strong className="block text-sm text-[#123B50]">{Number(opAtual.quantidade_refugo || 0).toLocaleString('pt-BR')} · {Number(opAtual.ciclo_real_segundos || 0)}s · {Number(opAtual.oee_percentual || 0).toFixed(1)}%</strong></div>
+        </article>
+      ) : (
+        <div className="rounded border border-dashed border-[#D3E3EA] bg-[#F4FBFD] p-6 text-center text-sm text-[#123B50]">{maquinaId ? 'Não há OP liberada ou em produção vinculada a esta máquina.' : 'Selecione uma máquina para consultar a OP ativa.'}</div>
       )}
 
-      {/* Barra Superior: Máquina | OP - Produto | Nova OP | Apontamento Manual */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="term-maquina">Máquina / ID / Setor</label>
-            <select id="term-maquina" value={maquinaId} onChange={(e) => setMaquinaId(e.target.value)} style={{ width: 220 }}>
-              <option value="">Selecione a Máquina</option>
-              {maquinas.map((m) => (
-                <option key={m.id} value={m.id}>{m.label}</option>
-              ))}
-            </select>
-          </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <button type="button" className={'min-h-[92px] rounded border p-4 text-left ' + (modoAcao === 'BOAS' ? 'border-[#2D8DB8] bg-[#F4FBFD]' : 'border-[#D3E3EA] bg-white')} onClick={() => { setModoAcao('BOAS'); setQtdProduzidaInput(''); setMotivoObservacao(''); }} disabled={!canEdit || !opAtual}>
+          <strong className="block text-base text-[#123B50]">Registrar Peças Boas</strong><span className="text-xs text-[#2D8DB8]">Apontamento de produção na OP ativa</span>
+        </button>
+        <button type="button" className={'min-h-[92px] rounded border p-4 text-left ' + (modoAcao === 'REFUGO' ? 'border-[#2D8DB8] bg-[#F4FBFD]' : 'border-[#D3E3EA] bg-white')} onClick={() => { setModoAcao('REFUGO'); setQtdProduzidaInput(''); setMotivoObservacao(''); }} disabled={!canEdit || !opAtual}>
+          <strong className="block text-base text-[#123B50]">Registrar Refugo</strong><span className="text-xs text-[#2D8DB8]">Perdas vinculadas à OP ativa</span>
+        </button>
+        <button type="button" className={'min-h-[92px] rounded border p-4 text-left ' + (modoAcao === 'PARADA' ? 'border-[#2D8DB8] bg-[#F4FBFD]' : 'border-[#D3E3EA] bg-white')} onClick={() => { setModoAcao('PARADA'); setQtdProduzidaInput(''); setMotivoObservacao(''); }} disabled={!canEdit || !maquinaId}>
+          <strong className="block text-base text-[#123B50]">Registrar Parada</strong><span className="text-xs text-[#2D8DB8]">Evento transacional em erp_paradas_maquina</span>
+        </button>
+      </div>
 
-          <div
-            style={{
-              minWidth: 240,
-              height: 36,
-              padding: '0 12px',
-              border: '1px solid #d3e3ea',
-              borderRadius: 5,
-              background: '#f4fbfd',
-              display: 'flex',
-              alignItems: 'center',
-              fontSize: 12,
-              fontWeight: 700,
-              color: '#123b50',
-            }}
-          >
-            {opAtual
-              ? `OP: ${opAtual.numero_op}${opAtual.produto_codigo ? ` - ${opAtual.produto_codigo}` : ''}`
-              : 'OP - Produto: [Nenhuma OP ativa]'}
+      {modoAcao && (
+        <section className="flex flex-col gap-3 rounded border border-[#D3E3EA] bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-[#123B50]">{labelAcaoSelecionada}</h2>
+            <span className="text-xs text-[#2D8DB8]">{maquinas.find(item => item.id === maquinaId)?.label ?? 'Máquina selecionada'}</span>
           </div>
-
-          {operadorCracha && (
-            <div
-              style={{
-                height: 36,
-                padding: '0 12px',
-                border: '1px solid #2d8db8',
-                borderRadius: 5,
-                background: '#eaf4f8',
-                display: 'flex',
-                alignItems: 'center',
-                fontSize: 12,
-                fontWeight: 700,
-                color: '#123b50',
-              }}
-            >
-              Operador: {operadorCracha}
-            </div>
+          {modoAcao !== 'PARADA' && (
+            <label className="flex max-w-xs flex-col gap-1 text-xs font-semibold text-[#123B50]">Quantidade
+              <input className="min-h-[48px] rounded border border-[#D3E3EA] px-3 text-lg" type="number" min="1" step="1" value={qtdProduzidaInput} onChange={e => setQtdProduzidaInput(e.target.value)} />
+            </label>
           )}
-        </div>
-
-        <div style={{ display: 'flex', gap: 12 }}>
-          <button
-            type="button"
-            className="erp-btn-secondary"
-            onClick={() => void carregarOpDaMaquina()}
-            disabled={!maquinaId || loading}
-            style={{ width: 140 }}
-          >
-            Atualizar OP
-          </button>
-          <button
-            type="button"
-            className="erp-btn-primary"
-            onClick={() => setModoAcao('BOAS')}
-            disabled={!canEdit || !opAtual}
-            style={{ width: 170 }}
-          >
-            Apontamento Manual
-          </button>
-        </div>
-      </section>
-
-      {/* Split Principal (Flex 1 vs Flex 1): Monitoramento de Produção | Ações & Apontamento Rápido (Touch) */}
-      <section style={{ display: 'flex', flexWrap: 'wrap', gap: 16, minHeight: 500 }}>
-        {/* Coluna Esquerda: Monitoramento de Produção e OP Atual */}
-        <div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', gap: 16 }}>
-          {/* Pilha Vertical de 4 KPIs (92px cada) */}
-          <div style={{ width: 190, display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <article className="pcp-dash-card" style={{ height: 92, padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Meta de Produção (OP)
-<strong style={{ fontSize: 18, color: '#123b50', marginTop: 4 }}>
-{opAtual ? ${opAtual.quantidade_produzida} pç / ${opAtual.quantidade_planejada} pç : '0 pç / 0 pç'}
-
-<article className="pcp-dash-card" style={{ height: 92, padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Produção Realizada
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{opAtual ? ${opAtual.quantidade_produzida} pç : '0 pç'}
-
-<article className="pcp-dash-card" style={{ height: 92, padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Tempo de Ciclo / Ritmo
-<strong style={{ fontSize: 18, color: '#123b50', marginTop: 4 }}>
-{opAtual
-? ${Number(opAtual.ciclo_real_segundos || 0).toFixed(1)}s / ${Number(opAtual.ciclo_padrao_segundos || 0).toFixed(1)}s
-: '0,0s / 0,0s'}
-
-<article className="pcp-dash-card" style={{ height: 92, padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>OEE da OP
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{opAtual
-? ${Number(opAtual.oee_percentual || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-: '0,0%'}
-
-
-{/* Painel Central de Status da Máquina / OP */}
-<div
-style={{
-flex: 1,
-border: '1px solid #d3e3ea',
-borderRadius: 8,
-background: '#f4fbfd',
-padding: 16,
-display: 'flex',
-flexDirection: 'column',
-justifyContent: 'space-between',
-alignItems: 'center',
-textAlign: 'center',
-}}
->
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700, alignSelf: 'flex-start' }}>
-Monitoramento de Produção e OP Atual
-<div style={{ padding: '12px 18px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#fff', fontSize: 12, fontWeight: 600, color: '#5d7482' }}>
-{loading
-? 'Carregando dados da máquina...'
-: !maquinaId
-? 'Aguardando Seleção de Máquina'
-: !opAtual
-? 'Nenhuma OP liberada ou em produção para esta máquina'
-: ${opAtual.produto_descricao ?? opAtual.numero_op} • Refugo: ${opAtual.quantidade_refugo} pç • Status: ${opAtual.status}}
-<div style={{ padding: '10px 16px', border: '1px dashed #2d8db8', borderRadius: 6, background: '#fff', fontSize: 12, fontWeight: 700, color: '#123b50' }}>
-{labelAcaoSelecionada}
-
-
-{/* Coluna Direita: Ações & Apontamento Rápido (Touch) */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Ações & Apontamento Rápido (Touch)
-{/* Linha 1 de Botões Touch (92px altura) */}
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-<button
-type="button"
-className={modoAcao === 'BOAS' ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setModoAcao('BOAS')}
-disabled={!canEdit || !opAtual}
-style={{ height: 92, fontSize: 13, fontWeight: 700 }}
->
-Registrar Boas
-<button
-type="button"
-className={modoAcao === 'REFUGO' ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setModoAcao('REFUGO')}
-disabled={!canEdit || !opAtual}
-style={{ height: 92, fontSize: 13, fontWeight: 700 }}
->
-Registrar Refugo
-<button
-type="button"
-className={modoAcao === 'PARADA' ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setModoAcao('PARADA')}
-disabled={!canEdit || !maquinaId}
-style={{ height: 92, fontSize: 13, fontWeight: 700 }}
->
-Registrar Parada
-
-{/* Linha 2 de Botões Touch (92px altura) */}
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-<button
-type="button"
-className={modoAcao === 'TROCA_OPERADOR' ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setModoAcao('TROCA_OPERADOR')}
-disabled={!canEdit}
-style={{ height: 92, fontSize: 13, fontWeight: 700 }}
->
-Troca Operador
-<button
-type="button"
-className={modoAcao === 'LOGIN_CRACHA' ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setModoAcao('LOGIN_CRACHA')}
-disabled={!canEdit}
-style={{ height: 92, fontSize: 13, fontWeight: 700 }}
->
-Login Crachá
-
-{/* Campo Touch Qtd. Produzida (Scanner/Touch) */}
-<div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-Qtd. Produzida (Scanner/Touch)
-<input
-id="term-qtd-touch"
-type="number"
-inputMode="numeric"
-min="0"
-step="any"
-value={qtdProduzidaInput}
-onChange={(e) => setQtdProduzidaInput(e.target.value)}
-disabled={modoAcao !== 'BOAS' && modoAcao !== 'REFUGO'}
-style={{ height: 56, fontSize: 20, fontWeight: 700, textAlign: 'center' }}
-/>
-{/* Campo Touch Motivo Parada / Refugo / Crachá */}
-<div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-Motivo Parada / Refugo (opcional)
-<input
-id="term-motivo-touch"
-type="text"
-value={motivoObservacao}
-onChange={(e) => setMotivoObservacao(e.target.value)}
-style={{ height: 56, fontSize: 14 }}
-/>
-
-{/* Rodapé: Cancelar | Finalizar Apontamento */}
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={cancelarAcao}
-disabled={!modoAcao || saving}
-style={{ width: 120 }}
->
-Cancelar
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void finalizarApontamento()}
-disabled={!modoAcao || !canEdit || saving}
-style={{ width: 190 }}
->
-Finalizar Apontamento
-
-
-
-
-)
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#123B50]">Motivo / Observação
+            <textarea className="min-h-[76px] rounded border border-[#D3E3EA] p-3 text-sm" rows={2} value={motivoObservacao} onChange={e => setMotivoObservacao(e.target.value)} maxLength={500} />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="min-h-[48px] rounded bg-[#123B50] px-5 text-sm font-bold text-white disabled:opacity-50" onClick={() => void finalizarApontamento()} disabled={!canEdit || saving}>{saving ? 'Registrando...' : 'Confirmar Apontamento'}</button>
+            <button type="button" className="min-h-[48px] rounded border border-[#D3E3EA] px-5 text-sm font-bold text-[#123B50]" onClick={cancelarAcao} disabled={saving}>Cancelar</button>
+          </div>
+        </section>
+      )}
+      {!canEdit && <p className="text-xs text-[#123B50]" role="status">Perfil somente leitura. A gravação exige a permissão pcp.editar.</p>}
+    </section>
+  )
 }

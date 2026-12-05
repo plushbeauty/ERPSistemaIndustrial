@@ -1,7 +1,8 @@
 # SYSNQRA ERP INDUSTRIAL — Especificação funcional e técnica da NFS-e nacional
 
-**Data:** 08/11/2026  
-**Revisão:** REV-NFSE-ESPEC-20261108-01  
+**Data de origem:** 08/11/2026  
+**Data da revisão:** 05/12/2026  
+**Revisão:** REV-NFSE-ESPEC-20261205-02  
 **Status:** ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO  
 **Escopo:** DPS, emissão, consulta, eventos, carteira e integração com faturamento.
 1. 
@@ -54,29 +55,66 @@ O módulo deverá adotar o padrão nacional da NFS-e e manter a DPS como documen
 
 A documentação oficial de produção consultada em 08/11/2026 foi atualizada em 04/11/2026 e disponibiliza Manual de Contribuintes, XSD v1.01, anexos de domínio e leiautes DPS/NFS-e. A implementação deverá fixar a versão efetivamente homologada e manter versionamento dos esquemas.
 
+## 2. Auditoria cruzada do schema atual (Supabase)
+
+Auditoria somente de leitura executada em 05/12/2026 no projeto Supabase `zsklkydlawgvwgnvxwwx`, schema `public`, consultando `information_schema`, constraints e `pg_policies`.
+
+### 2.0.1 Entidades existentes confirmadas
+
+| Entidade real | Campos relevantes confirmados | Relação / observação |
+|---|---|---|
+| `erp_empresas` | `id`, `cnpj`, `razao_social`, `crt`, `tp_regime_ibs_cbs` | PK `id`; escopo da empresa |
+| `erp_clientes` | `id`, `empresa_id`, `nome`, `documento`, `inscricao_municipal`, `codigo_municipio_ibge`, endereço e contatos | `empresa_id` referencia `erp_empresas.id` |
+| `erp_pedidos_venda` | `id`, `empresa_id`, `cliente_id`, `numero`, `total`, `data_entrada`, `status` | `cliente_id` referencia `erp_clientes.id`; não é uma tabela de faturamento fiscal |
+| `erp_contas_receber` | `id`, `empresa_id`, `cliente_id`, `descricao`, `documento`, `valor`, `vencimento`, `recebimento`, `status` | `cliente_id` referencia `erp_clientes.id`; não possui `faturamento_id` |
+| `erp_fiscal_documentos` | `id`, `empresa_id`, `pedido_origem`, `datas_venda`, `termo_legal`, `tp_regime_ibs_cbs`, `v_bc_ibs_cbs`, `v_ibs`, `v_cbs`, `evento_tributacao_sn` | Existe hoje para documentos fiscais/IBS-CBS; não possui vínculo FK de NFS-e nem `faturamento_id` |
+| `erp_produtos` | `id`, `empresa_id`, `c_ativ_sn`, `cst_ibs_cbs`, `c_class_trib` | Campos fiscais de produto existentes |
+
+**Ausências relevantes verificadas:** não foi encontrada tabela `erp_faturamento` no schema público. Também não foram encontradas tabelas `erp_fiscal_nfse_documentos`, `erp_fiscal_nfse_eventos` ou `erp_fiscal_dps_sequencias`. A tabela legada `clientes` também existe, mas a entidade ERP multiempresa confirmada é `erp_clientes`; novas relações desta especificação devem usar a entidade ERP, não a tabela legada.
+
+**Contrato de chaves para o futuro:** toda nova tabela fiscal terá `empresa_id NOT NULL` referenciando `erp_empresas(id)`. O tomador será relacionado por `cliente_id` referenciando `erp_clientes(id)`. A origem comercial, quando for pedido de venda, será `pedido_venda_id` referenciando `erp_pedidos_venda(id)`. Não usar `faturamento_id` até existir uma entidade/tabela canônica de faturamento com PK e FK efetivamente implantadas. `ordem_servico_id` só poderá ser FK após identificar e validar a tabela real de ordens de serviço; não criar referência polimórfica fingindo integridade referencial.
+
+### 2.0.2 IBS/CBS existente e integração futura
+
+A tela `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` declara consultas às tabelas reais `erp_empresas`, `erp_produtos` e `erp_fiscal_documentos`, incluindo os campos listados acima. Ela não deve ser tratada como implementação de NFS-e: os campos de IBS/CBS existentes são base de integração do motor fiscal, não substituem o documento DPS/NFS-e nem comprovam que a tela esteja roteada/homologada.
+
+No schema consultado, as políticas RLS de `erp_fiscal_documentos` aplicam `erp_current_empresa_id()` e verificações RBAC de permissões `finance.read/create/update/approve`, com exceção explícita para `erp_is_master()`. `erp_contas_receber` segue o mesmo padrão de isolamento e permissões financeiras. `erp_pedidos_venda` usa escopo da empresa e permissões `sales.*`. A futura NFS-e deverá ter políticas próprias equivalentes, sem depender da política de outra tabela.
+
 ## 2. Modelo de dados proposto
 
-### 2.1 erp_fiscal_nfse_documentos
+### 2.1 `erp_fiscal_nfse_documentos` (tabela futura; ainda inexistente)
 
-Uma linha por DPS/NFS-e, sempre isolada por empresa_id.
+Uma linha por documento fiscal de serviço e seu ciclo DPS/NFS-e. Esta é uma proposta de DDL, não uma declaração de tabela já implantada.
 
-Campos propostos:
-- Identidade: id, empresa_id, faturamento_id, ordem_servico_id, cliente_id.
-- DPS: dps_id, dps_serie, dps_numero, dps_competencia, dps_data_emissao, dps_xml, dps_payload_json, dps_hash, versao_leiaute.
-- Prestador: CNPJ, inscrição municipal quando aplicável, município IBGE e regime tributário.
-- Tomador: tipo e número de documento, nome/razão social, endereço e contatos necessários ao leiaute.
-- Serviço: município de incidência, item da Lista Nacional, código de serviço municipal quando aplicável, NBS quando exigido, descrição e local da prestação.
-- Valores: valor dos serviços, deduções legais, descontos, base de cálculo, alíquota, ISS devido/retido e demais tributos previstos no leiaute vigente.
-- NFS-e retornada: chave de acesso, número, data de autorização, XML oficial, payload, protocolo e recibo quando disponibilizados.
-- Integração: provedor, ambiente, status, tentativas, chave de idempotência, último envio e último retorno.
-- Rejeição: código, mensagem, detalhe técnico e indicação de campo para correção.
-- Auditoria: created_at, updated_at, created_by, updated_by.
+**Identidade e vínculos**
+- `id uuid primary key`, `empresa_id uuid NOT NULL REFERENCES erp_empresas(id)`.
+- `cliente_id uuid REFERENCES erp_clientes(id)` para o tomador cadastrado no ERP.
+- `pedido_venda_id uuid REFERENCES erp_pedidos_venda(id)` quando a prestação tiver origem em pedido de venda.
+- Não declarar `faturamento_id` ou `ordem_servico_id` como FK enquanto suas tabelas/PKs canônicas não forem identificadas e implantadas. Se houver outra origem operacional, registrar tipo e referência somente com contrato de integridade aprovado.
+- `dps_id`, `dps_serie`, `dps_numero`, `dps_competencia`, `dps_data_emissao`, `dps_xml`, `dps_payload_json`, `dps_hash_sha256`, `versao_leiaute`.
 
-Restrições:
-- Unicidade por empresa + série + número da DPS.
-- Unicidade da chave de acesso quando preenchida.
-- Não permitir alteração do conteúdo fiscal da DPS após autorização sem fluxo formal de substituição/cancelamento.
-- XML e payload originais devem ser preservados como evidência imutável.
+**Prestador, tomador e serviço**
+- Snapshot fiscal do prestador: CNPJ, inscrição municipal, código IBGE do município, CRT e regime IBS/CBS vigentes na data da emissão.
+- Snapshot fiscal do tomador: tipo/número do documento, nome/razão social, inscrição municipal quando aplicável, endereço e contatos exigidos pelo leiaute.
+- Serviço: município de incidência, item da Lista Nacional, código municipal quando aplicável, NBS quando exigido, descrição, local/data da prestação e informações de exigibilidade.
+
+**Tributação e valores**
+- Valores de serviço, deduções legalmente admitidas, descontos, base de ISS, alíquota e ISS devido/retido.
+- IBS/CBS conforme leiaute nacional vigente: CST, `cClassTrib`, base, alíquotas, valores, regime tributário e indicadores de tratamento tributário aplicáveis. Preservar também o snapshot das regras e versão do motor fiscal que calculou os valores.
+- Retenções federais individualizadas e valor líquido esperado, sem substituir o valor bruto fiscal.
+
+**Retorno e operação**
+- NFS-e autorizada: chave de acesso, número, data/hora de autorização, XML oficial, payload de retorno, protocolo/recibo e representação DANFSe quando fornecida oficialmente.
+- Integração: canal `SEFIN_NACIONAL_DIRETO`, ambiente, estado, tentativas, idempotency key, correlação, último envio/retorno.
+- Rejeição: código, mensagem, detalhe técnico, campo e versão do leiaute.
+- Auditoria: `created_at`, `updated_at`, `created_by`, `updated_by`, trilha de eventos.
+
+**Restrições e índices**
+- Unicidade por `empresa_id + ambiente + dps_serie + dps_numero), reforçada pela tabela de sequências e pela validação transacional.
+- Unicidade de chave de acesso não nula, com índice parcial.
+- FKs compostas/validações que impeçam cruzar empresa do documento com empresa do pedido/cliente.
+- Após autorização, conteúdo fiscal e XML originais não podem ser sobrescritos; correção somente por evento legal de cancelamento/substituição e novo documento vinculado.
+- O conteúdo original deve ser preservado com hash SHA-256 e trilha de auditoria.
 
 ### 2.2 erp_fiscal_nfse_eventos
 
@@ -90,11 +128,64 @@ Uma linha por evento fiscal vinculado à NFS-e:
 
 A configuração fiscal da empresa deverá guardar somente referências seguras ao segredo/certificado, ambiente e provedor. Senhas, chaves privadas e certificados não poderão ser expostos ao navegador nem gravados em tabelas acessíveis ao cliente. Segredos devem permanecer em Edge Function secrets ou cofre do provedor, com rotação e trilha de acesso.
 
+### 2.4 Campos IBS/CBS e integração com o motor fiscal do ERP
+
+A integração futura deverá consumir o motor fiscal existente, sem duplicar regras nem presumir que a tela IBS/CBS seja o motor transacional. O motor deve receber os dados do serviço e do tomador, consultar tabelas legais versionadas e produzir um snapshot auditável de:
+- CST IBS/CBS e `cClassTrib` aplicáveis ao serviço, com vigência e fonte normativa;
+- regime do prestador e tratamento do Simples Nacional quando aplicável;
+- base de cálculo, alíquotas, reduções/diferimentos, valores de IBS e CBS e indicadores exigidos no leiaute;
+- vínculo com os campos atuais de cadastro: `erp_empresas.crt`, `erp_empresas.tp_regime_ibs_cbs`, `erp_produtos.c_ativ_sn`, `erp_produtos.cst_ibs_cbs`, `erp_produtos.c_class_trib` e `erp_fiscal_documentos.tp_regime_ibs_cbs/v_bc_ibs_cbs/v_ibs/v_cbs/evento_tributacao_sn`.
+
+Os campos de produto são referência para mercadorias e não devem ser aplicados automaticamente a serviços. A classificação de serviço deve usar a tabela/de-para fiscal próprio para NFS-e e o enquadramento nacional vigente. Quando não houver classificação inequívoca, bloquear emissão e encaminhar para revisão fiscal; não inferir CST ou `cClassTrib`.
+
+### 2.5 Controle transacional da numeração DPS — `erp_fiscal_dps_sequencias` (tabela futura)
+
+Tabela proposta, ainda não existente, com:
+- `id uuid primary key`, `empresa_id uuid NOT NULL REFERENCES erp_empresas(id)`;
+- `ambiente` restrito a homologação/produção;
+- `serie`, `ultimo_numero`, `updated_at`;
+- restrição única `(empresa_id, ambiente, serie)`.
+
+A reserva será realizada exclusivamente por RPC `SECURITY DEFINER` executada no servidor, com `SET search_path` fixo, validação de sessão/tenant, autorização RBAC e rejeição de `empresa_id` divergente de `erp_current_empresa_id()` (exceto fluxo Master explicitamente autorizado e auditado). Dentro de uma única transação:
+1. criar a linha da chave se ainda não existir, sem sobrescrever contador existente;
+2. selecionar a linha correspondente com `SELECT ... FOR UPDATE`;
+3. incrementar e retornar o próximo número, persistindo o contador;
+4. registrar ator, empresa, ambiente, série e número reservado em auditoria.
+
+A RPC deve ser idempotente por chave de requisição quando houver retry, não pode permitir decremento/reuso e não deve conceder execução a `anon`/PUBLIC. A role `service_role` não será usada no navegador. Falha após reserva não libera o número para reutilização.
+
+### 2.6 Cofre de XML/DANFSe no Supabase Storage
+
+Bucket privado proposto: `fiscal-nfse-vault`. Convenção de objeto: `{empresa_id}/{ano}/{documento_id}/{tipo}/{sha256}.{ext}`, com tipos separados para DPS, XML autorizado, retorno, eventos e DANFSe.
+
+Controles obrigatórios:
+- upload somente pelo backend/Edge Function autenticada e autorizada; validar que o `empresa_id` do caminho corresponde ao tenant;
+- bloquear leitura entre empresas por Storage RLS; downloads por URL assinada de curta duração após checagem de permissão;
+- proibir overwrite/upsert e impedir UPDATE/DELETE para usuários de aplicação; cada versão gera novo objeto imutável referenciado no banco;
+- calcular SHA-256 no backend no recebimento e verificar hash em leitura/rotina de integridade;
+- registrar tamanho, MIME, hash, data, documento, ator, origem e versão; preservar o XML recebido sem normalização;
+- política operacional de retenção mínima de 5 anos, sujeita à validação do prazo legal aplicável e de obrigações fiscais específicas, com rotina de retenção/bloqueio de exclusão e backups testados.
+
+**Limite técnico:** políticas RLS e ausência de overwrite reduzem alteração acidental e acesso indevido, mas não equivalem por si só a armazenamento WORM certificado. Se o requisito jurídico exigir imutabilidade inviolável contra administradores, usar cofre externo com Object Lock/WORM e manter no Supabase apenas metadados, hash e referência segura.
+
+### 2.7 Matriz de retenções tributárias e conciliação financeira
+
+A apuração deve ocorrer por serviço, município, tomador, prestador, data do fato gerador e regime tributário, com regras versionadas e vigência. Não codificar alíquotas universais nem presumir retenção automática.
+
+| Tributo | Regra de decisão que o motor deve avaliar | Resultado a registrar |
+|---|---|---|
+| ISS | LC 116/2003, item de serviço, município competente, local da incidência, legislação municipal, regime do prestador e responsabilidade do tomador | base, alíquota, ISS devido, ISS retido, responsável e fundamento |
+| IRRF | natureza do serviço, beneficiário, regime, hipóteses de incidência, limites/dispensas e legislação vigente | base, alíquota, valor retido e fundamento |
+| PIS/COFINS/CSLL | hipótese legal de retenção na fonte, natureza do pagamento, regime das partes, limites e exceções vigentes | valores individuais e/ou agrupados conforme obrigação, com memória de cálculo |
+| INSS | cessão de mão de obra/empreitada, natureza do serviço, condições legais, base e hipóteses de dispensa | base, percentual, valor retido, enquadramento e fundamento |
+
+O motor deverá distinguir valor bruto da prestação/documento fiscal, deduções, tributos próprios, retenções do tomador e valor líquido esperado a receber. A retenção não reduz silenciosamente o valor bruto autorizado da NFS-e. O contas a receber deve conciliar o valor líquido contratualmente devido, com parcelas/retensões identificadas e sem duplicar títulos. Toda divergência entre XML autorizado, pedido de venda e título financeiro deve gerar pendência auditável, não ajuste silencioso.
+
 ## 3. Contrato de emissão por DPS
 
 1. O faturamento/ordem de serviço confirma cliente, serviço prestado, município, valores e competência.
 2. O ERP consulta parâmetros municipais e valida os dados fiscais antes de permitir a emissão.
-3. O backend reserva série e número sequencial da DPS de forma transacional por empresa.
+3. O backend reserva série e número sequencial da DPS pela RPC transacional descrita na Seção 2.5, com lock `SELECT ... FOR UPDATE` por empresa + ambiente + série.
 4. O backend monta o XML da DPS na versão XSD vigente, valida o XSD e calcula hash do documento.
 5. O backend envia a DPS ao adaptador do provedor escolhido, sem expor certificado ou segredo ao browser.
 6. O retorno deve ser interpretado como:
@@ -142,11 +233,11 @@ Ações condicionadas ao estado e à autorização:
 
 A carteira deverá separar documentos autorizados, rejeitados, pendentes, cancelados e com comunicação indeterminada. Não exibir uma nota como autorizada apenas porque a DPS foi salva localmente.
 
-## 6. Integração com faturamento e financeiro
+## 6. Integração com pedido de venda, faturamento futuro e financeiro
 
-- Uma NFS-e deve apontar para o documento de faturamento/ordem de serviço que originou a prestação.
+- No schema atual, a origem comercial confirmada é `erp_pedidos_venda.id`; quando aplicável, usar `pedido_venda_id` com FK real. Não existe `erp_faturamento` nem `faturamento_id` confirmado nesta auditoria. Uma futura entidade de faturamento poderá ser vinculada por FK somente após sua implantação formal. A origem por ordem de serviço depende de localizar sua tabela canônica e sua FK.
 - O valor fiscal autorizado deve ser conciliado com o valor faturado, sem criar recebível duplicado.
-- O contas a receber deve ser criado/atualizado conforme o contrato financeiro existente e somente após a regra fiscal aprovada.
+- O contas a receber atual é `erp_contas_receber`, com `empresa_id`, `cliente_id`, `documento`, `valor`, vencimento, recebimento e status. Não possui `faturamento_id`; vinculação futura deverá usar FK dedicada aprovada ou documento de origem auditável, sem criar relação fictícia. Criar/atualizar título somente após regra financeira/fiscal aprovada.
 - Cancelamento deve gerar estorno/reversão auditável dos lançamentos relacionados, sem apagar histórico.
 - Substituição deve manter o vínculo entre documento original, evento de cancelamento por substituição e NFS-e substituta.
 - A integração deve ser idempotente e transacional dentro do banco do ERP; chamadas externas devem usar chave de idempotência e reconciliação por DPS.
@@ -164,32 +255,40 @@ Estados alternativos:
 
 A transição de status deverá ocorrer no backend, com registro de histórico; o cliente não poderá definir diretamente status fiscal.
 
-## 8. Segurança e conformidade
+## 8. Segurança, UI e conformidade
 
-- RLS em todas as tabelas por empresa_id, respeitando o contrato Master existente.
-- Escrita fiscal privilegiada somente por RPC/Edge Function validada no servidor.
+- RLS em todas as tabelas futuras por `empresa_id`, usando `erp_current_empresa_id()` e exceção Master estritamente auditada via `erp_is_master()`; aplicar permissões RBAC específicas do módulo Fiscal, separando leitura, emissão, cancelamento/substituição e aprovação.
+- As tabelas atuais consultadas possuem políticas tenant-scoped: `erp_fiscal_documentos` e `erp_contas_receber` usam permissões financeiras; `erp_pedidos_venda` usa permissões `sales.*`. Não reutilizar permissões genéricas de Financeiro como substituto permanente das permissões fiscais de NFS-e.
+- Escrita fiscal privilegiada somente por RPC/Edge Function validada no servidor; validar empresa, cliente e origem no mesmo tenant e impedir FK cruzada entre empresas.
+- A futura UI canônica será `src/pages/fiscal/FiscalNfseNacionalScreen.tsx`, sem versões paralelas soltas. Deve obedecer ao contrato visual global vigente e aos componentes/layouts compartilhados do SYSNQRA. Antes de ser exposta, precisa de rota canônica, item de menu Fiscal, RBAC do módulo Fiscal, testes de RLS e registro no manifesto `scripts/telas-oficiais-manifest.json` pelo fluxo oficial de validação. O caminho visual global citado pelo proprietário deverá ser reconciliado com os documentos efetivamente presentes no repositório na data da implementação; não criar CSS/documento vazio para satisfazer referência.
 - service_role e certificados nunca no browser.
 - Assinatura digital e autenticação conforme o manual e o ambiente do emissor/provedor.
 - Guardar XML original, retorno, eventos, hash, versão de XSD e trilha de auditoria.
 - Separar homologação e produção; bloquear emissão de produção até credenciais, credenciamento e testes aprovados.
 - Validar retenção de ISS e regras municipais por prestador/tomador/local da prestação.
 
-## 9. Decisão pendente do proprietário
+## 9. Decisão do proprietário e trava de implementação
 
-Não iniciar implementação de integração até definir o caminho:
+**Decisão registrada pelo proprietário em 05/12/2026: SEFIN Nacional direta**, com certificado digital A1 e autenticação mTLS executados exclusivamente no backend por Edge Function. Não utilizar Focus NFe, Webmania ou outro intermediário no desenho aprovado, salvo nova decisão expressa do proprietário.
 
-1. SEFIN Nacional diretamente: maior controle do contrato, mas exige credenciamento prévio para API, certificado/autenticação e manutenção própria dos leiautes, XSD, eventos e regras.
-2. Provedor intermediário (Focus NFe ou Webmania): reduz a integração direta com os endpoints fiscais, mas exige contratação, credenciais, análise de cobertura municipal, custos, limites e validação do contrato de serviço.
+A decisão de arquitetura está registrada, mas **não autoriza iniciar a implementação**. Manter exatamente o status: **ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO**. A decisão de canal foi tomada; a trava permanece até autorização específica para abrir a fase de implementação, concluir credenciamento, validar endpoints/contratos oficiais e aprovar a homologação.
 
-A escolha deve considerar municípios de emissão, volume mensal, custo por documento, suporte a cancelamento/substituição, armazenamento de XML, homologação, SLA e propriedade dos dados.
+Requisitos do canal direto:
+- certificado A1 e chave privada armazenados em cofre/segredos do backend; nunca no browser, repositório, logs ou tabelas acessíveis ao cliente;
+- mTLS e demais mecanismos exigidos pelo ambiente SEFIN Nacional implementados somente na Edge Function/serviço seguro, com rotação, validade, revogação e trilha de acesso;
+- credenciamento, endpoints e contratos conferidos na documentação oficial vigente antes de codificar;
+- nenhuma emissão de produção antes de homologação formal e autorização explícita.
 
 ## 10. Critérios de aceite antes de liberar
 
-- decisão formal do provedor;
+- autorização específica do proprietário para iniciar a implementação, além da decisão de arquitetura registrada na Seção 9;
+- confirmação de credenciamento direto SEFIN Nacional, contrato vigente, endpoints e requisitos mTLS/A1;
 - credenciais e certificado disponíveis em ambiente seguro;
 - XSD e leiaute de produção conferidos com a documentação oficial vigente;
 - testes de DPS válida, rejeitada, consulta, comunicação indeterminada, cancelamento e substituição;
-- teste de isolamento multiempresa e permissões;
+- teste de isolamento multiempresa e permissões para leitura, emissão, cancelamento, substituição e Storage; 
+- validação das FKs reais `empresa_id`, `cliente_id` e, quando aplicável, `pedido_venda_id`; nenhuma FK para `faturamento_id` antes de existir tabela canônica;
+- contrato de UI, rota, menu, RBAC e manifesto oficial validados antes de expor a tela;
 - conciliação com faturamento/contas a receber;
 - homologação com prestador e município reais;
 - autorização explícita para produção.
@@ -201,4 +300,6 @@ A escolha deve considerar municípios de emissão, volume mensal, custo por docu
 - O que é DPS: https://www.gov.br/nfse/pt-br/saiba-mais/como-a-nfs-e-e-gerada/o-que-e-dps
 - Serviço oficial de emissão NFS-e padrão nacional e credenciamento para API: https://www.gov.br/pt-br/servicos/emitir-nota-fiscal-de-servico-eletronica
 
-**Situação final:** especificação registrada. Nenhuma tela, migration, integração, credencial ou emissão NFS-e foi criada ou executada por este documento.
+**Histórico de revisão:** REV-NFSE-ESPEC-20261108-01 (08/11/2026) — especificação inicial; REV-NFSE-ESPEC-20261205-02 (05/12/2026) — auditoria cruzada com schema real, contrato IBS/CBS, numeração transacional DPS, cofre XML/DANFSe, matriz de retenções, integração financeira e contrato futuro de UI.
+
+**Situação final:** especificação documental. Nenhuma tabela, migration, tela, rota, integração, credencial, chamada SEFIN ou emissão NFS-e foi criada ou executada por esta revisão. Status mantido: **ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO**.
