@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 280,
+  "totalTelas": 281,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1210,6 +1210,14 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/FiscalIbsCbsScreen.tsx",
+      "sha": "1617528b4b70e65ee8ca1a3e0a426e6b66c4f81b",
+      "autor": "FernandoSch",
+      "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-02",
+      "aprovadaEm": "2026-12-04",
+      "statusAprovacao": "IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Acesso finance.read; escrita controlada por RLS/RBAC."
     },
     {
       "path": "src/pages/FiscalImpostos.tsx",
