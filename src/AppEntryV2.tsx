@@ -414,8 +414,8 @@ export default function AppEntryV2() {
               <Route path="legacy/qualidade/inspecao-processo-candidato" element={<QualidadeInspecaoProcessoCandidate />} />
               <Route path="producao/troca-molde-setup" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TrocaMoldeSetup /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="producao/moldes" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><CadastroMoldesFerramentaria /></ModulePermissionGate></QualityPlanGate>} />
-              <Route path="chao-de-fabrica/terminal-maquina" element={<TerminalMaquina />} />
-              <Route path="chao-de-fabrica/mes" element={<ChaoFabricaMES />} />
+              <Route path="chao-de-fabrica/terminal-maquina" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TerminalMaquina /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/mes" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><ChaoFabricaMES /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/ordens-producao" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPOrdensProducaoPage /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/moldes-ferramentaria" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><CadastroMoldesFerramentaria /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/troca-molde-setup" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TrocaMoldeSetup /></ModulePermissionGate></QualityPlanGate>} />
@@ -472,9 +472,9 @@ export default function AppEntryV2() {
               <Route path="pcp" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPWorkspace /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/roteiros" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><RoteiroOperacoes /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/capacidade" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPCapacidade /></ModulePermissionGate></QualityPlanGate>} />
-              <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PostosTrabalho /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
-              <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
+              <Route path="chao-de-fabrica/apontamento-operador" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.update"><ChaoDeFabricaApontamento /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
