@@ -1,0 +1,72 @@
+/* @AUTOR: FernandoSch
+ * @REVISAO: REV-LOGIN-MODAL-PREMIUM-20261203-01
+ * Login apresentado como janela flutuante na página pública.
+ * O formulário e a autenticação permanecem no componente IndustrialLoginDirect.
+ */
+.login-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  overflow-y: auto;
+  background: rgba(3, 15, 27, .76);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+  animation: loginModalFade .18s ease-out;
+}
+.login-modal-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(92dvh, 900px);
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(116, 211, 230, .3);
+  border-radius: 16px;
+  color: #eaf6fb;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(45, 141, 184, .24), transparent 42%),
+    linear-gradient(150deg, #102f43 0%, #071c2b 78%);
+  box-shadow: 0 32px 100px rgba(0, 0, 0, .48), 0 1px 0 rgba(255,255,255,.08) inset;
+  animation: loginModalRise .22s ease-out;
+}
+.login-modal-topline { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.login-modal-brand { display:flex; align-items:center; gap:10px; }
+.login-modal-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:8px; color:#062333; background:linear-gradient(135deg,#28a9df,#5fe0d0); font-size:20px; font-weight:950; box-shadow:0 8px 24px rgba(45,141,184,.25); }
+.login-modal-brand strong { display:block; font-size:13px; letter-spacing:.16em; color:#fff; }
+.login-modal-brand small { display:block; margin-top:2px; color:#75d9e9; font-size:9px; font-weight:800; letter-spacing:.18em; }
+.login-modal-close { display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(255,255,255,.16); border-radius:11px; color:#eaf6fb; background:rgba(255,255,255,.06); cursor:pointer; }
+.login-modal-close:hover { background:rgba(255,255,255,.14); border-color:rgba(116,211,230,.55); }
+.login-modal-title { margin:0; color:#fff; font-size:clamp(22px,4vw,28px); font-weight:900; letter-spacing:-.035em; }
+.login-modal-subtitle { margin:7px 0 18px; color:rgba(234,246,251,.68); font-size:12px; line-height:1.6; }
+/* Reaproveita o formulário existente, sem duplicar ou alterar o contrato Supabase Auth. */
+.login-modal-dialog .auth-screen { min-height:0; height:auto; width:100%; overflow:visible; background:transparent; color:#eaf6fb; }
+.login-modal-dialog .auth-screen::before,
+.login-modal-dialog .auth-screen::after,
+.login-modal-dialog .auth-sr-only,
+.login-modal-dialog .auth-brand,
+.login-modal-dialog .auth-statusbar { display:none !important; }
+.login-modal-dialog .auth-shell { display:block; width:100%; max-width:none; margin:0; padding:0; }
+.login-modal-dialog .auth-panel { display:block; width:100%; max-width:none; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none; overflow:visible; }
+.login-modal-dialog .auth-panel::before { display:none; }
+.login-modal-dialog .auth-panel-inner { width:100%; max-width:none; margin:0; }
+.login-modal-dialog .auth-panel h1 { display:none; }
+.login-modal-dialog .auth-description { margin:0 0 17px; }
+.login-modal-dialog .auth-heading { margin-bottom:7px; }
+.login-modal-dialog .auth-footer { margin-top:13px; }
+.login-modal-bottom { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,.11); color:rgba(234,246,251,.58); font-size:10px; }
+.login-modal-bottom svg { color:#54c8d8; flex:none; }
+.ph-nav-actions .ph-ghost { font:inherit; cursor:pointer; }
+.ph-footer-login { padding:0; border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.ph-footer-login:hover { color:#75d9e9; }
+@keyframes loginModalFade { from { opacity:0 } to { opacity:1 } }
+@keyframes loginModalRise { from { opacity:0; transform:translateY(12px) scale(.985) } to { opacity:1; transform:translateY(0) scale(1) } }
+@media (max-width:560px) {
+  .login-modal-backdrop { padding:8px; place-items:center; }
+  .login-modal-dialog { width:100%; max-height:96dvh; padding:18px 16px; border-radius:12px; }
+  .login-modal-dialog .auth-pillars { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .login-modal-backdrop,.login-modal-dialog { animation:none; }
+}
