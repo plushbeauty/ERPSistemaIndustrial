@@ -2,6 +2,7 @@ import { Suspense, lazy, type ComponentType, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ERPHorizontalShell from './components/layout/ERPHorizontalShell'
 import QualityPlanGate from './components/quality/QualityPlanGate'
+import { ModulePermissionGate } from './components/security/ModulePermissionGate'
 import MetrologiaVencimentoAlerta from './components/quality/MetrologiaVencimentoAlerta'
 type LazyModule<P extends object> = { default?: ComponentType<P>; [key: string]: unknown }
 
@@ -300,6 +301,7 @@ const FiscalPrevisaoCaixa = lazyPage(() => import('./pages/FiscalPrevisaoCaixa')
 const FiscalCarteiraNFe = lazyPage(() => import('./pages/FiscalCarteiraNFe'), 'FiscalCarteiraNFe')
 const FiscalImpostos = lazyPage(() => import('./pages/FiscalImpostos'), 'FiscalImpostos')
 const FiscalPendencias = lazyPage(() => import('./pages/FiscalPendencias'), 'FiscalPendencias')
+const FiscalIbsCbsScreen = lazyPage(() => import('./pages/FiscalIbsCbsScreen'), 'FiscalIbsCbsScreen')
 const TesteERP = lazyPage(() => import('./pages/TesteERP'), 'TesteERP')
 const UsuariosAdmin = lazyPage(() => import('./pages/UsuariosAdmin'), 'UsuariosAdmin')
 const RecebimentoMateriais = lazyPage(() => import('./pages/RecebimentoMateriais'), 'RecebimentoMateriais')
@@ -462,6 +464,7 @@ export default function AppEntryV2() {
               <Route path="administracao-configuracoes" element={<AdministracaoConfiguracoesGlobais />} />
               <Route path="configuracoes-usuario" element={<AccessControlSettings />} />
               <Route path="fiscal" element={<QualityPlanGate><Fiscal /></QualityPlanGate>} />
+              <Route path="fiscal/ibs-cbs" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FiscalIbsCbsScreen /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
               <Route path="pcp" element={<PCPWorkspace />} />
               <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
@@ -739,6 +742,7 @@ export default function AppEntryV2() {
             <Route path="/ajuda/listagem-produtos" element={<Navigate to="/pageprincipal/cadastros/ajuda/listagem-produtos" replace />} />
             <Route path="/ajuda/parametros-codigo" element={<Navigate to="/pageprincipal/cadastros/ajuda/parametros-codigo" replace />} />
             <Route path="/fiscal" element={<Navigate to="/pageprincipal/fiscal" replace />} />
+            <Route path="/fiscal/ibs-cbs" element={<Navigate to="/pageprincipal/fiscal/ibs-cbs" replace />} />
             <Route path="/fiscal/emissao" element={<Navigate to="/pageprincipal/fiscal/emissao" replace />} />
             <Route path="/pcp" element={<Navigate to="/pageprincipal/pcp" replace />} />
             <Route path="/paquimetro" element={<Navigate to="/pageprincipal/paquimetro" replace />} />
