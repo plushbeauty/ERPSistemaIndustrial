@@ -2,7 +2,9 @@
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
  * @REVISAO: REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-02
- * @STATUS: DEMONSTRACAO VISUAL ISOLADA — NAO PERSISTE DADOS.
+ * @FINALIDADE: Validar visualmente o layout do cadastro de produto sem executar operações de negócio.
+ * @STATUS_APROVACAO: DEMONSTRAÇÃO VISUAL ISOLADA — NÃO PERSISTE DADOS.
+ * @REGISTRO_MUDANCAS: Rota pública /tela-teste-cadastro-produto; marca SYSNQRA; dados de exemplo substituídos por placeholders; nenhum acesso ao Supabase.
  * Tela demonstrativa para validar a organização visual do cadastro de produto; não executa gravações.
  */
 import { useState, type ReactNode } from 'react'
