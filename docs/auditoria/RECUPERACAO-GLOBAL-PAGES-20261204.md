@@ -167,3 +167,15 @@ Os arquivos antigos de Fiscal e PCP incluem revisões datadas de 2026-11-30 e st
 - Duplicidades de nomes e cópias idênticas foram detectadas em Financeiro.
 - Nenhuma rota foi adicionada e nenhum arquivo funcional foi removido nesta etapa.
 - Nenhuma tela foi declarada funcional ou visualmente homologada.
+
+
+## 7. Revisão de branch de integração PCP/MES — PR #349
+
+Comparação de `main` (`33c8b3aefee2e1b62e149d1a88db78f754afa407`) com `fix/mes-pcp-routes-build-20261202`:
+
+- Estado: divergente; branch 343 commits à frente e 3 atrás; merge base `eb2c3708a39988c9361f1f26a44363821a4b1b39`.
+- PR #349 usa como base `fix/remove-unintegrated-orphan-pages-20261203` (PR #351), não `main`; PR #349 está com `mergeable=false`.
+- O diff arquiva/deleta diversos arquivos órfãos de Financeiro, Fiscal, PCP, Estoque e Comercial. Em vários casos cria stubs de 13 linhas nos caminhos substitutos. Também remove arquivos legados e assets HTML/JS/SQL.
+- O branch contém correções relevantes de PCP/MES e integrações, mas a estratégia de arquivamento/remoção e o histórico divergente não podem ser incorporados em bloco porque a ordem atual exige preservar conteúdo e funcionalidades, sem apagar páginas apenas para satisfazer o gate.
+- Decisão desta auditoria: **não mesclar PR #349 nem sua cadeia (#351/#352/#353) às cegas**. Reaproveitar somente correções isoladas após comparar cada arquivo com o main, preservar código completo em histórico quando comprovadamente substituído, validar a página canônica e revisar o impacto em rotas/menu/segurança.
+- A existência de arquivos stubs, mesmo que importáveis, não comprova que as páginas estejam funcionais. Os caminhos substitutos precisam ser avaliados pelo conteúdo real e pela persistência Supabase.
