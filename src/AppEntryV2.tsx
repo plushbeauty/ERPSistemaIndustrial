@@ -474,7 +474,7 @@ export default function AppEntryV2() {
               <Route path="pcp/capacidade" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPCapacidade /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PostosTrabalho /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
-              <Route path="chao-de-fabrica/apontamento-operador" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.update"><ChaoDeFabricaApontamento /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/apontamento-operador" element={<QualityPlanGate><ChaoDeFabricaApontamento /></QualityPlanGate>} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
