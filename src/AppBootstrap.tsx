@@ -18,7 +18,6 @@ function lazyPage(loader: () => Promise<LazyModule>, exportName: string) {
 import './styles/index.css'
 import './styles/public-industrial.css'
 import './styles/public-home-v2.css'
-import './styles/industrial-public-restoration.css'
 import './styles/visual-showcase-2026.css'
 
 const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'PublicIndustrialHome')
