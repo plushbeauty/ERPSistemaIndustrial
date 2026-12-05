@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 281,
+  "totalTelas": 279,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -700,14 +700,6 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
-      "sha": "6f70d4c6c3e14466b1e4ff8af981b3cf7a4d376e",
-      "autor": "FernandoSch",
-      "revisao": "REV-DIRETORIA-PAINEL-EXECUTIVO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
-    },
-    {
       "path": "src/pages/DiretoriaDashboard.tsx",
       "sha": "87967dda3dea183adfdbd5520dac154fae8cc34a",
       "autor": "FernandoSch",
@@ -1306,14 +1298,6 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
-    },
-    {
-      "path": "src/pages/manutencao/manutencao/rdensServico.tsx",
-      "sha": "683477348a0aff489ce26da431fa579cae718358",
-      "autor": "FernandoSch",
-      "revisao": "REV-MANUTENCAO-ORDENS-SERVICO-20261204-01",
-      "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "INTEGRAÇÃO DE ROTA AUTORIZADA EM 2026-12-04; PADRONIZAÇÃO VISUAL E HOMOLOGAÇÃO FUNCIONAL PENDENTES."
     },
     {
       "path": "src/pages/manutencao/ManutencaoIndicadores.tsx",
