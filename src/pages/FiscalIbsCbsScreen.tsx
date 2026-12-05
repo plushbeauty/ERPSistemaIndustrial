@@ -1,9 +1,10 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-FISCAL-IBS-CBS-NT2026005-20261204-02
+ * @REVISAO: REV-FISCAL-IBS-CBS-NT2026005-20261204-03
  * @FINALIDADE: Apuração e auditoria IBS/CBS por empresa ativa.
- * @STATUS_APROVACAO: IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Acesso protegido por finance.read; gravações sujeitas a RLS/RBAC.
+ * @STATUS_APROVACAO: IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Rota protegida por finance.read; gravações sujeitas a RLS/RBAC.
+ * @REGISTRO_MUDANCAS: Integrada em /pageprincipal/fiscal/ibs-cbs e /fiscal/ibs-cbs; menu Fiscal atualizado; policy RESTRICTIVE exige companies.update para alterar cadastro da empresa.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Download, FileCheck2, Plus, RefreshCw, Save, Settings2, ShieldCheck, X } from 'lucide-react'
