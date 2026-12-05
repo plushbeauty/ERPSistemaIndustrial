@@ -1,6 +1,5 @@
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import IndustrialLoginDirect from './IndustrialLoginDirect'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 
 
@@ -26,7 +25,7 @@ const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'P
 const AppEntryV2 = lazyPage(() => import('./AppEntryV2'), 'AppEntryV2')
 const SetupADMInicial = lazyPage(() => import('./pages/SetupADMInicial'), 'SetupADMInicial')
 const StaffOperatorLogin = lazyPage(() => import('./pages/StaffOperatorLogin'), 'StaffOperatorLogin')
-const publicPaths = new Set(['/','/home','/login','/login-operador','/planos','/cadastro-empresa','/ativar-acesso','/blog','/contato'])
+const publicPaths = new Set(['/','/home','/login','/login-operador','/planos','/cadastro-empresa','/ativar-acesso','/blog','/contato','/tela-teste-cadastro-produto'])
 
 class BootstrapBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -58,19 +57,6 @@ function Loading({ label = 'Carregando SYSNQRA ERP & SGQ INDUSTRIAL…' }: { lab
   </div>
 }
 
-function LoginBootstrap() {
-  const [ready,setReady] = useState(false)
-  useEffect(() => {
-    let alive = true
-    if (!supabaseConfigurado) { setReady(true); return () => { alive = false } }
-    void supabase.auth.getSession().finally(() => { if (alive) setReady(true) })
-    return () => { alive = false }
-  }, [])
-  if (!ready) return <Loading label="Preparando acesso seguro…" />
-  const params = new URLSearchParams(window.location.search)
-  const returnTo = params.get('returnTo') ?? ''
-  return <IndustrialLoginDirect returnTo={returnTo || undefined} masterMode={params.get('mode') === 'master'} />
-}
 
 function AccessGate({ children }: { children: ReactNode }) {
   const [state,setState] = useState<'checking'|'allowed'|'denied'>('checking')
@@ -127,7 +113,7 @@ function AccessGate({ children }: { children: ReactNode }) {
 
 export default function AppBootstrap() {
   const path = window.location.pathname
-  if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
+  if (path === '/login') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo login seguro…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
   if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
   if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
