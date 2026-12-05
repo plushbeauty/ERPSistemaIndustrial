@@ -15,6 +15,9 @@ const home = read('src/PublicIndustrialHome.tsx')
 const auth = read('src/IndustrialLoginDirect.tsx')
 const demo = read('src/pages/CadastroProdutoDemo.tsx')
 const uiAudit = read('scripts/audit-erp-ui-standardization.mjs')
+const fiscalPage = read('src/pages/FiscalIbsCbsScreen.tsx')
+const fiscalSidebar = read('src/components/fiscal/FiscalSidebar.tsx')
+const manifest = JSON.parse(read('scripts/telas-oficiais-manifest.json'))
 const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
@@ -50,6 +53,8 @@ const checks = [
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
   ['Login opens as a central modal while Supabase Auth and the session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && home.includes('IndustrialLoginDirect') && home.includes('login-modal-dialog') && home.includes('loginOpen') && home.includes('loginReturnTo') && home.includes('loginMasterMode') && home.includes('aria-modal="true"') && bootstrap.includes("path === '/login'") && bootstrap.includes('<PublicIndustrialHome />') && bootstrap.includes("'/login'") && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate') && auth.includes('supabase.auth.signInWithPassword')],
   ['Tela de Teste remains public, explicitly non-persistent and registered in the approval manifest', bootstrap.includes("'/tela-teste-cadastro-produto'") && app.includes("path === '/tela-teste-cadastro-produto'") && demo.includes('@STATUS_APROVACAO') && demo.includes('NÃO PERSISTE DADOS') && !demo.includes('Plastibor') && !demo.includes('supabase')],
+  ['Fiscal IBS/CBS route is permission-gated, linked from Fiscal and registered as pending validation', app.includes('fiscal/ibs-cbs') && app.includes('ModulePermissionGate permissionCode="finance.read"') && fiscalSidebar.includes('IBS/CBS · NT 2026.005') && fiscalPage.includes('erp_current_empresa_id') && manifest.telas.some(item => item.path === 'src/pages/FiscalIbsCbsScreen.tsx' && String(item.statusAprovacao).includes('NÃO HOMOLOGADA')) && existsSync('supabase/migrations/20261204175210_fiscal_ibs_cbs_nt_2026_005_20261204.sql')],
+  ['Company update RLS requires companies.update and preserves Master bypass', existsSync('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql') && read('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql').includes('AS RESTRICTIVE') && read('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql').includes("erp_has_permission('companies.update')")],
   ['Tenant isolation and Master identity contract remain present', bootstrap.includes("from('erp_usuarios')") && bootstrap.includes("from('erp_empresas')") && bootstrap.includes('empresa_id') && bootstrap.includes('nivel_admin') && bootstrap.includes('is_master')],
   ['PCP, Paquímetro, Fiscal, Compras and Configurações are nested under PagePrincipal', app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="compras"') && app.includes('path="administracao-configuracoes"')],
   ['RH, Compras, RPNC and Fichas de Processo remain registered after login', app.includes('path="rh"') && app.includes('path="qualidade/rpnc"') && app.includes('path="compras/solicitacao"') && app.includes('path="compras/requisicoes"') && app.includes('path="pcp/fichas-processo"')],
