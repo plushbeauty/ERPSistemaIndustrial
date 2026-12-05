@@ -219,3 +219,13 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 
 ### Nota de continuidade — bootstrap da sessão
 - Commit `bfc13889cfa5b40b37847eec1c53b091f6066d00` acrescentou `LoginBootstrap` que aguarda `supabase.auth.getSession()` antes de montar a Home com modal em `/login`. Manter essa leitura de sessão; não simplificar para montar a Home sem bootstrap.
+
+
+## 15. Estado de CI e bloqueio de publicação Vercel — 2026-12-04
+- Production Gate GitHub Actions no commit `b1c65d53fd1bf96b1cb8b3bd80a579ee0285e600`: **PASS** em todas as etapas, incluindo TypeScript, ESLint, auditorias, lazy imports, build de produção, rotas, tablets, shell, locks e segurança.
+- A tentativa de criar um Preview explícito para esse SHA retornou Vercel API `402 payment_required`: limite `api-deployments-free-per-day` excedido (mais de 100 deploys; retry informado em 24 horas).
+- Fallback CLI foi verificado; este ambiente não possui Vercel CLI nem checkout local do repositório. Nenhuma configuração de cobrança/limite foi alterada.
+- Último deployment Vercel READY validado: SHA `b95166a97234a12e38af68469012e61eff5c5523`, URL `https://erp-sistema-industrial-1k170ltx8-plushbeauty.vercel.app`; ele não contém as alterações de login/modal e Tela de Teste feitas depois.
+- Deployments posteriores falharam antes da correção: `18761fa` por contrato antigo do LoginBootstrap; `a5a9809` por import CSS incorreto da Tela de Teste. Os dois problemas foram corrigidos em commits posteriores e passaram no CI do SHA `b1c65d5`.
+- **Ação necessária do proprietário:** resolver o limite/capacidade Vercel na conta/equipe ou aguardar o período informado; depois disparar um Preview para o HEAD atual. Não tentar contornar o limite por outra equipe/conta.
+- Estado honesto: CI atual verde; Preview do HEAD atual não publicado por limite da plataforma; validação visual/interativa em deployment atual continua pendente.
