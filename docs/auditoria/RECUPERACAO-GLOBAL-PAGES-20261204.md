@@ -258,3 +258,31 @@ As mensagens dos commits representam entregas funcionais específicas. Em `main`
 - Run `47458965409` no commit `38b2d442...`: falhou no contrato de reset porque o script antigo exigia a importação da Home congelada como componente ativo. A Home congelada foi preservada; o contrato foi atualizado para verificar a nova Home aprovada como rota ativa.
 - Run `47459120586` no commit `3e391a78...`: **Reset and tenant contract PASS**; falhou no passo seguinte, `verify:official-screens-lock`, pelas mesmas 59 fontes sem alcançabilidade e pelas duas divergências de hash de `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`. Todos os gates posteriores, inclusive TypeScript, ESLint, build e rotas, foram pulados.
 - A listagem Vercel para a branch `fix/auditoria-pages-recovery-20261204` ainda não retornou Preview. Logo, não há validação visual/funcional em Vercel para esta restauração.
+
+
+## 11. Atualização após implementação do login modal — 2026-12-05
+
+- PR de recuperação: #360 — https://github.com/plushbeauty/ERPSistemaIndustrial/pull/360 (draft, base main).
+- HEAD observado: `89e0b0b8467abf516509ec6c2ca6e8c4b2ed161e`.
+- A Home restaurada recebeu a implementação do modal de login reaproveitando `IndustrialLoginDirect` e o CSS de `879381b`.
+- `/login` passou a carregar a Home dentro do `PublicSiteShell`, enquanto `LoginBootstrap` e o `supabase.auth.getSession()` foram preservados. O fluxo não foi validado em browser ainda.
+- A tela antiga congelada `src/PublicIndustrialHome.tsx` não foi alterada nesta recuperação. A Home de referência está em `src/PublicIndustrialHomeRedesign.tsx`, com revisão própria.
+- CI run `47459441065` (job `145481067682`) no HEAD de recuperação: **Reset and tenant contract PASS**, incluindo Home ativa, sessão Supabase, isolamento de empresa, Master, Page Principal e menus. Falha no gate seguinte `verify:official-screens-lock`.
+- O gate lista 59 arquivos sem rota alcançável (incluindo páginas de Financeiro, Fiscal, PCP/MES, Estoque, Comercial, Compras, Diretoria, Engenharia, Manutenção e Qualidade) e duas telas oficiais modificadas sem ordem reconhecida pelo manifesto: `FormFichaTecnica.tsx` e `ModuloCadastroProdutos.tsx`.
+- Todos os passos posteriores foram SKIPPED: migration SQL, Auth Master, public naming, Supabase environment, Supabase guard regression, deploy integrity, TypeScript, ESLint, global/brutal/interaction audits, lazy imports, production build, build output, routes, tablet regression, shell/logo contracts, approved UI locks e security no-bypass.
+- O status Vercel do commit HEAD indica build-rate-limit; a única implantação listada para a branch durante a consulta estava CANCELED e apontava para commit anterior. Não existe Preview READY desta versão.
+- Conclusão: Home e modal estão gravados na branch e passaram pelo contrato de reset/tenant; ainda não foram validados por TypeScript, lint, build, rotas nem browser. PR permanece draft e não deve ser mesclado.
+
+## 12. Critério obrigatório para cada deployment com erro
+
+Para cada commit listado no histórico de deployments, o relatório deve conter:
+1. mensagem e diff efetivo do commit;
+2. requisito funcional inferido da mensagem/descrição e da alteração;
+3. arquivos/páginas esperados;
+4. comparação com `main` e com a branch de recuperação;
+5. status: aplicado, parcialmente aplicado, não aplicado ou bloqueado;
+6. erro real do Vercel/CI e o primeiro gate que interrompeu a execução;
+7. evidência de teste funcional, não apenas build;
+8. pendência e próximo passo.
+
+Não contar commits de manifesto/documentação como feature implementada. Commit que apenas sincroniza hash não comprova correção funcional. Commit de tela de demonstração não equivale ao cadastro produtivo. Remover arquivo do build e arquivá-lo não equivale a entregar a funcionalidade. Status READY/STALE não comprova que a funcionalidade foi validada na versão atual.
