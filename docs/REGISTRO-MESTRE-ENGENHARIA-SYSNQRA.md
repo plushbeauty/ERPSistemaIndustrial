@@ -163,3 +163,12 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - Tablets por setor: pendente de integração e validação; PR #352 draft.
 - Auditoria completa de 392 rotas e testes autenticados: pendente.
 - Limpeza de 171 itens de documentação: pendente de consolidação final e execução controlada.
+
+
+### Consolidação e limpeza documental — execução 2026-12-04
+- Ordem do proprietário executada na branch `chore/auditoria-global-loop-20261204`: removida a documentação histórica dispersa da árvore atual; preservados somente `docs/visual-redesign-2026.md` e este registro mestre.
+- Commit de consolidação: `0998fbbeb199a96b486446b23d8d932ee90c6a8e`; 142 arquivos documentais removidos e diretórios vazios eliminados. O histórico Git anterior permanece disponível nos commits antigos; os arquivos removidos não são mais referências ativas nesta branch.
+- SQL auxiliar somente leitura preservado fora de `docs/`: `supabase/diagnosticos/VERIFICACAO-POS-MIGRATIONS-20261204.sql` (commit `2d2275b83c2057c493e6bab52e4475a17ddb9479`).
+- SQL de função ainda não aplicada preservado fora de `docs/`: `supabase/rascunhos/erp_scan_barcode_metadata-nao-aplicado.sql` (commit `910e1053ea1f0b07943bde8bcfce8283c36f9ab1`). Não foi movido para migrations nem executado.
+- README atualizado com links para as duas fontes de documentação ativas; commit `51a6902bc12d06aadebc2faee61018382f6e1d70`.
+- A limpeza não removeu migrations, Edge Functions, policies, scripts de CI, manifestos, código ou dados do Supabase.
