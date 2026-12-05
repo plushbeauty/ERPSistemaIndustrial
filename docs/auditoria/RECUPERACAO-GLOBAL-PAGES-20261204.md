@@ -113,3 +113,57 @@ Não declarar TypeScript, lint ou build aprovados/reprovados neste run: eles nã
 - Não remover arquivos para fazer o verificador passar.
 - Não criar rotas fictícias apenas para tornar arquivos alcançáveis.
 - Não marcar páginas como funcionais com base somente em import/rota.
+
+
+## 6. Inspeção de metadados e exportações — amostra integral dos 59 caminhos
+
+Os 59 arquivos do log foram reabertos diretamente em `main` e tiveram o cabeçalho inicial, imports e exportação principal inspecionados. Esta inspeção é estática; não comprova comportamento no navegador.
+
+### 6.1 Arquivos sem metadados de revisão no início do arquivo
+
+Foram encontrados 21 arquivos sem `@AUTOR`, `@DATA_REVISAO_APROVACAO`, `@REVISAO` e `@STATUS_APROVACAO` nos primeiros 65 linhas. O cabeçalho ausente precisa ser confirmado no arquivo inteiro antes de corrigir; não inserir revisão fictícia:
+
+- `src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx`
+- `src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx`
+- `src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx`
+- `src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx`
+- `src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx`
+- `src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx`
+- `src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx`
+- `src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx`
+- `src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx`
+- `src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx`
+- `src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx`
+- `src/pages/manutencao/manutencao/rdensServico.tsx`
+- `src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx`
+- `src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx`
+- `src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx`
+- `src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx`
+- `src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx`
+- `src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx`
+- `src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx`
+- `src/pages/producao/terminal-maquina/TerminalMaquina.tsx`
+- `src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx`
+
+### 6.2 Duplicidades e colisões de nomes confirmadas
+
+- `src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx` e `src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx` retornaram o mesmo blob SHA `0f93b180ce33011f5deaedc164a648e65c16a0cf`: são cópias byte a byte, uma com espaço no nome.
+- `Financeiro_Custo_Padrao .tsx` e `Financeiro_Custo_Padrao.tsx` têm blobs diferentes, mas exportam o mesmo componente `FinanceiroCustoPadrao`.
+- `Financeiro_Conciliacao_Bancaria .tsx` e `Financeiro_Conciliacao_Bancaria.tsx` são arquivos distintos com mesmo nome-base; precisam de diff completo antes de escolher o canônico.
+- Há subpastas Financeiro com implementações próprias sem metadados, além dos arquivos mais completos na pasta superior. Não criar rotas para todas sem comparar schema, conteúdo, regras e uso atual.
+
+### 6.3 Indícios de páginas existentes com revisão, mas sem rota alcançável
+
+Os arquivos antigos de Fiscal e PCP incluem revisões datadas de 2026-11-30 e status de consulta/operação preservada. Isso exige análise de destino canônico, não exclusão automática. `FiscalIbsCbsScreen.tsx` está marcado `PENDENTE_VALIDACAO`; a rota correspondente aparece em PR #355, não no `main` auditado.
+
+### 6.4 Bloqueio de sintaxe adicional identificado
+
+`src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx` em `main` inicia com `* @AUTOR` sem o delimitador de abertura `/**`. Isso aparenta ser erro de sintaxe TypeScript/TSX e deve ser confirmado no pipeline. O arquivo também está sob o lock oficial, portanto a correção precisa ser tratada com preservação do contrato e não pode ser mascarada por alteração de hash.
+
+### 6.5 Estado desta inspeção
+
+- Os 59 caminhos foram examinados quanto a metadados iniciais, imports e export principal.
+- 21 aparentam não ter cabeçalho de revisão; confirmar o arquivo completo antes de corrigir.
+- Duplicidades de nomes e cópias idênticas foram detectadas em Financeiro.
+- Nenhuma rota foi adicionada e nenhum arquivo funcional foi removido nesta etapa.
+- Nenhuma tela foi declarada funcional ou visualmente homologada.
