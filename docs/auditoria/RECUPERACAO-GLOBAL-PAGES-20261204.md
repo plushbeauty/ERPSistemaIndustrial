@@ -299,3 +299,144 @@ Não contar commits de manifesto/documentação como feature implementada. Commi
 - Os comandos ESLint, TypeScript, `audit:all` e build continuam sem resultado neste SHA, pois o gate anterior interrompeu a execução antes deles.
 
 - A segunda divergência protegida também foi reconciliada sem falsificação: o commit assinado/verificado `3901d400a34ce2a7c70b2c56f7558fa40779854a` registra a ordem de revisão de integridade de 2026-11-27 na `FormFichaTecnica.tsx` (trava de duplo clique, envio por Enter, confirmação, validação numérica e ausência de regra de SKU). O manifesto agora aponta para o blob exato existente `d55af9e1217d7feff50861a669bf4baa26bda355`, com validação integral ainda pendente.
+
+## 14. Atualização da recuperação e auditoria de schema — 2026-12-05
+
+### 14.1 Especificação NFS-e revisada (somente documentação)
+
+- Commit documental isolado: 26c68f7fe247f6da17d31eb06daa6df074b230aa.
+- Documento: docs/fiscal/ESPECIFICACAO-NFSE-PADRAO-NACIONAL-20261108.md.
+- Revisão: REV-NFSE-ESPEC-20261205-02.
+- Status mantido literalmente: ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO.
+- A decisão arquitetural do proprietário foi registrada como SEFIN Nacional direta, certificado A1 e mTLS via Edge Function. A decisão de canal não libera a implementação; continua necessária autorização específica para abrir essa fase.
+- Nenhuma tabela, migration, tela, rota, credencial, chamada SEFIN ou emissão foi criada.
+
+### 14.2 Auditoria Supabase — projeto zsklkydlawgvwgnvxwwx
+
+Consultas somente de leitura em information_schema, constraints e pg_policies confirmaram:
+
+- Entidades existentes: erp_empresas, erp_clientes, erp_pedidos_venda, erp_contas_receber, erp_fiscal_documentos e erp_produtos.
+- Não existe tabela erp_faturamento; não foi encontrado faturamento_id nas entidades financeiras/comerciais consultadas.
+- erp_pedidos_venda possui empresa_id e cliente_id; erp_contas_receber possui empresa_id e cliente_id; erp_clientes.empresa_id pertence a erp_empresas.id.
+- IBS/CBS: erp_empresas.crt/tp_regime_ibs_cbs; erp_produtos.c_ativ_sn/cst_ibs_cbs/c_class_trib; erp_fiscal_documentos.tp_regime_ibs_cbs/v_bc_ibs_cbs/v_ibs/v_cbs/evento_tributacao_sn.
+- erp_fiscal_documentos e erp_contas_receber têm políticas tenant/RBAC com erp_current_empresa_id(), erp_is_master() e permissões financeiras; erp_pedidos_venda aplica permissões sales.*.
+- A futura NFS-e deve usar empresa_id, cliente_id e, quando a origem for pedido de venda, pedido_venda_id com FK real. Não declarar faturamento_id até existir tabela canônica.
+
+### 14.3 Recuperação de telas do Lote 1
+
+Recuperadas versões React sintaticamente estruturadas da branch fix/mes-pcp-routes-build-20261202, com cabeçalhos de revisão pendente de validação:
+
+| Arquivo | Commit de recuperação | Situação |
+|---|---|---|
+| src/pages/producao/terminal-maquina/TerminalMaquina.tsx | 7fb64f026c8785a244b6c6beb14063f8ad570831 | Código recuperado; build/rota/RBAC pendentes |
+| src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx | 414399660c6217f609ef427807c4c8ad38b1a997 | Código recuperado; build/rota/RBAC pendentes |
+| src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx | 362203ff86946a587793ecb1d0e0fe7d95365c92 | Código recuperado; build/rota/RBAC pendentes |
+
+Essas três telas ainda não foram adicionadas ao manifesto oficial nem declaradas homologadas. O gate continua exigindo integração canônica, validação e atualização do manifesto pelo fluxo legítimo.
+
+### 14.4 CadastroProdutoDemo e Fiscal IBS/CBS
+
+- CadastroProdutoDemo e cadastro-produto-demo.css não foram encontrados nos caminhos consultados da branch nem nos resultados de busca de código. Não foi criado CSS vazio nem rota provisória. O resgate histórico segue pendente até localizar o commit/arquivo íntegro exato.
+- src/pages/Fiscal/FiscalIbsCbsScreen.tsx existe e consulta erp_empresas, erp_fiscal_documentos e erp_produtos com empresa_id; entretanto, a revisão está PENDENTE_VALIDACAO, o arquivo contém trechos sintaticamente incompletos e não há rota/menu ativo. Não foi conectado nem registrado como tela oficial para não expor uma tela inválida.
+- A navegação fiscal existente está em src/components/fiscal/FiscalSidebar.tsx; a rota principal é definida em src/AppEntryV2.tsx. A integração IBS/CBS deve ocorrer após reparar e validar o componente e definir RBAC fiscal explícito.
+
+### 14.5 Inventário exato do gate oficial — 59 caminhos sem alcançabilidade
+
+O run CI 47565968233, commit 362203ff86946a587793ecb1d0e0fe7d95365c92, falhou no passo Official screens immutable lock antes de TypeScript, ESLint e build. O gate listou os seguintes 59 caminhos:
+
+| Módulo | Quantidade |
+|---|---:|
+| Financeiro | 20 |
+| Fiscal | 13 |
+| PCP | 13 |
+| Produção / Ferramentaria / MES | 4 |
+| Qualidade | 1 |
+| Estoque | 2 |
+| Comercial | 1 |
+| Compras | 1 |
+| Configurações | 1 |
+| Diretoria | 1 |
+| Engenharia | 1 |
+| Manutenção | 1 |
+| **Total** | **59** |
+
+**Financeiro (20):**
+- src/pages/Financeiro/Controladoria_Lucratividade_Margens .tsx
+- src/pages/Financeiro/Financeiro_Central_Titulos.tsx
+- src/pages/Financeiro/Financeiro_Centro_de_Custos.tsx
+- src/pages/Financeiro/Financeiro_Conciliacao_Bancaria .tsx
+- src/pages/Financeiro/Financeiro_Conciliacao_Bancaria.tsx
+- src/pages/Financeiro/Financeiro_Custo_Padrao .tsx
+- src/pages/Financeiro/Financeiro_Custo_Padrao.tsx
+- src/pages/Financeiro/Financeiro_DRE_Gerencial .tsx
+- src/pages/Financeiro/Financeiro_DRE_Gerencial.tsx
+- src/pages/Financeiro/Financeiro_Fluxo_de_Caixa.tsx
+- src/pages/Financeiro/Financeiro_Plano_de_Contas.tsx
+- src/pages/Financeiro/Financeiro_Retificacao_Auditavel.tsx
+- src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx
+- src/pages/Financeiro/Financeiro_Titulos_Receber_Baixa.tsx
+- src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx
+- src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx
+- src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx
+- src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx
+- src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx
+- src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx
+
+**Fiscal (13):**
+- src/pages/Fiscal/FiscalIbsCbsScreen.tsx
+- src/pages/Fiscal/Fiscal_Ano_Fiscal .tsx
+- src/pages/Fiscal/Fiscal_Auditoria_Documental.tsx
+- src/pages/Fiscal/Fiscal_Carteira_NFe.tsx
+- src/pages/Fiscal/Fiscal_Central_Integrada.tsx
+- src/pages/Fiscal/Fiscal_Classificacao.tsx
+- src/pages/Fiscal/Fiscal_Emissao_NFe.tsx
+- src/pages/Fiscal/Fiscal_Estorno_Lancamentos.tsx
+- src/pages/Fiscal/Fiscal_Pendencias_NFe.tsx
+- src/pages/Fiscal/Fiscal_Previsao_Caixa.tsx
+- src/pages/Fiscal/Fiscal_Razao_Geral.tsx
+- src/pages/Fiscal/Fiscal_Regras_Tributarias.tsx
+- src/pages/Fiscal/Fiscal_Validacao_Compras.tsx
+
+**PCP (13):**
+- src/pages/pcp/Chao_de_Fabrica_MES.tsx
+- src/pages/pcp/Chao_de_Fabrica_Terminal_Operador.tsx
+- src/pages/pcp/Engenharia_Roteiro_Producao_BOM.tsx
+- src/pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina.tsx
+- src/pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais.tsx
+- src/pages/pcp/PCP_Industrial.tsx
+- src/pages/pcp/PCP_Ordens_de_Producao.tsx
+- src/pages/pcp/PCP_Programacao_Finita_Gantt.tsx
+- src/pages/pcp/PCP_Setup_Paradas_Maquina.tsx
+- src/pages/pcp/Producao_Moldes_Ferramentaria.tsx
+- src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx
+- src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx
+- src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx
+
+**Produção / Ferramentaria / MES (4):**
+- src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx
+- src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx
+- src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx
+- src/pages/producao/terminal-maquina/TerminalMaquina.tsx
+
+**Qualidade (1):**
+- src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx
+
+**Estoque (2):**
+- src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx
+- src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx
+
+**Demais módulos:**
+- Comercial: src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx
+- Compras: src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx
+- Configurações: src/pages/configuracoes/Administracao_Acesso_Empresa.tsx
+- Diretoria: src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx
+- Engenharia: src/pages/engenharia/Engenharia_Roteiro_Producao_BOM .tsx
+- Manutenção: src/pages/manutencao/manutencao/rdensServico.tsx
+
+### 14.6 Status de build e implantação observado
+
+- O deployment dpl_BK8cEoBaeHSbH4AuUNWRH3NFY2eh (SHA 2e80371c) está ERROR; o log anterior reportou 21 errors, 90 warnings no ESLint, com diagnósticos sintáticos em arquivos de Qualidade, Produção e PCP.
+- O CI mais recente observado no SHA 362203ff falhou antes de TypeScript/ESLint/build, no gate oficial, listando 59 caminhos sem alcançabilidade.
+- O deployment Vercel associado ao SHA 362203ff estava QUEUED na última consulta. Não há Preview READY confirmado.
+- Não foi possível executar npm local neste ambiente sem checkout/rede GitHub. Nenhum resultado local de npm run lint, tsc, audit:all, build ou build:vercel deve ser declarado.
+- Nenhuma alteração foi promovida para main; PR #360 permanece sem merge.
