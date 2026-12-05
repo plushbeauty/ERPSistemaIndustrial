@@ -1017,7 +1017,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261204-02",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ROTA DE COMPATIBILIDADE CONSOLIDADA; COMPONENTE CANÔNICO PRESERVA DADOS E PERMISSÕES."
+      "statusAprovacao": "ROTA CANÔNICA EM VALIDAÇÃO; protegida por QualityPlanGate e finance.update; componente transacional com escopo documentado."
     },
     {
       "path": "src/pages/Financeiro/Financeiro_Titulos_Pagar.tsx",
