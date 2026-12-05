@@ -15,7 +15,7 @@ import {
   Printer, Search, Settings, ShieldCheck, ShoppingCart, SlidersHorizontal,
   Trash2, Truck, Users, Wrench, X, Plus, Save, Copy, ChartNoAxesCombined,
 } from 'lucide-react'
-import './cadastro-produto-demo.css'
+import '../styles/cadastro-produto-demo.css'
 
 type TabKey = 'gerais' | 'comercial' | 'pcp' | 'fiscal' | 'estoque' | 'imagens' | 'historico'
 
