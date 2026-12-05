@@ -389,9 +389,9 @@
     },
     {
       "path": "src/pages/CadastroProdutoDemo.tsx",
-      "sha": "87e830b8d07d59bea804267f57c66fe202894d41",
+      "sha": "44217cf46ec5f3b52106999def55c9d361e4b8b2",
       "autor": "FernandoSch",
-      "revisao": "REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-02",
+      "revisao": "REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-03",
       "aprovadaEm": "2026-12-04",
       "statusAprovacao": "DEMONSTRAÇÃO VISUAL ISOLADA — NÃO PERSISTE DADOS."
     },
