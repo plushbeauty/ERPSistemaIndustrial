@@ -12,7 +12,7 @@ const app = read('src/AppEntryV2.tsx')
 
 test('home publica abre a arte oficial sem exibir as seções antigas abaixo dela', () => {
   assert.ok(existsSync(path.join(root, 'public/images/principal.png')))
-  assert.match(home, /src="\/images\/ImagemPrincipal\/principal\.png"/)
+  assert.match(home, /src="\/images\/principal\.png"/)
   assert.match(bootstrap, /<PublicIndustrialHomeRedesign\s*\/>/)
   assert.doesNotMatch(home, /As telas do sistema|Não é promessa de brochure/)
 })
