@@ -58,6 +58,26 @@ function Loading({ label = 'Carregando SYSNQRA ERP & SGQ INDUSTRIAL…' }: { lab
 }
 
 
+// IndustrialLoginDirect é montado pela Home dentro do modal; este bootstrap
+// mantém a leitura da sessão antes de abrir /login sem trocar a Home pelo login isolado.
+function LoginBootstrap() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let alive = true
+    if (!supabaseConfigurado) {
+      setReady(true)
+      return () => { alive = false }
+    }
+    void supabase.auth.getSession().finally(() => {
+      if (alive) setReady(true)
+    })
+    return () => { alive = false }
+  }, [])
+  if (!ready) return <Loading label="Preparando acesso seguro…" />
+  return <PublicIndustrialHome />
+}
+
+
 function AccessGate({ children }: { children: ReactNode }) {
   const [state,setState] = useState<'checking'|'allowed'|'denied'>('checking')
   useEffect(() => {
@@ -113,7 +133,7 @@ function AccessGate({ children }: { children: ReactNode }) {
 
 export default function AppBootstrap() {
   const path = window.location.pathname
-  if (path === '/login') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo login seguro…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
+  if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
   if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
   if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
