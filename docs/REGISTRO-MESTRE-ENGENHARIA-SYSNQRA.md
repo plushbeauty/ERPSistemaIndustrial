@@ -172,3 +172,32 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - SQL de função ainda não aplicada preservado fora de `docs/`: `supabase/rascunhos/erp_scan_barcode_metadata-nao-aplicado.sql` (commit `910e1053ea1f0b07943bde8bcfce8283c36f9ab1`). Não foi movido para migrations nem executado.
 - README atualizado com links para as duas fontes de documentação ativas; commit `51a6902bc12d06aadebc2faee61018382f6e1d70`.
 - A limpeza não removeu migrations, Edge Functions, policies, scripts de CI, manifestos, código ou dados do Supabase.
+
+
+## 11. Login modal e Tela de Teste — revisão 2026-12-04
+
+### REV-HOME-HOTSPOTS-LOGIN-MODAL-20261204-03
+- Arquivo: `src/PublicIndustrialHome.tsx`; a Home agora também abre o login como modal central.
+- O modal reutiliza `IndustrialLoginDirect` e mantém o fluxo existente do Supabase Auth, `returnTo` e modo Master. Não foi criado formulário paralelo nem autenticação simulada.
+- A rota direta `/login` passa a carregar a Home com o modal aberto; o botão "Entrar" na Home abre o mesmo modal. Esc, backdrop, foco inicial, ciclo de Tab e restauração de foco estão implementados.
+- CSS: `src/styles/industrial-login-modal.css`, com paleta navy/teal e raios ajustados ao Padrão Ouro.
+- Commits: `a5a9809e0328c764c892cc3e43625da03a715036` (Home); `18761fa8eecfe1341acfb28d4f59804ad92c3b49` (AppBootstrap /login); `879381b0f4ca8a57a8b749b365c31fd23a876cab` (CSS); `a377373755a4996c0f71abd7221c1b07dcbede6f` (revisão do CSS).
+- O lock da Home foi atualizado nos dois contratos com SHA Git blob `c2e0f94ee01af3145071828c4eaa0a57f88b2e71`; commits `2974e5394da8c9d803b50e4349363cf0d2eeb390` (manifesto) e `2c048537f036807c94b32cb8895bf74928c1633e` (lock fixo).
+
+### REV-TELA-TESTE-CADASTRO-PRODUTO-20261204-02
+- Nova página: `src/pages/CadastroProdutoDemo.tsx`; CSS: `src/styles/cadastro-produto-demo.css`.
+- Rota pública: `/tela-teste-cadastro-produto`, registrada em `src/AppEntryV2.tsx` e `src/AppBootstrap.tsx`; botão "Tela de Teste" adicionado ao topo público.
+- A página é explicitamente uma demonstração visual isolada, não persiste dados e não chama Supabase. Removidos nomes Plastibor e CNPJs fictícios; campos de exemplo sensíveis usam placeholders.
+- Commits: `0ca09db03c13f671eee9238b3d9dd558524e5b8f` (página); `14abf7e462158b56228fa170e250d0b4f305c7d9` (CSS); `54cd8a7e3cdbe172ff1498c6dc1ffc8bb94b16c4` (revisão CSS); `674313376df76dde0d8fe082a5e52593f095e75a` (cabeçalho); `6bf2b75c96d6352ffab13eb8c720b4ece729ecc5` (rota).
+- Página registrada no manifesto de aprovação com SHA `87e830b8d07d59bea804267f57c66fe202894d41`; commit `9348c10e7514d426100a3d3344feb5ee2b9cfc27`.
+- O campo `totalTelas` do manifesto estava inconsistente (223 declarado, 279 registros reais); foi corrigido para 280 após inclusão da nova página. A contagem correta de entradas inclui páginas, features, módulos, componentes e arquivos críticos de UI, não apenas arquivos `src/pages`.
+- O resumo do lock foi ajustado para informar separadamente as entradas com hash do manifesto e os 26 locks críticos redundantes; commit `05a385b6c2543fb8d73fe706b16ad57b0bfd7904`.
+- **CI e Vercel para estes commits: NÃO EXECUTADOS AINDA**; a validação READY do commit anterior `b95166a` não cobre estas alterações.
+
+## 12. Pendências Vercel encontradas no build READY anterior
+- Build do commit `b95166a97234a12e38af68469012e61eff5c5523`: READY após 3 minutos; GitHub Actions Production Gate também PASS.
+- Preview protegido por Vercel Authentication: a leitura externa redirecionou para login Vercel. Proteção não foi desabilitada. Sem sessão autenticada do proprietário, a validação visual/interativa do navegador permanece pendente.
+- Runtime logs filtrados por erro/fatal para o deployment READY: nenhum log encontrado no intervalo consultado.
+- Aviso de build: `src/styles/industrial-public-restoration.css` referencia `/images/sgq/sgq-erp-dashboard.png`, asset inexistente no repositório. O arquivo CSS contém apenas seletores legados `.home-v2`; a busca por referências de markup encontrou apenas imports de CSS, sem uso da classe em páginas. Corrigir removendo o CSS legado e seu import, após conferir os imports globais.
+- Aviso npm: configuração `cache-dir` desconhecida/depreciada. Não bloqueou o build.
+- ESLint: warnings de variáveis/imports não usados em páginas existentes; não bloquearam o build. Não tratar warnings como erros nem aplicar Find/Replace global.
