@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "233e8968246373253a0905c7ad763656ed19d052",
+      "sha": "a40ea2fa95e271fa758d5456f7da734841db4771954298cfec2ec31d0d3441d3",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-UNICA-20261204-01 — arte unica aprovada, sem rotacao automatica",
+      "revisao": "REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02 — hotspots acessíveis sobre a arte única e detalhes flutuantes com rotas verificadas",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "ORDEM EXPLICITA DO PROPRIETARIO EM 2026-12-04 — restaurar a arte unica aprovada e impedir retorno do carrossel"
+      "statusAprovacao": "ALTERAÇÃO EXPLICITAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04; arte única preservada, sem carrossel"
     },
     {
       "path": "src/styles/industrial-login.css",
