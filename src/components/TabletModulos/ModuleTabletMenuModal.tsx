@@ -1,11 +1,11 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-TABLET-MODULOS-SETORIAIS-20261204-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada
- * @STATUS_APROVACAO: APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: "todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas")
+ * @REVISAO: REV-TABLET-MODULOS-SETORIAIS-20261204-02 — catálogo expandido para Diretoria, foco acessível e mensagem vazia genérica
+ * @STATUS_APROVACAO: INTEGRAÇÃO EM VALIDAÇÃO; destinos e permissões conferidos pelo contrato de tablets.
  */
-import { useEffect } from 'react'
-import { Calculator, Database, Factory, FileText, Landmark, Settings, ShieldCheck, ShoppingCart, Users, Warehouse, Wrench } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { BarChart3, Calculator, Database, Factory, FileText, Landmark, Settings, ShieldCheck, ShoppingCart, Users, Warehouse, Wrench } from 'lucide-react'
 import type { TabletModulePanel } from './types'
 import { qualityTabletModules } from './Qualidade/qualityTabletModules'
 import { financeiroTabletModules } from './Financeiro/financeiroTabletModules'
@@ -20,9 +20,10 @@ import { comercialTabletModules } from './Comercial/comercialTabletModules'
 import { engenhariaTabletModules } from './Engenharia/engenhariaTabletModules'
 import { controladoriaTabletModules } from './Controladoria/controladoriaTabletModules'
 import { rhTabletModules } from './RH/rhTabletModules'
+import { diretoriaTabletModules } from './Diretoria/diretoriaTabletModules'
 import '../../styles/module-tablet-panel.css'
 
-export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'compras' | 'comercial' | 'engenharia' | 'controladoria' | 'rh'
+export type ModuleTabletKey = 'sgq' | 'pcp' | 'chao' | 'financeiro' | 'fiscal' | 'estoque' | 'manutencao' | 'configuracoes' | 'compras' | 'comercial' | 'engenharia' | 'controladoria' | 'rh' | 'diretoria'
 
 export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = {
   sgq: {
@@ -103,6 +104,12 @@ export const MODULE_TABLET_PANELS: Record<ModuleTabletKey, TabletModulePanel> = 
     icon: Users,
     items: rhTabletModules,
   },
+  diretoria: {
+    label: 'Diretoria',
+    description: 'Indicadores executivos e visão consolidada da operação.',
+    icon: BarChart3,
+    items: diretoriaTabletModules,
+  },
 }
 
 export default function ModuleTabletMenuModal({
@@ -117,14 +124,28 @@ export default function ModuleTabletMenuModal({
   onNavigate: (route: string) => void
 }) {
   const panel = moduleKey ? MODULE_TABLET_PANELS[moduleKey] : null
+  const dialogRef = useRef<HTMLElement | null>(null)
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null)
 
   useEffect(() => {
     if (!panel) return
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    closeButtonRef.current?.focus()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); return }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      if (!focusable.length) { event.preventDefault(); return }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus()
+    }
   }, [onClose, panel])
 
   if (!panel) return null
@@ -135,25 +156,22 @@ export default function ModuleTabletMenuModal({
   return (
     <div
       className="module-tablet-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Painel de módulos: ${panel.label}`}
       onMouseDown={event => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <section className="module-tablet-panel">
+      <section className="module-tablet-panel" role="dialog" aria-modal="true" aria-labelledby="module-tablet-title" ref={dialogRef}>
         <header className="module-tablet-header">
           <img src="/logo/logo.png" alt="SYSNQRA ERP & SGQ INDUSTRIAL" className="module-tablet-logo" />
           <div className="module-tablet-heading">
             <span className="module-tablet-section-icon" aria-hidden="true"><PanelIcon size={24} /></span>
             <div>
               <p>PAINEL DE MÓDULOS</p>
-              <h1>{panel.label}</h1>
+              <h1 id="module-tablet-title">{panel.label}</h1>
               <span>{panel.description}</span>
             </div>
           </div>
-          <button type="button" className="module-tablet-close" onClick={onClose} aria-label="Fechar painel de módulos">×</button>
+          <button ref={closeButtonRef} type="button" className="module-tablet-close" onClick={onClose} aria-label="Fechar painel de módulos">×</button>
         </header>
 
         {visibleItems.length > 0 ? (
@@ -178,7 +196,7 @@ export default function ModuleTabletMenuModal({
           </nav>
         ) : (
           <p className="module-tablet-empty" role="status">
-            Nenhum destino operacional está disponível neste módulo no momento. O painel será preenchido quando uma tela real de Manutenção for integrada.
+            Nenhum destino operacional está disponível neste módulo no momento. Os itens serão exibidos quando houver rotas reais integradas e autorizadas.
           </p>
         )}
 
