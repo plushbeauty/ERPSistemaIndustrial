@@ -4,6 +4,7 @@ import type { TabletModuleItem } from '../types'
 
 export const fiscalTabletModules: readonly TabletModuleItem[] = [
   { label: 'Central Fiscal', description: 'Documentos, liberações e relatórios fiscais.', route: '/pageprincipal/fiscal', icon: Landmark },
+  { label: 'IBS/CBS · NT 2026.005', description: 'Classificação e conferência dos campos de IBS/CBS em documentos fiscais.', route: '/pageprincipal/fiscal/ibs-cbs', icon: FileCheck2 },
   { label: 'Emissão de NF-e', description: 'Emita notas a partir dos pedidos autorizados.', route: '/pageprincipal/fiscal/emissao', icon: FileCheck2 },
   { label: 'Ano fiscal', description: 'Consulte e gerencie o período fiscal.', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
   { label: 'Classificação fiscal', description: 'Consulte classificações tributárias.', route: '/pageprincipal/fiscal/classificacao', icon: BookOpen },
