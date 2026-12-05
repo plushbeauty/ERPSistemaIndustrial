@@ -51,7 +51,9 @@ function resolveLocalImport(file, spec) {
     ...EXTENSIONS.map(ext => path.join(base, `index${ext}`)),
   ]
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    // A specifier may point to a directory that contains an index module.
+    // Never pass a directory to readFileSync; continue to the index candidates.
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       return { path: candidate, exactCase: exactCaseExists(candidate) }
     }
   }
