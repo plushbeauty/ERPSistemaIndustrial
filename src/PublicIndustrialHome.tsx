@@ -1,10 +1,10 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02
- * @FINALIDADE: Exibir a arte institucional única e permitir abrir detalhes flutuantes dos módulos.
+ * @REVISAO: REV-HOME-HOTSPOTS-LOGIN-MODAL-20261204-03
+ * @FINALIDADE: Exibir a arte institucional única, abrir detalhes flutuantes dos módulos e login central.
  * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04.
- * @REGISTRO_MUDANCAS: Hotspots acessíveis sobre os oito cartões da arte; modal de detalhes com rotas reais verificadas; removido scroll forçado para a seção de detalhes.
+ * @REGISTRO_MUDANCAS: Hotspots acessíveis; modal de módulos; login central reutilizando Supabase Auth; rota /login abre a Home com o modal.
  *
  * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
  * Não há rotação automática, temporizador, indicadores ou slides alternados.
@@ -12,11 +12,13 @@
  * permanecem preservados.
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
+import IndustrialLoginDirect from './IndustrialLoginDirect'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 import './styles/home-module-hotspots-20261204.css'
+import './styles/industrial-login-modal.css'
 
 type Module = { key: string; title: string; description: string; Icon: LucideIcon }
 type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
@@ -204,8 +206,14 @@ export default function PublicIndustrialHome() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
   const [moduleDialogOpen, setModuleDialogOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(() => window.location.pathname === '/login')
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
   const moduleDialogCloseRef = useRef<HTMLButtonElement>(null)
+  const loginCloseRef = useRef<HTMLButtonElement>(null)
+  const loginDialogRef = useRef<HTMLElement>(null)
+  const loginParams = new URLSearchParams(window.location.search)
+  const loginReturnTo = loginParams.get('returnTo') || undefined
+  const loginMasterMode = loginParams.get('mode') === 'master'
 
   useEffect(() => {
     if (!moduleDialogOpen) return
@@ -230,6 +238,46 @@ export default function PublicIndustrialHome() {
     setModuleDialogOpen(true)
   }
 
+  const closeLogin = () => {
+    setLoginOpen(false)
+    if (window.location.pathname === '/login') window.history.replaceState(window.history.state, '', '/')
+  }
+
+  useEffect(() => {
+    if (!loginOpen) return
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.body.style.overflow = 'hidden'
+    loginCloseRef.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLoginOpen(false)
+        if (window.location.pathname === '/login') window.history.replaceState(window.history.state, '', '/')
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusable = Array.from(loginDialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      ) ?? []).filter(element => element.getAttribute('aria-hidden') !== 'true')
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [loginOpen])
+
   return <main className="sgq-public-home">
     <header className="ph-nav">
       <a href="/" className="ph-brand" aria-label="SYSNQRA ERP & SGQ INDUSTRIAL">
@@ -248,7 +296,8 @@ export default function PublicIndustrialHome() {
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <a className="ph-ghost" href="/login">Entrar</a>
+        <a className="ph-ghost" href="/tela-teste-cadastro-produto">Tela de Teste</a>
+        <button className="ph-ghost" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
@@ -361,7 +410,7 @@ export default function PublicIndustrialHome() {
         <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
         <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial · FernandoSch_System</div>
       </div>
-      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
+      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <button className="ph-footer-login" type="button" onClick={() => setLoginOpen(true)}>Entrar</button></div>
     </footer>
 
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
@@ -374,6 +423,30 @@ export default function PublicIndustrialHome() {
       <a href="#planos">Ver planos</a>
       <a href="/contato">Falar com atendimento</a>
     </div>}
+
+    {loginOpen && (
+      <div
+        className="login-modal-backdrop"
+        role="presentation"
+        onMouseDown={event => {
+          if (event.target === event.currentTarget) closeLogin()
+        }}
+      >
+        <section ref={loginDialogRef} className="login-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+          <div className="login-modal-topline">
+            <div className="login-modal-brand">
+              <span className="login-modal-mark" aria-hidden="true">S</span>
+              <span><strong>SYSNQRA</strong><small>ERP INDUSTRIAL</small></span>
+            </div>
+            <button ref={loginCloseRef} className="login-modal-close" type="button" aria-label="Fechar login" onClick={closeLogin}><X size={18} /></button>
+          </div>
+          <h2 id="login-modal-title" className="login-modal-title">Acesse seu ambiente</h2>
+          <p className="login-modal-subtitle">Entre com suas credenciais para continuar no SYSNQRA ERP Industrial.</p>
+          <IndustrialLoginDirect returnTo={loginReturnTo} masterMode={loginMasterMode} />
+          <div className="login-modal-bottom"><ShieldCheck size={14} /> Autenticação segura · Acesso conforme perfil e empresa</div>
+        </section>
+      </div>
+    )}
 
     {moduleDialogOpen && selectedModule && (() => {
       const m = selectedModule
