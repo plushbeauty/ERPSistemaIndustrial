@@ -108,7 +108,7 @@ const LegacyFinanceiroDRESpace = lazy(() => import('./pages/Financeiro/Financeir
 const LegacyFinanceiroDRE = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'))
 const LegacyFinanceiroFluxoCaixa = lazy(() => import('./pages/Financeiro/Financeiro_Fluxo_de_Caixa'))
 const LegacyFinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'))
-const LegacyFinanceiroRetificacao = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
+const FinanceiroRetificacaoAuditavel = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
 const LegacyFinanceiroTitulosPagar = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Pagar'))
 const LegacyFinanceiroTitulosReceber = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Receber_Baixa'))
 const LegacyFiscalAnoFiscal = lazy(() => import('./pages/Fiscal/Fiscal_Ano_Fiscal '))
@@ -394,7 +394,7 @@ export default function AppEntryV2() {
               <Route path="legacy/fiscal/ano-fiscal" element={<LegacyFiscalAnoFiscal />} />
               <Route path="legacy/financeiro/titulos-receber-baixa" element={<LegacyFinanceiroTitulosReceber kind="RECEBER" />} />
               <Route path="legacy/financeiro/titulos-pagar" element={<LegacyFinanceiroTitulosPagar kind="PAGAR" />} />
-              <Route path="legacy/financeiro/retificacao-auditavel" element={<LegacyFinanceiroRetificacao />} />
+              <Route path="legacy/financeiro/retificacao-auditavel" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
               <Route path="legacy/financeiro/plano-contas" element={<LegacyFinanceiroPlanoContas />} />
               <Route path="legacy/financeiro/fluxo-caixa" element={<LegacyFinanceiroFluxoCaixa />} />
               <Route path="legacy/financeiro/dre-gerencial-direto" element={<LegacyFinanceiroDRE />} />
@@ -451,7 +451,8 @@ export default function AppEntryV2() {
               <Route path="comissoes/perfil" element={<PerfilVendedor />} />
               <Route path="comissoes/auditoria" element={<Navigate to="/pageprincipal/controladoria/auditoria-comissoes" replace />} />
               <Route path="controladoria" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
-              <Route path="controladoria/retificacao-assistente" element={<AssistenteRetificacao />} />
+              <Route path="controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+              <Route path="financeiro/retificacao-auditavel" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.update"><FinanceiroRetificacaoAuditavel /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="controladoria/auditoria-comissoes" element={<AuditoriaComissoes />} />
               <Route path="controladoria/cadastro-decimais" element={<CadastroDecimais />} />
               <Route path="controladoria/lucratividade" element={<PainelLucratividade />} />
@@ -488,7 +489,7 @@ export default function AppEntryV2() {
               <Route path="financeiro/decimais" element={<Navigate to="/pageprincipal/controladoria/cadastro-decimais" replace />} />
               <Route path="financeiro/lucratividade" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
               <Route path="financeiro/retificacao" element={<QualityPlanGate><RetificacaoPedido /></QualityPlanGate>} />
-              <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
+              <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
               <Route path="financeiro/notas-debito" element={<QualityPlanGate><CustomerDnFinanceList /></QualityPlanGate>} />
               <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><CustomerDnList /></QualityPlanGate>} />
               <Route path="financeiro/notas-debito/configuracoes" element={<QualityPlanGate><CustomerDnSettings /></QualityPlanGate>} />
@@ -705,6 +706,8 @@ export default function AppEntryV2() {
             <Route path="/ajuda" element={<Navigate to="/pageprincipal/ajuda" replace />} />
             <Route path="/financeiro" element={<Navigate to="/pageprincipal/financeiro" replace />} />
             <Route path="/financeiro/dre-gerencial" element={<Navigate to="/pageprincipal/financeiro/dre-gerencial" replace />} />
+            <Route path="/financeiro/retificacao-auditavel" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+            <Route path="/financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
             <Route path="/financeiro/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />
             <Route path="/compras" element={<Navigate to="/pageprincipal/compras" replace />} />
             <Route path="/rh" element={<Navigate to="/pageprincipal/rh" replace />} />
@@ -720,7 +723,7 @@ export default function AppEntryV2() {
             <Route path="/comissoes/perfil" element={<Navigate to="/pageprincipal/comissoes/perfil" replace />} />
             <Route path="/comissoes/auditoria" element={<Navigate to="/pageprincipal/comissoes/auditoria" replace />} />
             <Route path="/controladoria" element={<Navigate to="/pageprincipal/controladoria" replace />} />
-            <Route path="/controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
+            <Route path="/controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
             <Route path="/controladoria/auditoria-comissoes" element={<Navigate to="/pageprincipal/controladoria/auditoria-comissoes" replace />} />
             <Route path="/controladoria/cadastro-decimais" element={<Navigate to="/pageprincipal/controladoria/cadastro-decimais" replace />} />
             <Route path="/controladoria/lucratividade" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
