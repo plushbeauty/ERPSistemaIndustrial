@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
+      "revisao": "REV-FICHA-PENTE-FINO-20261127-01 — trava contra duplo clique, Enter salva, confirmação preservada, validação numérica e aviso sem regra de código; commit assinado 3901d400",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-27 (ordem de pente-fino); commit 3901d400 verificado. Hash reconciliado com o conteúdo versionado; validação integral do build ainda pendente."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
