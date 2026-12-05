@@ -99,4 +99,6 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 ---
 
 ## DIÁRIO TÉCNICO DO AGENTE (REGISTRAR AQUI EM VEZ DE FALAR NO CHAT)
+- 2026-12-05 — Corrigido em main o erro TS1109 de `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx`: o arquivo iniciava com ` * @AUTOR` sem o delimitador `/**`, embora o restante fosse TSX válido. Restaurado somente o delimitador de comentário; hash do manifesto atualizado para o blob corrigido. Nenhuma lógica funcional foi alterada. `npm run type-check` ainda depende de nova execução do CI.
+
 - *Agente: registre aqui de forma objetiva o que foi alterado, removido ou corrigido em cada lote.*
