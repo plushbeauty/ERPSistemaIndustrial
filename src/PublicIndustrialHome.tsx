@@ -16,6 +16,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
+import './styles/home-module-hotspots-20261204.css'
 
 type Module = { key: string; title: string; description: string; Icon: LucideIcon }
 type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
