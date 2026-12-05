@@ -4,6 +4,22 @@
 **Revisão:** REV-NFSE-ESPEC-20261108-01  
 **Status:** ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO  
 **Escopo:** DPS, emissão, consulta, eventos, carteira e integração com faturamento.
+1. 
+	• A Seção 2.1 cita apenas "ISS devido/retido e demais tributos previstos no leiaute vigente".
+	• Melhoria: Exigir explicitamente colunas e tags XML compatíveis com o período de transição da Reforma Tributária (IBS Estadual/Municipal, CBS Federal, CST/cClassTrib e alíquotas de teste), alinhando a NFS-e com a tela FiscalIbsCbsScreen.tsx que já existe no seu projeto.
+2. Sequenciador Transacional Sem Buracos (erp_fiscal_dps_sequencias)
+	• A Seção 3 exige série e número sequencial por empresa sem reaproveitamento indevido.
+	• Melhoria: Especificar uma tabela dedicada de controle de numeração (empresa_id, ambiente, serie, ultimo_numero) manipulada exclusivamente via SELECT ... FOR UPDATE dentro de uma RPC PostgreSQL (SECURITY DEFINER), impedindo que dois usuários emitam a mesma DPS simultaneamente.
+3. Storage Imutável com Hash SHA-256 para XML e DANFSe
+	• Guardar XMLs grandes direto dentro de colunas de texto na tabela erp_fiscal_nfse_documentos deixa a carteira lenta quando houver milhares de notas.
+	• Melhoria: Armazenar os arquivos XML e PDFs da DANFSe em um bucket privado do Supabase Storage (fiscal-nfse-vault/{empresa_id}/{ano}/{mes}/...) com políticas RLS por empresa_id e gravar na tabela o storage_path + sha256_hash para auditoria fiscal de 5 anos.
+4. Regras de Retenção na Fonte e Simples Nacional (CSOSN / ISS Retido)
+	• Melhoria: Detalhar o cálculo automático de retenções federais (IRRF, PIS, COFINS, CSLL, INSS) e ISS retido conforme o regime tributário do prestador (Simples Nacional vs. Lucro Presumido/Real) e o município de incidência (LC 116/2003), refletindo o valor líquido exato no Contas a Receber.
+5. Contrato Visual e de Registro no Manifesto Oficial
+	• Como o seu build bloqueia telas fora do manifesto (verify:official-screens-lock), a especificação já deve definir:
+		• Nome canônico da tela: src/pages/fiscal/FiscalNfseNacionalScreen.tsx
+		• Conformidade obrigatória com docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md (workspace horizontal azul #2d8db8 / #123b50, controles 34px, sem duplicar Sino/Ajuda).
+		• Registro obrigatório no manifesto oficial de telas e nas permissões RBAC do módulo Fiscal antes de liberar o merge.
 
 ## 1. Decisão de arquitetura
 
