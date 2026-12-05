@@ -1213,11 +1213,11 @@
     },
     {
       "path": "src/pages/FiscalIbsCbsScreen.tsx",
-      "sha": "1617528b4b70e65ee8ca1a3e0a426e6b66c4f81b",
+      "sha": "812f0de94e787964fdb3acc789e6e9635b90eb18",
       "autor": "FernandoSch",
-      "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-02",
+      "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Acesso finance.read; escrita controlada por RLS/RBAC."
+      "statusAprovacao": "IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Rota protegida por finance.read; gravações sujeitas a RLS/RBAC."
     },
     {
       "path": "src/pages/FiscalImpostos.tsx",
