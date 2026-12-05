@@ -41,7 +41,7 @@ if (home && /\/images\/carrossel\//.test(home)) failures.push('Home ainda refere
 if (bootstrap && !bootstrap.includes("import('./PublicIndustrialHomeRedesign')")) {
   failures.push('AppBootstrap não importa PublicIndustrialHomeRedesign')
 }
-if (bootstrap && !/path === '\/' \|\| path === '\/home'/.test(bootstrap)) {
+if (bootstrap && !bootstrap.includes("path === '/' || path === '/home'")) {
   failures.push('Rotas / e /home não estão vinculadas à Home pública redesign')
 }
 if (bootstrap && !bootstrap.includes('<PublicIndustrialHomeRedesign />')) {
