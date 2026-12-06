@@ -1581,11 +1581,11 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "838ab8ff8b8d35330061f9916cc7fe96373f0e45",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-PCP-ORDENS-RBAC-MRP-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "CORREÇÃO AUTORIZADA PARA DESTRAVAR TYPE-CHECK; relatório, rotinas de OP e isolamento multiempresa preservados."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",

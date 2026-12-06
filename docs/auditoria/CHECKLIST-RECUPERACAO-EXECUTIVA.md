@@ -104,3 +104,5 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - *Agente: registre aqui de forma objetiva o que foi alterado, removido ou corrigido em cada lote.*
 
 - 2026-12-06 — Gate oficial no PR #361 após reconciliação: restaurada a revisão aprovada de `src/PublicIndustrialHome.tsx` (hash c2e0f94e...), cuja expectativa já está no contrato rígido; a cópia não roteada `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` foi preservada em `docs/archive/pending-pages/Fiscal/FiscalIbsCbsScreen.tsx`, mantendo a tela canônica `src/pages/FiscalIbsCbsScreen.tsx` na rota protegida `/fiscal/ibs-cbs` do `AppEntryV2.tsx`. Nenhuma proteção foi removida.
+
+- 2026-12-06 — PR #361: corrigido o contrato PCP para respeitar `canRunMRP` e `canReadSales`; consultas comerciais passam a exigir `sales.read` e o cálculo MRP fica bloqueado sem autorização. Revisão documental NFS-e identificada como `REV-NFSE-ESPEC-20261205-02`; status de não implementação mantido. Locks preservados.

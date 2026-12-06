@@ -1,8 +1,9 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @DATA_REVISAO_APROVACAO: 2026-12-06
+ * @REVISAO: REV-PCP-ORDENS-RBAC-MRP-20261206-01 — propriedades de permissão da rota aplicadas antes das consultas comerciais e do cálculo MRP.
+ * @REVISAO_ANTERIOR: REV-RELATORIO-A4-20261105-01 — relatório operacional A4 preservado.
+ * @STATUS_APROVACAO: CORREÇÃO AUTORIZADA PARA DESTRAVAR TYPE-CHECK; relatório, rotinas de OP e isolamento multiempresa preservados.
  */
 import { useEffect, useState, useMemo, useCallback } from 'react'
 import {
@@ -145,7 +146,9 @@ function normalizeStatus(value: string | undefined): 'PENDENTE' | 'EM_PROCESSO' 
 // Revisão IT-PCP-ORDENS-006 — 23/10/2026
 // Escopo: estabilização das dependências da sincronização da OP e do recálculo MRP.
 // Mantém layout, rotas, consultas multiempresa e ações existentes.
-export default function PCPOrdens() {
+type PCPOrdensProps = { canRunMRP?: boolean; canReadSales?: boolean }
+
+export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: PCPOrdensProps = {}) {
   const [products, setProducts] = useState<Product[]>([])
   const [machines, setMachines] = useState<Machine[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
@@ -235,21 +238,25 @@ export default function PCPOrdens() {
             .order('created_at', { ascending: false })
             .range(from, to)
         ),
-        fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
-          supabase
-            .from('erp_pedidos_venda')
-            .select('id,numero,cliente_id,status', { count: 'exact' })
-            .eq('empresa_id', companyId)
-            .order('numero', { ascending: false })
-            .range(from, to)
-        ),
-        fetchAllPages<OrderItem>((from, to) =>
-          supabase
-            .from('erp_pedidos_venda_itens')
-            .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
-            .eq('empresa_id', companyId)
-            .range(from, to)
-        ),
+        canReadSales
+          ? fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
+              supabase
+                .from('erp_pedidos_venda')
+                .select('id,numero,cliente_id,status', { count: 'exact' })
+                .eq('empresa_id', companyId)
+                .order('numero', { ascending: false })
+                .range(from, to)
+            )
+          : Promise.resolve([] as { id: string; numero: number; cliente_id: string | null; status: string }[]),
+        canReadSales
+          ? fetchAllPages<OrderItem>((from, to) =>
+              supabase
+                .from('erp_pedidos_venda_itens')
+                .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
+                .eq('empresa_id', companyId)
+                .range(from, to)
+            )
+          : Promise.resolve([] as OrderItem[]),
         fetchAllPages<{ id: string; nome: string }>((from, to) =>
           supabase
             .from('erp_clientes')
@@ -489,6 +496,11 @@ export default function PCPOrdens() {
     quantidade: number,
     demandaRef: string
   ) => {
+    if (!canRunMRP) {
+      setMaterials([])
+      setMrpLoading(false)
+      return
+    }
     if (!produtoId || quantidade <= 0) {
       setMaterials([])
       setMrpLoading(false)
@@ -535,18 +547,18 @@ export default function PCPOrdens() {
     } finally {
       setMrpLoading(false)
     }
-  }, [])
+  }, [canRunMRP])
 
   // MRP só é recalculado quando produto, quantidade planejada ou tipo de demanda
   // da OP selecionada realmente muda — nunca apenas porque mudou a referência do objeto.
   useEffect(() => {
-    if (!selectedProductId) {
+    if (!canRunMRP || !selectedProductId) {
       setMaterials([])
       setMrpLoading(false)
       return
     }
     void explodeMRP(selectedProductId, Number(selectedPlannedQty), selectedDemandRef)
-  }, [selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
+  }, [canRunMRP, selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
 
   // Gravação dos parâmetros técnicos
   async function saveTechnicalParameters() {
