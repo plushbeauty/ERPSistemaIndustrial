@@ -449,7 +449,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             <small className="erp-help-status">{contextualHelp.verified ? 'Orientação cadastrada para esta rotina' : 'Orientação pendente de validação específica'} · {pathname}</small>
             <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
           </div>
-        </section></div>
+        </section>}</div>
       <ModuleTabletMenuModal moduleKey={moduleTabletKey} sessionNivel={sessionNivel} onClose={() => setModuleTabletKey(null)} onNavigate={(route) => { setModuleTabletKey(null); go(route) }} />
 
       <style>{`
