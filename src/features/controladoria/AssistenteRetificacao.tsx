@@ -9,7 +9,7 @@ import { ArrowLeft, Search, RotateCcw, ShieldAlert, FileText, RefreshCw, LockKey
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 
-type DocType = 'TITULO' | 'BAIXA' | 'NOTA_DEBITO' | 'NFE'
+type DocType = 'BAIXA' | 'TITULO' | 'NFE' | 'NOTA_DEBITO'
 type FoundDocument = {
   id: string
   type: DocType
