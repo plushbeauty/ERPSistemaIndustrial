@@ -4,12 +4,18 @@ const read = (path) => fs.readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
 const dashboard = read('src/AppIndustrialV7.tsx')
+const home = read('src/PublicIndustrialHomeRedesign.tsx')
+const publicShell = read('src/components/layout/PublicSiteShell.tsx')
+const principalImage = 'public/images/ImagemPrincipal/principal.png'
+const taskbarStart = shell.indexOf('<footer className="erp-windows-taskbar"')
+const headerEnd = shell.indexOf('</header>', shell.indexOf('<header className="erp-windows-topbar">'))
+const menuStart = shell.indexOf('<div className="erp-windows-start-anchor">')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 
 const checks = [
-  ['Home/logo pública preservada', fs.existsSync('src/PublicIndustrialHome.tsx') && bootstrap.includes("import('./PublicIndustrialHome')")],
+  ['Home aprovada preservada: imagem institucional, card azul e hotspots por setor', fs.existsSync(principalImage) && home.includes('/images/ImagemPrincipal/principal.png') && home.includes('synqra-home-redesign__hotspot') && home.includes('synqra-home-redesign__dialog') && bootstrap.includes("import('./PublicIndustrialHomeRedesign')") && bootstrap.includes('<PublicSiteShell><PublicIndustrialHomeRedesign /></PublicSiteShell>') && publicShell.includes('SYSNQRA')],
   ['Dashboard aprovado preservado', dashboard.includes("IndustrialCommandDashboard")],
-  ['Barra Windows 11 deletada e topbar do menu preservada', !shell.includes('BarraWindows11') && !fs.existsSync('src/components/layout/BarraWindows11.tsx') && shell.includes('erp-windows-topbar')],
+  ['Barra inferior Windows 11 ativa com Menu, nome SYSNQRA, data e Ajuda', shell.includes('erp-windows-topbar') && taskbarStart > headerEnd && menuStart > taskbarStart && shell.includes('erp-windows-taskbar-brand') && shell.includes('SYSNQRA ERP &amp; SGQ INDUSTRIAL') && shell.includes('erp-windows-taskbar-status') && !shell.includes('erp-help-floating-button')],
   ['Fiscal aprovada preservada como referência', fs.existsSync('src/pages/Fiscal.tsx') && app.includes('path="fiscal"') && app.includes('path="/fiscal"')],
   ['Page Principal é a área central única', fs.existsSync('src/pages/PagePrincipal.tsx') && app.includes('path="/pageprincipal"') && app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="*"')],
   ['Página administrativa Master preservada', fs.existsSync('src/pages/Master.tsx')],
@@ -23,4 +29,4 @@ const checks = [
 const failures = checks.filter(([, ok]) => !ok)
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} — ${label}`)
 if (failures.length) process.exit(1)
-console.log('RESET CONTRACT PASS — shell, logo, dashboard, Page Principal, Master, Fiscal, Paquímetro e autenticação mantidos.')
+console.log('RESET CONTRACT PASS — Home aprovada, barra Windows 11, dashboard, Page Principal, Master, Fiscal, Paquímetro e autenticação preservados.')
