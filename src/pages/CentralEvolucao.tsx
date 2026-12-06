@@ -186,6 +186,10 @@ export default function CentralEvolucao() {
   const responsaveis = useMemo(() => Array.from(new Set(itens.map(item => item.responsavel).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'pt-BR')), [itens])
 
   const mudarSituacao = useCallback(async (item: Item) => {
+    if (novaSituacao === 'concluido' && !nota.trim()) {
+      setAvisoGravacao('Para concluir, registre a evidência verificável: teste executado, resultado e referência do commit/Preview.');
+      return;
+    }
     setGravando(true)
     setAvisoGravacao('')
     try {
@@ -424,8 +428,8 @@ function FragmentItem(props: {
                 <select value={novaSituacao} onChange={event => onSituacao(event.target.value as Item['situacao'])} className="rounded-2xl border-2 border-slate-100 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800">
                   {Object.entries(ROTULO_SITUACAO).map(([valor, rotulo]) => <option key={valor} value={valor}>{rotulo}</option>)}
                 </select>
-                <input value={nota} onChange={event => onNota(event.target.value)} placeholder="Nota da mudança (opcional)" className="min-w-[220px] flex-1 rounded-2xl border-2 border-slate-100 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800" />
-                <button type="button" onClick={event => { event.stopPropagation(); onGravar() }} disabled={gravando || novaSituacao === item.situacao} className="rounded-xl bg-[#2D8DB8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{gravando ? 'Gravando…' : 'Gravar situação'}</button>
+                <input value={nota} onChange={event => onNota(event.target.value)} placeholder={novaSituacao === 'concluido' ? "Evidência obrigatória para concluir" : "Nota da mudança (opcional)"} aria-label={novaSituacao === 'concluido' ? 'Evidência obrigatória para conclusão' : 'Nota da mudança'} required={novaSituacao === 'concluido'} className="min-w-[220px] flex-1 rounded-2xl border-2 border-slate-100 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800" />
+                <button type="button" onClick={event => { event.stopPropagation(); onGravar() }} disabled={gravando || novaSituacao === item.situacao || (novaSituacao === 'concluido' && !nota.trim())} className="rounded-xl bg-[#2D8DB8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{gravando ? 'Gravando…' : 'Gravar situação'}</button>
               </div>
               {avisoGravacao && <p className="mt-2 text-xs font-bold text-[#123B50]">{avisoGravacao}</p>}
             </div>
