@@ -189,3 +189,45 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 
 ### DIÁRIO TÉCNICO DO AGENTE
 - 2026-12-06 — Leitura do log integral do GitHub Actions run `47652000553` no HEAD `7a957f7`. Foram confirmados PASS nos gates de ambiente Supabase, guard, colunas de usuários, integridade do deploy, linhagem, migrations SQL, lockfile, configuração Vercel, política CI e contrato de reset. O primeiro bloqueio é `verify:official-screens-lock`, que lista 51 caminhos sem rota/alcançabilidade. TypeScript, ESLint, auditorias e build não executaram neste run. Nenhum arquivo de runtime, hash de tela protegida, rota ou política RLS foi alterado nesta atualização do checklist.
+
+---
+
+## PLANO EXECUTIVO ATIVO — RECUPERAÇÃO INTEGRAL (2026-12-06)
+
+**Branch:** `fix/auditoria-pages-recovery-20261204` | **Supabase:** `zsklkydlawgvwgnvxwwx`
+**Regra de integridade:** `verify:official-screens-lock`, `verify:approved-ui-lock` e `verify:production` permanecem obrigatoriamente ativos. Nenhuma trava foi removida ou enfraquecida.
+**Escopo visual:** preservar `docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md` e `Padrao_Visual_Azul_Global.css`; NFS-e permanece somente documentação, sem implementação nesta etapa.
+
+### FASE 1 — CONTRATOS BASE, HOME ÚNICA E AUTORIZAÇÕES
+- [ ] Garantir `/` e `/home` exclusivamente em `PublicIndustrialHomeRedesign`, com `public/images/principal.png`, hotspots, painel flutuante e `LoginBootstrap` no modal de `/login`; validar `verify:carousel-artes` e `verify:approved-ui-lock`.
+- [x] Conferir os seis hashes reais autorizados e registrar no manifesto: `FiscalIbsCbsScreen.tsx`, `FormFichaTecnica.tsx`, `ModuloCadastroProdutos.tsx`, `ModuleTabletMenuModal.tsx`, `qualityTabletModules.ts` e `module-tablet-panel.css`.
+- [ ] Resgatar `CadastroProdutoDemo` e CSS em rota pública separada, sem misturar com o cadastro real.
+
+### FASE 2 — BLINDAGEM MULTI-EMPRESA E INTEGRIDADE
+- [ ] Aplicar filtro explícito `empresa_id = erp_current_empresa_id()` em `features/fiscal/AnoFiscal.tsx` e `features/fiscal/PainelRazaoGeral.tsx`; eliminar o corte artificial de 100 lançamentos do saldo do Razão por paginação completa ou agregação real.
+- [ ] Exigir tenant explícito e permissão `fiscal.editar` antes de exclusões na Auditoria Documental e na migration/RPC correspondente.
+- [ ] Validar RBAC Fiscal antes de habilitar ou executar gravações em `FiscalIbsCbsScreen.tsx`.
+- [ ] Substituir limites fixos de 500 OPs, 200 OPs no terminal e Gantt sem paginação por paginação controlada, sem ocultar registros.
+
+### FASE 3 — LIMPEZA SEGURA E RECONCILIAÇÃO DE TELAS
+- [ ] Arquivar em `docs/archive/pending-pages/` duplicatas e arquivos com espaço em `src/pages/` somente após mapear rota, menu, RBAC, dependências e RPCs exclusivas; preservar fluxos distintos e histórico Git.
+- [ ] Financeiro: reconciliar telas canônicas e duplicatas sem perder fluxos RPC exclusivos.
+- [ ] Fiscal: reconciliar telas e conectar IBS/CBS à rota oficial, menu e RBAC.
+- [ ] PCP e Produção: reconciliar telas e preservar fluxos RPC exclusivos.
+- [ ] Estoque, Comercial, Compras, Engenharia, Manutenção, Qualidade, Diretoria e Configurações: reconciliar telas, rotas, menus e RBAC sem excluir funcionalidades.
+
+### FASE 4 — SINTAXE, IMPORTS, LINT E PIPELINE VERDE
+- [ ] Corrigir `EISDIR` no resolver de `scripts/verify-lazy-imports.mjs` sem reduzir cobertura.
+- [ ] Corrigir sintaxe JSX/TSX e imports relativos inválidos em arquivos ativos.
+- [ ] Eliminar erros e warnings `@typescript-eslint/no-unused-vars` nos arquivos ativos.
+- [ ] `npm run verify:official-screens-lock` — PASS.
+- [ ] `npm run verify:lazy-imports` — PASS.
+- [ ] `npm run type-check` — PASS.
+- [ ] `npm run lint:check` — PASS.
+- [ ] `npm run audit:all` — PASS.
+- [ ] `npm run build` e `npm run verify:production` — PASS no GitHub Actions, com todas as proteções ativas.
+- [ ] Preview Vercel READY e merge seguro em `main`, somente após evidência de todos os gates.
+
+### DIÁRIO TÉCNICO DO AGENTE
+- 2026-12-06 — Branch conferida no HEAD `4ea5090a3bcdfb91fb7b4d3b86ce2df75676f0ce`. Hashes SHA-1 reais lidos diretamente dos seis arquivos no branch e registrados no manifesto: `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` = `563273f0d6032ae1e6b051679fafde0e68572fe2`; `src/pages/cadastro-produtos/FormFichaTecnica.tsx` = `d55af9e1217d7feff50861a669bf4baa26bda355`; `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx` = `0b7ecae81a6d3cf88f0007273a90953e0bf39fd7`; `src/components/layout/ModuleTabletMenuModal.tsx` = `9866f2f8e4d240ab5dc0a37977e285d39c72c6e5`; `src/components/quality/qualityTabletModules.ts` = `371842d00d8183e00e9858ecd97f8fab4b93d41e`; `src/styles/module-tablet-panel.css` = `ea7cd5ef04a872e2848e5675ec919e915e00f5ec`. Cinco entradas já correspondiam aos blobs atuais; a entrada IBS/CBS foi incluída para o caminho existente `src/pages/Fiscal/FiscalIbsCbsScreen.tsx`. Nenhum arquivo de runtime, rota, política RLS ou trava de CI foi alterado neste commit.
+- 2026-12-06 — Última evidência de CI disponível antes desta atualização: run `47652000553` FAIL no `verify:official-screens-lock` (51 caminhos sem rota/alcançabilidade); type-check, lint, audit e build ficaram SKIPPED. Portanto, nenhum gate final foi marcado como PASS. O checklist mantém pendentes as fases sem patch e validação comprovados.
