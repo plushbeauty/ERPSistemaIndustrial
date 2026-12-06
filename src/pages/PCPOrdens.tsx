@@ -1,12 +1,5 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-PCP-ORDENS-RBAC-MRP-20261204-02
- * @FINALIDADE: Gerenciar OPs, apontamentos e MRP respeitando permissões separadas de produção e vendas.
- * @STATUS_APROVACAO: CORREÇÃO DE ESCOPO RBAC E CONSULTAS COMERCIAIS; VALIDAÇÃO CI PENDENTE.
- */
-/**
- * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-05
  * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco
  * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
@@ -152,9 +145,7 @@ function normalizeStatus(value: string | undefined): 'PENDENTE' | 'EM_PROCESSO' 
 // Revisão IT-PCP-ORDENS-006 — 23/10/2026
 // Escopo: estabilização das dependências da sincronização da OP e do recálculo MRP.
 // Mantém layout, rotas, consultas multiempresa e ações existentes.
-type PCPOrdensProps = { canRunMRP?: boolean; canReadSales?: boolean }
-
-export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCPOrdensProps = {}) {
+export default function PCPOrdens() {
   const [products, setProducts] = useState<Product[]>([])
   const [machines, setMachines] = useState<Machine[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
@@ -180,8 +171,7 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
 
   // Modal de Nova OP
   const [showNewOpModal, setShowNewOpModal] = useState(false)
-  const [newOpType, setNewOpType] = useState<'PEDIDO' | 'ESTOQUE'>(canReadSales ? 'PEDIDO' : 'ESTOQUE')
-  useEffect(() => { if (!canReadSales && newOpType !== 'ESTOQUE') setNewOpType('ESTOQUE') }, [canReadSales, newOpType])
+  const [newOpType, setNewOpType] = useState<'PEDIDO' | 'ESTOQUE'>('PEDIDO')
   const [newPedidoId, setNewPedidoId] = useState('')
   const [newPedidoItemId, setNewPedidoItemId] = useState('')
   const [newProdutoId, setNewProdutoId] = useState('')
@@ -245,36 +235,30 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
             .order('created_at', { ascending: false })
             .range(from, to)
         ),
-        canReadSales
-          ? fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda')
-                .select('id,numero,cliente_id,status', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .order('numero', { ascending: false })
-                .range(from, to)
-            )
-          : Promise.resolve([] as { id: string; numero: number; cliente_id: string | null; status: string }[]),
-        canReadSales
-          ? fetchAllPages<OrderItem>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda_itens')
-                .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .range(from, to)
-            )
-          : Promise.resolve([] as OrderItem[]),
-        canReadSales
-          ? fetchAllPages<{ id: string; nome: string }>((from, to) =>
-              supabase
-                .from('erp_clientes')
-                .select('id,nome', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .eq('ativo', true)
-                .order('nome')
-                .range(from, to)
-            )
-          : Promise.resolve([] as { id: string; nome: string }[])
+        fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda')
+            .select('id,numero,cliente_id,status', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .order('numero', { ascending: false })
+            .range(from, to)
+        ),
+        fetchAllPages<OrderItem>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda_itens')
+            .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .range(from, to)
+        ),
+        fetchAllPages<{ id: string; nome: string }>((from, to) =>
+          supabase
+            .from('erp_clientes')
+            .select('id,nome', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .eq('ativo', true)
+            .order('nome')
+            .range(from, to)
+        )
       ])
 
       const customerMap = new Map(cls.map(c => [c.id, c.nome]))
@@ -304,7 +288,7 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
 
   useEffect(() => {
     void loadData()
-  }, [canReadSales])
+  }, [])
 
   // Mapeamentos em memória
   const productMap = useMemo(() => new Map(products.map(p => [p.id, p])), [products])
@@ -314,7 +298,7 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
   const selectedOp = useMemo(() => ops.find(o => o.id === selectedOpId), [ops, selectedOpId])
   const selectedProduct = selectedOp?.produto_id ? productMap.get(selectedOp.produto_id) : null
   const selectedMachine = selectedOp?.maquina_id ? machineMap.get(selectedOp.maquina_id) : null
-  const selectedPedido = canReadSales && selectedOp?.pedido_venda_id ? pedidoMap.get(selectedOp.pedido_venda_id) : null
+  const selectedPedido = selectedOp?.pedido_venda_id ? pedidoMap.get(selectedOp.pedido_venda_id) : null
 
   // Campos primitivos evitam reexecutar a sincronização quando a lista recebe
   // novos objetos com os mesmos valores operacionais.
@@ -505,11 +489,6 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
     quantidade: number,
     demandaRef: string
   ) => {
-    if (!canRunMRP) {
-      setMaterials([])
-      setMrpLoading(false)
-      return
-    }
     if (!produtoId || quantidade <= 0) {
       setMaterials([])
       setMrpLoading(false)
@@ -556,23 +535,18 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
     } finally {
       setMrpLoading(false)
     }
-  }, [canRunMRP])
+  }, [])
 
   // MRP só é recalculado quando produto, quantidade planejada ou tipo de demanda
   // da OP selecionada realmente muda — nunca apenas porque mudou a referência do objeto.
   useEffect(() => {
-    if (!canRunMRP) {
-      setMaterials([])
-      setMrpLoading(false)
-      return
-    }
     if (!selectedProductId) {
       setMaterials([])
       setMrpLoading(false)
       return
     }
     void explodeMRP(selectedProductId, Number(selectedPlannedQty), selectedDemandRef)
-  }, [selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP, canRunMRP])
+  }, [selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
 
   // Gravação dos parâmetros técnicos
   async function saveTechnicalParameters() {
@@ -660,10 +634,6 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
     const quantidade = Number(newQty)
     const nominal = Number(newRate)
 
-    if (newOpType === 'PEDIDO' && !canReadSales) {
-      setError('Seu perfil não possui permissão para consultar pedidos de venda.')
-      return
-    }
     if (newOpType === 'PEDIDO') {
       if (!newPedidoId || !newPedidoItemId || !newProdutoId || quantidade <= 0) {
         setError('Selecione o pedido de venda, o item correspondente e uma quantidade válida.')
@@ -1279,8 +1249,6 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
                     <button
                       type="button"
                       onClick={() => setActiveDetailTab('mrp')}
-                      disabled={!canRunMRP}
-                      aria-disabled={!canRunMRP}
                       className={`px-2.5 py-1 border-b-2 transition-all ${
                         activeDetailTab === 'mrp'
                           ? 'border-[#2D8DB8] text-[#2D8DB8]'
@@ -1443,7 +1411,7 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
                               )
                             }
                           }}
-                          disabled={!canRunMRP || mrpLoading}
+                          disabled={mrpLoading}
                           className="font-bold text-[#2D8DB8] hover:underline"
                         >
                           {mrpLoading ? 'Recalculando...' : 'Re-explodir MRP'}
@@ -1589,7 +1557,6 @@ export default function PCPOrdens({ canRunMRP = true, canReadSales = true }: PCP
               <div className="flex items-center gap-2 rounded-[2px] border border-slate-200 bg-slate-50 p-1.5">
                 <button
                   type="button"
-                  disabled={!canReadSales}
                   onClick={() => {
                     setNewOpType('PEDIDO')
                     setNewProdutoId('')
