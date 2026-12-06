@@ -88,7 +88,7 @@ const menus: MenuItem[] = [
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
-    { label: 'MES · Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Activity },
+    { label: 'MES · Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Monitor },
     { label: 'Terminal de Máquina', route: '/pageprincipal/chao-de-fabrica/terminal-maquina', icon: Monitor }
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
