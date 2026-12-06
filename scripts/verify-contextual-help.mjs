@@ -8,7 +8,7 @@ const login = readFileSync('src/IndustrialLoginDirect.tsx', 'utf8')
 
 const checks = [
   [shell.includes('resolveContextualHelp(pathname)'), 'A ajuda global deve resolver o conteúdo pela rota ativa.'],
-  [shell.includes('aria-label={`Ajuda contextual:') && shell.includes('erp-help-floating-button') && shell.includes('Campos e preenchimento') && shell.includes('Botões e ações'), 'O painel global deve explicar finalidade, passos, campos e ações.'],
+  [shell.includes('aria-label={`Ajuda contextual:') && shell.includes('erp-windows-help') && shell.includes('erp-help-assistant-panel') && shell.includes('erp-help-assistant-content') && shell.includes('Campos e preenchimento') && shell.includes('Botões e ações') && shell.includes('contextualHelp.purpose') && shell.includes('contextualHelp.steps.map') && shell.includes('contextualHelp.fields.map'), 'O painel global deve explicar finalidade, passos, campos e ações.'],
   [shell.includes("navigate('/pageprincipal/ajuda')"), 'O atalho deve abrir a rota real da Central de Ajuda.'],
   [catalog.includes('export function resolveContextualHelp') && (catalog.match(/verified: true/g) ?? []).length >= 15, 'O catálogo deve conter pelo menos 15 orientações de rotas identificadas.'],
   [catalog.includes('verified: false') && catalog.includes('validação técnica'), 'Rotas sem conteúdo validado devem ser identificadas como pendentes, sem inventar instruções.'],
