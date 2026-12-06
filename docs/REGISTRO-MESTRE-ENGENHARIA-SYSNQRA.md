@@ -255,3 +255,14 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - Commits desta etapa: migration `ce9ec0e84556319962d5cc67fc5ddc1b1d55fd75`; design `cc6cefe26e011c5a473263c07aed02a57484e780`; plano `2337a2243154abeb8ce1b068a3bd23f79da04e05`.
 - **Estado honesto:** arquivos versionados na branch; migration ainda NÃO aplicada/confirmada no Supabase; testes locais, GitHub Actions do novo HEAD, Vercel Preview e runtime ainda NÃO executados/confirmados. Os 20 itens permanecem pendentes/em andamento no banco até aplicação e validação.
 - Regra de operação: nenhum item recebe status concluído sem causa raiz corrigida, evidência, teste correspondente e revisão do diff; bloqueios externos devem ser marcados como bloqueados, nunca concluídos artificialmente.
+
+
+### Verificação de aplicação da Central de Engenharia — 2026-12-06
+- Projeto Supabase conferido: `zsklkydlawgvwgnvxwwx`, estado `ACTIVE_HEALTHY`.
+- Migration aplicada via Supabase MCP e registrada no banco como versão `20261206225052`, nome `erp_central_engenharia_loop_v1`.
+- Arquivo canônico alinhado ao registro remoto: `supabase/migrations/20261206225052_erp_central_engenharia_loop_v1.sql`.
+- Consulta de verificação pós-aplicação: 20 tarefas LOOP-001..020; 1 em andamento, 19 pendentes, 0 concluídas. Os status são intencionais; não há visto sem evidência.
+- PR de execução: #362, draft, base dependente da PR #361. URL: https://github.com/plushbeauty/ERPSistemaIndustrial/pull/362.
+- SHA mais recente consultado: `0c4a4a28414147bf801bc8d7cc6b9116f9fcf2b4`.
+- GitHub Actions run `47712617349`: `ERP Industrial CI`, ainda `in_progress` no último polling; instalação determinística em execução.
+- Status Vercel do mesmo SHA: `pending`, deployment `2hGuMb3udfv1fPfqJcjtj3YeGsSZ`; ainda não declarar READY.
