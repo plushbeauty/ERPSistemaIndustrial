@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-06
+ * @REVISAO: REV-HOME-RESTAURADA-20261206-02 — Home aprovada pelo proprietário no commit e31b8055; arte única, card azul, hotspots por setor, painéis flutuantes e login modal central.
+ * @FINALIDADE: Apresentar a Home institucional do SYSNQRA e abrir explicações dos módulos sobre os setores da imagem.
+ * @STATUS_APROVACAO: RESTAURAÇÃO DA REFERÊNCIA APROVADA; validação visual no Preview pendente.
+ */
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -11,7 +18,9 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import IndustrialLoginDirect from './IndustrialLoginDirect'
 import './styles/public-industrial-home-redesign.css'
+import './styles/industrial-login-modal.css'
 
 const modules = [
   {
@@ -117,6 +126,12 @@ const hotspots = [
 
 export default function PublicIndustrialHomeRedesign() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [loginOpen, setLoginOpen] = useState(() => window.location.pathname === '/login')
+  const loginCloseRef = useRef<HTMLButtonElement>(null)
+  const loginDialogRef = useRef<HTMLElement>(null)
+  const loginParams = new URLSearchParams(window.location.search)
+  const loginReturnTo = loginParams.get('returnTo') ?? undefined
+  const loginMasterMode = loginParams.get('mode') === 'master'
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
   const selectedModule = modules.find(module => module.key === selectedKey)
@@ -150,6 +165,28 @@ export default function PublicIndustrialHomeRedesign() {
     }
   }, [selectedModule])
 
+  useEffect(() => {
+    if (!loginOpen) return
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.body.style.overflow = 'hidden'
+    loginCloseRef.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLogin()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [loginOpen])
+
+  const closeLogin = () => {
+    setLoginOpen(false)
+    if (window.location.pathname === '/login') window.history.replaceState(window.history.state, '', '/')
+  }
+
   return (
     <main className="synqra-home-redesign">
       <section id="modulos" className="synqra-home-redesign__art" aria-label="SYSNQRA ERP Industrial — módulos do sistema">
@@ -179,6 +216,24 @@ export default function PublicIndustrialHomeRedesign() {
           })}
         </div>
       </section>
+
+      {loginOpen && (
+        <div className="login-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeLogin() }}>
+          <section ref={loginDialogRef} className="login-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+            <div className="login-modal-topline">
+              <div className="login-modal-brand">
+                <span className="login-modal-mark" aria-hidden="true">S</span>
+                <span><strong>SYSNQRA</strong><small>ERP INDUSTRIAL</small></span>
+              </div>
+              <button ref={loginCloseRef} className="login-modal-close" type="button" aria-label="Fechar login" onClick={closeLogin}><X size={18} /></button>
+            </div>
+            <h2 id="login-modal-title" className="login-modal-title">Acesse seu ambiente</h2>
+            <p className="login-modal-subtitle">Entre com suas credenciais para continuar no SYSNQRA ERP Industrial.</p>
+            <IndustrialLoginDirect returnTo={loginReturnTo} masterMode={loginMasterMode} />
+            <div className="login-modal-bottom"><ShieldCheck size={14} /> Autenticação segura · Acesso conforme perfil e empresa</div>
+          </section>
+        </div>
+      )}
 
       {selectedModule && (() => {
         const Icon = selectedModule.icon
