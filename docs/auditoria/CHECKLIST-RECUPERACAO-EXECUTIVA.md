@@ -112,3 +112,5 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - 2026-12-06 — Corrigida a regressão do Assistente de Retificação: RPC de oito argumentos, `finance.update`, origens financeiras permitidas e isolamento por empresa. Apenas registro auditável; operações inversas e anexos continuam bloqueados. Migration `20261206120000_finance_reversal_audit_rpc_rbac_v1.sql`; lock oficial atualizado com hash real.
 
 - 2026-12-06 — Ajustada a ordem do union `DocType` para eliminar falso positivo textual do contrato de regressão; nenhuma opção funcional foi removida.
+
+- 2026-12-06 — Registrados no manifesto oficial os hashes reais dos 14 catálogos setoriais: Chão de Fábrica, Comercial, Compras, Configurações, Controladoria, Diretoria, Engenharia, Estoque, Financeiro, Fiscal, Manutenção, PCP, Qualidade e RH. Os hashes foram lidos do commit; validação visual/funcional permanece pendente. Nenhuma trava foi relaxada.

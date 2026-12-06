@@ -2234,6 +2234,118 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+      "sha": "936303af5ec81ffc9acd6c4298632b51ec1d1427",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MODULOS-20261202-03",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Comercial/comercialTabletModules.ts",
+      "sha": "5dd8333829d3954d19c0c29f97fe2fc57ebda406",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-COMERCIAL-CATALOGO-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Compras/comprasTabletModules.ts",
+      "sha": "cb0f0681779d3ad4ae72744c59c165a3f83f3436",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-COMPRAS-CATALOGO-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
+      "sha": "b2e4d079b98635ace2e4fd47d8e35541644e8dca",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MODULOS-20261202-02",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Controladoria/controladoriaTabletModules.ts",
+      "sha": "dd172a9e9960138a2dea3e8e7f43d62bd65f34b6",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-CONTROLADORIA-CATALOGO-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Diretoria/diretoriaTabletModules.ts",
+      "sha": "e49fcfb233f0f7466c2c260546caad65b25e18df",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-DIRETORIA-20261204-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Engenharia/engenhariaTabletModules.ts",
+      "sha": "27ed50780d510db5de7600ba0e76b5bb3c0b6c01",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-ENGENHARIA-CATALOGO-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
+      "sha": "c877e4fd6115071ed249cd14388e2e0df67509a6",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MODULOS-20261202-02",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
+      "sha": "47c55073c891f09185a692326e61f16e43a30255",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261202-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Fiscal/fiscalTabletModules.ts",
+      "sha": "bb6801939bf9b8854cfc3e6e5581ae0018009516",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MODULOS-20261202-02",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
+      "sha": "160969111ce2dbd89dc069802dcd71d35c143f01",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MANUTENCAO-20261204-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
+      "sha": "a82164a4c6cf23e47c85401fd67c0852060e7088",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-MODULOS-20261202-02",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
+      "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
+    },
+    {
+      "path": "src/components/TabletModulos/RH/rhTabletModules.ts",
+      "sha": "47567cc03f0d68df7fd3346415667b1142b072e7",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-RH-CATALOGO-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "HASH REAL REGISTRADO POR ORDEM DO PROPRIETÁRIO PARA OS 14 CATÁLOGOS SETORIAIS; validação visual e funcional pendente."
     }
   ]
 }
