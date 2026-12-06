@@ -172,7 +172,18 @@ export default function PublicIndustrialHomeRedesign() {
     document.body.style.overflow = 'hidden'
     loginCloseRef.current?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeLogin()
+      if (event.key === 'Escape') {
+        setLoginOpen(false)
+        if (window.location.pathname === '/login') window.history.replaceState(window.history.state, '', '/')
+        return
+      }
+      if (event.key !== 'Tab' || !loginDialogRef.current) return
+      const focusable = Array.from(loginDialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])'))
+      if (!focusable.length) { event.preventDefault(); return }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
