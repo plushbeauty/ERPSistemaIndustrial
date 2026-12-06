@@ -5,13 +5,14 @@ import { existsSync, readFileSync } from 'node:fs'
  * Retires legacy page-hash locks for modules being rebuilt from zero.
  * Locks the shared workspace, authentication, start-menu navigation, PCP,
  * Paquímetro and Fiscal contracts without weakening security/build checks.
- * Ordem do proprietario (2026-11-02): a barra Windows 11 da base da tela foi
- * deletada e nao pode voltar; o destaque laranja do menu tambem saiu.
+ * Atualização autorizada pelo proprietário em 2026-12-06: a Home restaurada usa
+ * login modal central e o shell autenticado mantém a barra inferior estilo Windows 11.
+ * O destaque laranja do menu continua proibido.
  */
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
-const home = read('src/PublicIndustrialHome.tsx')
+const home = read('src/PublicIndustrialHomeRedesign.tsx')
 const auth = read('src/IndustrialLoginDirect.tsx')
 const demo = read('src/pages/CadastroProdutoDemo.tsx')
 const uiAudit = read('scripts/audit-erp-ui-standardization.mjs')
@@ -55,7 +56,7 @@ const requiredFiles = [
 const checks = [
   ['PagePrincipal is a shared Outlet workspace, without a second shell', page.includes('Outlet') && !page.includes('ERPHorizontalShell')],
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
-  ['Login opens as a central modal while Supabase Auth and the session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && home.includes('IndustrialLoginDirect') && home.includes('login-modal-dialog') && home.includes('loginOpen') && home.includes('loginReturnTo') && home.includes('loginMasterMode') && home.includes('aria-modal="true"') && bootstrap.includes("path === '/login'") && bootstrap.includes('<PublicIndustrialHome />') && bootstrap.includes("'/login'") && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate') && auth.includes('supabase.auth.signInWithPassword')],
+  ['Login opens as a central modal on the restored Home while Supabase Auth and the session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && home.includes('IndustrialLoginDirect') && home.includes('login-modal-dialog') && home.includes('loginOpen') && home.includes('loginReturnTo') && home.includes('loginMasterMode') && home.includes('aria-modal="true"') && bootstrap.includes("path === '/login'") && bootstrap.includes('<PublicIndustrialHomeRedesign />') && bootstrap.includes("'/login'") && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate') && auth.includes('supabase.auth.signInWithPassword')],
   ['Tela de Teste remains public, explicitly non-persistent and registered in the approval manifest', bootstrap.includes("'/tela-teste-cadastro-produto'") && app.includes("path === '/tela-teste-cadastro-produto'") && demo.includes('@STATUS_APROVACAO') && demo.includes('NÃO PERSISTE DADOS') && !demo.includes('Plastibor') && !demo.includes('supabase')],
   ['Fiscal IBS/CBS route is permission-gated, linked from Fiscal and registered as pending validation', app.includes('fiscal/ibs-cbs') && app.includes('ModulePermissionGate permissionCode="finance.read"') && fiscalSidebar.includes('IBS/CBS · NT 2026.005') && fiscalPage.includes('erp_current_empresa_id') && manifest.telas.some(item => item.path === 'src/pages/FiscalIbsCbsScreen.tsx' && String(item.statusAprovacao).includes('NÃO HOMOLOGADA')) && existsSync('supabase/migrations/20261204175210_fiscal_ibs_cbs_nt_2026_005_20261204.sql')],
   ['Company update RLS requires companies.update and preserves Master bypass', existsSync('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql') && read('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql').toUpperCase().includes('AS RESTRICTIVE') && read('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql').toUpperCase().includes("ERP_HAS_PERMISSION('COMPANIES.UPDATE')") && read('supabase/migrations/20261205005418_erp_empresas_update_requires_companies_update.sql').toUpperCase().includes('ERP_IS_MASTER()')],
@@ -69,7 +70,7 @@ const checks = [
   ['Start menu and sector tablets expose RH, PCP Fichas (Acabamento and Montagem), RPNC and Compras entries', shell.includes("label: 'RH / Departamento Pessoal'") && shell.includes("tabletKey: 'rh'") && shell.includes("tabletKey: 'pcp'") && shell.includes("route: '/pageprincipal/pcp/fichas-processo'") && fichasProcessoPage.includes('ACABAMENTO') && fichasProcessoPage.includes('MONTAGEM_EMBALAGEM') && shell.includes("label: 'Sistema SGQ'") && sgqTablet.includes("route: '/pageprincipal/qualidade/rpnc'") && shell.includes("tabletKey: 'compras'") && comprasTablet.includes("route: '/pageprincipal/compras/solicitacao'")],
   ['Relatório visual gerado fora da documentação ativa', uiAudit.includes("path.join(root, 'tmp')") && !uiAudit.includes('docs/erp-standardization/generated')],
   ['CSS legado da Home removido sem asset ausente', !bootstrap.includes('industrial-public-restoration.css') && !existsSync('src/styles/industrial-public-restoration.css')],
-  ['Barra Windows 11 da base esta morta', !shell.includes('BarraWindows11') && !existsSync('src/components/layout/BarraWindows11.tsx')],
+  ['Barra inferior Windows 11 ativa no shell autenticado', shell.includes('erp-windows-taskbar') && shell.includes('erp-windows-taskbar-brand') && shell.includes('SYSNQRA ERP &amp; SGQ INDUSTRIAL') && shell.includes('erp-windows-taskbar-status')],
   ['Sem destaque laranja no menu', !shell.includes('isUpdated') && !shell.includes('is-updated-orange') && !shell.includes('is-new-icon')],
   ['Legacy URLs redirect into the shared workspace', app.includes('Navigate to="/pageprincipal"') && app.includes('Navigate to="/pageprincipal/pcp"') && app.includes('Navigate to="/pageprincipal/paquimetro"') && app.includes('Navigate to="/pageprincipal/fiscal"') && app.includes('Navigate to="/pageprincipal/compras"') && app.includes('Navigate to="/pageprincipal/administracao-configuracoes"')],
   ['Start menu preserves Principal, PCP, Qualidade, Fiscal, Compras and Configurações', shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'")],
