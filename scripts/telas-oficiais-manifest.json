@@ -365,9 +365,9 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "e5ed70a7e2a8d4e30e1bab86b1e9f8de43c2d05f",
+      "sha": "0b7ecae81a6d3cf88f0007273a90953e0bf39fd7",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — abas sincronizadas com URL, ficha nova/edição separadas, rota da mesa centralizada; cabeçalho TSX reparado sem alteração funcional (reconciliação autorizada em 2026-12-05) — REVISAO-CONTRATO-AUTORIZADA-20261205",
+      "revisao": "REV-PRODUTOS-TELA-UNICA-20261127-02 — abas sincronizadas com URL, ficha nova/edição separadas, rota da mesa centralizada; cabeçalho TSX corrigido para comentário de bloco válido, sem alteração funcional; hash alinhado ao blob atual após revisão autorizada em 2026-12-05 — REVISAO-CONTRATO-AUTORIZADA-20261205",
       "aprovadaEm": "2026-11-04",
       "statusAprovacao": "NOVA REVISAO E HASH AUTORIZADOS EXPLICITAMENTE PELO PROPRIETARIO EM 2026-12-05; hash aprovado registrado conforme saída do verify:official-screens-lock. Build e homologação ainda pendentes."
     },
