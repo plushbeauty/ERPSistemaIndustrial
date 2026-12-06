@@ -102,3 +102,5 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - 2026-12-05 — Corrigido em main o erro TS1109 de `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx`: o arquivo iniciava com ` * @AUTOR` sem o delimitador `/**`, embora o restante fosse TSX válido. Restaurado somente o delimitador de comentário; hash do manifesto atualizado para o blob corrigido. Nenhuma lógica funcional foi alterada. `npm run type-check` ainda depende de nova execução do CI.
 
 - *Agente: registre aqui de forma objetiva o que foi alterado, removido ou corrigido em cada lote.*
+
+- 2026-12-06 — Gate oficial no PR #361 após reconciliação: restaurada a revisão aprovada de `src/PublicIndustrialHome.tsx` (hash c2e0f94e...), cuja expectativa já está no contrato rígido; a cópia não roteada `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` foi preservada em `docs/archive/pending-pages/Fiscal/FiscalIbsCbsScreen.tsx`, mantendo a tela canônica `src/pages/FiscalIbsCbsScreen.tsx` na rota protegida `/fiscal/ibs-cbs` do `AppEntryV2.tsx`. Nenhuma proteção foi removida.
