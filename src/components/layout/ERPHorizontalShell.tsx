@@ -70,7 +70,11 @@ const menus: MenuItem[] = [
     
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
     { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
-    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens', icon: Factory },
+    { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens-producao', icon: Factory },
+    { label: 'Explosão MRP · Necessidade de Materiais', route: '/pageprincipal/pcp/explosao-mrp', icon: Calculator },
+    { label: 'Controle de Moagem e Mistura', route: '/pageprincipal/pcp/controle-moagem-mistura', icon: Boxes },
+    { label: 'Cadastro de Moldes e Ferramentaria', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Wrench },
+    { label: 'Troca de Molde e Setup', route: '/pageprincipal/pcp/troca-molde-setup', icon: RotateCcw }
     { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
     { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
     { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
@@ -84,6 +88,8 @@ const menus: MenuItem[] = [
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
+    { label: 'MES · Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Activity },
+    { label: 'Terminal de Máquina', route: '/pageprincipal/chao-de-fabrica/terminal-maquina', icon: Monitor }
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
     { label: 'Tablet Chão de Fábrica (painel flutuante)', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao' },
@@ -97,6 +103,7 @@ const menus: MenuItem[] = [
     { label: 'Solicitação de Compra', route: '/pageprincipal/compras/solicitacao', icon: FilePlus2 },
     { label: 'Requisições de Compra', route: '/pageprincipal/compras/requisicoes', icon: ClipboardList },
     { label: 'Central de compras / RFQ', route: '/pageprincipal/compras/rfq' },
+    { label: 'Pedidos e Recebimento', route: '/pageprincipal/compras/pedidos-recebimento', icon: ClipboardList }
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
@@ -114,8 +121,10 @@ const menus: MenuItem[] = [
     { label: 'Previsão de caixa', route: '/pageprincipal/fiscal/previsao-caixa' },
     { label: 'Parâmetros fiscais', route: '/pageprincipal/fiscal/parametros' },
     { label: 'Pendências fiscais', route: '/pageprincipal/fiscal/pendencias' },
+    { label: 'IBS/CBS · Reforma Tributária', route: '/pageprincipal/fiscal/ibs-cbs', icon: Percent }
     { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
+    { label: 'Pedidos e Faturamento', route: '/pageprincipal/comercial/pedidos-faturamento', icon: Receipt }
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
     { label: 'Novo pedido', route: '/pageprincipal/vendas/novo-pedido' },
     { label: 'PDV / venda rápida', route: '/pageprincipal/vendas/pdv' },
@@ -130,6 +139,7 @@ const menus: MenuItem[] = [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
+    { label: 'Movimentação de Saldo · visão unificada', route: '/pageprincipal/estoque/movimentacao-saldo', icon: Boxes }
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
     { label: 'Separação', route: '/pageprincipal/estoque/separacao' },
     { label: 'Recebimento de lotes', route: '/pageprincipal/estoque/recebimento-lotes' },
