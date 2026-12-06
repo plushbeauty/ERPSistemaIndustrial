@@ -84,6 +84,7 @@ const menus: MenuItem[] = [
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
     { label: 'Tablet PCP (painel flutuante)', route: '/pageprincipal/pcp', icon: Monitor, action: 'moduleTablet', tabletKey: 'pcp' },
+    { label: 'Tablet Operador PCP · aprovado', route: '/pageprincipal/pcp/tablet-operador', icon: Monitor },
     { label: 'Tablet Engenharia (painel flutuante)', route: '/pageprincipal/engenharia', icon: Monitor, action: 'moduleTablet', tabletKey: 'engenharia' },
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
@@ -122,7 +123,8 @@ const menus: MenuItem[] = [
     { label: 'Parâmetros fiscais', route: '/pageprincipal/fiscal/parametros' },
     { label: 'Pendências fiscais', route: '/pageprincipal/fiscal/pendencias' },
     { label: 'IBS/CBS · Reforma Tributária', route: '/pageprincipal/fiscal/ibs-cbs', icon: Percent }, 
-    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
+    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },
+  { label: 'Hub de Tablets', route: '/pageprincipal/tablet/dashboard', icon: Monitor },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
     { label: 'Pedidos e Faturamento', route: '/pageprincipal/comercial/pedidos-faturamento', icon: FileText }, 
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
@@ -135,6 +137,7 @@ const menus: MenuItem[] = [
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
     { label: 'Tablet Comercial (painel flutuante)', route: '/pageprincipal/vendas', icon: Monitor, action: 'moduleTablet', tabletKey: 'comercial' },
+    { label: 'Tablet Vendas · aprovado', route: '/pageprincipal/vendas/tablet', icon: Monitor },
   ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
