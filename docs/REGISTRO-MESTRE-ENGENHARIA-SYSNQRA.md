@@ -247,7 +247,7 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - Reconciliação do código: a página já existe em `src/pages/CentralEvolucao.tsx`, com rota `/pageprincipal/administracao/central-evolucao`, menu `Central de Evolução` (nível mínimo 8), filtros, histórico por evento, resumo via RPC e relatório A4. Não criar uma segunda página nem duplicar menu.
 - Base de trabalho: PR #361, branch `chore/auditoria-global-loop-20261204`, SHA base `d5e567de74e92f1f0ad58f37d92b1f91afff1f71`; PR ainda aberta/não integrada no momento da criação desta branch.
 - Branch de execução: `feat/central-engenharia-loop-pr361-20261206`.
-- Migration adicionada: `supabase/migrations/20261206133000_erp_central_engenharia_loop_v1.sql`; inclui 20 itens idempotentes LOOP-001 a LOOP-020 cobrindo PR #361, limpeza segura, Home, hotspots, login, shell, rotas, RBAC, PCP/MRP, MES/terminal, Estoque, Financeiro, Fiscal IBS/CBS, tablets, testes, CI, Preview, documentação e reconciliação de requisitos anteriores.
+- Migration adicionada: `supabase/migrations/20261206225052_erp_central_engenharia_loop_v1.sql`; inclui 20 itens idempotentes LOOP-001 a LOOP-020 cobrindo PR #361, limpeza segura, Home, hotspots, login, shell, rotas, RBAC, PCP/MRP, MES/terminal, Estoque, Financeiro, Fiscal IBS/CBS, tablets, testes, CI, Preview, documentação e reconciliação de requisitos anteriores.
 - A migration usa as tabelas/RPCs/RLS existentes e mantém `empresa_id NULL` para tarefas globais do produto. Não cria policy permissiva nem altera tabelas de negócio.
 - Documentos persistentes:
   - `docs/superpowers/specs/2026-12-06-central-engenharia-loop-design.md`
