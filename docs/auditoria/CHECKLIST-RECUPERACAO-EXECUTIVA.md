@@ -152,3 +152,40 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - 2026-12-06 — Resultado adicional da auditoria: há defeitos além da lista de alcançabilidade — imports relativos inválidos, dois helpers inexistentes, rotinas fiscais sem RBAC funcional específico e consultas sem tenant/paginação completa. Nenhum desses itens foi marcado como resolvido sem patch e execução real do TypeScript/ESLint; as páginas incompletas permanecem bloqueadas para integração.
 
 - 2026-12-06 — Correção de contagem após leitura integral do log CI run `47651897178` (#13031): o gate lista **51 caminhos sem rota/alcançabilidade**, não 41. A anotação anterior de 41 era contagem parcial/inconsistente e não deve ser usada como total atual. Não há divergência de hash de tela protegida nesta execução; o único bloqueio reportado é a lista de 51 caminhos. TypeScript, ESLint, auditorias e build continuam SKIPPED.
+
+
+---
+
+## ESTADO EXECUTIVO — 2026-12-06 (CI run 47652000553)
+
+**HEAD auditado:** `7a957f7bc494a7e03d9f791a38479a51e400d871`
+**GitHub Actions:** [ERP Industrial CI #13032](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/47652000553) — **FAIL**.
+**Proteções:** `verify:official-screens-lock`, `verify:approved-ui-lock` e demais gates permanecem habilitados. Nenhum bypass foi introduzido.
+
+### Gates comprovados neste SHA
+- [x] `verify:supabase-env` — PASS
+- [x] `verify:supabase-guard` — PASS
+- [x] `verify:erp-usuarios-columns` — PASS
+- [x] `verify:deploy-integrity` — PASS
+- [x] `verify:release-lineage` — PASS
+- [x] `verify:migrations-sql` — PASS
+- [x] `verify:lockfile` — PASS
+- [x] `verify:vercel-config` — PASS
+- [x] `verify:ci-policy` — PASS
+- [x] `verify:reset-contract` — PASS
+- [ ] `verify:official-screens-lock` — FAIL: 51 caminhos sem rota/alcançabilidade.
+- [ ] `type-check` — SKIPPED pelo encerramento do job no gate anterior.
+- [ ] `lint:check` — SKIPPED.
+- [ ] `audit:all` — SKIPPED.
+- [ ] `build` — SKIPPED.
+- [ ] `verify:production` — FAIL (bloqueio no `verify:official-screens-lock`).
+
+### Pendências de execução
+- [ ] Revisar e arquivar/consolidar os 51 caminhos listados pelo gate, preservando cada fluxo RPC exclusivo e mantendo arquivos históricos fora de `src/pages`.
+- [ ] Integrar a tela IBS/CBS à rota/menu com RBAC real; não registrar como homologada enquanto o cabeçalho indicar pendência de validação.
+- [ ] Corrigir isolamento `empresa_id`, RBAC de exclusão fiscal e paginação fiscal/PCP conforme os achados acima.
+- [ ] Corrigir imports quebrados e os sete TSX incompletos com base em contratos reais.
+- [ ] Reexecutar `npm run verify:production` até todos os gates finais retornarem PASS.
+
+### DIÁRIO TÉCNICO DO AGENTE
+- 2026-12-06 — Leitura do log integral do GitHub Actions run `47652000553` no HEAD `7a957f7`. Foram confirmados PASS nos gates de ambiente Supabase, guard, colunas de usuários, integridade do deploy, linhagem, migrations SQL, lockfile, configuração Vercel, política CI e contrato de reset. O primeiro bloqueio é `verify:official-screens-lock`, que lista 51 caminhos sem rota/alcançabilidade. TypeScript, ESLint, auditorias e build não executaram neste run. Nenhum arquivo de runtime, hash de tela protegida, rota ou política RLS foi alterado nesta atualização do checklist.
