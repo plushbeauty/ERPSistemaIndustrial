@@ -28,7 +28,7 @@ import EntityCodeLookup from '../components/industrial/EntityCodeLookup'
 import { fetchAllPages } from '../lib/supabasePagination'
 import { abrirRelatorio } from '../lib/report/abrirRelatorio'
 import type { Bloco } from '../lib/report/documento'
-import '../styles/synqra-premium.css'
+import '../../styles/synqra-premium.css'
 
 type Product = {
   id: string

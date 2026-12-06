@@ -19,7 +19,7 @@ import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/supabasePagination'
 import EntityCodeLookup from '../components/industrial/EntityCodeLookup'
 import { useSynqraLayout } from '../layout/SynqraLayoutContext'
-import '../styles/synqra-premium.css'
+import '../../styles/synqra-premium.css'
 
 type Tab='visao'|'novaop'|'pedidos'|'ops'|'materiais'|'producao'|'programacao'|'capacidade'|'qualidade'
 type NovaOPForm={tipo_ordem:'PEDIDO'|'ESTOQUE';pedido_venda_id:string;pedido_item_id:string;produto_id:string;cliente_id:string;quantidade:string;data_emissao:string;data_prevista:string;status:string;prioridade:string;observacoes:string}
