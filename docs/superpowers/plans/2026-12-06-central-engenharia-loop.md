@@ -16,7 +16,7 @@ BRANCH: feat/central-engenharia-loop-pr361-20261206
 - Persistência: `erp_central_evolucao_item`, `erp_central_evolucao_evento`.
 - RPCs existentes: `erp_central_evolucao_resumo`, `erp_central_evolucao_mudar_situacao`.
 - Migration original: `20261106150000_erp_central_evolucao_v1.sql`.
-- Nova migration: `20261206133000_erp_central_engenharia_loop_v1.sql`.
+- Nova migration: `20261206225052_erp_central_engenharia_loop_v1.sql`.
 - RLS existente: itens globais com `empresa_id IS NULL` visíveis/editáveis somente pelo Master; não relaxar policy.
 - Manifesto/locks oficiais: consultar `scripts/telas-oficiais-manifest.json` e verificadores existentes; não recalcular nem remover entradas.
 
