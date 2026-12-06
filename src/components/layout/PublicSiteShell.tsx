@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-06
+ * @REVISAO: REV-PUBLIC-SITE-SHELL-RESTAURADO-20261206-01
+ * @FINALIDADE: Exibir a navegação pública azul do SYSNQRA para a Home institucional e páginas públicas.
+ * @STATUS_APROVACAO: RESTAURAÇÃO DA REFERÊNCIA APROVADA; validação visual no Preview pendente.
+ */
 import type { ReactNode } from 'react'
 import '../../styles/public-site-shell.css'
 
