@@ -1,4 +1,13 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-FINANCEIRO-DRE-GERENCIAL-VISUAL-20261204-01
+ * @FINALIDADE: Padronizar a apresentação do DRE Gerencial no padrão visual global SYSNQRA,
+ * preservando competência, centro de custo, rateio, RPC real, permissões e exportação CSV.
+ * @STATUS_APROVACAO: ALTERAÇÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04.
+ */
 import { useEffect, useState } from 'react'
+import { BarChart3, Download, RefreshCw, CalendarDays, Building2, Layers3 } from 'lucide-react'
 import { supabase } from '../../../lib/supabaseClient'
 
 type ContaDRERow = {
@@ -17,18 +26,17 @@ type SelectOption = {
   label: string
 }
 
+const inputClass = 'h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs text-[#123b50] shadow-sm outline-none transition focus:border-[#2d8db8] focus:ring-2 focus:ring-[#2d8db8]/20 disabled:cursor-not-allowed disabled:bg-slate-100'
+const labelClass = 'mb-1 block text-[11px] font-semibold text-[#234657]'
+
 export default function FinanceiroDREGerencial() {
   const [empresaId, setEmpresaId] = useState<string | null>(null)
   const [canEdit, setCanEdit] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
-
-  // Filtros superiores
   const [periodoCompetencia, setPeriodoCompetencia] = useState<string>('')
   const [centroCustoId, setCentroCustoId] = useState<string>('')
   const [estruturaRateio, setEstruturaRateio] = useState<string>('NENHUMA')
-
-  // Catálogos e linhas reais
   const [centrosCusto, setCentrosCusto] = useState<SelectOption[]>([])
   const [linhasDre, setLinhasDre] = useState<ContaDRERow[]>([])
 
@@ -51,11 +59,12 @@ export default function FinanceiroDREGerencial() {
         if (userErr) throw userErr
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
-        const [{ data: permView }, { data: permEdit }] = await Promise.all([
+        const [{ data: permView, error: permViewErr }, { data: permEdit }] = await Promise.all([
           supabase.rpc('erp_has_permission', { p_modulo: 'financeiro', p_acao: 'visualizar' }),
           supabase.rpc('erp_has_permission', { p_modulo: 'financeiro', p_acao: 'editar' }),
         ])
 
+        if (permViewErr) throw permViewErr
         if (permView !== true) throw new Error('Perfil sem permissão para visualizar o DRE Gerencial.')
 
         if (alive) {
@@ -76,20 +85,25 @@ export default function FinanceiroDREGerencial() {
     if (!empresaId) return
     let alive = true
     const loadCentros = async () => {
-      const { data } = await supabase
-        .from('erp_centros_custo')
-        .select('id, codigo, descricao')
-        .eq('empresa_id', empresaId)
-        .eq('ativo', true)
-        .order('codigo')
+      try {
+        const { data, error: centrosErr } = await supabase
+          .from('erp_centros_custo')
+          .select('id, codigo, descricao')
+          .eq('empresa_id', empresaId)
+          .eq('ativo', true)
+          .order('codigo')
 
-      if (!alive) return
-      setCentrosCusto(
-        (data ?? []).map((c) => ({
-          id: c.id,
-          label: c.codigo ? `${c.codigo} - ${c.descricao}` : c.descricao,
-        }))
-      )
+        if (centrosErr) throw centrosErr
+        if (!alive) return
+        setCentrosCusto(
+          (data ?? []).map((c) => ({
+            id: c.id,
+            label: c.codigo ? c.codigo + ' - ' + c.descricao : c.descricao,
+          }))
+        )
+      } catch (err) {
+        if (alive) setError(err instanceof Error ? err.message : 'Não foi possível carregar os centros de custo.')
+      }
     }
     void loadCentros()
     return () => { alive = false }
@@ -98,6 +112,7 @@ export default function FinanceiroDREGerencial() {
   const gerarDREGerencial = async () => {
     if (!empresaId || !periodoCompetencia) {
       setLinhasDre([])
+      setError('Selecione a competência para gerar o demonstrativo.')
       return
     }
     setLoading(true)
@@ -113,6 +128,7 @@ export default function FinanceiroDREGerencial() {
       setLinhasDre((data as ContaDRERow[]) ?? [])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao gerar DRE Gerencial.')
+      setLinhasDre([])
     } finally {
       setLoading(false)
     }
@@ -123,17 +139,17 @@ export default function FinanceiroDREGerencial() {
     const header = ['Codigo_DRE', 'Descricao_Conta', 'Valor_Realizado', 'Percentual_AV', 'Variacao_Pct']
     const rows = linhasDre.map((l) => [
       l.codigo_dre,
-      `"${(l.descricao_conta ?? '').replace(/"/g, '""')}"`,
+      '"' + (l.descricao_conta ?? '').replace(/"/g, '""') + '"',
       Number(l.valor_realizado || 0).toFixed(2),
       Number(l.percentual_av || 0).toFixed(2),
       Number(l.variacao_orcado_pct || 0).toFixed(2),
     ])
-    const csv = [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n')
+    const csv = '\ufeff' + [header.join(';'), ...rows.map((r) => r.join(';'))].join('\r\n')
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `dre-gerencial-${periodoCompetencia || 'periodo'}.csv`
+    link.download = 'dre-gerencial-' + (periodoCompetencia || 'periodo') + '.csv'
     document.body.appendChild(link)
     link.click()
     link.remove()
@@ -146,148 +162,157 @@ export default function FinanceiroDREGerencial() {
   const receitaLiquida = linhasDre.find((l) => l.codigo_dre === '3.01')?.valor_realizado ?? 0
   const resultadoOperacional = linhasDre.find((l) => l.codigo_dre === '5.01')?.valor_realizado ?? 0
   const resultadoLiquidoGeral = linhasDre.find((l) => l.codigo_dre === '7.01')?.valor_realizado ?? 0
-
   const margemOperacionalPct = receitaLiquida !== 0 ? (resultadoOperacional / Math.abs(receitaLiquida)) * 100 : 0
   const margemLiquidaPct = receitaLiquida !== 0 ? (resultadoLiquidoGeral / Math.abs(receitaLiquida)) * 100 : 0
 
+  const indicadores = [
+    { label: 'Receita líquida', value: formatBRL(receitaLiquida), detail: 'Conta DRE 3.01', tone: 'text-[#123b50]' },
+    { label: 'Resultado operacional', value: formatBRL(resultadoOperacional), detail: 'Conta DRE 5.01', tone: resultadoOperacional >= 0 ? 'text-emerald-700' : 'text-rose-700' },
+    { label: 'Resultado líquido geral', value: formatBRL(resultadoLiquidoGeral), detail: 'Conta DRE 7.01', tone: resultadoLiquidoGeral >= 0 ? 'text-emerald-700' : 'text-rose-700' },
+    { label: 'Margem líquida', value: margemLiquidaPct.toFixed(1) + '%', detail: 'Sobre a receita líquida', tone: margemLiquidaPct >= 0 ? 'text-emerald-700' : 'text-rose-700' },
+  ]
+
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading}>
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#123b50] text-white shadow-sm">
+            <BarChart3 size={25} aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#2d8db8]">Financeiro • Controladoria</span>
+            <h1 className="text-xl font-extrabold leading-tight text-[#102b45] sm:text-2xl">DRE Gerencial</h1>
+            <p className="text-xs text-[#476273]">Receitas, custos, despesas e resultado realizado por competência e centro de custo.</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={'rounded-full border px-2.5 py-1 text-[10px] font-bold ' + (canEdit ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-600')}>
+            {canEdit ? 'Edição autorizada' : 'Somente leitura'}
+          </span>
+          <button type="button" className="erp-btn-secondary inline-flex h-8 items-center gap-2" onClick={() => void gerarDREGerencial()} disabled={loading || !periodoCompetencia}>
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Atualizar
+          </button>
+          <button type="button" className="erp-btn-primary inline-flex h-8 items-center gap-2" onClick={exportarCsv} disabled={linhasDre.length === 0 || loading}>
+            <Download size={14} /> Exportar CSV
+          </button>
+        </div>
+      </header>
+
       {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+        <div role="alert" className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
+          <span aria-hidden="true">!</span><span>{error}</span>
         </div>
       )}
 
-      {/* Barra Superior de Filtros */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-competencia">Período / Competência</label>
-            <input
-              id="dre-competencia"
-              type="month"
-              value={periodoCompetencia}
-              onChange={(e) => setPeriodoCompetencia(e.target.value)}
-              style={{ width: 180 }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-centro-custo">Centro de Custo</label>
-            <select id="dre-centro-custo" value={centroCustoId} onChange={(e) => setCentroCustoId(e.target.value)} style={{ width: 220 }}>
-              <option value="">Todos</option>
-              {centrosCusto.map((c) => (
-                <option key={c.id} value={c.id}>{c.label}</option>
-              ))}
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-rateio">Estrutura de Rateio (Nenhuma)</label>
-            <select id="dre-rateio" value={estruturaRateio} onChange={(e) => setEstruturaRateio(e.target.value)} style={{ width: 200 }}>
-              <option value="NENHUMA">Nenhuma</option>
-              <option value="DIRETO">Rateio Direto</option>
-              <option value="ABSORCAO">Rateio por Absorção</option>
-            </select>
-          </div>
+      <section className="overflow-hidden rounded-xl border border-[#cbdce4] bg-white shadow-sm">
+        <div className="flex items-center gap-2 bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">
+          <CalendarDays size={15} aria-hidden="true" /> Parâmetros do demonstrativo
         </div>
-
-        <div style={{ display: 'flex', gap: 12 }}>
-          <button
-            type="button"
-            className="erp-btn-primary"
-            onClick={() => void gerarDREGerencial()}
-            disabled={loading || !periodoCompetencia}
-            style={{ width: 190 }}
-          >
-            Gerar DRE Gerencial
-          </button>
-          <button
-            type="button"
-            className="erp-btn-secondary"
-            onClick={exportarCsv}
-            disabled={linhasDre.length === 0}
-            style={{ width: 160 }}
-          >
-            Exportar PDF/Excel
+        <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 xl:grid-cols-[190px_minmax(220px,1fr)_190px_auto] xl:items-end">
+          <div className="min-w-0">
+            <label htmlFor="dre-competencia" className={labelClass}>Período / competência</label>
+            <input id="dre-competencia" className={inputClass} type="month" value={periodoCompetencia} onChange={(e) => setPeriodoCompetencia(e.target.value)} disabled={loading && !empresaId} />
+          </div>
+          <div className="min-w-0">
+            <label htmlFor="dre-centro-custo" className={labelClass}>Centro de custo</label>
+            <select id="dre-centro-custo" className={inputClass} value={centroCustoId} onChange={(e) => setCentroCustoId(e.target.value)} disabled={!empresaId || loading}>
+              <option value="">Todos os centros</option>
+              {centrosCusto.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
+          </div>
+          <div className="min-w-0">
+            <label htmlFor="dre-rateio" className={labelClass}>Estrutura de rateio</label>
+            <select id="dre-rateio" className={inputClass} value={estruturaRateio} onChange={(e) => setEstruturaRateio(e.target.value)} disabled={!empresaId || loading}>
+              <option value="NENHUMA">Nenhuma</option>
+              <option value="DIRETO">Rateio direto</option>
+              <option value="ABSORCAO">Rateio por absorção</option>
+            </select>
+          </div>
+          <button type="button" className="erp-btn-primary inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap" onClick={() => void gerarDREGerencial()} disabled={loading || !empresaId || !periodoCompetencia}>
+            <BarChart3 size={14} /> {loading ? 'Processando...' : 'Gerar DRE gerencial'}
           </button>
         </div>
       </section>
 
-      {/* Tabela Detalhamento Gerencial do Resultado */}
-      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhamento Gerencial do Resultado</h2>
-        <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-          <table className="pcp-mini-table" style={{ width: '100%' }}>
-            <thead>
+      <section aria-label="Indicadores do demonstrativo" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {indicadores.map((item) => (
+          <article key={item.label} className="min-w-0 rounded-xl border border-[#d5e1e8] bg-white p-3 shadow-sm">
+            <p className="text-[11px] font-semibold text-[#5b7480]">{item.label}</p>
+            <strong className={'mt-1 block break-words text-lg font-extrabold tabular-nums ' + item.tone}>{item.value}</strong>
+            <span className="text-[10px] text-[#718894]">{linhasDre.length > 0 ? item.detail : 'Aguardando geração do demonstrativo'}</span>
+          </article>
+        ))}
+      </section>
+
+      <section className="overflow-hidden rounded-xl border border-[#cbdce4] bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-white">
+          <div className="flex items-center gap-2">
+            <Layers3 size={15} aria-hidden="true" />
+            <h2 className="text-xs font-bold">Detalhamento gerencial do resultado</h2>
+          </div>
+          <span className="text-[10px] text-white/80">{linhasDre.length} linha(s) • Competência {periodoCompetencia || 'não selecionada'}</span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] border-collapse text-xs">
+            <thead className="bg-[#dcecf2] text-[#17445a]">
               <tr>
-                <th style={{ width: 90 }}>Código DRE</th>
-                <th>Descrição da Conta DRE (Estrutura Multinível)</th>
-                <th style={{ width: 140, textAlign: 'right' }}>Custo/Receita R$</th>
-                <th style={{ width: 90, textAlign: 'right' }}>%</th>
-                <th style={{ width: 110, textAlign: 'right' }}>Variação/Real</th>
+                <th scope="col" className="border-b border-[#b9d4df] px-3 py-2 text-left font-bold">Código DRE</th>
+                <th scope="col" className="border-b border-[#b9d4df] px-3 py-2 text-left font-bold">Descrição da conta DRE</th>
+                <th scope="col" className="border-b border-[#b9d4df] px-3 py-2 text-right font-bold">Realizado (R$)</th>
+                <th scope="col" className="border-b border-[#b9d4df] px-3 py-2 text-right font-bold">% AV</th>
+                <th scope="col" className="border-b border-[#b9d4df] px-3 py-2 text-right font-bold">Variação / Real</th>
               </tr>
             </thead>
             <tbody>
-              {linhasDre.length === 0 ? (
-                <tr>
-                  <td colSpan={5} style={{ textAlign: 'center', padding: 56, color: '#5d7482', fontWeight: 600 }}>
-                    {loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE'}
-                  </td>
-                </tr>
+              {loading ? (
+                <tr><td colSpan={5} className="px-3 py-10 text-center text-xs text-[#5b7480]">Carregando estrutura e permissões do DRE...</td></tr>
+              ) : linhasDre.length === 0 ? (
+                <tr><td colSpan={5} className="px-3 py-10 text-center text-xs text-[#5b7480]">Selecione a competência e gere o demonstrativo para consultar os dados reais.</td></tr>
               ) : (
                 linhasDre.map((linha) => {
                   const isTotal = linha.tipo_linha === 'TOTALIZADOR'
                   return (
-                    <tr key={linha.id} style={{ backgroundColor: isTotal ? '#eaf4f8' : undefined, fontWeight: isTotal ? 700 : 400 }}>
-                      <td>{linha.codigo_dre}</td>
-                      <td style={{ paddingLeft: `${10 + Math.max(0, linha.nivel - 1) * 16}px` }}>{linha.descricao_conta}</td>
-                      <td style={{ textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
-Use o código com cuidado.
-{Number(linha.percentual_av || 0).toFixed(1)}%
-{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%
-)
-})
-)}
+                    <tr key={linha.id} className={isTotal ? 'bg-[#eaf4f8] font-bold text-[#123b50]' : 'border-b border-[#edf2f5] text-[#234657] hover:bg-[#f4fafc]'}>
+                      <td className="whitespace-nowrap px-3 py-2 tabular-nums">{linha.codigo_dre}</td>
+                      <td className="px-3 py-2" style={{ paddingLeft: 12 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatBRL(linha.valor_realizado)}</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{Number(linha.percentual_av || 0).toFixed(1)}%</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d5e1e8] bg-[#f5f9fb] px-3 py-2 text-[10px] text-[#5b7480]">
+          <span>Valores calculados pela rotina financeira do ERP para a empresa autenticada.</span>
+          <span className="font-semibold">{canEdit ? 'Perfil com permissão de edição' : 'Consulta protegida por permissão financeira'}</span>
+        </div>
+      </section>
 
+      <section className="overflow-hidden rounded-xl border border-[#cbdce4] bg-white shadow-sm">
+        <div className="flex items-center gap-2 bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">
+          <Building2 size={15} aria-hidden="true" /> Resumo e análise de rentabilidade
+        </div>
+        <div className="grid grid-cols-1 gap-3 p-3 lg:grid-cols-2">
+          <article className="rounded-lg border border-[#d5e1e8] bg-[#f8fbfc] p-3">
+            <div className="text-[11px] font-semibold text-[#5b7480]">Margem operacional</div>
+            <strong className="mt-1 block text-xl font-extrabold tabular-nums text-[#123b50]">{margemOperacionalPct.toFixed(1)}%</strong>
+            <p className="mt-1 text-[10px] text-[#718894]">Resultado operacional sobre a receita líquida.</p>
+          </article>
+          <article className="rounded-lg border border-[#d5e1e8] bg-[#f8fbfc] p-3">
+            <div className="text-[11px] font-semibold text-[#5b7480]">Margem líquida</div>
+            <strong className="mt-1 block text-xl font-extrabold tabular-nums text-[#123b50]">{margemLiquidaPct.toFixed(1)}%</strong>
+            <p className="mt-1 text-[10px] text-[#718894]">Resultado líquido geral sobre a receita líquida.</p>
+          </article>
+        </div>
+      </section>
 
-{/* Seção Inferior: Resumo e Análise de Rentabilidade */}
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Resumo e Análise de Rentabilidade
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-{/* Coluna Esquerda: 2 Cards KPI (320px x 92px) */}
-<div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 16 }}>
-<article className="pcp-dash-card" style={{ height: 92, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 700, color: '#5d7482' }}>RESULTADO OPERACIONAL
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatBRL(resultadoOperacional)}
-<article className="pcp-dash-card" style={{ height: 92, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 700, color: '#5d7482' }}>RESULTADO LÍQUIDO GERAL
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatBRL(resultadoLiquidoGeral)}
-
-{/* Coluna Direita: Gráfico Comparativo Mensal + Margens + Ações */}
-<div style={{ flex: 1, minWidth: 320, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ flex: 1, minHeight: 110, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-<span style={{ fontSize: 12, fontWeight: 700, color: '#123b50' }}>Gráfico: Comparativo Mensal de Resultado (Margem %)
-<div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5d7482', fontSize: 12 }}>
-{linhasDre.length === 0 ? 'Aguardando dados para exibir o gráfico' : Competência ${periodoCompetencia} carregada (${linhasDre.length} contas)}
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Operacional %
-<strong style={{ fontSize: 14, color: '#123b50' }}>{margemOperacionalPct.toFixed(1)}%
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Líquida %
-<strong style={{ fontSize: 14, color: '#123b50' }}>{margemLiquidaPct.toFixed(1)}%
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" disabled={linhasDre.length === 0} style={{ width: 170 }}>
-Comparativo Períodos
-
-<button type="button" className="erp-btn-secondary" disabled={!canEdit} style={{ width: 160 }}>
-Configurar Rateios
-
-
-
-
-
-)
+      <footer className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#d5e1e8] bg-white px-3 py-2 text-[10px] text-[#5b7480]">
+        <span>DRE Gerencial • competência e centro de custo</span>
+        <span>{linhasDre.length > 0 ? 'Demonstrativo gerado com dados retornados pelo Supabase' : 'Nenhum resultado carregado nesta consulta'}</span>
+      </footer>
+    </main>
+  )
 }

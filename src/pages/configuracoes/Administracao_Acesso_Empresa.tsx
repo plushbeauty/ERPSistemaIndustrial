@@ -1,5 +1,13 @@
 /**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-ADMIN-ACESSO-IMPORTS-20261204-02
+ * @FINALIDADE: Ajustar imports relativos do painel administrativo sem alterar contratos ou escopo de empresa.
+ * @STATUS_APROVACAO: CORREÇÃO DE CAMINHOS DE IMPORTAÇÃO; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
  * @REVISAO: REV-CONTRATO-SUPABASE-20261106-01 — consultas administrativas alinhadas ao schema remoto confirmado: erp_usuarios sem login_nome; erp_permissions com code/name/description; erp_audit_logs com company_id/entity/user_id.
+ * @FINALIDADE: Administrar empresa, usuários, módulos e auditoria respeitando tenant e fluxo server-side.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-01
  * @REVISAO: REV-ADMIN-ACESSO-EMPRESA-20261201-01 — central de identidade empresarial, logotipo, convite seguro de usuários e auditoria sob navegação administrativa revisada.
@@ -14,9 +22,9 @@
  */
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Building2, ShieldCheck, Users, Puzzle, ScrollText, Save, RefreshCw, CheckCircle2, AlertTriangle, HardDrive, Image as ImageIcon } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import SystemInstallationSettings from '../components/administration/SystemInstallationSettings'
-import UsuariosAdmin from './UsuariosAdmin'
+import { supabase } from '../../lib/supabaseClient'
+import SystemInstallationSettings from '../../components/administration/SystemInstallationSettings'
+import UsuariosAdmin from '../UsuariosAdmin'
 
 type Section = 'empresa' | 'usuarios' | 'modulos' | 'logs' | 'instalacao'
 type CompanyRow = Record<string, unknown> & { id: string }

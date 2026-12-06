@@ -1,6 +1,5 @@
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import IndustrialLoginDirect from './IndustrialLoginDirect'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 
 
@@ -19,14 +18,13 @@ function lazyPage(loader: () => Promise<LazyModule>, exportName: string) {
 import './styles/index.css'
 import './styles/public-industrial.css'
 import './styles/public-home-v2.css'
-import './styles/industrial-public-restoration.css'
 import './styles/visual-showcase-2026.css'
 
 const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'PublicIndustrialHome')
 const AppEntryV2 = lazyPage(() => import('./AppEntryV2'), 'AppEntryV2')
 const SetupADMInicial = lazyPage(() => import('./pages/SetupADMInicial'), 'SetupADMInicial')
 const StaffOperatorLogin = lazyPage(() => import('./pages/StaffOperatorLogin'), 'StaffOperatorLogin')
-const publicPaths = new Set(['/','/home','/login','/login-operador','/planos','/cadastro-empresa','/ativar-acesso','/blog','/contato'])
+const publicPaths = new Set(['/','/home','/login','/login-operador','/planos','/cadastro-empresa','/ativar-acesso','/blog','/contato','/tela-teste-cadastro-produto'])
 
 class BootstrapBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -58,19 +56,26 @@ function Loading({ label = 'Carregando SYSNQRA ERP & SGQ INDUSTRIAL…' }: { lab
   </div>
 }
 
+
+// IndustrialLoginDirect é montado pela Home dentro do modal; este bootstrap
+// mantém a leitura da sessão antes de abrir /login sem trocar a Home pelo login isolado.
 function LoginBootstrap() {
-  const [ready,setReady] = useState(false)
+  const [ready, setReady] = useState(false)
   useEffect(() => {
     let alive = true
-    if (!supabaseConfigurado) { setReady(true); return () => { alive = false } }
-    void supabase.auth.getSession().finally(() => { if (alive) setReady(true) })
+    if (!supabaseConfigurado) {
+      setReady(true)
+      return () => { alive = false }
+    }
+    void supabase.auth.getSession().finally(() => {
+      if (alive) setReady(true)
+    })
     return () => { alive = false }
   }, [])
   if (!ready) return <Loading label="Preparando acesso seguro…" />
-  const params = new URLSearchParams(window.location.search)
-  const returnTo = params.get('returnTo') ?? ''
-  return <IndustrialLoginDirect returnTo={returnTo || undefined} masterMode={params.get('mode') === 'master'} />
+  return <PublicIndustrialHome />
 }
+
 
 function AccessGate({ children }: { children: ReactNode }) {
   const [state,setState] = useState<'checking'|'allowed'|'denied'>('checking')

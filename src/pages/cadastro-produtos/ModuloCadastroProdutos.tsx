@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-27
- * @REVISAO: REV-PRODUTOS-TELA-UNICA-20261127-02 — aba sincronizada com a URL (?aba=), menu de abas único,
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PRODUTOS-CORRECAO-CABECALHO-20261204-01 — aba sincronizada com a URL (?aba=), menu de abas único,
  *           ficha nova x edição separadas, rota da mesa centralizada
  * @REVISAO_ANTERIOR: REV-PRODUTOS-TELA-UNICA-20261104-01 — tela principal de /cadastros/produtos
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO: "NAO DEIXAR VARIAS TELAS COM MESMA FUNCÇAO OU PARECIDADAS"

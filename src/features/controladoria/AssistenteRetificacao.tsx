@@ -5,11 +5,11 @@
  * @STATUS_APROVACAO: IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; gravação limitada à RPC auditável existente; não simula lançamentos inversos.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Search, RotateCcw, ShieldAlert, FileText, RefreshCw, Paperclip, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, Search, RotateCcw, ShieldAlert, FileText, RefreshCw, LockKeyhole } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 
-type DocType = 'TITULO' | 'BAIXA' | 'NOTA_DEBITO' | 'NFE'
+type DocType = 'BAIXA' | 'TITULO' | 'NFE' | 'NOTA_DEBITO'
 type FoundDocument = {
   id: string
   type: DocType
@@ -52,7 +52,6 @@ export default function AssistenteRetificacao() {
   const [reversalDate, setReversalDate] = useState(new Date().toISOString().slice(0, 10))
   const [linkedAction, setLinkedAction] = useState('REABRIR')
   const [justification, setJustification] = useState('')
-  const [proof, setProof] = useState<File | null>(null)
   const [periodOpen, setPeriodOpen] = useState(false)
   const [inverseAware, setInverseAware] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -82,7 +81,9 @@ export default function AssistenteRetificacao() {
       const role = String(profile.data?.perfil ?? '').trim().toUpperCase()
       const strictMaster = profile.data?.is_master === true && Number(profile.data?.nivel_admin) >= 100 &&
         role === 'MASTER' && profile.data?.empresa_id === null && profile.data?.setor_id === null
-      if (active) setAccess(strictMaster || ['ADMINISTRADOR', 'CONTROLADORIA', 'FINANCEIRO'].includes(role))
+      const permission = await supabase.rpc('erp_has_permission', { p_code: 'finance.update' })
+      if (permission.error) throw permission.error
+      if (active) setAccess(strictMaster || permission.data === true)
     }
     void checkAccess().catch(reason => {
       if (active) { setAccess(false); setError(reason instanceof Error ? reason.message : 'Falha ao validar acesso.') }
@@ -147,7 +148,7 @@ export default function AssistenteRetificacao() {
 
   const clear = () => {
     setDocNumber(''); setCompetencia(''); setFound(null); setReason(''); setJustification('')
-    setProof(null); setPeriodOpen(false); setInverseAware(false); setMessage(''); setError('')
+    setPeriodOpen(false); setInverseAware(false); setMessage(''); setError('')
   }
 
   const canSubmit = access === true && !!found && !!reason && !!reversalDate && justification.trim().length >= 25 &&
@@ -156,22 +157,27 @@ export default function AssistenteRetificacao() {
   const submit = async () => {
     if (!canSubmit || !found) return
     setError(''); setMessage('')
-    if (proof) {
-      setError('O arquivo foi selecionado, mas o armazenamento de comprovantes ainda não está vinculado ao registro de estorno. Não execute sem integração de anexo.')
-      return
-    }
     setSaving(true)
     try {
       // A RPC disponível registra a ocorrência auditável; não realiza baixa, cancelamento fiscal
       // ou lançamento contábil inverso. A interface deixa essa limitação explícita ao operador.
+      const supportedSources = ['erp_financeiro_titulos', 'erp_financeiro_baixas']
+      if (!supportedSources.includes(found.sourceTable)) {
+        throw new Error('Origem documental ainda não suportada para registro de estorno auditável: ' + found.sourceTable)
+      }
       const result = await supabase.rpc('erp_fiscal_estornar_documento', {
-        p_documento: found.number,
-        p_data: reversalDate,
-        p_justificativa: '[' + found.typeLabel + ' | ' + reason + ' | ' + linkedAction + '] ' + justification.trim()
+        p_documento_id: found.id,
+        p_source_table: found.sourceTable,
+        p_tipo_documento: found.type,
+        p_data_estorno: reversalDate,
+        p_justificativa: '[' + found.typeLabel + ' | ' + reason + '] ' + justification.trim(),
+        p_acao_titulo: linkedAction,
+        p_comprovante_path: null,
+        p_code: 'finance.update'
       })
       if (result.error) throw result.error
       setMessage('Ocorrência documental registrada no histórico de auditoria. Nenhum lançamento bancário, fiscal ou contábil foi alterado automaticamente.')
-      setJustification(''); setProof(null); setPeriodOpen(false); setInverseAware(false)
+      setJustification(''); setPeriodOpen(false); setInverseAware(false)
       await loadAudit()
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Não foi possível registrar a ocorrência.')
@@ -230,9 +236,6 @@ export default function AssistenteRetificacao() {
           <div className="mt-4">
             <label><span className={label}>Justificativa da Controladoria * (mínimo 25 caracteres)</span><textarea className="min-h-[85px] w-full rounded-md border border-[#CBD9E0] bg-white px-3 py-2 text-xs text-[#183B4D] outline-none focus:border-[#2D8DB8]" value={justification} onChange={e=>setJustification(e.target.value)} placeholder="Descreva detalhadamente o motivo do estorno documental para fins de auditoria..." maxLength={2000}/></label>
             <p className="mt-1 text-right text-[10px] text-[#718792]">{justification.trim().length}/25 caracteres mínimos</p>
-          </div>
-          <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-[minmax(280px,480px)_1fr]">
-            <label><span className={label}>Anexar documento comprobatório / protocolo</span><span className="flex h-10 items-center gap-2 rounded-md border border-[#CBD9E0] bg-white px-3 text-xs text-[#526C79]"><Paperclip size={14}/><input type="file" accept=".pdf,.xml,.png,.jpg,.jpeg" className="min-w-0 flex-1 text-[11px]" onChange={e=>setProof(e.target.files?.[0] || null)}/></span>{proof&&<span className="mt-1 block truncate text-[10px]">{proof.name}</span>}</label>
           </div>
           <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-amber-900">Travas de segurança e confirmação</p>

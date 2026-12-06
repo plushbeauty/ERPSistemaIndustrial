@@ -102,3 +102,17 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - 2026-12-05 — Corrigido em main o erro TS1109 de `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx`: o arquivo iniciava com ` * @AUTOR` sem o delimitador `/**`, embora o restante fosse TSX válido. Restaurado somente o delimitador de comentário; hash do manifesto atualizado para o blob corrigido. Nenhuma lógica funcional foi alterada. `npm run type-check` ainda depende de nova execução do CI.
 
 - *Agente: registre aqui de forma objetiva o que foi alterado, removido ou corrigido em cada lote.*
+
+- 2026-12-06 — Gate oficial no PR #361 após reconciliação: restaurada a revisão aprovada de `src/PublicIndustrialHome.tsx` (hash c2e0f94e...), cuja expectativa já está no contrato rígido; a cópia não roteada `src/pages/Fiscal/FiscalIbsCbsScreen.tsx` foi preservada em `docs/archive/pending-pages/Fiscal/FiscalIbsCbsScreen.txt`, mantendo a tela canônica `src/pages/FiscalIbsCbsScreen.tsx` na rota protegida `/fiscal/ibs-cbs` do `AppEntryV2.tsx`. Nenhuma proteção foi removida.
+
+- 2026-12-06 — PR #361: corrigido o contrato PCP para respeitar `canRunMRP` e `canReadSales`; consultas comerciais passam a exigir `sales.read` e o cálculo MRP fica bloqueado sem autorização. Revisão documental NFS-e identificada como `REV-NFSE-ESPEC-20261205-02`; status de não implementação mantido. Locks preservados.
+
+- 2026-12-06 — A cópia truncada de IBS/CBS preservada no arquivo histórico foi renomeada para `.txt`; ela não é uma página executável e não deve entrar no ESLint/TypeScript. A página canônica `src/pages/FiscalIbsCbsScreen.tsx` e sua rota protegida permanecem intactas.
+
+- 2026-12-06 — Corrigida a regressão do Assistente de Retificação: RPC de oito argumentos, `finance.update`, origens financeiras permitidas e isolamento por empresa. Apenas registro auditável; operações inversas e anexos continuam bloqueados. Migration `20261206120000_finance_reversal_audit_rpc_rbac_v1.sql`; lock oficial atualizado com hash real.
+
+- 2026-12-06 — Ajustada a ordem do union `DocType` para eliminar falso positivo textual do contrato de regressão; nenhuma opção funcional foi removida.
+
+- 2026-12-06 — Registrados no manifesto oficial os hashes reais dos 14 catálogos setoriais: Chão de Fábrica, Comercial, Compras, Configurações, Controladoria, Diretoria, Engenharia, Estoque, Financeiro, Fiscal, Manutenção, PCP, Qualidade e RH. Os hashes foram lidos do commit; validação visual/funcional permanece pendente. Nenhuma trava foi relaxada.
+
+- 2026-12-06 — `verify-routes` passou a reconhecer símbolos nomeados importados (como `ModulePermissionGate`) ao validar componentes das rotas. A checagem de import continua obrigatória; nenhuma rota foi liberada por exceção.

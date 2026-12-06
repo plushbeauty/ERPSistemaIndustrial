@@ -1,4 +1,11 @@
 /**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-MRP-IMPORTS-20261204-01
+ * @FINALIDADE: Calcular explosão MRP e necessidades líquidas de materiais por empresa.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
  * @REVISAO: REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-01
@@ -8,8 +15,8 @@
  */
 import { useEffect, useState } from 'react'
 import { Boxes, RefreshCw, Play } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 
 type Product={id:string;codigo:string;nome:string;estoque_atual:number;fabricado:boolean}
 type Need={id:string;componente_id:string;nivel:number;quantidade_bruta:number;estoque_atual:number;reservado:number;quantidade_disponivel:number;necessidade_liquida:number;sugestao:string}

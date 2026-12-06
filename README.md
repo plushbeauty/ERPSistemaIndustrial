@@ -274,3 +274,10 @@ Um commit criado ou um build iniciado não significa que o deploy terminou com s
 Este projeto está em evolução. A documentação apresenta a finalidade do ERP e os processos contemplados, mas não certifica que todos os módulos estejam finalizados, que todas as rotas funcionem, que as políticas de segurança estejam corretas ou que integrações fiscais estejam homologadas.
 
 Antes de considerar o sistema pronto para uso real, é necessário verificar o estado atual do código, os resultados de CI/CD, o esquema e as políticas do Supabase, as permissões por perfil, as rotas publicadas e os fluxos de ponta a ponta de cada módulo.
+
+
+## Governança e continuidade do projeto
+
+- **Padrão Visual Ouro 2026:** [docs/visual-redesign-2026.md](docs/visual-redesign-2026.md).
+- **Registro Mestre de Engenharia:** [docs/REGISTRO-MESTRE-ENGENHARIA-SYSNQRA.md](docs/REGISTRO-MESTRE-ENGENHARIA-SYSNQRA.md). Deve ser consultado e atualizado antes/depois de toda alteração, junto com o cabeçalho da própria página.
+- A documentação histórica dispersa foi consolidada e removida desta árvore de trabalho em 2026-12-04, conforme ordem do proprietário. Os contratos executáveis continuam versionados em `scripts/`, `supabase/migrations/`, `supabase/functions/` e nos próprios componentes; não recriar documentação antiga como fonte concorrente.

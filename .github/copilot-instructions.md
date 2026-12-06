@@ -102,3 +102,7 @@ Responda de forma curta, sem reproduzir a análise:
 5. pendências externas concretas, se houver.
 
 **Não entregue somente diagnóstico. Pesquise o código existente, implemente as correções e continue até validar.**
+
+## REGISTRO OPERACIONAL PERSISTENTE — OBRIGATÓRIO EM TODA TAREFA
+
+Antes de qualquer leitura/alteração, leia `docs/REGISTRO-MESTRE-ENGENHARIA-SYSNQRA.md`. Ao modificar uma página, registre a revisão no cabeçalho da própria página e atualize o histórico mestre no mesmo conjunto de commits. Registre também imagens/assets, rotas, contratos Supabase/RLS, dependências, testes, SHA e deployment. Não deixe trabalho apenas na conversa, não reutilize código antigo sem comparar a última versão aprovada e não marque como concluído o que não foi commitado e validado. Se uma etapa não puder ser executada, marque explicitamente NÃO EXECUTADA e explique o bloqueio. A documentação visual aprovada deve ser preservada; a limpeza de documentos só ocorre após inventário de dependências e consolidação do conhecimento necessário no registro mestre.

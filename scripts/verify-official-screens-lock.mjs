@@ -5,7 +5,7 @@ import path from 'node:path'
 /**
  * CONTRATO DAS TELAS OFICIAIS — branch de producao (2026-11-02, por ordem explicita do proprietario:
  * "trocar todas as pages pelas novas que vc fez travando para que o vercel nao recupere mais telas antigas").
- * 1. As telas novas da experiencia publica (home com carrossel, planos, cadastro, blog, contato) e o login
+ * 1. As telas novas da experiencia publica (home com imagem unica aprovada, planos, cadastro, blog, contato) e o login
  *    sobre a foto da planta estao travadas por hash: qualquer edicao reprova o build da Vercel ate que o
  *    proprietario ordene a revisao e este contrato seja atualizado.
  * 2. Toda tela em src/pages, src/features e src/modules precisa ser alcancavel a partir do entry
@@ -109,7 +109,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
-  { path: 'src/PublicIndustrialHome.tsx', sha: '8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f', label: 'Publica / Home com o carrossel das 5 artes enviadas pelo proprietario (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — "A IMAGEM FICOU GRANDE DE MAIS ... ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO" e "A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM DEIXANDO ESSA BARRA MAIS FINA"; o logo saiu do header e a faixa do carrossel ganhou teto de 780px. Mantem REV-CARROSSEL-ARTES-20261105-01: "MANDEI TROCAR AS IMAGENS DO FUNDO COM AQUELAS IMAGENS QUE MANDEI PARA VC"; contrato das artes em scripts/verify-carousel-artes.mjs)' },
+  { path: 'src/PublicIndustrialHome.tsx', sha: 'c2e0f94ee01af3145071828c4eaa0a57f88b2e71', label: 'Publica / Home com imagem unica aprovada, sem rotacao automatica; hotspots acessiveis e modal flutuante de modulos (REV-HOME-HOTSPOTS-MODAL-MODULOS-20261204-02); arte em public/images/ImagemPrincipal/principal.png' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
   { path: 'src/styles/public-home-premium-20261101.css', sha: '27e48f60406e5a9fa396a1a65d3584c3c00c01df', label: 'Publica / estilos do carrossel e vitrine (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — barra do topo afinada em --ph-nav-h:52px e faixa do carrossel limitada a clamp(340px, 100svh-52px, 780px) com arte em contain sobre copia desfocada, porque "ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO". Antes REV-CARROSSEL-FULL-BLEED-20261105-01 — "ELA TEM QUE SER MAIS LARGA PEGANDO DO LADO ESQUERDO AO LADO DIREITO TODO" — e REV-CARROSSEL-ARTES-20261105-01 — folha 16:9 das artes do proprietario, sem scrim e sem texto do DOM sobre a imagem)' },
   { path: 'src/pages/PlanosIndustrial.tsx', sha: '76e09e54e07c903020d12665361782bfb344a476', label: 'Publica / Planos (REV-PLANOS-SISTEMA-20261106-01: ordem do proprietario — "TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA ACHAR EM OUTROS SISTEMA PARA MELHORAR O VISUAL DELA BASEADO NO NOSSO SISTEMA VER AS OUTRAS TELAS DO SISTEMA E VERIFICAR SE TEMOS TODOS ESSES ITENS NO SISTEMA QUE CONSTA NOS PLANOS"; visual nas cores do ERP, matriz comercial dele com 31 linhas e leitura real de erp_planos_catalogo + erp_plano_modulos, sem preco inventado durante o carregamento) e o CSS propio src/styles/planos-industrial-20261106.css' },
@@ -120,9 +120,9 @@ const oficiais = [
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
-  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '9866f2f8e4d240ab5dc0a37977e285d39c72c6e5', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
-  { path: 'src/components/quality/qualityTabletModules.ts', sha: '371842d00d8183e00e9858ecd97f8fab4b93d41e', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
-  { path: 'src/styles/module-tablet-panel.css', sha: 'ea7cd5ef04a872e2848e5675ec919e915e00f5ec', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01: ordem do proprietário — painel muito grande; card saiu da régua de 30px, mediu 117px de altura sem transbordo no harness de cascata)' },
+  { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '0977732de60c2ad3362c6cfe3d64acc97cebf713', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
+  { path: 'src/components/quality/qualityTabletModules.ts', sha: 'c607e7da47c1541a920cbec802ba680fd5c93f55', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
+  { path: 'src/styles/module-tablet-panel.css', sha: '9802775cdec2a321f1e81ff60c8222e931569727', label: 'Tablet / estilos do painel flutuante (REV-TABLET-COMPACTO-20261104-01: ordem do proprietário — painel muito grande; card saiu da régua de 30px, mediu 117px de altura sem transbordo no harness de cascata)' },
   { path: 'src/pages/QualityRpncForm.tsx', sha: 'e3c4aa6034e623b482ad671ebc2806515d7441f8', label: 'Qualidade / RPNC com Ishikawa, 5 Porques, CAPA, análise de causa, eficácia e workflow (REV-SGQ-RPNC-EFICACIA-20261108-01 preservada; REV-SGQ-RPNC-A4-COMPARTILHADO-20261108-02: relatório convertido para SynqraRelatorioA4 compartilhado com emissão assíncrona — revisão autorizada pelo proprietário em 2026-11-08, registrada no cabeçalho da própria tela; investigação, ações, evidências e eficácia inalteradas)' },
   { path: 'src/pages/QualityRpncUnified.tsx', sha: '99d6572db81b7f547bb01520a7739e7af90c8325', label: 'Qualidade / RPNC unificada em abas (REV-RPNC-ABAS-CARD-20261102-01: card das abas maior, descricao visivel)' },
   { path: 'src/styles/quality-rpnc-unified.css', sha: 'ff3e66481fd5c91c5b87059f3f804fe6bf24c82d', label: 'Qualidade / estilos das abas do RPNC unificado (isengao da regula de 30px)' },
@@ -193,6 +193,8 @@ const banidos = [
   'src/pages/VendasPedidosMestre.tsx',
   'src/pages/VendasStatusPedidos.tsx',
   'src/pages/VirtualGuide.tsx',
+  'src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx',
+  'src/pages/manutencao/manutencao/rdensServico.tsx',
   'src/pages/configuracoes/Backups.tsx',
   'src/pages/configuracoes/CodificacaoAreas.tsx',
   'src/pages/configuracoes/ConfiguracoesEngenhariaLayout.tsx',
@@ -335,4 +337,5 @@ if (falhas.length) {
   process.exit(1)
 }
 const navegaveis = arquivosSrc.filter(f => TELAS.some(prefix => relOf(f).startsWith(prefix)))
-console.log(`CONTRATO DAS TELAS OFICIAIS (PRODUCAO) PASS — ${oficiais.length} telas travadas por hash, ${banidos.length} telas antigas banidas, ${navegaveis.length} telas alcancaveis.`)
+const registrosNoManifesto = JSON.parse(readFileSync(path.join(ROOT, MANIFESTO), 'utf8')).telas?.length ?? 0
+console.log(`CONTRATO DAS TELAS OFICIAIS (PRODUCAO) PASS — ${registrosNoManifesto} arquivos com hash no manifesto, ${oficiais.length} locks criticos redundantes, ${banidos.length} telas antigas banidas, ${navegaveis.length} telas alcancaveis.`)

@@ -1,5 +1,19 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-INDUSTRIAL-STYLES-20261204-02
+ * @FINALIDADE: Corrigir importação do stylesheet global da tela PCP a partir do diretório correto.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORT LOCAL; VALIDAÇÃO CI PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-INDUSTRIAL-IMPORTS-20261204-01
+ * @FINALIDADE: Apresentar a central operacional de PCP com dados reais e permissões por módulo.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-30
  * @REVISAO: REV-PCP-INDUSTRIAL-UI-20261130-01 — revisão individual da visão geral: padronização azul das rotinas, ações e campos mais legíveis no shell compartilhado e preservação do cabeçalho único do sistema
  * @STATUS_APROVACAO: REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — "NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO"
@@ -15,11 +29,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import EntityCodeLookup from '../components/industrial/EntityCodeLookup'
-import { useSynqraLayout } from '../layout/SynqraLayoutContext'
-import '../styles/synqra-premium.css'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import EntityCodeLookup from '../../components/industrial/EntityCodeLookup'
+import { useSynqraLayout } from '../../layout/SynqraLayoutContext'
+import '../../styles/synqra-premium.css'
 
 type Tab='visao'|'novaop'|'pedidos'|'ops'|'materiais'|'producao'|'programacao'|'capacidade'|'qualidade'
 type NovaOPForm={tipo_ordem:'PEDIDO'|'ESTOQUE';pedido_venda_id:string;pedido_item_id:string;produto_id:string;cliente_id:string;quantidade:string;data_emissao:string;data_prevista:string;status:string;prioridade:string;observacoes:string}

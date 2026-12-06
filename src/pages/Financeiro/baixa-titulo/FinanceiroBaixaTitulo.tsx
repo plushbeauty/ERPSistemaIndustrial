@@ -1,3 +1,10 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-FINANCEIRO-BAIXA-TITULO-JSX-20261204-03
+ * @FINALIDADE: Registrar baixa parcial ou total de título financeiro com validação de saldo, empresa e permissão.
+ * @STATUS_APROVACAO: CORREÇÃO JSX E PADRÃO VISUAL APLICADOS EM 2026-12-04; VALIDAÇÃO CI PENDENTE.
+ */
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../../../lib/supabaseClient'
@@ -197,165 +204,65 @@ export default function FinanceiroBaixaTitulo() {
     (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+    <main className="erp-page-v3 min-w-0 space-y-3" aria-busy={loading || saving}>
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d5e1e8] bg-gradient-to-r from-[#eaf4f8] via-white to-[#eaf4f8] p-3 shadow-sm">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-[#2d8db8]">Financeiro • Contas a pagar e receber</p>
+          <h1 className="text-xl font-extrabold text-[#102b45]">Baixa de Título</h1>
+          <p className="text-xs text-[#476273]">Liquidação parcial ou total com comprovante, conta bancária e trilha transacional.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={canEdit ? "rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-800" : "rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold text-slate-600"}>
+            {canEdit ? "Edição autorizada" : "Somente leitura"}
+          </span>
+          <button type="button" className="erp-btn-secondary h-8" onClick={() => navigate("/financeiro/contas-pagar-receber")} disabled={saving}>Voltar à carteira</button>
+        </div>
+      </header>
+
+      {error && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">{error}</div>}
+
+      {!titulo && !loading && (
+        <div role="status" className="rounded-lg border border-[#d5e1e8] bg-white p-4 text-xs text-[#476273]">
+          Selecione um título na carteira financeira para abrir a baixa. O identificador deve ser informado no parâmetro titulo_id.
         </div>
       )}
 
-      {/* Split Principal (Flex 1 vs Flex 1, Gap 16px) */}
-      <section style={{ display: 'flex', flexWrap: 'wrap', gap: 16, minHeight: 540 }}>
-        {/* Coluna Esquerda: Dados do Título Selecionado (Somente Leitura) */}
-        <div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Dados do Título Selecionado (Somente Leitura)</h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-tipo-op">Tipo Operação (Pagar | Receber)</label>
-            <input
-              id="bx-tipo-op"
-              type="text"
-              readOnly
-              disabled
-              value={titulo ? (titulo.tipo_operacao === 'PAGAR' ? 'Contas a Pagar' : 'Contas a Receber') : loading ? 'Carregando...' : ''}
-              style={{ width: 200 }}
-            />
+      <section className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-2">
+        <article className="min-w-0 overflow-hidden rounded-lg border border-[#cbdce4] bg-white shadow-sm">
+          <div className="bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">Dados do título selecionado</div>
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-tipo-op">Tipo de operação</label><input id="bx-tipo-op" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo ? (titulo.tipo_operacao === "PAGAR" ? "Contas a pagar" : "Contas a receber") : loading ? "Carregando..." : ""} /></div>
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-documento">Documento / NF</label><input id="bx-documento" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo?.documento_nf ?? ""} /></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-parceiro">Fornecedor / Cliente</label><input id="bx-parceiro" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo?.parceiro_nome ?? ""} /></div>
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-emissao">Data de emissão</label><input id="bx-emissao" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo?.data_emissao ?? ""} /></div>
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-vencimento">Data de vencimento</label><input id="bx-vencimento" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo?.data_vencimento ?? ""} /></div>
+            <div className="sm:col-span-2"><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-categoria">Categoria / Centro de custo</label><input id="bx-categoria" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs" readOnly value={titulo?.categoria_centro_custo ?? ""} /></div>
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-valor-orig">Valor original</label><input id="bx-valor-orig" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-slate-50 px-2 text-xs font-semibold" readOnly value={titulo ? formatBRL(titulo.valor_original) : ""} /></div>
+            <div><label className="mb-1 block text-[11px] font-semibold text-[#234657]" htmlFor="bx-saldo-aberto">Saldo devedor / aberto</label><input id="bx-saldo-aberto" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-[#eaf4f8] px-2 text-xs font-bold text-[#123b50]" readOnly value={titulo ? formatBRL(titulo.saldo_aberto) : ""} /></div>
           </div>
+        </article>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-documento">Documento / NF</label>
-            <input id="bx-documento" type="text" readOnly disabled value={titulo?.documento_nf ?? ''} style={{ width: 180 }} />
+        <article className="min-w-0 overflow-hidden rounded-lg border border-[#cbdce4] bg-white shadow-sm">
+          <div className="bg-gradient-to-r from-[#0d3449] to-[#14566e] px-3 py-2 text-xs font-bold text-white">Formulário de liquidação / baixa</div>
+          <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
+            <div><label htmlFor="bx-data-baixa" className="mb-1 block text-[11px] font-semibold text-[#234657]">Data da baixa / pagamento</label><input id="bx-data-baixa" type="date" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={dataBaixa} onChange={(e) => setDataBaixa(e.target.value)} disabled={!titulo || !canEdit || saving} /></div>
+            <div><label htmlFor="bx-conta-bancaria" className="mb-1 block text-[11px] font-semibold text-[#234657]">Conta bancária / Caixa</label><select id="bx-conta-bancaria" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={contaBancariaId} onChange={(e) => setContaBancariaId(e.target.value)} disabled={!titulo || !canEdit || saving}><option value="">Selecione a conta / caixa</option>{contasBancarias.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></div>
+            <div><label htmlFor="bx-forma-pgto" className="mb-1 block text-[11px] font-semibold text-[#234657]">Forma de pagamento</label><select id="bx-forma-pgto" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-white px-2 text-xs" value={formaPagamento} onChange={(e) => setFormaPagamento(e.target.value)} disabled={!titulo || !canEdit || saving}><option value="PIX">PIX</option><option value="TRANSFERENCIA">Transferência / TED</option><option value="BOLETO">Boleto bancário</option><option value="CARTAO">Cartão corporativo</option><option value="DINHEIRO">Dinheiro / Caixa</option></select></div>
+            <div><label htmlFor="bx-principal" className="mb-1 block text-[11px] font-semibold text-[#234657]">Valor principal (R$)</label><input id="bx-principal" type="number" min="0" step="0.01" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={valorPrincipal} onChange={(e) => setValorPrincipal(e.target.value)} disabled={!titulo || !canEdit || saving} /></div>
+            <div><label htmlFor="bx-juros" className="mb-1 block text-[11px] font-semibold text-[#234657]">Juros / Multa (+)</label><input id="bx-juros" type="number" min="0" step="0.01" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={jurosMulta} onChange={(e) => setJurosMulta(e.target.value)} disabled={!titulo || !canEdit || saving} /></div>
+            <div><label htmlFor="bx-desconto" className="mb-1 block text-[11px] font-semibold text-[#234657]">Desconto (-)</label><input id="bx-desconto" type="number" min="0" step="0.01" className="h-8 w-full rounded-md border border-[#b8cdd5] px-2 text-xs" value={desconto} onChange={(e) => setDesconto(e.target.value)} disabled={!titulo || !canEdit || saving} /></div>
+            <div><label htmlFor="bx-total-liquidado" className="mb-1 block text-[11px] font-semibold text-[#234657]">Total liquidado</label><input id="bx-total-liquidado" className="h-8 w-full rounded-md border border-[#b8cdd5] bg-[#eaf4f8] px-2 text-xs font-bold text-[#123b50]" readOnly value={formatBRL(valorTotalLiquidado)} /></div>
+            <div className="flex items-end"><label className="flex items-center gap-2 text-xs font-semibold text-[#234657]"><input type="checkbox" checked={baixaParcial} onChange={(e) => setBaixaParcial(e.target.checked)} disabled={!titulo || !canEdit || saving} /> Baixa parcial</label></div>
+            <div className="sm:col-span-2"><label htmlFor="bx-comprovante" className="mb-1 block text-[11px] font-semibold text-[#234657]">Comprovante</label><input id="bx-comprovante" type="file" accept=".pdf,image/*" className="block w-full rounded-md border border-[#b8cdd5] bg-white px-2 py-1 text-xs" onChange={(e) => setArquivoComprovante(e.target.files?.[0] ?? null)} disabled={!titulo || !canEdit || saving} />{arquivoComprovante && <p className="mt-1 text-[10px] text-[#476273]">{arquivoComprovante.name}</p>}</div>
+            <div className="sm:col-span-2"><label htmlFor="bx-obs" className="mb-1 block text-[11px] font-semibold text-[#234657]">Observações da baixa</label><textarea id="bx-obs" rows={3} className="w-full rounded-md border border-[#b8cdd5] p-2 text-xs" value={observacoesBaixa} onChange={(e) => setObservacoesBaixa(e.target.value)} disabled={!titulo || !canEdit || saving} /></div>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-parceiro">Fornecedor / Cliente</label>
-            <input id="bx-parceiro" type="text" readOnly disabled value={titulo?.parceiro_nome ?? ''} />
+          <div className="flex flex-wrap justify-end gap-2 border-t border-[#d5e1e8] bg-[#f5f9fb] p-3">
+            <button type="button" className="erp-btn-secondary h-8" onClick={() => navigate("/financeiro/contas-pagar-receber")} disabled={saving}>Cancelar</button>
+            <button type="button" className="erp-btn-primary h-8" onClick={() => void confirmarBaixa()} disabled={!canEdit || !titulo || saving || loading}>{saving ? "Confirmando..." : "Confirmar baixa"}</button>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-emissao">Data Emissão</label>
-            <input id="bx-emissao" type="text" readOnly disabled value={titulo?.data_emissao ?? ''} style={{ width: 150 }} />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-vencimento">Data Vencimento</label>
-            <input id="bx-vencimento" type="text" readOnly disabled value={titulo?.data_vencimento ?? ''} style={{ width: 150 }} />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-categoria">Categoria / Centro de Custo</label>
-            <input id="bx-categoria" type="text" readOnly disabled value={titulo?.categoria_centro_custo ?? ''} />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="bx-valor-orig">Valor Original (R$)</label>
-Use o código com cuidado.
-<input id="bx-valor-orig" type="text" readOnly disabled value={titulo ? formatBRL(titulo.valor_original) : ''} style={{ width: 180 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Saldo Devedor / Aberto (R$)
-<input id="bx-saldo-aberto" type="text" readOnly disabled value={titulo ? formatBRL(titulo.saldo_aberto) : ''} style={{ width: 180, fontWeight: 700 }} />
-
-{/* Coluna Direita: Formulário de Liquidação / Baixa */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Formulário de Liquidação / Baixa
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Data da Baixa / Pagamento
-<input id="bx-data-baixa" type="date" value={dataBaixa} onChange={(e) => setDataBaixa(e.target.value)} style={{ width: 160 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Conta Bancária / Caixa
-<select id="bx-conta-bancaria" value={contaBancariaId} onChange={(e) => setContaBancariaId(e.target.value)}>
-Selecione a Conta / Caixa
-{contasBancarias.map((c) => (
-{c.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Forma de Pagamento
-<select id="bx-forma-pgto" value={formaPagamento} onChange={(e) => setFormaPagamento(e.target.value)} style={{ width: 200 }}>
-PIX
-Transferência / TED
-Boleto Bancário
-Cartão Corporativo
-Dinheiro / Caixa
-
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Valor Principal (R$)
-<input
-id="bx-principal"
-type="number"
-step="0.01"
-min="0"
-value={valorPrincipal}
-onChange={(e) => setValorPrincipal(e.target.value)}
-style={{ width: 150 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Juros / Multa (+)
-<input
-id="bx-juros"
-type="number"
-step="0.01"
-min="0"
-value={jurosMulta}
-onChange={(e) => setJurosMulta(e.target.value)}
-style={{ width: 140 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Desconto (-)
-<input
-id="bx-desconto"
-type="number"
-step="0.01"
-min="0"
-value={desconto}
-onChange={(e) => setDesconto(e.target.value)}
-style={{ width: 140 }}
-/>
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Valor Total Liquidado (R$)
-<input
-id="bx-total-liquidado"
-type="text"
-readOnly
-disabled
-value={formatBRL(valorTotalLiquidado)}
-style={{ fontWeight: 700, fontSize: 14, backgroundColor: '#eaf4f8' }}
-/>
-<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-{arquivoComprovante ? arquivoComprovante.name : 'Anexo Comprovante [Selecionar]'}
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações da Baixa
-<textarea
-id="bx-obs"
-rows={3}
-value={observacoesBaixa}
-onChange={(e) => setObservacoesBaixa(e.target.value)}
-/>
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => navigate('/financeiro/contas-pagar-receber')}
-disabled={saving}
-style={{ width: 120 }}
->
-Cancelar
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void confirmarBaixa()}
-disabled={!canEdit || !titulo || saving}
-style={{ width: 180 }}
->
-Confirmar Baixa
-
-
-
-
-)
+        </article>
+      </section>
+    </main>
+  )
 }
+

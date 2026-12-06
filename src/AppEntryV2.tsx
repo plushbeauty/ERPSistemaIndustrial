@@ -2,6 +2,7 @@ import { Suspense, lazy, type ComponentType, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ERPHorizontalShell from './components/layout/ERPHorizontalShell'
 import QualityPlanGate from './components/quality/QualityPlanGate'
+import { ModulePermissionGate } from './components/security/ModulePermissionGate'
 import MetrologiaVencimentoAlerta from './components/quality/MetrologiaVencimentoAlerta'
 type LazyModule<P extends object> = { default?: ComponentType<P>; [key: string]: unknown }
 
@@ -89,6 +90,60 @@ const AdministracaoConfiguracoesGlobais = lazy(() => import('./pages/Administrac
 const AccessControlSettings = lazy(() => import('./pages/AccessControlSettings'))
 const CentralAjuda = lazy(() => import('./pages/CentralAjuda'))
 const FinanceiroWorkspace = lazy(() => import('./modules/financeiro/pages/FinanceiroWorkspace'))
+const FinanceiroDREGerencial = lazy(() => import('./pages/Financeiro/dre-gerencial/FinanceiroDREGerencial'))
+const FinanceiroBaixaTitulo = lazy(() => import('./pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo'))
+const FinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/centro-custos/FinanceiroCentroCustos'))
+const FinanceiroConciliacaoDetalhada = lazy(() => import('./pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria'))
+const FinanceiroCustoPadraoDetalhado = lazy(() => import('./pages/Financeiro/custo-padrao/FinanceiroCustoPadrao'))
+const FinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/plano-contas/FinanceiroPlanoContas'))
+const EngenhariaRoteiroBOM = lazy(() => import('./pages/engenharia/Engenharia_Roteiro_Producao_BOM '))
+const LegacyControladoriaLucratividade = lazy(() => import('./pages/Financeiro/Controladoria_Lucratividade_Margens '))
+const LegacyFinanceiroCentralTitulos = lazy(() => import('./pages/Financeiro/Financeiro_Central_Titulos'))
+const LegacyFinanceiroCentroCustos = lazy(() => import('./pages/Financeiro/Financeiro_Centro_de_Custos'))
+const LegacyFinanceiroConciliacaoSpace = lazy(() => import('./pages/Financeiro/Financeiro_Conciliacao_Bancaria '))
+const LegacyFinanceiroConciliacao = lazy(() => import('./pages/Financeiro/Financeiro_Conciliacao_Bancaria'))
+const LegacyFinanceiroCustoPadraoSpace = lazy(() => import('./pages/Financeiro/Financeiro_Custo_Padrao '))
+const LegacyFinanceiroCustoPadrao = lazy(() => import('./pages/Financeiro/Financeiro_Custo_Padrao'))
+const LegacyFinanceiroDRESpace = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial '))
+const LegacyFinanceiroDRE = lazy(() => import('./pages/Financeiro/Financeiro_DRE_Gerencial'))
+const LegacyFinanceiroFluxoCaixa = lazy(() => import('./pages/Financeiro/Financeiro_Fluxo_de_Caixa'))
+const LegacyFinanceiroPlanoContas = lazy(() => import('./pages/Financeiro/Financeiro_Plano_de_Contas'))
+const FinanceiroRetificacaoAuditavel = lazy(() => import('./pages/Financeiro/Financeiro_Retificacao_Auditavel'))
+const LegacyFinanceiroTitulosPagar = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Pagar'))
+const LegacyFinanceiroTitulosReceber = lazy(() => import('./pages/Financeiro/Financeiro_Titulos_Receber_Baixa'))
+const LegacyFiscalAnoFiscal = lazy(() => import('./pages/Fiscal/Fiscal_Ano_Fiscal '))
+const LegacyFiscalAuditoria = lazy(() => import('./pages/Fiscal/Fiscal_Auditoria_Documental'))
+const LegacyFiscalCarteiraNFe = lazy(() => import('./pages/Fiscal/Fiscal_Carteira_NFe'))
+const LegacyFiscalCentral = lazy(() => import('./pages/Fiscal/Fiscal_Central_Integrada'))
+const LegacyFiscalClassificacao = lazy(() => import('./pages/Fiscal/Fiscal_Classificacao'))
+const LegacyFiscalEmissao = lazy(() => import('./pages/Fiscal/Fiscal_Emissao_NFe'))
+const LegacyFiscalEstorno = lazy(() => import('./pages/Fiscal/Fiscal_Estorno_Lancamentos'))
+const LegacyFiscalPendencias = lazy(() => import('./pages/Fiscal/Fiscal_Pendencias_NFe'))
+const LegacyFiscalPrevisaoCaixa = lazy(() => import('./pages/Fiscal/Fiscal_Previsao_Caixa'))
+const LegacyFiscalRazao = lazy(() => import('./pages/Fiscal/Fiscal_Razao_Geral'))
+const LegacyFiscalRegrasTributarias = lazy(() => import('./pages/Fiscal/Fiscal_Regras_Tributarias'))
+const LegacyFiscalValidacaoCompras = lazy(() => import('./pages/Fiscal/Fiscal_Validacao_Compras'))
+const LegacyPCPMES = lazy(() => import('./pages/pcp/Chao_de_Fabrica_MES'))
+const LegacyPCPEngenhariaBOM = lazy(() => import('./pages/pcp/Engenharia_Roteiro_Producao_BOM'))
+const LegacyPCPCapacidade = lazy(() => import('./pages/pcp/PCP_Capacidade_Fabril_Carga_Maquina'))
+const LegacyPCPMRP = lazy(() => import('./pages/pcp/PCP_Explosao_MRP_Necessidade_Materiais'))
+const LegacyPCPIndustrial = lazy(() => import('./pages/pcp/PCP_Industrial'))
+const LegacyPCPOrdens = lazy(() => import('./pages/pcp/PCP_Ordens_de_Producao'))
+const LegacyPCPGantt = lazy(() => import('./pages/pcp/PCP_Programacao_Finita_Gantt'))
+const LegacyPCPSetupParadas = lazy(() => import('./pages/pcp/PCP_Setup_Paradas_Maquina'))
+const LegacyProducaoMoldes = lazy(() => import('./pages/pcp/Producao_Moldes_Ferramentaria'))
+const AdministracaoAcessoEmpresa = lazy(() => import('./pages/configuracoes/Administracao_Acesso_Empresa'))
+const ComprasPedidosRecebimento = lazy(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'))
+const ComercialPedidosFaturamento = lazy(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'))
+const EstoqueMovimentacaoSaldo = lazy(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'))
+const QualidadeInspecaoProcessoCandidate = lazy(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'))
+const TerminalMaquina = lazy(() => import('./pages/producao/terminal-maquina/TerminalMaquina'))
+const TrocaMoldeSetup = lazy(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'))
+const CadastroMoldesFerramentaria = lazy(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'))
+const ChaoFabricaMES = lazy(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'))
+const PCPOrdensProducaoPage = lazy(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'))
+const PCPExplosaoMRPPage = lazy(() => import('./pages/pcp/explosao-mrp/PCPExplosaoMRP'))
+const ControleMoagemMistura = lazy(() => import('./pages/pcp/controle-moagem-mistura/ControleMoagemMistura'))
 // Páginas existentes sem rota — integradas ao menu em 2026-10-30 (comando de integração global)
 const FileTreeGED = lazy(() => import('./pages/FileTreeGED'))
 const PostosTrabalho = lazy(() => import('./features/pcp/PostosTrabalho'))
@@ -105,7 +160,6 @@ const PerfilVendedor = lazy(() => import('./features/comissoes/PerfilVendedor'))
 const AuditoriaComissoes = lazy(() => import('./features/controladoria/AuditoriaComissoes'))
 const CadastroDecimais = lazy(() => import('./features/controladoria/CadastroDecimais'))
 const PainelLucratividade = lazy(() => import('./features/controladoria/PainelLucratividade'))
-const AssistenteRetificacao = lazy(() => import('./features/controladoria/AssistenteRetificacao'))
 const RetificacaoPedido = lazy(() => import('./features/controladoria/RetificacaoPedido'))
 const AnoFiscal = lazy(() => import('./features/fiscal/AnoFiscal'))
 const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocumental'))
@@ -132,6 +186,7 @@ const HelpParametrosCodigo = lazy(() => import('./pages/cadastro-produtos/HelpPa
 const PainelRazaoGeralControladoria = lazy(() => import('./features/controladoria/PainelRazaoGeral'))
 // Experiencia publica nova (home com carrossel, planos, cadastro de empresa, blog, contato) — comando de 2026-11-02
 const PlanosIndustrial = lazy(() => import('./pages/PlanosIndustrial'))
+const CadastroProdutoDemo = lazyPage(() => import('./pages/CadastroProdutoDemo'), 'CadastroProdutoDemo')
 const CadastroEmpresa = lazy(() => import('./pages/CadastroEmpresa'))
 const Blog = lazy(() => import('./pages/Blog'))
 const Contato = lazy(() => import('./pages/Contato'))
@@ -243,6 +298,7 @@ const FiscalPrevisaoCaixa = lazyPage(() => import('./pages/FiscalPrevisaoCaixa')
 const FiscalCarteiraNFe = lazyPage(() => import('./pages/FiscalCarteiraNFe'), 'FiscalCarteiraNFe')
 const FiscalImpostos = lazyPage(() => import('./pages/FiscalImpostos'), 'FiscalImpostos')
 const FiscalPendencias = lazyPage(() => import('./pages/FiscalPendencias'), 'FiscalPendencias')
+const FiscalIbsCbsScreen = lazyPage(() => import('./pages/FiscalIbsCbsScreen'), 'FiscalIbsCbsScreen')
 const TesteERP = lazyPage(() => import('./pages/TesteERP'), 'TesteERP')
 const UsuariosAdmin = lazyPage(() => import('./pages/UsuariosAdmin'), 'UsuariosAdmin')
 const RecebimentoMateriais = lazyPage(() => import('./pages/RecebimentoMateriais'), 'RecebimentoMateriais')
@@ -287,6 +343,7 @@ function FlatWorkspaceRedirect() {
 
 export default function AppEntryV2() {
   const path = useLocation().pathname
+  if (path === '/tela-teste-cadastro-produto') return <Suspense fallback={<LoadingWorkspace />}><CadastroProdutoDemo /></Suspense>
   if (path === '/planos') return <PublicPage><PlanosIndustrial /></PublicPage>
   if (path === '/cadastro-empresa') return <PublicPage><CadastroEmpresa /></PublicPage>
   // Fora de .erp-global-surface: a grade compacta global reduziria os campos desta tela para 30px,
@@ -302,7 +359,68 @@ export default function AppEntryV2() {
             <Route path="/cadastro-master" element={<SetupADMInicial />} />
             <Route path="/pageprincipal" element={<PagePrincipal />}>
               <Route path="ajuda" element={<CentralAjuda />} />
-              <Route path="financeiro" element={<FinanceiroWorkspace />} />
+              <Route path="financeiro" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroWorkspace /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/central-titulos" element={<Navigate to="/pageprincipal/financeiro" replace />} />
+              <Route path="financeiro/centro-custos" element={<Navigate to="/pageprincipal/financeiro/centros-custo" replace />} />
+              <Route path="financeiro/dre-gerencial" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroDREGerencial /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/baixa-titulo" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.update"><FinanceiroBaixaTitulo /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/centros-custo" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroCentroCustos /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/conciliacao-contas" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroConciliacaoDetalhada /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/custo-padrao-composicao" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroCustoPadraoDetalhado /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/plano-contas" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroPlanoContas /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="engenharia/roteiro-producao-bom" element={<EngenhariaRoteiroBOM />} />
+              <Route path="legacy/pcp/moldes-ferramentaria-legado" element={<LegacyProducaoMoldes />} />
+              <Route path="legacy/pcp/setup-paradas-maquina" element={<LegacyPCPSetupParadas />} />
+              <Route path="legacy/pcp/programacao-finita-gantt" element={<LegacyPCPGantt />} />
+              <Route path="legacy/pcp/ordens-producao-legado" element={<LegacyPCPOrdens />} />
+              <Route path="legacy/pcp/industrial-legado" element={<LegacyPCPIndustrial />} />
+              <Route path="legacy/pcp/explosao-mrp-legado" element={<LegacyPCPMRP />} />
+              <Route path="legacy/pcp/capacidade-fabril-legado" element={<LegacyPCPCapacidade />} />
+              <Route path="legacy/pcp/engenharia-bom-legado" element={<LegacyPCPEngenhariaBOM />} />
+              <Route path="legacy/pcp/terminal-operador-legado" element={<QualityPlanGate><PCPTabletOperador /></QualityPlanGate>} />
+              <Route path="legacy/pcp/chao-de-fabrica-mes-legado" element={<LegacyPCPMES />} />
+              <Route path="legacy/fiscal/validacao-compras" element={<LegacyFiscalValidacaoCompras />} />
+              <Route path="legacy/fiscal/regras-tributarias" element={<LegacyFiscalRegrasTributarias />} />
+              <Route path="legacy/fiscal/razao-geral" element={<LegacyFiscalRazao />} />
+              <Route path="legacy/fiscal/previsao-caixa" element={<LegacyFiscalPrevisaoCaixa />} />
+              <Route path="legacy/fiscal/pendencias-nfe" element={<LegacyFiscalPendencias />} />
+              <Route path="legacy/fiscal/estorno-lancamentos" element={<LegacyFiscalEstorno />} />
+              <Route path="legacy/fiscal/emissao-nfe" element={<LegacyFiscalEmissao />} />
+              <Route path="legacy/fiscal/classificacao" element={<LegacyFiscalClassificacao />} />
+              <Route path="legacy/fiscal/central-integrada" element={<LegacyFiscalCentral />} />
+              <Route path="legacy/fiscal/carteira-nfe" element={<LegacyFiscalCarteiraNFe />} />
+              <Route path="legacy/fiscal/auditoria-documental" element={<LegacyFiscalAuditoria />} />
+              <Route path="legacy/fiscal/ano-fiscal" element={<LegacyFiscalAnoFiscal />} />
+              <Route path="legacy/financeiro/titulos-receber-baixa" element={<LegacyFinanceiroTitulosReceber kind="RECEBER" />} />
+              <Route path="legacy/financeiro/titulos-pagar" element={<LegacyFinanceiroTitulosPagar kind="PAGAR" />} />
+              <Route path="legacy/financeiro/retificacao-auditavel" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+              <Route path="legacy/financeiro/plano-contas" element={<LegacyFinanceiroPlanoContas />} />
+              <Route path="legacy/financeiro/fluxo-caixa" element={<LegacyFinanceiroFluxoCaixa />} />
+              <Route path="legacy/financeiro/dre-gerencial-direto" element={<LegacyFinanceiroDRE />} />
+              <Route path="legacy/financeiro/dre-gerencial-space" element={<LegacyFinanceiroDRESpace />} />
+              <Route path="legacy/financeiro/custo-padrao" element={<LegacyFinanceiroCustoPadrao />} />
+              <Route path="legacy/financeiro/custo-padrao-space" element={<LegacyFinanceiroCustoPadraoSpace />} />
+              <Route path="legacy/financeiro/conciliacao-bancaria" element={<LegacyFinanceiroConciliacao />} />
+              <Route path="legacy/financeiro/conciliacao-bancaria-space" element={<LegacyFinanceiroConciliacaoSpace />} />
+              <Route path="legacy/financeiro/centros-custo" element={<LegacyFinanceiroCentroCustos />} />
+              <Route path="legacy/financeiro/central-titulos" element={<LegacyFinanceiroCentralTitulos />} />
+              <Route path="legacy/financeiro/lucratividade-margens" element={<LegacyControladoriaLucratividade />} />
+              <Route path="configuracoes/acesso-empresa" element={<AdministracaoAcessoEmpresa />} />
+              <Route path="compras/pedidos-recebimento" element={<ComprasPedidosRecebimento />} />
+              <Route path="comercial/pedidos-faturamento" element={<ComercialPedidosFaturamento />} />
+              <Route path="manutencao/ordens-servico" element={<Navigate to="/pageprincipal/manutencao/ordens" replace />} />
+              <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldo />} />
+              <Route path="legacy/qualidade/inspecao-processo-candidato" element={<QualidadeInspecaoProcessoCandidate />} />
+              <Route path="producao/troca-molde-setup" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TrocaMoldeSetup /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="producao/moldes" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><CadastroMoldesFerramentaria /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/terminal-maquina" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TerminalMaquina /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/mes" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><ChaoFabricaMES /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/ordens-producao" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPOrdensProducaoPage /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/moldes-ferramentaria" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><CadastroMoldesFerramentaria /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/troca-molde-setup" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><TrocaMoldeSetup /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/explosao-mrp" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPExplosaoMRPPage /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/controle-moagem-mistura" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><ControleMoagemMistura /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="diretoria/painel-executivo" element={<Navigate to="/pageprincipal/relatorios" replace />} />
               <Route index element={<AppIndustrial />} />
               <Route path="compras" element={<ComprasWorkspace />} />
               <Route path="compras/solicitacao" element={<SolicitacaoCompra />} />
@@ -321,7 +439,7 @@ export default function AppEntryV2() {
               <Route path="rh/epis" element={<EpisScreen />} />
               <Route path="rh/entrega-epis" element={<EpisScreen />} />
               <Route path="rh/epis/entregas" element={<EpisScreen />} />
-              <Route path="pcp/fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
+              <Route path="pcp/fichas-processo" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPFichasProcesso /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="pcp/roteiro-producao" element={<Navigate to="/pageprincipal/pcp/fichas-processo" replace />} />
               <Route path="qualidade/rpnc" element={<QualityPlanGate><QualidadeRPNC /></QualityPlanGate>} />
               <Route path="qualidade/rpnc-formulario" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
@@ -334,26 +452,28 @@ export default function AppEntryV2() {
               <Route path="comissoes/perfil" element={<PerfilVendedor />} />
               <Route path="comissoes/auditoria" element={<Navigate to="/pageprincipal/controladoria/auditoria-comissoes" replace />} />
               <Route path="controladoria" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
-              <Route path="controladoria/retificacao-assistente" element={<AssistenteRetificacao />} />
+              <Route path="controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+              <Route path="financeiro/retificacao-auditavel" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.update"><FinanceiroRetificacaoAuditavel /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="controladoria/auditoria-comissoes" element={<AuditoriaComissoes />} />
               <Route path="controladoria/cadastro-decimais" element={<CadastroDecimais />} />
               <Route path="controladoria/lucratividade" element={<PainelLucratividade />} />
               <Route path="controladoria/razao-geral" element={<PainelRazaoGeralControladoria />} />
               <Route path="controladoria/retificacao-pedido/:pedidoId" element={<RetificacaoPedido />} />
-              <Route path="financeiro/conciliacao-bancaria" element={<QualityPlanGate><BankReconciliation /></QualityPlanGate>} />
-              <Route path="financeiro/importar-extratos" element={<QualityPlanGate><BankStatementImporter /></QualityPlanGate>} />
+              <Route path="financeiro/conciliacao-bancaria" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><BankReconciliation /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/importar-extratos" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.update"><BankStatementImporter /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="vendas/lista-precos-cliente" element={<QualityPlanGate><ListaPrecosCliente /></QualityPlanGate>} />
               <Route path="financeiro/lista-precos-cliente" element={<Navigate to="/pageprincipal/vendas/lista-precos-cliente" replace />} />
               <Route path="administracao-configuracoes" element={<AdministracaoConfiguracoesGlobais />} />
               <Route path="configuracoes-usuario" element={<AccessControlSettings />} />
               <Route path="fiscal" element={<QualityPlanGate><Fiscal /></QualityPlanGate>} />
+              <Route path="fiscal/ibs-cbs" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FiscalIbsCbsScreen /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="fiscal/emissao" element={<QualityPlanGate><NFeEmissao /></QualityPlanGate>} />
-              <Route path="pcp" element={<PCPWorkspace />} />
-              <Route path="pcp/roteiros" element={<QualityPlanGate><RoteiroOperacoes /></QualityPlanGate>} />
-              <Route path="pcp/capacidade" element={<QualityPlanGate><PCPCapacidade /></QualityPlanGate>} />
-              <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><PostosTrabalho /></QualityPlanGate>} />
+              <Route path="pcp" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPWorkspace /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/roteiros" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><RoteiroOperacoes /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/capacidade" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPCapacidade /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="chao-de-fabrica/postos" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PostosTrabalho /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="chao-de-fabrica/portal-operador" element={<PCPAreaFuncionario />} />
-              <Route path="chao-de-fabrica/apontamento-operador" element={<ChaoDeFabricaApontamento />} />
+              <Route path="chao-de-fabrica/apontamento-operador" element={<QualityPlanGate><ChaoDeFabricaApontamento /></QualityPlanGate>} />
               <Route path="paquimetro" element={<QualityPlanGate><Paquimetro /></QualityPlanGate>} />
               <Route path="qualidade/ged" element={<QualityPlanGate><FileTreeGED /></QualityPlanGate>} />
               <Route path="estoque/auditoria-saldos" element={<QualityPlanGate><AuditoriaSaldos /></QualityPlanGate>} />
@@ -370,10 +490,10 @@ export default function AppEntryV2() {
               <Route path="financeiro/decimais" element={<Navigate to="/pageprincipal/controladoria/cadastro-decimais" replace />} />
               <Route path="financeiro/lucratividade" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
               <Route path="financeiro/retificacao" element={<QualityPlanGate><RetificacaoPedido /></QualityPlanGate>} />
-              <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
-              <Route path="financeiro/notas-debito" element={<QualityPlanGate><CustomerDnFinanceList /></QualityPlanGate>} />
-              <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><CustomerDnList /></QualityPlanGate>} />
-              <Route path="financeiro/notas-debito/configuracoes" element={<QualityPlanGate><CustomerDnSettings /></QualityPlanGate>} />
+              <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+              <Route path="financeiro/notas-debito" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><CustomerDnFinanceList /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><CustomerDnList /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/notas-debito/configuracoes" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.update"><CustomerDnSettings /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="financeiro/notas-debito/:id/pod" element={<QualityPlanGate><CustomerDnPod /></QualityPlanGate>} />
               <Route path="fiscal/ano" element={<QualityPlanGate><AnoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
@@ -402,10 +522,10 @@ export default function AppEntryV2() {
               <Route path="vendas/novo-pedido" element={<PedidoVendaCompleto />} />
               <Route path="vendas/orcamentos" element={<VendasAnaliseCustos />} />
               <Route path="vendas/reajuste" element={<TabelaPrecos />} />
-              <Route path="financeiro/fluxo-caixa" element={<QualityPlanGate><FinanceiroFluxoCaixa /></QualityPlanGate>} />
-              <Route path="financeiro/contas-pagar" element={<QualityPlanGate><FinanceiroContasPagar kind="PAGAR" /></QualityPlanGate>} />
-              <Route path="financeiro/contas-receber" element={<QualityPlanGate><FinanceiroContasReceber kind="RECEBER" /></QualityPlanGate>} />
-              <Route path="financeiro/caixa" element={<QualityPlanGate><FinanceiroDashboardCaixa /></QualityPlanGate>} />
+              <Route path="financeiro/fluxo-caixa" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroFluxoCaixa /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/contas-pagar" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroContasPagar kind="PAGAR" /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/contas-receber" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroContasReceber kind="RECEBER" /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/caixa" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroDashboardCaixa /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="vendas/status" element={<VendasCentral />} />
               <Route path="vendas/pedido/:id" element={<VendasPedidoStatus />} />
               <Route path="vendas/catalogo-digital/gestao" element={<VendasCatalogoDigitalGestao />} />
@@ -441,25 +561,25 @@ export default function AppEntryV2() {
               <Route path="qualidade/certificados" element={<QualityPlanGate><CertificadoQualidade /></QualityPlanGate>} />
               <Route path="qualidade/ged-documentos/nova" element={<QualityPlanGate><GEDDocumentos /></QualityPlanGate>} />
               <Route path="qualidade/ged-documentos/:id" element={<QualityPlanGate><GEDDocumentos /></QualityPlanGate>} />
-              <Route path="pcp/ordens-industriais" element={<QualityPlanGate><PCPExecucaoIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/apontamentos" element={<QualityPlanGate><PCPExecucaoIndustrial /></QualityPlanGate>} />
+              <Route path="pcp/ordens-industriais" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPExecucaoIndustrial /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/apontamentos" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPExecucaoIndustrial /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="fiscal/parametros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/nfe-entradas" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/custos-industriais" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/ordens" element={<QualityPlanGate><PCPOrdens /></QualityPlanGate>} />
-              <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
-              <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
-              <Route path="pcp/paradas" element={<QualityPlanGate><PCPParadas /></QualityPlanGate>} />
-              <Route path="pcp/sequenciamento" element={<QualityPlanGate><PCPSequenciamento /></QualityPlanGate>} />
-              <Route path="pcp/planejamento" element={<QualityPlanGate><PCPPlanejamentoIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/programacao-gantt" element={<QualityPlanGate><PCPProgramacaoGantt /></QualityPlanGate>} />
-              <Route path="pcp/agenda-maquinas" element={<QualityPlanGate><PCPAgendaMaquinas /></QualityPlanGate>} />
+              <Route path="pcp/ordens" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPOrdens /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPPedidosPendentes /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/valida-fluxo" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPValidaFluxo /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/paradas" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPParadas /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/sequenciamento" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPSequenciamento /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/planejamento" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPPlanejamentoIndustrial /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/programacao-gantt" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPProgramacaoGantt /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/agenda-maquinas" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPAgendaMaquinas /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="ajuda/pcp-fichas-processo" element={<HelpPCPFichas />} />
-              <Route path="pcp/mrp-ii" element={<QualityPlanGate><MRPIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/execucao-industrial" element={<QualityPlanGate><PCPExecucaoIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/dashboard-oee" element={<QualityPlanGate><PCPDashboardOEE /></QualityPlanGate>} />
-              <Route path="pcp/tablet-operador" element={<QualityPlanGate><PCPTabletOperador /></QualityPlanGate>} />
-              <Route path="pcp/auditoria" element={<QualityPlanGate><PCPAuditoria /></QualityPlanGate>} />
+              <Route path="pcp/mrp-ii" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><MRPIndustrial /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/execucao-industrial" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPExecucaoIndustrial /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/dashboard-oee" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPDashboardOEE /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/tablet-operador" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPTabletOperador /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="pcp/auditoria" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPAuditoria /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="qualidade/industrial" element={<QualityPlanGate><QualidadeIndustrial /></QualityPlanGate>} />
               <Route path="qualidade" element={<QualityPlanGate><QualidadeDashboardSGQ /></QualityPlanGate>} />
               <Route path="qualidade/auditorias-planta" element={<QualityPlanGate><QualidadeAuditoriasPlanta /></QualityPlanGate>} />
@@ -517,9 +637,9 @@ export default function AppEntryV2() {
               <Route path="engenharia/revisoes-bom" element={<QualityPlanGate><EngenhariaRevisoesBOM /></QualityPlanGate>} />
               <Route path="engenharia/ficha" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="engenharia/fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
-              <Route path="financeiro/grafico-desvios" element={<QualityPlanGate><FinanceiroGraficoDesvios /></QualityPlanGate>} />
-              <Route path="financeiro/custo-padrao" element={<QualityPlanGate><FinanceiroCustoPadrao /></QualityPlanGate>} />
-              <Route path="financeiro/custo-op" element={<QualityPlanGate><FinanceiroCustoOP /></QualityPlanGate>} />
+              <Route path="financeiro/grafico-desvios" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroGraficoDesvios /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/custo-padrao" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroCustoPadrao /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="financeiro/custo-op" element={<QualityPlanGate><ModulePermissionGate permissionCode="finance.read"><FinanceiroCustoOP /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="admin/logs" element={<AdminLogs />} />
               <Route path="administracao/central-evolucao" element={<CentralEvolucao />} />
               <Route path="outlook/configuracao" element={<OutlookConfiguracao />} />
@@ -529,7 +649,7 @@ export default function AppEntryV2() {
               <Route path="tabela-precos" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
               <Route path="tabelas-preco" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
               <Route path="catalogo" element={<Navigate to="/pageprincipal/vendas/catalogo-digital" replace />} />
-              <Route path="relatorios" element={<DiretoriaDashboard />} />
+              <Route path="relatorios" element={<ModulePermissionGate permissionCode="reports.read"><DiretoriaDashboard /></ModulePermissionGate>} />
               <Route path="fiscal/previsao-caixa" element={<QualityPlanGate><FiscalPrevisaoCaixa /></QualityPlanGate>} />
               <Route path="fiscal/carteira-nfe" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="fiscal/impostos" element={<QualityPlanGate><FiscalImpostos /></QualityPlanGate>} />
@@ -548,15 +668,15 @@ export default function AppEntryV2() {
               <Route path="custos" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
               <Route path="ajuda/assistente" element={<AssistenteAjudaERP />} />
               <Route path="compras-solicitacao" element={<ComprasSolicitacaoManual />} />
-              <Route path="manutencao" element={<QualityPlanGate><ManutencaoCentral /></QualityPlanGate>} />
-              <Route path="manutencao/cronograma" element={<QualityPlanGate><ManutencaoCronograma /></QualityPlanGate>} />
+              <Route path="manutencao" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoCentral /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="manutencao/cronograma" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoCronograma /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="manutencao/plano-mestre" element={<Navigate to="/pageprincipal/manutencao/cronograma" replace />} />
-              <Route path="manutencao/indicadores" element={<QualityPlanGate><ManutencaoIndicadores /></QualityPlanGate>} />
-              <Route path="manutencao/ordens" element={<QualityPlanGate><ManutencaoOrdens /></QualityPlanGate>} />
+              <Route path="manutencao/indicadores" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoIndicadores /></ModulePermissionGate></QualityPlanGate>} />
+              <Route path="manutencao/ordens" element={<QualityPlanGate><ModulePermissionGate permissionCode="manutencao.ver"><ManutencaoOrdens /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="fiscal/carteira" element={<QualityPlanGate><FiscalCarteiraNFe /></QualityPlanGate>} />
               <Route path="qualidade/rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
               <Route path="qualidade/sala-rnc" element={<QualityPlanGate><SalaRNC /></QualityPlanGate>} />
-              <Route path="pcp/controle-injetora" element={<ControleProcessoInjetora />} />
+              <Route path="pcp/controle-injetora" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><ControleProcessoInjetora /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="estoque/recebimento" element={<Navigate to="/pageprincipal/estoque/recebimento-lotes" replace />} />
               <Route path="fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
               <Route path="processos/injecao" element={<Navigate to="/pageprincipal/pcp/controle-injetora" replace />} />
@@ -579,13 +699,16 @@ export default function AppEntryV2() {
               <Route path="engenharia/bom-mestre" element={<QualityPlanGate><EngenhariaBOM /></QualityPlanGate>} />
               <Route path="fiscal/compras" element={<QualityPlanGate><ComprasRoute><FiscalCompras /></ComprasRoute></QualityPlanGate>} />
               <Route path="pcp/fichas-processo-mestre" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
-              <Route path="pcp/industrial" element={<QualityPlanGate><PCPIndustrial /></QualityPlanGate>} />
+              <Route path="pcp/industrial" element={<QualityPlanGate><ModulePermissionGate permissionCode="production.read"><PCPIndustrial /></ModulePermissionGate></QualityPlanGate>} />
               <Route path="compras/pedido" element={<Navigate to="/pageprincipal/compras" replace />} />
               <Route path="qualidade/rpnc-multiorigem" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
               <Route path="*" element={<Navigate to="/pageprincipal" replace />} />
             </Route>
             <Route path="/ajuda" element={<Navigate to="/pageprincipal/ajuda" replace />} />
             <Route path="/financeiro" element={<Navigate to="/pageprincipal/financeiro" replace />} />
+            <Route path="/financeiro/dre-gerencial" element={<Navigate to="/pageprincipal/financeiro/dre-gerencial" replace />} />
+            <Route path="/financeiro/retificacao-auditavel" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
+            <Route path="/financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
             <Route path="/financeiro/fluxo-caixa" element={<Navigate to="/pageprincipal/financeiro/fluxo-caixa" replace />} />
             <Route path="/compras" element={<Navigate to="/pageprincipal/compras" replace />} />
             <Route path="/rh" element={<Navigate to="/pageprincipal/rh" replace />} />
@@ -601,7 +724,7 @@ export default function AppEntryV2() {
             <Route path="/comissoes/perfil" element={<Navigate to="/pageprincipal/comissoes/perfil" replace />} />
             <Route path="/comissoes/auditoria" element={<Navigate to="/pageprincipal/comissoes/auditoria" replace />} />
             <Route path="/controladoria" element={<Navigate to="/pageprincipal/controladoria" replace />} />
-            <Route path="/controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
+            <Route path="/controladoria/retificacao-assistente" element={<Navigate to="/pageprincipal/financeiro/retificacao-auditavel" replace />} />
             <Route path="/controladoria/auditoria-comissoes" element={<Navigate to="/pageprincipal/controladoria/auditoria-comissoes" replace />} />
             <Route path="/controladoria/cadastro-decimais" element={<Navigate to="/pageprincipal/controladoria/cadastro-decimais" replace />} />
             <Route path="/controladoria/lucratividade" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
@@ -623,6 +746,7 @@ export default function AppEntryV2() {
             <Route path="/ajuda/listagem-produtos" element={<Navigate to="/pageprincipal/cadastros/ajuda/listagem-produtos" replace />} />
             <Route path="/ajuda/parametros-codigo" element={<Navigate to="/pageprincipal/cadastros/ajuda/parametros-codigo" replace />} />
             <Route path="/fiscal" element={<Navigate to="/pageprincipal/fiscal" replace />} />
+            <Route path="/fiscal/ibs-cbs" element={<Navigate to="/pageprincipal/fiscal/ibs-cbs" replace />} />
             <Route path="/fiscal/emissao" element={<Navigate to="/pageprincipal/fiscal/emissao" replace />} />
             <Route path="/pcp" element={<Navigate to="/pageprincipal/pcp" replace />} />
             <Route path="/paquimetro" element={<Navigate to="/pageprincipal/paquimetro" replace />} />

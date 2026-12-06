@@ -1,11 +1,11 @@
 /*
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-04
- * @REVISAO: REV-TABLET-COMPACTO-20261104-01 — ordem do proprietário: "o tablet qualidade muito grande, diminuir ... arrumar os cards".
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-TABLET-COMPACTO-20261204-03 — ordem do proprietário: "o tablet qualidade muito grande, diminuir ... arrumar os cards".
  *           O botão-cartão deixou de ser esmagado pela régua de 30px (exclusão :not(.module-tablet-panel *) em
  *           erp-design-system-2026.css e erp-compact-global.css) e o desenho encolheu: painel 1120px, coluna 142px,
  *           ícone 34px, card ~124px de altura e a descrição cabe na coluna (antes max-width 190px > 170px estourava a linha).
- * @STATUS_APROVACAO: AGUARDANDO APROVACAO VISUAL DO PROPRIETARIO no preview do Vercel
+ * @STATUS_APROVACAO: INTEGRAÇÃO EM VALIDAÇÃO; aguarda novo Preview Vercel para homologação visual
  */
 .module-tablet-backdrop {
   position: fixed;
@@ -135,7 +135,7 @@
 .module-tablet-card {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 40px;
   align-items: center;
   justify-content: flex-start;
   gap: 5px;
@@ -182,6 +182,11 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
+}
+
+.module-tablet-card-icon-orange {
+  background: linear-gradient(145deg, #fb923c, #c2410c 76%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 9px rgb(194 65 12 / 20%);
 }
 
 .module-tablet-card-icon svg {

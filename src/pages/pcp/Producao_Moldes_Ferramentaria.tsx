@@ -1,15 +1,22 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PRODUCAO-MOLDES-IMPORTS-20261204-01
+ * @FINALIDADE: Controlar ferramentaria e moldes com cadastro, manutenção e rastreabilidade por empresa.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-30
  * @REVISAO: REV-FERRAMENTARIA-PAINEL-20261130-01 — filtros por código/família/status/local, cadastro de molde e exportação CSV; mantém manutenção com trilha versionada e escopo da empresa ativa
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import {useEffect,useMemo,useState,type FormEvent} from 'react'
 import {Wrench,RefreshCw,Plus,Save,History,MapPin,Search,Download,X} from 'lucide-react'
-import {supabase} from '../lib/supabaseClient'
-import {erroBancoNaoInstalado, MIGRACAO_MOLDES_MANUTENCAO} from '../lib/supabaseRpcStatus'
-import {Dialog,DialogContent,DialogDescription,DialogTitle} from '../components/ui/dialog'
-import {Progress} from '../components/ui/progress'
+import {supabase} from '../../lib/supabaseClient'
+import {erroBancoNaoInstalado, MIGRACAO_MOLDES_MANUTENCAO} from '../../lib/supabaseRpcStatus'
+import {Dialog,DialogContent,DialogDescription,DialogTitle} from '../../components/ui/dialog'
+import {Progress} from '../../components/ui/progress'
 type Molde={id:string;codigo:string;nome:string;tipo:string;status:string;ativo:boolean;numero_cavidades:number;cavidades:number;cavidades_ativas:number;ciclos_atuais:number;limite_ciclos:number;limite_ciclos_preventiva:number|null;localizacao_fisica:string|null}
 type Hist={id:string;revisao:number;tipo:string;data_intervencao:string;descricao:string;pecas_trocadas:string|null;tecnico_responsavel:string|null}
 export default function MoldesFerramentaria(){const[moldes,setMoldes]=useState<Molde[]>([]),[selected,setSelected]=useState<Molde|null>(null),[hist,setHist]=useState<Hist[]>([]),[open,setOpen]=useState(false),[showCreate,setShowCreate]=useState(false),[busy,setBusy]=useState(false),[query,setQuery]=useState(''),[familyFilter,setFamilyFilter]=useState(''),[statusFilter,setStatusFilter]=useState('ATIVOS'),[locationFilter,setLocationFilter]=useState(''),[newMold,setNewMold]=useState({codigo:'',nome:'',tipo:'INJECAO',cavidades:'1',cavidadesAtivas:'1',limiteCiclos:'0',localizacao:''}),[form,setForm]=useState({tipo:'Preventiva',data:new Date().toISOString().slice(0,10),descricao:'',pecas:'',tecnico:'',reset:true}),[error,setError]=useState('')

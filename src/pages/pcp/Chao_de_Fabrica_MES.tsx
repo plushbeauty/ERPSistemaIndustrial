@@ -1,4 +1,11 @@
 /**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-04
+ * @REVISAO: REV-PCP-MES-IMPORTS-20261204-01
+ * @FINALIDADE: Apontar produção no chão de fábrica com OP, máquina, operador e quantidades reais.
+ * @STATUS_APROVACAO: CORREÇÃO DE IMPORTS E ROTA DE COMPATIBILIDADE; VALIDAÇÃO FUNCIONAL PENDENTE.
+ */
+/**
  * @REVISAO: REV-COLUNAS-BANCO-20261104-01 — ordem do proprietário "telas travadas vc destrava": a lista de OPs do apontamento ordenava por 'criado_em', coluna que não existe em erp_ordens_producao; a query falhava e travava a tela. Leitura corrigida para 'created_at'.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-30
@@ -29,9 +36,9 @@
 
 import { type FormEvent, useEffect, useState } from 'react'
 import { AlertTriangle, CheckCircle2, HelpCircle, Play, RefreshCw, Search, X } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import VendasLayout, { type SalesNavSection } from './VendasLayout'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import VendasLayout, { type SalesNavSection } from '../VendasLayout'
 
 const productionNav: SalesNavSection[] = [{label:'Produção',items:[{label:'Chão de fábrica',href:'/operacao-industrial',icon:Play},{label:'PCP',href:'/pcp',icon:RefreshCw},{label:'Qualidade',href:'/qualidade',icon:CheckCircle2}]}]
 type OP={id:string;numero_op:string;produto_id:string|null;quantidade:number;status:string;data_prevista:string|null}

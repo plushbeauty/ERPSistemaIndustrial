@@ -1,7 +1,7 @@
 # SYSNQRA ERP INDUSTRIAL — Especificação funcional e técnica da NFS-e nacional
 
-**Data:** 08/11/2026  
-**Revisão:** REV-NFSE-ESPEC-20261108-01  
+**Data:** 05/12/2026  
+**Revisão:** REV-NFSE-ESPEC-20261205-02  
 **Status:** ESPECIFICAÇÃO — NÃO IMPLEMENTAR ATÉ DECISÃO DO PROPRIETÁRIO  
 **Escopo:** DPS, emissão, consulta, eventos, carteira e integração com faturamento.
 1. 

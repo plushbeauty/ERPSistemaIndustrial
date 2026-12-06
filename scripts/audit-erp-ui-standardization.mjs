@@ -13,7 +13,7 @@ const ignored = new Set(['node_modules', '.git', 'dist', 'build', 'coverage'])
 const supported = /\.(tsx|jsx|ts|js)$/
 const routeFile = path.join(root, 'src/AppEntryV2.tsx')
 const tokenFile = path.join(root, 'src/components/industrial/forms/industrialFormStyles.ts')
-const outputDir = path.join(root, 'docs/erp-standardization/generated')
+const outputDir = path.join(root, 'tmp')
 const outputFile = path.join(outputDir, 'ui-audit.json')
 
 function walk(dir) {

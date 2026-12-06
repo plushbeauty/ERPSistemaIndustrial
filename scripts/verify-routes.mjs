@@ -16,6 +16,10 @@ const lazyImports = new Map(
   [...app.matchAll(/(?:const|let|var)\s+([A-Za-z0-9_]+)\s*=\s*(?:lazyPage|lazy)\(\s*\(\)\s*=>\s*import\(["']([^"']+)["']\)/g)]
     .map(([, name, importPath]) => [name, importPath]),
 )
+const namedImports = new Set(
+  [...app.matchAll(/import\s+(?:type\s+)?\{([^}]+)\}\s+from\s+['"][^'"]+['"]/g)]
+    .flatMap(([, names]) => names.split(',').map(item => item.trim().split(/\s+as\s+/).pop()).filter(Boolean)),
+)
 const allowedLocal = new Set(['Navigate', 'MasterOnly', 'AppIndustrial', 'IndustrialLoginDirect', 'PublicIndustrialHome', 'PublicHomeWithLogin', 'ComprasRoute', 'FlatWorkspaceRedirect', 'QualityPlanGate', 'ERPHorizontalShell', 'CentralComercialFiscalFinanceira', 'PagePrincipal', 'PCPWorkspace', 'Paquimetro', 'Fiscal', 'SetupADMInicial', 'ComprasWorkspace', 'AdministracaoConfiguracoesGlobais'])
 const failures = []
 
@@ -41,7 +45,7 @@ if (/if\s*\([^)]*pathname[^)]*['"]\/configuracoes-adm/.test(app)) {
 }
 
 for (const [, route, component] of routeMatches) {
-  if (/^[A-Z]/.test(component) && !lazyImports.has(component) && !allowedLocal.has(component)) {
+  if (/^[A-Z]/.test(component) && !lazyImports.has(component) && !namedImports.has(component) && !allowedLocal.has(component)) {
     failures.push(`Rota ${route} referencia componente ${component} sem import/local declarado.`)
   }
 }
