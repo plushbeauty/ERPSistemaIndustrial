@@ -145,9 +145,7 @@ function normalizeStatus(value: string | undefined): 'PENDENTE' | 'EM_PROCESSO' 
 // Revisão IT-PCP-ORDENS-006 — 23/10/2026
 // Escopo: estabilização das dependências da sincronização da OP e do recálculo MRP.
 // Mantém layout, rotas, consultas multiempresa e ações existentes.
-type PCPOrdensProps = { canRunMRP?: boolean; canReadSales?: boolean }
-
-export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: PCPOrdensProps = {}) {
+export default function PCPOrdens() {
   const [products, setProducts] = useState<Product[]>([])
   const [machines, setMachines] = useState<Machine[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
@@ -237,25 +235,21 @@ export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: P
             .order('created_at', { ascending: false })
             .range(from, to)
         ),
-        canReadSales
-          ? fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda')
-                .select('id,numero,cliente_id,status', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .order('numero', { ascending: false })
-                .range(from, to)
-            )
-          : Promise.resolve([] as { id: string; numero: number; cliente_id: string | null; status: string }[]),
-        canReadSales
-          ? fetchAllPages<OrderItem>((from, to) =>
-              supabase
-                .from('erp_pedidos_venda_itens')
-                .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
-                .eq('empresa_id', companyId)
-                .range(from, to)
-            )
-          : Promise.resolve([] as OrderItem[]),
+        fetchAllPages<{ id: string; numero: number; cliente_id: string | null; status: string }>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda')
+            .select('id,numero,cliente_id,status', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .order('numero', { ascending: false })
+            .range(from, to)
+        ),
+        fetchAllPages<OrderItem>((from, to) =>
+          supabase
+            .from('erp_pedidos_venda_itens')
+            .select('id,pedido_id,produto_id,quantidade', { count: 'exact' })
+            .eq('empresa_id', companyId)
+            .range(from, to)
+        ),
         fetchAllPages<{ id: string; nome: string }>((from, to) =>
           supabase
             .from('erp_clientes')
@@ -495,11 +489,6 @@ export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: P
     quantidade: number,
     demandaRef: string
   ) => {
-    if (!canRunMRP) {
-      setMaterials([])
-      setMrpLoading(false)
-      return
-    }
     if (!produtoId || quantidade <= 0) {
       setMaterials([])
       setMrpLoading(false)
@@ -546,18 +535,18 @@ export default function PCPOrdens({ canRunMRP = false, canReadSales = false }: P
     } finally {
       setMrpLoading(false)
     }
-  }, [canRunMRP])
+  }, [])
 
   // MRP só é recalculado quando produto, quantidade planejada ou tipo de demanda
   // da OP selecionada realmente muda — nunca apenas porque mudou a referência do objeto.
   useEffect(() => {
-    if (!canRunMRP || !selectedProductId) {
+    if (!selectedProductId) {
       setMaterials([])
       setMrpLoading(false)
       return
     }
     void explodeMRP(selectedProductId, Number(selectedPlannedQty), selectedDemandRef)
-  }, [canRunMRP, selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
+  }, [selectedProductId, selectedPlannedQty, selectedDemandRef, explodeMRP])
 
   // Gravação dos parâmetros técnicos
   async function saveTechnicalParameters() {

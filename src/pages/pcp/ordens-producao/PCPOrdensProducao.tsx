@@ -20,6 +20,7 @@ export default function PCPOrdensProducao() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [canEdit, setCanEdit] = useState(false)
+  const [canRunMRP, setCanRunMRP] = useState(false)
   const [canReadSales, setCanReadSales] = useState(false)
 
   useEffect(() => {
@@ -50,7 +51,8 @@ export default function PCPOrdensProducao() {
         const isMaster = master.data === true
         const mayCalculateMRP = isMaster || (productionCreate.data === true && (purchasesRead.data === true || purchasesCreate.data === true || purchasesUpdate.data === true || purchasesApprove.data === true || comprasRead.data === true))
         if (active) {
-          setCanEdit(isMaster || (edit.data === true && productionUpdate.data === true && productionCreate.data === true && mayCalculateMRP))
+          setCanEdit(isMaster || (edit.data === true && productionUpdate.data === true && productionCreate.data === true))
+          setCanRunMRP(mayCalculateMRP)
           setCanReadSales(isMaster || salesRead.data === true)
         }
       } catch (cause) {
@@ -65,11 +67,10 @@ export default function PCPOrdensProducao() {
 
   if (loading) return <main className="erp-horizontal-workspace pcp-modern-page pcp-hosted-by-synqra p-4" role="status">Validando empresa e permissões do PCP…</main>
   if (error) return <main className="erp-horizontal-workspace pcp-modern-page pcp-hosted-by-synqra p-4"><div role="alert" className="flex items-center gap-2 rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800"><AlertTriangle size={16} />{error}</div></main>
-  if (!canReadSales) return <main className="erp-horizontal-workspace pcp-modern-page pcp-hosted-by-synqra p-4"><div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Seu perfil não possui a permissão sales.read necessária para consultar pedidos vinculados às ordens de produção.</div></main>
   return <div className="erp-horizontal-workspace pcp-modern-page pcp-hosted-by-synqra min-w-0">
     {!canEdit && <div role="status" className="mx-3 mt-3 flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50 p-2 text-xs text-sky-900"><ShieldCheck size={14} />Acesso somente para consulta. As ações de edição e liberação estão desabilitadas.</div>}
     <fieldset disabled={!canEdit} className="min-w-0 border-0 p-0" style={{ minInlineSize: 0 }}>
-      <PCPOrdens />
+      <PCPOrdens canRunMRP={canRunMRP} canReadSales={canReadSales} />
     </fieldset>
   </div>
 }
