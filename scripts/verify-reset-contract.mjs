@@ -4,13 +4,13 @@ const read = (path) => fs.readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
 const dashboard = read('src/AppIndustrialV7.tsx')
+const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const home = read('src/PublicIndustrialHomeRedesign.tsx')
 const publicShell = read('src/components/layout/PublicSiteShell.tsx')
 const principalImage = 'public/images/ImagemPrincipal/principal.png'
 const taskbarStart = shell.indexOf('<footer className="erp-windows-taskbar"')
 const headerEnd = shell.indexOf('</header>', shell.indexOf('<header className="erp-windows-topbar">'))
 const menuStart = shell.indexOf('<div className="erp-windows-start-anchor">')
-const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 
 const checks = [
   ['Home aprovada preservada: imagem institucional, card azul e hotspots por setor', fs.existsSync(principalImage) && home.includes('/images/ImagemPrincipal/principal.png') && home.includes('synqra-home-redesign__hotspot') && home.includes('synqra-home-redesign__dialog') && bootstrap.includes("import('./PublicIndustrialHomeRedesign')") && bootstrap.includes('<PublicSiteShell><PublicIndustrialHomeRedesign /></PublicSiteShell>') && publicShell.includes('SYSNQRA')],
