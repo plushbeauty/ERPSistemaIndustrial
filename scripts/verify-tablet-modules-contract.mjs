@@ -75,6 +75,21 @@ for (const item of modules) {
 const requiredMenuKeys = ['pcp', 'chao', 'financeiro', 'fiscal', 'estoque', 'manutencao', 'configuracoes', 'compras', 'comercial', 'engenharia', 'controladoria', 'rh', 'diretoria']
 for (const key of requiredMenuKeys) check(`menu principal oferece Tablet ${key}`, shell.includes(`tabletKey: '${key}'`))
 
+const requiredMenuRoutes = [
+  '/pageprincipal/pcp/ordens-producao',
+  '/pageprincipal/pcp/explosao-mrp',
+  '/pageprincipal/pcp/controle-moagem-mistura',
+  '/pageprincipal/pcp/moldes-ferramentaria',
+  '/pageprincipal/pcp/troca-molde-setup',
+  '/pageprincipal/chao-de-fabrica/mes',
+  '/pageprincipal/chao-de-fabrica/terminal-maquina',
+  '/pageprincipal/compras/pedidos-recebimento',
+  '/pageprincipal/comercial/pedidos-faturamento',
+  '/pageprincipal/fiscal/ibs-cbs',
+  '/pageprincipal/estoque/movimentacao-saldo',
+]
+for (const route of requiredMenuRoutes) check(`menu oferece tela integrada ${route}`, shell.includes(`route: '${route}'`))
+
 if (failures.length) {
   console.error('\nContrato de tablets reprovado:')
   for (const failure of failures) console.error(failure)
