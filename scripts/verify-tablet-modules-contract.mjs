@@ -54,6 +54,10 @@ check('menu abre o painel SGQ dedicado', shell.includes("action: 'sgqTablet'"))
 check('rota Fiscal IBS/CBS está registrada e protegida', app.includes('fiscal/ibs-cbs') && app.includes('ModulePermissionGate permissionCode="finance.read"'))
 check('rota de estorno auditável está registrada e protegida', app.includes('financeiro/retificacao-auditavel') && app.includes('ModulePermissionGate permissionCode="finance.update"'))
 check('Diretoria usa painel consolidado com reports.read', app.includes('path="relatorios" element={<ModulePermissionGate permissionCode="reports.read">'))
+check('tablets explicitamente aprovados PCP, SGQ e Vendas permanecem roteáveis', app.includes('path="pcp/tablet-operador"') && app.includes('path="qualidade/tablet"') && app.includes('path="vendas/tablet"'))
+check('Hub aprovado de tablets abre o dashboard, não o portal do operador', app.includes('path="tablet/dashboard"') && app.includes('path="/tablet/dashboard" element={<Navigate to="/pageprincipal/tablet/dashboard" replace />'))
+check('menu expõe PCP Operador, Vendas Tablet e Hub de Tablets aprovados', shell.includes("route: '/pageprincipal/pcp/tablet-operador'") && shell.includes("route: '/pageprincipal/vendas/tablet'") && shell.includes("route: '/pageprincipal/tablet/dashboard'"))
+
 check('PCP e MES usam permissão de produção', app.includes('ModulePermissionGate permissionCode="production.read"'))
 check('Manutenção usa permissão manutencao.ver', app.includes('ModulePermissionGate permissionCode="manutencao.ver"'))
 
