@@ -1209,7 +1209,9 @@
       "autor": "FernandoSch",
       "revisao": "REV-FISCAL-IBS-CBS-NT2026005-20261204-03",
       "aprovadaEm": "2026-12-04",
-      "statusAprovacao": "IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Rota protegida por finance.read; gravações sujeitas a RLS/RBAC."
+      "statusAprovacao": "IMPLEMENTAÇÃO EM VALIDAÇÃO; NÃO HOMOLOGADA. Rota protegida por finance.read; gravações sujeitas a RLS/RBAC.",
+      "sha256": "724037b82114416ab0020b790ba4af76adc80670",
+      "hash": "724037b82114416ab0020b790ba4af76adc80670"
     },
     {
       "path": "src/pages/FiscalImpostos.tsx",
