@@ -21,6 +21,8 @@ import './styles/public-home-v2.css'
 import './styles/visual-showcase-2026.css'
 
 const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'PublicIndustrialHome')
+const PublicIndustrialHomeRedesign = lazyPage(() => import('./PublicIndustrialHomeRedesign'), 'PublicIndustrialHomeRedesign')
+const PublicSiteShell = lazyPage(() => import('./components/layout/PublicSiteShell'), 'PublicSiteShell')
 const AppEntryV2 = lazyPage(() => import('./AppEntryV2'), 'AppEntryV2')
 const SetupADMInicial = lazyPage(() => import('./pages/SetupADMInicial'), 'SetupADMInicial')
 const StaffOperatorLogin = lazyPage(() => import('./pages/StaffOperatorLogin'), 'StaffOperatorLogin')
@@ -135,7 +137,7 @@ export default function AppBootstrap() {
   if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
   if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
   if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
-  if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
+  if (path === '/' || path === '/home') return <BootstrapBoundary><PublicSiteShell><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHomeRedesign /></Suspense></PublicSiteShell></BootstrapBoundary>
   const app = <BootstrapBoundary><Suspense fallback={<Loading />}><AppEntryV2 /></Suspense></BootstrapBoundary>
   const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
   return isPublic ? app : <AccessGate>{app}</AccessGate>
