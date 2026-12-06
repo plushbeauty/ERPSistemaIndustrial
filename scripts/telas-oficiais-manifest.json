@@ -77,11 +77,11 @@
     },
     {
       "path": "src/features/controladoria/AssistenteRetificacao.tsx",
-      "sha": "b3e9b82824d9bc1098c14cf983bc6e112a21f394",
+      "sha": "c636ecb00f3bc54a21ede62e2f2178deb2652b34",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTORNO-DOCUMENTAL-COMPLIANCE-20261110-01 — localização multiorigem, conferência somente leitura, checklist de compliance e grade de auditoria real; limitações da RPC registradas na interface.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "IMPLEMENTAÇÃO AUTORIZADA PELO PROPRIETÁRIO; registro auditável integrado; operações contábeis/fiscais inversas e anexos não habilitados até integração transacional própria."
+      "revisao": "REV-ESTORNO-RBAC-ORIGEM-20261206-01",
+      "aprovadaEm": "2026-12-06",
+      "statusAprovacao": "REGISTRO AUDITÁVEL COM FINANCE.UPDATE, ORIGENS FINANCEIRAS PERMITIDAS E ISOLAMENTO POR EMPRESA; operações inversas e anexos continuam bloqueados."
     },
     {
       "path": "src/features/controladoria/AuditoriaComissoes.tsx",

@@ -108,3 +108,5 @@ Compare o conteúdo de cada grupo duplicado abaixo, **mantenha apenas 1 versão 
 - 2026-12-06 — PR #361: corrigido o contrato PCP para respeitar `canRunMRP` e `canReadSales`; consultas comerciais passam a exigir `sales.read` e o cálculo MRP fica bloqueado sem autorização. Revisão documental NFS-e identificada como `REV-NFSE-ESPEC-20261205-02`; status de não implementação mantido. Locks preservados.
 
 - 2026-12-06 — A cópia truncada de IBS/CBS preservada no arquivo histórico foi renomeada para `.txt`; ela não é uma página executável e não deve entrar no ESLint/TypeScript. A página canônica `src/pages/FiscalIbsCbsScreen.tsx` e sua rota protegida permanecem intactas.
+
+- 2026-12-06 — Corrigida a regressão do Assistente de Retificação: RPC de oito argumentos, `finance.update`, origens financeiras permitidas e isolamento por empresa. Apenas registro auditável; operações inversas e anexos continuam bloqueados. Migration `20261206120000_finance_reversal_audit_rpc_rbac_v1.sql`; lock oficial atualizado com hash real.
