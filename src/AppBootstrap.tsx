@@ -20,7 +20,6 @@ import './styles/public-industrial.css'
 import './styles/public-home-v2.css'
 import './styles/visual-showcase-2026.css'
 
-const PublicIndustrialHome = lazyPage(() => import('./PublicIndustrialHome'), 'PublicIndustrialHome')
 const PublicIndustrialHomeRedesign = lazyPage(() => import('./PublicIndustrialHomeRedesign'), 'PublicIndustrialHomeRedesign')
 const PublicSiteShell = lazyPage(() => import('./components/layout/PublicSiteShell'), 'PublicSiteShell')
 const AppEntryV2 = lazyPage(() => import('./AppEntryV2'), 'AppEntryV2')
@@ -75,7 +74,7 @@ function LoginBootstrap() {
     return () => { alive = false }
   }, [])
   if (!ready) return <Loading label="Preparando acesso seguro…" />
-  return <PublicIndustrialHome />
+  return <PublicSiteShell><PublicIndustrialHomeRedesign /></PublicSiteShell>
 }
 
 
