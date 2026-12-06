@@ -266,3 +266,16 @@ Atualizar os estados acima somente com evidência. Acrescentar linhas de histór
 - SHA mais recente consultado: `0c4a4a28414147bf801bc8d7cc6b9116f9fcf2b4`.
 - GitHub Actions run `47712617349`: `ERP Industrial CI`, ainda `in_progress` no último polling; instalação determinística em execução.
 - Status Vercel do mesmo SHA: `pending`, deployment `2hGuMb3udfv1fPfqJcjtj3YeGsSZ`; ainda não declarar READY.
+
+
+### Verificação pós-restauração e alinhamento de migrations — 2026-12-06
+- SHA validado: `8cb8019edf709febc43b58311a6492db4956d5c7`.
+- GitHub Actions run `47715722233`: SUCCESS; type-check, ESLint, auditorias, lazy imports, SQL contract, build, rotas e locks oficiais passaram.
+- Vercel Preview `dpl_ECQavYcvXuk5jjuRQYFBPtGS5toG`: READY.
+- Rota `/pageprincipal/administracao/central-evolucao`: HTTP 200. Logs runtime error/fatal consultados: nenhum registro.
+- Tela protegida `src/pages/CentralEvolucao.tsx` restaurada ao blob/hash aprovado `537650f5ea58c02cc516ff30c1360db86776721c`; lock passou sem recalcular manifesto.
+- Migration de evidência renomeada atomicamente para corresponder ao histórico remoto: `supabase/migrations/20261206231657_erp_central_evolucao_evidencia_obrigatoria.sql`; migration version `20261206231657`.
+- RPC `erp_central_evolucao_mudar_situacao` continua SECURITY INVOKER, mantém grants e RLS existentes e rejeita conclusão sem evidência. Teste SQL não mutável passou.
+- 20 itens LOOP-001..020 persistidos; 1 em andamento, 19 pendentes, 0 concluídos.
+- Matriz de testes restaurada/atualizada em `docs/engineering/TEST_MATRIX.md`. A matriz explicita que não há script `test` no package e que os testes de integração dependem de ambiente de teste; CI verde não prova os cenários manuais.
+- PR #362 continua draft e depende da PR #361; nenhuma integração em main.
