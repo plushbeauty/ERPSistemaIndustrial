@@ -1,10 +1,10 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-04
- * @REVISAO: REV-HOME-HOTSPOTS-LOGIN-MODAL-20261204-03
+ * @DATA_REVISAO_APROVACAO: 2026-12-07
+ * @REVISAO: REV-HOME-MODULOS-COMPLETOS-20261207-01
  * @FINALIDADE: Exibir a arte institucional única, abrir detalhes flutuantes dos módulos e login central.
- * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-04.
- * @REGISTRO_MUDANCAS: Hotspots acessíveis; modal de módulos; login central reutilizando Supabase Auth; rota /login abre a Home com o modal.
+ * @STATUS_APROVACAO: APROVADA PELO PROPRIETÁRIO EM 2026-12-07; home preservada e catálogo completo de rotinas reais registrado no modal flutuante.
+ * @REGISTRO_MUDANCAS: Hotspots e login central preservados; detalhes flutuantes passaram a listar todos os itens dos catálogos setoriais reais; nenhum conteúdo genérico de fallback.
  *
  * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
  * Não há rotação automática, temporizador, indicadores ou slides alternados.
@@ -111,30 +111,154 @@ const imageHotspots = [
 
 type ModuleDetail = { items: string[]; flow: string[]; results: string[] }
 
+/**
+ * Conteúdo conferido com os catálogos setoriais de TabletModulos e com as rotas do AppEntryV2.
+ * Cada item abaixo corresponde a uma rotina/tela real; não usar resumo genérico como substituto.
+ */
 const moduleDetails: Record<string, ModuleDetail> = {
-  pcp: { items: ['Planejamento e programação das ordens de produção', 'Capacidade de máquinas, turnos e recursos', 'Apontamentos, paradas, setup e perdas', 'Rastreabilidade e fechamento da produção'], flow: ['Planejar', 'Programar', 'Produzir', 'Apontar', 'Inspecionar', 'Fechar'], results: ['Ordens e quantidades produzidas', 'Eficiência e paradas', 'Perdas e refugo', 'Integração com estoque e qualidade'] },
-  estoque: { items: ['Consulta de saldo por item, lote e localização', 'Entradas, saídas e ajustes controlados', 'Inventário e acurácia de saldos', 'Materiais críticos e necessidade de reposição'], flow: ['Necessidade', 'Receber', 'Armazenar', 'Consumir', 'Inventariar'], results: ['Saldos disponíveis', 'Movimentações', 'Itens críticos', 'Histórico por lote'] },
-  qualidade: { items: ['Registro de não conformidade (RPNC) e triagem', 'Causa raiz com Ishikawa e plano de ação CAPA', 'Auditorias internas com evidências', 'Documentos controlados e revisões'], flow: ['Registrar', 'Triar', 'Analisar causa', 'Agir', 'Verificar eficácia'], results: ['Não conformidades abertas', 'Ações com prazo e responsável', 'Recorrência por peça e lote', 'Documentos vigentes'] },
-  recebimento: { items: ['Conferência de NF-e XML e itens', 'Validação de quantidades recebidas', 'Identificação e controle de lotes', 'Encaminhamento rastreável ao estoque'], flow: ['NF-e', 'Conferir', 'Identificar lotes', 'Registrar', 'Armazenar'], results: ['Recebimentos pendentes', 'Divergências', 'Lotes recebidos', 'Entrada rastreável'] },
-  compras: { items: ['Solicitações e requisições de compra', 'Cotação e acompanhamento de fornecedores', 'Pedidos, aprovações e prazos', 'Vínculo com recebimento e financeiro'], flow: ['Solicitar', 'Cotar', 'Aprovar', 'Comprar', 'Receber'], results: ['Pedidos abertos', 'Prazos de entrega', 'Fornecedores', 'Compras do período'] },
-  manutencao: { items: ['Cadastro e histórico de equipamentos', 'Planos preventivos e ordens corretivas', 'Registro de intervenções e paradas', 'Integração com máquinas e produção'], flow: ['Ativo', 'Planejar', 'Abrir ordem', 'Executar', 'Registrar'], results: ['Ordens abertas', 'Preventivas pendentes', 'Paradas', 'Disponibilidade'] },
-  fiscal: { items: ['Apuração e conferência de documentos fiscais', 'Classificação fiscal com base oficial', 'Emissão de NF-e e eventos', 'Obrigações acessórias por período'], flow: ['Operação', 'Documento', 'Validar', 'Apurar', 'Entregar'], results: ['Pendências fiscais', 'Documentos processados', 'Apuração do período', 'Razão e lançamentos'] },
-  financeiro: { items: ['Contas a pagar e a receber por empresa', 'Conciliação bancária com extrato importado', 'Custo industrial, margem e lucratividade', 'Auditoria de comissões e estornos'], flow: ['Lançar', 'Conciliar', 'Apurar', 'Analisar', 'Decidir'], results: ['Saldo e previsões', 'Diferenças de conciliação', 'Margem por produto e cliente', 'Resultado do período'] },
-  rh: { items: ['Colaboradores, cargos e jornada', 'Custo de hora por função e setor', 'Treinamentos e competências', 'Permissões por setor e posto de trabalho'], flow: ['Cadastrar', 'Escalar', 'Alocar', 'Apontar', 'Custear'], results: ['Quadro e turno', 'Custo de hora', 'Treinamentos válidos', 'Acessos por posto'] },
-  engenharia: { items: ['Fichas de processo do injetado ao montado', 'Roteiro de operações com tempos padrão', 'Estrutura de produto (BOM) e versões', 'Parâmetros de código e part number'], flow: ['Projetar', 'Estruturar', 'Rotear', 'Padronizar', 'Revisar'], results: ['Tempo padrão por operação', 'Estruturas e versões', 'Ficha técnica imprimível', 'Histórico de revisão'] },
-  'chao-fabrica': { items: ['Terminal de apontamento por posto', 'Contador de peças boas e refugo', 'Parada com motivo e tempo', 'Lote, operador e turno registrados'], flow: ['Selecionar máquina', 'Iniciar', 'Apontar', 'Registrar parada', 'Encerrar turno'], results: ['Produção em tempo real', 'Paradas e motivos', 'Refugo por operação', 'Avanço da ordem'] },
-  metrologia: { items: ['Medição dimensional com paquímetro digital', 'Tolerâncias e critérios de aceitação', 'Instrumentos, certificados e validade', 'Evidência vinculada ao lote'], flow: ['Medir', 'Comparar', 'Julgar', 'Registrar', 'Calibrar'], results: ['Medições e desvios', 'Instrumentos vencidos', 'Histórico por item', 'Evidência de inspeção'] },
-  documentos: { items: ['Repositório controlado de documentos do SGQ', 'Procedimentos, instruções de trabalho e registros', 'Revisões, vigência e obsoletos', 'Trilha de acesso por empresa'], flow: ['Elaborar', 'Aprovar', 'Publicar', 'Revisar', 'Tornar obsoleto'], results: ['Documentos vigentes', 'Revisões pendentes', 'Obsoletos arquivados', 'Acessos e evidências'] },
-  expedicao: { items: ['Separação e conferência de pedidos', 'Embalagem, romaneio e etiquetagem', 'Roteirização de carga e entrega', 'Comprovante de entrega (POD)'], flow: ['Separar', 'Conferir', 'Embalhar', 'Carregar', 'Entregar'], results: ['Pedidos prontos', 'Cargas e rotas', 'Volumes e cubagem', 'Entregas confirmadas'] },
-  indicadores: { items: ['Índices de produção, qualidade e estoque', 'Custo, margem e resultado por período', 'Painéis por setor, máquina e produto', 'Base para a reunião de resultados'], flow: ['Coletar', 'Consolidar', 'Comparar', 'Decidir'], results: ['Eficiência e OEE', 'Refugo e retrabalho', 'Acurácia de estoque', 'Margem industrial'] },
-  comissoes: { items: ['Regras por vendedor, produto e período', 'Cálculo sobre faturamento e metas', 'Perfil do vendedor e custo de hora', 'Auditoria antes do pagamento'], flow: ['Regra', 'Faturar', 'Calcular', 'Auditar', 'Pagar'], results: ['Base de cálculo', 'Comissão apurada', 'Divergências', 'Histórico de pagamento'] },
+  pcp: {
+    items: [
+      'Central PCP', 'Ordens de Produção (OP)', 'Cadastro de Moldes / Ferramentaria',
+      'Troca de Molde / Setup', 'Controle de Moagem & Mistura', 'Fichas de processo',
+      'Roteiro de operações', 'Carga e capacidade', 'Programação Finita · Gantt',
+      'Agenda de Máquinas', 'Sequenciamento', 'Planejamento Industrial', 'MRP II',
+      'Apontamentos de Produção', 'Paradas e Setup', 'Execução Industrial',
+      'Dashboard OEE', 'Auditoria PCP',
+    ],
+    flow: ['Planejamento industrial', 'Carga e capacidade', 'Programação Gantt', 'Sequenciamento', 'Execução da OP', 'Apontamentos e auditoria'],
+    results: ['Ordens e materiais planejados', 'Ocupação e agenda das máquinas', 'Peças produzidas e refugadas', 'Paradas, setup e OEE'],
+  },
+  estoque: {
+    items: [
+      'Auditoria de saldos', 'Balanço de estoque', 'Regras de depreciação',
+      'Movimentações de Estoque', 'Recebimento de Materiais', 'Saldos',
+      'Ajustes', 'Separação', 'Etiquetas', 'Endereços', 'Validade e Lotes',
+      'Rastreabilidade', 'Curva ABC',
+    ],
+    flow: ['Receber material', 'Identificar lote e endereço', 'Movimentar ou transferir', 'Separar para pedido/OP', 'Inventariar e auditar'],
+    results: ['Saldo por produto, lote e endereço', 'Entradas, saídas e ajustes', 'Materiais separados e disponíveis', 'Validade, rastreabilidade e curva ABC'],
+  },
+  recebimento: {
+    items: ['Recebimentos', 'Recebimento de Materiais', 'NF-e de entradas'],
+    flow: ['Receber documento fiscal', 'Conferir material e quantidades', 'Identificar lotes', 'Registrar entrada no estoque'],
+    results: ['Recebimentos registrados', 'Divergências de conferência', 'Lotes recebidos', 'Entradas vinculadas ao documento fiscal'],
+  },
+  qualidade: {
+    items: [
+      'Visão geral do SGQ', 'Certificado de Qualidade', 'RPNC · formulário único por abas',
+      'Painel de não conformidades', 'Acompanhamento de RNC', 'Metodologia 8D',
+      'FMEA (AIAG) · matriz de risco', 'Plano de Controle (CPP)', 'Mapa de Processo',
+      'CEP / cartas de controle', 'Inspeções de lotes', 'Inspeção em processo',
+      'Templates de inspeção', 'Especificações técnicas', 'Liberação de lotes',
+      'Quarentena de lotes', 'Genealogia de lotes', 'Fichas de processo',
+      'Controle de Alteração de Documentos', 'GED · Documentos da Qualidade',
+      'Editor de Documentos do SGQ', 'Procedimentos e PDFs', 'Lista mestra de documentos',
+      'Instruções de trabalho', 'Assinatura de instruções', 'Auditorias da Qualidade',
+      'Auditorias internas da planta', 'Auditoria 5S', 'Equipamentos de medição',
+      'Calibração de instrumentos', 'Cadastro de instrumentos', 'Central de Metrologia',
+      'Análise de refugos e perdas', 'Gráficos de refugo', 'Relatórios do SGQ',
+      'Qualidade Industrial',
+    ],
+    flow: ['Registrar inspeção ou RPNC', 'Classificar e investigar a ocorrência', 'Analisar causa com 8D/FMEA', 'Definir ações CAPA', 'Verificar eficácia', 'Liberar ou manter lote em quarentena'],
+    results: ['RPNCs por situação, responsável e prazo', 'Riscos FMEA e controles CPP', 'Inspeções, CEP e certificados', 'Lotes liberados, bloqueados e rastreados', 'Calibrações e instrumentos válidos', 'Auditorias e documentos vigentes'],
+  },
+  manutencao: {
+    items: ['Central de Manutenção', 'Ordens de Serviço', 'Cronograma Preventivo', 'Indicadores'],
+    flow: ['Cadastrar/selecionar ativo', 'Programar preventiva', 'Abrir ordem de serviço', 'Executar intervenção', 'Registrar encerramento'],
+    results: ['Ordens abertas e encerradas', 'Preventivas previstas e pendentes', 'Histórico de intervenções', 'Indicadores de manutenção'],
+  },
+  fiscal: {
+    items: [
+      'Central Fiscal', 'IBS/CBS · NT 2026.005', 'Emissão de NF-e', 'Ano fiscal',
+      'Classificação fiscal', 'Auditoria documental', 'Estorno de lançamentos',
+      'Painel razão geral', 'Carteira NF-e', 'Pendências NF-e',
+      'Previsão de Caixa Fiscal', 'Regras e Impostos', 'Validação de Compras',
+    ],
+    flow: ['Classificar operação e imposto', 'Validar documento', 'Emitir ou receber NF-e', 'Conferir IBS/CBS e pendências', 'Apurar e auditar'],
+    results: ['NF-e emitidas e recebidas', 'Pendências e rejeições', 'Classificação e parâmetros tributários', 'Apuração por período', 'Razão e estornos auditáveis'],
+  },
+  financeiro: {
+    items: [
+      'Central Financeira', 'Fluxo de Caixa', 'Conciliação Bancária', 'Importar Extratos',
+      'Contas a Pagar', 'Contas a Receber', 'Caixa', 'Notas de Débito',
+      'Central de Títulos', 'Centro de Custos', 'DRE Gerencial', 'Plano de Contas',
+      'Retificação Auditável', 'Lucratividade', 'Razão Geral',
+      'Auditoria de Comissões', 'Cadastro de Decimais',
+    ],
+    flow: ['Registrar títulos e lançamentos', 'Importar e conciliar extratos', 'Controlar caixa e vencimentos', 'Apurar custos e resultado', 'Auditar e retificar'],
+    results: ['Contas a pagar e receber', 'Saldo e projeção de caixa', 'Diferenças de conciliação', 'Custos, margens e DRE', 'Razão e trilha de auditoria'],
+  },
+  compras: {
+    items: [
+      'Central de Compras', 'Solicitação de Compra', 'Requisições',
+      'Análise de Preços', 'RFQ / Cotações', 'Suprimentos',
+      'Recebimento de Materiais', 'Fornecedores', 'Relatórios',
+    ],
+    flow: ['Solicitar material', 'Gerar requisição', 'Cotar fornecedores', 'Analisar preços e aprovar', 'Acompanhar pedido e recebimento'],
+    results: ['Solicitações e requisições', 'Cotações comparadas', 'Fornecedores homologados', 'Pedidos e prazos', 'Relatórios de compras'],
+  },
+  vendas: {
+    items: [
+      'Dashboard Comercial', 'Novo Pedido', 'Status do Pedido', 'PDV / Venda Rápida',
+      'Clientes', 'Lista de Preços', 'Orçamentos', 'Expedição', 'Relatórios',
+    ],
+    flow: ['Consultar cliente e preço', 'Preparar orçamento', 'Registrar pedido', 'Acompanhar status', 'Encaminhar para expedição'],
+    results: ['Pedidos e carteira comercial', 'Orçamentos e análise de custos', 'Preços por cliente', 'Metas e relatórios de vendas', 'Situação dos pedidos'],
+  },
+  comissoes: {
+    items: ['Regras de Comissão', 'Cálculo de Comissão', 'Perfil do Vendedor', 'Auditoria de Comissões'],
+    flow: ['Configurar regra', 'Vincular perfil do vendedor', 'Calcular comissão', 'Conferir auditoria'],
+    results: ['Regras vigentes', 'Base e cálculo por vendedor', 'Comissões apuradas', 'Divergências auditadas'],
+  },
+  rh: {
+    items: [
+      'Gestão de Pessoas', 'Funcionários', 'Turnos e Escalas', 'Ponto e Presença',
+      'Treinamentos', 'Avaliações', 'Ausências', 'EPIs',
+    ],
+    flow: ['Cadastrar colaborador', 'Definir turno e escala', 'Registrar presença e ausências', 'Controlar treinamentos', 'Registrar entrega de EPI'],
+    results: ['Cadastro de funcionários', 'Jornadas e presença', 'Treinamentos e avaliações', 'Ausências', 'EPIs entregues'],
+  },
+  engenharia: {
+    items: [
+      'Central de Engenharia', 'Catálogo de Itens', 'BOM Mestre', 'Roteiros',
+      'Revisões BOM', 'Ficha de Engenharia', 'Fichas de Processo',
+    ],
+    flow: ['Cadastrar item', 'Estruturar BOM', 'Definir roteiro', 'Emitir ficha técnica', 'Controlar revisão'],
+    results: ['Catálogo de itens', 'Estruturas e componentes', 'Roteiros de fabricação', 'Fichas e revisões de engenharia'],
+  },
+  'chao-fabrica': {
+    items: [
+      'MES · Chão de Fábrica', 'Terminal da Máquina', 'Portal do Operador',
+      'Apontamento · Cartão de Ponto', 'Postos de Trabalho',
+    ],
+    flow: ['Selecionar máquina/posto', 'Identificar operador e OP', 'Iniciar produção', 'Apontar peças boas e refugo', 'Registrar parada e encerrar'],
+    results: ['Produção por máquina e OP', 'Apontamentos por operador e turno', 'Paradas e motivos', 'Refugo e desempenho do posto'],
+  },
+  metrologia: {
+    items: ['Equipamentos de medição', 'Calibração de instrumentos', 'Cadastro de instrumentos', 'Central de Metrologia'],
+    flow: ['Cadastrar instrumento', 'Definir faixa e resolução', 'Programar calibração', 'Registrar medição e certificado'],
+    results: ['Instrumentos cadastrados', 'Validade de calibração', 'Certificados e registros', 'Medições e desvios'],
+  },
+  documentos: {
+    items: [
+      'Controle de Alteração de Documentos', 'GED · Documentos da Qualidade',
+      'Editor de Documentos do SGQ', 'Procedimentos e PDFs',
+      'Lista mestra de documentos', 'Instruções de trabalho', 'Assinatura de instruções',
+    ],
+    flow: ['Elaborar documento', 'Controlar revisão', 'Submeter à aprovação', 'Publicar versão vigente', 'Registrar ciência de leitura'],
+    results: ['Documentos e revisões', 'Lista mestra', 'Procedimentos e instruções vigentes', 'Assinaturas e histórico de distribuição'],
+  },
+  expedicao: {
+    items: ['Expedição / Portaria', 'Roteirização de Expedição', 'Expedição NF-e', 'Romaneio de Carga', 'Impressão de Etiquetas'],
+    flow: ['Separar pedido', 'Conferir volumes', 'Emitir documentação', 'Montar romaneio e rota', 'Registrar saída/entrega'],
+    results: ['Pedidos expedidos', 'Volumes e etiquetas', 'Romaneios e rotas', 'Documentos fiscais de expedição'],
+  },
+  indicadores: {
+    items: ['Painel da Diretoria', 'Vendas · gráficos', 'PCP · Dashboard OEE', 'Qualidade · RNC'],
+    flow: ['Consolidar dados dos setores', 'Analisar indicadores por período', 'Identificar desvios', 'Acompanhar ações'],
+    results: ['Indicadores executivos', 'OEE e desempenho da produção', 'Gráficos comerciais', 'RNCs e alertas de qualidade'],
+  },
 }
-
-const genericDetail = (m: Module): ModuleDetail => ({
-  items: [m.description, 'Cadastros e consultas do processo', 'Acompanhamento de etapas e pendências', 'Integração com as áreas conectadas do ERP'],
-  flow: ['Cadastrar', 'Planejar', 'Executar', 'Conferir', 'Acompanhar'],
-  results: ['Status do processo', 'Pendências', 'Histórico', 'Integrações relacionadas'],
-})
 
 /**
  * Capturas reais do sistema publicado. Enquanto a foto não existe, a moldura do navegador
@@ -341,7 +465,7 @@ export default function PublicIndustrialHome() {
           {selectedModule ? (() => {
             const m = selectedModule
             const Icon = m.Icon
-            const d = moduleDetails[m.key] ?? genericDetail(m)
+            const d = moduleDetails[m.key]
             return <>
               <div className="ph-detail-head">
                 <span className="ph-module-icon"><Icon size={22} /></span>
@@ -451,7 +575,7 @@ export default function PublicIndustrialHome() {
     {moduleDialogOpen && selectedModule && (() => {
       const m = selectedModule
       const Icon = m.Icon
-      const detail = moduleDetails[m.key] ?? genericDetail(m)
+      const detail = moduleDetails[m.key]
       const route = moduleRoutes[m.key]
       return (
         <div
