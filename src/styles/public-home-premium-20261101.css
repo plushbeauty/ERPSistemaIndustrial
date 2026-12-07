@@ -414,3 +414,17 @@
   .ph-carousel-grid { animation: none; }
   .ph-carousel-slide { transition: none; }
 }
+
+
+/* REV-HOME-CTA-PLANOS-TEXTO-BRANCO-20261207-01 — CTA de comparação abre a página com preços. */
+.ph-plans-link .ph-ghost {
+  border-color: #123B50;
+  background: #123B50;
+  color: #fff !important;
+}
+.ph-plans-link .ph-ghost:hover,
+.ph-plans-link .ph-ghost:focus-visible {
+  border-color: #0B2837;
+  background: #0B2837;
+  color: #fff !important;
+}

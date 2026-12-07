@@ -1,7 +1,7 @@
 ---
 AUTOR: FernandoSch
-DATA_REVISAO_APROVACAO: 2026-12-04
-REVISAO: REV-PADRAO-VISUAL-SYSNQRA-OURO-2026-02
+DATA_REVISAO_APROVACAO: 2026-12-07
+REVISAO: REV-PADRAO-VISUAL-SYSNQRA-OURO-2026-03
 STATUS_APROVACAO: PADRAO VISUAL DE REFERENCIA — PRESERVAR
 ---
 
@@ -84,3 +84,62 @@ Este é o documento visual que deve permanecer como referência visual única do
 - A referência histórica de geometria de formulários está em `src/components/industrial/forms/industrialFormStyles.ts`; sua presença não significa que todas as páginas já a utilizam.
 - O shell e os estilos globais existentes devem ser tratados como componentes compartilhados com análise de impacto.
 - O padrão não substitui os locks executáveis de `scripts/verify-official-screens-lock.mjs` e `scripts/verify-approved-ui-lock.mjs`.
+
+
+## 10. Plano controlado de aplicação e auditoria página por página
+
+**Data de início:** 2026-12-07  
+**Revisão do plano:** REV-AUDITORIA-VISUAL-PAGINA-A-PAGINA-20261207-01  
+**Responsável:** FernandoSch / Engenharia SYSNQRA  
+**Estado:** EM EXECUÇÃO — nenhuma página recebe status de aprovada apenas por constar no menu ou catálogo Tablet.
+
+### 10.1 Referência visual de trabalho
+
+A página executiva preparada no computador, `src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx`, é referência de composição visual quando estiver presente na branch de trabalho: hierarquia de título e contexto, indicadores organizados, áreas funcionais claras e navegação objetiva. Antes de reaproveitar componentes, conferir o arquivo e sua rota na branch; não presumir que a referência existe em todos os branches.
+
+Manter a identidade SYSNQRA definida neste documento. Não copiar dados, consultas, permissões ou regras de negócio da referência para outras telas. Indicadores devem continuar vindo das fontes reais do módulo, com distinção entre zero, vazio, carregamento e erro.
+
+### 10.2 Ficha obrigatória em cada página alterada
+
+Toda página efetivamente revisada deve registrar no cabeçalho do próprio arquivo:
+- `@AUTOR: FernandoSch`
+- `@DATA_REVISAO_APROVACAO: AAAA-MM-DD`
+- `@REVISAO: REV-[AREA]-[TELA]-AAAAMMDD-NN`
+- `@STATUS_APROVACAO: EM AUDITORIA`, `PADRAO VISUAL APLICADO — AGUARDANDO HOMOLOGAÇÃO` ou `APROVADA PELO PROPRIETÁRIO`, conforme o estado real.
+
+A revisão deve explicar o que mudou e o que foi preservado. Não escrever “aprovada” sem homologação explícita do proprietário. Em componentes Tablet e seus catálogos, registrar a mesma revisão correlacionada e indicar a página/rota do sistema a que pertencem.
+
+### 10.3 Sequência de auditoria por página
+
+Para cada página, executar nesta ordem:
+1. Identificar rota real, arquivo, imports, componentes compartilhados e entrada Tablet correspondente.
+2. Capturar/inspecionar o estado visual atual em desktop e tablet; registrar defeitos concretos de hierarquia, densidade, contraste, overflow, campos, tabelas, modais e estados.
+3. Conferir todos os itens do setor com telas e rotas reais no roteador. Não substituir itens específicos por atalhos genéricos; não criar rotas fictícias.
+4. Aplicar apenas correções visuais autorizadas, preservando Supabase, RLS, RBAC, empresa_id, validações, cálculos e fluxos.
+5. Registrar revisão e data na página e nos componentes Tablet alterados.
+6. Executar type-check, lint, contratos, lock de telas oficiais e build aplicável.
+7. Conferir novamente a renderização em desktop/tablet e navegação por teclado/toque.
+8. Atualizar o quadro abaixo com evidências e estado verdadeiro; só então avançar para a próxima página.
+
+### 10.4 Quadro mestre de execução
+
+| Ordem | Área / página | Página do sistema | Entrada Tablet / setor | Estado |
+|---|---|---|---|---|
+| 01 | Referência visual executiva | `src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx` | Diretoria | Localizar na branch e validar rota; referência, não aprovação automática |
+| 02 | Qualidade / SGQ | `src/pages/QualidadeCentralTablet.tsx` e páginas SGQ vinculadas | `TabletModulos/Qualidade` | Inventário iniciado; auditoria visual pendente |
+| 03 | PCP | páginas `src/pages/pcp/` | `TabletModulos/PCP` | Inventário e validação visual pendentes |
+| 04 | Compras | páginas `src/pages/compras/` | `TabletModulos/Compras` | Inventário e validação visual pendentes |
+| 05 | Fiscal | páginas `src/pages/Fiscal/` | `TabletModulos/Fiscal` | Inventário e validação visual pendentes |
+| 06 | Estoque / Almoxarifado | páginas `src/pages/estoque/` | `TabletModulos/Estoque` | Pendente |
+| 07 | Financeiro | páginas `src/pages/Financeiro/` | `TabletModulos/Financeiro` | Pendente |
+| 08 | Comercial / Vendas | páginas comerciais | `TabletModulos/Comercial` | Pendente |
+| 09 | Engenharia / Chão de Fábrica | páginas de engenharia e MES | pastas setoriais correspondentes | Pendente |
+| 10 | Manutenção, RH, Controladoria e Configurações | páginas de cada área | pastas setoriais correspondentes | Pendente |
+
+### 10.5 Regra de entrega e distribuição Tablet
+
+A revisão de uma página operacional deve verificar também sua entrada Tablet do setor. Quando houver uma tela Tablet própria, ela deve ser ligada à página real do sistema e à permissão correta, mantendo a navegação e o contexto de operação. Não basta adicionar um cartão ao catálogo. Se não existir uma página Tablet própria, registrar como pendência; não marcar como entregue. A conclusão da página web e da experiência Tablet deve ser evidenciada separadamente.
+
+### 10.6 Proteção
+
+Este plano não altera hashes nem aprova telas oficiais automaticamente. Não enfraquecer `verify:official-screens-lock`, `verify:approved-ui-lock` ou `verify:production`. Se a tela estiver protegida e a alteração exigir nova homologação/hash, parar essa tela e solicitar autorização explícita antes de alterar o manifesto.

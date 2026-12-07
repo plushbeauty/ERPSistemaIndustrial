@@ -202,3 +202,42 @@ A escolha deve considerar municípios de emissão, volume mensal, custo por docu
 - Serviço oficial de emissão NFS-e padrão nacional e credenciamento para API: https://www.gov.br/pt-br/servicos/emitir-nota-fiscal-de-servico-eletronica
 
 **Situação final:** especificação registrada. Nenhuma tela, migration, integração, credencial ou emissão NFS-e foi criada ou executada por este documento.
+
+
+---
+
+## Registro de próxima etapa — retomada do módulo Fiscal
+
+**Data do registro:** 07/12/2026  
+**Revisão deste registro:** REV-FISCAL-ROADMAP-NFSE-20261207-01  
+**Origem:** especificação funcional e técnica fornecida pelo proprietário em 08/11/2026, revisão `REV-NFSE-ESPEC-20261108-01`.  
+**Estado:** DOCUMENTADO NO ROADMAP — AGUARDANDO DECISÃO — NÃO IMPLEMENTAR.
+
+### Objetivo da próxima etapa fiscal
+
+Quando o proprietário autorizar a retomada do módulo Fiscal, iniciar pela análise e planejamento da NFS-e nacional com DPS como documento de origem, carteira fiscal, eventos e integração com faturamento/financeiro, conforme a especificação de origem. Este registro é uma fila de trabalho e não habilita emissão.
+
+### Ordem obrigatória antes de desenvolver
+
+1. **Revalidar a documentação oficial vigente:** leiautes, XSD, domínios, manual, endpoints e regras do ambiente de produção restrita. Não assumir que versão, endpoint ou autenticação descritos em rascunhos antigos continuam válidos.
+2. **Resolver a decisão de arquitetura com o proprietário:** SEFIN Nacional diretamente ou provedor intermediário (Focus NFe/Webmania ou outro escolhido formalmente). Não fixar SEFIN direto, Notaas ou outro provedor por inferência.
+3. **Auditar o Fiscal existente no checkout e no Supabase remoto:** tabelas, migrations aplicadas, RLS, RBAC, helpers de tenant, Edge Functions, carteira NF-e/NFS-e, faturamento, contas a receber, auditoria e integrações. Distinguir código local de schema realmente implantado.
+4. **Produzir desenho de dados e contratos aditivos:** DPS/documento NFS-e, eventos, numeração/idempotência, XML/payload original, armazenamento privado e hashes, histórico de estados e conciliação. Evitar duplicar estruturas fiscais existentes.
+5. **Definir segurança e operação:** isolamento por `empresa_id`, autorização no servidor, segredos/certificados exclusivamente server-side, ambientes separados, rotação e trilha de acesso. Nunca expor `service_role`, certificado ou chave privada ao navegador.
+6. **Planejar testes e homologação:** DPS válida/rejeitada, consulta, timeout/comunicação indeterminada, idempotência, cancelamento/substituição, conciliação financeira, permissões e isolamento multiempresa.
+7. **Só após decisão e autorização explícitas:** implementar em etapas pequenas, com migration aditiva, validação local/CI, inspeção visual da tela, teste no ambiente de homologação e aprovação antes de produção.
+
+### Critérios para liberar a implementação
+
+- Decisão formal do provedor/rota de integração registrada.
+- Documentação e XSD vigentes identificados e versionados.
+- Schema remoto e migrations aplicadas confirmados.
+- Contrato de autenticação, credenciamento, certificados e ambientes validado.
+- Modelo de dados sem duplicidade e com isolamento/RLS/RBAC demonstrados.
+- Fluxos de DPS, autorização, rejeição, comunicação indeterminada e eventos definidos.
+- Conciliação com faturamento e contas a receber aprovada.
+- Plano de testes de homologação e critérios de produção aprovados.
+
+### Limites deste registro
+
+Este registro **não** cria tela, rota, migration, tabela, RPC, Edge Function, credencial, certificado ou emissão. Não escolhe provedor. Não autoriza mudança de status fiscal, transmissão ou produção. A especificação original permanece como requisito do proprietário; propostas técnicas adicionais no documento devem ser revalidadas e não são decisões aprovadas automaticamente.

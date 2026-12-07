@@ -2189,11 +2189,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "c2e0f94ee01af3145071828c4eaa0a57f88b2e71",
+      "sha": "700bf69a70dfdaa5ea353ca0dbc92971e845c81f",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-MODULOS-COMPLETOS-20261207-01 — modal flutuante lista as rotinas reais dos catálogos setoriais; home e imagem principal preservadas",
+      "aprovadaEm": "2026-12-07",
+      "statusAprovacao": "APROVADA PELO PROPRIETÁRIO EM 2026-12-07; conteúdo e hash congelados após inclusão dos módulos reais e correção de contraste do CTA de planos."
     },
     {
       "path": "src/styles/industrial-login.css",
