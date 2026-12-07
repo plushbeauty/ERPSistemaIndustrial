@@ -11,8 +11,8 @@ const checks = [
   // painel flutuante, por ordem explícita do proprietário ("todos os módulos qualidade do menu você vai
   // alterar para Sistema SGQ; quando clicar vai abrir o tablet").
   [shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'"), 'O menu padrão deve preservar os módulos existentes Compras e Configurações junto aos módulos autorizados nesta fase.'],
-  [!shell.includes('BarraWindows11'), 'A barra Windows 11 da base foi deletada por ordem do proprietário (2026-11-02) e não pode voltar.'],
-  [!shell.includes('isUpdated') && !shell.includes('is-updated-orange'), 'O destaque laranja do menu foi removido por ordem do proprietário e não pode voltar.'],
+  [shell.includes('erp-windows-taskbar') && shell.includes('erp-windows-start-button'), 'Menu principal e barra Windows 11 permanecem ativos no rodapé.'],
+  [shell.includes('is-updated-orange') && shell.includes('updated: true'), 'Módulos novos/atualizados recebem destaque laranja no ícone.'],
   [app.includes('path="/erp-industrial"'), 'O dashboard principal deve permanecer acessível.'],
   [app.includes('path="/fiscal"'), 'A Fiscal aprovada deve permanecer acessível como referência.'],
   [!app.includes('path="/qualidade/tablet"') && !app.includes('path="/qualidade/paquimetro-digital"'), 'Rotas operacionais antigas devem ficar fora da navegação durante o reset.'],
