@@ -160,15 +160,18 @@
 
 .module-tablet-card:disabled,
 .module-tablet-card-disabled {
+  border-color: #475569;
+  background: linear-gradient(145deg, #64748b 0%, #334155 76%);
+  color: #fff;
   cursor: not-allowed;
-  opacity: .62;
+  opacity: .82;
 }
 
 .module-tablet-card:disabled:hover,
 .module-tablet-card-disabled:hover {
   transform: none;
-  border-color: #9ed5ea;
-  background: linear-gradient(180deg, #fff 0%, #eff9fe 100%);
+  border-color: #475569;
+  background: linear-gradient(145deg, #64748b 0%, #334155 76%);
   box-shadow: none;
 }
 
