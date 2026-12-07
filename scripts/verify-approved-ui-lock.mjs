@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs'
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
-const home = read('src/PublicIndustrialHomeRedesign.tsx')
+const home = read('src/PublicIndustrialHome.tsx')
 const auth = read('src/IndustrialLoginDirect.tsx')
 const demo = read('src/pages/CadastroProdutoDemo.tsx')
 const uiAudit = read('scripts/audit-erp-ui-standardization.mjs')
