@@ -14,8 +14,8 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Edit3, FilePlus2, MailCheck, Paperclip, Plus, Save, Search, Trash2, XCircle, Printer } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import VendasLayout from './VendasLayout'
 
 type Cliente={id:string;codigo:string|null;nome:string;documento:string|null}

@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Paperclip, Plus, Trash2 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
+import { supabase } from '../../lib/supabaseClient'
 import VendasLayout from './VendasLayout'
 
 type Produto={id:string;codigo:string;nome:string;preco_venda:number|null}

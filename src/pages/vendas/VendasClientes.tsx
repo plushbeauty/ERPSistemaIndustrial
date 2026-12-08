@@ -6,9 +6,9 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Building2, Check, MapPin, Pencil, Plus, RefreshCw, Search, Trash2, Truck, UserRound } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import EntityCodeLookup, { type LookupRecord } from '../components/industrial/EntityCodeLookup'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import EntityCodeLookup, { type LookupRecord } from '../../components/industrial/EntityCodeLookup'
 import VendasLayout from './VendasLayout'
 
 type Client = {

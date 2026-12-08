@@ -9,8 +9,8 @@ import {
   Barcode, CheckCircle2, CreditCard, Minus, Package, Plus, RefreshCw,
   Search, ShoppingCart, Trash2, Wallet, X,
 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import VendasLayout from './VendasLayout'
 
 type Product = {

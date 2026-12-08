@@ -6,8 +6,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Save } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import VendasLayout from './VendasLayout'
 
 type Product = {

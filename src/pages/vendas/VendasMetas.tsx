@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react'
 import { Plus, Save } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
+import { supabase } from '../../lib/supabaseClient'
 import VendasLayout from './VendasLayout'
 
 type Func={id:string;nome:string;matricula:string|null}

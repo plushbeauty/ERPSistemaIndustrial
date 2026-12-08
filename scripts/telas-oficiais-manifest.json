@@ -660,7 +660,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/DashboardComercial.tsx",
+      "path": "src/pages/vendas/DashboardComercial.tsx",
       "sha": "75a9335681276a0c858a1b7f26dacf04ea4875a5",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1060,7 +1060,7 @@
       "statusAprovacao": "REGRAS CONFERIDAS NAS MIGRATIONS E NA EDGE FUNCTION emitir-nfe · VALIDAÇÃO ESTÁTICA (TYPECHECK, LINT, GUARDS, BUILD) · HOMOLOGAÇÃO NA SEFAZ PENDENTE DE CERTIFICADO DIGITAL E CREDENCIAIS DO CLIENTE"
     },
     {
-      "path": "src/pages/NovoPedido.tsx",
+      "path": "src/pages/vendas/NovoPedido.tsx",
       "sha": "ae54c4c2c4660fe9660db74efd0c2c4ae85302d3",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1612,7 +1612,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/TabelaPrecos.tsx",
+      "path": "src/pages/vendas/TabelaPrecos.tsx",
       "sha": "1d0f46bcf72c58531a6ea49ee7f73a072b69ffa2",
       "autor": "FernandoSch",
       "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — a tabela parava em 5000 SKUs e o reajuste em lote alcançava só o trecho carregado. Agora percorre todos os SKUs ativos da empresa por paginação.",
@@ -1644,7 +1644,7 @@
       "statusAprovacao": "CORRECAO DO HTTP 400 DO POSTGREST, AUTORIZADA PELO PROPRIETARIO EM 2026-11-05 (introspecao real do PostgreSQL)"
     },
     {
-      "path": "src/pages/VendasAnaliseCustos.tsx",
+      "path": "src/pages/vendas/VendasAnaliseCustos.tsx",
       "sha": "2455600788bd5260ae391f95902696a813fd6f98",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1652,7 +1652,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasCatalogoDigital.tsx",
+      "path": "src/pages/vendas/VendasCatalogoDigital.tsx",
       "sha": "fe54067d1e50ad21e1190910cc194c2569d2ed6d",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1660,7 +1660,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasCatalogoDigitalGestao.tsx",
+      "path": "src/pages/vendas/VendasCatalogoDigitalGestao.tsx",
       "sha": "34a0e4251cc87d75cd6a68dc0164fd31f0a98bbd",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1668,7 +1668,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasCentral.tsx",
+      "path": "src/pages/vendas/VendasCentral.tsx",
       "sha": "2f257ff8cc8e9f2d73b27d5613739c1625fe1d13",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1676,7 +1676,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasClientes.tsx",
+      "path": "src/pages/vendas/VendasClientes.tsx",
       "sha": "127a545bb3e56ad929d572154bc4b268e4829060",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1684,7 +1684,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasDashboardGraficos.tsx",
+      "path": "src/pages/vendas/VendasDashboardGraficos.tsx",
       "sha": "159152a50bd79f6e9d34f4c7ac65b1cda07962ef",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-DASHBOARD-VENDAS-DADOS-REAIS-20261109-01 — ordem explícita do proprietário em 2026-11-09: indicadores e quatro gráficos de pedidos reais; filtros por empresa e período; exclusão explícita de homologação/teste; sem dados fictícios. REV-VENDAS-CLIENTES-NOME-20261109-02 — cliente agora é resolvido por erp_clientes da mesma empresa; cartões de status não filtrados foram removidos desta tela.",
@@ -1692,7 +1692,7 @@
       "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-09 — commit individual registrado; build pendente; sem pedidos comerciais reais no período consultado."
     },
     {
-      "path": "src/pages/VendasLayout.tsx",
+      "path": "src/pages/vendas/VendasLayout.tsx",
       "sha": "7777f163d117c84a5d231fe155b42268554cc63d",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1700,7 +1700,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasMetas.tsx",
+      "path": "src/pages/vendas/VendasMetas.tsx",
       "sha": "dc9ccb586e8b39611efdb2a3a72b79f55fe5252b",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1708,7 +1708,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasPDV.tsx",
+      "path": "src/pages/vendas/VendasPDV.tsx",
       "sha": "73e3b3a32972bf9b96608d09346b734abf9e9329",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1716,7 +1716,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasPedidoStatus.tsx",
+      "path": "src/pages/vendas/VendasPedidoStatus.tsx",
       "sha": "ae6e8decdbb552e17c136feeb444fc6a5dab2dc5",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
@@ -1724,7 +1724,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasRelatorios.tsx",
+      "path": "src/pages/vendas/VendasRelatorios.tsx",
       "sha": "ce342411d419dbb1a7949eb14679cc41b532bb35",
       "autor": "FernandoSch",
       "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — o faturamento do relatório somava apenas os últimos 2000 pedidos; empresa acima disso via o total menor que o real, sem aviso. A leitura passou a cobrir todos os pedidos da empresa por paginação.",
@@ -1732,7 +1732,7 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/VendasTablet.tsx",
+      "path": "src/pages/vendas/VendasTablet.tsx",
       "sha": "a5fdd6cd1b86da7d446f88f228d6986e09450ea7",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",

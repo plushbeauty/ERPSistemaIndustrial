@@ -7,8 +7,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import VendasLayout from './VendasLayout'
 
 type Produto = { id: string; codigo: string; nome: string; grupo: string | null; preco_venda: number | null }

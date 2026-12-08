@@ -7,10 +7,10 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { BarChart3, BookOpen, ClipboardList, FilePlus2, LayoutDashboard, PackagePlus, PackageSearch, RefreshCw, Settings2, ShoppingCart, Target, Users } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import '../styles/synqra-workspace.css'
-import { SynqraLayoutProvider } from '../layout/SynqraLayoutContext'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import '../../styles/synqra-workspace.css'
+import { SynqraLayoutProvider } from '../../layout/SynqraLayoutContext'
 
 export type SalesNavItem = { label:string; href:string; icon:typeof LayoutDashboard }
 export type SalesNavSection = { label:string; items:SalesNavItem[] }
