@@ -397,8 +397,7 @@ export default function AppEntryV2() {
               <Route path="tablet/home" element={<TabletDashboard />} />
               <Route path="vendas" element={<DashboardComercial />} />
               <Route path="vendas/dashboard" element={<DashboardComercial />} />
-              <Route path="vendas/pdv" element={<VendasPDV />} />
-              <Route path="vendas/tablet" element={<VendasTablet />} />
+              <Route path="vendas/pdv" element={<VendasPDV />} />              <Route path="vendas/tablet" element={<VendasTablet />} />
               <Route path="vendas/novo-pedido" element={<PedidoVendaCompleto />} />
               <Route path="vendas/orcamentos" element={<VendasAnaliseCustos />} />
               <Route path="vendas/reajuste" element={<TabelaPrecos />} />
