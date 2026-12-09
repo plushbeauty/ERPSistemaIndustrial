@@ -820,12 +820,12 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/FinancasContasPagar.tsx",
-      "sha": "1ab0f6d708667be241c6dcc4a55271f201d8c1b3",
+      "path": "src/pages/Financeiro/titulos-pagar/FinancasContasPagar.tsx",
+      "sha": "6df04c101e708f3f3a1259101eda676099d22cc6",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-ORGANIZACAO-FINANCEIRO-TITULOS-PAGAR-20261209-01 — movida para a pasta oficial; integração com FinanceiroTitulos preservada.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "Reorganização estrutural autorizada pelo proprietário; componente de títulos de referência preservado."
     },
     {
       "path": "src/pages/FinanceiroCustoOP.tsx",

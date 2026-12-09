@@ -7,10 +7,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Camera, CreditCard, FileSpreadsheet, ScanLine, Wallet, CalendarRange } from 'lucide-react'
-import ERPHeader from '../components/layout/ERPHeader'
-import CompactButton from '../components/ui/CompactButton'
-import FinanceiroTitulos from './FinanceiroTitulos'
-import { supabase } from '../lib/supabaseClient'
+import ERPHeader from '../../../components/layout/ERPHeader'
+import CompactButton from '../../../components/ui/CompactButton'
+import FinanceiroTitulos from '../../FinanceiroTitulos'
+import { supabase } from '../../../lib/supabaseClient'
 
 type FinanceKind = 'PAGAR' | 'RECEBER'
 type Props = { kind?: FinanceKind }
