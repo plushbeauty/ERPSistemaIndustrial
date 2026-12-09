@@ -11,6 +11,37 @@ import { writeCompanyDocument, windowsSafeName } from '../../lib/companyDocument
 import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
 import type { Bloco } from '../../lib/report/documento'
 
+const escaparHtml = (valor: string) => valor.replace(/[&<>]/g, (caractere) => caractere === '&' ? '&amp;' : caractere === '<' ? '&lt;' : '&gt;')
+
+type CabecalhoDocumento = {
+  codigo: string
+  titulo: string
+  departamento: string
+  revisao: number
+  data: string
+  texto: string
+  logoDataUrl: string
+}
+
+/** Gera uma cópia HTML compatível com Word (.doc), sem substituir o relatório A4 controlado. */
+function documentoWord({ codigo, titulo, departamento, revisao, data, texto, logoDataUrl }: CabecalhoDocumento): string {
+  const linhas = escaparHtml(texto).replace(/\r\n/g, '\n').split('\n').map(linha => `<p style="margin:0 0 6pt">${linha || '&nbsp;'}</p>`).join('')
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">`
+    + `<head><meta charset="utf-8" /><title>${escaparHtml(codigo)} ${escaparHtml(titulo)}</title>`
+    + `<style>@page{size:A4;margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}table{border-collapse:collapse;width:100%}`
+    + `td,th{border:1.5pt solid #111;padding:5pt;font-size:9pt;text-transform:uppercase}th{background:#eee;text-align:left}`
+    + `.rotulo{font-size:7.5pt;letter-spacing:.5pt;color:#444}.rev{font-size:9pt;font-weight:bold}.logo{width:26%;text-align:center}`
+    + `p{margin:0 0 6pt;line-height:1.35}.aviso{border:1.5pt dashed #666;background:#f2f2f2;padding:6pt;text-align:center;font-size:8pt;font-weight:bold}</style></head>`
+    + `<body><table><tr>`
+    + `<td class="logo">${logoDataUrl ? `<img src="${logoDataUrl}" alt="Logotipo" style="max-height:44pt;max-width:95%" />` : 'LOGOTIPO'}</td>`
+    + `<td colspan="2"><span class="rotulo">TÍTULO</span><br /><strong style="font-size:12pt">${escaparHtml(titulo) || 'SEM TÍTULO'}</strong></td>`
+    + `<td style="width:22%"><span class="rotulo">CÓDIGO</span><br /><strong>${escaparHtml(codigo) || '—'}</strong><br />`
+    + `<span class="rev">REV. ${revisao || 0} · ${escaparHtml(data) || 'NÃO HOMOLOGADA'}</span></td></tr>`
+    + `<tr><th colspan="4">DEPARTAMENTO: ${escaparHtml(departamento)} · CÓPIA LOCAL GERADA PELO SYSNQRA ERP &amp; SGQ INDUSTRIAL</th></tr></table>`
+    + `<p class="aviso">CÓPIA LOCAL PARA USO SEM INTERNET — AO VOLTAR A REDE, A REVISÃO VIGENTE É A DO BANCO DE DADOS</p>`
+    + `<div>${linhas}</div></body></html>`
+}
+
 type SecoesIT = { objetivo: string; alcance: string; fluxograma: string; diretrizes: string; registros: string }
 type RevisaoIT = { id: string; revisao: number; status: string; criado_em: string; responsavel: string | null; motivo_alteracao: string | null; data_vigencia: string | null }
 type AbaIT = 'cabecalho' | 'conteudo' | 'anexos' | 'aprovacao' | 'revisoes'
