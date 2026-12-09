@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-09
- * @REVISAO: REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-01
+ * @REVISAO: REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-02
  * @STATUS_APROVACAO: WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10;
  * DADOS PAGINADOS POR EMPRESA E PADRAO VISUAL TRANSVERSAL REV-REFERENCIA-TELAS-20261130-01
  */
@@ -12,9 +12,9 @@ import { supabase } from '../../lib/supabaseClient'
 
 type Row = { id: string; numero: string; cliente: string; produtos: string; faturamento: number; custo: number; custoCompleto: boolean }
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-const field = 'h-9 rounded-md border border-[#D3E3EA] bg-white px-3 text-[12px] text-slate-800 outline-none focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20'
+const field = 'h-[34px] rounded-md border border-[#D3E3EA] bg-white px-3 text-[12px] text-slate-800 outline-none focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20'
 const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wide text-slate-500'
-const action = 'inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-[12px] font-bold transition disabled:cursor-not-allowed disabled:opacity-50'
+const action = 'inline-flex h-[34px] items-center justify-center gap-2 rounded-md px-4 text-[12px] font-bold transition disabled:cursor-not-allowed disabled:opacity-50'
 
 export default function PainelLucratividade() {
   const navigate = useNavigate()
