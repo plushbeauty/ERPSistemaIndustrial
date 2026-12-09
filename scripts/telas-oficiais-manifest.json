@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
+      "sha": "31d7134ab457ca97d2cc83ed5bdcef50bc885f28",
       "autor": "FernandoSch",
-      "revisao": "REV-FICHA-TECNICA-CONSISTENCIA-20261127-01",
+      "revisao": "REV-FICHA-TECNICA-CONSISTENCIA-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Restaurada exatamente ao conteúdo previamente aprovado pelo proprietário; hash SHA-1 original preservado."
+      "statusAprovacao": "Comentários internos removidos; regras de validação, geração de SKU, gravação Supabase e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -1981,11 +1981,11 @@
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "8e674c343fff085addad8ac58739da6edd7ea4f0",
+      "sha": "0e52b85b88dda5344c1d1640a2d1d10bf4e98623",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-03",
+      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-04",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
+      "statusAprovacao": "Recuperação JSX autorizada; consultas, cálculos, permissões e isolamento empresarial preservados."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
