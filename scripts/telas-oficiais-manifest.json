@@ -2061,11 +2061,11 @@
     },
     {
       "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
-      "sha": "31f6ffbe03f01c349f5202e08b512a3f0a2bd95a",
+      "sha": "6f683c5d0b847ffd82df73826f920fd39169fe48",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-MES-JSX-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando monitoramento, apontamento de produção, parada e refugo; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
