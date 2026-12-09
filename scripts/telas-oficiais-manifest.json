@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
+      "sha": "058fe30e8c6ff5ce6d768777275edb5ce0806ae4",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto — hash sincronizado ao conteúdo já presente no HEAD main (2026-12-09)",
+      "revisao": "REV-FICHA-TECNICA-CONSISTENCIA-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Código preexistente preservado; entrada do manifesto sincronizada com HEAD main."
+      "statusAprovacao": "Revisão de nomenclatura em comentários; validações, fluxo de gravação e comportamento funcional preservados."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",

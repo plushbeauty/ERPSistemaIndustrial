@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-27
- * @REVISAO: REV-FICHA-PENTE-FINO-20261127-01 — trava contra duplo clique, Enter salva, mensagem de sucesso
+ * @REVISAO: REV-FICHA-TECNICA-CONSISTENCIA-20261209-01 — trava contra duplo clique, Enter salva, mensagem de sucesso
  *           não some antes de ser lida, campos numéricos vazios tratados, aviso quando não há regra de código
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-27: "FAZER PENTE FINO E ARRUMAR TUDO"
+ * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-27: revisar validações, fluxo de gravação e feedback de sucesso.
  * @DATA_REVISAO_ANTERIOR_2: 2026-11-03
  * @REVISAO_ANTERIOR_2: REV-CONTRATO-BANCO-20261103-01 — SKU gerado pela rotina erp_gerar_codigo; prévia respeita digitos_produto
  */
