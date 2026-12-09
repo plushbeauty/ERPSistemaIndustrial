@@ -252,286 +252,267 @@ export default function ControleMoagemMistura() {
   const confirmarMisturaRastreavel = async () => {
     if (!empresaId || !canEdit) return
     if (!codigoLoteMistura.trim() || !lotePrincipalVirgem.trim() || pesoTotalNum <= 0) {
-Use o código com cuidado.
-setError('Informe o Código do Lote de Mistura, o Lote Principal (Virgem) e o Peso Total (kg).')
-return
-}
-if (Math.abs(percentualTotalMistura - 100) > 0.01) {
-setError(A soma das porcentagens da mistura deve ser exatamente 100% (Atual: ${percentualTotalMistura.toFixed(1)}%).)
-return
-}
-setSaving(true)
-setError('')
-try {
-const componentesPayload = [
-{
-tipo_material: 'VIRGEM',
-lote_moido_id: null,
-codigo_lote: lotePrincipalVirgem.trim(),
-percentual: pctVirgemNum,
-peso_kg: pesoVirgemKg,
-},
-...recicladosAdicionados.map((r) => ({
-tipo_material: 'RECICLADO',
-lote_moido_id: r.lote_moido_id,
-codigo_lote: r.codigo_lote,
-percentual: r.percentual,
-peso_kg: r.peso_kg,
-})),
-]
-const { error: rpcErr } = await supabase.rpc('erp_prod_criar_mistura_rastreavel', {
-p_codigo_lote_mistura: codigoLoteMistura.trim(),
-p_lote_principal_virgem: lotePrincipalVirgem.trim(),
-p_produto_destino_codigo: produtoDestinoCodigo.trim() || null,
-p_peso_total_kg: pesoTotalNum,
-p_componentes: componentesPayload,
-})
-if (rpcErr) throw rpcErr
-setCodigoLoteMistura('')
-setLotePrincipalVirgem('')
-setProdutoDestinoCodigo('')
-setRecicladosAdicionados([])
-await carregarDados()
-} catch (err) {
-setError(err instanceof Error ? err.message : 'Erro ao gravar mistura rastreável.')
-} finally {
-setSaving(false)
-}
-}
-// Cálculo dos 4 KPIs reais
-const saldoMoidoTotalKg = lotesMoidos
-.filter((l) => l.status === 'DISPONIVEL')
-.reduce((acc, l) => acc + (Number(l.saldo_disponivel_kg) || 0), 0)
-const lotesAtivosCount = lotesMoidos.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0).length
-const misturasGeradasCount = new Set(rastreabilidadeList.map((r) => r.mistura_id)).size
-const mediaRecicladoPct =
-rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').length > 0
-? rastreabilidadeList
-.filter((r) => r.tipo_material === 'RECICLADO')
-.reduce((acc, r) => acc + Number(r.percentual), 0) /
-new Set(rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO').map((r) => r.mistura_id)).size
-: 0
-return (
-<div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-{error && (
-<div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-{error}
+      setError('Informe o Código do Lote de Mistura, o Lote Principal (Virgem) e o Peso Total (kg).')
+      return
+    }
+    if (Math.abs(percentualTotalMistura - 100) > 0.01) {
+      setError(`A soma das porcentagens da mistura deve ser exatamente 100% (Atual: ${percentualTotalMistura.toFixed(1)}%).`)
+      return
+    }
 
-)}
-{/* Barra Superior de Filtros e Ação */}
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Rastrear Lote (Mistura / Reciclado / Virgem / OP)
-<input
-id="moag-busca"
-type="text"
-value={filtroBuscaLote}
-onChange={(e) => setFiltroBuscaLote(e.target.value)}
-onKeyDown={(e) => e.key === 'Enter' && void carregarDados()}
-style={{ width: 260 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Polímero / Resina
-<input
-id="moag-polimero"
-type="text"
-value={filtroPolimero}
-onChange={(e) => setFiltroPolimero(e.target.value)}
-onBlur={() => void carregarDados()}
-style={{ width: 160 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Status Lote Moído
-<select id="moag-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-Todos
-Disponível
-Consumido
-Bloqueado
+    setSaving(true)
+    setError('')
+    try {
+      const componentesPayload = [
+        {
+          tipo_material: 'VIRGEM',
+          lote_moido_id: null,
+          codigo_lote: lotePrincipalVirgem.trim(),
+          percentual: pctVirgemNum,
+          peso_kg: pesoVirgemKg,
+        },
+        ...recicladosAdicionados.map((r) => ({
+          tipo_material: 'RECICLADO',
+          lote_moido_id: r.lote_moido_id,
+          codigo_lote: r.codigo_lote,
+          percentual: r.percentual,
+          peso_kg: r.peso_kg,
+        })),
+      ]
 
+      const { error: rpcErr } = await supabase.rpc('erp_prod_criar_mistura_rastreavel', {
+        p_codigo_lote_mistura: codigoLoteMistura.trim(),
+        p_lote_principal_virgem: lotePrincipalVirgem.trim(),
+        p_produto_destino_codigo: produtoDestinoCodigo.trim() || null,
+        p_peso_total_kg: pesoTotalNum,
+        p_componentes: componentesPayload,
+      })
 
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => setPainelNovoMoidoAberto((v) => !v)}
-disabled={!canEdit}
-style={{ width: 210 }}
->
-+ Registrar Moagem (Galhos)
-{/* Painel Inline para Registrar Lote de Moagem oriundo de Galhos/Aparas */}
-{painelNovoMoidoAberto && (
-<h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Lote de Moagem (Origem de Galhos / Aparas / Refugo)
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Lote Moído *
-<input id="nm-codigo" type="text" value={novoMoidoCodigo} onChange={(e) => setNovoMoidoCodigo(e.target.value)} />
+      if (rpcErr) throw rpcErr
+      setCodigoLoteMistura('')
+      setLotePrincipalVirgem('')
+      setProdutoDestinoCodigo('')
+      setRecicladosAdicionados([])
+      await carregarDados()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao gravar mistura rastreável.')
+    } finally {
+      setSaving(false)
+    }
+  }
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Resina / Material *
-<input id="nm-polimero" type="text" value={novoMoidoPolimero} onChange={(e) => setNovoMoidoPolimero(e.target.value)} />
+  // Cálculo dos indicadores reais
+  const saldoMoidoTotalKg = lotesMoidos
+    .filter((l) => l.status === 'DISPONIVEL')
+    .reduce((acc, l) => acc + (Number(l.saldo_disponivel_kg) || 0), 0)
+  const lotesAtivosCount = lotesMoidos.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0).length
+  const misturasGeradasCount = new Set(rastreabilidadeList.map((r) => r.mistura_id)).size
+  const recicladosRastreaveis = rastreabilidadeList.filter((r) => r.tipo_material === 'RECICLADO')
+  const mediaRecicladoPct = recicladosRastreaveis.length > 0
+    ? recicladosRastreaveis.reduce((acc, r) => acc + Number(r.percentual), 0) /
+      new Set(recicladosRastreaveis.map((r) => r.mistura_id)).size
+    : 0
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Origem do Resíduo
-<select id="nm-tipo" value={novoMoidoTipo} onChange={(e) => setNovoMoidoTipo(e.target.value as 'GALHO_INJECAO' | 'APARA' | 'PECA_REFUGO')}>
-Galho de Injeção
-Apara / Rebarba
-Peça Refugada Moída
+  return (
+    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Rastrear Lote (Mistura / Reciclado / Virgem / OP)
+          <input id="moag-busca" type="text" value={filtroBuscaLote} onChange={(e) => setFiltroBuscaLote(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarDados()} style={{ minWidth: 240 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Polímero / Resina
+          <input id="moag-polimero" type="text" value={filtroPolimero} onChange={(e) => setFiltroPolimero(e.target.value)} onBlur={() => void carregarDados()} style={{ minWidth: 160 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Status Lote Moído
+          <select id="moag-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ minWidth: 160 }}>
+            <option value="TODOS">Todos</option>
+            <option value="DISPONIVEL">Disponível</option>
+            <option value="CONSUMIDO">Consumido</option>
+            <option value="BLOQUEADO">Bloqueado</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarDados()} disabled={loading}>Atualizar rastreabilidade</button>
+        <button type="button" className="erp-btn-primary" onClick={() => setPainelNovoMoidoAberto((v) => !v)} disabled={!canEdit}>
+          + Registrar Moagem (Galhos)
+        </button>
+      </section>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Virgem de Origem
-<input id="nm-virgem" type="text" value={novoMoidoLoteVirgemOrigem} onChange={(e) => setNovoMoidoLoteVirgemOrigem(e.target.value)} />
+      {painelNovoMoidoAberto && (
+        <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Lote de Moagem (Origem de Galhos / Aparas / Refugo)</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Código Lote Moído *
+              <input id="nm-codigo" type="text" value={novoMoidoCodigo} onChange={(e) => setNovoMoidoCodigo(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Código Resina / Material *
+              <input id="nm-polimero" type="text" value={novoMoidoPolimero} onChange={(e) => setNovoMoidoPolimero(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Origem do Resíduo
+              <select id="nm-tipo" value={novoMoidoTipo} onChange={(e) => setNovoMoidoTipo(e.target.value as 'GALHO_INJECAO' | 'APARA' | 'PECA_REFUGO')} disabled={!canEdit}>
+                <option value="GALHO_INJECAO">Galho de Injeção</option>
+                <option value="APARA">Apara / Rebarba</option>
+                <option value="PECA_REFUGO">Peça Refugada Moída</option>
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Lote Virgem de Origem
+              <input id="nm-virgem" type="text" value={novoMoidoLoteVirgemOrigem} onChange={(e) => setNovoMoidoLoteVirgemOrigem(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>OP de Origem
+              <input id="nm-op" type="text" value={novoMoidoOpOrigem} onChange={(e) => setNovoMoidoOpOrigem(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Máquina / Moinho
+              <input id="nm-maq" type="text" value={novoMoidoMaquinaOrigem} onChange={(e) => setNovoMoidoMaquinaOrigem(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Peso Moído (kg) *
+              <input id="nm-peso" type="number" step="0.01" min="0" value={novoMoidoPesoKg} onChange={(e) => setNovoMoidoPesoKg(e.target.value)} disabled={!canEdit} />
+            </label>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={() => setPainelNovoMoidoAberto(false)} disabled={saving}>Cancelar</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarNovoLoteMoido()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar Lote Moído'}</button>
+          </div>
+        </section>
+      )}
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-OP de Origem
-<input id="nm-op" type="text" value={novoMoidoOpOrigem} onChange={(e) => setNovoMoidoOpOrigem(e.target.value)} />
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Moído Disponível (kg)</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{saldoMoidoTotalKg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Lotes Moídos Ativos</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{lotesAtivosCount}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Misturas Rastreáveis</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{misturasGeradasCount}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>% Médio Reciclado na Mistura</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{mediaRecicladoPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong>
+        </article>
+      </section>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Moinho
-<input id="nm-maq" type="text" value={novoMoidoMaquinaOrigem} onChange={(e) => setNovoMoidoMaquinaOrigem(e.target.value)} />
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(320px, 0.85fr)', gap: 16, alignItems: 'start' }}>
+        <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lotes de Moagem Disponíveis (Galhos & Aparas)</h2>
+            <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 650 }}>
+                <thead><tr>{['Lote Moído','Polímero','Origem (OP / Lote Virgem)','Saldo (kg)','Status'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+                <tbody>
+                  {loading ? (
+                    <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Carregando lotes de moagem...</td></tr>
+                  ) : lotesMoidos.length === 0 ? (
+                    <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Nenhum lote de moagem registrado.</td></tr>
+                  ) : lotesMoidos.map((l) => (
+                    <tr key={l.id} style={{ borderTop: '1px solid #e5eef2' }}>
+                      <td style={{ padding: 8 }}>{l.codigo_lote_moido}</td>
+                      <td style={{ padding: 8 }}>{l.polimero_codigo}</td>
+                      <td style={{ padding: 8 }}>OP: {l.ordem_producao_origem ?? '—'} | Virgem: {l.lote_virgem_origem ?? '—'}</td>
+                      <td style={{ padding: 8 }}>{Number(l.saldo_disponivel_kg).toFixed(2)}</td>
+                      <td style={{ padding: 8 }}>{l.status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Moído (kg) *
-<input id="nm-peso" type="number" step="0.01" min="0" value={novoMoidoPesoKg} onChange={(e) => setNovoMoidoPesoKg(e.target.value)} />
+          <div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Rastreabilidade da Mistura (Origem Virgem & Reciclado)</h2>
+            <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
+                <thead><tr>{['Lote Mistura','Lote Principal (Virgem)','Componente','% Mistura','Peso (kg)','Origem Rastreável'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+                <tbody>
+                  {rastreabilidadeList.length === 0 ? (
+                    <tr><td colSpan={6} style={{ padding: 14, textAlign: 'center' }}>Nenhuma mistura formulada encontrada.</td></tr>
+                  ) : rastreabilidadeList.map((r, idx) => (
+                    <tr key={`${r.mistura_id}-${r.tipo_material}-${r.codigo_lote_componente}-${idx}`} style={{ borderTop: '1px solid #e5eef2' }}>
+                      <td style={{ padding: 8 }}>{r.codigo_lote_mistura}</td>
+                      <td style={{ padding: 8 }}>{r.lote_principal_virgem}</td>
+                      <td style={{ padding: 8 }}>{r.tipo_material}: {r.codigo_lote_componente}</td>
+                      <td style={{ padding: 8 }}>{Number(r.percentual).toFixed(1)}%</td>
+                      <td style={{ padding: 8 }}>{Number(r.peso_componente_kg).toFixed(2)}</td>
+                      <td style={{ padding: 8 }}>{r.tipo_material === 'VIRGEM' ? 'Lote Principal Virgem' : `OP ${r.ordem_producao_origem ?? '—'} / Virgem ${r.lote_virgem_origem ?? '—'}`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Formular Mistura (Virgem + % Reciclado)</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Novo Lote de Mistura *
+              <input id="mist-codigo" type="text" value={codigoLoteMistura} onChange={(e) => setCodigoLoteMistura(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Peso Total da Mistura (kg) *
+              <input id="mist-peso-total" type="number" step="0.01" min="0" value={pesoTotalMisturaKg} onChange={(e) => setPesoTotalMisturaKg(e.target.value)} disabled={!canEdit} />
+            </label>
+          </div>
+          <label style={{ display: 'grid', gap: 4 }}>Lote Principal (Material Virgem) *
+            <input id="mist-lote-virgem" type="text" value={lotePrincipalVirgem} onChange={(e) => setLotePrincipalVirgem(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>% Virgem
+              <input id="mist-pct-virgem" type="number" step="0.1" min="0" max="100" value={percentualVirgem} onChange={(e) => setPercentualVirgem(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Produto / OP Destino (Opcional)
+              <input id="mist-prod-dest" type="text" value={produtoDestinoCodigo} onChange={(e) => setProdutoDestinoCodigo(e.target.value)} disabled={!canEdit} />
+            </label>
+          </div>
 
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => setPainelNovoMoidoAberto(false)}>Cancelar
-<button type="button" className="erp-btn-primary" onClick={() => void salvarNovoLoteMoido()} disabled={saving}>Salvar Lote Moído
+          <div style={{ padding: 12, border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <strong style={{ fontSize: 12 }}>Adicionar Lote Reciclado / Moído na Mistura</strong>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 90px auto', gap: 8, alignItems: 'end' }}>
+              <label style={{ display: 'grid', gap: 4 }}>Lote Reciclado
+                <select id="mist-sel-rec" value={loteRecicladoSelecionadoId} onChange={(e) => setLoteRecicladoSelecionadoId(e.target.value)} disabled={!canEdit}>
+                  <option value="">Selecione</option>
+                  {lotesMoidos.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0).map((l) => (
+                    <option key={l.id} value={l.id}>{l.codigo_lote_moido} ({Number(l.saldo_disponivel_kg).toFixed(1)} kg)</option>
+                  ))}
+                </select>
+              </label>
+              <label style={{ display: 'grid', gap: 4 }}>% Rec.
+                <input id="mist-pct-rec" type="number" step="0.1" min="0" max="100" value={percentualRecicladoAdd} onChange={(e) => setPercentualRecicladoAdd(e.target.value)} disabled={!canEdit} />
+              </label>
+              <button type="button" className="erp-btn-secondary" onClick={adicionarRecicladoNaMistura} disabled={!canEdit || saving}>+ Incluir</button>
+            </div>
+          </div>
 
-)}
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Moído Disponível (kg)
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{saldoMoidoTotalKg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg
+          <div style={{ border: '1px solid #d3e3ea', borderRadius: 6, overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 400 }}>
+              <thead><tr>{['Tipo','Lote','%','Peso (kg)','Ação'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                <tr style={{ borderTop: '1px solid #e5eef2' }}>
+                  <td style={{ padding: 8 }}>VIRGEM</td><td style={{ padding: 8 }}>{lotePrincipalVirgem || '—'}</td><td style={{ padding: 8 }}>{pctVirgemNum.toFixed(1)}%</td><td style={{ padding: 8 }}>{pesoVirgemKg.toFixed(2)}</td><td style={{ padding: 8 }}>Principal</td>
+                </tr>
+                {recicladosAdicionados.map((r) => (
+                  <tr key={r.tempId} style={{ borderTop: '1px solid #e5eef2' }}>
+                    <td style={{ padding: 8 }}>RECICLADO</td><td style={{ padding: 8 }}>{r.codigo_lote}</td><td style={{ padding: 8 }}>{r.percentual.toFixed(1)}%</td><td style={{ padding: 8 }}>{r.peso_kg.toFixed(2)}</td>
+                    <td style={{ padding: 8 }}><button type="button" className="erp-btn-secondary" onClick={() => removerRecicladoDaMistura(r.tempId)}>Remover</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Lotes Moídos Ativos
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{lotesAtivosCount}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Misturas Rastreáveis
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{misturasGeradasCount}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>% Médio Reciclado na Mistura
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{mediaRecicladoPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-{/* Split Principal: Lotes de Moagem & Rastreabilidade (Flex 1.15) | Formular Mistura Virgem + % Reciclado (Flex 0.85) */}
-{/* Coluna Esquerda /}
-<div style={{ flex: 1.15, minWidth: 360, display: 'flex', flexDirection: 'column', gap: 16 }}>
-{/ Tabela 1: Estoque de Lotes Moídos (Galhos) */}
-<div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lotes de Moagem Disponíveis (Galhos & Aparas)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{lotesMoidos.length === 0 ? (
-) : (
-lotesMoidos.map((l) => (
-))
-)}
-
-Lote Moído	Polímero	Origem (OP / Lote Virgem)	Saldo (kg)	Status
-{loading ? 'Carregando lotes de moagem...' : 'Nenhum lote de moagem registrado'}
-{l.codigo_lote_moido}
-	{l.polimero_codigo}	OP: {l.ordem_producao_origem ?? '-'} | Virgem: {l.lote_virgem_origem ?? '-'}	{Number(l.saldo_disponivel_kg).toFixed(2)}	{l.status}
-
-{/* Tabela 2: Árvore de Rastreabilidade (Lote Mistura -> Lote Principal Virgem + Lotes Reciclados) */}
-<div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Rastreabilidade da Mistura (Origem Virgem & Reciclado)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{rastreabilidadeList.length === 0 ? (
-) : (
-rastreabilidadeList.map((r, idx) => (
-))
-)}
-
-Lote Mistura	Lote Principal (Virgem)	Componente	% Mistura	Peso (kg)	Origem Rastreável
-Nenhuma mistura formulada encontrada
-{r.codigo_lote_mistura}
-	{r.lote_principal_virgem}	{r.tipo_material}: {r.codigo_lote_componente}	{Number(r.percentual).toFixed(1)}%	{Number(r.peso_componente_kg).toFixed(2)}	{r.tipo_material === 'VIRGEM'
-? 'Lote Principal Virgem'
-: OP ${r.ordem_producao_origem ?? '-'} / Virgem ${r.lote_virgem_origem ?? '-'}}
-
-{/* Coluna Direita: Formular Mistura (Lote Principal Virgem + % Lotes Reciclados) */}
-<div className="pcp-modern-panel" style={{ flex: 0.85, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Formular Mistura (Virgem + % Reciclado)
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Novo Lote de Mistura *
-<input id="mist-codigo" type="text" value={codigoLoteMistura} onChange={(e) => setCodigoLoteMistura(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Total da Mistura (kg) *
-<input id="mist-peso-total" type="number" step="0.01" min="0" value={pesoTotalMisturaKg} onChange={(e) => setPesoTotalMisturaKg(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Principal (Material Virgem) *
-<input id="mist-lote-virgem" type="text" value={lotePrincipalVirgem} onChange={(e) => setLotePrincipalVirgem(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-% Virgem
-<input id="mist-pct-virgem" type="number" step="0.1" min="0" max="100" value={percentualVirgem} onChange={(e) => setPercentualVirgem(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Produto / OP Destino (Opcional)
-<input id="mist-prod-dest" type="text" value={produtoDestinoCodigo} onChange={(e) => setProdutoDestinoCodigo(e.target.value)} />
-{/* Adicionar Lote Reciclado na Mistura */}
-<div style={{ padding: 12, border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', flexDirection: 'column', gap: 8 }}>
-<strong style={{ fontSize: 12 }}>Adicionar Lote Reciclado / Moído na Mistura
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 90px auto', gap: 8, alignItems: 'flex-end' }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Reciclado
-<select id="mist-sel-rec" value={loteRecicladoSelecionadoId} onChange={(e) => setLoteRecicladoSelecionadoId(e.target.value)}>
-Selecione
-{lotesMoidos
-.filter((l) => l.status === 'DISPONIVEL' && Number(l.saldo_disponivel_kg) > 0)
-.map((l) => (
-
-{l.codigo_lote_moido} ({Number(l.saldo_disponivel_kg).toFixed(1)}kg)
-
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-% Rec.
-<input id="mist-pct-rec" type="number" step="0.1" min="0" max="100" value={percentualRecicladoAdd} onChange={(e) => setPercentualRecicladoAdd(e.target.value)} />
-+ Incluir
-
-
-{/* Resumo da Composição % */}
-<div style={{ border: '1px solid #d3e3ea', borderRadius: 6, overflow: 'hidden' }}>
-{recicladosAdicionados.map((r) => (
-))}
-
-Tipo	Lote	%	Peso (kg)	Ação
-VIRGEM
-	{lotePrincipalVirgem || '-'}	{pctVirgemNum.toFixed(1)}%	{pesoVirgemKg.toFixed(2)}	Principal
-RECICLADO
-	{r.codigo_lote}	{r.percentual.toFixed(1)}%	{r.peso_kg.toFixed(2)}	
-
-<div
-style={{
-padding: '8px 12px',
-borderRadius: 6,
-border: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '1px solid #2d8db8' : '1px solid #b42318',
-background: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '#eaf4f8' : '#fde8e8',
-display: 'flex',
-justifyContent: 'space-between',
-fontSize: 12,
-fontWeight: 700,
-}}
->
-Total da Formulação (Obrigatório 100%):
-{percentualTotalMistura.toFixed(1)}% ({pesoTotalNum.toFixed(2)} kg)
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void confirmarMisturaRastreavel()}
-disabled={!canEdit || saving || Math.abs(percentualTotalMistura - 100) > 0.01}
-style={{ width: '100%' }}
->
-Gravar Mistura & Amarrar Rastreabilidade
-
-
-
-)
+          <div style={{ padding: '8px 12px', borderRadius: 6, border: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '1px solid #2d8db8' : '1px solid #b42318', background: Math.abs(percentualTotalMistura - 100) <= 0.01 ? '#eaf4f8' : '#fde8e8', display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, fontWeight: 700 }}>
+            <span>Total da Formulação (Obrigatório 100%):</span>
+            <span>{percentualTotalMistura.toFixed(1)}% ({pesoTotalNum.toFixed(2)} kg)</span>
+          </div>
+          <button type="button" className="erp-btn-primary" onClick={() => void confirmarMisturaRastreavel()} disabled={!canEdit || saving || Math.abs(percentualTotalMistura - 100) > 0.01} style={{ width: '100%' }}>
+            {saving ? 'Gravando...' : 'Gravar Mistura & Amarrar Rastreabilidade'}
+          </button>
+        </div>
+      </section>
+    </div>
+  )
 }
