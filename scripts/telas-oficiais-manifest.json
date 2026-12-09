@@ -2069,11 +2069,11 @@
     },
     {
       "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "9237049865832ea2f94c43af844635a31851fd1b",
+      "sha": "ac8fd5c72bc370cf96c4168c6e9c753f686851a7",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
