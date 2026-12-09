@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "76c7d09e80e1083007c8ab06de173d87e6f85407",
+      "sha": "ece58a55182873cde67750d49467fb02f107d100",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Estilos da Home pública aprovada, com login flutuante.",
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 + REV-HOME-ASSET-PATH-20261209-02 — imagem estática principal responsiva, completa e sem corte; fundo de apoio com a própria arte desfocada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
+      "statusAprovacao": "Correção visual autorizada pelo proprietário para exibir a imagem principal existente; preservados navegação, módulos, planos e login flutuante. Hash corresponde ao arquivo real."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
