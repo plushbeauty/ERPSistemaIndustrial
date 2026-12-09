@@ -1,5 +1,8 @@
 /**
  * @AUTOR: FernandoSch
+ * @AUTORIDADE: Proprietário do SYSNQRA ERP INDUSTRIAL
+ * @REVISAO_BASE: REV-REGISTRO-MESTRE-ENGENHARIA-20261204-01
+ * @DATA_REVISAO: 2026-12-09
  * @DATA_REVISAO_APROVACAO: 2026-12-09
  * @REVISAO: REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-01 — pedido, PCP, faturamento integrado e impressão A4
  * @STATUS_APROVACAO: ROTA COMERCIAL AUTORIZADA; gravação por RPC e escopo empresarial preservados
@@ -55,6 +58,12 @@ export default function ComercialPedidosFaturamento() {
   const [pvTransportadora, setPvTransportadora] = useState<string>('')
   const [pvValorFrete, setPvValorFrete] = useState<string>('0')
   const [pvObservacoes, setPvObservacoes] = useState<string>('')
+  const [pvViaEntrada, setPvViaEntrada] = useState<string>('DIRETO')
+  const [pvCfop, setPvCfop] = useState<string>('')
+  const [pvFormaPagamento, setPvFormaPagamento] = useState<string>('')
+  const [pvDesconto, setPvDesconto] = useState<string>('0')
+  const [abaNovoPedido, setAbaNovoPedido] = useState<'geral' | 'entrega' | 'fiscal'>('geral')
+  const [transportadoras, setTransportadoras] = useState<Array<{ id: string; codigo: string; razao_social: string }>>([])
 
 
   useEffect(() => {
@@ -96,6 +105,18 @@ export default function ComercialPedidosFaturamento() {
     void init()
     return () => { alive = false }
   }, [])
+
+  useEffect(() => {
+    if (!empresaId) return
+    let alive = true
+    void supabase.from('erp_transportadoras').select('id,codigo,razao_social')
+      .eq('empresa_id', empresaId).eq('ativo', true).order('razao_social')
+      .then(({ data, error: queryError }) => {
+        if (queryError) { setError(queryError.message); return }
+        if (alive) setTransportadoras((data ?? []) as Array<{ id: string; codigo: string; razao_social: string }>)
+      })
+    return () => { alive = false }
+  }, [empresaId])
 
   const statusSteps = ['ABERTO', 'EM_PRODUCAO', 'PRONTO_FATURAR', 'FATURADO', 'CANCELADO'] as const
   const activeStep = selectedPedido ? statusSteps.indexOf(selectedPedido.status) : -1
@@ -222,7 +243,7 @@ export default function ComercialPedidosFaturamento() {
 
       const { error: rpcErr } = await supabase.rpc('erp_finalizar_pedido_venda', {
         p_cliente_id: String(cliente.id),
-        p_desconto: 0,
+        p_desconto: Number(pvDesconto) || 0,
         p_itens: [{
           produto_id: String(produto.id),
           quantidade: Number(pvQuantidade),
@@ -235,7 +256,10 @@ export default function ComercialPedidosFaturamento() {
         p_condicao_pagamento: pvCondicaoPagamento.trim() || null,
         p_vendedor_nome: null,
         p_modalidade_frete: pvModalidadeFrete || null,
-        p_transportadora: pvTransportadora.trim() || null,
+        p_transportadora_id: pvTransportadora || null,
+        p_via_entrada: pvViaEntrada || null,
+        p_cfop: pvCfop.trim() || null,
+        p_forma_pagamento: pvFormaPagamento.trim() || null,
         p_valor_frete: Number(pvValorFrete) || 0,
         p_valor_outras_despesas: 0,
       })
@@ -250,6 +274,11 @@ export default function ComercialPedidosFaturamento() {
       setPvCondicaoPagamento('')
       setPvModalidadeFrete('CIF')
       setPvTransportadora('')
+      setPvViaEntrada('DIRETO')
+      setPvCfop('')
+      setPvFormaPagamento('')
+      setPvDesconto('0')
+      setAbaNovoPedido('geral')
       setPvValorFrete('0')
       setPvObservacoes('')
       await carregarPedidos()
@@ -290,7 +319,36 @@ export default function ComercialPedidosFaturamento() {
       <section className="no-print grid grid-cols-2 gap-2 md:grid-cols-4">{[['Pedidos em carteira',String(pedidosAbertos)],['Valor em carteira',formatBRL(carteiraVendasValor)],['Faturados',String(faturadosCount)],['Total faturado',formatBRL(faturadoTotalValor)]].map(([label,value])=><article key={label} className="rounded-[2px] border border-slate-200 bg-white p-2"><p className="text-[9px] font-bold uppercase text-slate-500">{label}</p><strong className="text-sm">{value}</strong></article>)}</section>
       <section className="no-print rounded-[2px] border border-slate-200 bg-white p-2"><ol className="grid grid-cols-2 gap-1 text-[10px] font-bold sm:grid-cols-5">{['Aberto','Em produção','Pronto para faturar','Faturado','Cancelado'].map((label,index)=><li key={label} className={`rounded-[2px] border px-2 py-1 ${index===activeStep?'border-[#123B50] bg-[#123B50] text-white':(index<activeStep?'border-emerald-300 bg-emerald-50 text-emerald-800':'border-slate-200 bg-slate-50 text-slate-600')}`}>{index+1}. {label}</li>)}</ol></section>
       <section className="no-print flex flex-wrap items-end gap-2 rounded-[2px] border border-slate-200 bg-white p-2"><label className="grid gap-1 text-[9px] font-bold uppercase">Pedido / cliente / produto<input className="h-[30px] w-64 rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroBusca} onChange={e=>setFiltroBusca(e.target.value)} onKeyDown={e=>e.key==='Enter'&&void carregarPedidos()}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Status<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroStatus} onChange={e=>setFiltroStatus(e.target.value)}><option value="TODOS">Todos</option><option value="ABERTO">Aberto</option><option value="EM_PRODUCAO">Em Produção</option><option value="PRONTO_FATURAR">Pronto para faturar</option><option value="FATURADO">Faturado</option><option value="CANCELADO">Cancelado</option></select></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white" onClick={()=>void carregarPedidos()}>Atualizar</button><button className="h-[30px] rounded-[2px] border border-[#123B50] px-3 text-xs font-bold" onClick={()=>setNovoPvAberto(v=>!v)} disabled={!canEdit}>Novo pedido</button></section>
-      {novoPvAberto&&<section className="no-print grid gap-2 rounded-[2px] border border-slate-200 bg-white p-3 md:grid-cols-3"><h2 className="md:col-span-3 text-sm font-bold">Novo Pedido de Venda</h2>{[['Pedido do cliente',pvNumero,setPvNumero],['Cliente',pvCliente,setPvCliente],['Produto',pvProdutoCodigo,setPvProdutoCodigo]].map(([label,value,setter])=><label key={String(label)} className="grid gap-1 text-[9px] font-bold uppercase">{String(label)}<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={String(value)} onChange={e=>(setter as (v:string)=>void)(e.target.value)}/></label>)}<label className="grid gap-1 text-[9px] font-bold uppercase">Quantidade<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" value={pvQuantidade} onChange={e=>setPvQuantidade(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Preço unitário<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" step="0.01" value={pvValorUnitario} onChange={e=>setPvValorUnitario(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Entrega prevista<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={pvDataEntrega} onChange={e=>setPvDataEntrega(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Condição de pagamento<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvCondicaoPagamento} onChange={e=>setPvCondicaoPagamento(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Modalidade de frete<select className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvModalidadeFrete} onChange={e=>setPvModalidadeFrete(e.target.value)}><option value="CIF">CIF</option><option value="FOB">FOB</option><option value="SEM_FRETE">Sem frete</option></select></label><label className="grid gap-1 text-[9px] font-bold uppercase">Transportadora<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvTransportadora} onChange={e=>setPvTransportadora(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Valor do frete (R$)<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" type="number" min="0" step="0.01" value={pvValorFrete} onChange={e=>setPvValorFrete(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase md:col-span-3">Observações do pedido<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvObservacoes} onChange={e=>setPvObservacoes(e.target.value)}/></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white md:col-span-3" disabled={saving||!canEdit} onClick={()=>void salvarNovoPedidoVenda()}>Salvar pedido</button></section>}
+      {novoPvAberto&&<section className="no-print overflow-hidden rounded-[2px] border border-slate-200 bg-white">
+  <div className="border-b border-slate-200 px-3 py-2"><h2 className="text-sm font-bold text-[#123B50]">Novo Pedido de Venda</h2><p className="text-[10px] text-slate-500">Campos vinculados à estrutura real de vendas do ERP.</p></div>
+  <div role="tablist" aria-label="Seções do pedido" className="flex flex-wrap gap-1 border-b border-slate-200 p-2">
+    {([{id:'geral',label:'Geral / Itens'},{id:'entrega',label:'Logística & Entrega'},{id:'fiscal',label:'Fiscal & Financeiro'}] as const).map(tab=><button key={tab.id} type="button" role="tab" aria-selected={abaNovoPedido===tab.id} onClick={()=>setAbaNovoPedido(tab.id)} className={`h-[30px] rounded-[2px] border px-3 text-[10px] font-bold uppercase ${abaNovoPedido===tab.id?'border-[#123B50] bg-[#123B50] text-white':'border-slate-300 bg-white text-[#123B50]'}`}>{tab.label}</button>)}
+  </div>
+  <div className="grid gap-2 p-3 md:grid-cols-3">
+    {abaNovoPedido==='geral'&&<>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Pedido do cliente<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvNumero} onChange={e=>setPvNumero(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Cliente<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvCliente} onChange={e=>setPvCliente(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Produto / código<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvProdutoCodigo} onChange={e=>setPvProdutoCodigo(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Quantidade<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" type="number" min="0" step="0.001" value={pvQuantidade} onChange={e=>setPvQuantidade(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Preço unitário (R$)<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" type="number" min="0" step="0.01" value={pvValorUnitario} onChange={e=>setPvValorUnitario(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Desconto do pedido (R$)<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" type="number" min="0" step="0.01" value={pvDesconto} onChange={e=>setPvDesconto(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase md:col-span-3">Observações internas<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvObservacoes} onChange={e=>setPvObservacoes(e.target.value)}/></label>
+    </>}
+    {abaNovoPedido==='entrega'&&<>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Entrega prevista<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" type="date" value={pvDataEntrega} onChange={e=>setPvDataEntrega(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Modalidade de frete<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" value={pvModalidadeFrete} onChange={e=>setPvModalidadeFrete(e.target.value)}><option value="CIF">CIF</option><option value="FOB">FOB</option><option value="SEM_FRETE">Sem frete</option></select></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Transportadora<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvTransportadora} onChange={e=>setPvTransportadora(e.target.value)}><option value="">Sem transportadora vinculada</option>{transportadoras.map(t=><option key={t.id} value={t.id}>{t.codigo} · {t.razao_social}</option>)}</select></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Valor do frete (R$)<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" type="number" min="0" step="0.01" value={pvValorFrete} onChange={e=>setPvValorFrete(e.target.value)}/></label>
+    </>}
+    {abaNovoPedido==='fiscal'&&<>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Via de entrada<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" value={pvViaEntrada} onChange={e=>setPvViaEntrada(e.target.value)}><option value="DIRETO">Direto</option><option value="ORCAMENTO">Orçamento</option><option value="EDI">EDI</option><option value="PORTAL">Portal</option></select></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">CFOP<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs" value={pvCfop} onChange={e=>setPvCfop(e.target.value)} maxLength={10}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Forma de pagamento<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvFormaPagamento} onChange={e=>setPvFormaPagamento(e.target.value)}/></label>
+      <label className="grid gap-1 text-[9px] font-bold uppercase">Condição de pagamento<input className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={pvCondicaoPagamento} onChange={e=>setPvCondicaoPagamento(e.target.value)}/></label>
+    </>}
+    <button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white md:col-span-3" disabled={saving||!canEdit} onClick={()=>void salvarNovoPedidoVenda()}>{saving?'Salvando…':'Salvar pedido'}</button>
+  </div>
+</section>}
       <div className="grid gap-3 xl:grid-cols-[1.5fr_1fr]"><section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white"><h2 className="border-b px-3 py-2 text-sm font-bold">Carteira de Pedidos de Venda {loading?'· carregando':''}</h2><div className="overflow-x-auto"><table className="w-full min-w-[780px] border-collapse text-xs"><thead className="bg-[#123B50] text-left text-white"><tr className="h-[30px]"><th className="px-2">Nº PV</th><th className="px-2">Cliente</th><th className="px-2">Produto</th><th className="px-2">Qtd.</th><th className="px-2">Entrega</th><th className="px-2">Total</th><th className="px-2">OP / NF-e</th><th className="px-2">Status</th></tr></thead><tbody>{pedidos.map(pv=><tr key={pv.id} onClick={()=>selecionarPedido(pv)} className={`h-[30px] cursor-pointer border-b ${selectedPedido?.id===pv.id?'bg-sky-50':'hover:bg-slate-50'}`}><td className="px-2 font-bold">{pv.numero_pv}</td><td className="px-2">{pv.cliente_nome}</td><td className="px-2">{pv.produto_codigo} · {pv.produto_descricao}</td><td className="px-2">{pv.quantidade_pedida}</td><td className="px-2">{pv.data_entrega_prevista??'—'}</td><td className="px-2">{formatBRL(pv.valor_total)}</td><td className="px-2">{pv.nota_fiscal_emitida?('NF '+pv.nota_fiscal_emitida):(pv.ordem_producao_gerada??'—')}</td><td className="px-2">{pv.status}</td></tr>)}</tbody></table>{!pedidos.length&&<p className="p-4 text-center text-xs">{loading?'Carregando pedidos…':'Nenhum pedido encontrado.'}</p>}</div></section>
       <section className="no-print rounded-[2px] border border-slate-200 bg-white p-3">
         <h2 className="mb-2 text-sm font-bold">Fluxos de PCP e Fiscal</h2>

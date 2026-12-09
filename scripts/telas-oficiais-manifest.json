@@ -1789,11 +1789,11 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "0804b2e2a9f3a183d8af042414094c2ab5fedd6b",
+      "sha": "46b742bcba4fb8ccd3fc2a38cf726b53ad4d53f3",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+      "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
@@ -1893,11 +1893,11 @@
     },
     {
       "path": "src/components/tablet/financeiro.ts",
-      "sha": "6ac7dfd0aa2959f8734399726052b7c8f09d4e9a",
+      "sha": "5a0acd0268c7acd1f3bd17b0000bbc947276002e",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Ajuste aditivo autorizado pelo proprietário; catálogo sem entrada duplicada obsoleta."
     },
     {
       "path": "src/components/tablet/fiscal.ts",
@@ -1933,19 +1933,19 @@
     },
     {
       "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "a2c86ddaba4f11761c45a78a098ca3b417fed27a",
+      "sha": "52463a87eb7608be14b484634b8b4fb8fd1a345b",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-MODAL-20261209-02",
+      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
     },
     {
       "path": "src/styles/sector-tablet.css",
-      "sha": "455d60db98f7923a1df8fcf69fba1edfb3ce99b6",
+      "sha": "e0097e929c643a136d004cc9d9bcaf34e57904cb",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLET-SETORIAL-VISUAL-AZUL-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Revisão visual azul institucional autorizada pelo proprietário; sem destaques laranja."
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",

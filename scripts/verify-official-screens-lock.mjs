@@ -102,6 +102,9 @@ import path from 'node:path'
  * O Controle de Documentos perdeu o cabecalho branco duplicado e passou a usar o card navy unico do shell;
  * contadores, Atualizar, as 7 abas, consultas e RPCs continuam iguais. Hash atualizado apos revisao real
  * (REV-TELAS-CONSISTENTES-20261108-01) e manifesto re-gerado com npm run telas:manifest.
+ * Revisao 2026-12-09 (Tablets Setoriais Flutuantes): ordem explicita do proprietario para incorporar
+ * os 12 tablets, menu de abertura e padrao azul institucional na main. Atualizados os hashes reais
+ * do catalogo Financeiro, modal setorial e CSS; destaque visual usa azul SYSNQRA, sem laranja.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -145,13 +148,13 @@ const oficiais = [
   { path: 'src/components/tablet/estoque.ts', sha: '5dbfc78b02d89232c5b9da7d017160cc34fb5b2c', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/logistica.ts', sha: '2233304b2f1d52c01e2ad241e462950b8883920f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/vendas.ts', sha: '09b6fb54b998c1155a47043e566181f618bfd19f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/financeiro.ts', sha: '6ac7dfd0aa2959f8734399726052b7c8f09d4e9a', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/financeiro.ts', sha: '5a0acd0268c7acd1f3bd17b0000bbc947276002e', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/fiscal.ts', sha: '095d3de64cec0a21c2f221d3542f524404c91eff', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/manutencao.ts', sha: '2d4ce92c5bc52b71a5cffa80804faf04be1afbe8', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/rh-diretoria.ts', sha: 'bc82677e5a00d1796d8b1844e935ee1ecf8de289', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: 'a2c86ddaba4f11761c45a78a098ca3b417fed27a', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
-  { path: 'src/styles/sector-tablet.css', sha: '455d60db98f7923a1df8fcf69fba1edfb3ce99b6', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: '52463a87eb7608be14b484634b8b4fb8fd1a345b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
+  { path: 'src/styles/sector-tablet.css', sha: 'e0097e929c643a136d004cc9d9bcaf34e57904cb', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.
