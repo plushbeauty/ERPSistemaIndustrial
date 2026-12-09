@@ -51,7 +51,7 @@ function resolveLocalImport(file, spec) {
     ...EXTENSIONS.map(ext => path.join(base, `index${ext}`)),
   ]
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       return { path: candidate, exactCase: exactCaseExists(candidate) }
     }
   }
