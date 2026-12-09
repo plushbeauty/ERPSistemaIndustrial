@@ -91,7 +91,7 @@ export default function PainelLucratividade() {
       for (const order of orderRows) grouped.set(order.id, {
         id: order.id,
         numero: String(order.numero ?? order.id.slice(0, 8)),
-        cliente: clientMap.get(order.cliente_id) ?? '—',
+        cliente: order.cliente_id ? clientMap.get(order.cliente_id) ?? '—' : '—',
         produtos: '',
         faturamento: 0,
         custo: 0,
@@ -108,7 +108,7 @@ export default function PainelLucratividade() {
         const current = grouped.get(order.id) ?? {
           id: order.id,
           numero: String(order.numero ?? order.id.slice(0, 8)),
-          cliente: clientMap.get(order.cliente_id) ?? '—',
+          cliente: order.cliente_id ? clientMap.get(order.cliente_id) ?? '—' : '—',
           produtos: '',
           faturamento: 0,
           custo: 0,
