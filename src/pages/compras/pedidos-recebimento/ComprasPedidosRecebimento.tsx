@@ -258,161 +258,142 @@ export default function ComprasPedidosRecebimento() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Buscar Pedido / Fornecedor / Material
+          <input id="comp-busca" type="text" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarPedidos()} style={{ minWidth: 240 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Status Pedido
+          <select id="comp-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ minWidth: 160 }}>
+            <option value="TODOS">Todos</option>
+            <option value="ABERTO">Aberto</option>
+            <option value="PARCIAL">Parcial</option>
+            <option value="RECEBIDO">Recebido</option>
+            <option value="CANCELADO">Cancelado</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarPedidos()} disabled={loading}>Atualizar Pedidos</button>
+        <button type="button" className="erp-btn-secondary" onClick={() => void importarSugestoesMrp()} disabled={!canEdit || saving}>Importar Requisições MRP</button>
+        <button type="button" className="erp-btn-primary" onClick={() => setNovoPcAberto((v) => !v)} disabled={!canEdit}>+ Novo Pedido Compra</button>
+      </section>
+
+      {novoPcAberto && (
+        <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Pedido de Compra de Matéria-Prima / Insumo</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Nº Pedido *
+              <input id="pc-num" type="text" value={pcNumero} onChange={(e) => setPcNumero(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Fornecedor *
+              <input id="pc-forn" type="text" value={pcFornecedor} onChange={(e) => setPcFornecedor(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Código Material *
+              <input id="pc-mat" type="text" value={pcMaterialCodigo} onChange={(e) => setPcMaterialCodigo(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Quantidade *
+              <input id="pc-qtd" type="number" step="any" min="0" value={pcQuantidade} onChange={(e) => setPcQuantidade(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Valor Unitário (R$)
+              <input id="pc-vunit" type="number" step="0.01" min="0" value={pcValorUnitario} onChange={(e) => setPcValorUnitario(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Previsão Entrega
+              <input id="pc-prev" type="date" value={pcPrevisaoEntrega} onChange={(e) => setPcPrevisaoEntrega(e.target.value)} disabled={!canEdit} />
+            </label>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={() => setNovoPcAberto(false)} disabled={saving}>Cancelar</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarNovoPedido()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar Pedido'}</button>
+          </div>
+        </section>
       )}
 
-      {/* Barra Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Use o código com cuidado.
-Nº Pedido / Fornecedor / Material
-<input
-id="comp-busca"
-type="text"
-value={filtroBusca}
-onChange={(e) => setFiltroBusca(e.target.value)}
-onKeyDown={(e) => e.key === 'Enter' && void carregarPedidos()}
-style={{ width: 250 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Status Pedido
-<select id="comp-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-Todos
-Aberto
-Parcial
-Recebido
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos em Aberto</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pedidosAbertos}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Carteira a Receber (R$)</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(valorCarteiraAberta)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos Recebidos</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pedidosRecebidos}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Entregas em Atraso</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{atrasadosCount}</strong>
+        </article>
+      </section>
 
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(320px, 0.85fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Carteira de Pedidos de Compra</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead><tr>{['Nº PC','Fornecedor','Material','Ped. / Rec.','Total (R$)','Status'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={6} style={{ padding: 14, textAlign: 'center' }}>Carregando pedidos de compra...</td></tr>
+                ) : pedidos.length === 0 ? (
+                  <tr><td colSpan={6} style={{ padding: 14, textAlign: 'center' }}>Nenhum pedido de compra cadastrado.</td></tr>
+                ) : pedidos.map((pc) => {
+                  const isSelected = selectedPedido?.id === pc.id
+                  return (
+                    <tr key={pc.id} onClick={() => selecionarPedido(pc)} style={{ cursor: 'pointer', borderTop: '1px solid #e5eef2', background: isSelected ? '#eaf4f8' : '#fff' }}>
+                      <td style={{ padding: 8, fontWeight: 700 }}>{pc.numero_pc}</td>
+                      <td style={{ padding: 8 }}>{pc.fornecedor_nome}</td>
+                      <td style={{ padding: 8 }}>{pc.material_codigo} - {pc.material_descricao}</td>
+                      <td style={{ padding: 8 }}>{pc.quantidade_pedida} / {pc.quantidade_recebida}</td>
+                      <td style={{ padding: 8 }}>{formatBRL(pc.valor_total)}</td>
+                      <td style={{ padding: 8 }}>{pc.status}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void importarSugestoesMrp()} disabled={!canEdit || saving} style={{ width: 190 }}>
-Importar Requisições MRP
-
-<button type="button" className="erp-btn-primary" onClick={() => setNovoPcAberto((v) => !v)} disabled={!canEdit} style={{ width: 170 }}>
-+ Novo Pedido Compra
-
-{/* Painel Inline Novo Pedido de Compra */}
-{novoPcAberto && (
-<h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Pedido de Compra de Matéria-Prima / Insumo
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nº Pedido *
-<input id="pc-num" type="text" value={pcNumero} onChange={(e) => setPcNumero(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Fornecedor *
-<input id="pc-forn" type="text" value={pcFornecedor} onChange={(e) => setPcFornecedor(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Material *
-<input id="pc-mat" type="text" value={pcMaterialCodigo} onChange={(e) => setPcMaterialCodigo(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade *
-<input id="pc-qtd" type="number" step="any" min="0" value={pcQuantidade} onChange={(e) => setPcQuantidade(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Valor Unitário (R$)
-<input id="pc-vunit" type="number" step="0.01" min="0" value={pcValorUnitario} onChange={(e) => setPcValorUnitario(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Previsão Entrega
-<input id="pc-prev" type="date" value={pcPrevisaoEntrega} onChange={(e) => setPcPrevisaoEntrega(e.target.value)} />
-
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => setNovoPcAberto(false)}>Cancelar
-<button type="button" className="erp-btn-primary" onClick={() => void salvarNovoPedido()} disabled={saving}>Salvar Pedido
-
-)}
-{/* 4 KPIs */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos em Aberto
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pedidosAbertos}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Carteira a Receber (R$)
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(valorCarteiraAberta)}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos Recebidos
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pedidosRecebidos}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Entregas em Atraso
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{atrasadosCount}
-{/* Split Principal */}
-{/* Coluna Esquerda: Pedidos de Compra */}
-<div className="pcp-modern-panel" style={{ flex: 1.15, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Carteira de Pedidos de Compra
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{pedidos.length === 0 ? (
-) : (
-pedidos.map((pc) => {
-const isSelected = selectedPedido?.id === pc.id
-return (
-)})
-)}
-
-Nº PC	Fornecedor	Material	Ped. / Rec.	Total (R$)	Status
-{loading ? 'Carregando pedidos de compra...' : 'Nenhum pedido de compra cadastrado'}
-{pc.numero_pc}
-	{pc.fornecedor_nome}	{pc.material_codigo} - {pc.material_descricao}	{pc.quantidade_pedida} / {pc.quantidade_recebida}	{formatBRL(pc.valor_total)}	{pc.status}
-
-{/* Coluna Direita: Recebimento Físico & Fiscal com Lote Virgem */}
-<div className="pcp-modern-panel" style={{ flex: 0.85, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Recebimento NF-e & Entrada Lote Virgem
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', fontSize: 12, fontWeight: 700 }}>
-{selectedPedido
-? PC ${selectedPedido.numero_pc} • ${selectedPedido.material_codigo} (${selectedPedido.fornecedor_nome})
-: 'Selecione um pedido na lista ao lado para dar entrada'}
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Número Nota Fiscal (NF-e) *
-<input id="rec-nf" type="text" value={recNotaFiscal} onChange={(e) => setRecNotaFiscal(e.target.value)} disabled={!selectedPedido} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Principal (Virgem) *
-<input id="rec-lote-virgem" type="text" value={recLoteVirgem} onChange={(e) => setRecLoteVirgem(e.target.value)} disabled={!selectedPedido} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade Recebida *
-<input id="rec-qtd" type="number" step="any" min="0" value={recQuantidade} onChange={(e) => setRecQuantidade(e.target.value)} disabled={!selectedPedido} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Validade Lote (Opcional)
-<input id="rec-validade" type="date" value={recValidade} onChange={(e) => setRecValidade(e.target.value)} disabled={!selectedPedido} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Almoxarifado Destino
-<select id="rec-almox" value={recAlmoxarifadoId} onChange={(e) => setRecAlmoxarifadoId(e.target.value)} disabled={!selectedPedido}>
-Padrão
-{almoxarifados.map((a) => (
-{a.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Endereço Estoque
-<input id="rec-end" type="text" value={recEndereco} onChange={(e) => setRecEndereco(e.target.value)} disabled={!selectedPedido} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Vencimento Título Contas a Pagar *
-<input id="rec-venc" type="date" value={recVencimentoTitulo} onChange={(e) => setRecVencimentoTitulo(e.target.value)} disabled={!selectedPedido} />
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void confirmarRecebimentoEntrada()}
-disabled={!canEdit || !selectedPedido || saving}
-style={{ width: '100%' }}
->
-Confirmar Entrada Estoque + Gerar Título a Pagar
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Recebimento NF-e & Entrada Lote Virgem</h2>
+          <div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', fontSize: 12, fontWeight: 700 }}>
+            {selectedPedido ? `PC ${selectedPedido.numero_pc} • ${selectedPedido.material_codigo} (${selectedPedido.fornecedor_nome})` : 'Selecione um pedido na lista ao lado para dar entrada.'}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Número Nota Fiscal (NF-e) *
+              <input id="rec-nf" type="text" value={recNotaFiscal} onChange={(e) => setRecNotaFiscal(e.target.value)} disabled={!selectedPedido || !canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Lote Principal (Virgem) *
+              <input id="rec-lote-virgem" type="text" value={recLoteVirgem} onChange={(e) => setRecLoteVirgem(e.target.value)} disabled={!selectedPedido || !canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Quantidade Recebida *
+              <input id="rec-qtd" type="number" step="any" min="0" value={recQuantidade} onChange={(e) => setRecQuantidade(e.target.value)} disabled={!selectedPedido || !canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Validade Lote (Opcional)
+              <input id="rec-validade" type="date" value={recValidade} onChange={(e) => setRecValidade(e.target.value)} disabled={!selectedPedido || !canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Almoxarifado Destino
+              <select id="rec-almox" value={recAlmoxarifadoId} onChange={(e) => setRecAlmoxarifadoId(e.target.value)} disabled={!selectedPedido || !canEdit}>
+                <option value="">Padrão</option>
+                {almoxarifados.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Endereço Estoque
+              <input id="rec-end" type="text" value={recEndereco} onChange={(e) => setRecEndereco(e.target.value)} disabled={!selectedPedido || !canEdit} />
+            </label>
+          </div>
+          <label style={{ display: 'grid', gap: 4 }}>Vencimento Título Contas a Pagar *
+            <input id="rec-venc" type="date" value={recVencimentoTitulo} onChange={(e) => setRecVencimentoTitulo(e.target.value)} disabled={!selectedPedido || !canEdit} />
+          </label>
+          <button type="button" className="erp-btn-primary" onClick={() => void confirmarRecebimentoEntrada()} disabled={!canEdit || !selectedPedido || saving} style={{ width: '100%' }}>
+            {saving ? 'Processando...' : 'Confirmar Entrada Estoque + Gerar Título a Pagar'}
+          </button>
+        </div>
+      </section>
+    </div>
+  )
 }
