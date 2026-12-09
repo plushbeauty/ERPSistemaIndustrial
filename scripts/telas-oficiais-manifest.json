@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 243,
+  "totalTelas": 262,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1946,6 +1946,158 @@
       "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "4180592419f2d10e3381c4334a2cc8f07c70724a",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "e170c4318ae897871840501ffcc480748a2fd6f8",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
+      "sha": "b4bde3ea909a813aa31796b1a1ca11782b20268c",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
+      "sha": "9f72f89fe821c02e673b7caa1388cb886a97e328",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "0759b3d204b66872c5878bd916d346d89ba2dad6",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "18ddfa2c18bb10ab213cc160a7d370a489e4131b",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Fiscal/FiscalIbsCbsScreen.tsx",
+      "sha": "c0d90c655d875b9dc834148cb30484c5781f5f34",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
+      "sha": "d1bf55ab02ccc85bf7560cdc1dbfc26713f192be",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "d5f2e1fe59bfdee836525d9333f66c5e54134273",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
+      "sha": "c35a21ee4d08ff3ef9f37e6dfb0f7b9a2a078ae4",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "77e8a5bf6b4d995f749adbc65276e65aa6ec491a",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "d5858997f6d586f825883dc6a942cb85f12cbfb5",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "7d91f3fefa58d73651646f8273ce727ad91c91c6",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "4def48207c9b7d255bb1ae44c40562a6e8827e93",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "31f6ffbe03f01c349f5202e08b512a3f0a2bd95a",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "9237049865832ea2f94c43af844635a31851fd1b",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "db44303aee500558dd17393fb057532f74e39f0d",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "810a8490996576f0427ea79aec874dc4c9358979",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
+      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
+      "sha": "58f3504632e03d1bff1972be068d7d2c214da94e",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
     }
   ]
 }
