@@ -248,118 +248,62 @@ export default function QualidadeInspecaoProcesso() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>Ordem de Produção (OP)
+          <select value={ordemProducaoId} onChange={e => setOrdemProducaoId(e.target.value)} style={{ width: 180 }}>
+            <option value="">Selecione a OP</option>
+            {ordens.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Máquina / Linha
+          <select value={maquinaId} onChange={e => setMaquinaId(e.target.value)} style={{ width: 220 }}>
+            <option value="">Todas</option>
+            {maquinas.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Tipo de inspeção
+          <select value={tipoInspecao} onChange={e => setTipoInspecao(e.target.value)} style={{ width: 180 }}>
+            <option value="PRIMEIRA_PECA">Primeira peça</option>
+            <option value="RONDA_PROCESSO">Ronda de processo</option>
+            <option value="LIBERACAO_FINAL">Liberação final</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void iniciarNovaInspecao()} disabled={!canEdit || !ordemProducaoId || saving}>Nova inspeção</button>
+        <button type="button" className="erp-btn-primary" onClick={() => window.print()} disabled={caracteristicas.length === 0}>Imprimir laudo</button>
+      </section>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ padding: 16, textAlign: 'center' }}><span>Amostras avaliadas</span><strong style={{ display: 'block', fontSize: 24 }}>{amostrasAvaliadas}</strong></article>
+        <article className="pcp-dash-card" style={{ padding: 16, textAlign: 'center' }}><span>Conformes</span><strong style={{ display: 'block', fontSize: 24 }}>{conformes}</strong></article>
+        <article className="pcp-dash-card" style={{ padding: 16, textAlign: 'center' }}><span>Não conformes</span><strong style={{ display: 'block', fontSize: 24 }}>{naoConformes}</strong></article>
+        <article className="pcp-dash-card" style={{ padding: 16, textAlign: 'center' }}><span>Índice de qualidade</span><strong style={{ display: 'block', fontSize: 24 }}>{indiceQualidade.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong></article>
+      </section>
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.1fr) minmax(300px,.9fr)', gap: 16 }}>
+        <div className="pcp-modern-panel" style={{ padding: 16, overflowX: 'auto' }}>
+          <h2>Plano de Controle & Características Críticas</h2>
+          {loading ? <p>Carregando plano de controle...</p> : caracteristicas.length === 0 ? <p>Nenhum item carregado.</p> : (
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead><tr>{['Código','Cota / Parâmetro','Nominal','Mín.','Máx.','Medido','Status'].map(label => <th key={label} style={{ padding: 8, textAlign: 'left' }}>{label}</th>)}</tr></thead>
+              <tbody>{caracteristicas.map(item => (
+                <tr key={item.id} onClick={() => selecionarParametro(item)} style={{ cursor: 'pointer', background: selectedParametro?.id === item.id ? '#eaf4f8' : 'transparent' }}>
+                  <td style={{ padding: 8 }}>{item.codigo_parametro}</td><td style={{ padding: 8 }}>{item.cota_parametro}</td><td style={{ padding: 8 }}>{item.nominal}</td><td style={{ padding: 8 }}>{item.minimo}</td><td style={{ padding: 8 }}>{item.maximo}</td><td style={{ padding: 8 }}>{item.medido ?? '—'}</td><td style={{ padding: 8 }}>{item.status_medicao}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          )}
         </div>
-      )}
-
-      {/* Barra Superior: Ordem de Produção (OP) | Máquina / Linha | Tipo Inspeção | Nova Inspeção | Imprimir Laudo */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="qual-op">Ordem de Produção (OP)</label>
-            <select id="qual-op" value={ordemProducaoId} onChange={(e) => setOrdemProducaoId(e.target.value)} style={{ width: 180 }}>
-              <option value="">Selecione a OP</option>
-Use o código com cuidado.
-{ordens.map((o) => (
-{o.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Linha
-<select id="qual-maquina" value={maquinaId} onChange={(e) => setMaquinaId(e.target.value)} style={{ width: 220 }}>
-Todas
-{maquinas.map((m) => (
-{m.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tipo Inspeção
-<select id="qual-tipo" value={tipoInspecao} onChange={(e) => setTipoInspecao(e.target.value)} style={{ width: 180 }}>
-Primeira Peça
-Ronda de Processo
-Liberação Final
-
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void iniciarNovaInspecao()} disabled={!canEdit || !ordemProducaoId || saving} style={{ width: 140 }}>
-Nova Inspeção
-
-<button type="button" className="erp-btn-primary" onClick={() => window.print()} disabled={caracteristicas.length === 0} style={{ width: 150 }}>
-Imprimir Laudo
-
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Amostras Avaliadas
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{amostrasAvaliadas}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Conformes
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{conformes}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Não Conformes
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{naoConformes}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Índice Qualidade
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{indiceQualidade.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-{/* Split Inferior: Plano de Controle & Características Críticas (Flex 1.1) | Registro de Medição & Liberação (Flex 0.9) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1.1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Plano de Controle & Características Críticas
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{caracteristicas.length === 0 ? (
-) : (
-caracteristicas.map((item) => {
-const isSelected = selectedParametro?.id === item.id
-return (
-)})
-)}
-
-Cota / Parâmetro	Nominal	Mín	Máx	Medido	Status
-{loading ? 'Carregando plano de controle...' : 'Nenhum item carregado'}
-{item.cota_parametro}
-	{item.nominal}	{item.minimo}	{item.maximo}	{item.medido != null ? item.medido : '-'}	{item.status_medicao}
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 0.9, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Registro de Medição & Liberação
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Parâmetro
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nome / Descrição
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Valor Medido
-<input
-id="qual-form-medido"
-type="number"
-step="any"
-value={formValorMedido}
-onChange={(e) => setFormValorMedido(e.target.value)}
-disabled={!selectedParametro || !canEdit}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Validade / Próxima Ronda
-<input
-id="qual-form-validade"
-type="date"
-value={formValidadeData}
-onChange={(e) => setFormValidadeData(e.target.value)}
-disabled={!selectedParametro || !canEdit}
-/>
-
-<div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void abrirRnc()} disabled={!canEdit || !ordemProducaoId || saving} style={{ width: 140 }}>
-Abrir RNC
-
-<button type="button" className="erp-btn-primary" onClick={() => void finalizarInspecao()} disabled={!canEdit || !ordemProducaoId || saving} style={{ width: 170 }}>
-Finalizar Inspeção
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2>Registro de Medição & Liberação</h2>
+          <label style={{ display: 'grid', gap: 4 }}>Código do parâmetro<input value={formCodigoParametro} readOnly /></label>
+          <label style={{ display: 'grid', gap: 4 }}>Nome / Descrição<input value={formNomeDescricao} readOnly /></label>
+          <label style={{ display: 'grid', gap: 4 }}>Valor medido<input type="number" step="any" value={formValorMedido} onChange={e => setFormValorMedido(e.target.value)} disabled={!selectedParametro || !canEdit} /></label>
+          <label style={{ display: 'grid', gap: 4 }}>Validade / Próxima ronda<input type="date" value={formValidadeData} onChange={e => setFormValidadeData(e.target.value)} disabled={!selectedParametro || !canEdit} /></label>
+          <label><input type="checkbox" checked={aprovarLiberacaoMaquina} onChange={e => setAprovarLiberacaoMaquina(e.target.checked)} disabled={!canEdit || !maquinaId} /> Aprovar liberação da máquina</label>
+          <button type="button" className="erp-btn-secondary" onClick={() => void registrarMedicao()} disabled={!canEdit || !selectedParametro || saving}>Registrar medição</button>
+          <button type="button" className="erp-btn-secondary" onClick={() => void abrirRnc()} disabled={!canEdit || !ordemProducaoId || saving}>Abrir RNC</button>
+          <button type="button" className="erp-btn-primary" onClick={() => void finalizarInspecao()} disabled={!canEdit || !ordemProducaoId || saving}>Finalizar inspeção</button>
+        </div>
+      </section>
+    </div>
+  )
 }
