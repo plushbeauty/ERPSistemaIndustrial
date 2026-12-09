@@ -2013,11 +2013,11 @@
     },
     {
       "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
-      "sha": "d5f2e1fe59bfdee836525d9333f66c5e54134273",
+      "sha": "df5dc2a146904720831d4adb6b26e484d9790f83",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
@@ -2029,19 +2029,19 @@
     },
     {
       "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
-      "sha": "77e8a5bf6b4d995f749adbc65276e65aa6ec491a",
+      "sha": "c26833b93a708e819107de13667c47e500dea9e9",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "d5858997f6d586f825883dc6a942cb85f12cbfb5",
+      "sha": "3f5342c95193d5f0c246a3a2dd6a9aff682de0a9",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
