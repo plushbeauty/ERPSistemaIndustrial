@@ -365,7 +365,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           <strong>SYSNQRA ERP & SGQ INDUSTRIAL</strong><span title={`Contrato ${__SYNQRA_CARIMBO__.contrato} · commit de ${dataDoCommit}`}>GESTÃO INTEGRADA · v{__APP_VERSION__} · {carimboBuild}</span>
         </div>
         <div className="erp-windows-session">
-          <div className="erp-windows-user"><UserRound size={14} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span><small>{sessionEmpresa}</small></div>
+          {pathname === '/pageprincipal' ? null : <div className="erp-windows-user"><UserRound size={14} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span><small>{sessionEmpresa}</small></div>}
           <button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13} /></button>
         </div>
 
@@ -435,7 +435,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
           : 'BUILD SEM CARIMBO DE GIT: não é possível provar de qual commit este deploy saiu. Trate esta tela como não oficialmente publicada.'}
       </p>}
       <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
-        {pageIntro && <PageIntroCard {...pageIntro} />}
+        {pageIntro && <PageIntroCard {...pageIntro} userLabel={pathname === '/pageprincipal' ? `${operatorName === 'Usuário ERP' ? sessionOperator : operatorName} · ${sessionEmpresa}` : undefined} />}
         {children}
       </main>
       <div className="erp-help-assistant">
