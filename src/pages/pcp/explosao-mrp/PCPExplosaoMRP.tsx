@@ -245,113 +245,109 @@ export default function PCPExplosaoMRP() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Horizonte de Planejamento
+          <input id="mrp-horizonte" type="date" value={horizontePlanejamento} onChange={(e) => setHorizontePlanejamento(e.target.value)} style={{ minWidth: 180 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Ordem / Pedido Base
+          <select id="mrp-ordem-base" value={ordemPedidoBaseId} onChange={(e) => setOrdemPedidoBaseId(e.target.value)} style={{ minWidth: 200 }}>
+            <option value="">Todas as OPs Planejadas</option>
+            {ordensBase.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Armazém Considerado
+          <select id="mrp-armazem" value={armazemConsiderado} onChange={(e) => setArmazemConsiderado(e.target.value)} style={{ minWidth: 180 }}>
+            <option value="">Todos os Armazéns</option>
+            {armazens.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarNecessidades()} disabled={loading}>Atualizar necessidades</button>
+        <button type="button" className="erp-btn-secondary" onClick={() => void calcularMrp()} disabled={!canEdit || saving}>Calcular MRP</button>
+        <button type="button" className="erp-btn-primary" onClick={() => void gerarRequisicoesCompra()} disabled={!canEdit || saving || sugestoesCompra === 0}>Gerar Requisições de Compra</button>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Itens Analisados</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{itensAnalisados}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Com Falta / Ruptura</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{comFaltaRuptura}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Sugestões de Compra</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{sugestoesCompra}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Ordens Sugeridas</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{ordensSugeridasPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong>
+        </article>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(300px, 0.8fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lista de Necessidades Líquidas (MRP)</h2>
+          <div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead>
+                <tr>{['Código MP','Descrição Material','Estoque Atual','Necessidade','Saldo Projetado','Ação Sugerida'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr>
+              </thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={6} style={{ padding: 16, textAlign: 'center' }}>Carregando necessidades líquidas...</td></tr>
+                ) : itensMrp.length === 0 ? (
+                  <tr><td colSpan={6} style={{ padding: 16, textAlign: 'center' }}>Nenhum item carregado para os filtros informados.</td></tr>
+                ) : itensMrp.map((item) => {
+                  const isSelected = selectedItem?.id === item.id
+                  return (
+                    <tr key={item.id} onClick={() => selecionarItem(item)} style={{ cursor: 'pointer', borderTop: '1px solid #e5eef2', background: isSelected ? '#eaf4f8' : '#fff' }}>
+                      <td style={{ padding: 8 }}>{item.material_codigo}</td>
+                      <td style={{ padding: 8 }}>{item.material_descricao}</td>
+                      <td style={{ padding: 8 }}>{item.estoque_atual}</td>
+                      <td style={{ padding: 8 }}>{item.necessidade_bruta}</td>
+                      <td style={{ padding: 8, fontWeight: 700, color: Number(item.saldo_projetado) < 0 ? '#a52727' : '#123b50' }}>{item.saldo_projetado}</td>
+                      <td style={{ padding: 8 }}>{item.aprovado ? 'APROVADO' : item.acao_sugerida}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
-      )}
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="mrp-horizonte">Horizonte Planejamento</label>
-            <input
-              id="mrp-horizonte"
-              type="date"
-              value={horizontePlanejamento}
-              onChange={(e) => setHorizontePlanejamento(e.target.value)}
-              style={{ width: 180 }}
-            />
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes do Item & Lote Econômico</h2>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Código Produto / Insumo
+            <input id="mrp-det-codigo" type="text" value={formCodigoProduto} readOnly />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Material / Aço
+            <input id="mrp-det-material" type="text" value={formMaterialAco} onChange={(e) => setFormMaterialAco(e.target.value)} disabled={!canEdit || !selectedItem} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Peso Total (kg)
+            <input id="mrp-det-peso" type="number" step="any" min="0" value={formPesoTotalKg} onChange={(e) => setFormPesoTotalKg(e.target.value)} disabled={!canEdit || !selectedItem} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Observações PCP
+            <textarea id="mrp-det-obs" rows={3} value={formObservacoesPcp} onChange={(e) => setFormObservacoesPcp(e.target.value)} disabled={!canEdit || !selectedItem} />
+          </label>
+          {!selectedItem && <p style={{ margin: 0, color: '#5d7482', fontSize: 12 }}>Selecione um material na lista para consultar ou atualizar seus parâmetros.</p>}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={() => void ajustarLoteItem()} disabled={!canEdit || !selectedItem || saving}>Ajustar Lote</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void aprovarSugestaoItem()} disabled={!canEdit || !selectedItem || saving || selectedItem.aprovado}>
+              {saving ? 'Salvando...' : 'Aprovar Sugestão'}
+            </button>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="mrp-ordem-base">Ordem / Pedido Base</label>
-            <select id="mrp-ordem-base" value={ordemPedidoBaseId} onChange={(e) => setOrdemPedidoBaseId(e.target.value)} style={{ width: 200 }}>
-              <option value="">Todas as OPs Planejadas</option>
-              {ordensBase.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </select>
-          </div>
-
-Use o código com cuidado.
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Armazém Considerado
-<select id="mrp-armazem" value={armazemConsiderado} onChange={(e) => setArmazemConsiderado(e.target.value)} style={{ width: 180 }}>
-Todos os Armazéns
-{armazens.map((a) => (
-{a.label}
-))}
-
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void calcularMrp()} disabled={!canEdit || saving} style={{ width: 140 }}>
-Calcular MRP
-
-<button type="button" className="erp-btn-primary" onClick={() => void gerarRequisicoesCompra()} disabled={!canEdit || saving || sugestoesCompra === 0} style={{ width: 170 }}>
-Gerar Requisições
-
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Itens Analisados
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{itensAnalisados}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Com Falta / Ruptura
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{comFaltaRuptura}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Sugestões de Compra
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{sugestoesCompra}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Ordens Sugeridas
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{ordensSugeridasPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-{/* Split Inferior: Lista de Necessidades Líquidas (Flex 1.2) | Detalhes do Item & Lote Econômico (Flex 0.8) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1.2, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lista de Necessidades Líquidas (MRP)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{itensMrp.length === 0 ? (
-) : (
-itensMrp.map((item) => {
-const isSelected = selectedItem?.id === item.id
-return (
-)})
-)}
-
-Código MP	Descrição Material	Estoque Atual	Necessidade	Saldo Projetado	Ação Sugerida
-{loading ? 'Carregando necessidades líquidas...' : 'Nenhum item carregado'}
-{item.material_codigo}
-	{item.material_descricao}	{item.estoque_atual}	{item.necessidade_bruta}	{item.saldo_projetado}	{item.aprovado ? 'APROVADO' : item.acao_sugerida}
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 0.8, minWidth: 300, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes do Item & Lote Econômico
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Produto / Insumo
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Material / Aço
-<input id="mrp-det-material" type="text" value={formMaterialAco} onChange={(e) => setFormMaterialAco(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Total (kg)
-<input id="mrp-det-peso" type="number" step="any" min="0" value={formPesoTotalKg} onChange={(e) => setFormPesoTotalKg(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações PCP
-<textarea id="mrp-det-obs" rows={3} value={formObservacoesPcp} onChange={(e) => setFormObservacoesPcp(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void ajustarLoteItem()} disabled={!canEdit || !selectedItem || saving} style={{ width: 140 }}>
-Ajustar Lote
-
-<button type="button" className="erp-btn-primary" onClick={() => void aprovarSugestaoItem()} disabled={!canEdit || !selectedItem || saving} style={{ width: 160 }}>
-Aprovar Sugestão
-
-
-
-
-)
+        </div>
+      </section>
+    </div>
+  )
 }

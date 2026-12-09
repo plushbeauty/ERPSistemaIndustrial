@@ -24,7 +24,8 @@
     "dist/",
     "node_modules/",
     ".vercel/",
-    "coverage/"
+    "coverage/",
+    "docs/archive/pending-pages/**"
   ],
   "overrides": [
     {

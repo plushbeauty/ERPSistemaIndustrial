@@ -9,7 +9,8 @@
  * @STATUS_ANTERIOR: POP-AJUDA-CADASTRO-SKU-OK
  * @ESCOPO: Manual de conformidade do Cadastro Mestre de Itens.
  */
-import { Box, ShieldCheck, Layers } from 'lucide-react'
+import { Box, ShieldCheck, Layers, ArrowLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function HelpListagemProdutos() {
   return (
@@ -36,7 +37,7 @@ export default function HelpListagemProdutos() {
             <li>Após salvar, confirme a mensagem de sucesso e a presença do item na listagem.</li>
           </ul>
         </section>
-        <footer className="border-t pt-2 text-center text-[8px] font-mono uppercase tracking-widest text-slate-400">SYNQRA ERP • Padrões de Dados Mestres • Revisão 2026-10-19</footer>
+        <footer className="flex items-center justify-between gap-2 border-t pt-2 text-[8px] font-mono uppercase tracking-widest text-slate-400"><span>SYNQRA ERP • Padrões de Dados Mestres • Revisão 2026-10-19</span><Link to="/pageprincipal/cadastros/produtos?aba=lista" className="inline-flex h-[30px] items-center gap-2 rounded-[2px] bg-[#123B50] px-3 font-sans text-[10px] font-bold tracking-normal text-white"><ArrowLeft size={13}/> Voltar aos Produtos</Link></footer>
       </div>
     </main>
   )

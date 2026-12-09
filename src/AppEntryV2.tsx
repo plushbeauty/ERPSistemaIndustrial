@@ -55,6 +55,29 @@ import './styles/erp-premium-global-20261108.css'
 // Sistema visual v2: chrome navy, superfície neutra e uma cor de ação (REV-INDUSTRIAL-DS-20261108-01).
 import './styles/erp-industrial-ds-20261108.css'
 import './styles/rh-employee-wireframe.css'
+import './styles/synqra-reference-topcard-menu.css'
+
+
+// Rotas válidas recuperadas para as telas operacionais oficiais.
+const FinanceiroBaixaTitulo = lazyPage(() => import('./pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo'), 'FinanceiroBaixaTitulo')
+const FinanceiroCentroCustos = lazyPage(() => import('./pages/Financeiro/centro-custos/FinanceiroCentroCustos'), 'FinanceiroCentroCustos')
+const FinanceiroConciliacaoBancariaPage = lazyPage(() => import('./pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria'), 'FinanceiroConciliacaoBancariaPage')
+const FinanceiroCustoPadraoPage = lazyPage(() => import('./pages/Financeiro/custo-padrao/FinanceiroCustoPadrao'), 'FinanceiroCustoPadraoPage')
+const FinanceiroDREGerencial = lazyPage(() => import('./pages/Financeiro/dre-gerencial/FinanceiroDREGerencial'), 'FinanceiroDREGerencial')
+const FinanceiroPlanoContas = lazyPage(() => import('./pages/Financeiro/plano-contas/FinanceiroPlanoContas'), 'FinanceiroPlanoContas')
+const FiscalIbsCbsPage = lazyPage(() => import('./pages/Fiscal/FiscalIbsCbsScreen'), 'FiscalIbsCbsPage')
+const OutlookCaixaEntradaPage = lazyPage(() => import('./pages/Outlook/OutlookCaixaEntrada'), 'OutlookCaixaEntradaPage')
+const ComprasPedidosRecebimentoPage = lazyPage(() => import('./pages/compras/pedidos-recebimento/ComprasPedidosRecebimento'), 'ComprasPedidosRecebimentoPage')
+const DiretoriaPainelExecutivoPage = lazyPage(() => import('./pages/diretoria/painel-executivo/DiretoriaPainelExecutivo'), 'DiretoriaPainelExecutivoPage')
+const EstoqueMovimentacaoSaldoPage = lazyPage(() => import('./pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo'), 'EstoqueMovimentacaoSaldoPage')
+const ControleMoagemMisturaPage = lazyPage(() => import('./pages/pcp/controle-moagem-mistura/ControleMoagemMistura'), 'ControleMoagemMisturaPage')
+const PCPExplosaoMRPPage = lazyPage(() => import('./pages/pcp/explosao-mrp/PCPExplosaoMRP'), 'PCPExplosaoMRPPage')
+const PCPOrdensProducaoPage = lazyPage(() => import('./pages/pcp/ordens-producao/PCPOrdensProducao'), 'PCPOrdensProducaoPage')
+const ChaoFabricaMESPage = lazyPage(() => import('./pages/producao/chao-fabrica-mes/ChaoFabricaMES'), 'ChaoFabricaMESPage')
+const CadastroMoldesFerramentariaPage = lazyPage(() => import('./pages/producao/moldes/CadastroMoldesFerramentaria'), 'CadastroMoldesFerramentariaPage')
+const TrocaMoldeSetupPage = lazyPage(() => import('./pages/producao/moldes/troca-molde/TrocaMoldeSetup'), 'TrocaMoldeSetupPage')
+const TerminalMaquinaPage = lazyPage(() => import('./pages/producao/terminal-maquina/TerminalMaquina'), 'TerminalMaquinaPage')
+const QualidadeInspecaoProcessoPage = lazyPage(() => import('./pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso'), 'QualidadeInspecaoProcessoPage')
 
 const PagePrincipal = lazy(() => import('./pages/PagePrincipal'))
 const AppIndustrial = lazy(() => import('./AppIndustrialV7'))
@@ -141,6 +164,9 @@ const AtivarAcesso = lazyPage(() => import('./pages/AtivarAcesso'), 'AtivarAcess
 const RecuperarSenha = lazyPage(() => import('./pages/RecuperarSenha'), 'RecuperarSenha')
 const TabletDashboard = lazyPage(() => import('./pages/TabletDashboard'), 'TabletDashboard')
 const DashboardComercial = lazyPage(() => import('./pages/DashboardComercial'), 'DashboardComercial')
+const ComercialPedidosFaturamento = lazyPage(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'), 'ComercialPedidosFaturamento')
+const EditorDocumentoSGQ = lazyPage(() => import('./pages/qualidade/EditorDocumentoSGQ'), 'EditorDocumentoSGQ')
+const ControleDocumentosListaMestra = lazyPage(() => import('./pages/qualidade/ControleDocumentosListaMestra'), 'ControleDocumentosListaMestra')
 const VendasPDV = lazyPage(() => import('./pages/VendasPDV'), 'VendasPDV')
 const VendasTablet = lazyPage(() => import('./pages/VendasTablet'), 'VendasTablet')
 const PedidoVendaCompleto = lazyPage(() => import('./pages/NovoPedido'), 'NovoPedido')
@@ -204,7 +230,6 @@ const QualidadeAuditoria5S = lazyPage(() => import('./pages/QualidadeAuditoria5S
 const QualidadeListaMestre = lazyPage(() => import('./pages/QualidadeListaMestre'), 'QualidadeListaMestre')
 const QualidadeRelatoriosDocumentos = lazyPage(() => import('./pages/QualidadeRelatoriosDocumentos'), 'QualidadeRelatoriosDocumentos')
 const CalibracaoIndustrial = lazyPage(() => import('./pages/CalibracaoIndustrial'), 'CalibracaoIndustrial')
-const QualidadeEditorIT = lazyPage(() => import('./pages/qualidade/QualidadeEditorIT'), 'QualidadeEditorIT')
 const QualidadeProcedimentos = lazyPage(() => import('./pages/qualidade/QualidadeProcedimentos'), 'QualidadeProcedimentos')
 const QualidadeAssinaturaIT = lazyPage(() => import('./pages/qualidade/QualidadeAssinaturaIT'), 'QualidadeAssinaturaIT')
 const QualidadeGenealogiaLote = lazyPage(() => import('./pages/qualidade/QualidadeGenealogiaLote'), 'QualidadeGenealogiaLote')
@@ -340,7 +365,7 @@ export default function AppEntryV2() {
               <Route path="controladoria/lucratividade" element={<PainelLucratividade />} />
               <Route path="controladoria/razao-geral" element={<PainelRazaoGeralControladoria />} />
               <Route path="controladoria/retificacao-pedido/:pedidoId" element={<RetificacaoPedido />} />
-              <Route path="financeiro/conciliacao-bancaria" element={<QualityPlanGate><BankReconciliation /></QualityPlanGate>} />
+              <Route path="financeiro/conciliacao-bancaria" element={<FinanceiroConciliacaoBancariaPage />} />
               <Route path="financeiro/importar-extratos" element={<QualityPlanGate><BankStatementImporter /></QualityPlanGate>} />
               <Route path="vendas/lista-precos-cliente" element={<QualityPlanGate><ListaPrecosCliente /></QualityPlanGate>} />
               <Route path="financeiro/lista-precos-cliente" element={<Navigate to="/pageprincipal/vendas/lista-precos-cliente" replace />} />
@@ -407,6 +432,7 @@ export default function AppEntryV2() {
               <Route path="financeiro/contas-receber" element={<QualityPlanGate><FinanceiroContasReceber kind="RECEBER" /></QualityPlanGate>} />
               <Route path="financeiro/caixa" element={<QualityPlanGate><FinanceiroDashboardCaixa /></QualityPlanGate>} />
               <Route path="vendas/status" element={<VendasCentral />} />
+              <Route path="vendas/pedidos-faturamento" element={<QualityPlanGate><ComercialPedidosFaturamento /></QualityPlanGate>} />
               <Route path="vendas/pedido/:id" element={<VendasPedidoStatus />} />
               <Route path="vendas/catalogo-digital/gestao" element={<VendasCatalogoDigitalGestao />} />
               <Route path="vendas/clientes" element={<VendasClientesPage />} />
@@ -470,18 +496,17 @@ export default function AppEntryV2() {
               <Route path="qualidade/plano-controle" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/mapa-processo" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/documentos" element={<QualityPlanGate><DocumentosQualidadeControle /></QualityPlanGate>} />
-              <Route path="qualidade/inspecao-processo" element={<QualityPlanGate><QualidadeInspecaoProcesso /></QualityPlanGate>} />
+              <Route path="qualidade/inspecao-processo" element={<QualidadeInspecaoProcessoPage />} />
               <Route path="qualidade/templates-inspecao" element={<QualityPlanGate><QualidadeTemplatesInspecao /></QualityPlanGate>} />
               <Route path="qualidade/fichas-processo" element={<Navigate to="/pageprincipal/pcp/fichas-processo" replace />} />
               <Route path="qualidade/inspecoes" element={<QualityPlanGate><QualidadeInspecoesIndustrial /></QualityPlanGate>} />
               <Route path="qualidade/tablet" element={<QualityPlanGate><QualidadeCentralTablet /></QualityPlanGate>} />
               <Route path="qualidade/metodologia-8d" element={<QualityPlanGate><QualidadeMetodologia8D /></QualityPlanGate>} />
               <Route path="qualidade/auditoria-5s" element={<QualityPlanGate><QualidadeAuditoria5S /></QualityPlanGate>} />
-              <Route path="qualidade/lista-mestre" element={<QualityPlanGate><QualidadeListaMestre /></QualityPlanGate>} />
+              <Route path="qualidade/lista-mestre-a4" element={<QualityPlanGate><QualidadeListaMestre /></QualityPlanGate>} />
               <Route path="qualidade/relatorios-documentos" element={<QualityPlanGate><QualidadeRelatoriosDocumentos /></QualityPlanGate>} />
               <Route path="qualidade/metrologia" element={<QualityPlanGate><MetrologiaIndustrial /></QualityPlanGate>} />
               <Route path="qualidade/calibracao" element={<QualityPlanGate><MetrologiaVencimentoAlerta /><CalibracaoIndustrial /></QualityPlanGate>} />
-              <Route path="qualidade/editor-it" element={<QualityPlanGate><QualidadeEditorIT /></QualityPlanGate>} />
               <Route path="qualidade/procedimentos" element={<QualityPlanGate><QualidadeProcedimentos /></QualityPlanGate>} />
               <Route path="qualidade/assinatura-it" element={<QualityPlanGate><QualidadeAssinaturaIT /></QualityPlanGate>} />
               <Route path="qualidade/genealogia-lote" element={<QualityPlanGate><QualidadeGenealogiaLote /></QualityPlanGate>} />
@@ -518,7 +543,7 @@ export default function AppEntryV2() {
               <Route path="engenharia/ficha" element={<QualityPlanGate><FichaEngenharia /></QualityPlanGate>} />
               <Route path="engenharia/fichas-processo" element={<QualityPlanGate><PCPFichasProcesso /></QualityPlanGate>} />
               <Route path="financeiro/grafico-desvios" element={<QualityPlanGate><FinanceiroGraficoDesvios /></QualityPlanGate>} />
-              <Route path="financeiro/custo-padrao" element={<QualityPlanGate><FinanceiroCustoPadrao /></QualityPlanGate>} />
+              <Route path="financeiro/custo-padrao" element={<FinanceiroCustoPadraoPage />} />
               <Route path="financeiro/custo-op" element={<QualityPlanGate><FinanceiroCustoOP /></QualityPlanGate>} />
               <Route path="admin/logs" element={<AdminLogs />} />
               <Route path="administracao/central-evolucao" element={<CentralEvolucao />} />
@@ -539,6 +564,8 @@ export default function AppEntryV2() {
               <Route path="usuarios" element={<UsuariosAdmin />} />
               <Route path="configuracoes-adm/*" element={<ConfiguracoesADMPage />} />
               <Route path="documentos-qualidade" element={<QualityPlanGate><DocumentosQualidadeControle /></QualityPlanGate>} />
+              <Route path="qualidade/editor-it" element={<QualityPlanGate><EditorDocumentoSGQ /></QualityPlanGate>} />
+              <Route path="qualidade/lista-mestre" element={<QualityPlanGate><ControleDocumentosListaMestra /></QualityPlanGate>} />
               <Route path="recebimento-materiais" element={<RecebimentoMateriais />} />
               <Route path="manual-usuario" element={<ManualUsuario />} />
               <Route path="industrial/modulo-mestre" element={<QualityPlanGate><ModuloMestreIndustrial /></QualityPlanGate>} />
@@ -582,6 +609,22 @@ export default function AppEntryV2() {
               <Route path="pcp/industrial" element={<QualityPlanGate><PCPIndustrial /></QualityPlanGate>} />
               <Route path="compras/pedido" element={<Navigate to="/pageprincipal/compras" replace />} />
               <Route path="qualidade/rpnc-multiorigem" element={<Navigate to="/pageprincipal/qualidade/rpnc" replace />} />
+              <Route path="financeiro/baixa-titulo" element={<FinanceiroBaixaTitulo />} />
+              <Route path="financeiro/centro-custos" element={<FinanceiroCentroCustos />} />
+              <Route path="financeiro/dre-gerencial" element={<FinanceiroDREGerencial />} />
+              <Route path="financeiro/plano-contas" element={<FinanceiroPlanoContas />} />
+              <Route path="fiscal/ibs-cbs" element={<FiscalIbsCbsPage />} />
+              <Route path="outlook" element={<OutlookCaixaEntradaPage />} />
+              <Route path="compras/pedidos-recebimento" element={<ComprasPedidosRecebimentoPage />} />
+              <Route path="diretoria/painel-executivo" element={<DiretoriaPainelExecutivoPage />} />
+              <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldoPage />} />
+              <Route path="pcp/controle-moagem-mistura" element={<ControleMoagemMisturaPage />} />
+              <Route path="pcp/explosao-mrp" element={<PCPExplosaoMRPPage />} />
+              <Route path="pcp/ordens-producao" element={<PCPOrdensProducaoPage />} />
+              <Route path="producao/chao-fabrica-mes" element={<ChaoFabricaMESPage />} />
+              <Route path="producao/moldes" element={<CadastroMoldesFerramentariaPage />} />
+              <Route path="producao/troca-molde" element={<TrocaMoldeSetupPage />} />
+              <Route path="producao/terminal-maquina" element={<TerminalMaquinaPage />} />
               <Route path="*" element={<Navigate to="/pageprincipal" replace />} />
             </Route>
             <Route path="/ajuda" element={<Navigate to="/pageprincipal/ajuda" replace />} />

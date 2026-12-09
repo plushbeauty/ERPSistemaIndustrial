@@ -213,129 +213,110 @@ export default function FinanceiroCentroCustos() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-busca">Código / Nome Centro</label>
-            <input
-              id="cc-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarCentros()}
-              style={{ width: 220 }}
-            />
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>Código / Nome Centro
+          <input id="cc-filtro-busca" type="text" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarCentros()} style={{ minWidth: 220 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Tipo / Departamento
+          <select id="cc-filtro-depto" value={filtroDepartamento} onChange={(e) => setFiltroDepartamento(e.target.value)} style={{ minWidth: 200 }}>
+            <option value="">Todos</option>
+            <option value="PRODUCAO">Produção / Industrial</option>
+            <option value="MANUTENCAO">Manutenção / Ferramentaria</option>
+            <option value="QUALIDADE">Qualidade / Engenharia</option>
+            <option value="LOGISTICA">Logística / Almoxarifado</option>
+            <option value="ADMINISTRATIVO">Administrativo / Comercial</option>
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Status
+          <select id="cc-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ minWidth: 140 }}>
+            <option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="INATIVOS">Inativos</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarCentros()} disabled={loading}>Atualizar</button>
+        <button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={centros.length === 0}>Exportar CSV</button>
+        <button type="button" className="erp-btn-primary" onClick={novoCentro} disabled={!canEdit}>+ Novo Centro</button>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(320px, 0.9fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Estrutura e Listagem de Centros de Custo</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead><tr>{['Código','Descrição Centro de Custo','Departamento / Setor','Custo Hora (R$)','Status','Ações'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={6} style={{ padding: 16, textAlign: 'center' }}>Carregando centros de custo...</td></tr>
+                ) : centros.length === 0 ? (
+                  <tr><td colSpan={6} style={{ padding: 16, textAlign: 'center' }}>Nenhum centro de custo cadastrado.</td></tr>
+                ) : centros.map((cc) => (
+                  <tr key={cc.id} style={{ borderTop: '1px solid #e5eef2', background: selectedCentro?.id === cc.id ? '#eaf4f8' : '#fff' }}>
+                    <td style={{ padding: 8, fontWeight: 700 }}>{cc.codigo}</td>
+                    <td style={{ padding: 8 }}>{cc.descricao}</td>
+                    <td style={{ padding: 8 }}>{cc.tipo_departamento ?? '—'}</td>
+                    <td style={{ padding: 8 }}>{formatBRL(cc.custo_hora_operacao)}</td>
+                    <td style={{ padding: 8 }}>{cc.ativo ? 'Ativo' : 'Inativo'}</td>
+                    <td style={{ padding: 8 }}><button type="button" className="erp-btn-secondary" onClick={() => selecionarCentro(cc)}>Selecionar</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-depto">Tipo / Departamento</label>
-            <select id="cc-filtro-depto" value={filtroDepartamento} onChange={(e) => setFiltroDepartamento(e.target.value)} style={{ width: 200 }}>
-              <option value="">Todos</option>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>{selectedCentro ? 'Editar Centro de Custo' : 'Cadastro de Centro de Custo'}</h2>
+          <label style={{ display: 'grid', gap: 4 }}>Código Centro de Custo *
+            <input id="cc-form-codigo" type="text" value={codigo} onChange={(e) => setCodigo(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Descrição do Centro de Custo *
+            <input id="cc-form-desc" type="text" value={descricao} onChange={(e) => setDescricao(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Departamento / Setor Vinculado
+            <select id="cc-form-depto" value={tipoDepartamento} onChange={(e) => setTipoDepartamento(e.target.value)} disabled={!canEdit}>
+              <option value="">Selecione</option>
               <option value="PRODUCAO">Produção / Industrial</option>
               <option value="MANUTENCAO">Manutenção / Ferramentaria</option>
               <option value="QUALIDADE">Qualidade / Engenharia</option>
               <option value="LOGISTICA">Logística / Almoxarifado</option>
               <option value="ADMINISTRATIVO">Administrativo / Comercial</option>
             </select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Responsável / Gestor
+            <input id="cc-form-gestor" type="text" value={responsavelGestor} onChange={(e) => setResponsavelGestor(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Custo Hora Máquina / Operação (R$)
+              <input id="cc-form-custo-hora" type="number" step="0.01" min="0" value={custoHoraOperacao} onChange={(e) => setCustoHoraOperacao(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Orçamento Mensal Previsto (R$)
+              <input id="cc-form-orcamento" type="number" step="0.01" min="0" value={orcamentoMensalPrevisto} onChange={(e) => setOrcamentoMensalPrevisto(e.target.value)} disabled={!canEdit} />
+            </label>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="cc-filtro-status">Status</label>
-            <select id="cc-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 150 }}>
-              <option value="TODOS">Todos</option>
-              <option value="ATIVOS">Ativos</option>
-              <option value="INATIVOS">Inativos</option>
+          <label style={{ display: 'grid', gap: 4 }}>Rateio / Critério de Absorção
+            <select id="cc-form-rateio" value={criterioRateio} onChange={(e) => setCriterioRateio(e.target.value)} disabled={!canEdit}>
+              <option value="">Selecione</option>
+              <option value="DIRETO">Direto (Sem Rateio)</option>
+              <option value="HORAS_MAQUINA">Horas Máquina Trabalhadas</option>
+              <option value="HORAS_MOD">Horas Mão de Obra Direta (MOD)</option>
+              <option value="VOLUME">Volume / Peças Produzidas</option>
+              <option value="FATURAMENTO">Proporcional ao Faturamento</option>
             </select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Observações
+            <textarea id="cc-form-obs" rows={3} value={observacoes} onChange={(e) => setObservacoes(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} disabled={!canEdit} />
+            Centro de custo ativo
+          </label>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={novoCentro} disabled={saving}>Limpar</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarCentro()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar Centro'}</button>
           </div>
         </div>
-
-Use o código com cuidado.
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={centros.length === 0} style={{ width: 130 }}>
-Exportar
-
-<button type="button" className="erp-btn-primary" onClick={novoCentro} disabled={!canEdit} style={{ width: 170 }}>
-+ Novo Centro
-
-{/* Split Principal (Flex 1 vs Flex 1, Gap 16px) */}
-{/* Coluna Esquerda: Estrutura e Listagem de Centros de Custo */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Estrutura e Listagem de Centros de Custo
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{centros.length === 0 ? (
-) : (
-centros.map((cc) => {
-const isSelected = selectedCentro?.id === cc.id
-return (
-)})
-)}
-
-Código	Descrição Centro de Custo	Departamento / Setor	Custo Hora (R$)	Status
-{loading ? 'Carregando centros de custo...' : 'Nenhum centro de custo cadastrado'}
-{cc.codigo}
-	{cc.descricao}	{cc.tipo_departamento ?? '-'}	{formatBRL(cc.custo_hora_operacao)}	{cc.ativo ? 'Ativo' : 'Inativo'}
-
-{/* Coluna Direita: Cadastro / Detalhes do Centro de Custo */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Cadastro / Detalhes do Centro de Custo
-<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Centro de Custo
-<input id="cc-form-codigo" type="text" value={codigo} onChange={(e) => setCodigo(e.target.value)} style={{ width: 180 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Descrição do Centro de Custo
-<input id="cc-form-desc" type="text" value={descricao} onChange={(e) => setDescricao(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Departamento / Setor Vinculado
-<select id="cc-form-depto" value={tipoDepartamento} onChange={(e) => setTipoDepartamento(e.target.value)}>
-Selecione
-Produção / Industrial
-Manutenção / Ferramentaria
-Qualidade / Engenharia
-Logística / Almoxarifado
-Administrativo / Comercial
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Responsável / Gestor
-<input id="cc-form-gestor" type="text" value={responsavelGestor} onChange={(e) => setResponsavelGestor(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Custo Hora Máquina / Operação (R$)
-<input id="cc-form-custo-hora" type="number" step="0.01" min="0" value={custoHoraOperacao} onChange={(e) => setCustoHoraOperacao(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Orçamento Mensal Previsto (R$)
-<input id="cc-form-orcamento" type="number" step="0.01" min="0" value={orcamentoMensalPrevisto} onChange={(e) => setOrcamentoMensalPrevisto(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Rateio / Critério de Absorção
-<select id="cc-form-rateio" value={criterioRateio} onChange={(e) => setCriterioRateio(e.target.value)}>
-Direto (Sem Rateio)
-Horas Máquina Trabalhadas
-Horas Mão de Obra Direta (MOD)
-Volume / Peças Produzidas
-Proporcional ao Faturamento
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações
-<textarea id="cc-form-obs" rows={3} value={observacoes} onChange={(e) => setObservacoes(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={novoCentro} disabled={saving} style={{ width: 120 }}>
-Cancelar
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarCentro()} disabled={!canEdit || saving} style={{ width: 180 }}>
-Salvar Centro
-
-
-
-
-)
+      </section>
+    </div>
+  )
 }

@@ -289,446 +289,341 @@ export default function FiscalIbsCbsScreen() {
         if (res.error) throw res.error
         setNotice('Registro fiscal IBS/CBS atualizado com sucesso.')
       } else {
-Use o código com cuidado.
-const res = await supabase.from('erp_fiscal_documentos').insert(payload)
-if (res.error) throw res.error
-setNotice('Registro fiscal IBS/CBS gravado com sucesso.')
-}
-setShowDocModal(false)
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-async function saveProductRow(prod: FiscalProduct) {
-if (!companyId) return
-const draft = prodDrafts[prod.id] ?? {
-c_ativ_sn: prod.c_ativ_sn ?? '',
-cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
-c_class_trib: prod.c_class_trib ?? '',
-}
-setBusy(true)
-setError('')
-setNotice('')
-try {
-const res = await supabase
-.from('erp_produtos')
-.update({
-c_ativ_sn: draft.c_ativ_sn.trim() || null,
-cst_ibs_cbs: draft.cst_ibs_cbs.trim() || null,
-c_class_trib: draft.c_class_trib.trim() || null,
-})
-.eq('id', prod.id)
-.eq('empresa_id', companyId)
-if (res.error) throw res.error
-setNotice(Parâmetros NT 2026.005 salvos para o produto ${prod.codigo}.)
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-async function saveEmitente(e: FormEvent) {
-e.preventDefault()
-if (!companyId) return
-setBusy(true)
-setError('')
-setNotice('')
-try {
-const res = await supabase
-.from('erp_empresas')
-.update({
-crt: crtInput.trim() || null,
-tp_regime_ibs_cbs: regimeEmitenteInput || null,
-})
-.eq('id', companyId)
-if (res.error) throw res.error
-setNotice('Parâmetros tributários do emitente (NT 2026.005) atualizados.')
-await load()
-} catch (err) {
-setError(errText(err))
-} finally {
-setBusy(false)
-}
-}
-function exportCsv() {
-const rows = [
-['Pedido Origem', 'Regime IBS/CBS (C21a)', 'Base Calculo (W03)', 'Valor IBS', 'Valor CBS', 'Evento SN (412140)', 'Data'],
-...filteredDocs.map((d) => [
-d.pedido_origem ?? '',
-d.tp_regime_ibs_cbs ?? '',
-String(d.v_bc_ibs_cbs ?? 0),
-String(d.v_ibs ?? 0),
-String(d.v_cbs ?? 0),
-d.evento_tributacao_sn ?? '',
-d.criado_em ? new Date(d.criado_em).toLocaleDateString('pt-BR') : '',
-]),
-]
-const csv = '\ufeff' + rows.map((r) => r.map((c) => "${String(c).replace(/"/g, '""')}").join(';')).join('\r\n')
-const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-const url = URL.createObjectURL(blob)
-const a = document.createElement('a')
-a.href = url
-a.download = apuracao-ibs-cbs-nt2026005.csv
-a.click()
-setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-return (
-
-
-{/* Cabeçalho Padrão SYSNQRA */}
-FISCAL & TRIBUTÁRIO
-
-
-
-Adequação NT 2026.005 (IBS / CBS)
-Registros fiscais Grupo W03, classificação por item (I17d/UB) e regime do emitente (C21a)
-<button
-type="button"
-onClick={() => setShowHelp((v) => !v)}
-className={${button} h-7 border border-white/25 bg-white/10 text-white}
->
- Ajuda
-
-<button
-type="button"
-onClick={() => void load()}
-disabled={loading || busy}
-className={${button} h-7 border border-white/25 bg-white/10 text-white}
->
-<RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Atualizar
-
-
-{/* Navegação de Abas */}
-
-{[
-['DOCUMENTOS', 'Registros Fiscais IBS/CBS (W03)'],
-['PRODUTOS', 'Parametrização Produtos (I17d / UB)'],
-['EMITENTE', 'Parâmetros Emitente (C21a)'],
-].map(([id, text]) => (
-<button
-key={id}
-type="button"
-onClick={() => {
-setTab(id as Tab)
-setError('')
-setNotice('')
-}}
-className={${button} ${ tab === id ? 'bg-[#123B50] text-white' : 'bg-white text-slate-600 hover:bg-slate-50' }}
->
-{text}
-
-))}
-{showHelp && (
-
-
-Guia Rápido — NT 2026.005 (LC nº 214/2025)
-<button type="button" onClick={() => setShowHelp(false)}>
-
-
-Configure primeiro o CRT e o tpRegimeIBSCBS (Tag C21a) na aba Emitente,
-vincule o código de atividade (cAtivSN — Tag I17d) e CST/cClassTrib nos produtos, e confira
-os totalizadores (Grupo W03) e eventos de apuração assistida (412140) nos
-documentos fiscais.
-)}
-{error && (
-
-{error}
-
-)}
-{notice && (
-
- {notice}
-
-)}
-{/* 4 KPIs Superiores */}
-Regime IBS/CBS Ativo (C21a)
-
-{kpis.regime}
-
-
-
-Base de Cálculo IBS/CBS (W03)
-
-
-{money(kpis.totalBc)}
-
-
-
-
-Total IBS Apurado
-
-
-{money(kpis.totalIbs)}
-
-
-
-
-Total CBS Apurado
-
-
-{money(kpis.totalCbs)}
-
-{/* ABA 1: REGISTROS FISCAIS IBS/CBS */}
-{tab === 'DOCUMENTOS' && (
-Registros de Documentos Fiscais — Grupo W03 & Eventos SN
-Paginação completa em erp_fiscal_documentos · empresa ativa
-<button
-type="button"
-onClick={exportCsv}
-disabled={filteredDocs.length === 0}
-className={${button} border border-slate-200 bg-white text-slate-700 hover:bg-slate-50}
->
- Exportar CSV
-
-<button
-type="button"
-onClick={openNewDoc}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
- Novo Registro NF
-
-
-<input
-className={${input} pl-8}
-value={searchDoc}
-onChange={(e) => {
-setSearchDoc(e.target.value)
-setDocPage(0)
-}}
-placeholder="Pesquisar pedido de origem, termo legal ou evento 412140..."
-/>
-
-<select
-className={input}
-value={regimeFilter}
-onChange={(e) => {
-setRegimeFilter(e.target.value)
-setDocPage(0)
-}}
->
-Todos os regimes (C21a)
-1 — Regime Único SN (DAS)
-2 — Regime Regular IBS/CBS
-
-{paginatedDocs.map((doc) => (
-))}
-{!loading && paginatedDocs.length === 0 && (
-)}
-
-Pedido / Origem	Regime (C21a)	Base Cálculo (W03)	Valor IBS	Valor CBS	Evento SN	Data	Ação
-{doc.pedido_origem || 'Sem pedido'}
-	{regimeLabel(doc.tp_regime_ibs_cbs)}	{money(doc.v_bc_ibs_cbs)}	{money(doc.v_ibs)}	{money(doc.v_cbs)}	{doc.evento_tributacao_sn || '—'}	{doc.criado_em ? new Date(doc.criado_em).toLocaleDateString('pt-BR') : '—'}	
-Nenhum registro fiscal IBS/CBS encontrado para a empresa ativa.
-
-Exibindo {paginatedDocs.length} de {filteredDocs.length} documentos
-
-
-<button
-type="button"
-disabled={docPage === 0}
-onClick={() => setDocPage((p) => Math.max(0, p - 1))}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Anterior
-
-
-Página {Math.min(docPage + 1, docTotalPages)} de {docTotalPages}
-
-<button
-type="button"
-disabled={docPage + 1 >= docTotalPages}
-onClick={() => setDocPage((p) => p + 1)}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Próxima
-
-
-
-)}
-{/* ABA 2: PARAMETRIZAÇÃO FISCAL POR PRODUTO (TAG I17d E GRUPO UB) */}
-{tab === 'PRODUTOS' && (
-Classificação Tributária por Item (Tag I17d & Grupo UB)
-Defina cAtivSN, CST IBS/CBS e cClassTrib diretamente nos produtos ativos de erp_produtos
-<input
-className={${input} pl-8}
-value={searchProd}
-onChange={(e) => {
-setSearchProd(e.target.value)
-setProdPage(0)
-}}
-placeholder="Filtrar código ou nome do produto..."
-/>
-
-{paginatedProducts.map((prod) => {
-const draft = prodDrafts[prod.id] ?? {
-c_ativ_sn: prod.c_ativ_sn ?? '',
-cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
-c_class_trib: prod.c_class_trib ?? '',
-}
-return (
-)
-})}
-{!loading && paginatedProducts.length === 0 && (
-)}
-
-Código	Produto	cAtivSN (Tag I17d)	CST IBS/CBS (Grupo UB)	cClassTrib	Gravar
-{prod.codigo}
-	{prod.nome}				
-Nenhum produto ativo encontrado para parametrização.
-
-Exibindo {paginatedProducts.length} de {filteredProducts.length} produtos
-
-
-<button
-type="button"
-disabled={prodPage === 0}
-onClick={() => setProdPage((p) => Math.max(0, p - 1))}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Anterior
-
-
-Página {Math.min(prodPage + 1, prodTotalPages)} de {prodTotalPages}
-
-<button
-type="button"
-disabled={prodPage + 1 >= prodTotalPages}
-onClick={() => setProdPage((p) => p + 1)}
-className="rounded border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 disabled:opacity-40"
->
-Próxima
-
-
-
-)}
-{/* ABA 3: PARÂMETROS DO EMITENTE (TAG C21a) */}
-{tab === 'EMITENTE' && (
-Configuração Tributária do Emitente — Tag C21a (tpRegimeIBSCBS)
-Empresa ativa: {empresa?.razao_social || empresa?.nome_fantasia || companyId}
-<form onSubmit={(e) => void saveEmitente(e)} className="grid max-w-2xl gap-4 sm:grid-cols-2">
-Código de Regime Tributário (CRT)
-<select className={input} value={crtInput} onChange={(e) => setCrtInput(e.target.value)}>
-Selecione o CRT
-1 — Simples Nacional
-2 — Simples Nacional (Excesso Sublimite)
-3 — Regime Normal (Lucro Presumido / Real)
-4 — Simples Nacional (MEI)
-
-Regime de Apuração IBS/CBS (Tag C21a)
-<select
-className={input}
-value={regimeEmitenteInput}
-onChange={(e) => setRegimeEmitenteInput(e.target.value)}
->
-Não definido
-1 — Recolhimento pelo Regime Único (DAS)
-2 — Apuração pelo Regime Regular IBS/CBS
-
-<button
-type="submit"
-disabled={busy}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
- {busy ? 'Salvando...' : 'Salvar Parâmetros do Emitente'}
-
-
-
-)}
- Isolamento multi-empresa ativo via RLS e erp_current_empresa_id().
-
-{/* MODAL DE LANÇAMENTO / EDIÇÃO DE DOCUMENTO FISCAL IBS/CBS */}
-{showDocModal && (
-{editingDocId ? 'Editar Registro Fiscal IBS/CBS' : 'Novo Registro Fiscal IBS/CBS (NT 2026.005)'}
-Persistência direta em erp_fiscal_documentos da empresa ativa
-<button type="button" onClick={() => setShowDocModal(false)} className="text-white/80 hover:text-white">
-
-
-<form onSubmit={(e) => void saveDocument(e)} className="space-y-3 p-4">
-
-Pedido / Documento de Origem
-<input
-className={input}
-value={pedidoOrigem}
-onChange={(e) => setPedidoOrigem(e.target.value)}
-placeholder="Ex: PV-00124 ou NF 4510"
-/>
-
-Regime IBS/CBS (Tag C21a)
-<select className={input} value={docRegime} onChange={(e) => setDocRegime(e.target.value)}>
-Não informado
-1 — Regime Único SN (DAS)
-2 — Regime Regular IBS/CBS
-
-
-Base de Cálculo IBS/CBS — Grupo W03 (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vBcIbsCbs}
-onChange={(e) => setVBcIbsCbs(e.target.value)}
-/>
-
-Evento Tributação SN (Ex: 412140)
-<input
-className={input}
-value={eventoSn}
-onChange={(e) => setEventoSn(e.target.value)}
-placeholder="412140"
-/>
-
-Valor Total IBS (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vIbs}
-onChange={(e) => setVIbs(e.target.value)}
-/>
-
-Valor Total CBS (R$) *
-<input
-type="number"
-min="0"
-step="0.01"
-required
-className={input}
-value={vCbs}
-onChange={(e) => setVCbs(e.target.value)}
-/>
-
-Datas de Venda Vinculadas
-<input className={input} value={datasVenda} onChange={(e) => setDatasVenda(e.target.value)} />
-
-Termo Legal / Referência Devolução
-<input className={input} value={termoLegal} onChange={(e) => setTermoLegal(e.target.value)} />
-
-<button
-type="button"
-onClick={() => setShowDocModal(false)}
-className={${button} border border-slate-200 bg-white text-slate-600}
->
-Cancelar
-
-<button
-type="submit"
-disabled={busy}
-className={${button} bg-[#2D8DB8] text-white hover:bg-[#237599]}
->
-{busy ? 'Salvando...' : 'Gravar Registro Fiscal'}
-
-
-
-
-)}
-
-)
+        const res = await supabase.from('erp_fiscal_documentos').insert(payload)
+        if (res.error) throw res.error
+        setNotice('Registro fiscal IBS/CBS gravado com sucesso.')
+      }
+      setShowDocModal(false)
+      await load()
+    } catch (err) {
+      setError(errText(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function saveProductRow(prod: FiscalProduct) {
+    if (!companyId) return
+    const draft = prodDrafts[prod.id] ?? {
+      c_ativ_sn: prod.c_ativ_sn ?? '',
+      cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
+      c_class_trib: prod.c_class_trib ?? '',
+    }
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const res = await supabase
+        .from('erp_produtos')
+        .update({
+          c_ativ_sn: draft.c_ativ_sn.trim() || null,
+          cst_ibs_cbs: draft.cst_ibs_cbs.trim() || null,
+          c_class_trib: draft.c_class_trib.trim() || null,
+        })
+        .eq('id', prod.id)
+        .eq('empresa_id', companyId)
+      if (res.error) throw res.error
+      setNotice('Parâmetros NT 2026.005 salvos para o produto ' + prod.codigo + '.')
+      await load()
+    } catch (err) {
+      setError(errText(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function saveEmitente(e: FormEvent) {
+    e.preventDefault()
+    if (!companyId) return
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const res = await supabase
+        .from('erp_empresas')
+        .update({
+          crt: crtInput.trim() || null,
+          tp_regime_ibs_cbs: regimeEmitenteInput || null,
+        })
+        .eq('id', companyId)
+      if (res.error) throw res.error
+      setNotice('Parâmetros tributários do emitente (NT 2026.005) atualizados.')
+      await load()
+    } catch (err) {
+      setError(errText(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function exportCsv() {
+    const rows = [
+      ['Pedido Origem', 'Regime IBS/CBS (C21a)', 'Base Calculo (W03)', 'Valor IBS', 'Valor CBS', 'Evento SN (412140)', 'Data'],
+      ...filteredDocs.map((d) => [
+        d.pedido_origem ?? '',
+        d.tp_regime_ibs_cbs ?? '',
+        String(d.v_bc_ibs_cbs ?? 0),
+        String(d.v_ibs ?? 0),
+        String(d.v_cbs ?? 0),
+        d.evento_tributacao_sn ?? '',
+        d.criado_em ? new Date(d.criado_em).toLocaleDateString('pt-BR') : '',
+      ]),
+    ]
+    const csv = '\ufeff' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join(String.fromCharCode(13, 10))
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'apuracao-ibs-cbs-nt2026005.csv'
+    a.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
+  return (
+    <div className="flex flex-col gap-4 text-slate-800">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-[#123B50] p-4 text-white">
+        <div className="flex items-center gap-3">
+          <Building2 size={22} />
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/70">Fiscal & Tributário</p>
+            <h1 className="text-base font-bold">Adequação NT 2026.005 (IBS / CBS)</h1>
+            <p className="text-xs text-white/80">Registros fiscais Grupo W03, classificação por item (I17d/UB) e regime do emitente (C21a).</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setShowHelp((v) => !v)} className={button + ' h-7 border border-white/25 bg-white/10 text-white'}>
+            <CircleHelp size={13} /> Ajuda
+          </button>
+          <button type="button" onClick={() => void load()} disabled={loading || busy} className={button + ' h-7 border border-white/25 bg-white/10 text-white'}>
+            <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Atualizar
+          </button>
+        </div>
+      </header>
+
+      <nav className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+        {([
+          ['DOCUMENTOS', 'Registros Fiscais IBS/CBS (W03)'],
+          ['PRODUTOS', 'Parametrização Produtos (I17d / UB)'],
+          ['EMITENTE', 'Parâmetros Emitente (C21a)'],
+        ] as Array<[Tab, string]>).map(([id, text]) => (
+          <button key={id} type="button" onClick={() => { setTab(id); setError(''); setNotice('') }} className={button + ' ' + (tab === id ? 'bg-[#123B50] text-white' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200')}>
+            {text}
+          </button>
+        ))}
+      </nav>
+
+      {showHelp && (
+        <section className="rounded-md border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">
+          <div className="mb-2 flex items-center justify-between">
+            <strong>Guia Rápido — NT 2026.005 (LC nº 214/2025)</strong>
+            <button type="button" onClick={() => setShowHelp(false)} aria-label="Fechar ajuda"><X size={15} /></button>
+          </div>
+          Configure primeiro o CRT e o tpRegimeIBSCBS (Tag C21a) na aba Emitente, vincule o código de atividade (cAtivSN — Tag I17d) e CST/cClassTrib nos produtos, e confira os totalizadores (Grupo W03) e eventos de apuração assistida (412140) nos documentos fiscais.
+        </section>
+      )}
+      {error && <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-800">{error}</div>}
+      {notice && <div role="status" className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 size={15} />{notice}</div>}
+
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <article className="rounded-md border border-slate-200 bg-white p-3">
+          <p className={label}>Regime IBS/CBS Ativo (C21a)</p>
+          <strong className="text-sm">{kpis.regime}</strong>
+        </article>
+        <article className="rounded-md border border-slate-200 bg-white p-3">
+          <p className={label}>Base de Cálculo IBS/CBS (W03)</p>
+          <strong className="text-sm">{money(kpis.totalBc)}</strong>
+        </article>
+        <article className="rounded-md border border-slate-200 bg-white p-3">
+          <p className={label}>Total IBS Apurado</p>
+          <strong className="text-sm">{money(kpis.totalIbs)}</strong>
+        </article>
+        <article className="rounded-md border border-slate-200 bg-white p-3">
+          <p className={label}>Total CBS Apurado</p>
+          <strong className="text-sm">{money(kpis.totalCbs)}</strong>
+        </article>
+      </section>
+
+      {tab === 'DOCUMENTOS' && (
+        <section className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold">Registros de Documentos Fiscais — Grupo W03 & Eventos SN</h2>
+              <p className="text-[11px] text-slate-500">Paginação completa em erp_fiscal_documentos · empresa ativa</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={exportCsv} disabled={filteredDocs.length === 0} className={button + ' border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}>
+                <FileSpreadsheet size={14} /> Exportar CSV
+              </button>
+              <button type="button" onClick={openNewDoc} className={button + ' bg-[#2D8DB8] text-white hover:bg-[#237599]'}>
+                <FilePlus2 size={14} /> Novo Registro NF
+              </button>
+            </div>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[1fr_220px]">
+            <label className="relative">
+              <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+              <input className={input + ' pl-8'} value={searchDoc} onChange={(e) => { setSearchDoc(e.target.value); setDocPage(0) }} placeholder="Pesquisar pedido de origem, termo legal ou evento 412140..." />
+            </label>
+            <select className={input} value={regimeFilter} onChange={(e) => { setRegimeFilter(e.target.value); setDocPage(0) }}>
+              <option value="TODOS">Todos os regimes (C21a)</option>
+              <option value="1">1 — Regime Único SN (DAS)</option>
+              <option value="2">2 — Regime Regular IBS/CBS</option>
+            </select>
+          </div>
+          <div className="overflow-x-auto rounded-md border border-slate-200">
+            <table className="w-full min-w-[760px] text-left text-xs">
+              <thead className="bg-[#123B50] text-white"><tr>
+                {['Pedido / Origem','Regime C21a','Base W03','IBS','CBS','Evento SN','Data','Ações'].map((v) => <th key={v} className="px-3 py-2">{v}</th>)}
+              </tr></thead>
+              <tbody>
+                {paginatedDocs.map((doc) => (
+                  <tr key={doc.id} className="border-t border-slate-100 hover:bg-slate-50">
+                    <td className="px-3 py-2">{doc.pedido_origem ?? '—'}</td>
+                    <td className="px-3 py-2">{regimeLabel(doc.tp_regime_ibs_cbs)}</td>
+                    <td className="px-3 py-2">{money(doc.v_bc_ibs_cbs)}</td>
+                    <td className="px-3 py-2">{money(doc.v_ibs)}</td>
+                    <td className="px-3 py-2">{money(doc.v_cbs)}</td>
+                    <td className="px-3 py-2">{doc.evento_tributacao_sn ?? '—'}</td>
+                    <td className="px-3 py-2">{doc.criado_em ? new Date(doc.criado_em).toLocaleDateString('pt-BR') : '—'}</td>
+                    <td className="px-3 py-2"><button type="button" onClick={() => openEditDoc(doc)} className="inline-flex items-center gap-1 font-bold text-sky-700"><Pencil size={13} /> Editar</button></td>
+                  </tr>
+                ))}
+                {!loading && paginatedDocs.length === 0 && <tr><td colSpan={8} className="px-3 py-6 text-center text-slate-500">Nenhum documento fiscal encontrado.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>Exibindo {paginatedDocs.length} de {filteredDocs.length} documentos</span>
+            <div className="flex items-center gap-2">
+              <button type="button" disabled={docPage === 0} onClick={() => setDocPage((p) => Math.max(0, p - 1))} className="rounded border border-slate-200 bg-white px-3 py-1 font-bold disabled:opacity-40">Anterior</button>
+              <span>Página {Math.min(docPage + 1, docTotalPages)} de {docTotalPages}</span>
+              <button type="button" disabled={docPage + 1 >= docTotalPages} onClick={() => setDocPage((p) => p + 1)} className="rounded border border-slate-200 bg-white px-3 py-1 font-bold disabled:opacity-40">Próxima</button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {tab === 'PRODUTOS' && (
+        <section className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div><h2 className="text-sm font-bold">Parametrização Fiscal por Produto</h2><p className="text-[11px] text-slate-500">cAtivSN (I17d), CST IBS/CBS e cClassTrib (UB)</p></div>
+            <Package size={20} className="text-slate-500" />
+          </div>
+          <label className="relative">
+            <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+            <input className={input + ' pl-8'} value={searchProd} onChange={(e) => { setSearchProd(e.target.value); setProdPage(0) }} placeholder="Pesquisar código, descrição ou classificação..." />
+          </label>
+          <div className="overflow-x-auto rounded-md border border-slate-200">
+            <table className="w-full min-w-[820px] text-left text-xs">
+              <thead className="bg-[#123B50] text-white"><tr>
+                {['Código','Produto','cAtivSN (I17d)','CST IBS/CBS (UB)','cClassTrib','Gravar'].map((v) => <th key={v} className="px-3 py-2">{v}</th>)}
+              </tr></thead>
+              <tbody>
+                {paginatedProducts.map((prod) => {
+                  const draft = prodDrafts[prod.id] ?? {
+                    c_ativ_sn: prod.c_ativ_sn ?? '',
+                    cst_ibs_cbs: prod.cst_ibs_cbs ?? '',
+                    c_class_trib: prod.c_class_trib ?? '',
+                  }
+                  return (
+                    <tr key={prod.id} className="border-t border-slate-100">
+                      <td className="px-3 py-2 font-bold">{prod.codigo}</td>
+                      <td className="px-3 py-2">{prod.nome}</td>
+                      <td className="px-3 py-2"><input className={input} value={draft.c_ativ_sn} onChange={(e) => setProdDrafts((prev) => ({ ...prev, [prod.id]: { ...draft, c_ativ_sn: e.target.value } }))} /></td>
+                      <td className="px-3 py-2"><input className={input} value={draft.cst_ibs_cbs} onChange={(e) => setProdDrafts((prev) => ({ ...prev, [prod.id]: { ...draft, cst_ibs_cbs: e.target.value } }))} /></td>
+                      <td className="px-3 py-2"><input className={input} value={draft.c_class_trib} onChange={(e) => setProdDrafts((prev) => ({ ...prev, [prod.id]: { ...draft, c_class_trib: e.target.value } }))} /></td>
+                      <td className="px-3 py-2"><button type="button" onClick={() => void saveProductRow(prod)} disabled={busy} className={button + ' bg-[#2D8DB8] text-white'}><Save size={13} /> Salvar</button></td>
+                    </tr>
+                  )
+                })}
+                {!loading && paginatedProducts.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-center text-slate-500">Nenhum produto ativo encontrado para parametrização.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>Exibindo {paginatedProducts.length} de {filteredProducts.length} produtos</span>
+            <div className="flex items-center gap-2">
+              <button type="button" disabled={prodPage === 0} onClick={() => setProdPage((p) => Math.max(0, p - 1))} className="rounded border border-slate-200 bg-white px-3 py-1 font-bold disabled:opacity-40">Anterior</button>
+              <span>Página {Math.min(prodPage + 1, prodTotalPages)} de {prodTotalPages}</span>
+              <button type="button" disabled={prodPage + 1 >= prodTotalPages} onClick={() => setProdPage((p) => p + 1)} className="rounded border border-slate-200 bg-white px-3 py-1 font-bold disabled:opacity-40">Próxima</button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {tab === 'EMITENTE' && (
+        <section className="rounded-md border border-slate-200 bg-white p-4">
+          <div className="mb-3 flex items-center gap-2"><Building2 size={18} /><h2 className="text-sm font-bold">Configuração Tributária do Emitente — Tag C21a</h2></div>
+          <p className="mb-4 text-xs text-slate-500">Empresa ativa: {empresa?.razao_social || empresa?.nome_fantasia || companyId}</p>
+          <form onSubmit={(e) => void saveEmitente(e)} className="grid max-w-2xl gap-4 sm:grid-cols-2">
+            <label className="grid gap-1 text-xs font-bold">Código de Regime Tributário (CRT)
+              <select className={input} value={crtInput} onChange={(e) => setCrtInput(e.target.value)}>
+                <option value="">Selecione o CRT</option>
+                <option value="1">1 — Simples Nacional</option>
+                <option value="2">2 — Simples Nacional (Excesso Sublimite)</option>
+                <option value="3">3 — Regime Normal (Lucro Presumido / Real)</option>
+                <option value="4">4 — Simples Nacional (MEI)</option>
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-bold">Regime de Apuração IBS/CBS (Tag C21a)
+              <select className={input} value={regimeEmitenteInput} onChange={(e) => setRegimeEmitenteInput(e.target.value)}>
+                <option value="">Não definido</option>
+                <option value="1">1 — Recolhimento pelo Regime Único (DAS)</option>
+                <option value="2">2 — Apuração pelo Regime Regular IBS/CBS</option>
+              </select>
+            </label>
+            <button type="submit" disabled={busy} className={button + ' bg-[#2D8DB8] text-white sm:col-span-2'}>
+              <Save size={14} /> {busy ? 'Salvando...' : 'Salvar Parâmetros do Emitente'}
+            </button>
+          </form>
+          <p className="mt-4 flex items-center gap-2 text-[11px] text-slate-500"><ShieldCheck size={14} /> Isolamento multi-empresa ativo via RLS e erp_current_empresa_id().</p>
+        </section>
+      )}
+
+      {showDocModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
+          <section role="dialog" aria-modal="true" aria-labelledby="fiscal-doc-modal-title" className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white shadow-xl">
+            <header className="flex items-center justify-between gap-3 rounded-t-lg bg-[#123B50] p-4 text-white">
+              <div><h2 id="fiscal-doc-modal-title" className="text-sm font-bold">{editingDocId ? 'Editar Registro Fiscal IBS/CBS' : 'Novo Registro Fiscal IBS/CBS (NT 2026.005)'}</h2><p className="text-[11px] text-white/75">Persistência em erp_fiscal_documentos da empresa ativa</p></div>
+              <button type="button" onClick={() => setShowDocModal(false)} aria-label="Fechar" className="text-white/80 hover:text-white"><X size={18} /></button>
+            </header>
+            <form onSubmit={(e) => void saveDocument(e)} className="grid gap-3 p-4 sm:grid-cols-2">
+              <label className="grid gap-1 text-xs font-bold sm:col-span-2">Pedido / Documento de Origem
+                <input className={input} value={pedidoOrigem} onChange={(e) => setPedidoOrigem(e.target.value)} placeholder="Ex: PV-00124 ou NF 4510" />
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Regime IBS/CBS (Tag C21a)
+                <select className={input} value={docRegime} onChange={(e) => setDocRegime(e.target.value)}>
+                  <option value="">Não informado</option>
+                  <option value="1">1 — Regime Único SN (DAS)</option>
+                  <option value="2">2 — Regime Regular IBS/CBS</option>
+                </select>
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Evento Tributação SN (Ex: 412140)
+                <input className={input} value={eventoSn} onChange={(e) => setEventoSn(e.target.value)} placeholder="412140" />
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Base de Cálculo IBS/CBS — Grupo W03 (R$) *
+                <input type="number" min="0" step="0.01" required className={input} value={vBcIbsCbs} onChange={(e) => setVBcIbsCbs(e.target.value)} />
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Valor Total IBS (R$) *
+                <input type="number" min="0" step="0.01" required className={input} value={vIbs} onChange={(e) => setVIbs(e.target.value)} />
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Valor Total CBS (R$) *
+                <input type="number" min="0" step="0.01" required className={input} value={vCbs} onChange={(e) => setVCbs(e.target.value)} />
+              </label>
+              <label className="grid gap-1 text-xs font-bold">Datas de Venda Vinculadas
+                <input className={input} value={datasVenda} onChange={(e) => setDatasVenda(e.target.value)} />
+              </label>
+              <label className="grid gap-1 text-xs font-bold sm:col-span-2">Termo Legal / Referência Devolução
+                <input className={input} value={termoLegal} onChange={(e) => setTermoLegal(e.target.value)} />
+              </label>
+              <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
+                <button type="button" onClick={() => setShowDocModal(false)} className={button + ' border border-slate-200 bg-white text-slate-600'}>Cancelar</button>
+                <button type="submit" disabled={busy} className={button + ' bg-[#2D8DB8] text-white'}><Save size={14} /> {busy ? 'Salvando...' : 'Gravar Registro Fiscal'}</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
+    </div>
+  )
 }

@@ -262,105 +262,89 @@ export default function FinanceiroCustoPadrao() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>Código Produto
+          <input id="cp-codigo-produto" type="text" value={codigoProduto} onChange={(e) => setCodigoProduto(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarEstruturaProduto()} onBlur={() => void carregarEstruturaProduto()} style={{ minWidth: 180 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Máquina / Centro de Custo
+          <select id="cp-maquina-centro" value={maquinaCentroId} onChange={(e) => setMaquinaCentroId(e.target.value)} style={{ minWidth: 220 }}>
+            <option value="">Selecione</option>
+            {centrosMaquinas.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Quantidade do Lote
+          <input id="cp-quantidade" type="number" min="1" step="any" value={quantidadeLote} onChange={(e) => setQuantidadeLote(e.target.value)} style={{ width: 110 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Tempo de Ciclo (seg)
+          <input id="cp-ciclo" type="number" min="0" step="any" value={tempoCicloSeg} onChange={(e) => setTempoCicloSeg(e.target.value)} style={{ width: 140 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Margem Desejada (%)
+          <input id="cp-margem" type="number" min="0" step="any" value={margemDesejadaPct} onChange={(e) => setMargemDesejadaPct(e.target.value)} style={{ width: 130 }} />
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={emitirPlanilhaCsv} disabled={!produtoAtual}>Exportar CSV</button>
+        <button type="button" className="erp-btn-primary" onClick={() => void salvarPreco(false)} disabled={!canEdit || !produtoAtual || saving}>{saving ? 'Salvando...' : 'Salvar Preço'}</button>
+      </section>
+
+      {produtoAtual && (
+        <div className="pcp-modern-panel" style={{ padding: 12, background: '#f4fbfd', border: '1px solid #d3e3ea' }}>
+          <strong style={{ color: '#123b50' }}>{produtoAtual.codigo} — {produtoAtual.descricao}</strong>
         </div>
       )}
 
-      {/* Barra Superior de Parâmetros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Use o código com cuidado.
-Código Produto (Exato)
-<input
-id="cp-codigo-produto"
-type="text"
-value={codigoProduto}
-onChange={(e) => setCodigoProduto(e.target.value)}
-onKeyDown={(e) => e.key === 'Enter' && void carregarEstruturaProduto()}
-onBlur={() => void carregarEstruturaProduto()}
-style={{ width: 180 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Centro de Custo (Exato)
-<select id="cp-maquina-centro" value={maquinaCentroId} onChange={(e) => setMaquinaCentroId(e.target.value)} style={{ width: 220 }}>
-Selecione
-{centrosMaquinas.map((c) => (
-{c.label}
-))}
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(320px, 0.9fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Custo BOM Teórico (Estrutura MRP Real)</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 560 }}>
+              <thead><tr>{['Código MP','Descrição Material','Qtd / Un','Custo Unit.','Subtotal'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={5} style={{ padding: 16, textAlign: 'center' }}>Carregando estrutura MRP...</td></tr>
+                ) : itensBom.length === 0 ? (
+                  <tr><td colSpan={5} style={{ padding: 16, textAlign: 'center' }}>Selecione um produto para carregar a estrutura MRP.</td></tr>
+                ) : itensBom.map((item) => (
+                  <tr key={item.id} style={{ borderTop: '1px solid #e5eef2' }}>
+                    <td style={{ padding: 8 }}>{item.material_codigo}</td>
+                    <td style={{ padding: 8 }}>{item.material_descricao}</td>
+                    <td style={{ padding: 8 }}>{item.quantidade_unidade} {item.unidade_medida}</td>
+                    <td style={{ padding: 8 }}>{formatBRL(item.custo_unitario)}</td>
+                    <td style={{ padding: 8, fontWeight: 700 }}>{formatBRL(item.subtotal)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#5d7482' }}>Custo Matéria-Prima BOM (R$)</span>
+            <strong style={{ width: 200, padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', textAlign: 'right', fontSize: 14 }}>{formatBRL(custoMateriaPrimaBom)}</strong>
+          </div>
+        </div>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade
-<input id="cp-quantidade" type="number" min="1" step="any" value={quantidadeLote} onChange={(e) => setQuantidadeLote(e.target.value)} style={{ width: 110 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tempo de Ciclo (seg)
-<input id="cp-ciclo" type="number" min="0" step="any" value={tempoCicloSeg} onChange={(e) => setTempoCicloSeg(e.target.value)} style={{ width: 140 }} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Margem Desejada (%)
-<input id="cp-margem" type="number" min="0" step="any" value={margemDesejadaPct} onChange={(e) => setMargemDesejadaPct(e.target.value)} style={{ width: 130 }} />
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={emitirPlanilhaCsv} disabled={!produtoAtual} style={{ width: 150 }}>
-Emitir Planilha
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarPreco(false)} disabled={!canEdit || !produtoAtual || saving} style={{ width: 140 }}>
-Salvar Preço
-
-{/* Split Principal (Flex 1 vs Flex 1, Gap 16px) */}
-{/* Coluna Esquerda: CUSTO BOM TEÓRICO (Estrutura MRP Real) */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>CUSTO BOM TEÓRICO (Estrutura MRP Real)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{itensBom.length === 0 ? (
-) : (
-itensBom.map((item) => (
-))
-)}
-
-Código MP	Descrição Material	Qtd/Un	Custo Unit.	Subtotal
-{loading ? 'Carregando estrutura MRP...' : 'Selecione um produto para carregar a estrutura MRP'}
-{item.material_codigo}
-	{item.material_descricao}	{item.quantidade_unidade} {item.unidade_medida}	{formatBRL(item.custo_unitario)}	{formatBRL(item.subtotal)}
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12 }}>
-<span style={{ fontSize: 12, fontWeight: 700, color: '#5d7482' }}>Custo Matéria-Prima BOM (R$)
-<div style={{ width: 200, height: 36, padding: '0 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', fontWeight: 700, fontSize: 14 }}>
-{formatBRL(custoMateriaPrimaBom)}
-
-
-{/* Coluna Direita: ENGENHARIA DO PREÇO DE VENDA */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>ENGENHARIA DO PREÇO DE VENDA
-<div style={{ height: 36, padding: '0 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600 }}>Custo Matéria-Prima BOM
-<strong style={{ fontSize: 14 }}>{formatBRL(custoMateriaPrimaBom)}
-<div style={{ height: 36, padding: '0 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600 }}>Custo Fabricação Cadastrado
-<strong style={{ fontSize: 14 }}>{formatBRL(custoFabricacaoCadastrado)}
-<div style={{ height: 36, padding: '0 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600 }}>Custo Hora/Máquina Aplicado
-<strong style={{ fontSize: 14 }}>{formatBRL(custoHoraMaquinaAplicado)}
-<div style={{ height: 44, padding: '0 14px', border: '1px solid #2d8db8', borderRadius: 6, background: '#eaf4f8', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 13, fontWeight: 700 }}>CUSTO FÁBRICA TOTAL
-<strong style={{ fontSize: 16 }}>{formatBRL(custoFabricaTotal)}
-<div style={{ height: 48, padding: '0 14px', border: '1px solid #123b50', borderRadius: 6, background: '#123b50', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 13, fontWeight: 700 }}>PREÇO SUGERIDO (Margem Aplicada)
-<strong style={{ fontSize: 18 }}>{formatBRL(precoSugerido)}
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={recalcularCustos} disabled={!produtoAtual} style={{ width: 130 }}>
-Recalcular
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarPreco(true)} disabled={!canEdit || !produtoAtual || saving} style={{ width: 200 }}>
-Aplicar Tabela de Preço
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Engenharia do Preço de Venda</h2>
+          <div style={{ minHeight: 36, padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>Custo Matéria-Prima BOM</span><strong style={{ fontSize: 14 }}>{formatBRL(custoMateriaPrimaBom)}</strong>
+          </div>
+          <div style={{ minHeight: 36, padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>Custo Fabricação Cadastrado</span><strong style={{ fontSize: 14 }}>{formatBRL(custoFabricacaoCadastrado)}</strong>
+          </div>
+          <div style={{ minHeight: 36, padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>Custo Hora / Máquina Aplicado</span><strong style={{ fontSize: 14 }}>{formatBRL(custoHoraMaquinaAplicado)}</strong>
+          </div>
+          <div style={{ minHeight: 44, padding: '8px 14px', border: '1px solid #2d8db8', borderRadius: 6, background: '#eaf4f8', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>CUSTO FÁBRICA TOTAL</span><strong style={{ fontSize: 16 }}>{formatBRL(custoFabricaTotal)}</strong>
+          </div>
+          <div style={{ minHeight: 48, padding: '8px 14px', border: '1px solid #123b50', borderRadius: 6, background: '#123b50', color: '#ffffff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>PREÇO SUGERIDO (Margem Aplicada)</span><strong style={{ fontSize: 18 }}>{formatBRL(precoSugerido)}</strong>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="erp-btn-secondary" onClick={recalcularCustos} disabled={!produtoAtual}>Recalcular</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarPreco(true)} disabled={!canEdit || !produtoAtual || saving}>{saving ? 'Aplicando...' : 'Aplicar Tabela de Preço'}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
-

@@ -152,142 +152,107 @@ export default function FinanceiroDREGerencial() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
-      {/* Barra Superior de Filtros */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-competencia">Período / Competência</label>
-            <input
-              id="dre-competencia"
-              type="month"
-              value={periodoCompetencia}
-              onChange={(e) => setPeriodoCompetencia(e.target.value)}
-              style={{ width: 180 }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-centro-custo">Centro de Custo</label>
-            <select id="dre-centro-custo" value={centroCustoId} onChange={(e) => setCentroCustoId(e.target.value)} style={{ width: 220 }}>
+          <label style={{ display: 'grid', gap: 4 }}>Período / Competência
+            <input id="dre-competencia" type="month" value={periodoCompetencia} onChange={(e) => setPeriodoCompetencia(e.target.value)} style={{ minWidth: 170 }} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Centro de Custo
+            <select id="dre-centro-custo" value={centroCustoId} onChange={(e) => setCentroCustoId(e.target.value)} style={{ minWidth: 200 }}>
               <option value="">Todos</option>
-              {centrosCusto.map((c) => (
-                <option key={c.id} value={c.id}>{c.label}</option>
-              ))}
+              {centrosCusto.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
             </select>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="dre-rateio">Estrutura de Rateio (Nenhuma)</label>
-            <select id="dre-rateio" value={estruturaRateio} onChange={(e) => setEstruturaRateio(e.target.value)} style={{ width: 200 }}>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Estrutura de Rateio
+            <select id="dre-rateio" value={estruturaRateio} onChange={(e) => setEstruturaRateio(e.target.value)} style={{ minWidth: 180 }}>
               <option value="NENHUMA">Nenhuma</option>
               <option value="DIRETO">Rateio Direto</option>
               <option value="ABSORCAO">Rateio por Absorção</option>
             </select>
-          </div>
+          </label>
         </div>
-
-        <div style={{ display: 'flex', gap: 12 }}>
-          <button
-            type="button"
-            className="erp-btn-primary"
-            onClick={() => void gerarDREGerencial()}
-            disabled={loading || !periodoCompetencia}
-            style={{ width: 190 }}
-          >
-            Gerar DRE Gerencial
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          <span style={{ fontSize: 11, color: '#5d7482' }}>{canEdit ? 'Perfil com edição' : 'Perfil somente consulta'}</span>
+          <button type="button" className="erp-btn-primary" onClick={() => void gerarDREGerencial()} disabled={loading || !periodoCompetencia} style={{ minWidth: 170 }}>
+            {loading ? 'Processando...' : 'Gerar DRE Gerencial'}
           </button>
-          <button
-            type="button"
-            className="erp-btn-secondary"
-            onClick={exportarCsv}
-            disabled={linhasDre.length === 0}
-            style={{ width: 160 }}
-          >
-            Exportar PDF/Excel
-          </button>
+          <button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={linhasDre.length === 0}>Exportar CSV</button>
         </div>
       </section>
 
-      {/* Tabela Detalhamento Gerencial do Resultado */}
-      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhamento Gerencial do Resultado</h2>
-        <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-          <table className="pcp-mini-table" style={{ width: '100%' }}>
-            <thead>
-              <tr>
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Receita Líquida</span>
+          <strong style={{ fontSize: 20, color: '#123b50' }}>{formatBRL(receitaLiquida)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Resultado Operacional</span>
+          <strong style={{ fontSize: 20, color: '#123b50' }}>{formatBRL(resultadoOperacional)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Resultado Líquido</span>
+          <strong style={{ fontSize: 20, color: '#123b50' }}>{formatBRL(resultadoLiquidoGeral)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Margem Operacional / Líquida</span>
+          <strong style={{ fontSize: 18, color: '#123b50' }}>{margemOperacionalPct.toFixed(1)}% / {margemLiquidaPct.toFixed(1)}%</strong>
+        </article>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(300px, 0.8fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhamento Gerencial do Resultado</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table className="pcp-mini-table" style={{ width: '100%' }}>
+              <thead><tr>
                 <th style={{ width: 90 }}>Código DRE</th>
                 <th>Descrição da Conta DRE (Estrutura Multinível)</th>
-                <th style={{ width: 140, textAlign: 'right' }}>Custo/Receita R$</th>
-                <th style={{ width: 90, textAlign: 'right' }}>%</th>
-                <th style={{ width: 110, textAlign: 'right' }}>Variação/Real</th>
-              </tr>
-            </thead>
-            <tbody>
-              {linhasDre.length === 0 ? (
-                <tr>
-                  <td colSpan={5} style={{ textAlign: 'center', padding: 56, color: '#5d7482', fontWeight: 600 }}>
-                    {loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE'}
-                  </td>
-                </tr>
-              ) : (
-                linhasDre.map((linha) => {
+                <th style={{ width: 140, textAlign: 'right' }}>Custo / Receita R$</th>
+                <th style={{ width: 90, textAlign: 'right' }}>% AV</th>
+                <th style={{ width: 110, textAlign: 'right' }}>Variação %</th>
+              </tr></thead>
+              <tbody>
+                {linhasDre.length === 0 ? (
+                  <tr><td colSpan={5} style={{ textAlign: 'center', padding: 48, color: '#5d7482', fontWeight: 600 }}>{loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE.'}</td></tr>
+                ) : linhasDre.map((linha) => {
                   const isTotal = linha.tipo_linha === 'TOTALIZADOR'
                   return (
                     <tr key={linha.id} style={{ backgroundColor: isTotal ? '#eaf4f8' : undefined, fontWeight: isTotal ? 700 : 400 }}>
-                      <td>{linha.codigo_dre}</td>
-                      <td style={{ paddingLeft: `${10 + Math.max(0, linha.nivel - 1) * 16}px` }}>{linha.descricao_conta}</td>
-                      <td style={{ textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
-Use o código com cuidado.
-{Number(linha.percentual_av || 0).toFixed(1)}%
-{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%
-)
-})
-)}
+                      <td style={{ padding: 8 }}>{linha.codigo_dre}</td>
+                      <td style={{ padding: 8, paddingLeft: 10 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.percentual_av || 0).toFixed(1)}%</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-
-{/* Seção Inferior: Resumo e Análise de Rentabilidade */}
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Resumo e Análise de Rentabilidade
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-{/* Coluna Esquerda: 2 Cards KPI (320px x 92px) */}
-<div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 16 }}>
-<article className="pcp-dash-card" style={{ height: 92, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 700, color: '#5d7482' }}>RESULTADO OPERACIONAL
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatBRL(resultadoOperacional)}
-<article className="pcp-dash-card" style={{ height: 92, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 700, color: '#5d7482' }}>RESULTADO LÍQUIDO GERAL
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{formatBRL(resultadoLiquidoGeral)}
-
-{/* Coluna Direita: Gráfico Comparativo Mensal + Margens + Ações */}
-<div style={{ flex: 1, minWidth: 320, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ flex: 1, minHeight: 110, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-<span style={{ fontSize: 12, fontWeight: 700, color: '#123b50' }}>Gráfico: Comparativo Mensal de Resultado (Margem %)
-<div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5d7482', fontSize: 12 }}>
-{linhasDre.length === 0 ? 'Aguardando dados para exibir o gráfico' : Competência ${periodoCompetencia} carregada (${linhasDre.length} contas)}
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Operacional %
-<strong style={{ fontSize: 14, color: '#123b50' }}>{margemOperacionalPct.toFixed(1)}%
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-<span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Líquida %
-<strong style={{ fontSize: 14, color: '#123b50' }}>{margemLiquidaPct.toFixed(1)}%
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" disabled={linhasDre.length === 0} style={{ width: 170 }}>
-Comparativo Períodos
-
-<button type="button" className="erp-btn-secondary" disabled={!canEdit} style={{ width: 160 }}>
-Configurar Rateios
-
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Resumo e Análise de Rentabilidade</h2>
+          <div style={{ flex: 1, minHeight: 110, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#123b50' }}>Comparativo Mensal de Resultado (Margem %)</span>
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5d7482', fontSize: 12, textAlign: 'center' }}>
+              {linhasDre.length === 0 ? 'Aguardando dados para exibir o comparativo.' : 'Competência ' + periodoCompetencia + ' carregada (' + linhasDre.length + ' contas).'}
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Operacional %</span>
+              <strong style={{ fontSize: 14, color: '#123b50' }}>{margemOperacionalPct.toFixed(1)}%</strong>
+            </div>
+            <div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#5d7482' }}>Margem Líquida %</span>
+              <strong style={{ fontSize: 14, color: '#123b50' }}>{margemLiquidaPct.toFixed(1)}%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }

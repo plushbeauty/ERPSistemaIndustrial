@@ -238,120 +238,104 @@ export default function FinanceiroConciliacaoBancaria() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>Conta Bancária
+          <select id="conc-conta" value={contaBancariaId} onChange={(e) => setContaBancariaId(e.target.value)} style={{ minWidth: 220 }}>
+            <option value="">Selecione a Conta</option>
+            {contasBancarias.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Período Extrato
+          <input id="conc-periodo" type="date" value={periodoExtrato} onChange={(e) => setPeriodoExtrato(e.target.value)} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Status Conciliação
+          <select id="conc-status" value={statusFiltro} onChange={(e) => setStatusFiltro(e.target.value)}>
+            <option value="TODOS">Todos</option>
+            <option value="PENDENTE">Pendentes</option>
+            <option value="CONCILIADO">Conciliados</option>
+            <option value="DIVERGENTE">Divergentes</option>
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Importar OFX / Extrato
+          <input type="file" accept=".ofx,.txt" onChange={(e) => void handleImportarOfx(e.target.files?.[0])} disabled={!canEdit || !contaBancariaId || saving} />
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarDadosConciliacao()} disabled={loading || !contaBancariaId}>Atualizar</button>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Extrato Bancário</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(saldoExtrato)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Sistema ERP</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(saldoSistema)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pendentes de Conciliação</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pendentesCount}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Diferença a Conciliar</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(diferencaConciliar)}</strong>
+        </article>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Extrato Bancário (OFX / Arquivo)</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 500 }}>
+              <thead><tr>{['Selecionar','Data','Histórico Banco','Valor (R$)','Status'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Carregando extrato bancário...</td></tr>
+                ) : itensExtrato.length === 0 ? (
+                  <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Importe um arquivo OFX para iniciar a conciliação.</td></tr>
+                ) : itensExtrato.map((item) => (
+                  <tr key={item.id} style={{ borderTop: '1px solid #e5eef2', background: selectedExtratoIds.includes(item.id) ? '#eaf4f8' : '#fff' }}>
+                    <td style={{ padding: 8 }}><input type="checkbox" checked={selectedExtratoIds.includes(item.id)} onChange={() => toggleExtratoId(item.id)} disabled={!canEdit || item.status_conciliacao === 'CONCILIADO'} /></td>
+                    <td style={{ padding: 8 }}>{item.data_movimento}</td>
+                    <td style={{ padding: 8 }}>{item.historico_banco}</td>
+                    <td style={{ padding: 8 }}>{formatBRL(item.valor)}</td>
+                    <td style={{ padding: 8 }}>{item.status_conciliacao}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ margin: 0, fontSize: 11, color: '#5d7482' }}>{selectedExtratoIds.length} item(ns) do extrato selecionado(s).</p>
         </div>
-      )}
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="conc-conta">Conta Bancária</label>
-            <select id="conc-conta" value={contaBancariaId} onChange={(e) => setContaBancariaId(e.target.value)} style={{ width: 220 }}>
-              <option value="">Selecione a Conta</option>
-              {contasBancarias.map((c) => (
-                <option key={c.id} value={c.id}>{c.label}</option>
-              ))}
-            </select>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lançamentos do Sistema (ERP)</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 480 }}>
+              <thead><tr>{['Data','Descrição / Documento','Valor (R$)','Vincular'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={4} style={{ padding: 14, textAlign: 'center' }}>Carregando lançamentos do ERP...</td></tr>
+                ) : lancamentosErp.length === 0 ? (
+                  <tr><td colSpan={4} style={{ padding: 14, textAlign: 'center' }}>Nenhum lançamento correspondente encontrado.</td></tr>
+                ) : lancamentosErp.map((lanc) => (
+                  <tr key={lanc.id} style={{ borderTop: '1px solid #e5eef2', background: selectedErpId === lanc.id ? '#eaf4f8' : '#fff' }}>
+                    <td style={{ padding: 8 }}>{lanc.data_lancamento}</td>
+                    <td style={{ padding: 8 }}>{lanc.descricao_documento}</td>
+                    <td style={{ padding: 8 }}>{formatBRL(lanc.valor)}</td>
+                    <td style={{ padding: 8 }}><button type="button" className="erp-btn-secondary" onClick={() => setSelectedErpId(lanc.id)} disabled={!canEdit || lanc.conciliado}>{selectedErpId === lanc.id ? 'Selecionado' : 'Vincular'}</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="conc-periodo">Período Extrato</label>
-            <input id="conc-periodo" type="date" value={periodoExtrato} onChange={(e) => setPeriodoExtrato(e.target.value)} style={{ width: 180 }} />
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="erp-btn-secondary" onClick={() => void conciliarSelecionados()} disabled={!canEdit || selectedExtratoIds.length === 0 || saving}>Conciliar Selecionados</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void finalizarConciliacao()} disabled={!canEdit || !contaBancariaId || saving}>{saving ? 'Processando...' : 'Finalizar Conciliação'}</button>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="conc-status">Status Conciliação</label>
-            <select id="conc-status" value={statusFiltro} onChange={(e) => setStatusFiltro(e.target.value)} style={{ width: 160 }}>
-              <option value="TODOS">Todos</option>
-              <option value="PENDENTE">Pendentes</option>
-              <option value="CONCILIADO">Conciliados</option>
-Use o código com cuidado.
-Divergentes
-
-
-<div style={{ display: 'flex', gap: 12 }}>
-Importar OFX / Extrato
-<button
-type="button"
-className="erp-btn-primary"
-disabled={!canEdit || !contaBancariaId}
-style={{ width: 180 }}
->
-+ Lançamento Manual
-
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Extrato Bancário
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(saldoExtrato)}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Saldo Sistema ERP
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(saldoSistema)}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pendentes de Conciliação
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pendentesCount}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Diferença a Conciliar
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(diferencaConciliar)}
-{/* Split Inferior: Extrato Bancário (Flex: 1) | Lançamentos do Sistema ERP (Flex: 1) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Extrato Bancário (OFX / Arquivo)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{itensExtrato.length === 0 ? (
-) : (
-itensExtrato.map((item) => {
-const checked = selectedExtratoIds.includes(item.id)
-return (
-)})
-)}
-
-Data	Histórico Banco	Valor (R$)	Status
-{loading ? 'Carregando extrato bancário...' : 'Importe um arquivo OFX para iniciar a conciliação'}
-{item.data_movimento}
-	{item.historico_banco}	{formatBRL(item.valor)}	{item.status_conciliacao}
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lançamentos do Sistema (ERP)
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{lancamentosErp.length === 0 ? (
-) : (
-lancamentosErp.map((lanc) => {
-const isLinked = selectedErpId === lanc.id
-return (
-)})
-)}
-
-Data	Descrição / Documento	Valor (R$)	Ação [Vincular]
-{loading ? 'Carregando lançamentos do ERP...' : 'Nenhum lançamento correspondente encontrado'}
-{lanc.data_lancamento}
-	{lanc.descricao_documento}	{formatBRL(lanc.valor)}	
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void conciliarSelecionados()}
-disabled={!canEdit || selectedExtratoIds.length === 0 || saving}
-style={{ width: 200 }}
->
-Conciliar Selecionados
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void finalizarConciliacao()}
-disabled={!canEdit || !contaBancariaId || saving}
-style={{ width: 190 }}
->
-Finalizar Conciliação
-
-
-
-
-)
+        </div>
+      </section>
+    </div>
+  )
 }

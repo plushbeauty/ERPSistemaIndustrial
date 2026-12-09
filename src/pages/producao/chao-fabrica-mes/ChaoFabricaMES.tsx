@@ -268,227 +268,211 @@ export default function ChaoFabricaMES() {
     }
   }
 
-  // Cálculo dos 4 KPIs a partir dos dados reais
+  // Cálculo dos KPIs a partir dos dados reais
   const totalProduzido = monitorMaquinas.reduce((acc, m) => acc + (Number(m.quantidade_produzida) || 0), 0)
   const totalMeta = monitorMaquinas.reduce((acc, m) => acc + (Number(m.quantidade_planejada) || 0), 0)
   const totalRefugo = monitorMaquinas.reduce((acc, m) => acc + (Number(m.quantidade_refugo) || 0), 0)
   const totalPecas = totalProduzido + totalRefugo
   const pctRefugo = totalPecas > 0 ? (totalRefugo / totalPecas) * 100 : 0
   const maquinasAtivasCount = monitorMaquinas.filter((m) => m.status_operacional === 'PRODUZINDO').length
-Use o código com cuidado.
-const maquinasComOee = monitorMaquinas.filter((m) => Number(m.oee_percentual) > 0)
-const oeeGeral = maquinasComOee.length > 0
-? maquinasComOee.reduce((acc, m) => acc + Number(m.oee_percentual), 0) / maquinasComOee.length
-: 0
-return (
-<div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-{error && (
-<div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-{error}
+  const maquinasComOee = monitorMaquinas.filter((m) => Number(m.oee_percentual) > 0)
+  const oeeGeral = maquinasComOee.length > 0
+    ? maquinasComOee.reduce((acc, m) => acc + Number(m.oee_percentual), 0) / maquinasComOee.length
+    : 0
 
-)}
-{/* Barra Superior de Filtros e Ações Rápidas */}
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Setor / Linha
-<select id="mes-filtro-setor" value={filtroSetor} onChange={(e) => setFiltroSetor(e.target.value)} style={{ width: 180 }}>
-Todos os Setores
-{setores.map((s) => (
-{s.label}
-))}
+  return (
+    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {error && (
+        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
+          {error}
+        </div>
+      )}
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina / Injetora / Prensa
-<select id="mes-filtro-maquina" value={filtroMaquina} onChange={(e) => setFiltroMaquina(e.target.value)} style={{ width: 220 }}>
-Todas as Máquinas
-{maquinasCatalogo.map((m) => (
-{m.label}
-))}
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Setor / Linha
+          <select id="mes-filtro-setor" value={filtroSetor} onChange={(e) => setFiltroSetor(e.target.value)} style={{ minWidth: 180 }}>
+            <option value="">Todos os Setores</option>
+            {setores.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Máquina / Injetora / Prensa
+          <select id="mes-filtro-maquina" value={filtroMaquina} onChange={(e) => setFiltroMaquina(e.target.value)} style={{ minWidth: 220 }}>
+            <option value="">Todas as Máquinas</option>
+            {maquinasCatalogo.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Ordem de Produção (OP)
+          <select id="mes-filtro-op" value={filtroOp} onChange={(e) => setFiltroOp(e.target.value)} style={{ minWidth: 180 }}>
+            <option value="">Todas as OPs</option>
+            {ordensCatalogo.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Turno
+          <select id="mes-filtro-turno" value={filtroTurno} onChange={(e) => setFiltroTurno(e.target.value)} style={{ minWidth: 130 }}>
+            <option value="">Todos</option>
+            {turnosCatalogo.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarMonitoramento()} disabled={loading}>
+          Atualizar monitoramento
+        </button>
+        <button type="button" className="erp-btn-secondary" onClick={() => void registrarParada()} disabled={!canEdit || !maquinaSelecionada || saving}>
+          Apontar parada
+        </button>
+        <button type="button" className="erp-btn-primary" onClick={() => document.getElementById('mes-form-boas')?.focus()} disabled={!canEdit || !maquinaSelecionada}>
+          + Apontamento de produção
+        </button>
+      </section>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Ordem de Produção (OP)
-<select id="mes-filtro-op" value={filtroOp} onChange={(e) => setFiltroOp(e.target.value)} style={{ width: 180 }}>
-Todas as OPs
-{ordensCatalogo.map((o) => (
-{o.label}
-))}
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>OEE Geral</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{oeeGeral.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Produção Real vs. Meta</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{totalProduzido} / {totalMeta} pç</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Refugo / Perdas</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{totalRefugo} pç ({pctRefugo.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%)</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Máquinas Produzindo</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{maquinasAtivasCount} / {monitorMaquinas.length}</strong>
+        </article>
+      </section>
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Turno
-<select id="mes-filtro-turno" value={filtroTurno} onChange={(e) => setFiltroTurno(e.target.value)} style={{ width: 140 }}>
-Todos
-{turnosCatalogo.map((t) => (
-{t.label}
-))}
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(320px, 0.8fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Monitoramento de Máquinas em Tempo Real</h2>
+            {loading ? (
+              <div style={{ minHeight: 160, display: 'grid', placeItems: 'center', color: '#5d7482' }}>Carregando monitoramento de máquinas...</div>
+            ) : monitorMaquinas.length === 0 ? (
+              <div style={{ minHeight: 160, border: '1px dashed #d3e3ea', borderRadius: 8, display: 'grid', placeItems: 'center', color: '#5d7482', padding: 16 }}>
+                Nenhuma máquina encontrada para os filtros selecionados.
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>
+                {monitorMaquinas.map((maq) => {
+                  const isSelected = maquinaSelecionada?.maquina_id === maq.maquina_id
+                  return (
+                    <button
+                      key={maq.maquina_id}
+                      type="button"
+                      onClick={() => selecionarCardMaquina(maq)}
+                      aria-pressed={isSelected}
+                      style={{
+                        minHeight: 112,
+                        padding: 12,
+                        border: isSelected ? '2px solid #2d8db8' : '1px solid #d3e3ea',
+                        borderRadius: 8,
+                        background: isSelected ? '#eaf4f8' : '#ffffff',
+                        color: '#123b50',
+                        textAlign: 'left',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: 8,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, width: '100%' }}>
+                        <strong style={{ fontSize: 13 }}>{maq.maquina_codigo ? `${maq.maquina_codigo} - ${maq.maquina_nome}` : maq.maquina_nome}</strong>
+                        <span style={{ fontSize: 10, fontWeight: 700, padding: '3px 6px', borderRadius: 4, background: '#f4fbfd', border: '1px solid #d3e3ea', whiteSpace: 'nowrap' }}>{maq.status_operacional}</span>
+                      </div>
+                      <div style={{ fontSize: 12, color: '#5d7482' }}>
+                        OP: <strong style={{ color: '#123b50' }}>{maq.numero_op ?? '—'}</strong>
+                        <span> • Ciclo: </span><strong style={{ color: '#123b50' }}>{Number(maq.ciclo_real_segundos || 0).toFixed(1)}s</strong>
+                      </div>
+                      <div style={{ fontSize: 11, color: '#5d7482' }}>
+                        Operador: <strong style={{ color: '#123b50' }}>{maq.operador_cracha ?? '—'}</strong>
+                      </div>
+                      <div style={{ fontSize: 11, color: '#5d7482' }}>
+                        Produção: {Number(maq.quantidade_produzida || 0)} / {Number(maq.quantidade_planejada || 0)} pç
+                        {' • '}Refugo: {Number(maq.quantidade_refugo || 0)} pç
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
 
+          <div style={{ paddingTop: 12, borderTop: '1px solid #e5eef2', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+            {[
+              { key: '', label: 'Todos' },
+              { key: 'PRODUZINDO', label: 'Produzindo' },
+              { key: 'PARADA', label: 'Parada' },
+              { key: 'SETUP', label: 'Setup / Troca de Molde' },
+              { key: 'MANUTENCAO', label: 'Manutenção' },
+            ].map((st) => (
+              <button
+                key={st.label}
+                type="button"
+                className={filtroStatusLegenda === st.key ? 'erp-btn-primary' : 'erp-btn-secondary'}
+                onClick={() => setFiltroStatusLegenda(st.key)}
+                style={{ minHeight: 32, padding: '0 10px', fontSize: 11 }}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-<div style={{ display: 'flex', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void registrarParada()}
-disabled={!canEdit || !maquinaSelecionada || saving}
-style={{ width: 160 }}
->
-Apontar Parada
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => document.getElementById('mes-form-boas')?.focus()}
-disabled={!canEdit || !maquinaSelecionada}
-style={{ width: 200 }}
->
-+ Apontamento Produção
-
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>OEE Geral
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{oeeGeral.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Produção Real vs Meta
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{totalProduzido} / {totalMeta} pç
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Refugo / Perdas
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>
-{totalRefugo} pç ({pctRefugo.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%)
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Máquinas Ativas
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>
-{maquinasAtivasCount} / {monitorMaquinas.length}
-
-{/* Split Inferior: Monitoramento de Máquinas em Tempo Real (Flex: 1.2) | Apontamento Rápido (Flex: 1) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1.2, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Monitoramento de Máquinas em Tempo Real (Grid / Cards)
-{monitorMaquinas.length === 0 ? (
-<div style={{ minHeight: 240, border: '1px dashed #d3e3ea', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5d7482', fontSize: 12, fontWeight: 600 }}>
-{loading ? 'Carregando monitoramento de máquinas...' : 'Nenhuma máquina encontrada para os filtros selecionados'}
-
-) : (
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
-{monitorMaquinas.map((maq) => {
-const isSelected = maquinaSelecionada?.maquina_id === maq.maquina_id
-return (
-<button
-key={maq.maquina_id}
-type="button"
-onClick={() => selecionarCardMaquina(maq)}
-style={{
-minHeight: 92,
-padding: 12,
-border: isSelected ? '2px solid #2d8db8' : '1px solid #d3e3ea',
-borderRadius: 8,
-background: isSelected ? '#eaf4f8' : '#ffffff',
-color: '#123b50',
-textAlign: 'left',
-display: 'flex',
-flexDirection: 'column',
-justifyContent: 'space-between',
-gap: 6,
-}}
->
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-<strong style={{ fontSize: 13 }}>{maq.maquina_codigo ? ${maq.maquina_codigo} - ${maq.maquina_nome} : maq.maquina_nome}
-<span style={{ fontSize: 11, fontWeight: 700, padding: '2px 6px', borderRadius: 4, background: '#f4fbfd', border: '1px solid #d3e3ea' }}>
-{maq.status_operacional}
-
-
-<div style={{ fontSize: 12, color: '#5d7482' }}>
-OP: <strong style={{ color: '#123b50' }}>{maq.numero_op ?? '-'} • Ciclo: <strong style={{ color: '#123b50' }}>{Number(maq.ciclo_real_segundos || 0).toFixed(1)}s
-
-<div style={{ fontSize: 11, color: '#5d7482' }}>
-Operador: <strong style={{ color: '#123b50' }}>{maq.operador_cracha ?? '-'}
-
-
-)
-})}
-
-)}
-{/* Legenda Interativa Inferior */}
-<div style={{ paddingTop: 12, borderTop: '1px solid #e5eef2', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-{[
-{ key: '', label: 'Todos' },
-{ key: 'PRODUZINDO', label: 'Produzindo' },
-{ key: 'PARADA', label: 'Parada' },
-{ key: 'SETUP', label: 'Setup / Troca de Molde' },
-{ key: 'MANUTENCAO', label: 'Manutenção' },
-].map((st) => (
-<button
-key={st.label}
-type="button"
-className={filtroStatusLegenda === st.key ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setFiltroStatusLegenda(st.key)}
-style={{ minHeight: 32, padding: '0 10px', fontSize: 11 }}
->
-{st.label}
-
-))}
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Apontamento Rápido & Registro de Paradas / Refugos
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-OP Selecionada
-<select id="mes-form-op" value={formOpSelecionada} onChange={(e) => setFormOpSelecionada(e.target.value)}>
-Selecione a OP
-{ordensCatalogo.map((o) => (
-{o.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Operador / Crachá
-<input id="mes-form-operador" type="text" value={formOperadorCracha} onChange={(e) => setFormOperadorCracha(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Qtd. Boas (Peças)
-<input id="mes-form-boas" type="number" min="0" step="any" value={formQtdBoas} onChange={(e) => setFormQtdBoas(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Qtd. Refugo (Peças)
-<input id="mes-form-refugo" type="number" min="0" step="any" value={formQtdRefugo} onChange={(e) => setFormQtdRefugo(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Motivo Refugo / Parada
-<select id="mes-form-motivo" value={formMotivo} onChange={(e) => setFormMotivo(e.target.value)}>
-Selecione o motivo
-Falha de Injeção / Rebarba
-Falta de Matéria-Prima
-Ajuste de Processo / Temperatura
-Manutenção Corretiva
-Troca de Molde / Setup
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações do Turno
-<textarea id="mes-form-obs" rows={3} value={formObservacoes} onChange={(e) => setFormObservacoes(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void registrarParada()}
-disabled={!canEdit || !maquinaSelecionada || saving}
-style={{ width: 150 }}
->
-Registrar Parada
-
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void confirmarApontamento()}
-disabled={!canEdit || !maquinaSelecionada || saving}
-style={{ width: 190 }}
->
-Confirmar Apontamento
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Apontamento Rápido & Registro de Paradas / Refugos</h2>
+          <label style={{ display: 'grid', gap: 4 }}>
+            OP Selecionada
+            <select id="mes-form-op" value={formOpSelecionada} onChange={(e) => setFormOpSelecionada(e.target.value)} disabled={!canEdit}>
+              <option value="">Selecione a OP</option>
+              {ordensCatalogo.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Operador / Crachá
+            <input id="mes-form-operador" type="text" value={formOperadorCracha} onChange={(e) => setFormOperadorCracha(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Qtd. Boas (Peças)
+              <input id="mes-form-boas" type="number" min="0" step="any" value={formQtdBoas} onChange={(e) => setFormQtdBoas(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Qtd. Refugo (Peças)
+              <input id="mes-form-refugo" type="number" min="0" step="any" value={formQtdRefugo} onChange={(e) => setFormQtdRefugo(e.target.value)} disabled={!canEdit} />
+            </label>
+          </div>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Motivo Refugo / Parada
+            <select id="mes-form-motivo" value={formMotivo} onChange={(e) => setFormMotivo(e.target.value)} disabled={!canEdit}>
+              <option value="">Selecione o motivo</option>
+              <option value="FALHA_INJECAO_REBARBA">Falha de Injeção / Rebarba</option>
+              <option value="FALTA_MATERIA_PRIMA">Falta de Matéria-Prima</option>
+              <option value="AJUSTE_PROCESSO_TEMPERATURA">Ajuste de Processo / Temperatura</option>
+              <option value="MANUTENCAO_CORRETIVA">Manutenção Corretiva</option>
+              <option value="TROCA_MOLDE_SETUP">Troca de Molde / Setup</option>
+            </select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Observações do Turno
+            <textarea id="mes-form-obs" rows={3} value={formObservacoes} onChange={(e) => setFormObservacoes(e.target.value)} disabled={!canEdit} />
+          </label>
+          {!maquinaSelecionada && <p style={{ margin: 0, color: '#7b5b19', fontSize: 12 }}>Selecione uma máquina no monitoramento para registrar apontamentos.</p>}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={() => void registrarParada()} disabled={!canEdit || !maquinaSelecionada || saving}>
+              Registrar Parada
+            </button>
+            <button type="button" className="erp-btn-primary" onClick={() => void confirmarApontamento()} disabled={!canEdit || !maquinaSelecionada || saving}>
+              {saving ? 'Salvando...' : 'Confirmar Apontamento'}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
