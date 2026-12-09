@@ -1,0 +1,144 @@
+/* SYSNQRA ERP — referência visual azul do card superior e do menu de módulos.
+ * REV-REFERENCIA-CARD-MENU-AZUL-20261209-01
+ * Escopo deliberado: PageIntroCard e painel popup de módulos.
+ * A barra Windows (.erp-windows-topbar) e seus controles NÃO são estilizados aqui.
+ */
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro {
+  box-sizing: border-box;
+  min-height: 76px;
+  margin: 0 0 12px;
+  padding: 13px 18px;
+  border: 1px solid #2D8DB8;
+  border-left: 4px solid #2D8DB8;
+  border-radius: 2px;
+  background: #123B50;
+  color: #fff;
+  box-shadow: 0 3px 12px rgb(18 59 80 / 12%);
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-module {
+  margin: 0 0 4px;
+  color: #9DD9EA !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .14em !important;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro h1 {
+  margin: 0 0 4px !important;
+  color: #fff !important;
+  font-size: 19px !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-description {
+  color: #E8F5F9 !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-lead {
+  color: #9DD9EA !important;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-help-toggle {
+  min-height: 30px;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 2px;
+  background: #2D8DB8;
+  color: #fff;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-help-toggle:hover {
+  background: #246F91;
+}
+.erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro .erp-page-intro-help {
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 2px;
+  background: #0D3042;
+}
+
+/* Menu de módulos: azul institucional. Não selecionar nem alterar a barra Windows. */
+.erp-horizontal-shell .erp-windows-start-menu {
+  overflow: hidden;
+  border: 1px solid #2D8DB8 !important;
+  border-radius: 2px !important;
+  background: #123B50 !important;
+  color: #fff !important;
+  box-shadow: 0 16px 38px rgb(8 35 50 / 28%) !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-heading {
+  background: #0D3042 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 16%) !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-heading strong {
+  color: #fff !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-heading small {
+  color: #A9DCEB !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-heading > button {
+  color: #fff !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-search {
+  border: 1px solid #6CAFC9 !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  color: #123B50 !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-row {
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-row.is-active {
+  border-color: #6CB5D0 !important;
+  background: #1D5F7D !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-main {
+  background: transparent !important;
+  color: #F3FAFC !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-main:hover,
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-expand:hover {
+  background: #1D5F7D !important;
+  color: #fff !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-expand {
+  color: #C5E5EF !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-children {
+  border-left: 1px solid #4C91AD !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-children button {
+  border-radius: 2px;
+  background: #17485F !important;
+  color: #E8F5F9 !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-children button:hover,
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-children button.is-active {
+  background: #2D8DB8 !important;
+  color: #fff !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-menu-children button.is-rfq-active {
+  background: #2D8DB8 !important;
+  border-color: #2D8DB8 !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 #BFE7F2 !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-no-results {
+  color: #D5EAF1 !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-footer {
+  border-top: 1px solid rgb(255 255 255 / 16%) !important;
+  background: #0D3042 !important;
+  color: #E8F5F9 !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-footer button {
+  border: 1px solid #6CAFC9 !important;
+  border-radius: 2px !important;
+  background: #17485F !important;
+  color: #fff !important;
+}
+.erp-horizontal-shell .erp-windows-start-menu .erp-windows-start-footer button:hover {
+  background: #2D8DB8 !important;
+}
+@media (max-width: 650px) {
+  .erp-horizontal-shell .erp-horizontal-workspace > .erp-page-intro {
+    padding: 11px 12px;
+  }
+}
