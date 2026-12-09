@@ -243,136 +243,132 @@ export default function PCPOrdensProducao() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
-      {/* Barra de Filtros Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-busca">Nº OP / Produto</label>
-            <input
-              id="op-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarOrdens()}
-              style={{ width: 220 }}
-            />
-          </div>
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Nº OP / Produto
+          <input id="op-filtro-busca" type="text" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarOrdens()} style={{ width: 220 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Máquina / Linha
+          <select id="op-filtro-maquina" value={filtroMaquina} onChange={(e) => setFiltroMaquina(e.target.value)} style={{ minWidth: 180 }}>
+            <option value="">Todas</option>
+            {maquinas.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Status OP
+          <select id="op-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ minWidth: 160 }}>
+            <option value="">Todas</option>
+            <option value="PLANEJADA">Planejada</option>
+            <option value="LIBERADA">Liberada</option>
+            <option value="EM_PRODUCAO">Em Produção</option>
+            <option value="CONCLUIDA">Concluída</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Prazo de Entrega
+          <input id="op-filtro-prazo" type="date" value={filtroPrazo} onChange={(e) => setFiltroPrazo(e.target.value)} style={{ width: 160 }} />
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarOrdens()} disabled={loading}>Atualizar OPs</button>
+        <button type="button" className="erp-btn-primary" onClick={limparFormularioNovaOP} disabled={!canEdit}>+ Nova OP</button>
+      </section>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-maquina">Máquina / Linha</label>
-            <select id="op-filtro-maquina" value={filtroMaquina} onChange={(e) => setFiltroMaquina(e.target.value)} style={{ width: 180 }}>
-              <option value="">Todas</option>
-              {maquinas.map((m) => (
-                <option key={m.id} value={m.id}>{m.label}</option>
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Listagem de Ordens de Produção (OP)</h2>
+        <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
+            <thead>
+              <tr>
+                {['Nº OP','Produto / Descrição','Qtd. Plan. / Real','Máquina / Molde','Prazo Entrega','Status','Ações'].map((label) => <th key={label} style={{ padding: 9, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                <tr><td colSpan={7} style={{ padding: 16, textAlign: 'center' }}>Carregando Ordens de Produção...</td></tr>
+              ) : ordens.length === 0 ? (
+                <tr><td colSpan={7} style={{ padding: 16, textAlign: 'center' }}>Nenhuma Ordem de Produção encontrada.</td></tr>
+              ) : ordens.map((op) => (
+                <tr key={op.id} style={{ borderTop: '1px solid #e5eef2', background: selectedOpId === op.id ? '#eaf4f8' : '#fff' }}>
+                  <td style={{ padding: 9, fontWeight: 700 }}>{op.numero_op}</td>
+                  <td style={{ padding: 9 }}>{op.produto_codigo ? `${op.produto_codigo} - ${op.produto_descricao ?? ''}` : op.produto_descricao ?? '—'}</td>
+                  <td style={{ padding: 9 }}>{op.quantidade_planejada} / {op.quantidade_produzida ?? 0}</td>
+                  <td style={{ padding: 9 }}>{op.maquina_nome ?? '—'} / {op.molde_nome ?? '—'}</td>
+                  <td style={{ padding: 9 }}>{op.prazo_entrega ?? '—'}</td>
+                  <td style={{ padding: 9 }}>{op.status}</td>
+                  <td style={{ padding: 9 }}><button type="button" className="erp-btn-secondary" onClick={() => selecionarOP(op)}>Selecionar</button></td>
+                </tr>
               ))}
-            </select>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 0.9fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>{selectedOpId ? 'Detalhes da OP & Cronograma' : 'Nova Ordem de Produção'}</h2>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Código Produto / SKU
+            <input id="op-form-produto" type="text" value={formProdutoCodigo} onChange={(e) => setFormProdutoCodigo(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Quantidade Planejada
+              <input id="op-form-qtd" type="number" min="0" step="any" value={formQtdPlanejada} onChange={(e) => setFormQtdPlanejada(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Prioridade / Lote
+              <input id="op-form-lote" type="text" value={formPrioridadeLote} onChange={(e) => setFormPrioridadeLote(e.target.value)} disabled={!canEdit} />
+            </label>
           </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Máquina Alocada
+              <select id="op-form-maquina" value={formMaquinaId} onChange={(e) => setFormMaquinaId(e.target.value)} disabled={!canEdit}>
+                <option value="">Selecione</option>
+                {maquinas.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>
+              Molde / Ferramenta
+              <select id="op-form-molde" value={formMoldeId} onChange={(e) => setFormMoldeId(e.target.value)} disabled={!canEdit}>
+                <option value="">Selecione</option>
+                {moldes.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+              </select>
+            </label>
+          </div>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Observações PCP
+            <textarea id="op-form-obs" rows={3} value={formObservacoes} onChange={(e) => setFormObservacoes(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="erp-btn-secondary" onClick={limparFormularioNovaOP} disabled={saving}>Limpar</button>
+            <button type="button" className="erp-btn-secondary" onClick={() => void liberarOP()} disabled={!selectedOpId || !canEdit || saving}>Liberar OP</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarOP()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar OP'}</button>
+          </div>
+        </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="op-filtro-status">Status OP (Todas)</label>
-            <select id="op-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 160 }}>
-              <option value="">Todas</option>
-              <option value="PLANEJADA">Planejada</option>
-
-              Liberada
-Em Produção
-Concluída
-Cancelada
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prazo Entrega
-<input id="op-filtro-prazo" type="date" value={filtroPrazo} onChange={(e) => setFiltroPrazo(e.target.value)} style={{ width: 150 }} />
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" disabled={!canEdit || loading} style={{ width: 150 }}>
-Explodir MRP
-
-<button type="button" className="erp-btn-primary" onClick={limparFormularioNovaOP} disabled={!canEdit} style={{ width: 160 }}>
-+ Nova OP
-
-{/* Listagem de Ordens de Produção */}
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Listagem de Ordens de Produção (OP)
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{ordens.length === 0 ? (
-) : (
-ordens.map((op) => (
-))
-)}
-
-Nº OP	Produto / Descrição	Qtd. Plan / Real	Máquina / Molde	Início / Fim Prev.	Status	Ações
-{loading ? 'Carregando Ordens de Produção...' : 'Nenhuma Ordem de Produção encontrada'}
-{op.numero_op}
-	{op.produto_codigo ? ${op.produto_codigo} - ${op.produto_descricao ?? ''} : op.produto_descricao}	{op.quantidade_planejada} / {op.quantidade_produzida ?? 0}	{op.maquina_nome ?? '-'}	{op.data_inicio_prevista ?? '-'}	{op.status}	
-
-{/* Split Inferior: Detalhes da OP & Cronograma | Reserva de Materiais (BOM) & Ações */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes da OP & Cronograma
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Produto / SKU
-<input id="op-form-produto" type="text" value={formProdutoCodigo} onChange={(e) => setFormProdutoCodigo(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade Planejada
-<input id="op-form-qtd" type="number" min="0" step="any" value={formQtdPlanejada} onChange={(e) => setFormQtdPlanejada(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prioridade / Lote
-<input id="op-form-lote" type="text" value={formPrioridadeLote} onChange={(e) => setFormPrioridadeLote(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Máquina Alocada
-<select id="op-form-maquina" value={formMaquinaId} onChange={(e) => setFormMaquinaId(e.target.value)}>
-Selecione
-{maquinas.map((m) => (
-{m.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Molde / Ferramenta
-<select id="op-form-molde" value={formMoldeId} onChange={(e) => setFormMoldeId(e.target.value)}>
-Selecione
-{moldes.map((m) => (
-{m.label}
-))}
-
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações PCP
-<textarea id="op-form-obs" rows={3} value={formObservacoes} onChange={(e) => setFormObservacoes(e.target.value)} />
-
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Reserva de Materiais (BOM) & Ações
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{materiaisBom.length === 0 ? (
-) : (
-materiaisBom.map((item) => (
-))
-)}
-
-Cód. MP	Material	Nec.	Disp.	Status
-{selectedOpId ? 'Nenhum componente BOM vinculado' : 'Selecione uma OP para visualizar a reserva de materiais'}
-{item.material_codigo}
-	{item.material_descricao}	{item.quantidade_necessaria}	{item.quantidade_disponivel}	{item.status_reserva}
-
-<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => void liberarOP()} disabled={!selectedOpId || !canEdit || saving} style={{ width: 140 }}>
-Liberar OP
-
-<button type="button" className="erp-btn-secondary" onClick={() => window.print()} disabled={!selectedOpId} style={{ width: 160 }}>
-Imprimir Ficha OP
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarOP()} disabled={!canEdit || saving} style={{ width: 140 }}>
-Salvar OP
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Reserva de Materiais (BOM)</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 420 }}>
+              <thead><tr>{['Cód. MP','Material','Nec.','Disp.','Status'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {materiaisBom.length === 0 ? (
+                  <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>{selectedOpId ? 'Nenhum componente BOM vinculado.' : 'Selecione uma OP para visualizar a reserva de materiais.'}</td></tr>
+                ) : materiaisBom.map((item) => (
+                  <tr key={item.id} style={{ borderTop: '1px solid #e5eef2' }}>
+                    <td style={{ padding: 8 }}>{item.material_codigo}</td><td style={{ padding: 8 }}>{item.material_descricao}</td><td style={{ padding: 8 }}>{item.quantidade_necessaria}</td><td style={{ padding: 8 }}>{item.quantidade_disponivel}</td><td style={{ padding: 8 }}>{item.status_reserva}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" className="erp-btn-secondary" onClick={() => window.print()} disabled={!selectedOpId}>Imprimir Ficha OP</button>
+        </div>
+      </section>
+    </div>
+  )
 }
