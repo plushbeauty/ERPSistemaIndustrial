@@ -2045,19 +2045,19 @@
     },
     {
       "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
-      "sha": "7d91f3fefa58d73651646f8273ce727ad91c91c6",
+      "sha": "da27aae03649c30b5d3fa5fc0ab71374e383f638",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "4def48207c9b7d255bb1ae44c40562a6e8827e93",
+      "sha": "2288fd828887bc64c5cac5c1774f27e84b28fae1",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
