@@ -225,136 +225,121 @@ export default function EstoqueMovimentacaoSaldo() {
 
   return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Produto / Código / Lote
+          <input id="est-filtro-busca" type="text" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarSaldos()} style={{ minWidth: 200 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Almoxarifado / Endereço
+          <select id="est-filtro-almox" value={filtroAlmoxarifado} onChange={(e) => setFiltroAlmoxarifado(e.target.value)} style={{ minWidth: 220 }}>
+            <option value="">Todos os Almoxarifados</option>
+            {almoxarifados.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>
+          Tipo Movimento
+          <select id="est-filtro-tipo" value={filtroTipoMovimento} onChange={(e) => setFiltroTipoMovimento(e.target.value)} style={{ minWidth: 160 }}>
+            <option value="TODOS">Todos</option>
+            <option value="ENTRADA">Entrada</option>
+            <option value="SAIDA">Saída</option>
+            <option value="TRANSFERENCIA">Transferência</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarSaldos()} disabled={loading}>Atualizar Saldos</button>
+        <button type="button" className="erp-btn-secondary" onClick={exportarInventarioCsv} disabled={saldos.length === 0}>Exportar Inventário CSV</button>
+        <button type="button" className="erp-btn-primary" onClick={() => document.getElementById('est-form-produto')?.focus()} disabled={!canEdit}>+ Nova Movimentação</button>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>SKUs em Estoque</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{skusEmEstoque}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Valor Total Estoque</span>
+          <strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(valorTotalEstoque)}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Itens Abaixo Mínimo</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{itensAbaixoMinimo}</strong>
+        </article>
+        <article className="pcp-dash-card" style={{ minHeight: 92, padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+          <span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Movimentos Hoje</span>
+          <strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{movimentosHojeCount}</strong>
+        </article>
+      </section>
+
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(320px, 0.9fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Consulta de Saldos por Lote / Endereço</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead><tr>{['Código','Descrição Item','Lote / Validade','Endereço','Saldo Disp.'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Carregando saldos de estoque...</td></tr>
+                ) : saldos.length === 0 ? (
+                  <tr><td colSpan={5} style={{ padding: 14, textAlign: 'center' }}>Nenhum item carregado.</td></tr>
+                ) : saldos.map((s) => (
+                  <tr key={s.id} style={{ borderTop: '1px solid #e5eef2' }}>
+                    <td style={{ padding: 8, fontWeight: 700 }}>{s.produto_codigo}</td>
+                    <td style={{ padding: 8 }}>{s.descricao_item}</td>
+                    <td style={{ padding: 8 }}>{s.lote}{s.validade_data ? ` (${s.validade_data})` : ''}</td>
+                    <td style={{ padding: 8 }}>{s.endereco_local}</td>
+                    <td style={{ padding: 8, fontWeight: 700 }}>{s.saldo_disponivel}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      )}
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="est-filtro-busca">Produto / Código / Lote</label>
-            <input
-              id="est-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarSaldos()}
-              style={{ width: 180 }}
-            />
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lançamento Rápido (Entrada / Saída / Transferência)</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+            {(['ENTRADA', 'SAIDA', 'TRANSFERENCIA'] as const).map((tipo) => (
+              <button key={tipo} type="button" className={tipoLancamento === tipo ? 'erp-btn-primary' : 'erp-btn-secondary'} onClick={() => setTipoLancamento(tipo)} disabled={!canEdit}>
+                {tipo === 'ENTRADA' ? 'Entrada' : tipo === 'SAIDA' ? 'Saída' : 'Transferência'}
+              </button>
+            ))}
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="est-filtro-almox">Almoxarifado / Endereço</label>
-            <select id="est-filtro-almox" value={filtroAlmoxarifado} onChange={(e) => setFiltroAlmoxarifado(e.target.value)} style={{ width: 220 }}>
-              <option value="">Todos os Almoxarifados</option>
-              {almoxarifados.map((a) => (
-                <option key={a.id} value={a.id}>{a.label}</option>
-              ))}
+          <label style={{ display: 'grid', gap: 4 }}>
+            Produto / Item
+            <input id="est-form-produto" type="text" value={formProdutoCodigo} onChange={(e) => setFormProdutoCodigo(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>
+            Tipo Movimento / Motivo
+            <select id="est-form-motivo" value={formMotivoMovimento} onChange={(e) => setFormMotivoMovimento(e.target.value)} disabled={!canEdit}>
+              <option value="COMPRA_RECEBIMENTO">Recebimento / Compra</option>
+              <option value="REQUISICAO_OP">Requisição para OP</option>
+              <option value="TRANSFERENCIA_ENDERECO">Transferência Endereço</option>
+              <option value="AJUSTE_INVENTARIO">Ajuste de Inventário</option>
             </select>
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Quantidade
+              <input id="est-form-qtd" type="number" step="any" min="0" value={formQuantidade} onChange={(e) => setFormQuantidade(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Lote
+              <input id="est-form-lote" type="text" value={formLote} onChange={(e) => setFormLote(e.target.value)} disabled={!canEdit} />
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Endereço
+              <input id="est-form-endereco" type="text" value={formEndereco} onChange={(e) => setFormEndereco(e.target.value)} disabled={!canEdit} />
+            </label>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="est-filtro-tipo">Tipo Movimento</label>
-            <select id="est-filtro-tipo" value={filtroTipoMovimento} onChange={(e) => setFiltroTipoMovimento(e.target.value)} style={{ width: 180 }}>
-              <option value="TODOS">Todos</option>
-Use o código com cuidado.
-Entrada
-Saída
-Transferência
-
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={exportarInventarioCsv} disabled={saldos.length === 0} style={{ width: 150 }}>
-Inventário Rápido
-
-<button type="button" className="erp-btn-primary" onClick={() => document.getElementById('est-form-produto')?.focus()} disabled={!canEdit} style={{ width: 180 }}>
-+ Nova Movimentação
-
-{/* Linha de 4 Cards KPI (Altura 92px) */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>SKUs em Estoque
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{skusEmEstoque}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Valor Total Estoque
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(valorTotalEstoque)}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Itens Abaixo Mínimo
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{itensAbaixoMinimo}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Movimentos Hoje
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{movimentosHojeCount}
-{/* Split Inferior: Consulta de Saldos por Lote / Endereço (Flex 1.1) | Lançamento Rápido (Flex 0.9) */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1.1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Consulta de Saldos por Lote / Endereço
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{saldos.length === 0 ? (
-) : (
-saldos.map((s) => (
-))
-)}
-
-Código	Descrição Item	Lote / Validade	Endereço	Saldo Disp.
-{loading ? 'Carregando saldos de estoque...' : 'Nenhum item carregado'}
-{s.produto_codigo}
-	{s.descricao_item}	{s.lote}{s.validade_data ?  (${s.validade_data}) : ''}	{s.endereco_local}	{s.saldo_disponivel}
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 0.9, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Lançamento Rápido (Entrada / Saída / Transferência)
-{/* Seletor 3 abas: Entrada | Saída | Transferência */}
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-{(['ENTRADA', 'SAIDA', 'TRANSFERENCIA'] as const).map((tipo) => (
-<button
-key={tipo}
-type="button"
-className={tipoLancamento === tipo ? 'erp-btn-primary' : 'erp-btn-secondary'}
-onClick={() => setTipoLancamento(tipo)}
->
-{tipo === 'ENTRADA' ? 'Entrada' : tipo === 'SAIDA' ? 'Saída' : 'Transferência'}
-
-))}
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Produto / Item
-<input id="est-form-produto" type="text" value={formProdutoCodigo} onChange={(e) => setFormProdutoCodigo(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tipo Movimento
-<select id="est-form-motivo" value={formMotivoMovimento} onChange={(e) => setFormMotivoMovimento(e.target.value)}>
-Recebimento / Compra
-Requisição para OP
-Transferência Endereço
-Ajuste de Inventário
-
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade
-<input id="est-form-qtd" type="number" step="any" min="0" value={formQuantidade} onChange={(e) => setFormQuantidade(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote
-<input id="est-form-lote" type="text" value={formLote} onChange={(e) => setFormLote(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Endereço
-<input id="est-form-endereco" type="text" value={formEndereco} onChange={(e) => setFormEndereco(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observação / Documento
-<textarea id="est-form-obs" rows={3} value={formObservacao} onChange={(e) => setFormObservacao(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={limparFormulario} disabled={saving} style={{ width: 120 }}>
-Limpar
-
-<button type="button" className="erp-btn-primary" onClick={() => void confirmarMovimento()} disabled={!canEdit || saving} style={{ width: 180 }}>
-Confirmar Movimento
-
-
-
-
-)
+          <label style={{ display: 'grid', gap: 4 }}>
+            Observação / Documento
+            <textarea id="est-form-obs" rows={3} value={formObservacao} onChange={(e) => setFormObservacao(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={limparFormulario} disabled={saving}>Limpar</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void confirmarMovimento()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Confirmar Movimento'}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
