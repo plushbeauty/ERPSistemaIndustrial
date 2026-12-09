@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "98ee805a383f924d4b0f392042a567e3aeef872e",
+      "sha": "66017eab3dce9c71a57e3dc6de123f1c2ed6697f",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 — consulta completa paginada por empresa, sem limite artificial de 1.000 pedidos; padrão visual transversal azul e densidade REV-REFERENCIA-TELAS-20261130-01",
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-01 — dados completos por paginação e controles alinhados ao padrão azul, sem alteração de cálculo.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; integracao revisada em 2026-12-09, sem dados ficticios e sem limite artificial de pedidos."
+      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; consulta paginada por empresa preservada; cabeçalho, campos e botões padronizados visualmente em 2026-12-09."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
@@ -237,11 +237,11 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "9f1f50e8e5ea4327e7fd8d9ac93f75eb8958e0b8",
+      "sha": "a805c59b49104fb6ac18e162faf69be8ef3a2865",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — \"A pagar/A receber\" somavam apenas as parcelas cujo título estava dentro do teto de 1000 títulos e 5000 parcelas carregados: carteira maior que isso mostrava valor menor que o real, sem aviso. Títulos, parcelas, fornecedores e clientes passam a ser lidos por paginação completa.",
+      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-01 — paginação completa preservada e ação Baixar alinhada à altura padrão dos demais botões.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; ajuste visual sem alteração funcional."
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
