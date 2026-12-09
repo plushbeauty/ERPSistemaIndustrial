@@ -224,160 +224,56 @@ export default function CadastroMoldesFerramentaria() {
   const localizacoesDisponiveis = Array.from(new Set(moldes.map((m) => m.localizacao_setor).filter(Boolean))) as string[]
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
+  <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
+    <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+      <label style={{ display: 'grid', gap: 4 }}>Nome / Código do molde
+        <input value={filtroBusca} onChange={e => setFiltroBusca(e.target.value)} onKeyDown={e => e.key === 'Enter' && void carregarMoldes()} />
+      </label>
+      <label style={{ display: 'grid', gap: 4 }}>Família / Categoria
+        <select value={filtroFamilia} onChange={e => setFiltroFamilia(e.target.value)}><option value="">Todas</option>{familiasDisponiveis.map(f => <option key={f} value={f}>{f}</option>)}</select>
+      </label>
+      <label style={{ display: 'grid', gap: 4 }}>Localização
+        <select value={filtroLocalizacao} onChange={e => setFiltroLocalizacao(e.target.value)}><option value="">Todas</option>{localizacoesDisponiveis.map(l => <option key={l} value={l}>{l}</option>)}</select>
+      </label>
+      <label style={{ display: 'grid', gap: 4 }}>Status
+        <select value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)}><option value="ATIVO">Ativo</option><option value="INATIVO">Inativo</option><option value="TODOS">Todos</option></select>
+      </label>
+      <button type="button" className="erp-btn-secondary" onClick={() => void carregarMoldes()} disabled={loading}>Atualizar</button>
+      <button type="button" className="erp-btn-secondary" onClick={exportarDadosCsv} disabled={!moldes.length}>Exportar CSV</button>
+      <button type="button" className="erp-btn-primary" onClick={novoMolde} disabled={!canEdit}>Novo molde</button>
+    </section>
+    <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.2fr) minmax(300px,.8fr)', gap: 16 }}>
+      <div className="pcp-modern-panel" style={{ padding: 16, overflowX: 'auto' }}>
+        <h2>Cadastro de Moldes e Ferramentaria</h2>
+        {loading ? <p>Carregando moldes...</p> : moldes.length === 0 ? <p>Nenhum molde encontrado para os filtros informados.</p> : (
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead><tr>{['Código','Nome','Família','Cavidades','Ciclos','Localização','Manutenção','Status'].map(label => <th key={label} style={{ textAlign: 'left', padding: 8 }}>{label}</th>)}</tr></thead>
+            <tbody>{moldes.map(m => <tr key={m.id} onClick={() => selecionarMolde(m)} style={{ cursor: 'pointer', background: selectedMolde?.id === m.id ? '#eaf4f8' : 'transparent' }}>
+              <td style={{ padding: 8 }}>{m.codigo}</td><td style={{ padding: 8 }}>{m.nome}</td><td style={{ padding: 8 }}>{m.familia_categoria || '—'}</td><td style={{ padding: 8 }}>{m.cavidades_ativas}/{m.cavidades_totais}</td><td style={{ padding: 8 }}>{m.ciclos_realizados}</td><td style={{ padding: 8 }}>{m.localizacao_setor || '—'}</td><td style={{ padding: 8 }}>{m.status_manutencao || '—'}</td><td style={{ padding: 8 }}>{m.ativo ? 'ATIVO' : 'INATIVO'}</td>
+            </tr>)}</tbody>
+          </table>
+        )}
+      </div>
+      <div className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <h2>{selectedMolde ? 'Editar molde' : 'Novo molde'}</h2>
+        <label style={{ display: 'grid', gap: 4 }}>Código<input value={codigo} onChange={e => setCodigo(e.target.value)} disabled={!canEdit} /></label>
+        <label style={{ display: 'grid', gap: 4 }}>Nome / Descrição<input value={nome} onChange={e => setNome(e.target.value)} disabled={!canEdit} /></label>
+        <label style={{ display: 'grid', gap: 4 }}>Material do aço<input value={materialAco} onChange={e => setMaterialAco(e.target.value)} disabled={!canEdit} /></label>
+        <label style={{ display: 'grid', gap: 4 }}>Peso (kg)<input type="number" step="any" value={pesoKg} onChange={e => setPesoKg(e.target.value)} disabled={!canEdit} /></label>
+        <label style={{ display: 'grid', gap: 4 }}>Família / Categoria<input value={familiaCategoria} onChange={e => setFamiliaCategoria(e.target.value)} disabled={!canEdit} /></label>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <label style={{ display: 'grid', gap: 4 }}>Cavidades ativas<input type="number" min="0" value={cavidadesAtivas} onChange={e => setCavidadesAtivas(e.target.value)} disabled={!canEdit} /></label>
+          <label style={{ display: 'grid', gap: 4 }}>Cavidades totais<input type="number" min="0" value={cavidadesTotais} onChange={e => setCavidadesTotais(e.target.value)} disabled={!canEdit} /></label>
         </div>
-      )}
-
-      {/* Barra de Filtros Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="molde-filtro-busca">Nome / Código do Molde</label>
-            <input
-              id="molde-filtro-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarMoldes()}
-              style={{ width: 240 }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="molde-filtro-familia">Família / Categoria</label>
-            <select id="molde-filtro-familia" value={filtroFamilia} onChange={(e) => setFiltroFamilia(e.target.value)} style={{ width: 200 }}>
-              <option value="">Todas</option>
-              {familiasDisponiveis.map((fam) => (
-                <option key={fam} value={fam}>{fam}</option>
-              ))}
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="molde-filtro-status">Status (Ativo)</label>
-            <select id="molde-filtro-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 150 }}>
-              <option value="ATIVO">Ativo</option>
-              Inativo
-Todos
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Localização / Setor
-<select id="molde-filtro-local" value={filtroLocalizacao} onChange={(e) => setFiltroLocalizacao(e.target.value)} style={{ width: 180 }}>
-Todos
-{localizacoesDisponiveis.map((loc) => (
-{loc}
-))}
-
-
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={exportarDadosCsv} disabled={moldes.length === 0} style={{ width: 140 }}>
-Exportar Dados
-
-<button type="button" className="erp-btn-primary" onClick={novoMolde} disabled={!canEdit} style={{ width: 160 }}>
-+ Novo Molde
-
-{/* Tabela de Moldes & Ferramentas */}
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Tabela de Moldes & Ferramentas
-<div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{moldes.length === 0 ? (
-) : (
-moldes.map((m) => (
-))
-)}
-
-Código / ID	Descrição / Nome do Molde	Cavidades	Vida Útil (Ciclos)	Localização	Próx. Manut.	Ações
-{loading ? 'Carregando moldes e ferramentas...' : 'Selecione um molde para ver os detalhes ou utilize o filtro'}
-{m.codigo}
-	{m.nome}	{m.cavidades_ativas}/{m.cavidades_totais}	{(m.vida_util_ciclos ?? 0).toLocaleString('pt-BR')}	{m.localizacao_setor ?? '-'}	{m.proxima_manutencao_data ?? '-'}	
-
-{/* Split Inferior: Detalhes Cadastrais & Atributos Técnicos | Manutenção Preventiva & Histórico de Ciclos */}
-{/* Coluna Esquerda */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes Cadastrais & Atributos Técnicos
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código do Molde
-<input id="molde-form-codigo" type="text" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Localização / Setor
-<input id="molde-form-local" type="text" value={localizacaoSetor} onChange={(e) => setLocalizacaoSetor(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nome / Descrição
-<input id="molde-form-nome" type="text" value={nome} onChange={(e) => setNome(e.target.value)} />
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Material / Aço
-<input id="molde-form-material" type="text" value={materialAco} onChange={(e) => setMaterialAco(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Peso Total (kg)
-<input id="molde-form-peso" type="number" step="any" min="0" value={pesoKg} onChange={(e) => setPesoKg(e.target.value)} />
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Família do Molde
-<input id="molde-form-familia" type="text" value={familiaCategoria} onChange={(e) => setFamiliaCategoria(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Cavidades Ativas
-<input id="molde-form-cav-ativas" type="number" min="0" value={cavidadesAtivas} onChange={(e) => setCavidadesAtivas(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Cavidades Totais
-<input id="molde-form-cav-totais" type="number" min="0" value={cavidadesTotais} onChange={(e) => setCavidadesTotais(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-Ciclos p/ Manutenção (Vida Útil)
-<input id="molde-form-vida" type="number" min="0" value={vidaUtilCiclos} onChange={(e) => setVidaUtilCiclos(e.target.value)} />
-<button type="button" className="erp-btn-primary" onClick={() => void salvarMolde()} disabled={!canEdit || saving} style={{ width: 150 }}>
-Salvar Molde
-
-
-{/* Coluna Direita */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Manutenção Preventiva & Histórico de Ciclos
-<div style={{ height: 64, border: '1px solid #d3e3ea', borderRadius: 8, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: '#f4fbfd' }}>
-<span style={{ fontSize: 11, fontWeight: 700, color: '#5d7482' }}>TOTAL DE CICLOS REALIZADOS
-<strong style={{ fontSize: 22, color: '#123b50' }}>
-{(selectedMolde?.ciclos_realizados ?? 0).toLocaleString('pt-BR')}
-
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ height: 92, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Ciclos p/ Manutenção (Vida Útil)
-<strong style={{ fontSize: 20, color: '#123b50', marginTop: 4 }}>
-{(selectedMolde?.vida_util_ciclos ?? 0).toLocaleString('pt-BR')}
-
-<div style={{ height: 92, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Status Manutenção
-<strong style={{ fontSize: 18, color: '#123b50', marginTop: 4 }}>
-{selectedMolde?.status_manutencao ?? 'Aguardando'}
-
-<div style={{ height: 92, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Horas Produtivas Totais
-<strong style={{ fontSize: 20, color: '#123b50', marginTop: 4 }}>
-{selectedMolde?.horas_produtivas_totais ?? 0}h
-
-<div style={{ height: 92, border: '1px solid #d3e3ea', borderRadius: 8, padding: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-<span style={{ fontSize: 11, fontWeight: 600, color: '#5d7482' }}>Data Última Intervenção
-<strong style={{ fontSize: 16, color: '#123b50', marginTop: 4 }}>
-{selectedMolde?.ultima_intervencao_data ?? '-'}
-
-
-
-<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" disabled={!selectedMolde} style={{ width: 180 }}>
-Acessar Ferramentaria
-
-<button type="button" className="erp-btn-primary" disabled={!selectedMolde || !canEdit} style={{ width: 190 }}>
-Programar Manutenção
-
-
-
-
+        <label style={{ display: 'grid', gap: 4 }}>Localização / Setor<input value={localizacaoSetor} onChange={e => setLocalizacaoSetor(e.target.value)} disabled={!canEdit} /></label>
+        <label style={{ display: 'grid', gap: 4 }}>Vida útil (ciclos)<input type="number" min="0" value={vidaUtilCiclos} onChange={e => setVidaUtilCiclos(e.target.value)} disabled={!canEdit} /></label>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+          <button type="button" className="erp-btn-secondary" onClick={novoMolde} disabled={saving}>Limpar</button>
+          <button type="button" className="erp-btn-primary" onClick={() => void salvarMolde()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar molde'}</button>
+        </div>
+      </div>
+    </section>
+  </div>
 )
 }
-
-              
