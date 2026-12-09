@@ -415,67 +415,24 @@
   .ph-carousel-slide { transition: none; }
 }
 
-
-/* HOME APROVADA — imagem principal única e acesso em janela flutuante. */
-.ph-home-hero {
-  position: relative;
-  width: 100%;
-  height: clamp(360px, calc(100svh - var(--ph-nav-h)), 780px);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #071c2b;
-}
-.ph-home-hero-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-.ph-nav-actions .ph-ghost { font: inherit; cursor: pointer; }
+/* LOGIN FLUTUANTE — usa a rota /login original e mantém o fluxo Supabase Auth. */
+.ph-login-trigger { font: inherit; cursor: pointer; }
 .ph-login-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(3, 15, 24, .72);
-  backdrop-filter: blur(8px);
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+  padding: 18px; background: rgba(3, 15, 24, .72); backdrop-filter: blur(8px);
 }
 .ph-login-modal {
-  position: relative;
-  width: min(560px, 96vw);
-  height: min(760px, 92dvh);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 18px;
-  background: #071c2b;
-  box-shadow: 0 32px 100px rgba(0,0,0,.5);
+  position: relative; width: min(560px, 96vw); height: min(760px, 92dvh);
+  overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 16px;
+  background: #071c2b; box-shadow: 0 30px 90px rgba(0,0,0,.48);
 }
 .ph-login-frame { display: block; width: 100%; height: 100%; border: 0; background: #071c2b; }
 .ph-login-close {
-  position: absolute;
-  z-index: 5;
-  top: 10px;
-  right: 10px;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.32);
-  border-radius: 50%;
-  background: rgba(5,20,32,.82);
-  color: #fff;
-  font-size: 25px;
-  line-height: 1;
-  cursor: pointer;
+  position: absolute; z-index: 5; top: 9px; right: 9px; width: 34px; height: 34px;
+  display: grid; place-items: center; border: 1px solid rgba(255,255,255,.32);
+  border-radius: 50%; background: rgba(5,20,32,.86); color: #fff; font-size: 25px; cursor: pointer;
 }
-@media (max-width: 860px) {
-  .ph-home-hero { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
-}
-@media (max-width: 560px) {
+@media(max-width:560px) {
   .ph-login-backdrop { padding: 8px; }
   .ph-login-modal { width: 100%; height: min(760px, 96dvh); border-radius: 12px; }
 }
