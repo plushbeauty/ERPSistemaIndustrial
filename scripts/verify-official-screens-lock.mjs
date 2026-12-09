@@ -135,6 +135,23 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '04f608069b9e2a563d6cf1b3fc6a18d895515961', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/types.ts', sha: 'cd74b0a1c4976cf9354d74e2eb366e36aea89550', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/qualidade.ts', sha: 'f43d334f162762a2c51eaa8de3c07f584fc2d3e0', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/pcp.ts', sha: '923e80b69b7ccecdd4ba46f5dd007cd2cf50be50', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/producao.ts', sha: 'b136f7dc68746670f74161ae2b29aa80a8a006f7', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/engenharia.ts', sha: 'ebe37c0f71a1959114890c549d70733c769b895f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/compras.ts', sha: 'd086ecdb15ddd1583b57e244810c75a64b8b9fe4', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/estoque.ts', sha: 'd4839217ee70eeca71ae2592801e93e1ec9cad21', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/logistica.ts', sha: '2233304b2f1d52c01e2ad241e462950b8883920f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/vendas.ts', sha: '09b6fb54b998c1155a47043e566181f618bfd19f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/financeiro.ts', sha: '190a4662a01500f463e21827c88935869aa97d89', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/fiscal.ts', sha: '90291ccc828044109dd34ef72c9df56deb5d2e51', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/manutencao.ts', sha: '2d4ce92c5bc52b71a5cffa80804faf04be1afbe8', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/rh-diretoria.ts', sha: '40bd3dac18a2f3aa85ac2b6f52c99e135d8b0105', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: 'c85d1a1a3a3293b07493c658f10c871cdaf3a378', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/styles/sector-tablet.css', sha: '455d60db98f7923a1df8fcf69fba1edfb3ce99b6', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.

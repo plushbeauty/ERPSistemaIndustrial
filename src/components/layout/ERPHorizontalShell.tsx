@@ -5,6 +5,8 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
+import SectorTabletModal from '../tablet/SectorTabletModal'
+import type { SectorTabletKey } from '../tablet'
 import PageIntroCard from './PageIntroCard'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
 import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
@@ -13,8 +15,9 @@ type MenuItem = {
   label: string
   route: string
   icon?: LucideIcon
-  action?: 'pcpTablet' | 'sgqTablet' | 'moduleTablet'
+  action?: 'pcpTablet' | 'sgqTablet' | 'moduleTablet' | 'sectorTablet'
   tabletKey?: ModuleTabletKey
+  sectorKey?: SectorTabletKey
   minNivel?: number
   children?: MenuItem[]
 }
@@ -29,7 +32,7 @@ const dataDoCommit = __SYNQRA_CARIMBO__.quando.slice(0, 10)
 const buildForaDaLinhagem = __SYNQRA_CARIMBO__.ambiente === 'production' && !__SYNQRA_CARIMBO__.branchesDeProducaoPermitidas.includes(__SYNQRA_CARIMBO__.branch)
 
 const menus: MenuItem[] = [
-  { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, children: [
+  { label: 'Financeiro', route: '/pageprincipal/financeiro', icon: Landmark, action: 'sectorTablet', sectorKey: 'financeiro', children: [
     { label: 'Central Financeira', route: '/pageprincipal/financeiro', icon: Wallet },
     { label: 'Fluxo de Caixa', route: '/pageprincipal/financeiro/fluxo-caixa', icon: Wallet },
     { label: 'Conciliação Bancária', route: '/pageprincipal/financeiro/conciliacao-bancaria', icon: ClipboardList },
@@ -41,11 +44,11 @@ const menus: MenuItem[] = [
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
-    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
+    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, action: 'sectorTablet', sectorKey: 'financeiro', children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
-  ] },  { label: 'Controladoria', route: '/pageprincipal/controladoria', icon: BookOpen, children: [
+  ] },  { label: 'Controladoria', route: '/pageprincipal/controladoria', icon: BookOpen, action: 'sectorTablet', sectorKey: 'financeiro', children: [
     { label: 'Lucratividade e Margens', route: '/pageprincipal/controladoria/lucratividade', icon: ClipboardList },
     { label: 'Razão Geral', route: '/pageprincipal/controladoria/razao-geral', icon: Landmark },
     { label: 'Cadastro de Decimais', route: '/pageprincipal/controladoria/cadastro-decimais', icon: Settings },
@@ -56,13 +59,13 @@ const menus: MenuItem[] = [
     // abas do Cadastro de Produtos; a tela antiga ficou apenas como cadastro fiscal.
     { label: 'Cadastro de Produtos', route: '/pageprincipal/cadastros/produtos', icon: Boxes },
     { label: 'Cadastro Fiscal do Produto', route: '/pageprincipal/cadastros/produtos/fiscal', icon: Percent },
-  ] },  { label: 'RH / Departamento Pessoal', route: '/pageprincipal/rh', icon: Users, children: [
+  ] },  { label: 'RH / Departamento Pessoal', route: '/pageprincipal/rh', icon: Users, action: 'sectorTablet', sectorKey: 'rh-diretoria', children: [
     { label: 'Gestão de pessoas', route: '/pageprincipal/rh', icon: Users },
     { label: 'Funcionários', route: '/pageprincipal/rh/funcionarios', icon: UserRound },
     { label: 'Turnos e escalas', route: '/pageprincipal/rh/turnos', icon: Clock },
     { label: 'EPIs', route: '/pageprincipal/rh/epis', icon: ShieldCheck },
     { label: 'Entregas de EPI', route: '/pageprincipal/rh/epis/entregas', icon: ClipboardList },
-  ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, children: [
+  ] },  { label: 'Engenharia e PCP', route: '/pageprincipal/pcp', icon: Factory, action: 'sectorTablet', sectorKey: 'pcp', children: [
     { label: 'Central PCP', route: '/pageprincipal/pcp', icon: ClipboardList },
     { label: 'Fichas de Processo · Injetados, Prensados, Acabamento e Montagem', route: '/pageprincipal/pcp/fichas-processo', icon: ClipboardList },
     
@@ -77,7 +80,7 @@ const menus: MenuItem[] = [
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
-  ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
+  ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, action: 'sectorTablet', sectorKey: 'producao', children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
@@ -86,7 +89,7 @@ const menus: MenuItem[] = [
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
      (com cada rota conferida contra o roteador desta branch) esta em components/quality/qualityTabletModules.ts. */
-  { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sgqTablet' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, children: [
+  { label: 'Sistema SGQ', route: '/pageprincipal/qualidade', icon: ShieldCheck, action: 'sectorTablet', sectorKey: 'qualidade' },  { label: 'Compras', route: '/pageprincipal/compras', icon: ShoppingCart, action: 'sectorTablet', sectorKey: 'compras', children: [
     { label: 'Cadastro e Homologação de Fornecedores', route: '/pageprincipal/cadastros/fornecedores', icon: Users },
     { label: 'Central de Compras', route: '/pageprincipal/compras', icon: ShoppingCart },
     { label: 'Solicitação de Compra', route: '/pageprincipal/compras/solicitacao', icon: FilePlus2 },
@@ -95,7 +98,7 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, action: 'sectorTablet', sectorKey: 'rh-diretoria' },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, action: 'sectorTablet', sectorKey: 'fiscal', children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
@@ -108,7 +111,7 @@ const menus: MenuItem[] = [
     { label: 'Previsão de caixa', route: '/pageprincipal/fiscal/previsao-caixa' },
     { label: 'Parâmetros fiscais', route: '/pageprincipal/fiscal/parametros' },
     { label: 'Pendências fiscais', route: '/pageprincipal/fiscal/pendencias' },
-    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
+    { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, action: 'sectorTablet', sectorKey: 'vendas', children: [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
     { label: 'Pedidos e faturamento', route: '/pageprincipal/vendas/pedidos-faturamento' },
@@ -120,7 +123,7 @@ const menus: MenuItem[] = [
     { label: 'Orçamentos e análise de custos', route: '/pageprincipal/vendas/orcamentos' },
     { label: 'Metas', route: '/pageprincipal/vendas/metas' },
     { label: 'Relatórios', route: '/pageprincipal/vendas/relatorios' },
-  ] },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, children: [
+  ] },  { label: 'Logística / Expedição', route: '/pageprincipal/expedicao/portaria', icon: Truck, action: 'sectorTablet', sectorKey: 'logistica' },  { label: 'Estoque', route: '/pageprincipal/estoque', icon: Package, action: 'sectorTablet', sectorKey: 'estoque', children: [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
@@ -135,22 +138,22 @@ const menus: MenuItem[] = [
     { label: 'Regras de Depreciação', route: '/pageprincipal/estoque/depreciacao', icon: Percent },
     { label: 'Rastreabilidade de Lotes', route: '/pageprincipal/estoque/rastreabilidade', icon: Search },
     { label: 'Tablet Estoque (painel flutuante)', route: '/pageprincipal/estoque', icon: Monitor, action: 'moduleTablet', tabletKey: 'estoque' },
-  ] },  { label: 'Almoxarifado', route: '/pageprincipal/almoxarifado/inventario-mestre', icon: Warehouse, children: [
+  ] },  { label: 'Almoxarifado', route: '/pageprincipal/almoxarifado/inventario-mestre', icon: Warehouse, action: 'sectorTablet', sectorKey: 'estoque', children: [
     { label: 'Inventário mestre / FIFO e lotes', route: '/pageprincipal/almoxarifado/inventario-mestre' },
     { label: 'Controle e Saída de Material', route: '/pageprincipal/almoxarifado/saida-material', icon: LogOut },
-  ] },  { label: 'Engenharia de Produto (BOM)', route: '/pageprincipal/engenharia', icon: Database, children: [
+  ] },  { label: 'Engenharia de Produto (BOM)', route: '/pageprincipal/engenharia', icon: Database, action: 'sectorTablet', sectorKey: 'engenharia', children: [
     { label: 'Central de Engenharia', route: '/pageprincipal/engenharia' },
     { label: 'Catálogo de itens', route: '/pageprincipal/engenharia/produtos' },
     { label: 'Estrutura BOM', route: '/pageprincipal/engenharia/bom-mestre' },
     { label: 'Roteiros de fabricação', route: '/pageprincipal/engenharia/roteiros' },
     { label: 'Revisões BOM', route: '/pageprincipal/engenharia/revisoes-bom' },
-  ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, children: [
+  ] },  { label: 'Manutenção', route: '/pageprincipal/manutencao', icon: Wrench, action: 'sectorTablet', sectorKey: 'manutencao', children: [
     { label: 'Central de manutenção', route: '/pageprincipal/manutencao' },
     { label: 'Ordens de manutenção', route: '/pageprincipal/manutencao/ordens' },
     { label: 'Cronograma', route: '/pageprincipal/manutencao/cronograma' },
     { label: 'Indicadores', route: '/pageprincipal/manutencao/indicadores' },
     { label: 'Tablet Manutenção (painel flutuante)', route: '/pageprincipal/manutencao', icon: Monitor, action: 'moduleTablet', tabletKey: 'manutencao' },
-  ] },  { label: 'Relatórios', route: '/pageprincipal/relatorios', icon: BarChart3, children: [
+  ] },  { label: 'Relatórios', route: '/pageprincipal/relatorios', icon: BarChart3, action: 'sectorTablet', sectorKey: 'rh-diretoria', children: [
     { label: 'Painel da diretoria', route: '/pageprincipal/relatorios' },
     { label: 'Vendas · gráficos', route: '/pageprincipal/vendas/dashboard-graficos' },
     { label: 'PCP · dashboard OEE', route: '/pageprincipal/pcp/dashboard-oee' },
@@ -171,6 +174,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const [helpOpen, setHelpOpen] = useState(false)
   const [pcpTabletOpen, setPcpTabletOpen] = useState(false)
   const [sgqTabletKey, setSgqTabletKey] = useState<ModuleTabletKey | null>(null)
+  const [sectorTabletKey, setSectorTabletKey] = useState<SectorTabletKey | null>(null)
   const [now, setNow] = useState(() => new Date())
   const [sessionOperator, setSessionOperator] = useState('Usuário ERP')
   const [dataEpoch, setDataEpoch] = useState(0)
@@ -300,7 +304,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     setOpenMenu(null)
     setStartMenuOpen(false)
   }, [pathname])
-  const openMenuItem = (item: Pick<MenuItem, 'route' | 'action' | 'tabletKey'>) => {
+  const openMenuItem = (item: Pick<MenuItem, 'route' | 'action' | 'tabletKey' | 'sectorKey'>) => {
     if (item.action === 'pcpTablet') {
       setPcpTabletOpen(true)
       setOpenMenu(null)
@@ -313,6 +317,11 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       return
     }
     // Ordem do proprietário (#104): cada módulo do menu ganha o seu painel flutuante com as rotinas do setor.
+    if (item.action === 'sectorTablet' && item.sectorKey) {
+      setSectorTabletKey(item.sectorKey)
+      setOpenMenu(null)
+      return
+    }
     if (item.action === 'moduleTablet') {
       setSgqTabletKey(item.tabletKey ?? 'sgq')
       setOpenMenu(null)
@@ -436,6 +445,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
+      <SectorTabletModal sectorKey={sectorTabletKey} onClose={() => setSectorTabletKey(null)} onNavigate={(route) => { setSectorTabletKey(null); go(route) }} />
 
       <style>{`
         .erp-horizontal-shell{min-height:100vh;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%);color:#123b50}
