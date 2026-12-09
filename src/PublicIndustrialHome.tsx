@@ -1,11 +1,11 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-29
- * @REVISAO: REV-HOME-IMAGEM-UNICA-20261129-01
+ * @REVISAO: REV-HOME-IMAGEM-UNICA-20261129-01 + REV-HOME-ASSET-PATH-20261209-02
  * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO — remover o carrossel e exibir somente
  * uma imagem estática na abertura da página pública.
  *
- * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
+ * A abertura usa exclusivamente /images/principal.png, asset existente em public/images/principal.png. Caminho validado para respeitar maiúsculas/minúsculas no deploy Linux.
  * Não há rotação automática, temporizador, indicadores ou slides alternados.
  * A navegação, os módulos, as telas demonstrativas, os planos e os fluxos abaixo
  * permanecem preservados.
@@ -137,7 +137,7 @@ function StaticHeroImage() {
   return (
     <section id="inicio" className="ph-static-hero" aria-label="SYSNQRA ERP Industrial">
       <img
-        src="/images/ImagemPrincipal/principal.png"
+        src="/images/principal.png"
         alt="SYSNQRA ERP Industrial — apresentação dos módulos e recursos do sistema"
         className="ph-static-hero-image"
         width={1920}
