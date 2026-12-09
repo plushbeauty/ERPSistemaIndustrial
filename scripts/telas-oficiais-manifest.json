@@ -677,11 +677,11 @@
     },
     {
       "path": "src/pages/DocumentosQualidadeControle.tsx",
-      "sha": "120da60e72c0f385f00c2e4579999e80dc9f1e7c",
+      "sha": "7ba749a28da0fdc142c7a8ecd302ed1fe76d0ed8",
       "autor": "FernandoSch",
-      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08 (\"vc ficou de arrumar a page controle de documentos\"): o cabeçalho branco duplicado saiu e a abertura passa a ser o card navy padrão do shell; contadores e Atualizar ficam na barra de seleção; as três tabelas entram na régua clara global. Consultas, RPCs e as 7 abas não mudaram.",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "ESTRUTURA DE 7 ABAS AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-02"
+      "revisao": "REV-SGQ-TELAS-20261209-03",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
     },
     {
       "path": "src/pages/EngenhariaBOM.tsx",
@@ -1317,11 +1317,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeEditorIT.tsx",
-      "sha": "12d5720c2fe2b11e6ec9e7fa459f98da95c5dff0",
+      "sha": "e1d90285a2c5acedb481e058cd9e7eeb1e5e82fd",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a instrução de trabalho em A4 com código, revisão, homologação e conteúdo carregados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-SGQ-TELAS-20261209-03",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
     },
     {
       "path": "src/pages/qualidade/QualidadeGenealogiaLote.tsx",
@@ -1789,27 +1789,27 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "40c1dc5f6ad7609ab1f72553428c395126b22307",
+      "sha": "55c6d98306fa10d4aa68a5a7a6832194321913bd",
       "autor": "FernandoSch",
-      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-01",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Permissão vendas, KPIs, stepper, tabela densa e impressão A4; RPCs existentes preservadas."
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
-      "sha": "f0bb2d554b91b58cb3ef66f73ecd6bd5f66f5dfd",
+      "sha": "00552bc84859f23d329205898eea380d8b0cf46c",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-EDITOR-IT-20261209-02",
+      "revisao": "REV-SGQ-TELAS-20261209-03",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Editor IT e fluxo GED em abas usando banco de revisões, anexos e impressão A4 oficiais."
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
     },
     {
       "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
-      "sha": "c45b98c4242f22264436cd8b89ac5177f3c214ec",
+      "sha": "d1d5dc6d0fa12023b3a91893e25955f44b6d007f",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-LISTA-MESTRA-20261209-01",
+      "revisao": "REV-SGQ-TELAS-20261209-03",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Lista mestra SGQ por rota dedicada; consultas e ações oficiais preservadas."
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",

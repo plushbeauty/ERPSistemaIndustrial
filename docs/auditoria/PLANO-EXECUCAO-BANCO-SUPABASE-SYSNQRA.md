@@ -14,7 +14,7 @@ Antes de qualquer DDL, conferir o schema ativo e a lista de migrations aplicadas
 - [ ] Conferir no banco ativo `erp_pedidos_venda`, `erp_pedidos_venda_itens`, `erp_clientes`, `erp_produtos`, suas FKs, políticas RLS e colunas de `empresa_id`.
 - [ ] Comparar a definição ativa com as migrations `20261001103000_vendas_pedido_completo_campos_v3.sql`, `20261003150000_vendas_modulo_industrial_end_to_end_v1.sql` e `20260922042000_erp_finalizar_pedido_venda_v1.sql`.
 - [ ] Validar assinatura e permissões da RPC `erp_finalizar_pedido_venda`; a migration versionada recebe cliente, itens, datas, pedido do cliente, observações, condição de pagamento, vendedor, modalidade de frete, transportadora e valores de frete/despesas.
-- [ ] Confirmar no banco os nomes reais das colunas de cliente/produto/item antes de mudar as consultas da tela. A tela ainda referencia `erp_comercial_pedidos` e RPCs legadas; substituir somente após confirmar o contrato ativo das RPCs de geração de OP e faturamento.
+- [x] Leitura/comercial alterada para `erp_pedidos_venda`, itens e cadastros filtrados por `empresa_id`; criação usa `erp_finalizar_pedido_venda` documentada em migration. Ver [gap analysis de Vendas](./GAP-ANALYSIS-VENDAS-2026-12-09.md).
 - [ ] Executar em ambiente de desenvolvimento: listar pedidos por empresa, criar pedido de teste com cliente e produto válidos, validar reserva/OP, conferir cálculo de subtotal/desconto/frete e validar impressão A4 com os dados persistidos.
 - [ ] Se faltar coluna exigida pela operação, registrar a coluna exata, tipo, default, backfill e política RLS antes de gerar uma migration com `ADD COLUMN IF NOT EXISTS`.
 

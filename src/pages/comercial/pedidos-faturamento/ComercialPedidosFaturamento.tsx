@@ -20,6 +20,11 @@ type PedidoVendaRow = {
   ordem_producao_gerada: string | null
   nota_fiscal_emitida: string | null
   status: 'ABERTO' | 'EM_PRODUCAO' | 'PRONTO_FATURAR' | 'FATURADO' | 'CANCELADO'
+  condicao_pagamento: string | null
+  modalidade_frete: string | null
+  transportadora: string | null
+  valor_frete: number
+  observacoes: string | null
 }
 
 export default function ComercialPedidosFaturamento() {
@@ -45,12 +50,12 @@ export default function ComercialPedidosFaturamento() {
   const [pvQuantidade, setPvQuantidade] = useState<string>('')
   const [pvValorUnitario, setPvValorUnitario] = useState<string>('')
   const [pvDataEntrega, setPvDataEntrega] = useState<string>('')
+  const [pvCondicaoPagamento, setPvCondicaoPagamento] = useState<string>('')
+  const [pvModalidadeFrete, setPvModalidadeFrete] = useState<string>('CIF')
+  const [pvTransportadora, setPvTransportadora] = useState<string>('')
+  const [pvValorFrete, setPvValorFrete] = useState<string>('0')
+  const [pvObservacoes, setPvObservacoes] = useState<string>('')
 
-  // Formulário Direita: Integração PCP (Gerar OP) & Faturamento (NF-e + Estoque + Contas a Receber)
-  const [fatNumeroNf, setFatNumeroNf] = useState<string>('')
-  const [fatLoteExpedicao, setFatLoteExpedicao] = useState<string>('GERAL')
-  const [fatVencimentoReceber, setFatVencimentoReceber] = useState<string>('')
-  const [fatObservacoes, setFatObservacoes] = useState<string>('')
 
   useEffect(() => {
     let alive = true
@@ -100,23 +105,79 @@ export default function ComercialPedidosFaturamento() {
     setLoading(true)
     setError('')
     try {
-      let query = supabase
-        .from('erp_comercial_pedidos')
+      const { data: pedidoRows, error: queryErr } = await supabase
+        .from('erp_pedidos_venda')
         .select('*')
         .eq('empresa_id', empresaId)
         .order('created_at', { ascending: false })
-
-      if (filtroStatus !== 'TODOS') query = query.eq('status', filtroStatus)
-      if (filtroBusca.trim()) {
-        const termo = filtroBusca.trim()
-        query = query.or(
-          `numero_pv.ilike.%${termo}%,cliente_nome.ilike.%${termo}%,produto_codigo.ilike.%${termo}%,produto_descricao.ilike.%${termo}%`
-        )
-      }
-
-      const { data, error: queryErr } = await query
       if (queryErr) throw queryErr
-      setPedidos((data as PedidoVendaRow[]) ?? [])
+
+      const rows = (pedidoRows ?? []) as unknown as Record<string, unknown>[]
+      const ids = rows.map(row => String(row.id || '')).filter(Boolean)
+      const clienteIds = [...new Set(rows.map(row => String(row.cliente_id || '')).filter(Boolean))]
+      const [{ data: itemRows, error: itemErr }, { data: clienteRows, error: clienteErr }] = await Promise.all([
+        ids.length
+          ? supabase.from('erp_pedidos_venda_itens').select('*').eq('empresa_id', empresaId).in('pedido_id', ids)
+          : Promise.resolve({ data: [], error: null }),
+        clienteIds.length
+          ? supabase.from('erp_clientes').select('*').eq('empresa_id', empresaId).in('id', clienteIds)
+          : Promise.resolve({ data: [], error: null }),
+      ])
+      if (itemErr) throw itemErr
+      if (clienteErr) throw clienteErr
+
+      const items = (itemRows ?? []) as unknown as Record<string, unknown>[]
+      const clientes = (clienteRows ?? []) as unknown as Record<string, unknown>[]
+      const produtoIds = [...new Set(items.map(row => String(row.produto_id || '')).filter(Boolean))]
+      const { data: produtoRows, error: produtoErr } = produtoIds.length
+        ? await supabase.from('erp_produtos').select('*').eq('empresa_id', empresaId).in('id', produtoIds)
+        : { data: [], error: null }
+      if (produtoErr) throw produtoErr
+      const produtos = (produtoRows ?? []) as unknown as Record<string, unknown>[]
+      const textValue = (row: Record<string, unknown> | undefined, keys: string[]) => {
+        for (const key of keys) if (row?.[key] != null && String(row[key]).trim()) return String(row[key])
+        return ''
+      }
+      const mapped: PedidoVendaRow[] = rows.map(row => {
+        const item = items.find(entry => entry.pedido_id === row.id)
+        const cliente = clientes.find(entry => entry.id === row.cliente_id)
+        const produto = produtos.find(entry => entry.id === item?.produto_id)
+        const rawStatus = String(row.status ?? '').toUpperCase()
+        const status: PedidoVendaRow['status'] = rawStatus.includes('FATUR')
+          ? 'FATURADO'
+          : rawStatus.includes('PRODU') || rawStatus.includes('PCP')
+            ? 'EM_PRODUCAO'
+            : rawStatus.includes('PRONTO')
+              ? 'PRONTO_FATURAR'
+              : rawStatus.includes('CANCEL')
+                ? 'CANCELADO'
+                : 'ABERTO'
+        return {
+          id: String(row.id),
+          numero_pv: textValue(row, ['numero', 'pedido_cliente']) || String(row.id).slice(0, 8),
+          cliente_nome: textValue(cliente, ['nome_fantasia', 'razao_social', 'nome', 'display_name']) || 'Cliente',
+          produto_codigo: textValue(produto, ['codigo', 'codigo_interno', 'sku', 'referencia']),
+          produto_descricao: textValue(item, ['descricao']) || textValue(produto, ['nome', 'descricao', 'descricao_completa']),
+          quantidade_pedida: Number(item?.quantidade ?? 0),
+          valor_unitario: Number(item?.valor_unitario ?? 0),
+          valor_total: Number(row.total ?? 0),
+          data_entrega_prevista: textValue(row, ['data_entrega_prometida', 'data_entrega']) || null,
+          ordem_producao_gerada: textValue(row, ['ordem_producao_id', 'numero_op']) || null,
+          nota_fiscal_emitida: textValue(row, ['nota_fiscal_numero', 'numero_nfe']) || null,
+          status,
+          condicao_pagamento: textValue(row, ['condicao_pagamento']) || null,
+          modalidade_frete: textValue(row, ['modalidade_frete']) || null,
+          transportadora: textValue(row, ['transportadora']) || null,
+          valor_frete: Number(row.valor_frete ?? 0),
+          observacoes: textValue(row, ['observacoes']) || null,
+        }
+      })
+      const termo = filtroBusca.trim().toLocaleLowerCase('pt-BR')
+      setPedidos(mapped.filter(pv =>
+        (filtroStatus === 'TODOS' || pv.status === filtroStatus) &&
+        (!termo || [pv.numero_pv, pv.cliente_nome, pv.produto_codigo, pv.produto_descricao]
+          .some(value => value.toLocaleLowerCase('pt-BR').includes(termo)))
+      ))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao carregar pedidos de venda.')
     } finally {
@@ -130,30 +191,54 @@ export default function ComercialPedidosFaturamento() {
 
   const selecionarPedido = (pv: PedidoVendaRow) => {
     setSelectedPedido(pv)
-    setFatNumeroNf(pv.nota_fiscal_emitida ?? '')
-    setFatLoteExpedicao('GERAL')
-    setFatVencimentoReceber(pv.data_entrega_prevista ?? '')
-    setFatObservacoes('')
   }
 
   const salvarNovoPedidoVenda = async () => {
     if (!empresaId || !canEdit) return
-    if (!pvNumero.trim() || !pvCliente.trim() || !pvProdutoCodigo.trim() || Number(pvQuantidade) <= 0) {
-      setError('Preencha Nº Pedido, Cliente, Código Produto e Quantidade maior que zero.')
+    if (!pvCliente.trim() || !pvProdutoCodigo.trim() || Number(pvQuantidade) <= 0) {
+      setError('Informe cliente, produto cadastrado e quantidade maior que zero.')
       return
     }
     setSaving(true)
     setError('')
     try {
-      const { error: rpcErr } = await supabase.rpc('erp_com_criar_pedido_venda', {
-        p_numero_pv: pvNumero.trim(),
-        p_cliente_nome: pvCliente.trim(),
-        p_produto_codigo: pvProdutoCodigo.trim(),
-        p_quantidade: Number(pvQuantidade),
-        p_valor_unitario: Number(pvValorUnitario) || 0,
-        p_data_entrega: pvDataEntrega || null,
-      })
+      const [{ data: clientes, error: clienteErr }, { data: produtos, error: produtoErr }] = await Promise.all([
+        supabase.from('erp_clientes').select('*').eq('empresa_id', empresaId),
+        supabase.from('erp_produtos').select('*').eq('empresa_id', empresaId),
+      ])
+      if (clienteErr) throw clienteErr
+      if (produtoErr) throw produtoErr
+      const normalized = (value: unknown) => String(value ?? '').trim().toLocaleLowerCase('pt-BR')
+      const clientRows = (clientes ?? []) as unknown as Record<string, unknown>[]
+      const productRows = (produtos ?? []) as unknown as Record<string, unknown>[]
+      const cliente = clientRows.find(row =>
+        ['nome_fantasia', 'razao_social', 'nome', 'display_name'].some(key => normalized(row[key]) === normalized(pvCliente))
+      )
+      const produto = productRows.find(row =>
+        ['codigo', 'codigo_interno', 'sku', 'referencia'].some(key => normalized(row[key]) === normalized(pvProdutoCodigo))
+      )
+      if (!cliente?.id) throw new Error('Cliente não encontrado na empresa ativa.')
+      if (!produto?.id) throw new Error('Produto não encontrado na empresa ativa.')
 
+      const { error: rpcErr } = await supabase.rpc('erp_finalizar_pedido_venda', {
+        p_cliente_id: String(cliente.id),
+        p_desconto: 0,
+        p_itens: [{
+          produto_id: String(produto.id),
+          quantidade: Number(pvQuantidade),
+          valor_unitario: Number(pvValorUnitario) || Number(produto.preco_venda) || 0,
+        }],
+        p_data_entrada: new Date().toISOString().slice(0, 10),
+        p_data_entrega: pvDataEntrega || null,
+        p_pedido_cliente: pvNumero.trim() || null,
+        p_observacoes: pvObservacoes.trim() || null,
+        p_condicao_pagamento: pvCondicaoPagamento.trim() || null,
+        p_vendedor_nome: null,
+        p_modalidade_frete: pvModalidadeFrete || null,
+        p_transportadora: pvTransportadora.trim() || null,
+        p_valor_frete: Number(pvValorFrete) || 0,
+        p_valor_outras_despesas: 0,
+      })
       if (rpcErr) throw rpcErr
       setNovoPvAberto(false)
       setPvNumero('')
@@ -162,6 +247,11 @@ export default function ComercialPedidosFaturamento() {
       setPvQuantidade('')
       setPvValorUnitario('')
       setPvDataEntrega('')
+      setPvCondicaoPagamento('')
+      setPvModalidadeFrete('CIF')
+      setPvTransportadora('')
+      setPvValorFrete('0')
+      setPvObservacoes('')
       await carregarPedidos()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao cadastrar pedido de venda.')
@@ -170,48 +260,14 @@ export default function ComercialPedidosFaturamento() {
     }
   }
 
-  const gerarOpDoPedido = async () => {
-    if (!empresaId || !canEdit || !selectedPedido) return
-    setSaving(true)
-    setError('')
-    try {
-      const { error: rpcErr } = await supabase.rpc('erp_com_gerar_op_pedido', {
-        p_pedido_venda_id: selectedPedido.id,
-      })
-      if (rpcErr) throw rpcErr
-      await carregarPedidos()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao gerar Ordem de Produção a partir do pedido.')
-    } finally {
-      setSaving(false)
-    }
+  const abrirPcpDoPedido = () => {
+    if (!selectedPedido) return
+    window.location.assign('/pageprincipal/pcp/ordens-producao?pedidoId=' + encodeURIComponent(selectedPedido.id))
   }
 
-  const faturarPedidoIntegrado = async () => {
-    if (!empresaId || !canEdit || !selectedPedido) return
-    if (!fatNumeroNf.trim() || !fatVencimentoReceber) {
-      setError('Informe o Número da NF-e e a Data de Vencimento para Contas a Receber.')
-      return
-    }
-    setSaving(true)
-    setError('')
-    try {
-      const { error: rpcErr } = await supabase.rpc('erp_com_faturar_pedido_integrado', {
-        p_pedido_venda_id: selectedPedido.id,
-        p_numero_nf: fatNumeroNf.trim(),
-        p_lote_expedicao: fatLoteExpedicao.trim() || 'GERAL',
-        p_vencimento_receber: fatVencimentoReceber,
-        p_observacoes: fatObservacoes.trim() || null,
-      })
-      if (rpcErr) throw rpcErr
-      setSelectedPedido(null)
-      setFatNumeroNf('')
-      await carregarPedidos()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao faturar pedido de venda.')
-    } finally {
-      setSaving(false)
-    }
+  const abrirFiscalDoPedido = () => {
+    if (!selectedPedido) return
+    window.location.assign('/pageprincipal/fiscal/emissao?pedidoId=' + encodeURIComponent(selectedPedido.id))
   }
 
   const formatBRL = (val: number) =>
@@ -234,9 +290,9 @@ export default function ComercialPedidosFaturamento() {
       <section className="no-print grid grid-cols-2 gap-2 md:grid-cols-4">{[['Pedidos em carteira',String(pedidosAbertos)],['Valor em carteira',formatBRL(carteiraVendasValor)],['Faturados',String(faturadosCount)],['Total faturado',formatBRL(faturadoTotalValor)]].map(([label,value])=><article key={label} className="rounded-[2px] border border-slate-200 bg-white p-2"><p className="text-[9px] font-bold uppercase text-slate-500">{label}</p><strong className="text-sm">{value}</strong></article>)}</section>
       <section className="no-print rounded-[2px] border border-slate-200 bg-white p-2"><ol className="grid grid-cols-2 gap-1 text-[10px] font-bold sm:grid-cols-5">{['Aberto','Em produção','Pronto para faturar','Faturado','Cancelado'].map((label,index)=><li key={label} className={`rounded-[2px] border px-2 py-1 ${index===activeStep?'border-[#123B50] bg-[#123B50] text-white':(index<activeStep?'border-emerald-300 bg-emerald-50 text-emerald-800':'border-slate-200 bg-slate-50 text-slate-600')}`}>{index+1}. {label}</li>)}</ol></section>
       <section className="no-print flex flex-wrap items-end gap-2 rounded-[2px] border border-slate-200 bg-white p-2"><label className="grid gap-1 text-[9px] font-bold uppercase">Pedido / cliente / produto<input className="h-[30px] w-64 rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroBusca} onChange={e=>setFiltroBusca(e.target.value)} onKeyDown={e=>e.key==='Enter'&&void carregarPedidos()}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Status<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroStatus} onChange={e=>setFiltroStatus(e.target.value)}><option value="TODOS">Todos</option><option value="ABERTO">Aberto</option><option value="EM_PRODUCAO">Em Produção</option><option value="PRONTO_FATURAR">Pronto para faturar</option><option value="FATURADO">Faturado</option><option value="CANCELADO">Cancelado</option></select></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white" onClick={()=>void carregarPedidos()}>Atualizar</button><button className="h-[30px] rounded-[2px] border border-[#123B50] px-3 text-xs font-bold" onClick={()=>setNovoPvAberto(v=>!v)} disabled={!canEdit}>Novo pedido</button></section>
-      {novoPvAberto&&<section className="no-print grid gap-2 rounded-[2px] border border-slate-200 bg-white p-3 md:grid-cols-3"><h2 className="md:col-span-3 text-sm font-bold">Novo Pedido de Venda</h2>{[['Nº pedido',pvNumero,setPvNumero],['Cliente',pvCliente,setPvCliente],['Produto',pvProdutoCodigo,setPvProdutoCodigo]].map(([label,value,setter])=><label key={String(label)} className="grid gap-1 text-[9px] font-bold uppercase">{String(label)}<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={String(value)} onChange={e=>(setter as (v:string)=>void)(e.target.value)}/></label>)}<label className="grid gap-1 text-[9px] font-bold uppercase">Quantidade<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" value={pvQuantidade} onChange={e=>setPvQuantidade(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Preço unitário<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" step="0.01" value={pvValorUnitario} onChange={e=>setPvValorUnitario(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Entrega prevista<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={pvDataEntrega} onChange={e=>setPvDataEntrega(e.target.value)}/></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white md:col-span-3" disabled={saving||!canEdit} onClick={()=>void salvarNovoPedidoVenda()}>Salvar pedido</button></section>}
+      {novoPvAberto&&<section className="no-print grid gap-2 rounded-[2px] border border-slate-200 bg-white p-3 md:grid-cols-3"><h2 className="md:col-span-3 text-sm font-bold">Novo Pedido de Venda</h2>{[['Pedido do cliente',pvNumero,setPvNumero],['Cliente',pvCliente,setPvCliente],['Produto',pvProdutoCodigo,setPvProdutoCodigo]].map(([label,value,setter])=><label key={String(label)} className="grid gap-1 text-[9px] font-bold uppercase">{String(label)}<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={String(value)} onChange={e=>(setter as (v:string)=>void)(e.target.value)}/></label>)}<label className="grid gap-1 text-[9px] font-bold uppercase">Quantidade<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" value={pvQuantidade} onChange={e=>setPvQuantidade(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Preço unitário<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" step="0.01" value={pvValorUnitario} onChange={e=>setPvValorUnitario(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Entrega prevista<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={pvDataEntrega} onChange={e=>setPvDataEntrega(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Condição de pagamento<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvCondicaoPagamento} onChange={e=>setPvCondicaoPagamento(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Modalidade de frete<select className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvModalidadeFrete} onChange={e=>setPvModalidadeFrete(e.target.value)}><option value="CIF">CIF</option><option value="FOB">FOB</option><option value="SEM_FRETE">Sem frete</option></select></label><label className="grid gap-1 text-[9px] font-bold uppercase">Transportadora<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvTransportadora} onChange={e=>setPvTransportadora(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Valor do frete (R$)<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" type="number" min="0" step="0.01" value={pvValorFrete} onChange={e=>setPvValorFrete(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase md:col-span-3">Observações do pedido<input className="h-[30px] rounded-[2px] border px-2 text-xs normal-case" value={pvObservacoes} onChange={e=>setPvObservacoes(e.target.value)}/></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white md:col-span-3" disabled={saving||!canEdit} onClick={()=>void salvarNovoPedidoVenda()}>Salvar pedido</button></section>}
       <div className="grid gap-3 xl:grid-cols-[1.5fr_1fr]"><section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white"><h2 className="border-b px-3 py-2 text-sm font-bold">Carteira de Pedidos de Venda {loading?'· carregando':''}</h2><div className="overflow-x-auto"><table className="w-full min-w-[780px] border-collapse text-xs"><thead className="bg-[#123B50] text-left text-white"><tr className="h-[30px]"><th className="px-2">Nº PV</th><th className="px-2">Cliente</th><th className="px-2">Produto</th><th className="px-2">Qtd.</th><th className="px-2">Entrega</th><th className="px-2">Total</th><th className="px-2">OP / NF-e</th><th className="px-2">Status</th></tr></thead><tbody>{pedidos.map(pv=><tr key={pv.id} onClick={()=>selecionarPedido(pv)} className={`h-[30px] cursor-pointer border-b ${selectedPedido?.id===pv.id?'bg-sky-50':'hover:bg-slate-50'}`}><td className="px-2 font-bold">{pv.numero_pv}</td><td className="px-2">{pv.cliente_nome}</td><td className="px-2">{pv.produto_codigo} · {pv.produto_descricao}</td><td className="px-2">{pv.quantidade_pedida}</td><td className="px-2">{pv.data_entrega_prevista??'—'}</td><td className="px-2">{formatBRL(pv.valor_total)}</td><td className="px-2">{pv.nota_fiscal_emitida?('NF '+pv.nota_fiscal_emitida):(pv.ordem_producao_gerada??'—')}</td><td className="px-2">{pv.status}</td></tr>)}</tbody></table>{!pedidos.length&&<p className="p-4 text-center text-xs">{loading?'Carregando pedidos…':'Nenhum pedido encontrado.'}</p>}</div></section>
-      <section className="no-print rounded-[2px] border border-slate-200 bg-white p-3"><h2 className="mb-2 text-sm font-bold">PCP e Faturamento integrado</h2><p className="mb-2 text-xs">{selectedPedido?('PV '+selectedPedido.numero_pv+' · '+selectedPedido.cliente_nome+' · '+formatBRL(selectedPedido.valor_total):'Selecione um pedido na tabela.')}</p><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">NF-e<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatNumeroNf} onChange={e=>setFatNumeroNf(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Lote expedição<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatLoteExpedicao} onChange={e=>setFatLoteExpedicao(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Vencimento receber<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={fatVencimentoReceber} onChange={e=>setFatVencimentoReceber(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Observações<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatObservacoes} onChange={e=>setFatObservacoes(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><div className="flex flex-wrap gap-2"><button className="h-[30px] rounded-[2px] border border-[#123B50] px-2 text-xs font-bold" onClick={()=>void gerarOpDoPedido()} disabled={!canEdit||!selectedPedido||Boolean(selectedPedido.ordem_producao_gerada)||selectedPedido.status==='FATURADO'||saving}>Gerar OP</button><button className="h-[30px] rounded-[2px] bg-[#123B50] px-2 text-xs font-bold text-white" onClick={()=>void faturarPedidoIntegrado()} disabled={!canEdit||!selectedPedido||selectedPedido.status==='FATURADO'||saving}>Faturar integrado</button></div></section></div>
+      <section className="no-print rounded-[2px] border border-slate-200 bg-white p-3"><h2 className="mb-2 text-sm font-bold">Fluxos de PCP e Fiscal</h2><p className="mb-2 text-xs">{selectedPedido?('PV '+selectedPedido.numero_pv+' · '+selectedPedido.cliente_nome+' · '+formatBRL(selectedPedido.valor_total):'Selecione um pedido na tabela.')}</p>{selectedPedido&&<div className="space-y-2 text-xs"><p><strong>Condição:</strong> {selectedPedido.condicao_pagamento||'—'}</p><p><strong>Frete:</strong> {selectedPedido.modalidade_frete||'—'} · {selectedPedido.transportadora||'—'} · {formatBRL(selectedPedido.valor_frete)}</p><p><strong>Observações:</strong> {selectedPedido.observacoes||'—'}</p></div>}<div className="mt-3 flex flex-wrap gap-2"><button className="h-[30px] rounded-[2px] border border-[#123B50] px-2 text-xs font-bold" onClick={abrirPcpDoPedido} disabled={!selectedPedido}>Abrir pedido no PCP</button><button className="h-[30px] rounded-[2px] bg-[#123B50] px-2 text-xs font-bold text-white" onClick={abrirFiscalDoPedido} disabled={!selectedPedido}>Abrir emissão fiscal</button></div></section></div>
       <section className="print-only"><header><strong>SYSNQRA ERP INDUSTRIAL · PLASTIBOR</strong><h1>Pedido de Venda {selectedPedido?.numero_pv??''}</h1><p>Emitido em {new Date().toLocaleString('pt-BR')} · Status {selectedPedido?.status??'—'}</p></header>{selectedPedido&&<><p>Cliente: {selectedPedido.cliente_nome}</p><table className="print-table"><thead><tr><th>Produto</th><th>Quantidade</th><th>Entrega prevista</th><th>Preço unitário</th><th>Total</th></tr></thead><tbody><tr><td>{selectedPedido.produto_codigo} · {selectedPedido.produto_descricao}</td><td>{selectedPedido.quantidade_pedida}</td><td>{selectedPedido.data_entrega_prevista??'—'}</td><td>{formatBRL(selectedPedido.valor_unitario)}</td><td>{formatBRL(selectedPedido.valor_total)}</td></tr></tbody></table><p style={{textAlign:'right',fontWeight:700}}>Total: {formatBRL(selectedPedido.valor_total)}</p><footer style={{display:'flex',justifyContent:'space-around',marginTop:48}}><span>______________________<br/>Comercial</span><span>______________________<br/>Aprovação</span></footer></>}</section>
     </main>
   )

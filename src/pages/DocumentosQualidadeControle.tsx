@@ -153,8 +153,9 @@ function nomeDaLista(lista: Array<{ id: string; nome: string }>, id: string | nu
 
 const VIGA_FORM = { codigo: '', titulo: '', area: '', setor: '', tipo: 'Procedimento', conteudo: '', motivo: '', validade: '' }
 
-export default function DocumentosQualidadeControle() {
-  const [aba, setAba] = useState<Aba>('cadastro')
+export default function DocumentosQualidadeControle({ initialTab = 'cadastro' }: { initialTab?: Aba } = {}) {
+  const [aba, setAba] = useState<Aba>(initialTab)
+  useEffect(() => { setAba(initialTab) }, [initialTab])
   const [empresaId, setEmpresaId] = useState('')
   const [usuarioId, setUsuarioId] = useState('')
   const [setorProprio, setSetorProprio] = useState<string | null>(null)

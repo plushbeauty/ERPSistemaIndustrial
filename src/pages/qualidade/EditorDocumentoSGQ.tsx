@@ -1,20 +1,21 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-09
- * @REVISAO: REV-SGQ-EDITOR-IT-20261209-02 — editor IT controlado com revisão e fluxo complementar de anexos GED
- * @STATUS_APROVACAO: NOVA ROTA AUTORIZADA PELO PROPRIETARIO; dados, revisões e impressões usam os serviços oficiais
+ * @REVISAO: REV-SGQ-EDITOR-IT-20261209-03 — entrada do editor ISO com links para Lista Mestra e GED completo
+ * @STATUS_APROVACAO: ROTA AUTORIZADA; editor vinculado aos fluxos reais de revisão e anexos
  */
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { FolderOpen, ListChecks } from 'lucide-react'
 import QualidadeEditorIT from './QualidadeEditorIT'
-import GEDDocumentos from './GEDDocumentos'
 
 export default function EditorDocumentoSGQ() {
-  const [aba, setAba] = useState<'it' | 'ged'>('it')
-  return <main className="space-y-2">
-    <nav className="flex gap-1 border-b border-slate-300" aria-label="Editor SGQ">
-      <button type="button" onClick={() => setAba('it')} className={`h-[30px] rounded-[2px] px-3 text-xs font-bold ${aba==='it'?'bg-[#123B50] text-white':'bg-slate-100 text-slate-700'}`}>Instrução de Trabalho</button>
-      <button type="button" onClick={() => setAba('ged')} className={`h-[30px] rounded-[2px] px-3 text-xs font-bold ${aba==='ged'?'bg-[#123B50] text-white':'bg-slate-100 text-slate-700'}`}>Revisões e anexos controlados</button>
-    </nav>
-    {aba === 'it' ? <QualidadeEditorIT /> : <GEDDocumentos />}
-  </main>
+  return (
+    <div className="space-y-2">
+      <div className="no-print flex flex-wrap justify-end gap-1 px-3 pt-2">
+        <Link className="inline-flex h-[30px] items-center gap-1.5 rounded-[2px] border border-slate-300 bg-white px-3 text-xs font-bold text-[#123B50]" to="/pageprincipal/qualidade/lista-mestra"><ListChecks size={14}/>Voltar à Lista Mestra</Link>
+        <Link className="inline-flex h-[30px] items-center gap-1.5 rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white" to="/pageprincipal/qualidade/ged"><FolderOpen size={14}/>Abrir GED completo</Link>
+      </div>
+      <QualidadeEditorIT />
+    </div>
+  )
 }
