@@ -1,4 +1,4 @@
-import { Archive, Barcode, Boxes, ClipboardCheck, ClipboardList, Clock, LogOut, Package, Percent, Search, Scale, Warehouse } from 'lucide-react'
+import { Archive, BarChart3, Barcode, Boxes, ClipboardCheck, ClipboardList, Clock, LogOut, Package, Percent, Search, Scale, Warehouse } from 'lucide-react'
 import type { SectorTabletItem } from './types'
 export const estoque: readonly SectorTabletItem[] = [
   { label: 'Saldos de Estoque', description: 'Saldo por item, empresa e lote.', route: '/pageprincipal/estoque/saldos', icon: Boxes },
