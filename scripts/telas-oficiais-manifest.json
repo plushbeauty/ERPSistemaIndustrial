@@ -2077,11 +2077,11 @@
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "db44303aee500558dd17393fb057532f74e39f0d",
+      "sha": "bb0c17e2dbcb6e228b3b6e44bcedaf774d247daa",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
