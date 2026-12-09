@@ -1949,11 +1949,11 @@
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "4180592419f2d10e3381c4334a2cc8f07c70724a",
+      "sha": "113907a8988e64a9ebb2a1b8535b433f31fe61c4",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando liquidação, comprovante, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
