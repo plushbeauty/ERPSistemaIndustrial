@@ -1789,11 +1789,11 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "55c6d98306fa10d4aa68a5a7a6832194321913bd",
+      "sha": "0804b2e2a9f3a183d8af042414094c2ab5fedd6b",
       "autor": "FernandoSch",
-      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
+      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
@@ -1997,11 +1997,11 @@
     },
     {
       "path": "src/pages/Fiscal/FiscalIbsCbsScreen.tsx",
-      "sha": "c0d90c655d875b9dc834148cb30484c5781f5f34",
+      "sha": "e24ebbd91f2aea1a9e53e1347eed50cf946f693c",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
