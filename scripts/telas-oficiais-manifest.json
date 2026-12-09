@@ -1317,11 +1317,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeEditorIT.tsx",
-      "sha": "e1d90285a2c5acedb481e058cd9e7eeb1e5e82fd",
+      "sha": "114eabd843835e5663f320957fc285f162031e55",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
+      "revisao": "REV-EDITOR-IT-WORD-HELPER-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
     },
     {
       "path": "src/pages/qualidade/QualidadeGenealogiaLote.tsx",
@@ -1821,11 +1821,11 @@
     },
     {
       "path": "src/components/tablet/types.ts",
-      "sha": "cd74b0a1c4976cf9354d74e2eb366e36aea89550",
+      "sha": "c2e6cbc186e92d85c201f6ffbe18d6cb14302500",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-TYPES-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
     },
     {
       "path": "src/components/tablet/qualidade.ts",
@@ -1933,11 +1933,11 @@
     },
     {
       "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "c85d1a1a3a3293b07493c658f10c871cdaf3a378",
+      "sha": "a2c86ddaba4f11761c45a78a098ca3b417fed27a",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-MODAL-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
     },
     {
       "path": "src/styles/sector-tablet.css",
@@ -2005,11 +2005,11 @@
     },
     {
       "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
-      "sha": "d1bf55ab02ccc85bf7560cdc1dbfc26713f192be",
+      "sha": "9022bda5c71a1c719330ebd0868c88421f31b8c9",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
     },
     {
       "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
@@ -2077,11 +2077,11 @@
     },
     {
       "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "bb0c17e2dbcb6e228b3b6e44bcedaf774d247daa",
+      "sha": "0718252c643bc7cad50baf18f5d45ca7b114217f",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
+      "revisao": "REV-TROCA-MOLDE-IMPORT-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
