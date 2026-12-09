@@ -1037,11 +1037,11 @@
     },
     {
       "path": "src/pages/MoldesFerramentaria.tsx",
-      "sha": "1727ac0db0323893d5d0371a9fbeb14f0c138572",
+      "sha": "2b83ce642fda7ee104bbe67a19c048928568032c",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco",
+      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco REV-RECUPERACAO-MOLDES-CADASTRO-COMPLETO-20261209-01 — cadastro tenant-scoped, filtros, exportação e configuração de cavidades/vida útil recuperados.",
       "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
@@ -1893,11 +1893,11 @@
     },
     {
       "path": "src/components/tablet/financeiro.ts",
-      "sha": "5a0acd0268c7acd1f3bd17b0000bbc947276002e",
+      "sha": "50f279cba6ee7d62d9d0208e5e9902563be82aec",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones.",
+      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones. REV-TABLET-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261209-01 — nova rota de retificação de títulos adicionada ao catálogo do módulo.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Ajuste aditivo autorizado pelo proprietário; catálogo sem entrada duplicada obsoleta."
+      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/components/tablet/fiscal.ts",
