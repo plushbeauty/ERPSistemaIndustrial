@@ -2005,11 +2005,11 @@
     },
     {
       "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
-      "sha": "9022bda5c71a1c719330ebd0868c88421f31b8c9",
+      "sha": "a79072e515c455736bfa11e19812997d7401de90",
       "autor": "FernandoSch",
-      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-01",
+      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "statusAprovacao": "Todos os imports locais corrigidos para os caminhos reais em src; integração de e-mail e tratamento XML preservados."
     },
     {
       "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
