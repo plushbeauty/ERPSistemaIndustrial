@@ -18,10 +18,11 @@ export type PageIntro = {
   module?: string
   title: string
   description: string
+  userLabel?: string
   help?: PageIntroHelp
 }
 
-export default function PageIntroCard({ module, title, description, help }: PageIntro) {
+export default function PageIntroCard({ module, title, description, userLabel, help }: PageIntro) {
   const [open, setOpen] = useState(false)
   const fillItems = help?.fill ?? []
   const useItems = help?.use ?? []
@@ -34,6 +35,7 @@ export default function PageIntroCard({ module, title, description, help }: Page
         {module && <p className="erp-page-intro-module">{module}</p>}
         <h1>{title}</h1>
         <p className="erp-page-intro-description"><span className="erp-page-intro-lead">Para que serve:</span> {description}</p>
+        {userLabel && <p className="erp-page-intro-user" aria-label="Usuário e empresa da sessão"><CircleHelp size={12} /> {userLabel}</p>}
       </div>
       {hasHelp && (
         <button
