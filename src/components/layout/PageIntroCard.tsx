@@ -5,7 +5,7 @@
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-04: "todas as telas tem que explicar para que serve, como preencher e como usar"
  */
 import { useState } from 'react'
-import { CircleHelp, X } from 'lucide-react'
+import { CircleHelp, UserRound, X } from 'lucide-react'
 import '../../styles/page-intro-card.css'
 
 export type PageIntroHelp = {
@@ -35,7 +35,7 @@ export default function PageIntroCard({ module, title, description, userLabel, h
         {module && <p className="erp-page-intro-module">{module}</p>}
         <h1>{title}</h1>
         <p className="erp-page-intro-description"><span className="erp-page-intro-lead">Para que serve:</span> {description}</p>
-        {userLabel && <p className="erp-page-intro-user" aria-label="Usuário e empresa da sessão"><CircleHelp size={12} /> {userLabel}</p>}
+        {userLabel && <p className="erp-page-intro-user" aria-label="Usuário e empresa da sessão"><UserRound size={12} /> {userLabel}</p>}
       </div>
       {hasHelp && (
         <button
