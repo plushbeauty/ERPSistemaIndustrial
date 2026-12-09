@@ -1981,11 +1981,11 @@
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "0e52b85b88dda5344c1d1640a2d1d10bf4e98623",
+      "sha": "910aa1705d27fb19187eb66ca923b8c9f2ab5fa4",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-04",
+      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-05",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Recuperação JSX autorizada; consultas, cálculos, permissões e isolamento empresarial preservados."
+      "statusAprovacao": "Escopo do componente e retorno JSX restaurados a partir da referência aprovada, mantendo consultas, cálculos, permissões e isolamento empresarial."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
