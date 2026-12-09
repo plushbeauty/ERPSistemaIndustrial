@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 262,
+  "totalTelas": 265,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "e1105ff1450b13e74ce8e0685bf480664dfd783a",
+      "sha": "fe56a3fcffa23df057892bdebaa5e7bdc4a5a8d5",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01 — filtros de competência e margem alvo, pedidos reais por tenant, custo industrial e status da margem",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "WIREFRAME E INTEGRAÇÃO AUTORIZADOS PELO PROPRIETÁRIO EM 2026-11-10; sem dados fictícios e com limite de 1.000 pedidos."
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-02 — dados completos por paginação; cabeçalho, campos e botões padronizados em 34px, sem alteração de cálculo.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; consulta paginada por empresa preservada; revisão visual com controles de 34px em 2026-12-09."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
@@ -237,11 +237,11 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "9f1f50e8e5ea4327e7fd8d9ac93f75eb8958e0b8",
+      "sha": "9704bc7ef732ba8f2a29e85f6226b2c118763b7e",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — \"A pagar/A receber\" somavam apenas as parcelas cujo título estava dentro do teto de 1000 títulos e 5000 parcelas carregados: carteira maior que isso mostrava valor menor que o real, sem aviso. Títulos, parcelas, fornecedores e clientes passam a ser lidos por paginação completa.",
+      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-03 — paginação completa preservada; inputs e botões padronizados em 34px, foco e avisos na paleta azul.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; controles de 34px aplicados sem alteração funcional."
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "c96491193a5cb9844122e783fb9d8024fdb315c4",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 + REV-HOME-ASSET-PATH-20261209-02 — imagem principal aponta para o asset existente public/images/principal.png; sem alteração do layout, navegação ou login.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de caminho do asset solicitada pelo proprietário; imagem única, navegação, módulos, planos e login flutuante preservados. Hash corresponde ao arquivo real."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
+      "sha": "ece58a55182873cde67750d49467fb02f107d100",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 (\"TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO\", \"ARRUMAR TAMANHO PADRAO 13PX\" NO MENU DO TOPO)"
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 + REV-HOME-ASSET-PATH-20261209-02 — imagem estática principal responsiva, completa e sem corte; fundo de apoio com a própria arte desfocada.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção visual autorizada pelo proprietário para exibir a imagem principal existente; preservados navegação, módulos, planos e login flutuante. Hash corresponde ao arquivo real."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
@@ -1813,11 +1813,11 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "1d922448e580060afaffdacc838c71d8d83a66b1",
+      "sha": "d437c7ad93eddb7697de38304ca7768603c7b40d",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/types.ts",
@@ -1837,41 +1837,41 @@
     },
     {
       "path": "src/components/tablet/pcp.ts",
-      "sha": "28be88384df85fbbd8a7cfeaef38b513c5af0142",
+      "sha": "47d99bd13f7ae2ed15c7efa71274a9ed7ee449bb",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/producao.ts",
-      "sha": "7b27933329bb585e7b3a20d2eac6b66e79849723",
+      "sha": "eb17a8c4b31d209e56ac94b3b6ea1e0cec4dcfee",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/engenharia.ts",
-      "sha": "ebe37c0f71a1959114890c549d70733c769b895f",
+      "sha": "7c3c82fe92be37ffc2a30e47f515f81569501719",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
     },
     {
       "path": "src/components/tablet/compras.ts",
-      "sha": "15ae5b65d6f2759dd89e03d5e9fdbc7d11dd4996",
+      "sha": "00697ff4855e67dd7618ea52bd0069611afe7832",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/estoque.ts",
-      "sha": "5dbfc78b02d89232c5b9da7d017160cc34fb5b2c",
+      "sha": "611aadcf2770ab75920b14e07e42ee5ee7baf9d2",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
@@ -1885,41 +1885,41 @@
     },
     {
       "path": "src/components/tablet/vendas.ts",
-      "sha": "09b6fb54b998c1155a47043e566181f618bfd19f",
+      "sha": "79b9b8f8c4ce1f0a743c622e298e03e65b780ef4",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
     },
     {
       "path": "src/components/tablet/financeiro.ts",
-      "sha": "6ac7dfd0aa2959f8734399726052b7c8f09d4e9a",
+      "sha": "8f53686ff710191f5fd47684fdab524aa602f675",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/fiscal.ts",
-      "sha": "095d3de64cec0a21c2f221d3542f524404c91eff",
+      "sha": "9d1ca48ff7ab87c1495bb19dc44de64595c0257a",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/components/tablet/manutencao.ts",
-      "sha": "2d4ce92c5bc52b71a5cffa80804faf04be1afbe8",
+      "sha": "ddde1f9cf7332d0ebc7e59c9df8d3e980791e8fb",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
     },
     {
       "path": "src/components/tablet/rh-diretoria.ts",
-      "sha": "bc82677e5a00d1796d8b1844e935ee1ecf8de289",
+      "sha": "889aa5dc4d6d6359215fbdf051f87b8144d1c96b",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLETS-MODULOS-COMPLETOS-20261209-01 — catálogo do tablet alinhado às rotas reais do menu e ao layout compartilhado do tablet Qualidade; barra inferior Windows 11 consolidada.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
@@ -1933,11 +1933,11 @@
     },
     {
       "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "a2c86ddaba4f11761c45a78a098ca3b417fed27a",
+      "sha": "bb1e3f44d121c4e82d6f521c7b11a5059eaa8a76",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-MODAL-20261209-02",
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Todos os tablets setoriais usam o mesmo painel visual do tablet Qualidade.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     },
     {
       "path": "src/styles/sector-tablet.css",
@@ -2098,6 +2098,30 @@
       "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+    },
+    {
+      "path": "src/components/layout/PageIntroCard.tsx",
+      "sha": "8bb02bd3d55b06cd4eec9825d32c5f4ee3a9eba5",
+      "autor": "FernandoSch",
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Card único da Principal com identificação de usuário e empresa.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
+    },
+    {
+      "path": "src/components/layout/pageIntroCatalog.ts",
+      "sha": "8bd4719745e7b00a39072ef76e752d6f9ed70ab0",
+      "autor": "FernandoSch",
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Título do card principal padronizado como Principal • Central de Comando Industrial.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
+    },
+    {
+      "path": "src/styles/page-intro-card.css",
+      "sha": "d1e90648fde0f9b9744c33a958966b0114f2e589",
+      "autor": "FernandoSch",
+      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Estilo da identificação do usuário no card superior azul.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
     }
   ]
 }

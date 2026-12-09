@@ -1,8 +1,9 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-10
- * @REVISAO: REV-CONTROLADORIA-LUCRATIVIDADE-WIREFRAME-20261110-01
- * @STATUS_APROVACAO: WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10
+ * @DATA_REVISAO_APROVACAO: 2026-12-09
+ * @REVISAO: REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-02
+ * @STATUS_APROVACAO: WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10;
+ * DADOS PAGINADOS POR EMPRESA E PADRAO VISUAL TRANSVERSAL REV-REFERENCIA-TELAS-20261130-01
  */
 import { useMemo, useState } from 'react'
 import { ArrowLeft, Calculator, Info } from 'lucide-react'
@@ -11,9 +12,9 @@ import { supabase } from '../../lib/supabaseClient'
 
 type Row = { id: string; numero: string; cliente: string; produtos: string; faturamento: number; custo: number; custoCompleto: boolean }
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-const field = 'h-10 rounded-md border border-gray-200 bg-white px-3 text-[12px] text-gray-800 outline-none focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20'
-const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wide text-gray-500'
-const action = 'inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-[12px] font-bold'
+const field = 'h-[34px] rounded-md border border-[#D3E3EA] bg-white px-3 text-[12px] text-slate-800 outline-none focus:border-[#2D8DB8] focus:ring-1 focus:ring-[#2D8DB8]/20'
+const label = 'mb-1 block text-[10px] font-bold uppercase tracking-wide text-slate-500'
+const action = 'inline-flex h-[34px] items-center justify-center gap-2 rounded-md px-4 text-[12px] font-bold transition disabled:cursor-not-allowed disabled:opacity-50'
 
 export default function PainelLucratividade() {
   const navigate = useNavigate()
@@ -41,47 +42,63 @@ export default function PainelLucratividade() {
       const start = `${month}-01`
       const endDate = new Date(year, monthNumber, 1)
       const end = `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, '0')}-01`
-      const orders = await supabase.from('erp_pedidos_venda')
-        .select('id,numero,cliente_id')
-        .eq('empresa_id', tenant)
-        .gte('data_entrada', start)
-        .lt('data_entrada', end)
-        .not('status', 'in', '("CANCELADO","CANCELADA","RASCUNHO")')
-        .order('data_entrada', { ascending: false })
-        .limit(1000)
-      if (orders.error) throw orders.error
-      const orderRows = orders.data ?? []
+      // Pagina pedidos e itens para não truncar competências com mais de 1.000 registros.
+      const orderRows: Array<{ id: string; numero: string | number | null; cliente_id: string | null }> = []
+      for (let offset = 0; ; offset += 1000) {
+        const page = await supabase.from('erp_pedidos_venda')
+          .select('id,numero,cliente_id')
+          .eq('empresa_id', tenant)
+          .gte('data_entrada', start)
+          .lt('data_entrada', end)
+          .not('status', 'in', '("CANCELADO","CANCELADA","RASCUNHO")')
+          .order('data_entrada', { ascending: false })
+          .order('id', { ascending: true })
+          .range(offset, offset + 999)
+        if (page.error) throw page.error
+        orderRows.push(...(page.data ?? []))
+        if (!page.data || page.data.length < 1000) break
+      }
       const ids = orderRows.map(order => order.id)
       const clientIds = [...new Set(orderRows.map(order => order.cliente_id).filter((id): id is string => Boolean(id)))]
-      const [items, clients] = await Promise.all([
-        (async () => {
-          const all: Array<{ id: string; pedido_id: string; descricao: string | null; quantidade: number; valor_unitario: number; total: number | null; preco_custo_industrial: number | null }> = []
-          for (let offset = 0; ; offset += 1000) {
-            const page = await supabase.from('erp_pedidos_venda_itens').select('id,pedido_id,descricao,quantidade,valor_unitario,total,preco_custo_industrial').eq('empresa_id', tenant).in('pedido_id', ids).range(offset, offset + 999)
-            if (page.error) return { data: null, error: page.error }
-            all.push(...(page.data ?? []))
-            if (!page.data || page.data.length < 1000) break
-          }
-          return { data: all, error: null }
-        })(),
-        clientIds.length ? supabase.from('erp_clientes').select('id,nome').eq('empresa_id', tenant).in('id', clientIds) : Promise.resolve({ data: [], error: null }),
-      ])
-      if (items.error) throw items.error
-      if (clients.error) throw clients.error
-      const clientMap = new Map((clients.data ?? []).map(client => [client.id, client.nome]))
+      const allItems: Array<{ id: string; pedido_id: string; descricao: string | null; quantidade: number; valor_unitario: number; total: number | null; preco_custo_industrial: number | null }> = []
+      // Lotes de IDs evitam URLs excessivamente grandes no filtro IN.
+      for (let batchStart = 0; batchStart < ids.length; batchStart += 300) {
+        const batchIds = ids.slice(batchStart, batchStart + 300)
+        for (let offset = 0; ; offset += 1000) {
+          const page = await supabase.from('erp_pedidos_venda_itens')
+            .select('id,pedido_id,descricao,quantidade,valor_unitario,total,preco_custo_industrial')
+            .eq('empresa_id', tenant)
+            .in('pedido_id', batchIds)
+            .order('pedido_id', { ascending: true })
+            .order('id', { ascending: true })
+            .range(offset, offset + 999)
+          if (page.error) throw page.error
+          allItems.push(...(page.data ?? []))
+          if (!page.data || page.data.length < 1000) break
+        }
+      }
+      const clients: Array<{ id: string; nome: string }> = []
+      for (let batchStart = 0; batchStart < clientIds.length; batchStart += 300) {
+        const batchIds = clientIds.slice(batchStart, batchStart + 300)
+        const page = await supabase.from('erp_clientes').select('id,nome')
+          .eq('empresa_id', tenant).in('id', batchIds)
+        if (page.error) throw page.error
+        clients.push(...(page.data ?? []))
+      }
+      const clientMap = new Map(clients.map(client => [client.id, client.nome]))
       const orderMap = new Map(orderRows.map(order => [order.id, order]))
       const grouped = new Map<string, Row>()
       for (const order of orderRows) grouped.set(order.id, {
         id: order.id,
         numero: String(order.numero ?? order.id.slice(0, 8)),
-        cliente: clientMap.get(order.cliente_id) ?? '—',
+        cliente: order.cliente_id ? clientMap.get(order.cliente_id) ?? '—' : '—',
         produtos: '',
         faturamento: 0,
         custo: 0,
         custoCompleto: false,
       })
       const itemsSeen = new Set<string>()
-      for (const item of items.data ?? []) {
+      for (const item of allItems) {
         const order = orderMap.get(item.pedido_id)
         if (!order) continue
         const unitPrice = Number(item.valor_unitario ?? 0)
@@ -91,7 +108,7 @@ export default function PainelLucratividade() {
         const current = grouped.get(order.id) ?? {
           id: order.id,
           numero: String(order.numero ?? order.id.slice(0, 8)),
-          cliente: clientMap.get(order.cliente_id) ?? '—',
+          cliente: order.cliente_id ? clientMap.get(order.cliente_id) ?? '—' : '—',
           produtos: '',
           faturamento: 0,
           custo: 0,
@@ -120,9 +137,9 @@ export default function PainelLucratividade() {
 
   return <main className="min-h-full bg-[#F4FBFD] p-3 text-[#123B50]">
     <div className="mx-auto max-w-[1600px] space-y-3">
-      <header className="flex flex-wrap items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3 rounded-lg bg-[#123B50] px-3 py-2 text-white shadow-sm">
         <button type="button" onClick={() => navigate(-1)} className={action + ' w-[110px] border border-[#D3E3EA] bg-white text-[#123B50]'}><ArrowLeft size={15}/>Voltar</button>
-        <div className="min-w-0 flex-1"><div className="text-[10px] font-bold uppercase tracking-wider text-[#2D8DB8]">CONTROLADORIA › LUCRATIVIDADE E MARGENS</div><h1 className="mt-1 text-[16px] font-bold">CONTROLADORIA DE CUSTOS, MARGENS INDUSTRIAIS E LUCRATIVIDADE</h1><p className="mt-1 text-[12px] text-slate-500">Análise comparativa entre faturamento bruto, custo industrial cadastrado e margem alvo por pedido.</p></div>
+        <div className="min-w-0 flex-1"><div className="text-[10px] font-bold uppercase tracking-wider text-[#48B7C7]">CONTROLADORIA › LUCRATIVIDADE E MARGENS</div><h1 className="mt-1 text-[16px] font-bold text-white">CONTROLADORIA DE CUSTOS, MARGENS INDUSTRIAIS E LUCRATIVIDADE</h1><p className="mt-1 text-[12px] text-white/80">Análise comparativa entre faturamento bruto, custo industrial cadastrado e margem alvo por pedido.</p></div>
       </header>
 
       <section className="rounded-md border border-[#D3E3EA] bg-white p-5 shadow-sm">
@@ -131,7 +148,7 @@ export default function PainelLucratividade() {
           <div><label className={label}>Margem Alvo % *</label><input type="number" min="0" max="100" step="0.01" className={field + ' w-[150px] max-w-full text-right'} value={target} onChange={e => setTarget(e.target.value)}/></div>
           <button type="button" onClick={() => void load()} disabled={loading} className={action + ' w-[160px] bg-[#2D8DB8] text-white hover:bg-[#236F91] disabled:opacity-60'}><Calculator size={15}/>{loading ? 'Consultando...' : 'Filtrar Custos'}</button>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-[11px] text-slate-500"><Info size={14} className="mt-0.5 shrink-0"/>Análise limitada aos primeiros 1.000 pedidos da competência. Linhas sem custo industrial cadastrado não recebem margem calculada.</p>
+        <p className="mt-4 flex items-start gap-2 text-[11px] text-slate-500"><Info size={14} className="mt-0.5 shrink-0"/>Consulta completa da competência, com paginação e isolamento por empresa. Linhas sem custo industrial cadastrado não recebem margem calculada.</p>
       </section>
 
       {error && <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">{error}</div>}

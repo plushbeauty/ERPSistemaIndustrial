@@ -15,7 +15,7 @@ import type { PageIntro } from './PageIntroCard'
 
 const introCatalog: Record<string, PageIntro> = {
   '': {
-    module: 'SYSNQRA ERP · SGQ INDUSTRIAL', title: 'Central de Comando Industrial',
+    module: 'Principal', title: 'Principal • Central de Comando Industrial',
     description: 'Painel executivo com os números reais da empresa autenticada: OPs em andamento, produção do dia, OEE, peças no prazo e em atraso, RNCs abertas, metrologia e a fileira das ordens em execução.',
     help: {
       fill: ['Nada a preencher: a tela só lê. Confira se o nome da empresa no topo é a sua empresa autenticada.', 'Se um número vier zerado, confirme primeiro se existe cadastro no módulo correspondente; o painel não inventa valor.'],
