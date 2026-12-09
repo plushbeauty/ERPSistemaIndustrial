@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 225,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -1786,6 +1786,22 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/engenharia/Engenharia_Roteiro_Producao_BOM.tsx",
+      "sha": "6013c953c46e916104d9271c917f0c50156bf926",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTEIRO-BOM-ROTA-CANONICA-20261209-01 — nome corrigido, rota oficial adicionada; conteúdo funcional preservado.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "CORREÇÃO CIRÚRGICA DE NOME/ROTA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "810a8490996576f0427ea79aec874dc4c9358979",
+      "autor": "FernandoSch",
+      "revisao": "REV-TERMINAL-MAQUINA-ROTA-OFICIAL-20261209-01 — rota oficial PCP adicionada; conteúdo funcional preservado.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "ROTA OFICIAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09."
     }
   ]
 }

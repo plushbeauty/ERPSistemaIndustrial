@@ -119,6 +119,8 @@ const CustomerDnPod = lazy(() => import('./pages/CustomerDnPod'))
 const Master = lazy(() => import('./pages/Master'))
 const PCPAreaFuncionario = lazy(() => import('./pages/PCPAreaFuncionario'))
 // Terminal do operador por cartão de ponto: o protótipo visual foi substituído por leitura real do RH + PCP (2026-11-04).
+const TerminalMaquina = lazy(() => import('./pages/producao/terminal-maquina/TerminalMaquina'))
+const EngenhariaRoteiroProducaoBOM = lazy(() => import('./pages/engenharia/Engenharia_Roteiro_Producao_BOM'))
 const ChaoDeFabricaApontamento = lazy(() => import('./pages/ChaoDeFabricaApontamento'))
 const PCPCapacidade = lazy(() => import('./pages/PCPCapacidade'))
 // Cadastro de Produtos — migrado em 2026-10-30 da branch legada para a origem única de código
@@ -446,6 +448,8 @@ export default function AppEntryV2() {
               <Route path="fiscal/parametros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/nfe-entradas" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/custos-industriais" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
+              <Route path="pcp/terminal-maquina" element={<QualityPlanGate><TerminalMaquina /></QualityPlanGate>} />
+              <Route path="engenharia/roteiro-producao-bom" element={<QualityPlanGate><EngenhariaRoteiroProducaoBOM /></QualityPlanGate>} />
               <Route path="pcp/ordens" element={<QualityPlanGate><PCPOrdens /></QualityPlanGate>} />
               <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
               <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
