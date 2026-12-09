@@ -129,3 +129,10 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 
 - Não reescreva componentes inteiros do zero; faça ajustes cirúrgicos preservando toda a regra de negócio existente.
 - Se encontrar impedimento real de ambiente, registre como `[BLOQUEIO AMBIENTAL]` com o log exato e siga para a próxima tela possível.
+
+
+---
+
+## Regra de consulta obrigatória (adicionada em 2026-12-04)
+
+Antes de iniciar qualquer item deste LOOP, leia [o Manual permanente de engenharia SYSNQRA](../engineering/SYSNQRA-ENGINEERING-PLAYBOOK.md), `AGENTS.md`, `docs/ORDEM-MESTRE-SYSNQRA-ERP.md`, `docs/REGRA_PERMANENTE_ANTI_REGRESSAO.md` e `docs/ui/CONTRATO-APROVACAO-VISUAL.md`. O manual atualiza o procedimento de execução: primeiro comparar branches/PRs e preservar o trabalho; depois auditar a rota/componente e o padrão visual real; implementar; executar gates; validar Preview; e registrar somente o que foi comprovado. Commits sem integração e sem deploy READY permanecem pendentes.
