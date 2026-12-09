@@ -1,15 +1,15 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 223,
+  "totalTelas": 245,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
-      "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-CARIMBO-20261103-01 — cabecalho de autoria/aprovacao adicionado; nenhuma linha de logica ou visual foi tocada",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+      "sha": "7326bd0e270569788b5dcce2a92274cbbcca3ff7",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-01 — wrapper de compatibilidade para implementação central em TabletModulos.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
     },
     {
       "path": "src/components/marketing/TelaVitrine.tsx",
@@ -21,11 +21,11 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO; rotas e cards aprovados preservados"
+      "sha": "740c0833bb7bcb0fec7bdb1baf438b3717e561a0",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-01 — wrapper de compatibilidade; catálogo canônico em TabletModulos/Qualidade.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
@@ -1117,9 +1117,9 @@
     },
     {
       "path": "src/pages/PCPAgendaMaquinas.tsx",
-      "sha": "bc98634cc347f7c06a633c2598b7437b7f664d1a",
+      "sha": "a6bd9257e8ed499cbfabf6940074d5037d3374d6",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o relatório A4 da agenda semanal de máquinas montado pelo motor de relatório com dados do banco",
+      "revisao": "REV-PCP-AGENDA-GANTT-20261202-01 — Gantt compartilhado com agenda real e RPC transacional",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
@@ -1173,9 +1173,9 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "e81130ca17e6ca309535a11e1d8c9fed3cea14c4",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
+      "revisao": "REV-PCP-OP-CONTRATOS-20261202-02 — agenda, molde, reservas BOM, RBAC granular e empresa_id",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
@@ -1205,17 +1205,17 @@
     },
     {
       "path": "src/pages/PCPProgramacaoGantt.tsx",
-      "sha": "9f98fe2f83c55ff7ac4c941ce3d3b212cbc9766f",
+      "sha": "eca5f967c23e82a6e6c9a0d35e51abd9b6561293",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "PCP-GANTT-CONTRATO-AGENDA-REAL-001 — rota homologada com wrapper para implementação Gantt React",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
       "path": "src/pages/PCPSequenciamento.tsx",
-      "sha": "1465470147e8448737e3c0bede4082353f156e7b",
+      "sha": "53f2a17f1f401954394c7bb1b0c0e9cd6bf76a44",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PCP-SEQUENCIAMENTO-GANTT-20261202-01 — acesso ao Gantt compartilhado preservando sequenciamento e RPC",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
@@ -1757,11 +1757,11 @@
     },
     {
       "path": "src/styles/module-tablet-panel.css",
-      "sha": "ea7cd5ef04a872e2848e5675ec919e915e00f5ec",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-COMPACTO-20261104-01 — ordem do proprietário: \"o tablet qualidade muito grande, diminuir ... arrumar os cards\".",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "AGUARDANDO APROVACAO VISUAL DO PROPRIETARIO no preview do Vercel"
+      "sha": "b8dcd8866a173f2f2577681be561067cd1560cbe",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — acento laranja isolado para ícones financeiros e alvos touch >=40px.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
     },
     {
       "path": "src/styles/planos-industrial-20261106.css",
@@ -1786,6 +1786,182 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/pcp/PCPProgramacaoGanttReal.tsx",
+      "sha": "8385b33ca6e6b5655e58f7f854d3bd6cbab0ef8b",
+      "autor": "FernandoSchu",
+      "revisao": "PCP-GANTT-AGENDA-REAL-001 — Gantt com pcp_agenda_maquinas, calendário, capacidade por máquina e RPC de reordenação",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação visual pendente."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "dfcde0461b02a504ffa1940de3a5e2d37cde1b8f",
+      "autor": "FernandoSchu",
+      "revisao": "PCP-ORDENS-PRODUCAO-ROTA-RBAC-001 — rota React com RBAC, empresa ativa e fluxo PCP/MRP existente",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTAÇÃO TÉCNICA; homologação funcional pendente."
+    },
+    {
+      "path": "src/AppEntryV2.tsx",
+      "sha": "c6c2687a51db72bc1105249b089d1701c80ba08a",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ROTAS-MES-TERMINAL-20261202-01 — rotas de MES, terminal de máquina e movimentações de estoque registradas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/components/PCPTabletMenuModal.tsx",
+      "sha": "20ae0f02f0aca056fb41465b4531e8e807168335",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-01 — wrapper de compatibilidade; Tablet PCP canônico em TabletModulos/PCP.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas e telas preservadas."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "79090ed1006455c8e8ac9d079c45221468d1f030",
+      "autor": "FernandoSch",
+      "revisao": "REV-CADASTRO-MOLDES-FERRAMENTARIA-20261202-05 — CRUD e manutenção tenant-scoped; permissões production.read/create/update alinhadas às políticas RLS reais.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "e0053a74665c0bf4db04df3e1845433a1a33c357",
+      "autor": "FernandoSch",
+      "revisao": "REV-TROCA-MOLDE-SETUP-20261202-03 — setup SMED e RPC transacional com RBAC pcp + production.read/create/update e controles touch.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "IMPLEMENTACAO ADITIVA AUTORIZADA PELO PROPRIETARIO; RLS multiempresa preservada."
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "e641f24317994e7a2f824f72364466127dee7e1e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-MENU-TABLET-MODULOS-20261202-02 — atalhos Tablet PCP, Financeiro, Chão de Fábrica e Configurações.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/components/TabletModulos/ModuleTabletMenuModal.tsx",
+      "sha": "d33b4e6020fe882e9921aa6719561927f709bd95",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-03 — renderizador compartilhado com painel Chão de Fábrica.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/components/TabletModulos/Qualidade/qualityTabletModules.ts",
+      "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Qualidade preservado e centralizado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/PCP/PCPTabletMenuModal.tsx",
+      "sha": "70d5a5b4f722429b916b4b83f48551ff36120fb0",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — painel PCP centralizado e com alvos touch >=40px.; rotas e painel Financeiro centralizados e validados",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Financeiro/financeiroTabletModules.ts",
+      "sha": "49f0941f7f4cc16a691a384c57f0c591eff20ef2",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-FINANCEIRO-20261202-01 — catálogo financeiro com ícones laranja e rotas reais.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/index.ts",
+      "sha": "ef6c00f5fbf77cf9ca23f7b3738553b7c51696fb",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-03 — exporta catálogo Chão de Fábrica e demais módulos.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/components/TabletModulos/PCP/pcpTabletModules.ts",
+      "sha": "3f4f37b0060ace7dee3e5fd41e173206c1efd787",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo de atalhos PCP separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Fiscal/fiscalTabletModules.ts",
+      "sha": "63828bd8113e9ccbfc41b31d9079b29630a3eb8e",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Fiscal separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Estoque/estoqueTabletModules.ts",
+      "sha": "808142775e9e247df3f2208ded66e6595b725178",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Estoque separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Manutencao/manutencaoTabletModules.ts",
+      "sha": "c4d0a10807d8d912fd917c171b196d6e1fb97717",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Manutenção sem rotas falsas.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/Configuracoes/configuracoesTabletModules.ts",
+      "sha": "b2e4d079b98635ace2e4fd47d8e35541644e8dca",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — catálogo Configurações separado.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/types.ts",
+      "sha": "36596c13abd7d2f47fa54908ca33278b815e12af",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-MODULOS-20261202-02 — contrato de tipos compartilhados dos painéis.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "REORGANIZAÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; rotas preservadas."
+    },
+    {
+      "path": "src/components/TabletModulos/ChaoDeFabrica/chaoDeFabricaTabletModules.ts",
+      "sha": "3f2970d5f339b8f6945e88a23b258eef7db696c1",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TABLET-CHAO-FABRICA-20261202-01 — catálogo próprio para MES, Terminal, Portal, Apontamento e Postos.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "ebe86508f9103f5a81571b8c2f605a1640bc8951",
+      "autor": "FernandoSchu",
+      "revisao": "REV-MES-CHAO-FABRICA-20261202-01 — rota ativa, view real com filtro empresa, RBAC PCP + production.read.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "d365f5f69f78b5f0877a61284bee49403f576821",
+      "autor": "FernandoSchu",
+      "revisao": "REV-TERMINAL-MAQUINA-20261202-01 — rota ativa, view real com filtro empresa, RPC transacional e RBAC.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
+    },
+    {
+      "path": "src/pages/estoque/Estoque_Movimentacoes_Saldo_Almoxarifado.tsx",
+      "sha": "d4b20a7a93e86353064acedf25edb88cc5f79554",
+      "autor": "FernandoSchu",
+      "revisao": "REV-ESTOQUE-MOVIMENTACOES-20261202-01 — imports corrigidos e rota conectada ao menu/Tablet; validação de build pendente.",
+      "aprovadaEm": "2026-12-02",
+      "statusAprovacao": "INTEGRAÇÃO ADITIVA; BUILD E MIGRAÇÃO DE SEGURANÇA PENDENTES."
     }
   ]
 }

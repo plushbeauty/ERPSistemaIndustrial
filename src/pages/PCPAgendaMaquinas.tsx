@@ -16,6 +16,7 @@ import { LISTA_STATUS_OP_FECHADAS } from '../lib/statusOrdemProducao'
 import { fetchAllPages } from '../lib/supabasePagination'
 import { abrirRelatorio } from '../lib/report/abrirRelatorio'
 import type { Bloco } from '../lib/report/documento'
+import PCPProgramacaoGanttReal from './pcp/PCPProgramacaoGanttReal'
 
 type Machine = { id:string; codigo:string; nome:string; status:string|null; ativo:boolean }
 type Mold = { id:string; codigo:string; nome:string; status:string; ativo:boolean }
@@ -41,6 +42,7 @@ const horasEntre=(inicio:string|null|undefined,fim:string|null|undefined)=>{cons
 
 export default function PCPAgendaMaquinas(){
  const [company,setCompany]=useState('')
+ const [ganttOpen,setGanttOpen]=useState(false)
  const [machines,setMachines]=useState<Machine[]>([])
  const [molds,setMolds]=useState<Mold[]>([])
  const [orders,setOrders]=useState<Order[]>([])
@@ -231,12 +233,13 @@ export default function PCPAgendaMaquinas(){
    })
   }catch(e){setError(e instanceof Error?e.message:'Falha ao emitir o relatório da agenda de máquinas.')}
  }
+ if(ganttOpen)return <div className="erp-horizontal-workspace pcp-modern-page pcp-hosted-by-synqra min-w-0 p-2"><button type="button" className={btn+' mb-2'} onClick={()=>setGanttOpen(false)}>← Voltar à agenda semanal</button><PCPProgramacaoGanttReal/></div>
  return <main className="min-h-screen bg-[#F4FBFD] p-3 text-slate-900 md:p-4 print:bg-white print:p-0">
   <div className="mx-auto max-w-[1800px]">
    <header className="mb-3 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2 print:mb-2">
     <span className="flex h-8 w-8 items-center justify-center bg-[#123B50] text-white"><CalendarRange size={17}/></span>
     <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#2D8DB8]">MANUFATURA / PCP</p><h1 className="text-[16px] font-semibold leading-5">Agenda de máquinas · capacidade finita</h1><p className="text-[10px] text-slate-500">{weekLabel} · Jornada {calendar.horario_inicio_jornada.slice(0,5)}–{calendar.horario_fim_jornada.slice(0,5)}</p></div>
-    <div className="ml-auto flex flex-wrap gap-1 print:hidden"><button className={btn} onClick={()=>setWeekStart(d=>{const x=new Date(d);x.setDate(x.getDate()-7);return x})}>← Semana</button><button className={btn} onClick={()=>setWeekStart(monday(new Date()))}>Hoje</button><button className={btn} onClick={()=>setWeekStart(d=>{const x=new Date(d);x.setDate(x.getDate()+7);return x})}>Semana →</button><button className={btn} onClick={()=>setCalendarOpen(v=>!v)}>Jornada</button><button className={btn} onClick={()=>void load()} disabled={busy}><RefreshCw size={12}/> Atualizar</button><button className={btn} onClick={()=>{void emitirAgenda()}}><Printer size={12}/> Imprimir</button></div>
+    <div className="ml-auto flex flex-wrap gap-1 print:hidden"><button className={btn} onClick={()=>setWeekStart(d=>{const x=new Date(d);x.setDate(x.getDate()-7);return x})}>← Semana</button><button className={btn} onClick={()=>setWeekStart(monday(new Date()))}>Hoje</button><button className={btn} onClick={()=>setWeekStart(d=>{const x=new Date(d);x.setDate(x.getDate()+7);return x})}>Semana →</button><button className={btn} onClick={()=>setGanttOpen(true)}>Abrir Gantt</button><button className={btn} onClick={()=>setCalendarOpen(v=>!v)}>Jornada</button><button className={btn} onClick={()=>void load()} disabled={busy}><RefreshCw size={12}/> Atualizar</button><button className={btn} onClick={()=>{void emitirAgenda()}}><Printer size={12}/> Imprimir</button></div>
    </header>
    {calendarOpen&&<form onSubmit={saveCalendar} className="mb-2 border border-slate-200 bg-white p-2 print:hidden"><div className="mb-2 flex flex-wrap items-end gap-3"><div><span className={label}>Dias de trabalho</span><div className="flex flex-wrap gap-2">{weekdays.map(d=><label key={d.key} className="flex items-center gap-1 text-[9px]"><input type="checkbox" checked={calendarDraft.dias_trabalho.includes(d.key)} onChange={e=>setCalendarDraft(v=>({...v,dias_trabalho:e.target.checked?[...v.dias_trabalho,d.key]:v.dias_trabalho.filter(k=>k!==d.key)}))}/>{d.label}</label>)}</div></div><label className={label}>Início da jornada<input className={input} type="time" value={calendarDraft.horario_inicio_jornada.slice(0,5)} onChange={e=>setCalendarDraft(v=>({...v,horario_inicio_jornada:e.target.value}))} required/></label><label className={label}>Fim da jornada<input className={input} type="time" value={calendarDraft.horario_fim_jornada.slice(0,5)} onChange={e=>setCalendarDraft(v=>({...v,horario_fim_jornada:e.target.value}))} required/></label><button type="submit" className={primary} disabled={busy}>Salvar jornada da empresa</button></div><p className="text-[9px] text-slate-500">Dias e horário aplicados ao filtro semanal e validados ao gravar uma programação.</p></form>}
    {error&&<div role="alert" className="mb-2 flex items-start gap-2 border border-rose-300 bg-rose-50 p-2 text-[10px] text-rose-800"><CircleAlert size={13}/>{error}</div>}

@@ -41,7 +41,13 @@ const menus: MenuItem[] = [
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
-    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
+    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' },
+    { label: 'Central de Títulos', route: '/pageprincipal/financeiro/central-titulos', icon: FileText },
+    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Calculator },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
+    { label: 'Retificação Financeira Auditável', route: '/pageprincipal/financeiro/retificacao-auditavel', icon: ShieldCheck },
+    { label: 'Tablet Financeiro (painel flutuante)', route: '/pageprincipal/financeiro', icon: Monitor, action: 'moduleTablet', tabletKey: 'financeiro' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
@@ -69,6 +75,8 @@ const menus: MenuItem[] = [
     { label: 'Roteiro de Operações', route: '/pageprincipal/pcp/roteiros', icon: Route },
     { label: 'Carga e Capacidade', route: '/pageprincipal/pcp/capacidade', icon: BarChart3 },
     { label: 'Ordens de produção', route: '/pageprincipal/pcp/ordens', icon: Factory },
+    { label: 'Cadastro de Moldes / Ferramentaria', route: '/pageprincipal/pcp/moldes-ferramentaria', icon: Wrench },
+    { label: 'Troca de Molde / Setup', route: '/pageprincipal/pcp/troca-molde-setup', icon: Wrench },
     { label: 'Programação Gantt', route: '/pageprincipal/pcp/programacao-gantt', icon: CalendarDays },
     { label: 'Agenda de máquinas', route: '/pageprincipal/pcp/agenda-maquinas', icon: Calendar },
     { label: 'Sequenciamento', route: '/pageprincipal/pcp/sequenciamento', icon: ListOrdered },
@@ -77,11 +85,15 @@ const menus: MenuItem[] = [
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
+    { label: 'Tablet PCP (painel flutuante)', route: '/pageprincipal/pcp', icon: Monitor, action: 'pcpTablet' },
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
+    { label: 'MES · Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/mes', icon: Factory },
+    { label: 'Terminal da Máquina', route: '/pageprincipal/chao-de-fabrica/terminal-maquina', icon: Monitor },
+    { label: 'Tablet Chão de Fábrica (painel flutuante)', route: '/pageprincipal/chao-de-fabrica/mes', icon: Monitor, action: 'moduleTablet', tabletKey: 'chao' },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
@@ -95,7 +107,10 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, children: [
+    { label: 'Configurações gerais', route: '/pageprincipal/administracao-configuracoes', icon: Settings },
+    { label: 'Tablet Configurações (painel flutuante)', route: '/pageprincipal/administracao-configuracoes', icon: Monitor, action: 'moduleTablet', tabletKey: 'configuracoes' },
+  ] },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
@@ -169,7 +184,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const [moduleSearch, setModuleSearch] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
   const [pcpTabletOpen, setPcpTabletOpen] = useState(false)
-  const [sgqTabletKey, setSgqTabletKey] = useState<ModuleTabletKey | null>(null)
+  const [moduleTabletKey, setModuleTabletKey] = useState<ModuleTabletKey | null>(null)
   const [now, setNow] = useState(() => new Date())
   const [sessionOperator, setSessionOperator] = useState('Usuário ERP')
   const [dataEpoch, setDataEpoch] = useState(0)
@@ -307,13 +322,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     }
     // Ordem do proprietário (#108): o clique no módulo abre o tablet do SGQ em vez de navegar direto.
     if (item.action === 'sgqTablet') {
-      setSgqTabletKey('sgq')
+      setModuleTabletKey('sgq')
       setOpenMenu(null)
       return
     }
     // Ordem do proprietário (#104): cada módulo do menu ganha o seu painel flutuante com as rotinas do setor.
     if (item.action === 'moduleTablet') {
-      setSgqTabletKey(item.tabletKey ?? 'sgq')
+      setModuleTabletKey(item.tabletKey ?? 'sgq')
       setOpenMenu(null)
       return
     }
@@ -434,7 +449,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         </button>
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
-      <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
+      <ModuleTabletMenuModal moduleKey={moduleTabletKey} sessionNivel={sessionNivel} onClose={() => setModuleTabletKey(null)} onNavigate={(route) => { setModuleTabletKey(null); go(route) }} />
 
       <style>{`
         .erp-horizontal-shell{min-height:100vh;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%);color:#123b50}
