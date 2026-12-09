@@ -9,11 +9,36 @@
 import { ArrowLeft, Lock, Save } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import IndustrialPageShell, { Field, SectionCard, Table } from '../../components/industrial/IndustrialPageShell'
-import { closeFiscalYear, openFiscalYear } from '../../lib/fiscalYear'
 import { supabase } from '../../lib/supabaseClient'
 import { fetchAllPages } from '../../lib/supabasePagination'
 import { relogioDoServidor } from '../../lib/serverClock'
 type Year = { id: string; ano: number; status: 'ABERTO' | 'FECHADO'; data_abertura: string; data_fechamento: string | null }
+
+const openFiscalYear = async (empresaId: string, ano: number, serverDate: Date) => {
+  const existing = await supabase.from('erp_anos_fiscais').select('id,status').eq('empresa_id', empresaId).eq('ano', ano).maybeSingle()
+  if (existing.error) throw existing.error
+  if (existing.data?.status === 'FECHADO') throw new Error('Exercício fiscal fechado não pode ser reaberto.')
+  if (existing.data) throw new Error('Este exercício fiscal já está aberto.')
+  const created = await supabase.from('erp_anos_fiscais').insert({
+    empresa_id: empresaId,
+    ano,
+    status: 'ABERTO',
+    data_abertura: serverDate.toISOString().slice(0, 10),
+  })
+  if (created.error) throw created.error
+}
+
+const closeFiscalYear = async (empresaId: string, id: string, serverDate: Date) => {
+  const result = await supabase.from('erp_anos_fiscais')
+    .update({ status: 'FECHADO', data_fechamento: serverDate.toISOString().slice(0, 10) })
+    .eq('id', id)
+    .eq('empresa_id', empresaId)
+    .eq('status', 'ABERTO')
+    .select('id')
+    .maybeSingle()
+  if (result.error) throw result.error
+  return Boolean(result.data)
+}
 
 const formatDate = (value: string | null) => value
   ? new Intl.DateTimeFormat('pt-BR').format(new Date(`${value.slice(0, 10)}T00:00:00`))
@@ -74,7 +99,7 @@ export default function AnoFiscal() {
     setError('')
     setMessage('')
     try {
-      await openFiscalYear(supabase, empresaId, Number(ano), serverDate)
+      await openFiscalYear(empresaId, Number(ano), serverDate)
       setMessage('Exercício fiscal aberto.')
       await loadYears(empresaId)
     } catch (cause) {
@@ -93,7 +118,7 @@ export default function AnoFiscal() {
     setError('')
     setMessage('')
     try {
-      const closed = await closeFiscalYear(supabase, empresaId, row.id, serverDate)
+      const closed = await closeFiscalYear(empresaId, row.id, serverDate)
       if (!closed) throw new Error('O exercício não estava aberto ou não pertence à empresa da sessão.')
       setMessage(`Exercício ${row.ano} fechado.`)
       await loadYears(empresaId)

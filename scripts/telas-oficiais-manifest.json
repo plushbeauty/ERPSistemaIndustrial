@@ -125,11 +125,11 @@
     },
     {
       "path": "src/features/fiscal/AnoFiscal.tsx",
-      "sha": "d6c1db990e1872eb12276d7e58536d7de8619270",
+      "sha": "d665de8fa87e83c577a95e849645e9a35bba22dd",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ARQUIVO-RECUPERADO-20261209 — versão completa de exercício fiscal restaurada.",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ARQUIVO-RECUPERADO-20261209 — versão completa de exercício fiscal restaurada. REV-ANO-FISCAL-SEM-HELPER-20261209 — abertura/fechamento implementados na tela com filtro por empresa e bloqueio de reabertura; dependência inexistente removida.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
+      "statusAprovacao": "CORREÇÃO DE IMPORT E REGRA DE FECHAMENTO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
