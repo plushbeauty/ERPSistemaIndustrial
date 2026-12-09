@@ -101,11 +101,11 @@
     },
     {
       "path": "src/features/controladoria/PainelLucratividade.tsx",
-      "sha": "66017eab3dce9c71a57e3dc6de123f1c2ed6697f",
+      "sha": "fe56a3fcffa23df057892bdebaa5e7bdc4a5a8d5",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-01 — dados completos por paginação e controles alinhados ao padrão azul, sem alteração de cálculo.",
+      "revisao": "REV-CONTROLADORIA-LUCRATIVIDADE-DADOS-PAGINADOS-20261209-01 + REV-CONTROLADORIA-UI-AZUL-20261209-02 — dados completos por paginação; cabeçalho, campos e botões padronizados em 34px, sem alteração de cálculo.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; consulta paginada por empresa preservada; cabeçalho, campos e botões padronizados visualmente em 2026-12-09."
+      "statusAprovacao": "WIREFRAME E AJUDA AUTORIZADOS PELO PROPRIETARIO EM 2026-11-10; consulta paginada por empresa preservada; revisão visual com controles de 34px em 2026-12-09."
     },
     {
       "path": "src/features/controladoria/PainelRazaoGeral.tsx",
@@ -237,11 +237,11 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "a7f1680548df8ac4cf25b43ae7def5b135e5059c",
+      "sha": "9704bc7ef732ba8f2a29e85f6226b2c118763b7e",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-02 — paginação completa preservada; altura dos botões, foco dos campos e avisos alinhados à paleta azul.",
+      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-03 — paginação completa preservada; inputs e botões padronizados em 34px, foco e avisos na paleta azul.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; revisão visual sem alteração funcional."
+      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; controles de 34px aplicados sem alteração funcional."
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
