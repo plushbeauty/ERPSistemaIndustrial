@@ -2085,19 +2085,19 @@
     },
     {
       "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
-      "sha": "810a8490996576f0427ea79aec874dc4c9358979",
+      "sha": "276f1e0b74fffd5f35ac7b14354664de589700c7",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
     },
     {
       "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
-      "sha": "58f3504632e03d1bff1972be068d7d2c214da94e",
+      "sha": "6be970a3dae77b9c8b8945b8020072e30c22427e",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
     }
   ]
 }
