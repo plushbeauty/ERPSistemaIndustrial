@@ -1365,11 +1365,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeTemplatesInspecao.tsx",
-      "sha": "b7698daa8be8fd03162f8831287a487ea003f593",
+      "sha": "a9a1e82689576871039c3b0aa89e1e7f65111286",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TEMPLATE-INSPECAO-20261108-01 — cadastro, revisão, itens e publicação de templates versionados",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "NOVA TELA AUTORIZADA NA ORDEM DE EXECUÇÃO DE 2026-11-08; gravação por empresa e admin no banco"
+      "revisao": "REV-SGQ-TEMPLATE-INSPECAO-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção estritamente sintática do JSX da listagem de templates; publicação versionada, RLS por empresa e imutabilidade de revisões vigentes preservadas."
     },
     {
       "path": "src/pages/qualidade/sala-rnc.tsx",
