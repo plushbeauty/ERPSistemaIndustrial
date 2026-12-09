@@ -130,6 +130,7 @@ const CadastroDecimais = lazy(() => import('./features/controladoria/CadastroDec
 const PainelLucratividade = lazy(() => import('./features/controladoria/PainelLucratividade'))
 const AssistenteRetificacao = lazy(() => import('./features/controladoria/AssistenteRetificacao'))
 const RetificacaoPedido = lazy(() => import('./features/controladoria/RetificacaoPedido'))
+const FinanceiroRetificacaoAuditavel = lazyPage(() => import('./pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao'), 'FinanceiroRetificacaoAuditavel')
 const AnoFiscal = lazy(() => import('./features/fiscal/AnoFiscal'))
 const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocumental'))
 const ClassificacaoFiscal = lazy(() => import('./features/fiscal/ClassificacaoFiscal'))
@@ -395,6 +396,7 @@ export default function AppEntryV2() {
               <Route path="financeiro/decimais" element={<Navigate to="/pageprincipal/controladoria/cadastro-decimais" replace />} />
               <Route path="financeiro/lucratividade" element={<Navigate to="/pageprincipal/controladoria/lucratividade" replace />} />
               <Route path="financeiro/retificacao" element={<QualityPlanGate><RetificacaoPedido /></QualityPlanGate>} />
+              <Route path="financeiro/retificacao-auditavel" element={<QualityPlanGate><FinanceiroRetificacaoAuditavel /></QualityPlanGate>} />
               <Route path="financeiro/retificacao-assistente" element={<Navigate to="/pageprincipal/controladoria/retificacao-assistente" replace />} />
               <Route path="financeiro/notas-debito" element={<QualityPlanGate><CustomerDnFinanceList /></QualityPlanGate>} />
               <Route path="financeiro/notas-debito-clientes" element={<QualityPlanGate><CustomerDnList /></QualityPlanGate>} />

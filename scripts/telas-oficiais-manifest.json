@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 262,
+  "totalTelas": 263,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -125,19 +125,19 @@
     },
     {
       "path": "src/features/fiscal/AnoFiscal.tsx",
-      "sha": "9294f4ded7e0c3549dfb1511c2c9e4fb76c36d07",
+      "sha": "d6c1db990e1872eb12276d7e58536d7de8619270",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ARQUIVO-RECUPERADO-20261209 — versão completa de exercício fiscal restaurada.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/features/fiscal/AuditoriaDocumental.tsx",
-      "sha": "7b1600f2513e2f51babe67a2b1c8058ec04872b9",
+      "sha": "7144502585bad41f7ca75a48a8304d369a44346b",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-ARQUIVO-RECUPERADO-20261209 — escopo por empresa e confirmação de exclusão reforçados.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/features/fiscal/ClassificacaoFiscal.tsx",
@@ -221,11 +221,11 @@
     },
     {
       "path": "src/features/pcp/RoteiroOperacoes.tsx",
-      "sha": "d354f59092ff3e698678fec83afb4b5f24495e7c",
+      "sha": "adf888532581a5f3e35b030d8d9be2d99ff20a38",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTEIRO-ACESSIBILIDADE-20261104-01 — campos de cadastro recebem nomes acessiveis (aria-label), tempo passa a ser numérico com minimo zero, cabecalhos ganham scope=col, botoes ganham type=button e removido o estilo morto",
+      "revisao": "REV-ROTEIRO-ACESSIBILIDADE-20261104-01 — campos de cadastro recebem nomes acessiveis (aria-label), tempo passa a ser numérico com minimo zero, cabecalhos ganham scope=col, botoes ganham type=button e removido o estilo morto REV-ARQUIVO-RECUPERADO-20261209 — consulta de BOM homologada e componentes restaurados.",
       "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "AJUSTE DE USABILIDADE E ACESSIBILIDADE POR ORDEM DO PROPRIETARIO EM 2026-11-04"
+      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/IndustrialLoginDirect.tsx",
@@ -1045,11 +1045,11 @@
     },
     {
       "path": "src/pages/MRPIndustrial.tsx",
-      "sha": "ea2a1e961fb1740ed28150fcae09c1691422ee3d",
+      "sha": "894462c6999f491dcd3af0eb2202a8eca2eabf37",
       "autor": "FernandoSch",
-      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.",
+      "revisao": "REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP. REV-ARQUIVO-RECUPERADO-20261209 — histórico MRP paginado sem limite arbitrário.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "REVISÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
     {
       "path": "src/pages/NFeEmissao.tsx",
@@ -2098,6 +2098,14 @@
       "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+    },
+    {
+      "path": "src/pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao.tsx",
+      "sha": "2f03bec620ed6070ba811969b3463beba540e043",
+      "autor": "FernandoSch",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01; REV-RECUPERACAO-FIN-RETIFICACAO-20261209-01 — tela recuperada do arquivo; retificação de títulos com histórico imutável separada da retificação de pedidos.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "TELA RECUPERADA E ROTA REGISTRADA POR ORDEM DO PROPRIETÁRIO; CI E VERCEL EM VALIDAÇÃO."
     }
   ]
 }

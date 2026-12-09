@@ -1,5 +1,6 @@
 /**
  * @REVISAO: REV-MRP-SEM-TRUNCAMENTO-20261104-01 — a lista de produtos do seletor parava em 3000 por causa do .limit(): em cadastro maior, itens deixavam de aparecer para o cálculo e o nome caía no código bruto. Passa a usar fetchAllPages, a mesma origem paginada das outras telas de PCP.
+ * @REVISAO: REV-MRP-HISTORICO-SEM-LIMITE-20261209-01 — histórico de execuções também passa a usar fetchAllPages; removido o corte arbitrário de 100 execuções.
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
@@ -30,13 +31,12 @@ export default function MRPIndustrial(){
    const company = await supabase.rpc('erp_current_empresa_id')
    if (company.error || !company.data) throw company.error ?? new Error('Empresa da sessão não identificada.')
    const empresaId = String(company.data)
-   const [p,r]=await Promise.all([
+   const [p,history]=await Promise.all([
     fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,estoque_atual,fabricado',{count:'exact'}).eq('empresa_id',empresaId).eq('ativo',true).order('codigo').range(from,to)),
-    supabase.from('erp_mrp_runs').select('id,produto_raiz_id,quantidade_raiz,demanda_ref,status,created_at').eq('empresa_id',empresaId).order('created_at',{ascending:false}).limit(100)
+    fetchAllPages<Run>((from,to)=>supabase.from('erp_mrp_runs').select('id,produto_raiz_id,quantidade_raiz,demanda_ref,status,created_at',{count:'exact'}).eq('empresa_id',empresaId).order('created_at',{ascending:false}).range(from,to))
    ])
-   if(r.error)throw r.error
-   setProducts(p);setRuns((r.data??[]) as Run[])
-   if(!selectedRun&&r.data?.[0]){setSelectedRun(r.data[0].id);await loadNeeds(r.data[0].id)}
+   setProducts(p);setRuns(history)
+   if(!selectedRun&&history[0]){setSelectedRun(history[0].id);await loadNeeds(history[0].id)}
   }catch(e){setError(e instanceof Error?e.message:'Falha ao carregar MRP.')}finally{setBusy(false)}
  }
  async function loadNeeds(runId:string){
