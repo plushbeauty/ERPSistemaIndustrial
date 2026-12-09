@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Building2, Clock, Mail, Settings, ShieldCheck, UserCog, Users, ClipboardList } from 'lucide-react'
+import { BarChart3, Gauge, BookOpen, Building2, Clock, Mail, Settings, ShieldCheck, UserCog, Users, ClipboardList } from 'lucide-react'
 import type { SectorTabletItem } from './types'
 export const rhDiretoria: readonly SectorTabletItem[] = [
   { label: 'Painel da Diretoria', description: 'Indicadores e visão executiva.', route: '/pageprincipal/relatorios', icon: BarChart3 },
