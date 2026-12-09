@@ -5,6 +5,7 @@
  * @STATUS_APROVACAO: NOVA ROTA AUTORIZADA PELO PROPRIETÁRIO; documentos e contagens consultados por empresa
  */
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { FileCheck2, FileText, Folder, History, Printer, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import DocumentosQualidadeControle from '../DocumentosQualidadeControle'
 import { supabase } from '../../lib/supabaseClient'
@@ -80,7 +81,7 @@ export default function ControleDocumentosListaMestra() {
     <main className="min-h-full space-y-2 bg-[#F4F8FA] p-3 text-slate-900">
       <header className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-200 bg-white p-2">
         <div className="flex items-center gap-2"><FileText className="text-[#1386A8]" size={26}/><div><p className="text-[9px] font-bold uppercase tracking-wide text-slate-500">Qualidade · GED · ISO 9001</p><h1 className="text-lg font-extrabold">Controle de Documentos e Lista Mestra SGQ</h1><p className="text-xs text-slate-600">Pastas, revisões e documentos controlados por setor.</p></div></div>
-        <div className="flex items-center gap-2"><span className="inline-flex h-[30px] items-center gap-1 rounded-[2px] bg-emerald-50 px-2 text-[10px] font-bold text-emerald-800"><ShieldCheck size={13}/> ISO 9001 · {docs.length} documento(s)</span><button type="button" onClick={() => void carregar()} className={btn}><RefreshCw size={13}/>Atualizar</button></div>
+        <div className="flex flex-wrap items-center gap-2"><span className="inline-flex h-[30px] items-center gap-1 rounded-[2px] bg-emerald-50 px-2 text-[10px] font-bold text-emerald-800"><ShieldCheck size={13}/> ISO 9001 · {docs.length} documento(s)</span><Link to="/pageprincipal/qualidade/lista-mestre-a4" className={btn}>Lista Mestra A4 homologada</Link><button type="button" onClick={() => void carregar()} className={btn}><RefreshCw size={13}/>Atualizar</button></div>
       </header>
 
       <nav className="flex flex-wrap gap-1 rounded-[2px] border border-slate-200 bg-slate-100 p-1" role="tablist" aria-label="Abas da Lista Mestra SGQ">
