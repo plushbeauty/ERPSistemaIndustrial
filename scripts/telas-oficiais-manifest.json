@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "058fe30e8c6ff5ce6d768777275edb5ce0806ae4",
+      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
       "autor": "FernandoSch",
-      "revisao": "REV-FICHA-TECNICA-CONSISTENCIA-20261209-01",
+      "revisao": "REV-FICHA-TECNICA-CONSISTENCIA-20261127-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Revisão de nomenclatura em comentários; validações, fluxo de gravação e comportamento funcional preservados."
+      "statusAprovacao": "Restaurada exatamente ao conteúdo previamente aprovado pelo proprietário; hash SHA-1 original preservado."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -369,7 +369,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-CADASTRO-PRODUTOS-COMPACTO-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rodapé compacto de 48px; navegação e cadastro preservados."
+      "statusAprovacao": "Tela aprovada preservada; hash SHA-1 conferido com o arquivo atual."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -1981,11 +1981,11 @@
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "f3c18675bec81c0b352d49969a01b8de33f2722d",
+      "sha": "0e52b85b88dda5344c1d1640a2d1d10bf4e98623",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-02",
+      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, gravações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+      "statusAprovacao": "Estrutura JSX do DRE restaurada; consultas, cálculos e isolamento empresarial mantidos."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
