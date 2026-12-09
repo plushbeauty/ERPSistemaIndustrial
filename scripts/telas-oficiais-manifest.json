@@ -1957,19 +1957,19 @@
     },
     {
       "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
-      "sha": "e170c4318ae897871840501ffcc480748a2fd6f8",
+      "sha": "130a178377f943496ff93ccc8e8dee810c90ca27",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-CENTRO-CUSTOS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
-      "sha": "b4bde3ea909a813aa31796b1a1ca11782b20268c",
+      "sha": "89ae167ad957d281a7e9fee1eeddac38fd662df4",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-CONCILIACAO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
@@ -1981,11 +1981,11 @@
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "0e52b85b88dda5344c1d1640a2d1d10bf4e98623",
+      "sha": "8e674c343fff085addad8ac58739da6edd7ea4f0",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-02",
+      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-03",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX do DRE restaurada; consultas, cálculos e isolamento empresarial mantidos."
+      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
