@@ -1933,19 +1933,19 @@
     },
     {
       "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "a2c86ddaba4f11761c45a78a098ca3b417fed27a",
+      "sha": "52463a87eb7608be14b484634b8b4fb8fd1a345b",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-MODAL-20261209-02",
+      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
     },
     {
       "path": "src/styles/sector-tablet.css",
-      "sha": "455d60db98f7923a1df8fcf69fba1edfb3ce99b6",
+      "sha": "b4a3f593a496f99989df107fc65fec949f293fcf",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
