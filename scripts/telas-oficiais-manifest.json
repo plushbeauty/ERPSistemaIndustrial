@@ -1973,11 +1973,11 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "9f72f89fe821c02e673b7caa1388cb886a97e328",
+      "sha": "44fcb210c016e832109c4c103280420c47d4bfbd",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-CUSTO-PADRAO-20261209-01",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando cálculo BOM, custo hora, formação de preço, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
