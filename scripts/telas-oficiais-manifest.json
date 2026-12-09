@@ -237,11 +237,11 @@
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
-      "sha": "a805c59b49104fb6ac18e162faf69be8ef3a2865",
+      "sha": "a7f1680548df8ac4cf25b43ae7def5b135e5059c",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-01 — paginação completa preservada e ação Baixar alinhada à altura padrão dos demais botões.",
+      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 + REV-FINANCEIRO-CONTROLES-20261209-02 — paginação completa preservada; altura dos botões, foco dos campos e avisos alinhados à paleta azul.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; ajuste visual sem alteração funcional."
+      "statusAprovacao": "PADRÃO DE ABERTURA APLICADO EM 2026-10-30; paginação completa, RLS e RPCs preservados; revisão visual sem alteração funcional."
     },
     {
       "path": "src/pages/AccessControlSettings.tsx",
