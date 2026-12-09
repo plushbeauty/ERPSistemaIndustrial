@@ -135,7 +135,7 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
-  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '04f608069b9e2a563d6cf1b3fc6a18d895515961', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '1d922448e580060afaffdacc838c71d8d83a66b1', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/types.ts', sha: 'cd74b0a1c4976cf9354d74e2eb366e36aea89550', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/qualidade.ts', sha: 'f43d334f162762a2c51eaa8de3c07f584fc2d3e0', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/pcp.ts', sha: '923e80b69b7ccecdd4ba46f5dd007cd2cf50be50', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
