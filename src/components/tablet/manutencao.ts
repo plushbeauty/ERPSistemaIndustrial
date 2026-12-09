@@ -1,3 +1,10 @@
-import {CalendarDays,ClipboardList,Gauge,Wrench} from 'lucide-react'
-import type {SectorTabletItem} from './types'
-export const manutencao:readonly SectorTabletItem[]=[{label:'Central manutenção',description:'Visão geral de ativos.',route:'/pageprincipal/manutencao',icon:Wrench},{label:'Ordens de serviço',description:'Ordens corretivas.',route:'/pageprincipal/manutencao/ordens',icon:ClipboardList},{label:'Preventiva / preditiva',description:'Rotina específica sem tela própria.',route:null,icon:CalendarDays,badge:'Aguardando Banco'},{label:'Cronograma',description:'Programação de manutenção.',route:'/pageprincipal/manutencao/cronograma',icon:CalendarDays},{label:'Indicadores',description:'Disponibilidade e indicadores.',route:'/pageprincipal/manutencao/indicadores',icon:Gauge},{label:'Moldes',description:'Moldes e ferramentaria.',route:'/pageprincipal/moldes-injecao',icon:Wrench},{label:'OEE',description:'Eficiência de equipamentos.',route:'/pageprincipal/pcp/dashboard-oee',icon:Gauge}]
+import { CalendarDays, ClipboardList, Gauge, Wrench } from 'lucide-react'
+import type { SectorTabletItem } from './types'
+export const manutencao: readonly SectorTabletItem[] = [
+  { label: 'Central de Manutenção', description: 'Visão geral dos ativos e rotinas de manutenção.', route: '/pageprincipal/manutencao', icon: Wrench },
+  { label: 'Ordens de Manutenção', description: 'Ordens corretivas e acompanhamento de serviços.', route: '/pageprincipal/manutencao/ordens', icon: ClipboardList },
+  { label: 'Cronograma', description: 'Programação das atividades de manutenção.', route: '/pageprincipal/manutencao/cronograma', icon: CalendarDays },
+  { label: 'Indicadores', description: 'Disponibilidade e indicadores dos equipamentos.', route: '/pageprincipal/manutencao/indicadores', icon: Gauge },
+  { label: 'Moldes', description: 'Gestão de moldes e ferramentaria.', route: '/pageprincipal/moldes-injecao', icon: Wrench },
+  { label: 'OEE', description: 'Eficiência global dos equipamentos.', route: '/pageprincipal/pcp/dashboard-oee', icon: Gauge },
+]
