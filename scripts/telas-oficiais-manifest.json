@@ -21,7 +21,7 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "371842d00d8183e00e9858ecd97f8fab4b93d41e",
+      "sha": "d33cd4fb7efd551d85eae10db9269a175937de75",
       "autor": "FernandoSch",
       "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08",
       "aprovadaEm": "2026-11-03",
@@ -333,11 +333,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/HelpListagemProdutos.tsx",
-      "sha": "8c71d8dd8e7543d54e3b40bb354d053a3287bd4c",
+      "sha": "09b1e1eedf7c9a9f5095914a543211aef23e9cc8",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-AJUDA-PRODUTOS-RETORNO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Link de retorno à listagem do cadastro de produtos."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpParametrosCodigo.tsx",
@@ -349,11 +349,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ImpressaoEtiquetas.tsx",
-      "sha": "f0f99a22332a4ca17b800dd3f8b1b122827461ac",
+      "sha": "2c937edef6e28cb96f1eba14ca777939d09aeb52",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-ETIQUETAS-COMPACTAS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Controles de 30px e cartões compactos; geração ZPL real preservada."
     },
     {
       "path": "src/pages/cadastro-produtos/ListagemProdutos.tsx",
@@ -365,11 +365,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx",
-      "sha": "0b7ecae81a6d3cf88f0007273a90953e0bf39fd7",
+      "sha": "e092cab0757f129303570d34e8a3e28c7553fde6",
       "autor": "FernandoSch",
-      "revisao": "REV-PRODUTOS-TELA-UNICA-20261104-01 — vira a tela principal de /cadastros/produtos; abre a aba pela URL (?aba=) para absorver as rotas antigas de ficha técnica e de parâmetros — CABECALHO TSX RESTAURADO EM 2026-12-05",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REPARO SINTATICO MINIMO: restaurado delimitador inicial /** do comentário de autoria; nenhuma lógica funcional alterada. Hash atualizado para o conteúdo corrigido; type-check pendente."
+      "revisao": "REV-CADASTRO-PRODUTOS-COMPACTO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rodapé compacto de 48px; navegação e cadastro preservados."
     },
     {
       "path": "src/pages/cadastro-produtos/ParametrosCodigo.tsx",
@@ -1786,6 +1786,30 @@
       "revisao": "REV-RPNC-CSS-CARIMBO-20261103-01 — carimbo de autoria/aprovacao exigido pelo manifesto de telas; nenhuma regra visual foi tocada",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
+    },
+    {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "d91f7015f42130b575d6a77ef5ed298e9b30b7c8",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Permissão vendas, KPIs, stepper, tabela densa e impressão A4; RPCs existentes preservadas."
+    },
+    {
+      "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
+      "sha": "ecafdb7601e38dcc397186e07a0ecd4319eba423",
+      "autor": "FernandoSch",
+      "revisao": "REV-SGQ-EDITOR-IT-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Editor SGQ por rota dedicada; backend de revisão e impressão oficial preservado."
+    },
+    {
+      "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
+      "sha": "c45b98c4242f22264436cd8b89ac5177f3c214ec",
+      "autor": "FernandoSch",
+      "revisao": "REV-SGQ-LISTA-MESTRA-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Lista mestra SGQ por rota dedicada; consultas e ações oficiais preservadas."
     }
   ]
 }

@@ -36,17 +36,17 @@ export default function ImpressaoEtiquetas() {
   return (
     <section className="space-y-5">
       <div><p className="text-xs font-black tracking-[.2em] text-blue-700">IDENTIFICAÇÃO</p><h2 className="text-2xl font-black text-slate-900">Código de Barras</h2><p className="text-sm font-semibold text-slate-500">Geração ZPL real para a ponte de impressão.</p></div>
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div className="rounded-[2px] border border-slate-200 bg-white p-3 shadow-xl">
         <div className="grid gap-5 md:grid-cols-2">
-          <label className="grid gap-2 text-xs font-black text-slate-700">Produto<select className="min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 font-semibold text-slate-900" value={id} onChange={e => setId(e.target.value)}><option value="">Selecione…</option>{p.map(x => <option key={x.id} value={x.id}>{x.codigo} · {x.nome}</option>)}</select></label>
-          <label className="grid gap-2 text-xs font-black text-slate-700">Quantidade<input className="min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 font-semibold text-slate-900" type="number" min={1} max={100} value={n} onChange={e => setN(Math.max(1, Math.min(100, Number(e.target.value) || 1)))} /></label>
+          <label className="grid gap-2 text-xs font-black text-slate-700">Produto<select className="h-[30px] rounded-[2px] border border-slate-300 bg-white px-3 font-semibold text-slate-900" value={id} onChange={e => setId(e.target.value)}><option value="">Selecione…</option>{p.map(x => <option key={x.id} value={x.id}>{x.codigo} · {x.nome}</option>)}</select></label>
+          <label className="grid gap-2 text-xs font-black text-slate-700">Quantidade<input className="h-[30px] rounded-[2px] border border-slate-300 bg-white px-3 font-semibold text-slate-900" type="number" min={1} max={100} value={n} onChange={e => setN(Math.max(1, Math.min(100, Number(e.target.value) || 1)))} /></label>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <button type="button" disabled={!z} onClick={() => void copy()} className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-blue-700 px-5 font-black text-white shadow-md hover:bg-blue-800 disabled:opacity-50"><Copy size={18} /> COPIAR ZPL</button>
-          <button type="button" disabled={!z} onClick={download} className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 font-black text-slate-800 shadow-sm hover:bg-slate-50 disabled:opacity-50"><Download size={18} /> BAIXAR ZPL</button>
+          <button type="button" disabled={!z} onClick={() => void copy()} className="inline-flex h-[30px] items-center gap-2 rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white hover:bg-[#0d2f40] disabled:opacity-50"><Copy size={18} /> COPIAR ZPL</button>
+          <button type="button" disabled={!z} onClick={download} className="inline-flex h-[30px] items-center gap-2 rounded-[2px] border border-slate-300 bg-white px-5 font-black text-slate-800 shadow-sm hover:bg-slate-50 disabled:opacity-50"><Download size={18} /> BAIXAR ZPL</button>
         </div>
-        {msg && <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 font-bold text-emerald-800">{msg}</p>}
-        <pre className="mt-5 max-h-96 overflow-auto rounded-2xl bg-slate-950 p-5 text-xs text-cyan-100">{z || 'Selecione um produto para gerar o ZPL.'}</pre>
+        {msg && <p className="mt-4 rounded-[2px] border border-emerald-200 bg-emerald-50 p-3 font-bold text-emerald-800">{msg}</p>}
+        <pre className="mt-5 max-h-96 overflow-auto rounded-2xl bg-slate-950 p-3 text-xs text-cyan-100">{z || 'Selecione um produto para gerar o ZPL.'}</pre>
       </div>
     </section>
   )

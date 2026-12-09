@@ -67,7 +67,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Editor de Documentos do SGQ', description: 'Emissão e revisão do corpo textual do procedimento.', route: '/pageprincipal/qualidade/ged-documentos', icon: PenTool },
   { label: 'Procedimentos e PDFs', description: 'Consulta de procedimentos e documentos PDF.', route: '/pageprincipal/qualidade/procedimentos', icon: BookOpenCheck },
   { label: 'Lista mestra de documentos', description: 'Índice de documentos controlados do SGQ.', route: '/pageprincipal/qualidade/lista-mestre', icon: ListChecks },
-  { label: 'Instruções de trabalho', description: 'Editor das instruções operacionais controladas.', route: '/pageprincipal/qualidade/editor-it', icon: PenTool },
+  { label: 'Instruções de trabalho', description: 'Editor SGQ com seções de instrução, revisão controlada e impressão A4.', route: '/pageprincipal/qualidade/editor-it', icon: PenTool },
   { label: 'Assinatura de instruções', description: 'Colaboradores que leram e assinaram a instrução de trabalho.', route: '/pageprincipal/qualidade/assinatura-it', icon: Signature },
   { label: 'Auditorias da Qualidade', description: 'Programa de auditorias por norma, com constatações ligadas às RPNCs.', route: '/pageprincipal/qualidade/auditorias', icon: ClipboardCheck },
   { label: 'Auditorias internas da planta', description: 'Roteiro de auditoria interna por área da planta.', route: '/pageprincipal/qualidade/auditorias-planta', icon: Building2 },

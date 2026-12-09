@@ -111,6 +111,7 @@ const menus: MenuItem[] = [
     { label: 'Tablet Fiscal (painel flutuante)', route: '/pageprincipal/fiscal', icon: Monitor, action: 'moduleTablet', tabletKey: 'fiscal' }  ] },  { label: 'Central de Ajuda', route: '/pageprincipal/ajuda', icon: CircleHelp },  { label: 'Vendas', route: '/pageprincipal/vendas', icon: ShoppingCart, children: [
     { label: 'Dashboard comercial', route: '/pageprincipal/vendas' },
     { label: 'Status do pedido', route: '/pageprincipal/vendas/status' },
+    { label: 'Pedidos e faturamento', route: '/pageprincipal/vendas/pedidos-faturamento' },
     { label: 'Novo pedido', route: '/pageprincipal/vendas/novo-pedido' },
     { label: 'PDV / venda rápida', route: '/pageprincipal/vendas/pdv' },
     { label: 'Catálogo digital', route: '/pageprincipal/vendas/catalogo-digital' },

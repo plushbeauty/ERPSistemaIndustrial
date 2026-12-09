@@ -141,6 +141,9 @@ const AtivarAcesso = lazyPage(() => import('./pages/AtivarAcesso'), 'AtivarAcess
 const RecuperarSenha = lazyPage(() => import('./pages/RecuperarSenha'), 'RecuperarSenha')
 const TabletDashboard = lazyPage(() => import('./pages/TabletDashboard'), 'TabletDashboard')
 const DashboardComercial = lazyPage(() => import('./pages/DashboardComercial'), 'DashboardComercial')
+const ComercialPedidosFaturamento = lazyPage(() => import('./pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento'), 'ComercialPedidosFaturamento')
+const EditorDocumentoSGQ = lazyPage(() => import('./pages/qualidade/EditorDocumentoSGQ'), 'EditorDocumentoSGQ')
+const ControleDocumentosListaMestra = lazyPage(() => import('./pages/qualidade/ControleDocumentosListaMestra'), 'ControleDocumentosListaMestra')
 const VendasPDV = lazyPage(() => import('./pages/VendasPDV'), 'VendasPDV')
 const VendasTablet = lazyPage(() => import('./pages/VendasTablet'), 'VendasTablet')
 const PedidoVendaCompleto = lazyPage(() => import('./pages/NovoPedido'), 'NovoPedido')
@@ -407,6 +410,7 @@ export default function AppEntryV2() {
               <Route path="financeiro/contas-receber" element={<QualityPlanGate><FinanceiroContasReceber kind="RECEBER" /></QualityPlanGate>} />
               <Route path="financeiro/caixa" element={<QualityPlanGate><FinanceiroDashboardCaixa /></QualityPlanGate>} />
               <Route path="vendas/status" element={<VendasCentral />} />
+              <Route path="vendas/pedidos-faturamento" element={<QualityPlanGate><ComercialPedidosFaturamento /></QualityPlanGate>} />
               <Route path="vendas/pedido/:id" element={<VendasPedidoStatus />} />
               <Route path="vendas/catalogo-digital/gestao" element={<VendasCatalogoDigitalGestao />} />
               <Route path="vendas/clientes" element={<VendasClientesPage />} />
@@ -539,6 +543,8 @@ export default function AppEntryV2() {
               <Route path="usuarios" element={<UsuariosAdmin />} />
               <Route path="configuracoes-adm/*" element={<ConfiguracoesADMPage />} />
               <Route path="documentos-qualidade" element={<QualityPlanGate><DocumentosQualidadeControle /></QualityPlanGate>} />
+              <Route path="qualidade/editor-it" element={<QualityPlanGate><EditorDocumentoSGQ /></QualityPlanGate>} />
+              <Route path="qualidade/lista-mestre" element={<QualityPlanGate><ControleDocumentosListaMestra /></QualityPlanGate>} />
               <Route path="recebimento-materiais" element={<RecebimentoMateriais />} />
               <Route path="manual-usuario" element={<ManualUsuario />} />
               <Route path="industrial/modulo-mestre" element={<QualityPlanGate><ModuloMestreIndustrial /></QualityPlanGate>} />

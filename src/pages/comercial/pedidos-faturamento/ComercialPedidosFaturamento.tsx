@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-09
+ * @REVISAO: REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-01 — pedido, PCP, faturamento integrado e impressão A4
+ * @STATUS_APROVACAO: ROTA COMERCIAL AUTORIZADA; gravação por RPC e escopo empresarial preservados
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
@@ -66,8 +72,8 @@ export default function ComercialPedidosFaturamento() {
         if (!userRow?.empresa_id) throw new Error('Nenhuma empresa ativa vinculada ao usuário.')
 
         const [{ data: permView }, { data: permEdit }] = await Promise.all([
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'visualizar' }),
-          supabase.rpc('erp_has_permission', { p_modulo: 'pcp', p_acao: 'editar' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'vendas', p_acao: 'visualizar' }),
+          supabase.rpc('erp_has_permission', { p_modulo: 'vendas', p_acao: 'editar' }),
         ])
 
         if (permView !== true) throw new Error('Perfil sem permissão para acessar Comercial & Faturamento.')
@@ -218,159 +224,18 @@ export default function ComercialPedidosFaturamento() {
     .reduce((acc, p) => acc + (Number(p.valor_total) || 0), 0)
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
-
-      {/* Barra Superior */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="com-busca">Nº Pedido / Cliente / Produto</label>
-            <input
-              id="com-busca"
-              type="text"
-              value={filtroBusca}
-              onChange={(e) => setFiltroBusca(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void carregarPedidos()}
-              style={{ width: 250 }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <label htmlFor="com-status">Status Pedido</label>
-            <select id="com-status" value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ width: 170 }}>
-              <option value="TODOS">Todos</option>
-              <option value="ABERTO">Aberto</option>
-              <option value="EM_PRODUCAO">Em Produção (OP)</option>
-              <option value="PRONTO_FATURAR">Pronto p/ Faturar</option>
-              <option value="FATURADO">Faturado</option>
-            </select>
-          </div>
-        </div>
-
-        <button type="button" className="erp-btn-primary" onClick={() => setNovoPvAberto((v) => !v)} disabled={!canEdit} style={{ width: 180 }}>
-          + Novo Pedido de Venda
-        </button>
-      </section>
-
-Use o código com cuidado.
-{/* Painel Inline Novo Pedido de Venda */}
-{novoPvAberto && (
-<h3 style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>Novo Pedido de Venda
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nº Pedido *
-<input id="pv-num" type="text" value={pvNumero} onChange={(e) => setPvNumero(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Cliente *
-<input id="pv-cli" type="text" value={pvCliente} onChange={(e) => setPvCliente(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Produto *
-<input id="pv-prod" type="text" value={pvProdutoCodigo} onChange={(e) => setPvProdutoCodigo(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Quantidade *
-<input id="pv-qtd" type="number" step="any" min="0" value={pvQuantidade} onChange={(e) => setPvQuantidade(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Preço Unitário (R$)
-<input id="pv-vunit" type="number" step="0.01" min="0" value={pvValorUnitario} onChange={(e) => setPvValorUnitario(e.target.value)} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Prazo Entrega
-<input id="pv-ent" type="date" value={pvDataEntrega} onChange={(e) => setPvDataEntrega(e.target.value)} />
-
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={() => setNovoPvAberto(false)}>Cancelar
-<button type="button" className="erp-btn-primary" onClick={() => void salvarNovoPedidoVenda()} disabled={saving}>Salvar Pedido
-
-)}
-{/* 4 KPIs */}
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos em Carteira
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{pedidosAbertos}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Valor em Carteira (R$)
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(carteiraVendasValor)}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Pedidos Faturados
-<strong style={{ fontSize: 24, color: '#123b50', marginTop: 4 }}>{faturadosCount}
-
-<article className="pcp-dash-card" style={{ height: 92, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-<span style={{ color: '#5d7482', fontSize: 12, fontWeight: 600 }}>Total Faturado (R$)
-<strong style={{ fontSize: 22, color: '#123b50', marginTop: 4 }}>{formatBRL(faturadoTotalValor)}
-{/* Split Principal */}
-{/* Coluna Esquerda: Carteira de Pedidos de Venda */}
-<div className="pcp-modern-panel" style={{ flex: 1.15, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Carteira de Pedidos de Venda
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{pedidos.length === 0 ? (
-) : (
-pedidos.map((pv) => {
-const isSelected = selectedPedido?.id === pv.id
-return (
-)})
-)}
-
-Nº PV	Cliente	Produto	Qtd.	Total (R$)	OP / NF-e	Status
-{loading ? 'Carregando pedidos de venda...' : 'Nenhum pedido de venda cadastrado'}
-{pv.numero_pv}
-	{pv.cliente_nome}	{pv.produto_codigo} - {pv.produto_descricao}	{pv.quantidade_pedida}	{formatBRL(pv.valor_total)}	{pv.nota_fiscal_emitida ? NF ${pv.nota_fiscal_emitida} : pv.ordem_producao_gerada ?? '-'}	{pv.status}
-
-{/* Coluna Direita: Programação PCP & Faturamento NF-e */}
-<div className="pcp-modern-panel" style={{ flex: 0.85, minWidth: 320, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Integração PCP & Faturamento (NF-e)
-<div style={{ padding: '8px 12px', border: '1px solid #d3e3ea', borderRadius: 6, background: '#f4fbfd', fontSize: 12, fontWeight: 700 }}>
-{selectedPedido
-? PV ${selectedPedido.numero_pv} • ${selectedPedido.cliente_nome} (${formatBRL(selectedPedido.valor_total)})
-: 'Selecione um pedido de venda na lista ao lado'}
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Número NF-e Saída *
-<input id="fat-nf" type="text" value={fatNumeroNf} onChange={(e) => setFatNumeroNf(e.target.value)} disabled={!selectedPedido || selectedPedido.status === 'FATURADO'} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Lote Expedição (Estoque)
-<input id="fat-lote" type="text" value={fatLoteExpedicao} onChange={(e) => setFatLoteExpedicao(e.target.value)} disabled={!selectedPedido || selectedPedido.status === 'FATURADO'} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Vencimento Título Contas a Receber *
-<input id="fat-venc" type="date" value={fatVencimentoReceber} onChange={(e) => setFatVencimentoReceber(e.target.value)} disabled={!selectedPedido || selectedPedido.status === 'FATURADO'} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Observações Faturamento / Expedição
-<textarea id="fat-obs" rows={3} value={fatObservacoes} onChange={(e) => setFatObservacoes(e.target.value)} disabled={!selectedPedido || selectedPedido.status === 'FATURADO'} />
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-<button
-type="button"
-className="erp-btn-secondary"
-onClick={() => void gerarOpDoPedido()}
-disabled={!canEdit || !selectedPedido || Boolean(selectedPedido.ordem_producao_gerada) || selectedPedido.status === 'FATURADO' || saving}
-style={{ width: '100%' }}
->
-{selectedPedido?.ordem_producao_gerada
-? OP Já Gerada: ${selectedPedido.ordem_producao_gerada}
-: 'Gerar Ordem de Produção (PCP)'}
-<button
-type="button"
-className="erp-btn-primary"
-onClick={() => void faturarPedidoIntegrado()}
-disabled={!canEdit || !selectedPedido || selectedPedido.status === 'FATURADO' || saving}
-style={{ width: '100%' }}
->
-Emitir NF-e + Baixar Estoque + Gerar Receber
-
-
-
-
-)
+    <main className="space-y-3 text-[#123B50]">
+      <style>{`@media print{.no-print{display:none!important}.print-only{display:block!important}body{background:#fff!important}.print-table{width:100%;border-collapse:collapse}.print-table th{background:#123B50!important;color:#fff!important}.print-table th,.print-table td{border:1px solid #94a3b8;padding:6px;text-align:left}} @media screen{.print-only{display:none}}`}</style>
+      <header className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-200 bg-white p-3"><div><p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Comercial · Vendas</p><h1 className="text-base font-bold">Pedidos e Faturamento</h1><p className="text-xs text-slate-600">Pedidos, programação de produção e faturamento integrado.</p></div><button type="button" onClick={()=>window.print()} className="no-print h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white">Imprimir pedido A4</button></header>
+      {error&&<div role="alert" className="rounded-[2px] border border-red-200 bg-red-50 p-2 text-xs text-red-800">{error}</div>}
+      <section className="no-print grid grid-cols-2 gap-2 md:grid-cols-4">{[['Pedidos em carteira',String(pedidosAbertos)],['Valor em carteira',formatBRL(carteiraVendasValor)],['Faturados',String(faturadosCount)],['Total faturado',formatBRL(faturadoTotalValor)]].map(([label,value])=><article key={label} className="rounded-[2px] border border-slate-200 bg-white p-2"><p className="text-[9px] font-bold uppercase text-slate-500">{label}</p><strong className="text-sm">{value}</strong></article>)}</section>
+      <section className="no-print rounded-[2px] border border-slate-200 bg-white p-2"><ol className="grid grid-cols-2 gap-1 text-[10px] font-bold sm:grid-cols-5">{['Aberto','Em produção','Pronto para faturar','Faturado','Cancelado'].map((label,index)=><li key={label} className={`rounded-[2px] border px-2 py-1 ${index===0?'border-[#123B50] bg-[#123B50] text-white':'border-slate-200 bg-slate-50 text-slate-600'}`}>{index+1}. {label}</li>)}</ol></section>
+      <section className="no-print flex flex-wrap items-end gap-2 rounded-[2px] border border-slate-200 bg-white p-2"><label className="grid gap-1 text-[9px] font-bold uppercase">Pedido / cliente / produto<input className="h-[30px] w-64 rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroBusca} onChange={e=>setFiltroBusca(e.target.value)} onKeyDown={e=>e.key==='Enter'&&void carregarPedidos()}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Status<select className="h-[30px] rounded-[2px] border border-slate-300 px-2 text-xs normal-case" value={filtroStatus} onChange={e=>setFiltroStatus(e.target.value)}><option value="TODOS">Todos</option><option value="ABERTO">Aberto</option><option value="EM_PRODUCAO">Em Produção</option><option value="PRONTO_FATURAR">Pronto para faturar</option><option value="FATURADO">Faturado</option><option value="CANCELADO">Cancelado</option></select></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white" onClick={()=>void carregarPedidos()}>Atualizar</button><button className="h-[30px] rounded-[2px] border border-[#123B50] px-3 text-xs font-bold" onClick={()=>setNovoPvAberto(v=>!v)} disabled={!canEdit}>Novo pedido</button></section>
+      {novoPvAberto&&<section className="no-print grid gap-2 rounded-[2px] border border-slate-200 bg-white p-3 md:grid-cols-3"><h2 className="md:col-span-3 text-sm font-bold">Novo Pedido de Venda</h2>{[['Nº pedido',pvNumero,setPvNumero],['Cliente',pvCliente,setPvCliente],['Produto',pvProdutoCodigo,setPvProdutoCodigo]].map(([label,value,setter])=><label key={String(label)} className="grid gap-1 text-[9px] font-bold uppercase">{String(label)}<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={String(value)} onChange={e=>(setter as (v:string)=>void)(e.target.value)}/></label>)}<label className="grid gap-1 text-[9px] font-bold uppercase">Quantidade<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" value={pvQuantidade} onChange={e=>setPvQuantidade(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Preço unitário<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="number" min="0" step="0.01" value={pvValorUnitario} onChange={e=>setPvValorUnitario(e.target.value)}/></label><label className="grid gap-1 text-[9px] font-bold uppercase">Entrega prevista<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={pvDataEntrega} onChange={e=>setPvDataEntrega(e.target.value)}/></label><button className="h-[30px] rounded-[2px] bg-[#123B50] px-3 text-xs font-bold text-white md:col-span-3" disabled={saving||!canEdit} onClick={()=>void salvarNovoPedidoVenda()}>Salvar pedido</button></section>}
+      <div className="grid gap-3 xl:grid-cols-[1.5fr_1fr]"><section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white"><h2 className="border-b px-3 py-2 text-sm font-bold">Carteira de Pedidos de Venda {loading?'· carregando':''}</h2><div className="overflow-x-auto"><table className="w-full min-w-[780px] border-collapse text-xs"><thead className="bg-[#123B50] text-left text-white"><tr className="h-[30px]"><th className="px-2">Nº PV</th><th className="px-2">Cliente</th><th className="px-2">Produto</th><th className="px-2">Qtd.</th><th className="px-2">Entrega</th><th className="px-2">Total</th><th className="px-2">OP / NF-e</th><th className="px-2">Status</th></tr></thead><tbody>{pedidos.map(pv=><tr key={pv.id} onClick={()=>selecionarPedido(pv)} className={`h-[30px] cursor-pointer border-b ${selectedPedido?.id===pv.id?'bg-sky-50':'hover:bg-slate-50'}`}><td className="px-2 font-bold">{pv.numero_pv}</td><td className="px-2">{pv.cliente_nome}</td><td className="px-2">{pv.produto_codigo} · {pv.produto_descricao}</td><td className="px-2">{pv.quantidade_pedida}</td><td className="px-2">{pv.data_entrega_prevista??'—'}</td><td className="px-2">{formatBRL(pv.valor_total)}</td><td className="px-2">{pv.nota_fiscal_emitida?('NF '+pv.nota_fiscal_emitida):(pv.ordem_producao_gerada??'—')}</td><td className="px-2">{pv.status}</td></tr>)}</tbody></table>{!pedidos.length&&<p className="p-4 text-center text-xs">{loading?'Carregando pedidos…':'Nenhum pedido encontrado.'}</p>}</div></section>
+      <section className="no-print rounded-[2px] border border-slate-200 bg-white p-3"><h2 className="mb-2 text-sm font-bold">PCP e Faturamento integrado</h2><p className="mb-2 text-xs">{selectedPedido?('PV '+selectedPedido.numero_pv+' · '+selectedPedido.cliente_nome+' · '+formatBRL(selectedPedido.valor_total):'Selecione um pedido na tabela.')}</p><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">NF-e<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatNumeroNf} onChange={e=>setFatNumeroNf(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Lote expedição<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatLoteExpedicao} onChange={e=>setFatLoteExpedicao(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Vencimento receber<input className="h-[30px] rounded-[2px] border px-2 text-xs" type="date" value={fatVencimentoReceber} onChange={e=>setFatVencimentoReceber(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><label className="mb-2 grid gap-1 text-[9px] font-bold uppercase">Observações<input className="h-[30px] rounded-[2px] border px-2 text-xs" value={fatObservacoes} onChange={e=>setFatObservacoes(e.target.value)} disabled={!selectedPedido||selectedPedido.status==='FATURADO'}/></label><div className="flex flex-wrap gap-2"><button className="h-[30px] rounded-[2px] border border-[#123B50] px-2 text-xs font-bold" onClick={()=>void gerarOpDoPedido()} disabled={!canEdit||!selectedPedido||Boolean(selectedPedido.ordem_producao_gerada)||selectedPedido.status==='FATURADO'||saving}>Gerar OP</button><button className="h-[30px] rounded-[2px] bg-[#123B50] px-2 text-xs font-bold text-white" onClick={()=>void faturarPedidoIntegrado()} disabled={!canEdit||!selectedPedido||selectedPedido.status==='FATURADO'||saving}>Faturar integrado</button></div></section></div>
+      <section className="print-only"><header><strong>SYSNQRA ERP INDUSTRIAL · PLASTIBOR</strong><h1>Pedido de Venda {selectedPedido?.numero_pv??''}</h1><p>Emitido em {new Date().toLocaleString('pt-BR')} · Status {selectedPedido?.status??'—'}</p></header>{selectedPedido&&<><p>Cliente: {selectedPedido.cliente_nome}</p><table className="print-table"><thead><tr><th>Produto</th><th>Quantidade</th><th>Entrega prevista</th><th>Preço unitário</th><th>Total</th></tr></thead><tbody><tr><td>{selectedPedido.produto_codigo} · {selectedPedido.produto_descricao}</td><td>{selectedPedido.quantidade_pedida}</td><td>{selectedPedido.data_entrega_prevista??'—'}</td><td>{formatBRL(selectedPedido.valor_unitario)}</td><td>{formatBRL(selectedPedido.valor_total)}</td></tr></tbody></table><p style={{textAlign:'right',fontWeight:700}}>Total: {formatBRL(selectedPedido.valor_total)}</p><footer style={{display:'flex',justifyContent:'space-around',marginTop:48}}><span>______________________<br/>Comercial</span><span>______________________<br/>Aprovação</span></footer></>}</section>
+    </main>
+  )
+}
 }
