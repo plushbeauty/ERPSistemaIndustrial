@@ -411,9 +411,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
                     <div className="erp-windows-start-footer"><UserRound size={13} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span><button type="button" title="Sair da sessão" onClick={() => void logout()}><LogOut size={13} /> Sair</button></div>
                   </section>}
                 </div>
-        <button type="button" className="erp-taskbar-modules" onClick={() => { setModuleSearch(''); setStartMenuOpen(value => !value); setOpenMenu(null) }}>
-          <Boxes size={14} /><span>Módulos</span>
-        </button>
                 <label className="erp-windows-quick-search">
                   <Search size={14} />
                   <input value={moduleSearch} onChange={event => { setModuleSearch(event.target.value); setStartMenuOpen(true) }} onFocus={() => { if (moduleSearch) setStartMenuOpen(true) }} placeholder="Pesquisar módulo..." aria-label="Pesquisar módulo" />
