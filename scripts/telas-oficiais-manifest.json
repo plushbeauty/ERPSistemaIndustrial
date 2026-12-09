@@ -1805,11 +1805,11 @@
     },
     {
       "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
-      "sha": "d1d5dc6d0fa12023b3a91893e25955f44b6d007f",
+      "sha": "96c34718a83a64dd2325d8bff6b34161efd54fd5",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
+      "revisao": "REV-SGQ-LISTA-MESTRA-20261209-03",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "statusAprovacao": "Rota canônica única para Lista Mestra GED; versão A4 homologada permanece acessível por rota secundária explícita."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
