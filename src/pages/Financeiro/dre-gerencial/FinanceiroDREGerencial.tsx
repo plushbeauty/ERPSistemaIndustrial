@@ -303,19 +303,20 @@ export default function FinanceiroDREGerencial() {
               </tr></thead>
               <tbody>
                 {linhasDre.length === 0 ? (
-                  <tr><td colSpan={5} style={{ textAlign: 'center', padding: 48, color: '#5d7482', fontWeight: 600 }}>{loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE.'}</td></tr>
-                ) : linhasDre.map((linha) => {
-                  const isTotal = linha.tipo_linha === 'TOTALIZADOR'
-                  return (
-                    <tr key={linha.id} style={{ backgroundColor: isTotal ? '#eaf4f8' : undefined, fontWeight: isTotal ? 700 : 400 }}>
-                      <td style={{ padding: 8 }}>{linha.codigo_dre}</td>
-                      <td style={{ padding: 8, paddingLeft: 10 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
-                      <td style={{ padding: 8, textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
-                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.percentual_av || 0).toFixed(1)}%</td>
-                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
-                    </tr>
-                  )
-                })}
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: 'center', padding: 48, color: '#5d7482', fontWeight: 600 }}>
+                      {loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE.'}
+                    </td>
+                  </tr>
+                ) : linhasDre.map((linha) => (
+                  <tr key={linha.id} style={{ backgroundColor: linha.tipo_linha === 'TOTALIZADOR' ? '#eaf4f8' : undefined, fontWeight: linha.tipo_linha === 'TOTALIZADOR' ? 700 : 400 }}>
+                    <td style={{ padding: 8 }}>{linha.codigo_dre}</td>
+                    <td style={{ padding: 8, paddingLeft: 10 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
+                    <td style={{ padding: 8, textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
+                    <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.percentual_av || 0).toFixed(1)}%</td>
+                    <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
