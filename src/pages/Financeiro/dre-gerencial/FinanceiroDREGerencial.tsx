@@ -92,7 +92,65 @@ export default function FinanceiroDREGerencial() {
       )
     }
     void loadCentros()
-    return (
+    return () => { alive = false }
+  }, [empresaId])
+
+  const gerarDREGerencial = async () => {
+    if (!empresaId || !periodoCompetencia) {
+      setLinhasDre([])
+      return
+    }
+    setLoading(true)
+    setError('')
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('erp_fin_gerar_dre_gerencial', {
+        p_competencia: periodoCompetencia,
+        p_centro_custo_id: centroCustoId || null,
+        p_estrutura_rateio: estruturaRateio,
+      })
+
+      if (rpcErr) throw rpcErr
+      setLinhasDre((data as ContaDRERow[]) ?? [])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao gerar DRE Gerencial.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const exportarCsv = () => {
+    if (linhasDre.length === 0) return
+    const header = ['Codigo_DRE', 'Descricao_Conta', 'Valor_Realizado', 'Percentual_AV', 'Variacao_Pct']
+    const rows = linhasDre.map((l) => [
+      l.codigo_dre,
+      `"${(l.descricao_conta ?? '').replace(/"/g, '""')}"`,
+      Number(l.valor_realizado || 0).toFixed(2),
+      Number(l.percentual_av || 0).toFixed(2),
+      Number(l.variacao_orcado_pct || 0).toFixed(2),
+    ])
+    const csv = [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `dre-gerencial-${periodoCompetencia || 'periodo'}.csv`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  const formatBRL = (val: number) =>
+    (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+  const receitaLiquida = linhasDre.find((l) => l.codigo_dre === '3.01')?.valor_realizado ?? 0
+  const resultadoOperacional = linhasDre.find((l) => l.codigo_dre === '5.01')?.valor_realizado ?? 0
+  const resultadoLiquidoGeral = linhasDre.find((l) => l.codigo_dre === '7.01')?.valor_realizado ?? 0
+
+  const margemOperacionalPct = receitaLiquida !== 0 ? (resultadoOperacional / Math.abs(receitaLiquida)) * 100 : 0
+  const margemLiquidaPct = receitaLiquida !== 0 ? (resultadoLiquidoGeral / Math.abs(receitaLiquida)) * 100 : 0
+
+  return (
     <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
@@ -157,20 +215,19 @@ export default function FinanceiroDREGerencial() {
               </tr></thead>
               <tbody>
                 {linhasDre.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} style={{ textAlign: 'center', padding: 48, color: '#5d7482', fontWeight: 600 }}>
-                      {loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE.'}
-                    </td>
-                  </tr>
-                ) : linhasDre.map((linha) => (
-                  <tr key={linha.id} style={{ backgroundColor: linha.tipo_linha === 'TOTALIZADOR' ? '#eaf4f8' : undefined, fontWeight: linha.tipo_linha === 'TOTALIZADOR' ? 700 : 400 }}>
-                    <td style={{ padding: 8 }}>{linha.codigo_dre}</td>
-                    <td style={{ padding: 8, paddingLeft: 10 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
-                    <td style={{ padding: 8, textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
-                    <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.percentual_av || 0).toFixed(1)}%</td>
-                    <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
-                  </tr>
-                ))}
+                  <tr><td colSpan={5} style={{ textAlign: 'center', padding: 48, color: '#5d7482', fontWeight: 600 }}>{loading ? 'Processando estrutura DRE...' : 'Selecione um período para carregar os dados do DRE.'}</td></tr>
+                ) : linhasDre.map((linha) => {
+                  const isTotal = linha.tipo_linha === 'TOTALIZADOR'
+                  return (
+                    <tr key={linha.id} style={{ backgroundColor: isTotal ? '#eaf4f8' : undefined, fontWeight: isTotal ? 700 : 400 }}>
+                      <td style={{ padding: 8 }}>{linha.codigo_dre}</td>
+                      <td style={{ padding: 8, paddingLeft: 10 + Math.max(0, linha.nivel - 1) * 16 }}>{linha.descricao_conta}</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{formatBRL(linha.valor_realizado)}</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.percentual_av || 0).toFixed(1)}%</td>
+                      <td style={{ padding: 8, textAlign: 'right' }}>{Number(linha.variacao_orcado_pct || 0).toFixed(1)}%</td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
