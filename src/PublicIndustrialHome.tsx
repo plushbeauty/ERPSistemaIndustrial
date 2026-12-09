@@ -1,60 +1,14 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-06
- * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
- * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
- * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
- * DEIXANDO ESSA BARRA MAIS FINA"
+ * @DATA_REVISAO_APROVACAO: 2026-11-29
+ * @REVISAO: REV-HOME-IMAGEM-UNICA-20261129-01
+ * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO — remover o carrossel e exibir somente
+ * uma imagem estática na abertura da página pública.
  *
- * Ordem do proprietario em 2026-11-06: o slide 16:9 herdava a altura da largura inteira e, numa janela
- * de notebook, empurrava o conteudo para baixo da dobra. A folha agora tem altura propria (a janela menos
- * a barra do topo, com piso e teto) e a arte e exibida inteira sobre uma copia desfocada dela mesma,
- * porque as artes tem marca no topo e faixa de slogan embaixo e qualquer corte (object-fit: cover)
- * perderia justamente esses dois blocos. Na barra do topo saiu o quadrado da marca — as cinco artes ja
- * trazem o logo — e a régua caiu de 66px para 52px. O slot quadrado do topo saiu da trava de
- * scripts/verify-logo-assets.mjs junto; a marca continua travada no rodape desta mesma tela e nas demais.
- *
- * Ordem do proprietario em 2026-11-05: as fotos de fundo geradas por maquina (cena-*.webp) saem do
- * carrossel e entram as cinco artes que ele enviou, em public/images/carrossel/. Cada arte ja carrega
- * a marca, o titulo e a lista de itens, entao nao sobra texto do DOM por cima da imagem — o slide e a
- * propria arte, em 16:9, passando sozinha a cada 7s. O contrato das artes esta em
- * scripts/verify-carousel-artes.mjs: trocar uma das cinco, apontar o carrossel de volta para uma cena
- * gerada ou devolver a moldura de navegador para o hero reprova o build da Vercel.
- *
- * Ordem do proprietario em 2026-11-04: "mandei vc tirar botoes da tela principal de 15 dias gratis que
- * se repete e as imagens nao fica neles para vem passando como um carrossel". O botao de teste de 15 dias
- * fica somente no topo da pagina: saiu do slide do carrossel (que repetia o mesmo botao a cada volta) e
- * saiu da central de ajuda. A pausa por mouse, que antes era ligada no hero inteiro — uma area que cobre
- * a tela toda e congelava a rotacao com o ponteiro em cima — passou a valer so sobre o bloco de texto,
- * entao as fotos continuam passando enquanto o mouse esta sobre a imagem.
- *
- * Ordem do proprietario em 2026-11-04, print com seta no botão do topo ("MUDAR A COR DEIXAR AZUL QUE
- * NEM DO BOTÃO DO LOGIN AZUL") e caixa sobre os quadradinhos do carrossel ("TIRAR"): o .ph-solid passou
- * a usar o gradiente azul do botão do login e a barra de indicadores + contador saiu do JSX.
- *
- * Ordem do proprietario em 2026-11-04: "as letras do top nao estao do mesmo padrao, deixar elas no mesmo
- * tamanho; a imagem do fundo deixar um pouco mais clara; deixar elas como carrossel mudando automatico e
- * tirar os botoes de mudanca de pagina, ocultar elas". O carrossel ja trocava sozinho a cada 7s (continua);
- * as setas laterais saem do JSX e o tamanho do topo e corrigido no CSS da vitrine.
- *
- * Ordem do proprietario em 2026-11-03: "tirar do carrossel da tela principal aquelas das imagens
- * pequenas, so deixar as imagens grandes de traz". A moldura de navegador com a replica DOM sai do
- * slide e o texto passa a ocupar a largura inteira sobre a foto grande. A secao "Telas" do meio da
- * pagina permanece como estava.
- *
- * Ordem do proprietario em 2026-11-01: as fotos que vao entrar no carrossel sao capturas do proprio
- * sistema, tiradas por ele. O encaixe esta pronto em capturasReais — basta soltar o arquivo em
- * public/images/telas/<chave>.png (chaves: pcp, qualidade, estoque, chao-de-fabrica) e registrar o
- * caminho ali. Sem o arquivo, a moldura continua mostrando a replica DOM daquela rota.
- *
- * Ordem recebida em 2026-11-01: manter o fundo branco e a tipografia padrão do menu, mas
- * trazer de volta o carrossel do topo — imagem industrial de ponta a ponta, camada escura
- * para o texto branco ficar legível, setas discretas nas laterais, barras na base indicando
- * a quantidade de slides e um botão de ação em cada slide levando ao módulo correspondente.
- * Na mesma ordem: a vitrine só pode anunciar tela que existe. As quatro molduras abaixo são
- * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
- * a rota real na barra do navegador, em vez de arte desenhada à parte.
+ * A abertura usa exclusivamente /images/ImagemPrincipal/principal.png.
+ * Não há rotação automática, temporizador, indicadores ou slides alternados.
+ * A navegação, os módulos, as telas demonstrativas, os planos e os fluxos abaixo
+ * permanecem preservados.
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -91,6 +45,7 @@ const screens: Screen[] = [
     highlights: ['Contador de produção', 'Parada com motivo', 'Refugo e setup', 'Turno e operador'],
   },
 ]
+
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -178,15 +133,15 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-function HeroVisual() {
+function StaticHeroImage() {
   return (
-    <section id="inicio" className="ph-home-hero" aria-label="SYSNQRA ERP Industrial">
+    <section id="inicio" className="ph-static-hero" aria-label="SYSNQRA ERP Industrial">
       <img
-        src="/images/principal.png"
-        alt="SYSNQRA ERP Industrial — gestão integrada para a indústria"
-        className="ph-home-hero-image"
+        src="/images/ImagemPrincipal/principal.png"
+        alt="SYSNQRA ERP Industrial — apresentação dos módulos e recursos do sistema"
+        className="ph-static-hero-image"
         width={1920}
-        height={1081}
+        height={1080}
         fetchPriority="high"
         decoding="async"
       />
@@ -225,12 +180,33 @@ export default function PublicIndustrialHome() {
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <button className="ph-ghost" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
+        <button className="ph-ghost ph-login-trigger" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
 
-    <HeroVisual />
+    {loginOpen && <div className="ph-login-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
+      <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
+        <button className="ph-login-close" type="button" aria-label="Fechar login" onClick={() => setLoginOpen(false)}>×</button>
+        <iframe
+          title="Acesso ao SYSNQRA ERP Industrial"
+          src="/login?returnTo=%2Fpageprincipal"
+          className="ph-login-frame"
+          onLoad={event => {
+            try {
+              const destination = event.currentTarget.contentWindow?.location
+              if (destination && destination.pathname !== '/login' && !destination.pathname.startsWith('/login')) {
+                window.location.assign(destination.pathname + destination.search + destination.hash)
+              }
+            } catch {
+              // Mantém o fluxo original de autenticação isolado no modal se o navegador bloquear o frame.
+            }
+          }}
+        />
+      </section>
+    </div>}
+
+    <StaticHeroImage />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -341,26 +317,6 @@ export default function PublicIndustrialHome() {
       <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
-    {loginOpen && <div className="ph-login-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
-      <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
-        <button className="ph-login-close" type="button" aria-label="Fechar login" onClick={() => setLoginOpen(false)}>×</button>
-        <iframe
-          title="Acesso ao SYSNQRA ERP Industrial"
-          src="/login?returnTo=%2Fpageprincipal"
-          className="ph-login-frame"
-          onLoad={event => {
-            try {
-              const destination = event.currentTarget.contentWindow?.location
-              if (destination && destination.pathname !== '/login' && !destination.pathname.startsWith('/login')) {
-                window.location.assign(destination.pathname + destination.search + destination.hash)
-              }
-            } catch {
-              // O formulário continua isolado no modal se o navegador bloquear a leitura do frame.
-            }
-          }}
-        />
-      </section>
-    </div>}
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
     {helpOpen && <div className="ph-help-panel">
       <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
