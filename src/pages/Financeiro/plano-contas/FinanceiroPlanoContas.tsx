@@ -240,164 +240,110 @@ export default function FinanceiroPlanoContas() {
   const contasSinteticas = contas.filter((c) => c.tipo_saldo === 'SINTETICA')
 
   return (
-    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {error && (
-        <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>
-          {error}
-        </div>
-      )}
+    <div className="pcp-modern-page pcp-hosted-by-synqra" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {error && <div role="alert" style={{ padding: 12, border: '1px solid #F1B8B8', borderRadius: 6, background: '#FFF1F1', color: '#A52727', fontSize: 12 }}>{error}</div>}
 
-      {/* Barra Superior de Filtros e Ações */}
-      <section className="pcp-modern-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <input
-            type="text"
-            aria-label="Código / Nome Conta (Exato)"
-            placeholder="Código / Nome Conta (Exato)"
-            value={filtroBusca}
-            onChange={(e) => setFiltroBusca(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && void carregarContas()}
-            style={{ width: 240 }}
-          />
-
-          <select
-            aria-label="Grupo Superior (Nível)"
-            value={filtroGrupoSuperior}
-            onChange={(e) => setFiltroGrupoSuperior(e.target.value)}
-            style={{ width: 220 }}
-          >
-            <option value="">Grupo Superior (Todos)</option>
-            {contasSinteticas.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.codigo_estruturado} - {g.nome_conta}
-              </option>
-            ))}
+      <section className="pcp-modern-panel" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 4 }}>Código / Nome Conta
+          <input type="text" placeholder="Código / Nome Conta" value={filtroBusca} onChange={(e) => setFiltroBusca(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void carregarContas()} style={{ minWidth: 220 }} />
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Grupo Superior
+          <select value={filtroGrupoSuperior} onChange={(e) => setFiltroGrupoSuperior(e.target.value)} style={{ minWidth: 220 }}>
+            <option value="">Todos os Grupos</option>
+            {contasSinteticas.map((g) => <option key={g.id} value={g.id}>{g.codigo_estruturado} - {g.nome_conta}</option>)}
           </select>
+        </label>
+        <label style={{ display: 'grid', gap: 4 }}>Status
+          <select value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} style={{ minWidth: 140 }}>
+            <option value="TODOS">Todos</option>
+            <option value="ATIVAS">Ativas</option>
+            <option value="INATIVAS">Inativas</option>
+          </select>
+        </label>
+        <button type="button" className="erp-btn-secondary" onClick={() => void carregarContas()} disabled={loading}>Atualizar</button>
+        <button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={contas.length === 0}>Exportar CSV</button>
+        <button type="button" className="erp-btn-primary" onClick={novaConta} disabled={!canEdit}>+ Nova Conta</button>
+      </section>
 
-          <select
-            aria-label="Status"
-            value={filtroStatus}
-            onChange={(e) => setFiltroStatus(e.target.value)}
-            style={{ width: 140 }}
-          >
-Use o código com cuidado.
-Status (Todos)
-Ativas
-Inativas
+      <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(320px, 0.9fr)', gap: 16, alignItems: 'start' }}>
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Árvore Hierárquica do Plano de Contas</h2>
+          <div style={{ overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead><tr>{['Código','Nome da Conta','Natureza','Tipo','Nível','Status','Ações'].map((label) => <th key={label} style={{ padding: 8, textAlign: 'left', background: '#f4fbfd', color: '#123b50', fontSize: 11 }}>{label}</th>)}</tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan={7} style={{ padding: 16, textAlign: 'center' }}>Carregando Plano de Contas...</td></tr>
+                ) : contas.length === 0 ? (
+                  <tr><td colSpan={7} style={{ padding: 16, textAlign: 'center' }}>Nenhuma conta encontrada.</td></tr>
+                ) : contas.map((c) => (
+                  <tr key={c.id} style={{ borderTop: '1px solid #e5eef2', background: selectedConta?.id === c.id ? '#eaf4f8' : '#fff' }}>
+                    <td style={{ padding: 8, fontWeight: 700 }}>{c.codigo_estruturado}</td>
+                    <td style={{ padding: 8, paddingLeft: 8 + Math.max(0, c.nivel_hierarquico - 1) * 14 }}>{c.nome_conta}</td>
+                    <td style={{ padding: 8 }}>{c.natureza_tipo}</td>
+                    <td style={{ padding: 8 }}>{c.tipo_saldo}</td>
+                    <td style={{ padding: 8 }}>{c.nivel_hierarquico}</td>
+                    <td style={{ padding: 8 }}>{c.ativa ? 'ATIVA' : 'INATIVA'}</td>
+                    <td style={{ padding: 8 }}><button type="button" className="erp-btn-secondary" onClick={() => selecionarConta(c)}>Selecionar</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-<div style={{ display: 'flex', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={exportarCsv} disabled={contas.length === 0} style={{ width: 150 }}>
-Exportar PDF/Excel
-
-<button type="button" className="erp-btn-primary" onClick={novaConta} disabled={!canEdit} style={{ width: 160 }}>
-+ Nova Conta
-
-{/* Split Principal (Flex 1 vs Flex 1, Gap 16px) */}
-{/* Coluna Esquerda: Árvore Hierárquica do Plano de Contas */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 12, display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Árvore Hierárquica do Plano de Contas
-<div style={{ flex: 1, overflowX: 'auto', border: '1px solid #d3e3ea', borderRadius: 6 }}>
-{contas.length === 0 ? (
-) : (
-contas.map((c) => {
-const isSelected = selectedConta?.id === c.id
-const naturezaDC = c.natureza_tipo === 'RECEITA' || c.natureza_tipo === 'PASSIVO' ? 'C' : 'D'
-return (
-)})
-)}
-
-Nível / Código	Nome da Conta	Natureza (D/C)	Analítica/Sintética	Ativa
-{loading ? 'Carregando plano de contas...' : 'Nenhuma conta cadastrada'}
-{c.codigo_estruturado}
-	{c.nome_conta}	{naturezaDC} ({c.natureza_tipo})	{c.tipo_saldo}	{c.ativa ? 'Sim' : 'Não'}
-
-{/* Coluna Direita: Detalhes da Conta Selecionada / Cadastro */}
-<div className="pcp-modern-panel" style={{ flex: 1, minWidth: 340, padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-<h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Detalhes da Conta Selecionada / Cadastro
-<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Código Estruturado (Ex: 1.01.01)
-<input
-id="pc-codigo"
-type="text"
-value={codigoEstruturado}
-onChange={(e) => setCodigoEstruturado(e.target.value)}
-style={{ width: 200 }}
-/>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nome da Conta
-<input id="pc-nome" type="text" value={nomeConta} onChange={(e) => setNomeConta(e.target.value)} />
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Natureza / Tipo (Receita|Despesa|Ativo|Passivo)
-<select
-id="pc-natureza"
-value={naturezaTipo}
-onChange={(e) => setNaturezaTipo(e.target.value as 'RECEITA' | 'DESPESA' | 'ATIVO' | 'PASSIVO')}
-style={{ width: 240 }}
->
-Receita
-Despesa
-Ativo
-Passivo
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Conta Superior / Grupo
-<select id="pc-superior" value={contaSuperiorId} onChange={(e) => setContaSuperiorId(e.target.value)}>
-Nenhuma (Raiz)
-{contasSinteticas
-.filter((g) => g.id !== selectedConta?.id)
-.map((g) => (
-
-{g.codigo_estruturado} - {g.nome_conta}
-
-))}
-
-<div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 12 }}>
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Tipo de Saldo (Analítica | Sintética)
-<select
-id="pc-tipo-saldo"
-value={tipoSaldo}
-onChange={(e) => setTipoSaldo(e.target.value as 'ANALITICA' | 'SINTETICA')}
->
-Analítica
-Sintética
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Nível Hierárquico
-<select
-id="pc-nivel"
-value={nivelHierarquico}
-onChange={(e) => setNivelHierarquico(Number(e.target.value))}
->
-Nível 1 (Grupo Principal)
-Nível 2 (Subgrupo)
-Nível 3 (Conta Sintética)
-Nível 4 (Conta Analítica)
-
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Centro de Custo Vinculado (Padrão)
-<select id="pc-centro-custo" value={centroCustoPadraoId} onChange={(e) => setCentroCustoPadraoId(e.target.value)}>
-Nenhum
-{centrosCusto.map((cc) => (
-{cc.label}
-))}
-
-<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-Regras / Observações
-<textarea id="pc-regras" rows={3} value={regrasObservacoes} onChange={(e) => setRegrasObservacoes(e.target.value)} />
-
-<div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-<button type="button" className="erp-btn-secondary" onClick={novaConta} disabled={saving} style={{ width: 120 }}>
-Cancelar
-
-<button type="button" className="erp-btn-primary" onClick={() => void salvarConta()} disabled={!canEdit || saving} style={{ width: 160 }}>
-Salvar
-
-
-
-
-)
+        <div className="pcp-modern-panel" style={{ minWidth: 0, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>{selectedConta ? 'Editar Conta Contábil / Gerencial' : 'Nova Conta Contábil / Gerencial'}</h2>
+          <label style={{ display: 'grid', gap: 4 }}>Código Estruturado *
+            <input id="pc-codigo" type="text" value={codigoEstruturado} onChange={(e) => setCodigoEstruturado(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Nome da Conta *
+            <input id="pc-nome" type="text" value={nomeConta} onChange={(e) => setNomeConta(e.target.value)} disabled={!canEdit} />
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Natureza
+              <select id="pc-natureza" value={naturezaTipo} onChange={(e) => setNaturezaTipo(e.target.value as 'RECEITA' | 'DESPESA' | 'ATIVO' | 'PASSIVO')} disabled={!canEdit}>
+                <option value="RECEITA">Receita</option><option value="DESPESA">Despesa</option><option value="ATIVO">Ativo</option><option value="PASSIVO">Passivo</option>
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Tipo de Saldo
+              <select id="pc-tipo-saldo" value={tipoSaldo} onChange={(e) => setTipoSaldo(e.target.value as 'ANALITICA' | 'SINTETICA')} disabled={!canEdit}>
+                <option value="SINTETICA">Sintética</option><option value="ANALITICA">Analítica</option>
+              </select>
+            </label>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+            <label style={{ display: 'grid', gap: 4 }}>Nível Hierárquico
+              <select id="pc-nivel" value={nivelHierarquico} onChange={(e) => setNivelHierarquico(Number(e.target.value))} disabled={!canEdit}>
+                <option value={1}>Nível 1 (Grupo)</option><option value={2}>Nível 2 (Subgrupo)</option><option value={3}>Nível 3 (Conta Sintética)</option><option value={4}>Nível 4 (Conta Analítica)</option>
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 4 }}>Conta Superior
+              <select id="pc-superior" value={contaSuperiorId} onChange={(e) => setContaSuperiorId(e.target.value)} disabled={!canEdit}>
+                <option value="">Nenhuma</option>
+                {contas.filter((c) => c.tipo_saldo === 'SINTETICA' && c.id !== selectedConta?.id).map((c) => <option key={c.id} value={c.id}>{c.codigo_estruturado} - {c.nome_conta}</option>)}
+              </select>
+            </label>
+          </div>
+          <label style={{ display: 'grid', gap: 4 }}>Centro de Custo Vinculado (Padrão)
+            <select id="pc-centro-custo" value={centroCustoPadraoId} onChange={(e) => setCentroCustoPadraoId(e.target.value)} disabled={!canEdit}>
+              <option value="">Nenhum</option>
+              {centrosCusto.map((cc) => <option key={cc.id} value={cc.id}>{cc.label}</option>)}
+            </select>
+          </label>
+          <label style={{ display: 'grid', gap: 4 }}>Regras / Observações
+            <textarea id="pc-regras" rows={3} value={regrasObservacoes} onChange={(e) => setRegrasObservacoes(e.target.value)} disabled={!canEdit} />
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input type="checkbox" checked={ativa} onChange={(e) => setAtiva(e.target.checked)} disabled={!canEdit} />
+            Conta ativa
+          </label>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <button type="button" className="erp-btn-secondary" onClick={novaConta} disabled={saving}>Limpar</button>
+            <button type="button" className="erp-btn-primary" onClick={() => void salvarConta()} disabled={!canEdit || saving}>{saving ? 'Salvando...' : 'Salvar Conta'}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
