@@ -1837,19 +1837,19 @@
     },
     {
       "path": "src/components/tablet/pcp.ts",
-      "sha": "923e80b69b7ccecdd4ba46f5dd007cd2cf50be50",
+      "sha": "28be88384df85fbbd8a7cfeaef38b513c5af0142",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/producao.ts",
-      "sha": "b136f7dc68746670f74161ae2b29aa80a8a006f7",
+      "sha": "7b27933329bb585e7b3a20d2eac6b66e79849723",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/engenharia.ts",
@@ -1861,19 +1861,19 @@
     },
     {
       "path": "src/components/tablet/compras.ts",
-      "sha": "d086ecdb15ddd1583b57e244810c75a64b8b9fe4",
+      "sha": "15ae5b65d6f2759dd89e03d5e9fdbc7d11dd4996",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/estoque.ts",
-      "sha": "d4839217ee70eeca71ae2592801e93e1ec9cad21",
+      "sha": "5dbfc78b02d89232c5b9da7d017160cc34fb5b2c",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/logistica.ts",
@@ -1893,19 +1893,19 @@
     },
     {
       "path": "src/components/tablet/financeiro.ts",
-      "sha": "190a4662a01500f463e21827c88935869aa97d89",
+      "sha": "6ac7dfd0aa2959f8734399726052b7c8f09d4e9a",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/fiscal.ts",
-      "sha": "90291ccc828044109dd34ef72c9df56deb5d2e51",
+      "sha": "095d3de64cec0a21c2f221d3542f524404c91eff",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/manutencao.ts",
@@ -1917,11 +1917,11 @@
     },
     {
       "path": "src/components/tablet/rh-diretoria.ts",
-      "sha": "40bd3dac18a2f3aa85ac2b6f52c99e135d8b0105",
+      "sha": "bc82677e5a00d1796d8b1844e935ee1ecf8de289",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
     },
     {
       "path": "src/components/tablet/index.ts",
