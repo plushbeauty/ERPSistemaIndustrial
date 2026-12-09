@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "f52f6f14c18f3fdf8281c68cf1c146c63e2766bf",
+      "sha": "c96491193a5cb9844122e783fb9d8024fdb315c4",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-WINDOWS11-TABLETS-20261209-02 — Home pública restaurada da referência aprovada c568d59, imagem estática ImagemPrincipal/principal.png e login flutuante.",
+      "revisao": "REV-HOME-IMAGEM-UNICA-20261129-01 + REV-HOME-ASSET-PATH-20261209-02 — imagem principal aponta para o asset existente public/images/principal.png; sem alteração do layout, navegação ou login.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Revisão visual executada conforme ordem do proprietário; hash corresponde ao arquivo real."
+      "statusAprovacao": "Correção de caminho do asset solicitada pelo proprietário; imagem única, navegação, módulos, planos e login flutuante preservados. Hash corresponde ao arquivo real."
     },
     {
       "path": "src/styles/industrial-login.css",
