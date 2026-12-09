@@ -16,10 +16,10 @@ import {
   Save,
   Wallet,
 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import { SynqraLayoutProvider } from '../layout/SynqraLayoutContext'
-import '../styles/financeiro-fluxo-caixa.css'
+import { supabase } from '../../../lib/supabaseClient'
+import { fetchAllPages } from '../../../lib/supabasePagination'
+import { SynqraLayoutProvider } from '../../../layout/SynqraLayoutContext'
+import '../../../styles/financeiro-fluxo-caixa.css'
 
 type TipoCaixa = 'ENTRADA' | 'SAIDA'
 type StatusCaixa = 'PENDENTE' | 'PAGO'

@@ -852,12 +852,12 @@
       "statusAprovacao": "PADRÃO VISUAL ORIGINAL APROVADO EM 2026-10-30; incremento aditivo de navegação autorizado pela ORDEM-EXECUCAO-SYSNQRA-20261108-01"
     },
     {
-      "path": "src/pages/FinanceiroFluxoCaixa.tsx",
-      "sha": "b379ea788f449c326fcbff270ce8006bc2827f0a",
+      "path": "src/pages/Financeiro/fluxo-caixa/FinanceiroFluxoCaixa.tsx",
+      "sha": "bd66c476fc46801de72841fa1b937873d3481320",
       "autor": "FernandoSch",
-      "revisao": "REV-FLUXO-CAIXA-PAGINACAO-20261108-01 — leitura paginada integral, tenant da sessão autenticada, extrato e gravação real com controles compactos",
+      "revisao": "REV-ORGANIZACAO-FINANCEIRO-FLUXO-20261209-01 — movida para a pasta oficial do módulo; consultas paginadas, gravação e isolamento por empresa preservados.",
       "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "REVISAO AUTORIZADA PELO PROPRIETARIO EM 2026-11-08 PARA INTEGRAR A VERSAO COM PAGINACAO COMPLETA E ISOLAMENTO POR EMPRESA, PRESERVANDO O SHELL HORIZONTAL GLOBAL"
+      "statusAprovacao": "Reorganização estrutural autorizada pelo proprietário; lógica funcional preservada e imports relativos ajustados."
     },
     {
       "path": "src/pages/FinanceiroGraficoDesvios.tsx",
