@@ -88,7 +88,7 @@ export default function ModuloCadastroProdutos() {
           {view === 'regras' && <ParametrosCodigo />}
         </div>
 
-        <footer className="mt-4 flex h-14 items-center justify-between gap-4 rounded-[2px] border border-slate-300 bg-white px-4 py-2 shadow-sm">
+        <footer className="mt-4 flex h-12 items-center justify-between gap-4 rounded-[2px] border border-slate-300 bg-white px-4 py-2 shadow-sm">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#123B50] text-white shadow-md">
               <PackagePlus size={18} />
