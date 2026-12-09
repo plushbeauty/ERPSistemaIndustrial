@@ -105,6 +105,9 @@ import path from 'node:path'
  * Revisao 2026-12-09 (Tablets Setoriais Flutuantes): ordem explicita do proprietario para incorporar
  * os 12 tablets, menu de abertura e padrao azul institucional na main. Atualizados os hashes reais
  * do catalogo Financeiro, modal setorial e CSS; destaque visual usa azul SYSNQRA, sem laranja.
+ * Revisao 2026-12-09 (recuperacao de telas arquivadas): por ordem do proprietario, foram restaurados
+ * Ano Fiscal, Auditoria Documental, Roteiro/BOM, Retificacao Financeira e Cadastro de Moldes; o catalogo
+ * Financeiro ganhou a rota de retificacao auditavel. Hashes atualizados somente para os arquivos autorizados.
  * Mudanca neste contrato exige ordem explicita do proprietario.
  */
 
@@ -148,7 +151,7 @@ const oficiais = [
   { path: 'src/components/tablet/estoque.ts', sha: '5dbfc78b02d89232c5b9da7d017160cc34fb5b2c', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/logistica.ts', sha: '2233304b2f1d52c01e2ad241e462950b8883920f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/vendas.ts', sha: '09b6fb54b998c1155a47043e566181f618bfd19f', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/financeiro.ts', sha: '5a0acd0268c7acd1f3bd17b0000bbc947276002e', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/financeiro.ts', sha: '50f279cba6ee7d62d9d0208e5e9902563be82aec', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/fiscal.ts', sha: '095d3de64cec0a21c2f221d3542f524404c91eff', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/manutencao.ts', sha: '2d4ce92c5bc52b71a5cffa80804faf04be1afbe8', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/rh-diretoria.ts', sha: 'bc82677e5a00d1796d8b1844e935ee1ecf8de289', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },

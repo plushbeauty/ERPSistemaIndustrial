@@ -1037,9 +1037,9 @@
     },
     {
       "path": "src/pages/MoldesFerramentaria.tsx",
-      "sha": "2b83ce642fda7ee104bbe67a19c048928568032c",
+      "sha": "c2550dc4eff4e2092d0208199bfe630de95162cd",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco REV-RECUPERACAO-MOLDES-CADASTRO-COMPLETO-20261209-01 — cadastro tenant-scoped, filtros, exportação e configuração de cavidades/vida útil recuperados.",
+      "revisao": "REV-CONTRATO-BANCO-20261103-01 — histórico e registro de manutenção declaram a migration quando o objeto ainda não existe no banco REV-RECUPERACAO-MOLDES-CADASTRO-COMPLETO-20261209-01 — cadastro tenant-scoped, filtros, exportação e configuração de cavidades/vida útil recuperados. REV-HASH-LF-20261209-01 — conteúdo normalizado para LF, hash alinhado ao verificador oficial.",
       "aprovadaEm": "2026-11-03",
       "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
     },
