@@ -136,7 +136,7 @@ const oficiais = [
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
   { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '1d922448e580060afaffdacc838c71d8d83a66b1', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/types.ts', sha: 'cd74b0a1c4976cf9354d74e2eb366e36aea89550', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/types.ts', sha: 'c2e6cbc186e92d85c201f6ffbe18d6cb14302500', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
   { path: 'src/components/tablet/qualidade.ts', sha: 'f43d334f162762a2c51eaa8de3c07f584fc2d3e0', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/pcp.ts', sha: '28be88384df85fbbd8a7cfeaef38b513c5af0142', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/producao.ts', sha: '7b27933329bb585e7b3a20d2eac6b66e79849723', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
@@ -150,7 +150,7 @@ const oficiais = [
   { path: 'src/components/tablet/manutencao.ts', sha: '2d4ce92c5bc52b71a5cffa80804faf04be1afbe8', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/rh-diretoria.ts', sha: 'bc82677e5a00d1796d8b1844e935ee1ecf8de289', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: 'c85d1a1a3a3293b07493c658f10c871cdaf3a378', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: 'a2c86ddaba4f11761c45a78a098ca3b417fed27a', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
   { path: 'src/styles/sector-tablet.css', sha: '455d60db98f7923a1df8fcf69fba1edfb3ce99b6', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
 ]
 
