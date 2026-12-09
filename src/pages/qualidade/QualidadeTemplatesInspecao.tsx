@@ -284,12 +284,14 @@ export default function QualidadeTemplatesInspecao() {
             {filteredTemplates.map(template => {
               const product = products.find(item => item.id === template.produto_id)
               const active = selectedId === template.id
-              return <button key={template.id} type="button" onClick={() => void selectTemplate(template)} className={`block w-full px-3 py-2 text-left hover:bg-[#F4FBFD] ${active ? 'border-l-2 border-l-[#2D8DB8] bg-[#EAF6FA]' : ''}`}>
+              return (
+                <button key={template.id} type="button" onClick={() => void selectTemplate(template)} className={`block w-full px-3 py-2 text-left hover:bg-[#F4FBFD] ${active ? 'border-l-2 border-l-[#2D8DB8] bg-[#EAF6FA]' : ''}`}>
                 <div className="flex items-center justify-between gap-2"><strong className="text-[10px] text-[#123B50]">{template.codigo} · R{template.revisao}</strong><span className={`border px-1.5 py-0.5 text-[8px] font-black ${template.status === 'VIGENTE' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : template.status === 'OBSOLETO' ? 'border-slate-200 bg-slate-100 text-slate-500' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>{template.status}</span></div>
                 <p className="mt-1 text-[10px] font-semibold text-slate-700">{template.nome}</p>
                 <p className="mt-0.5 text-[9px] text-slate-500">{product ? product.codigo : 'Todos os produtos'} · {template.operacao}</p>
                 {template.vigencia_inicio && <p className="mt-0.5 text-[8px] text-slate-400">Vigência: {template.vigencia_inicio}{template.vigencia_fim ? ` até ${template.vigencia_fim}` : ' em aberto'}</p>}
               </button>
+              )
             })}
             {!loading && filteredTemplates.length === 0 && <p className="p-5 text-center text-[10px] text-slate-500">Nenhum template cadastrado. Crie o primeiro rascunho.</p>}
             {loading && <p className="p-5 text-center text-[10px] text-slate-500">Carregando templates…</p>}
