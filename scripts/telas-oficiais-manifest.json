@@ -23,9 +23,9 @@
       "path": "src/components/quality/qualityTabletModules.ts",
       "sha": "d33cd4fb7efd551d85eae10db9269a175937de75",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO ADITIVO AUTORIZADO; rotas e cards aprovados preservados"
+      "revisao": "REV-TABLET-SGQ-CATALOGO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Incremento autorizado: editor IT e lista mestra vinculados às rotas reais do SGQ."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
@@ -317,11 +317,11 @@
     },
     {
       "path": "src/pages/cadastro-produtos/FormFichaTecnica.tsx",
-      "sha": "1e9647f8c85e27143455d300326322871587f3ee",
+      "sha": "d55af9e1217d7feff50861a669bf4baa26bda355",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o SKU passa a ser gerado pela rotina erp_gerar_codigo (a existente no banco) e a prévia respeita digitos_produto — hash sincronizado ao conteúdo já presente no HEAD main (2026-12-09)",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Código preexistente preservado; entrada do manifesto sincronizada com HEAD main."
     },
     {
       "path": "src/pages/cadastro-produtos/HelpFichaTecnica.tsx",
@@ -1789,7 +1789,7 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "d91f7015f42130b575d6a77ef5ed298e9b30b7c8",
+      "sha": "40c1dc5f6ad7609ab1f72553428c395126b22307",
       "autor": "FernandoSch",
       "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-01",
       "aprovadaEm": "2026-12-09",
@@ -1797,11 +1797,11 @@
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
-      "sha": "ecafdb7601e38dcc397186e07a0ecd4319eba423",
+      "sha": "f0bb2d554b91b58cb3ef66f73ecd6bd5f66f5dfd",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-EDITOR-IT-20261209-01",
+      "revisao": "REV-SGQ-EDITOR-IT-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Editor SGQ por rota dedicada; backend de revisão e impressão oficial preservado."
+      "statusAprovacao": "Editor IT e fluxo GED em abas usando banco de revisões, anexos e impressão A4 oficiais."
     },
     {
       "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
