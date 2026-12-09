@@ -109,6 +109,7 @@ const AssistenteRetificacao = lazy(() => import('./features/controladoria/Assist
 const RetificacaoPedido = lazy(() => import('./features/controladoria/RetificacaoPedido'))
 const AnoFiscal = lazy(() => import('./features/fiscal/AnoFiscal'))
 const AuditoriaDocumental = lazy(() => import('./features/fiscal/AuditoriaDocumental'))
+const FiscalIbsCbsScreen = lazy(() => import('./pages/FiscalIbsCbsScreen'))
 const ClassificacaoFiscal = lazy(() => import('./features/fiscal/ClassificacaoFiscal'))
 const EstornoLancamentos = lazy(() => import('./features/fiscal/EstornoLancamentos'))
 const PainelRazaoGeral = lazy(() => import('./features/fiscal/PainelRazaoGeral'))
@@ -378,6 +379,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/ano" element={<QualityPlanGate><AnoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/classificacao" element={<QualityPlanGate><ClassificacaoFiscal /></QualityPlanGate>} />
               <Route path="fiscal/auditoria-documental" element={<QualityPlanGate><AuditoriaDocumental /></QualityPlanGate>} />
+              <Route path="fiscal/ibs-cbs" element={<QualityPlanGate><FiscalIbsCbsScreen /></QualityPlanGate>} />
               <Route path="fiscal/estorno" element={<QualityPlanGate><EstornoLancamentos /></QualityPlanGate>} />
               <Route path="fiscal/razao" element={<QualityPlanGate><PainelRazaoGeral /></QualityPlanGate>} />
               <Route path="master" element={<Master />} />
