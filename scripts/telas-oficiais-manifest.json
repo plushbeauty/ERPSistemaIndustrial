@@ -1789,11 +1789,11 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "0804b2e2a9f3a183d8af042414094c2ab5fedd6b",
+      "sha": "46b742bcba4fb8ccd3fc2a38cf726b53ad4d53f3",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+      "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
