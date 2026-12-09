@@ -1893,11 +1893,11 @@
     },
     {
       "path": "src/components/tablet/financeiro.ts",
-      "sha": "6ac7dfd0aa2959f8734399726052b7c8f09d4e9a",
+      "sha": "5a0acd0268c7acd1f3bd17b0000bbc947276002e",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones.",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+      "statusAprovacao": "Ajuste aditivo autorizado pelo proprietário; catálogo sem entrada duplicada obsoleta."
     },
     {
       "path": "src/components/tablet/fiscal.ts",
