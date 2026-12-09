@@ -1981,19 +1981,19 @@
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "0759b3d204b66872c5878bd916d346d89ba2dad6",
+      "sha": "f3c18675bec81c0b352d49969a01b8de33f2722d",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, gravações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "18ddfa2c18bb10ab213cc160a7d370a489e4131b",
+      "sha": "0b7cdc624d506f31c73e6d78472c0286e8b1cddb",
       "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-02",
       "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, gravações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/Fiscal/FiscalIbsCbsScreen.tsx",
