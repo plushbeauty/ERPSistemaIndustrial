@@ -21,11 +21,11 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "d33cd4fb7efd551d85eae10db9269a175937de75",
+      "sha": "c58035127558d1d5c90f04b371196ccad1825c3d",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SGQ-CATALOGO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Incremento autorizado: editor IT e lista mestra vinculados às rotas reais do SGQ."
+      "revisao": "REV-TABLET-SGQ-COBERTURA-COMPLETA-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Incremento aditivo autorizado pelo proprietário em 2026-12-11; Sala RNC e Controle de Desenhos adicionados; rotas existentes e aliases preservados."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
@@ -1397,11 +1397,11 @@
     },
     {
       "path": "src/pages/QualidadeCentralTablet.tsx",
-      "sha": "6267bb82d3f929b441af78d266a0e37e739c5095",
+      "sha": "f801e6ad1d3653718221755c630b645c5db9d8f0",
       "autor": "FernandoSch",
-      "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-02",
+      "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-03",
       "aprovadaEm": "2026-12-11",
-      "statusAprovacao": "Revisão autorizada pelo proprietário em 2026-12-11; lista única de 36 módulos, indicadores, categorias, badges e rotas preservados."
+      "statusAprovacao": "Central legada consome o catálogo compartilhado de 38 módulos, preservando indicadores, categorias, badges e rotas."
     },
     {
       "path": "src/pages/QualidadeDashboardRNC.tsx",

@@ -8,7 +8,7 @@
 
 ## Resultado da central e tablet
 
-A entrada setorial já usava `src/components/quality/qualityTabletModules.ts` por meio de `src/components/tablet/qualidade.ts`; o painel legado `src/pages/QualidadeCentralTablet.tsx` mantinha uma lista independente de 23 atalhos. A central legada foi ligada ao mesmo catálogo de 36 módulos, mantendo os indicadores reais do SGQ, filtros por categoria, badges de PCP/Retido e links desabilitados quando um item não possuir rota.
+A entrada setorial já usava `src/components/quality/qualityTabletModules.ts` por meio de `src/components/tablet/qualidade.ts`; o painel legado `src/pages/QualidadeCentralTablet.tsx` mantinha uma lista independente de 23 atalhos. A central legada foi ligada ao mesmo catálogo de 38 módulos, mantendo os indicadores reais do SGQ, filtros por categoria, badges de PCP/Retido e links desabilitados quando um item não possuir rota.
 
 O modal setorial em `src/components/tablet/SectorTabletModal.tsx` continua sendo a entrada flutuante do shell. O CSS foi convertido para a paleta clara institucional: fundo `#F4FBFD`, painéis brancos, bordas `#D3E3EA`, texto `#123B50` e azul `#2D8DB8`. O modal mantém acessibilidade, foco, fechamento por Escape, responsividade e rolagem.
 
@@ -66,6 +66,8 @@ O modal setorial em `src/components/tablet/SectorTabletModal.tsx` continua sendo
 - FMEA, Plano de Controle e Mapa de Processo são três rotas para a mesma página APQP com abas; não são três implementações concorrentes.
 - Ishikawa e CAPA permanecem como abas da tela RNC; as rotas antigas continuam registradas.
 - Fichas de Processo redireciona para o módulo canônico de PCP, sem perder o acesso.
+- O catálogo inclui os dois fluxos oficiais que estavam no painel legado e não tinham card no catálogo setorial: Sala RNC (retenção de lote/8D/CAPA, fluxo distinto) e Controle de desenhos técnicos.
+- Os antigos caminhos `/qualidade/rnc` e `/qualidade/sala-rnc` apontam para a mesma Sala RNC; um card canônico abre o fluxo sem duplicar atalhos. Ishikawa e CAPA continuam como rotas/abas de investigação vinculadas ao tratamento RNC; não foram recriadas telas concorrentes.
 - Rotas de Qualidade visíveis na aplicação estão envolvidas por `QualityPlanGate`; o shell autenticado permanece sob o `AccessGate` global.
 - As telas de dados consultam `erp_current_empresa_id`/empresa ou recebem escopo de um wrapper; RLS continua habilitada nas tabelas documentais verificadas.
 - `QualidadeAssinaturaIT` aplica permissão Aprovar/Liberar na interface e filtro explícito de empresa. A migration `20261211160000_sgq_it_signature_permission.sql` substitui a policy de UPDATE da tabela `erp_qualidade_documentos_revisoes` para exigir `erp_qms_can('qualidade_documentos','aprovar')` ou `erp_qms_can('qualidade_documentos','liberar')`, mantendo `empresa_id = erp_current_empresa_id()` tanto no `USING` quanto no `WITH CHECK`. A proteção passa a existir também no banco quando a migration for aplicada.
