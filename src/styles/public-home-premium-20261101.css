@@ -438,67 +438,181 @@
 }
 
 /*
- * REV-HOME-ASSET-PATH-20261209-02
- * Home pública: imagem estática única, responsiva e sem corte.
- * A arte completa permanece visível; em telas largas/baixas, o espaço lateral
- * recebe apenas a mesma imagem desfocada como fundo, sem criar um segundo slide.
+ * REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02
+ * A imagem principal é conteúdo normal da página, sem fundo duplicado desfocado,
+ * sem link que transforme toda a arte em um único botão e sem comportamento flutuante.
+ * Apenas os oito cartões impressos na arte recebem áreas de clique transparentes.
  */
 .ph-static-hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
-  height: min(780px, calc(100svh - var(--ph-nav-h, 52px)));
-  min-height: 340px;
-  overflow: hidden;
-  isolation: isolate;
-  background: #061d30;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  background: transparent;
 }
-.ph-static-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -24px;
-  background: url('/images/principal.png') center / cover no-repeat;
-  filter: blur(18px);
-  opacity: .42;
-  transform: scale(1.04);
-}
+.ph-static-hero::before { display: none; }
 .ph-static-hero-image {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   object-position: center;
 }
-@media (max-width: 700px) {
-  .ph-static-hero {
-    height: auto;
-    min-height: 0;
-  }
-  .ph-static-hero::before {
-    filter: blur(10px);
-  }
-  .ph-static-hero-image {
-    width: 100%;
-    height: auto;
-  }
+.ph-image-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ph-image-hotspot {
+  position: absolute;
+  width: 22.8%;
+  height: 14.8%;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.ph-image-hotspot:hover {
+  border-color: rgba(45, 141, 184, .9);
+  background: rgba(45, 141, 184, .08);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.78), 0 4px 18px rgba(18,59,80,.2);
+}
+.ph-image-hotspot:focus-visible {
+  outline: 3px solid #2D8DB8;
+  outline-offset: 2px;
+  background: rgba(45, 141, 184, .12);
 }
 
-
-/* REV-HOME-IMAGEM-PRINCIPAL-LOGIN-FLUTUANTE-20261211-01
- * Arte única clicável: conduz diretamente à seção oficial de módulos.
- */
-.ph-static-hero-link {
+/* Painel flutuante: somente aparece após selecionar um módulo. */
+.ph-module-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 15, 24, .72);
+  backdrop-filter: blur(7px);
+}
+.ph-module-modal {
+  width: min(1040px, 96vw);
+  max-height: min(850px, 92dvh);
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 16px;
+  background: #F4FBFD;
+  box-shadow: 0 30px 90px rgba(0,0,0,.48);
+}
+.ph-module-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #D3E3EA;
+  background: #123B50;
+  color: #fff;
+}
+.ph-module-modal-header .ph-module-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  background: #2D8DB8;
+}
+.ph-module-modal-header > div { min-width: 0; flex: 1; }
+.ph-module-modal-eyebrow {
+  color: #BDE5F4;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.ph-module-modal-header h2 {
+  margin: 4px 0;
+  color: #fff;
+  font-size: clamp(19px, 2.4vw, 25px);
+}
+.ph-module-modal-header p {
+  margin: 0;
+  color: #D8EAF1;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.ph-module-modal-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
   cursor: pointer;
 }
-.ph-static-hero-link:focus-visible {
-  outline: 3px solid #2D8DB8;
-  outline-offset: -3px;
+.ph-module-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px;
+}
+.ph-module-modal-grid article {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #D3E3EA;
+  border-radius: 10px;
+  background: #fff;
+}
+.ph-module-modal-grid h3 {
+  margin: 0 0 11px;
+  color: #123B50;
+  font-size: 13px;
+  font-weight: 900;
+}
+.ph-module-modal-grid ul,
+.ph-module-modal-grid ol {
+  margin: 0;
+  padding-left: 18px;
+  color: #385968;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ph-module-modal-grid ol { list-style: none; padding: 0; }
+.ph-module-modal-grid ol li { display: flex; gap: 9px; align-items: center; }
+.ph-module-modal-grid ol b { color: #2D8DB8; font-size: 11px; }
+.ph-module-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-top: 1px solid #D3E3EA;
+  color: #56717D;
+  font-size: 11px;
+}
+.ph-module-modal-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #123B50;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+@media (max-width: 760px) {
+  .ph-module-modal-backdrop { padding: 8px; }
+  .ph-module-modal { width: 100%; max-height: 96dvh; border-radius: 12px; }
+  .ph-module-modal-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .ph-module-modal-header { padding: 14px; }
+  .ph-module-modal-footer { align-items: flex-start; flex-direction: column; }
 }
