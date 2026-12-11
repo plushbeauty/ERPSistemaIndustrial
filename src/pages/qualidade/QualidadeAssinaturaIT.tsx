@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-11
- * @REVISAO: REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-01 — consulta e gravação explicitamente isoladas por empresa; assinatura exige permissão Aprovar/Liberar no módulo de documentos.
+ * @REVISAO: REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-02 — consulta e gravação explicitamente isoladas por empresa; assinatura exige permissão Aprovar/Liberar no módulo de documentos.
  * @STATUS_APROVACAO: REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-11; RLS e trilha de assinatura preservadas.
  */
 import { useEffect, useState, type FormEvent } from 'react'

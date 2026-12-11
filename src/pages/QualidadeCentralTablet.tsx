@@ -1,6 +1,6 @@
 /**
  * @DATA_REVISAO_APROVACAO: 2026-12-11
- * @REVISAO: REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-01 — central legada passa a consumir o catálogo único de 36 módulos, preservando filtros, indicadores e badges
+ * @REVISAO: REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-02 — central legada passa a consumir o catálogo único de 36 módulos, preservando filtros, indicadores e badges
  * @REVISAO: REV-PADRAO-COR-CLARO-20261104-01 — console do tablet convertido do tema escuro para o padrão industrial claro (fundo #F4FBFD, painéis brancos, texto #123B50) e marca alinhada para SYSNQRA; nenhuma alteração de lógica ou de consulta
  * @AUTOR: FernandoSch
  * @STATUS_APROVACAO: REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-11; catálogo único compartilhado com o tablet setorial, indicadores e permissões preservados

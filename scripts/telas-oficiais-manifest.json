@@ -1301,7 +1301,7 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeAssinaturaIT.tsx",
-      "sha": "b730044a51e4a3bba2e796326187d2cd7fb7d4e5",
+      "sha": "d14a59c099e5d64c5df059e624e3cc22165b6665",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-02",
       "aprovadaEm": "2026-12-11",
@@ -1397,7 +1397,7 @@
     },
     {
       "path": "src/pages/QualidadeCentralTablet.tsx",
-      "sha": "4a87e8f309f7ff0ec99e873c951df19dbd47cccc",
+      "sha": "6267bb82d3f929b441af78d266a0e37e739c5095",
       "autor": "FernandoSch",
       "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-02",
       "aprovadaEm": "2026-12-11",
