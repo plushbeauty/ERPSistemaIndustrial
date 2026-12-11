@@ -58,11 +58,11 @@ O modal setorial em `src/components/tablet/SectorTabletModal.tsx` continua sendo
 | `QualidadeRPNCTratamento.tsx` | Componente de tratamento RPNC com escopo por empresa; mantido no grafo de imports. |
 | `QualidadeRefugos.tsx` | Consultas paginadas por empresa; rota protegida. |
 | `QualidadeRelatoriosDocumentos.tsx` | Cabeçalho e tabela escuros alinhados ao padrão claro; filtro por empresa e impressão preservados. |
-| `QualidadeCentralTablet.tsx` | Lista independente de 23 atalhos removida; usa o catálogo compartilhado de 36 módulos, mantendo indicadores e categorias. |
+| `QualidadeCentralTablet.tsx` | Lista independente de 23 atalhos removida; usa o catálogo compartilhado de 38 módulos, mantendo indicadores e categorias. |
 
 ## Rotas, aliases, abas e permissões
 
-- Os 36 módulos do catálogo compartilhado apontam para rotas registradas no roteador autenticado ou para aliases intencionais.
+- Os 38 módulos do catálogo compartilhado apontam para rotas registradas no roteador autenticado ou para aliases intencionais.
 - FMEA, Plano de Controle e Mapa de Processo são três rotas para a mesma página APQP com abas; não são três implementações concorrentes.
 - Ishikawa e CAPA permanecem como abas da tela RNC; as rotas antigas continuam registradas.
 - Fichas de Processo redireciona para o módulo canônico de PCP, sem perder o acesso.
