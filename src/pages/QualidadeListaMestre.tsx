@@ -1,6 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-QUALIDADE-LISTA-MESTRA-VISUAL-20261211-01 — cabeçalho e cabeçalho da tabela alinhados à paleta institucional clara; filtros, paginação e relatório A4 preservados
  * @REVISAO: REV-IMPRESSAO-A4-20261108-01 — os botoes Imprimir Lista Mestre e Imprimir Indice de Pasta passam a emitir relatorio A4 proprio (abrirRelatorio) com os documentos filtrados vindos do banco, em vez de capturar a tela
  * @STATUS_APROVACAO: ORDEM GERAL DE IMPRESSAO DE 2026-11-05, ITEM 5 — "Quero uma estrutura propria de relatorio, e nao uma captura da tela". AGUARDANDO APROVACAO VISUAL DO PROPRIETARIO.
  */
@@ -185,11 +186,11 @@ export default function QualidadeListaMestre() {
   }
 
   return (
-    <main data-quality-workspace className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-white">
+    <main data-quality-workspace className="min-h-screen bg-[#F4FBFD] text-[#123B50]">
+      <header className="border-b border-[#D3E3EA] bg-white px-4 py-3 text-[#123B50]">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-widest text-sky-300">
+            <p className="text-sm font-extrabold uppercase tracking-widest text-[#176487]">
               QUALIDADE &gt; SGQ &gt; LISTA MESTRE
             </p>
             <h1 className="text-[16px] font-bold">Lista Mestre de Documentos</h1>
@@ -206,7 +207,7 @@ export default function QualidadeListaMestre() {
             <button
               type="button"
               onClick={() => void emitir(true)}
-              className="inline-flex h-[30px] items-center rounded-[2px] border border-slate-500 px-3 text-[11px] font-bold text-white"
+              className="inline-flex h-[30px] items-center rounded-[2px] border border-[#D3E3EA] bg-[#F4FBFD] px-3 text-[11px] font-bold text-[#123B50] hover:border-[#2D8DB8] hover:bg-[#EAF6FA]"
             >
               <Printer className="mr-2 inline" size={18} />
               IMPRIMIR ÍNDICE DE PASTA
@@ -277,7 +278,7 @@ export default function QualidadeListaMestre() {
 
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[900px] border-collapse text-base">
-              <thead className="bg-slate-900 text-white">
+              <thead className="bg-[#EAF6FA] text-[#123B50]">
                 <tr>
                   <th className="p-3 text-left">Código</th>
                   <th className="p-3 text-left">Título</th>

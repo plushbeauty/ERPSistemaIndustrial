@@ -1,8 +1,9 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-QUALIDADE-RELATORIOS-SGQ-VISUAL-20261211-01 — cabeçalho, ações e tabela alinhados à paleta institucional clara; filtros, consulta por empresa e impressão preservados
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @STATUS_APROVACAO: REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-11; consulta e impressão A4 preservadas
  */
 import { useEffect, useMemo, useState } from 'react'
 import { FileText, Filter, Printer, RefreshCw, Search } from 'lucide-react'
@@ -70,7 +71,7 @@ export default function QualidadeRelatoriosDocumentos(){
 
  const printTitle=status==='VIGENTES'?'LISTA MESTRE — DOCUMENTOS VIGENTES':status==='OBSOLETOS'?'RELAÇÃO DE DOCUMENTOS OBSOLETOS':'ÍNDICE DE DOCUMENTOS CONTROLADOS'
 
- return <main data-quality-workspace className="min-h-screen bg-slate-100 text-slate-900">
+ return <main data-quality-workspace className="min-h-screen bg-[#F4FBFD] text-[#123B50]">
   <style>{`
    @media print{
     body{background:#fff!important;color:#000!important}
@@ -83,11 +84,11 @@ export default function QualidadeRelatoriosDocumentos(){
     .quality-report-paper{background:#fff!important}
    }
   `}</style>
-  <header className="quality-report-no-print border-b border-slate-700 bg-slate-900 px-4 py-3 text-white">
+  <header className="quality-report-no-print border-b border-[#D3E3EA] bg-white px-4 py-3 text-[#123B50]">
    <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-3">
-    <div><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-sky-300">QUALIDADE &gt; CONTROLE DE DOCUMENTOS &gt; RELATÓRIOS</p><h1 className="text-[17px] font-bold">Relatórios e Índices do SGQ</h1></div>
+    <div><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176487]">QUALIDADE &gt; CONTROLE DE DOCUMENTOS &gt; RELATÓRIOS</p><h1 className="text-[17px] font-bold">Relatórios e Índices do SGQ</h1></div>
     <div className="flex flex-wrap gap-2">
-     <button type="button" onClick={()=>void load()} disabled={busy} className="inline-flex h-[32px] items-center rounded-[2px] border border-slate-500 px-3 text-[11px] font-bold text-white"><RefreshCw size={18} className="mr-2 inline"/>{busy?'ATUALIZANDO…':'ATUALIZAR'}</button>
+     <button type="button" onClick={()=>void load()} disabled={busy} className="inline-flex h-[32px] items-center rounded-[2px] border border-[#D3E3EA] bg-[#F4FBFD] px-3 text-[11px] font-bold text-[#123B50] hover:border-[#2D8DB8] hover:bg-[#EAF6FA]"><RefreshCw size={18} className="mr-2 inline"/>{busy?'ATUALIZANDO…':'ATUALIZAR'}</button>
      <button type="button" onClick={()=>window.print()} className="inline-flex h-[32px] items-center rounded-[2px] bg-[#2D8DB8] px-3 text-[11px] font-bold text-white"><Printer size={18} className="mr-2 inline"/>IMPRIMIR ÍNDICE</button>
     </div>
    </div>
@@ -116,7 +117,7 @@ export default function QualidadeRelatoriosDocumentos(){
      </div>
      <div className="overflow-x-auto">
       <table className="w-full min-w-[1050px] border-collapse text-base">
-       <thead className="bg-slate-900 text-white"><tr><th className="h-[54px] border border-slate-700 p-3 text-left">Nº DOCUMENTO</th><th className="border border-slate-700 p-3 text-left">TÍTULO</th><th className="border border-slate-700 p-3 text-left">DEPARTAMENTO / SETOR</th><th className="border border-slate-700 p-3 text-left">TIPO</th><th className="border border-slate-700 p-3 text-left">REVISÃO</th><th className="border border-slate-700 p-3 text-left">DATA</th><th className="border border-slate-700 p-3 text-left">VALIDADE</th><th className="border border-slate-700 p-3 text-left">STATUS</th></tr></thead>
+       <thead className="bg-[#EAF6FA] text-[#123B50]"><tr><th className="h-[54px] border border-[#D3E3EA] p-3 text-left">Nº DOCUMENTO</th><th className="border border-slate-700 p-3 text-left">TÍTULO</th><th className="border border-slate-700 p-3 text-left">DEPARTAMENTO / SETOR</th><th className="border border-slate-700 p-3 text-left">TIPO</th><th className="border border-slate-700 p-3 text-left">REVISÃO</th><th className="border border-slate-700 p-3 text-left">DATA</th><th className="border border-slate-700 p-3 text-left">VALIDADE</th><th className="border border-slate-700 p-3 text-left">STATUS</th></tr></thead>
        <tbody>
         {rows.map(d=><tr key={d.id} className="border-b border-slate-200"><td className="h-[54px] border border-slate-200 p-3 font-black">{d.codigo}</td><td className="border border-slate-200 p-3 font-semibold">{d.titulo}</td><td className="border border-slate-200 p-3">{d.area||d.setor||'—'}{d.area&&d.setor&&d.area!==d.setor?' / '+d.setor:''}</td><td className="border border-slate-200 p-3">{d.tipo}</td><td className="border border-slate-200 p-3 font-black">Rev. {d.revisao}</td><td className="border border-slate-200 p-3">{d.data_revisao||d.data_emissao||'—'}</td><td className="border border-slate-200 p-3">{d.validade_ate||d.proxima_revisao||'—'}</td><td className="border border-slate-200 p-3 font-bold">{d.status}</td></tr>)}
         {!rows.length&&<tr><td colSpan={8} className="border border-slate-200 p-10 text-center font-bold text-slate-600"><FileText size={32} className="mx-auto mb-2"/>Nenhum documento corresponde aos filtros.</td></tr>}

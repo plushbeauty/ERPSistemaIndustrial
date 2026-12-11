@@ -157,7 +157,7 @@ const oficiais = [
   { path: 'src/components/tablet/rh-diretoria.ts', sha: 'bc82677e5a00d1796d8b1844e935ee1ecf8de289', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/SectorTabletModal.tsx', sha: '52463a87eb7608be14b484634b8b4fb8fd1a345b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
-  { path: 'src/styles/sector-tablet.css', sha: 'e0097e929c643a136d004cc9d9bcaf34e57904cb', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/styles/sector-tablet.css', sha: '149fb3935d86f051f462f030f51b88fa9804b77c', label: 'Tablet Qualidade / padrão visual institucional claro (REV-QUALIDADE-TABLET-INSTITUCIONAL-20261211-01)' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.
