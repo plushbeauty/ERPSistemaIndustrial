@@ -1397,11 +1397,11 @@
     },
     {
       "path": "src/pages/QualidadeCentralTablet.tsx",
-      "sha": "57c95f560482286eb85e2784ab85debb90a8abfc",
+      "sha": "4a87e8f309f7ff0ec99e873c951df19dbd47cccc",
       "autor": "FernandoSch",
-      "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-01",
+      "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-02",
       "aprovadaEm": "2026-12-11",
-      "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-11; central e tablet setorial consomem o mesmo catálogo de 36 módulos; indicadores, filtros, rotas e permissões preservados."
+      "statusAprovacao": "Revisão autorizada pelo proprietário em 2026-12-11; lista única de 36 módulos, indicadores, categorias, badges e rotas preservados."
     },
     {
       "path": "src/pages/QualidadeDashboardRNC.tsx",

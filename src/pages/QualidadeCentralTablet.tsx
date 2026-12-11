@@ -22,6 +22,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertOctagon, Gauge, Radio, RefreshCw, ShieldCheck, Wrench } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { qualityTabletModules, type QualityTabletModule } from '../components/quality/qualityTabletModules'
 import { supabase } from '../lib/supabaseClient'
 import { relogioDoServidor } from '../lib/serverClock'
@@ -44,32 +45,6 @@ type Metric = {
   tone: 'green' | 'amber' | 'red' | 'blue'
   icon: LucideIcon
 }
-
-const qualityModules: readonly QualityModule[] = [
-  { label: 'Inspeções de lotes', description: 'Amostragem, resultados e laudos analíticos de insumos.', route: '/qualidade/inspecoes', icon: ClipboardCheck },
-  { label: 'Inspeção em processo', description: 'Verificações dimensionais durante a produção.', route: '/qualidade/inspecao-processo', icon: Microscope, badge: 'PCP' },
-  { label: 'Especificações técnicas', description: 'Consulta de critérios, tolerâncias e revisões vigentes.', route: '/qualidade/especificacoes', icon: FileCheck2 },
-  { label: 'Liberação de lotes', description: 'Decisões de aprovação e integração de saldo.', route: '/qualidade/liberacao-lote', icon: ShieldCheck },
-  { label: 'Quarentena de lotes', description: 'Materiais retidos e isolamento de carga.', route: '/qualidade/quarentena', icon: ShieldAlert, badge: 'Retido', badgeColor: 'border-rose-200 bg-rose-50 text-rose-700' },
-  { label: 'Genealogia de lotes', description: 'Rastreabilidade reversa e vínculos de insumos.', route: '/qualidade/genealogia-lote', icon: GitBranch },
-  { label: 'Sala RNC / RPNC', description: 'Contenção, investigação e acompanhamento de ocorrências.', route: '/qualidade/sala-rnc', icon: ClipboardList },
-  { label: 'Cadastro de RNC', description: 'Abertura e acompanhamento de não conformidades.', route: '/qualidade/rnc', icon: Shield },
-  { label: 'Ishikawa — causa raiz', description: 'Investigação de causas pelo método 6M.', route: '/qualidade/ishikawa', icon: Workflow },
-  { label: 'Plano CAPA / 5W2H', description: 'Ações corretivas, preventivas e responsáveis.', route: '/qualidade/capa', icon: ListChecks },
-  { label: 'Metodologia 8D', description: 'Resolução estruturada de problemas em oito disciplinas.', route: '/qualidade/metodologia-8d', icon: Target },
-  { label: 'FMEA (AIAG)', description: 'Cabeçalho controlado, matriz de risco e impressão A4 com QR Code.', route: '/qualidade/fmea', icon: Activity },
-  { label: 'Plano de Controle (CPP)', description: 'Controles por operação ligados à linha do FMEA.', route: '/qualidade/plano-controle', icon: ClipboardCheck },
-  { label: 'Mapa de Processo', description: 'Fluxo de etapas com característica, controle e registro, ligado ao Plano de Controle.', route: '/qualidade/mapa-processo', icon: GitBranch },
-  { label: 'Documentos controlados', description: 'Documentos do SGQ, revisões e vigência.', route: '/qualidade/ged-documentos', icon: FileText },
-  { label: 'Controle de desenhos técnicos', description: 'Revisões de moldes e homologação CAD.', route: '/qualidade/controle-desenhos', icon: FileCheck2 },
-  { label: 'Procedimentos e PDFs', description: 'Manuais técnicos e instruções operacionais.', route: '/qualidade/procedimentos', icon: BookOpenCheck },
-  { label: 'Lista mestre', description: 'Índice controlado da documentação interna.', route: '/qualidade/lista-mestre', icon: FileText },
-  { label: 'Auditoria 5S', description: 'Organização, disciplina e melhoria contínua.', route: '/qualidade/auditoria-5s', icon: SearchCheck },
-  { label: 'CEP / Cartas de controle', description: 'Monitoramento estatístico e desvios de processo.', route: '/qualidade/cep', icon: Activity },
-  { label: 'Metrologia e calibração', description: 'Rastreabilidade de instrumentos e prazos de calibração.', route: '/qualidade/calibracao', icon: Wrench },
-  { label: 'Instruções de trabalho', description: 'Padrões operacionais de execução de processos.', route: '/qualidade/editor-it', icon: ClipboardCheck },
-  { label: 'Relatórios do SGQ', description: 'Consultas e dossiês consolidados da Qualidade.', route: '/qualidade/relatorios-documentos', icon: FileText },
-]
 
 const qualityCategories = [
   'Todos',
