@@ -97,7 +97,7 @@ const AcompanhamentoNaoConformidade = lazyPage(() => import('./pages/Acompanhame
 const ComercialSuprimentos = lazyPage(() => import('./pages/ComercialSuprimentos'), 'ComercialSuprimentos')
 const ComprasAjuda = lazyPage(() => import('./pages/ComprasAjuda'), 'ComprasAjuda')
 const ComprasAnalisePrecos = lazyPage(() => import('./pages/ComprasAnalisePrecos'), 'ComprasAnalisePrecos')
-const ComprasIndustrial = lazyPage(() => import('./pages/ComprasIndustrial'), 'ComprasIndustrial')
+const ComprasIndustrial = lazyPage(() => import('./pages/compras/ComprasIndustrial'), 'ComprasIndustrial')
 const ComprasRelatorios = lazyPage(() => import('./pages/ComprasRelatorios'), 'ComprasRelatorios')
 const ComprasRFQ = lazyPage(() => import('./pages/ComprasRFQ'), 'ComprasRFQ')
 const EngenhariaBOM = lazyPage(() => import('./pages/EngenhariaBOM'), 'EngenhariaBOM')
