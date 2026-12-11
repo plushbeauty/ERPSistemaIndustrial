@@ -1741,7 +1741,7 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "72168b664c1f0493fbac44174d4cf7dd4ab6c230",
+      "sha": "53ba339af65488bc1c748c30950ca4db8cc763b4",
       "autor": "FernandoSch",
       "revisao": "REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02 — imagem principal estática normal; oito hotspots independentes abrem painel flutuante com catálogo completo; login flutuante sobre a Home usando /login e returnTo original.",
       "aprovadaEm": "2026-12-11",
