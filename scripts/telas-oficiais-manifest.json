@@ -1301,11 +1301,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeAssinaturaIT.tsx",
-      "sha": "321a95ebb48e52362e0b63fdef2c9685f0b8955c",
+      "sha": "d5ec4b29e8cfebd9a959d5c9ee8372f14d873c35",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão autorizada pelo proprietário em 2026-12-11; sessão ERP, filtro por empresa e permissão Aprovar/Liberar adicionados à interface; RLS mantida."
     },
     {
       "path": "src/pages/qualidade/QualidadeControleDesenhos.tsx",
@@ -2093,11 +2093,11 @@
     },
     {
       "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
-      "sha": "6be970a3dae77b9c8b8945b8020072e30c22427e",
+      "sha": "3c826f18c992a0cafe7a8a85e5c2f348e3d4b039",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+      "revisao": "REV-SGQ-INSPECAO-PROCESSO-REVISAO-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão técnica autorizada pelo proprietário em 2026-12-11; escopo por empresa, permissão de edição e fluxo de medições conferidos."
     },
     {
       "path": "src/pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao.tsx",
