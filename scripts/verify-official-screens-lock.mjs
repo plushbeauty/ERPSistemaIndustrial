@@ -115,9 +115,9 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
-  { path: 'src/PublicIndustrialHome.tsx', sha: '8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f', label: 'Publica / Home com o carrossel das 5 artes enviadas pelo proprietario (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — "A IMAGEM FICOU GRANDE DE MAIS ... ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO" e "A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM DEIXANDO ESSA BARRA MAIS FINA"; o logo saiu do header e a faixa do carrossel ganhou teto de 780px. Mantem REV-CARROSSEL-ARTES-20261105-01: "MANDEI TROCAR AS IMAGENS DO FUNDO COM AQUELAS IMAGENS QUE MANDEI PARA VC"; contrato das artes em scripts/verify-carousel-artes.mjs)' },
+  { path: 'src/PublicIndustrialHome.tsx', sha: '85c08c6d2c2f703fd0e4236c6f1ca2339173fd9e', label: 'Publica / Home com imagem principal estática, hotspots e painel flutuante de módulos — REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
-  { path: 'src/styles/public-home-premium-20261101.css', sha: '27e48f60406e5a9fa396a1a65d3584c3c00c01df', label: 'Publica / estilos do carrossel e vitrine (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — barra do topo afinada em --ph-nav-h:52px e faixa do carrossel limitada a clamp(340px, 100svh-52px, 780px) com arte em contain sobre copia desfocada, porque "ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO". Antes REV-CARROSSEL-FULL-BLEED-20261105-01 — "ELA TEM QUE SER MAIS LARGA PEGANDO DO LADO ESQUERDO AO LADO DIREITO TODO" — e REV-CARROSSEL-ARTES-20261105-01 — folha 16:9 das artes do proprietario, sem scrim e sem texto do DOM sobre a imagem)' },
+  { path: 'src/styles/public-home-premium-20261101.css', sha: '8f9686378c727021db81d6bc541d1c2e0c0add8f', label: 'Publica / estilos da Home estática, hotspots e painel flutuante de módulos — REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02' },
   { path: 'src/pages/PlanosIndustrial.tsx', sha: '76e09e54e07c903020d12665361782bfb344a476', label: 'Publica / Planos (REV-PLANOS-SISTEMA-20261106-01: ordem do proprietario — "TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA ACHAR EM OUTROS SISTEMA PARA MELHORAR O VISUAL DELA BASEADO NO NOSSO SISTEMA VER AS OUTRAS TELAS DO SISTEMA E VERIFICAR SE TEMOS TODOS ESSES ITENS NO SISTEMA QUE CONSTA NOS PLANOS"; visual nas cores do ERP, matriz comercial dele com 31 linhas e leitura real de erp_planos_catalogo + erp_plano_modulos, sem preco inventado durante o carregamento) e o CSS propio src/styles/planos-industrial-20261106.css' },
   { path: 'src/styles/planos-industrial-20261106.css', sha: '8a423e0192a414234bc95a580db80191c9ed2e82', label: 'Publica / estilos da tela /planos refeita nas cores do sistema (REV-PLANOS-SISTEMA-20261106-01)' },
   { path: 'src/pages/CadastroEmpresa.tsx', sha: '817720a7fc7383b1407ee474ec2f2db4c61620a8', label: 'Publica / Cadastro da empresa' },
@@ -300,6 +300,17 @@ while (fila.length) {
 }
 
 const falhas = []
+
+ // Contrato explícito da Home aprovada: imagem única, acesso aos módulos e login flutuante.
+ const homePublica = read('src/PublicIndustrialHome.tsx')
+ const cssHomePublica = read('src/styles/public-home-premium-20261101.css')
+ if (!homePublica.includes('src="/images/principal.png"')) falhas.push('Home oficial deve usar a imagem aprovada /images/principal.png')
+ if (!homePublica.includes('moduleHotspots') || !homePublica.includes('className="ph-image-hotspot"') || !homePublica.includes('ph-module-modal')) falhas.push('Home deve manter hotspots independentes e painel flutuante de módulo')
+ if (homePublica.includes('className="ph-static-hero-link"') || homePublica.includes('genericDetail')) falhas.push('imagem principal não pode ser um botão único e os módulos não podem usar conteúdo genérico')
+ if (!homePublica.includes('ph-login-trigger') || !homePublica.includes('ph-login-modal') || !homePublica.includes('src="/login?returnTo=%2Fpageprincipal"')) falhas.push('Home deve manter login flutuante usando a rota /login original')
+ if (/\\bHeroCarousel\\b|\\bheroSlides\\b|className="ph-carousel-slide"/.test(homePublica)) falhas.push('Home oficial não pode voltar a renderizar carrossel')
+ if (!cssHomePublica.includes('.ph-image-hotspot') || !cssHomePublica.includes('.ph-module-modal-backdrop') || !cssHomePublica.includes('.ph-login-modal')) falhas.push('CSS oficial deve proteger hotspots, painel flutuante dos módulos e login flutuante')
+
 
 for (const f of arquivosSrc) {
   const rel = relOf(f)
