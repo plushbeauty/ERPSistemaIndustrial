@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "b5dc980a86e311c60492ea331007cf7bb5f11f07",
+      "sha": "72168b664c1f0493fbac44174d4cf7dd4ab6c230",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-LOGIN-FLUTUANTE-20261211-01 — imagem única public/images/principal.png clicável para #modulos; login flutuante sobre a Home usando /login e returnTo original.",
+      "revisao": "REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02 — imagem principal estática normal; oito hotspots independentes abrem painel flutuante com catálogo completo; login flutuante sobre a Home usando /login e returnTo original.",
       "aprovadaEm": "2026-12-11",
-      "statusAprovacao": "Correção da Home autorizada pelo proprietário; imagem e login flutuante protegidos por hash real; Supabase Auth, rotas e redirecionamentos originais preservados."
+      "statusAprovacao": "Correção da interação autorizada pelo proprietário; imagem permanece estática na página e somente o módulo selecionado abre painel flutuante; login flutuante, Supabase Auth, rotas e redirecionamentos preservados."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "259e916717672a324c10eb3aff9d9e58256e049f",
+      "sha": "8f9686378c727021db81d6bc541d1c2e0c0add8",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-LOGIN-FLUTUANTE-20261211-01 — imagem principal responsiva e link acessível para módulos; modal de login flutuante.",
+      "revisao": "REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02 — imagem principal estática sem efeito flutuante; hotspots independentes e painel flutuante de módulos; modal de login flutuante.",
       "aprovadaEm": "2026-12-11",
-      "statusAprovacao": "Estilos da imagem única clicável e login flutuante registrados; hash real atualizado."
+      "statusAprovacao": "Estilos da imagem estática, hotspots independentes, painel flutuante dos módulos e login flutuante registrados; hash real atualizado."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
