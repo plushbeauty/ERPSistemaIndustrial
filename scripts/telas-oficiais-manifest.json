@@ -21,11 +21,11 @@
     },
     {
       "path": "src/components/quality/qualityTabletModules.ts",
-      "sha": "d33cd4fb7efd551d85eae10db9269a175937de75",
+      "sha": "c58035127558d1d5c90f04b371196ccad1825c3d",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SGQ-CATALOGO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Incremento autorizado: editor IT e lista mestra vinculados às rotas reais do SGQ."
+      "revisao": "REV-TABLET-SGQ-COBERTURA-COMPLETA-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Incremento aditivo autorizado pelo proprietário em 2026-12-11; Sala RNC e Controle de Desenhos adicionados; rotas existentes e aliases preservados."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
@@ -1301,11 +1301,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeAssinaturaIT.tsx",
-      "sha": "321a95ebb48e52362e0b63fdef2c9685f0b8955c",
+      "sha": "0cfaf1ae536d77c0a736182dab03f92f2d094535",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-02",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão autorizada pelo proprietário em 2026-12-11; sessão ERP, filtro por empresa e permissão Aprovar/Liberar adicionados à interface; RLS mantida."
     },
     {
       "path": "src/pages/qualidade/QualidadeControleDesenhos.tsx",
@@ -1397,11 +1397,11 @@
     },
     {
       "path": "src/pages/QualidadeCentralTablet.tsx",
-      "sha": "e5583265a0ae66612042057e3093ffc91c304400",
+      "sha": "f801e6ad1d3653718221755c630b645c5db9d8f0",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — console do tablet convertido do tema escuro para o padrão industrial claro (fundo #F4FBFD, painéis brancos, texto #123B50) e marca alinhada para SYSNQRA; nenhuma alteração de lógica ou de consulta",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "PADRAO UNICO DE COR APLICADO POR ORDEM DO PROPRIETARIO EM 2026-11-04"
+      "revisao": "REV-QUALIDADE-TABLET-CATALOGO-UNIFICADO-20261211-03",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Central legada consome o catálogo compartilhado de 38 módulos, preservando indicadores, categorias, badges e rotas."
     },
     {
       "path": "src/pages/QualidadeDashboardRNC.tsx",
@@ -1461,11 +1461,11 @@
     },
     {
       "path": "src/pages/QualidadeListaMestre.tsx",
-      "sha": "dd412f9cc33c389bf229b35ed49ed0079a270f5e",
+      "sha": "d33570b1dc439ffff9e8b6cdcc7cb783c58133ad",
       "autor": "FernandoSch",
-      "revisao": "REV-IMPRESSAO-A4-20261108-01 — os botoes Imprimir Lista Mestre e Imprimir Indice de Pasta passam a emitir relatorio A4 proprio (abrirRelatorio) com os documentos filtrados vindos do banco, em vez de capturar a tela",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ORDEM GERAL DE IMPRESSAO DE 2026-11-05, ITEM 5 — \"Quero uma estrutura propria de relatorio, e nao uma captura da tela\". AGUARDANDO APROVACAO VISUAL DO PROPRIETARIO."
+      "revisao": "REV-QUALIDADE-LISTA-MESTRA-VISUAL-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão visual autorizada pelo proprietário em 2026-12-11; cabeçalho e tabela no padrão claro; filtros, paginação, consultas por empresa e relatório A4 preservados."
     },
     {
       "path": "src/pages/QualidadeMetodologia8D.tsx",
@@ -1493,11 +1493,11 @@
     },
     {
       "path": "src/pages/QualidadeRelatoriosDocumentos.tsx",
-      "sha": "827b232eaef2d58101b78be7e8fc94320d143e99",
+      "sha": "4add57aa0252c81964161498e51aee916f0a7a3d",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-QUALIDADE-RELATORIOS-SGQ-VISUAL-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão visual autorizada pelo proprietário em 2026-12-11; cabeçalho, ações e tabela no padrão claro; filtros, consulta por empresa e impressão preservados."
     },
     {
       "path": "src/pages/QualidadeRNC.tsx",
@@ -1941,11 +1941,11 @@
     },
     {
       "path": "src/styles/sector-tablet.css",
-      "sha": "e0097e929c643a136d004cc9d9bcaf34e57904cb",
+      "sha": "149fb3935d86f051f462f030f51b88fa9804b77c",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SETORIAL-VISUAL-AZUL-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Revisão visual azul institucional autorizada pelo proprietário; sem destaques laranja."
+      "revisao": "REV-QUALIDADE-TABLET-INSTITUCIONAL-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão visual autorizada pelo proprietário em 2026-12-11; fundo claro #F4FBFD, painéis brancos, bordas #D3E3EA, texto #123B50 e azul #2D8DB8; sem tema escuro ou botões laranja."
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
@@ -2093,11 +2093,11 @@
     },
     {
       "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
-      "sha": "6be970a3dae77b9c8b8945b8020072e30c22427e",
+      "sha": "3c826f18c992a0cafe7a8a85e5c2f348e3d4b039",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+      "revisao": "REV-SGQ-INSPECAO-PROCESSO-REVISAO-20261211-01",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Revisão técnica autorizada pelo proprietário em 2026-12-11; escopo por empresa, permissão de edição e fluxo de medições conferidos."
     },
     {
       "path": "src/pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao.tsx",
