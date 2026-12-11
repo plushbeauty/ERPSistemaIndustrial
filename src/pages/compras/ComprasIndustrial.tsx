@@ -26,7 +26,7 @@ import type { LucideIcon } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { fetchAllPages } from '../../lib/supabasePagination'
 import { useSynqraLayout } from '../../layout/SynqraLayoutContext'
-import VendasLayout from './VendasLayout'
+import VendasLayout from '../VendasLayout'
 
 export type ComprasTab = 'dashboard' | 'solicitacoes' | 'pedidos' | 'fornecedores' | 'recebimentos' | 'relatorios'
 type Supplier = { id: string; razao_social: string; nome_fantasia: string | null; documento: string | null; iso_9001_certificado: boolean; ativo: boolean }
