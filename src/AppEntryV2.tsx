@@ -498,7 +498,7 @@ export default function AppEntryV2() {
               <Route path="qualidade/plano-controle" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/mapa-processo" element={<QualityPlanGate><QualidadeFmeaPlano /></QualityPlanGate>} />
               <Route path="qualidade/documentos" element={<QualityPlanGate><DocumentosQualidadeControle /></QualityPlanGate>} />
-              <Route path="qualidade/inspecao-processo" element={<QualidadeInspecaoProcessoPage />} />
+              <Route path="qualidade/inspecao-processo" element={<QualityPlanGate><QualidadeInspecaoProcessoPage /></QualityPlanGate>} />
               <Route path="qualidade/templates-inspecao" element={<QualityPlanGate><QualidadeTemplatesInspecao /></QualityPlanGate>} />
               <Route path="qualidade/fichas-processo" element={<Navigate to="/pageprincipal/pcp/fichas-processo" replace />} />
               <Route path="qualidade/inspecoes" element={<QualityPlanGate><QualidadeInspecoesIndustrial /></QualityPlanGate>} />
