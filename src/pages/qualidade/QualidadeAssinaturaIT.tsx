@@ -102,7 +102,7 @@ export default function QualidadeAssinaturaIT() {
       if (!Number.isInteger(revision) || revision < 1) throw new Error('Informe uma revisão válida.')
       const digest = await crypto.subtle.digest(
         'SHA-256',
-        new TextEncoder().encode(\`${row.id}|${codigo}|${revision}|${auth.data.session.user.id}|${new Date().toISOString()}\`),
+        new TextEncoder().encode(row.id + '|' + codigo + '|' + revision + '|' + auth.data.session.user.id + '|' + new Date().toISOString()),
       )
       const signatureHash = Array.from(new Uint8Array(digest))
         .map(byte => byte.toString(16).padStart(2, '0')).join('')

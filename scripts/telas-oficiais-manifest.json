@@ -1301,9 +1301,9 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeAssinaturaIT.tsx",
-      "sha": "d5ec4b29e8cfebd9a959d5c9ee8372f14d873c35",
+      "sha": "b730044a51e4a3bba2e796326187d2cd7fb7d4e5",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-01",
+      "revisao": "REV-SGQ-ASSINATURA-IT-TENANT-PERMISSAO-20261211-02",
       "aprovadaEm": "2026-12-11",
       "statusAprovacao": "Revisão autorizada pelo proprietário em 2026-12-11; sessão ERP, filtro por empresa e permissão Aprovar/Liberar adicionados à interface; RLS mantida."
     },
