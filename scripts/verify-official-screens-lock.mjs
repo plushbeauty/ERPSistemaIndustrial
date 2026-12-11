@@ -115,9 +115,9 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
-  { path: 'src/PublicIndustrialHome.tsx', sha: 'b5dc980a86e311c60492ea331007cf7bb5f11f07', label: 'Publica / Home com imagem principal única clicável para módulos e login flutuante — REV-HOME-IMAGEM-PRINCIPAL-LOGIN-FLUTUANTE-20261211-01' },
+  { path: 'src/PublicIndustrialHome.tsx', sha: '72168b664c1f0493fbac44174d4cf7dd4ab6c230', label: 'Publica / Home com imagem principal estática, hotspots e painel flutuante de módulos — REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
-  { path: 'src/styles/public-home-premium-20261101.css', sha: '259e916717672a324c10eb3aff9d9e58256e049f', label: 'Publica / estilos da Home com imagem principal clicável e login flutuante — REV-HOME-IMAGEM-PRINCIPAL-LOGIN-FLUTUANTE-20261211-01' },
+  { path: 'src/styles/public-home-premium-20261101.css', sha: '8f9686378c727021db81d6bc541d1c2e0c0add8', label: 'Publica / estilos da Home estática, hotspots e painel flutuante de módulos — REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02' },
   { path: 'src/pages/PlanosIndustrial.tsx', sha: '76e09e54e07c903020d12665361782bfb344a476', label: 'Publica / Planos (REV-PLANOS-SISTEMA-20261106-01: ordem do proprietario — "TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA ACHAR EM OUTROS SISTEMA PARA MELHORAR O VISUAL DELA BASEADO NO NOSSO SISTEMA VER AS OUTRAS TELAS DO SISTEMA E VERIFICAR SE TEMOS TODOS ESSES ITENS NO SISTEMA QUE CONSTA NOS PLANOS"; visual nas cores do ERP, matriz comercial dele com 31 linhas e leitura real de erp_planos_catalogo + erp_plano_modulos, sem preco inventado durante o carregamento) e o CSS propio src/styles/planos-industrial-20261106.css' },
   { path: 'src/styles/planos-industrial-20261106.css', sha: '8a423e0192a414234bc95a580db80191c9ed2e82', label: 'Publica / estilos da tela /planos refeita nas cores do sistema (REV-PLANOS-SISTEMA-20261106-01)' },
   { path: 'src/pages/CadastroEmpresa.tsx', sha: '817720a7fc7383b1407ee474ec2f2db4c61620a8', label: 'Publica / Cadastro da empresa' },
@@ -305,10 +305,11 @@ const falhas = []
  const homePublica = read('src/PublicIndustrialHome.tsx')
  const cssHomePublica = read('src/styles/public-home-premium-20261101.css')
  if (!homePublica.includes('src="/images/principal.png"')) falhas.push('Home oficial deve usar a imagem aprovada /images/principal.png')
- if (!homePublica.includes('href="#modulos"') || !homePublica.includes('className="ph-static-hero-link"')) falhas.push('imagem principal da Home deve abrir a seção de módulos')
+ if (!homePublica.includes('moduleHotspots') || !homePublica.includes('className="ph-image-hotspot"') || !homePublica.includes('ph-module-modal')) falhas.push('Home deve manter hotspots independentes e painel flutuante de módulo')
+ if (homePublica.includes('className="ph-static-hero-link"') || homePublica.includes('genericDetail')) falhas.push('imagem principal não pode ser um botão único e os módulos não podem usar conteúdo genérico')
  if (!homePublica.includes('ph-login-trigger') || !homePublica.includes('ph-login-modal') || !homePublica.includes('src="/login?returnTo=%2Fpageprincipal"')) falhas.push('Home deve manter login flutuante usando a rota /login original')
  if (/\\bHeroCarousel\\b|\\bheroSlides\\b|className="ph-carousel-slide"/.test(homePublica)) falhas.push('Home oficial não pode voltar a renderizar carrossel')
- if (!cssHomePublica.includes('.ph-static-hero-link') || !cssHomePublica.includes('.ph-login-modal')) falhas.push('CSS oficial deve proteger imagem clicável e login flutuante')
+ if (!cssHomePublica.includes('.ph-image-hotspot') || !cssHomePublica.includes('.ph-module-modal-backdrop') || !cssHomePublica.includes('.ph-login-modal')) falhas.push('CSS oficial deve proteger hotspots, painel flutuante dos módulos e login flutuante')
 
 
 for (const f of arquivosSrc) {
