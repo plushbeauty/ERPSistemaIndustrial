@@ -60,10 +60,10 @@ export default function QualidadeAssinaturaIT() {
         if (documents.error) throw documents.error
         if (permissions.error) throw permissions.error
         const rows = (permissions.data ?? []) as QmsPermission[]
-        const permission = rows.find(row => row.usuario_id === current.usuario_id)
-          ?? rows.find(row => row.usuario_id === null && current.setor_id && row.setor_id === current.setor_id)
-        const authorized = Number(current.nivel_admin ?? 0) >= 9
-          || Boolean(permission?.aprovar || permission?.liberar)
+        const authorized = Number(current.nivel_admin ?? 0) >= 9 || rows.some(row => (
+          row.usuario_id === current.usuario_id
+          || (row.usuario_id === null && Boolean(current.setor_id) && row.setor_id === current.setor_id)
+        ) && Boolean(row.aprovar || row.liberar))
         if (!alive) return
         setEmpresaId(companyId)
         setCanSign(authorized)
