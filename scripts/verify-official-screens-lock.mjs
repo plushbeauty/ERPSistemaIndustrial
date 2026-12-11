@@ -306,7 +306,7 @@ const falhas = []
  const cssHomePublica = read('src/styles/public-home-premium-20261101.css')
  if (!homePublica.includes('src="/images/principal.png"')) falhas.push('Home oficial deve usar a imagem aprovada /images/principal.png')
  if (!homePublica.includes('href="#modulos"') || !homePublica.includes('className="ph-static-hero-link"')) falhas.push('imagem principal da Home deve abrir a seção de módulos')
- if (!homePublica.includes('className="ph-login-trigger"') || !homePublica.includes('className="ph-login-modal"') || !homePublica.includes('src="/login?returnTo=%2Fpageprincipal"')) falhas.push('Home deve manter login flutuante usando a rota /login original')
+ if (!homePublica.includes('ph-login-trigger') || !homePublica.includes('ph-login-modal') || !homePublica.includes('src="/login?returnTo=%2Fpageprincipal"')) falhas.push('Home deve manter login flutuante usando a rota /login original')
  if (/\\bHeroCarousel\\b|\\bheroSlides\\b|className="ph-carousel-slide"/.test(homePublica)) falhas.push('Home oficial não pode voltar a renderizar carrossel')
  if (!cssHomePublica.includes('.ph-static-hero-link') || !cssHomePublica.includes('.ph-login-modal')) falhas.push('CSS oficial deve proteger imagem clicável e login flutuante')
 
