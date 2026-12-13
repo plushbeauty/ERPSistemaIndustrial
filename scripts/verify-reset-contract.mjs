@@ -7,7 +7,7 @@ const dashboard = read('src/AppIndustrialV7.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 
 const checks = [
-  ['Home/logo pública preservada', fs.existsSync('src/PublicIndustrialHome.tsx') && bootstrap.includes("import('./PublicIndustrialHome')")],
+  ['Home pública e imagem principal existentes preservadas', fs.existsSync('src/PublicIndustrialHome.tsx') && fs.existsSync('public/images/principal.png') && bootstrap.includes("import('./PublicIndustrialHome')") && read('src/PublicIndustrialHome.tsx').includes('/images/principal.png') && dashboard.includes('/images/principal.png')],
   ['Dashboard aprovado preservado', dashboard.includes("IndustrialCommandDashboard")],
   ['Topbar única e taskbar inferior integradas sem componente duplicado', !shell.includes('BarraWindows11') && !fs.existsSync('src/components/layout/BarraWindows11.tsx') && shell.includes('erp-windows-topbar') && shell.includes('erp-windows-taskbar') && shell.includes('erp-taskbar-search') && shell.includes('erp-taskbar-help') && shell.includes('erp_notificacoes_setor')],
   ['Fiscal aprovada preservada como referência', fs.existsSync('src/pages/Fiscal.tsx') && app.includes('path="fiscal"') && app.includes('path="/fiscal"')],
