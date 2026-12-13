@@ -12,7 +12,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 type Stock = { produto_id: string; saldo_fisico: number | null }
 type Product = { id: string; codigo: string; descricao: string | null; custo_total: number }
 type Cost = { produto_id: string; custo_total: number | null; custo_fabricacao: number | null; created_at: string }
-const colors = ['#2563eb', '#f59e0b', '#64748b']
+const colors = ['#123B50', '#087F9D', '#64748b']
 
 export default function EstoqueCurvaABC() {
   const [items, setItems] = useState<Product[]>([])
