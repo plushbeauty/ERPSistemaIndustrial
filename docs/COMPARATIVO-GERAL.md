@@ -546,3 +546,66 @@ Os módulos abaixo serão inventariados e comparados em sequência. Cada tópico
 - PR #310 foi mesclado no branch base `fix/global-vercel-repair-20261110` pelo merge `43379427a457f734118666cc7699625a8a0d8876`. Isso não equivale a deploy no domínio oficial.
 - O check Vercel continua em falha por `build-rate-limit`; nenhum deploy foi iniciado manualmente.
 - Aceite funcional final permanece condicionado a teste com sessão autenticada real da empresa (criação, edição, leitura e impressão em navegador). A infraestrutura de ferramentas desta sessão não disponibilizou sessão de usuário de teste nem navegador autenticado; não foram criados dados de produção nem simulada identidade. O CI comprova type-check/lint/build e auditorias automatizadas, não substitui esse teste E2E.
+
+
+# Comparativo transversal — referências industriais e lacunas SYSNQRA (2026-12-13)
+
+**Escopo:** complementar as análises já registradas neste documento e nas pesquisas de benchmark. Esta seção não declara módulos homologados; registra capacidades de referência e pontos que precisam ser confirmados no código, nas migrations, no banco remoto e em testes reais.
+
+## 1. Referências externas verificadas
+
+| Referência | Capacidade documentada | Aplicação como benchmark |
+|---|---|---|
+| **Odoo Manufacturing / Quality** | Ordens e operações de fabricação, centros de trabalho, controle de chão de fábrica e pontos de controle de qualidade | Comparar roteiro → operação → centro de trabalho → OP → inspeção e manutenção vinculada à operação |
+| **ERPNext** | Inspeções de qualidade de entrada, saída e processo; templates de parâmetros; vínculo com recebimentos, entregas e Job Cards; possibilidade de bloquear transação reprovada | Comparar inspeção versionada e obrigatoriedade de inspeção antes de disponibilizar/expedir material |
+| **ERPNext Purchase Receipt** | Recebimento parcial, quantidades aceitas/rejeitadas, armazéns separados, lote/série e referência ao pedido | Comparar rastreabilidade do recebimento, segregação de rejeitados e conciliação pedido × recebido × faturado |
+| **Carbon ERP** | ERP + MRP + MES + QMS em PostgreSQL, BOM versionada, roteiros, programação de capacidade finita, terminais de operador, genealogia de lote/série, manutenção e API/MCP com permissões | Referência próxima à stack e ao escopo industrial; avaliar modelo de dados e integração, sem copiar código ou presumir equivalência funcional |
+| **iFactory AI** | Integração industrial/MES/IoT, visão computacional e análise preditiva anunciadas pelo fornecedor | Referência futura para telemetria e IA; não tratar previsões como reais sem sensores, histórico e validação |
+| **APIS IQ / MetalurgicaPro / DiamondOne** | FMEA, fluxo de processo, plano de controle, ações, capacidade finita, apontamento e custo por OP, conforme pesquisa registrada | Usar como referência de processo e critérios de aceite, não como prova de funcionalidade instalada no SYSNQRA |
+
+Fontes públicas consultadas:
+- Odoo Manufacturing: https://www.odoo.com/documentation/master/applications/inventory_and_mrp/manufacturing.html
+- Odoo Quality: https://www.odoo.com/documentation/master/applications/inventory_and_mrp/quality.html
+- ERPNext Quality Inspection: https://docs.frappe.io/erpnext/quality-inspection
+- ERPNext Purchase Receipt: https://docs.frappe.io/erpnext/purchase-receipt
+- ERPNext Batch Inventory: https://docs.frappe.io/erpnext/managing-batch-wise-inventory.html
+- Carbon ERP (repositório oficial): https://github.com/crbnos/carbon
+- Pesquisa complementar interna: `docs/auditoria/PESQUISA-REFERENCIAS-TELAS-INDUSTRIAIS-2026-11-06.md`
+- Benchmark interno: `docs/auditoria/BENCHMARK-OPEN-SOURCE-2026-11-08.md`
+
+## 2. Matriz de lacunas transversais a revalidar
+
+| Domínio | Padrão de referência | Evidência SYSNQRA já registrada | Lacuna / próxima verificação |
+|---|---|---|---|
+| Vendas / CRM | Leads, oportunidades, cotações, pedidos, preços, comissões e integração com PCP | Pedidos, clientes, PDV, catálogo, status e faturamento identificados | CRM de leads/oportunidades e ciclo de cotação não comprovados; mapear telas, rotas, permissões e tabelas atuais |
+| Compras | RFQ por fornecedor e item, comparação técnica/comercial, aprovação, pedido, recebimento parcial e three-way match | Central, requisições, RFQ, respostas globais por fornecedor e pedidos identificados | Cotação por item, recebimento multi-entrega, segregação de rejeitados e conciliação pedido × recebimento × NF precisam de prova transacional |
+| Estoque / WMS | Multi-armazém, reserva, lote/série, genealogia, valoração e segregação de rejeitados | Movimentos, ajustes, separação e rastreabilidade aparecem no inventário | Confirmar schema remoto atual, reservas, saldo por endereço, genealogia e bloqueio real de lote; não usar relatório de novembro como estado atual |
+| PCP / MRP / APS | BOM multinível, roteiro, necessidade líquida, capacidade finita, sequenciamento e reprogramação | OPs, programação, capacidade, agenda, apontamentos e chão de fábrica identificados | Revalidar cálculo MRP reproduzível, dependências de operação, capacidade finita e cenários de reprogramação |
+| MES / Chão de Fábrica | Terminal por operador, máquina/operação, instruções, tempos, paradas, refugo e rastreabilidade | Módulos de tablet, apontamentos, paradas, setup e execução existem no código | Testar identidade individual do operador, idempotência, vínculo máquina/operação e atualização de estoque/qualidade |
+| Engenharia | BOM versionada, revisão, ECO, roteiro e substituição de componentes | BOM, revisões e fichas/processos aparecem no inventário | Confirmar vigência/aprovação de revisão, efeito em OP aberta e rastreio da revisão usada em cada lote |
+| Qualidade / SGQ | Templates versionados, inspeção recebimento/processo/expedição, plano de controle, NC/CAPA, calibração e genealogia | Inspeções, RPNC, FMEA, documentos, metrologia e tablet identificados | Confirmar template versionado por item/processo, bloqueio transacional de estoque/expedição e vínculo completo entre FMEA, plano, inspeção e CAPA |
+| Manutenção | Ativos, planos preventivos, ordens, histórico, peças, custos e manutenção por condição | Central, cronograma e ordens identificados | Confirmar integração com máquina/OP/parada e histórico confiável antes de recomendar predição |
+| Financeiro / Contabilidade | GL de partidas dobradas, AP/AR, conciliação, custo real e multiempresa | Títulos, fluxo de caixa, conciliação e controladoria identificados | Partidas dobradas, fechamento, razão e origem contábil de cada evento ainda não comprovados no diagnóstico anterior |
+| Fiscal | Documentos, regras, tributos, XML, autorização e eventos fiscais | Módulo fiscal e IBS/CBS identificados | Homologação fiscal, provedor/certificado e testes SEFAZ devem ser confirmados por ambiente; não confundir tela com autorização |
+| RH | Cadastro, ponto, jornada, férias, competências, treinamento e folha | Cadastros e submódulos RH identificados | Ponto, cálculo de folha e obrigações legais não devem ser considerados completos sem regras, integração e E2E |
+| Segurança / Multiempresa | RLS, RBAC, trilha, segregação de tenant, API e auditoria | Supabase, políticas, RPCs e gates fazem parte da arquitetura | Executar testes autenticados A/B por empresa e perfil no SHA atual; existência de policy ou tela não prova isolamento em runtime |
+| IA / Integrações | OCR, extração assistida, copiloto com permissões, eventos e aprovação humana | Manual descreve Outlook/IA/OCR como fluxo planejado | Não há evidência de integração ativa com Google Gemini/Google AI Studio. Confirmar provedor, credenciais server-side, consentimento, logs, escopo por empresa e revisão humana antes de implementar |
+
+## 3. O que não pode ser confundido com funcionalidade pronta
+
+- Arquivo, rota, menu, mock visual ou migration versionada não provam fluxo funcional.
+- API/MCP de um ERP de referência não significa que o SYSNQRA já tenha integração equivalente.
+- Recurso anunciado por fornecedor não comprova disponibilidade na licença ou instalação consultada.
+- IA/OCR planejada não é integração ativa; saída de IA deve ser proposta para conferência humana antes de gravar pedido, estoque, fiscal ou qualidade.
+- Relatórios de 05/11 e 06/11/2026 são fotografias históricas. Reexecutar inventário de rotas, contratos, RLS e migrations antes de usar suas contagens.
+
+## 4. Critérios de execução e prioridade
+
+1. **P0 — Integridade e segurança:** confirmar schema remoto, RLS/RBAC e isolamento de empresa nas operações críticas.
+2. **P0 — Fluxo industrial:** provar pedido → MRP/necessidade → compra/estoque → OP → operação → inspeção → expedição → fiscal/financeiro.
+3. **P1 — Recebimento e qualidade:** suportar entregas parciais, quantidade aceita/rejeitada, lote, armazém e bloqueio de material reprovado.
+4. **P1 — Custos e contabilidade:** provar custo previsto/real por OP e lançamentos contábeis balanceados.
+5. **P1 — UX por tela:** comparar campos, ações, filtros, tabelas, abas, impressão e responsividade com a referência funcional aplicável.
+6. **P2 — IA/IoT:** somente depois de estabilizar eventos, dados históricos, permissões, integração e aprovação humana.
+
+**Estado desta seção:** benchmark documental concluído; lacunas técnicas ainda dependem de revalidação no HEAD e no banco remoto. Não marcar nenhum módulo como 100% concluído apenas com esta comparação.
