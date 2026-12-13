@@ -1,12 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 
 /**
- * Phase-one reset contract, authorized by the user on 2026-10-28.
- * Retires legacy page-hash locks for modules being rebuilt from zero.
- * Locks the shared workspace, authentication, start-menu navigation, PCP,
- * Paquímetro and Fiscal contracts without weakening security/build checks.
- * Ordem do proprietario (2026-11-02): a barra Windows 11 da base da tela foi
- * deletada e nao pode voltar; o destaque laranja do menu tambem saiu.
+ * Shared UI contract, revised by the owner on 2026-12-13.
+ * Locks the 44px topbar, 42px bottom taskbar, real company notifications,
+ * AI Help, start-menu navigation, tablet modals, routes and tenant security.
+ * The taskbar is the single Windows-style bottom bar; no duplicate component.
+ * Active tabs and selected links use the official SGQ blue, never orange/gold.
  */
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
@@ -65,7 +64,9 @@ const checks = [
   // Ordem do proprietario (#108): a Qualidade saiu do dropdown do Iniciar e passou a abrir o painel
   // flutuante do SGQ, entao o RPNC e conferido no catalogo do tablet, nao mais no shell.
   ['Start menu exposes RH, PCP Fichas (including Acabamento and Montagem), RPNC and Compras entries', shell.includes("label: 'RH / Departamento Pessoal'") && shell.includes("route: '/pageprincipal/pcp/fichas-processo'") && shell.includes('Acabamento e Montagem') && sgqTablet.includes("route: '/pageprincipal/qualidade/rpnc'") && shell.includes("label: 'Solicitação de Compra'")],
-  ['Barra Windows 11 da base esta morta', !shell.includes('BarraWindows11') && !existsSync('src/components/layout/BarraWindows11.tsx')],
+  ['Barra inferior de 42px integrada sem componente duplicado', shell.includes('erp-windows-taskbar') && shell.includes('erp-windows-start-button') && shell.includes('erp-taskbar-help-button') && !shell.includes('BarraWindows11') && !existsSync('src/components/layout/BarraWindows11.tsx')],
+  ['Topbar de 44px sem menu e sem busca duplicados', shell.includes('ERP &amp; SGQ INDUSTRIAL') && shell.includes('resolvePageIntro(pathname)?.title') && !shell.slice(shell.indexOf('<header className="erp-windows-topbar">'), shell.indexOf('</header>', shell.indexOf('<header className="erp-windows-topbar">'))).includes('Pesquisar módulo') && !shell.slice(shell.indexOf('<header className="erp-windows-topbar">'), shell.indexOf('</header>', shell.indexOf('<header className="erp-windows-topbar">'))).includes('Menu')],
+  ['Notificações reais e Ajuda IA preservadas na taskbar', shell.includes("from('erp_notificacoes_setor')") && shell.includes('GlobalHelp open={helpOpen}')],
   ['Sem destaque laranja no menu', !shell.includes('isUpdated') && !shell.includes('is-updated-orange') && !shell.includes('is-new-icon')],
   ['Legacy URLs redirect into the shared workspace', app.includes('Navigate to="/pageprincipal"') && app.includes('Navigate to="/pageprincipal/pcp"') && app.includes('Navigate to="/pageprincipal/paquimetro"') && app.includes('Navigate to="/pageprincipal/fiscal"') && app.includes('Navigate to="/pageprincipal/compras"') && app.includes('Navigate to="/pageprincipal/administracao-configuracoes"')],
   ['Start menu preserves Principal, PCP, Qualidade, Fiscal, Compras and Configurações', shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'")],

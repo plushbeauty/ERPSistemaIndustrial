@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar, Registrar RPNC). O formulário, as consultas e o relatório A4 não mudaram.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm, rodapé acima da taskbar e folha sem corte lateral; fluxo RNC preservado.
  * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o relatório da RPNC selecionada e do registro de não conformidades em A4 com dados do banco
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  * Revisão anterior (2026-10-30): card de abertura padrão (PageIntroCard) e identificação de autoria.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -353,13 +353,13 @@ export default function SalaRNC() {
           </>}
         </div>
 
-        <footer className="fixed bottom-0 left-0 right-0 z-40 grid h-8 grid-cols-2 items-center border-t border-slate-300 bg-[#123B50] px-3 text-[9px] text-white md:grid-cols-4 print:static print:mt-4 print:grid print:bg-white print:text-slate-800">
+        <footer className="fixed bottom-[42px] left-0 right-0 z-40 grid h-8 grid-cols-2 items-center border-t border-slate-300 bg-[#123B50] px-3 text-[9px] text-white md:grid-cols-4 print:static print:mt-4 print:grid print:bg-white print:text-slate-800">
           <span><strong>SGQ-RNC</strong> · ISO 9001:2015</span>
           <span className="hidden text-center md:block">Revisão automática · RPNC / 5W2H</span>
           <span className="text-right md:text-center">{deployStatus}</span>
           <span className="text-right">Dados por empresa · RLS ativo</span>
         </footer>
-        <style>{'@media print{@page{size:A4 portrait;margin:10mm}.rnc-screen-header,.rnc-history-section{display:none!important}.rnc-print-header{display:grid!important}.rnc-print-document{max-width:none!important;width:100%!important}.rnc-actions-table{min-width:0!important;font-size:8px!important}.rnc-actions-table th,.rnc-actions-table td{padding:2px!important;overflow-wrap:anywhere}.rnc-actions-table input,.rnc-actions-table select{height:auto!important;min-height:0!important;padding:1px!important;border:0!important;background:transparent!important;font-size:8px!important;color:#111!important}.rnc-actions-table button,.group span[role=tooltip]{display:none!important}.rnc-section{margin-bottom:6px!important;break-inside:avoid}.rnc-signatures{padding-top:22px!important;padding-bottom:8px!important}.rnc-signatures div{min-height:22px}}'}</style>
+        <style>{'@media print{@page{size:A4 portrait;margin:12mm 14mm}.rnc-screen-header,.rnc-history-section{display:none!important}.rnc-print-header{display:grid!important}.rnc-print-document{box-sizing:border-box!important;max-width:182mm!important;width:100%!important;margin:0 auto!important}.rnc-actions-table{min-width:0!important;font-size:8px!important}.rnc-actions-table th,.rnc-actions-table td{padding:2px!important;overflow-wrap:anywhere}.rnc-actions-table input,.rnc-actions-table select{height:auto!important;min-height:0!important;padding:1px!important;border:0!important;background:transparent!important;font-size:8px!important;color:#111!important}.rnc-actions-table button,.group span[role=tooltip]{display:none!important}.rnc-section{margin-bottom:6px!important;break-inside:avoid}.rnc-signatures{padding-top:22px!important;padding-bottom:8px!important}.rnc-signatures div{min-height:22px}}'}</style>
     </main>
   )
 }

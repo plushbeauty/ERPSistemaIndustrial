@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-11
- * @REVISAO: REV-SGQ-EDITOR-IT-20261211-04 — layout da referência visual, seleção pela Lista Mestra e ações consolidadas
- * @STATUS_APROVACAO: SUBSTITUIÇÃO VISUAL AUTORIZADA; RPC, colunas, Storage e fluxo de aprovação preservados
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-SGQ-EDITOR-IT-20261213-02 — Empresa ativa via RPC, histórico integral, motivo real da revisão, rodapé elevado e exportação A4 padronizada.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -12,6 +12,7 @@ import {
   PenLine, Printer, Table2, Underline, Upload, Workflow,
 } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import { writeCompanyDocument, windowsSafeName } from '../../lib/companyDocumentFolder'
 import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
 import type { Bloco } from '../../lib/report/documento'
@@ -26,12 +27,6 @@ const dataBr = (valor: string) => {
   if (!valor) return '—'
   const [ano, mes, dia] = valor.slice(0, 10).split('-')
   return ano && mes && dia ? `${dia}/${mes}/${ano}` : valor
-}
-const proximaRevisao = (valor: string) => {
-  if (!valor) return 'Definida após a homologação'
-  const [ano, mes, dia] = valor.slice(0, 10).split('-').map(Number)
-  if (!ano || !mes || !dia) return '—'
-  return dataBr(`${ano + 2}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`)
 }
 
 type CabecalhoDocumento = {
@@ -49,7 +44,7 @@ function documentoWord({ codigo, titulo, departamento, revisao, data, texto, log
   const linhas = texto.replace(/\r\n/g, '\n').split('\n').map(linha => `<p style="margin:0 0 6pt">${formatarTextoHtml(linha) || '&nbsp;'}</p>`).join('')
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">`
     + `<head><meta charset="utf-8" /><title>${escaparHtml(codigo)} ${escaparHtml(titulo)}</title>`
-    + `<style>@page{size:A4;margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}table{border-collapse:collapse;width:100%}`
+    + `<style>@page{size:A4 portrait;margin:12mm 14mm}body{box-sizing:border-box;width:100%;max-width:182mm;margin:0 auto;font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}table{border-collapse:collapse;width:100%;table-layout:fixed;word-wrap:break-word}`
     + `td,th{border:1.5pt solid #111;padding:5pt;font-size:9pt;text-transform:uppercase}th{background:#eee;text-align:left}`
     + `.rotulo{font-size:7.5pt;letter-spacing:.5pt;color:#444}.rev{font-size:9pt;font-weight:bold}.logo{width:26%;text-align:center}`
     + `p{margin:0 0 6pt;line-height:1.35}.aviso{border:1.5pt dashed #666;background:#f2f2f2;padding:6pt;text-align:center;font-size:8pt;font-weight:bold}</style></head>`
@@ -110,6 +105,9 @@ export default function QualidadeEditorIT() {
   const [searchParams] = useSearchParams()
   const codigoRota = searchParams.get('codigo')?.trim() ?? ''
   const [empresa, setEmpresa] = useState('')
+  const [empresaNome, setEmpresaNome] = useState('')
+  const [codigoOriginal, setCodigoOriginal] = useState('')
+  const [motivo, setMotivo] = useState('')
   const [codigo, setCodigo] = useState('')
   const [titulo, setTitulo] = useState('')
   const [departamento, setDepartamento] = useState('QUALIDADE')
@@ -135,35 +133,37 @@ export default function QualidadeEditorIT() {
   const statusLabel = status.replaceAll('_', ' ').replace(/\b\w/g, letra => letra.toUpperCase())
 
   const carregarHistorico = async (empresaId: string, codigoDocumento: string) => {
-    const result = await supabase.from('erp_qualidade_documentos_revisoes')
-      .select('id,revisao,status,criado_em,responsavel,motivo_alteracao,data_vigencia')
+    const rows = await fetchAllPages<RevisaoIT>((from, to) => supabase.from('erp_qualidade_documentos_revisoes')
+      .select('id,revisao,status,criado_em,responsavel,motivo_alteracao,data_vigencia', { count: 'exact' })
       .eq('empresa_id', empresaId).eq('codigo_documento', codigoDocumento)
-      .order('revisao', { ascending: false }).limit(100)
-    if (result.error) throw result.error
-    setHistorico((result.data ?? []) as RevisaoIT[])
+      .order('revisao', { ascending: false }).range(from, to))
+    setHistorico(rows)
   }
 
   useEffect(() => {
     let mounted = true
     void (async () => {
       try {
-        const session = await supabase.auth.getSession()
-        if (!session.data.session) throw new Error('Sessão não autenticada.')
-        const user = await supabase.from('erp_usuarios').select('empresa_id')
-          .eq('auth_user_id', session.data.session.user.id).eq('ativo', true).is('deleted_at', null).maybeSingle()
-        if (user.error || !user.data?.empresa_id) throw user.error ?? new Error('Empresa não identificada.')
-        const empresaId = user.data.empresa_id
+        const tenant = await supabase.rpc('erp_current_empresa_id')
+        if (tenant.error || typeof tenant.data !== 'string' || !tenant.data) {
+          throw tenant.error ?? new Error('Empresa da sessão não identificada.')
+        }
+        const empresaId = tenant.data
+        const company = await supabase.from('erp_empresas').select('nome_fantasia,razao_social').eq('id', empresaId).maybeSingle()
         const consulta = supabase.from('erp_qualidade_documentos_editor').select('*').eq('empresa_id', empresaId)
         const current = codigoRota
           ? await consulta.eq('codigo_documento', codigoRota).maybeSingle()
-          : await consulta.order('atualizado_em', { ascending: false }).limit(1).maybeSingle()
+          : { data: null, error: null }
         if (current.error) throw current.error
         if (!mounted) return
         setEmpresa(empresaId)
+        setEmpresaNome(company.data?.nome_fantasia || company.data?.razao_social || 'Empresa ativa')
         if (current.data) {
           setCodigo(current.data.codigo_documento)
+          setCodigoOriginal(current.data.codigo_documento)
           setTitulo(current.data.titulo_documento)
           setDepartamento(current.data.setor_responsavel || 'QUALIDADE')
+          setMotivo(current.data.motivo_alteracao ?? '')
           setRevisao(current.data.revisao)
           setData(current.data.data_homologacao ?? '')
           setStatus(current.data.status ?? 'EM_REVISAO')
@@ -214,6 +214,10 @@ export default function QualidadeEditorIT() {
   const upload = async (event: ChangeEvent<HTMLInputElement>, kind: 'logo' | 'fluxograma') => {
     const file = event.target.files?.[0]
     if (!file || !empresa) return
+    if (kind === 'logo' && file.size > 5 * 1024 * 1024) {
+      setErr('O logotipo deve ter no máximo 5 MB.')
+      return
+    }
     if (kind === 'fluxograma' && file.size > 20 * 1024 * 1024) {
       setErr('O fluxograma deve ter no máximo 20 MB.')
       return
@@ -281,22 +285,30 @@ export default function QualidadeEditorIT() {
     event.preventDefault()
     if (!codigo.trim() || !titulo.trim()) { setErr('Código e título são obrigatórios.'); return }
     if (!texto.replace(/\[\[SYSNQRA:[^\]]+\]\]/g, '').trim()) { setErr('Preencha ao menos uma das seções I a V.'); return }
+    if (!empresa) { setErr('Empresa da sessão não identificada.'); return }
     setBusy(true)
     setErr('')
     setMsg('')
     try {
+      const existing = await supabase.from('erp_qualidade_documentos_editor').select('id')
+        .eq('empresa_id', empresa).eq('codigo_documento', codigo.trim()).maybeSingle()
+      if (existing.error) throw existing.error
+      if (existing.data && codigo.trim() !== codigoOriginal) {
+        throw new Error('Já existe um documento com esse código nesta empresa. Informe outro código para a cópia.')
+      }
       const result = await supabase.rpc('erp_salvar_revisao_documento', {
         p_codigo: codigo.trim(),
         p_titulo: titulo.trim(),
         p_departamento: departamento,
         p_conteudo: texto,
-        p_motivo: null,
+        p_motivo: motivo.trim() || null,
         p_logo_path: logo || null,
         p_url_anexo: anexo || null,
         p_nome_arquivo: nomeAnexo || null,
       })
       if (result.error) throw result.error
       const saved = result.data as { revisao: number; status: string; criado_em?: string }
+      setCodigoOriginal(codigo.trim())
       setRevisao(saved.revisao)
       setStatus(saved.status)
       setData(saved.criado_em ? saved.criado_em.slice(0, 10) : new Date().toISOString().slice(0, 10))
@@ -318,8 +330,6 @@ export default function QualidadeEditorIT() {
           { rotulo: 'Departamento', valor: departamento }, { rotulo: 'Status', valor: statusLabel },
           { rotulo: 'Revisão', valor: revisao ? String(revisao).padStart(2, '0') : 'Nova revisão' },
           { rotulo: 'Data da revisão', valor: dataBr(data) },
-          { rotulo: 'Vigência', valor: '2 anos' },
-          { rotulo: 'Próxima revisão', valor: proximaRevisao(data) },
           { rotulo: 'Fluxograma / anexo', valor: nomeAnexo || 'Sem anexo' },
         ] },
         ...secaoLabels.map(([key, title]) => ({ tipo: 'texto' as const, titulo: title, texto: secoes[key] || 'Não preenchido' })),
@@ -344,6 +354,8 @@ export default function QualidadeEditorIT() {
     setData('')
     setStatus('NOVO')
     setHistorico([])
+    setCodigoOriginal('')
+    setMotivo('Documento duplicado a partir de ' + codigo.trim())
     setAnexo('')
     setAnexoUrl('')
     setNomeAnexo('')
@@ -414,14 +426,14 @@ export default function QualidadeEditorIT() {
               <label className={label}>Título do Documento *<input className={input} required value={titulo} onChange={event => setTitulo(event.target.value)} placeholder="Separação e expedição de pedidos"/></label>
               <label className={label}>Departamento *<select className={input} required value={departamento} onChange={event => setDepartamento(event.target.value)}>{['QUALIDADE','INJETADOS','EXPEDIÇÃO','ENGENHARIA','PRODUÇÃO','PCP','COMERCIAL','MANUTENÇÃO'].map(item => <option key={item} value={item}>{item}</option>)}</select></label>
               <div className={label}>Status<span className="inline-flex h-[30px] items-center justify-center gap-2 rounded-full bg-emerald-100 px-2 text-[10px] font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{statusLabel}</span></div>
-              <label className={label}>Unidade<input className={input} value="Plastibor · Matriz" readOnly/></label>
+              <label className={label}>Unidade<input className={input} value={empresaNome || 'Empresa ativa'} readOnly/></label>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
               <label className={label}>Revisão Atual (Auto)<input className={input} readOnly value={revisao ? `${String(revisao).padStart(2, '0')} → ${String(revisao + 1).padStart(2, '0')} ao salvar` : '00 → 01 ao salvar'}/></label>
               <label className={label}>Data da Revisão (Auto)<input className={input} readOnly value={data ? dataBr(data) : 'Gerada ao salvar'}/></label>
-              <label className={label}>Vigência *<input className={input} readOnly value="2 Anos"/></label>
-              <label className={label}>Próxima Revisão / Validade (Auto)<input className={input} readOnly value={proximaRevisao(data)}/></label>
-              <label className={label}>Frequência de Treinamento<input className={input} readOnly value="Anual" title="Frequência definida pelo SGQ"/></label>
+              <label className={label}>Vigência<input className={input} readOnly value={status === 'VIGENTE' ? 'Definida na aprovação SGQ' : 'Após aprovação formal'}/></label>
+              <label className={label}>Próxima revisão<input className={input} readOnly value="Conforme plano de revisão aprovado"/></label>
+              <label className={label}>Motivo da alteração<input className={input} value={motivo} onChange={event => setMotivo(event.target.value)} placeholder="Descreva o motivo desta revisão"/></label>
             </div>
             <div className="grid gap-2 md:grid-cols-3">
               <label className={label}>Elaborado por<input className={input} readOnly value={historico[0]?.responsavel || 'Usuário autenticado · Qualidade'}/></label>
@@ -439,7 +451,7 @@ export default function QualidadeEditorIT() {
             <div className="rounded-[2px] border border-slate-200 p-3"><h3 className="text-xs font-bold">Logotipo do documento</h3><div className="mt-2 flex items-center gap-3">{logoUrl ? <img src={logoUrl} alt="Logotipo do documento" className="h-14 max-w-36 object-contain"/> : <span className="grid h-14 w-24 place-items-center bg-slate-100 text-[10px] text-slate-500">Sem logotipo</span>}<label className={btn + ' cursor-pointer'}><ImageUp size={13}/>Enviar logotipo<input hidden type="file" accept="image/png,image/jpeg,image/svg+xml" onChange={event => void upload(event, 'logo')}/></label></div></div>
             <div className="rounded-[2px] border border-slate-200 p-3"><h3 className="text-xs font-bold">Fluxograma / evidência</h3><p className="mt-2 truncate text-xs">{nomeAnexo || 'Nenhum arquivo anexado'}</p><div className="mt-2 flex gap-2"><label className={btn + ' cursor-pointer'}><Upload size={13}/>Anexar arquivo<input hidden type="file" accept=".pdf,image/*" onChange={event => void upload(event, 'fluxograma')}/></label>{anexoUrl && <a className={btn} href={anexoUrl} target="_blank" rel="noreferrer">Abrir anexo</a>}</div></div>
           </div>
-          <p className="text-[10px] text-slate-500">Arquivos de até 20 MB. O objeto fica no bucket privado, na pasta da empresa, e é vinculado à revisão ao salvar.</p>
+          <p className="text-[10px] text-slate-500">Logotipo até 5 MB e fluxograma/evidência até 20 MB. O objeto fica no bucket privado, na pasta da empresa, e é vinculado à revisão ao salvar.</p>
           <button type="button" className={btn} onClick={() => void gravarCopia()} disabled={busy || gerando}><FolderSync size={13}/>{gerando ? 'Gerando cópia…' : 'Gerar cópia local em Word'}</button>
         </section>}
 
@@ -457,7 +469,7 @@ export default function QualidadeEditorIT() {
         {(aba === 'cabecalho' || aba === 'revisao' || aba === 'historico') && tabelaRevisoes}
       </form>
 
-      <footer className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
+      <footer className="no-print fixed inset-x-0 bottom-[42px] z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
           <Link to="/pageprincipal/qualidade/lista-mestre" className={btn + ' rounded-full bg-slate-100 px-4'}><ArrowLeft size={14}/>Voltar à Lista Mestra</Link>
           <div className="flex flex-wrap gap-1.5">
@@ -472,10 +484,10 @@ export default function QualidadeEditorIT() {
 
       <section className="print-only hidden bg-white p-8 text-slate-900">
         <table className="w-full border-collapse border-2 border-slate-900 text-xs"><tbody>
-          <tr><th className="bg-slate-100 p-3">SYSNQRA ERP INDUSTRIAL · PLASTIBOR</th><th className="p-3">Documento controlado ISO 9001</th></tr>
+          <tr><th className="bg-slate-100 p-3">SYSNQRA ERP INDUSTRIAL · {empresaNome || 'Empresa ativa'}</th><th className="p-3">Documento controlado ISO 9001</th></tr>
           <tr><td className="border p-2">Código IT: {codigo}</td><td className="border p-2">Revisão: {revisao || 'Nova'}</td></tr>
           <tr><td className="border p-2">Título: {titulo}</td><td className="border p-2">Departamento: {departamento}</td></tr>
-          <tr><td className="border p-2">Data de revisão: {dataBr(data)}</td><td className="border p-2">Status / vigência: {statusLabel} / {proximaRevisao(data)}</td></tr>
+          <tr><td className="border p-2">Data de revisão: {dataBr(data)}</td><td className="border p-2">Status / vigência: {statusLabel}</td></tr>
         </tbody></table>
         {secaoLabels.map(([key, title]) => <section key={key} className="mt-4 break-inside-avoid"><h2 className="border-b-2 border-[#123B50] pb-1 text-sm font-bold">{title}</h2><p className="whitespace-pre-wrap text-sm">{secoes[key] || 'Não preenchido'}</p></section>)}
         {anexoUrl && <p className="mt-4 text-xs">Fluxograma/anexo: {nomeAnexo}</p>}

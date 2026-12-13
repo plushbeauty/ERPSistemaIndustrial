@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 paisagem 12mm/14mm e área de impressão com largura imprimível; indicadores preservados.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -210,10 +210,11 @@ export default function DashboardComercial() {
     <VendasLayout title="" onRefresh={() => void load()}>
       <style>{`
         @media print {
-          @page { size: A4 landscape; margin: 12mm; }
+          @page { size: A4 landscape; margin: 12mm 14mm; }
           body { background: #fff !important; }
           body * { visibility: hidden !important; }
           #dashboard-print-area, #dashboard-print-area * { visibility: visible !important; }
+          #dashboard-print-area { width:100%!important;max-width:269mm!important;margin:0 auto!important;box-sizing:border-box!important; }
           #dashboard-print-area {
             position: absolute !important;
             inset: 0 !important;

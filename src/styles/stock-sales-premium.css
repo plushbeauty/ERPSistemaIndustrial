@@ -17,7 +17,7 @@
  * lotes, validade/PEPS, almoxarifado mestre, curva ABC, auditoria de saldos, balanço e depreciação.
  * Nenhuma tela de outro módulo usa o atributo, então nenhuma página já aprovada é alcançada. O estado
  * ativo das abas fica de fora de propósito — quem pinta a aba ativa é erp-active-gold-20261101.css
- * (dourado institucional).
+ * (azul SGQ #087F9D, hover #0B6C86 e texto branco).
  */
 
 [data-synqra-density='30px'] {

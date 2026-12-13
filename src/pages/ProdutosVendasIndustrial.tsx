@@ -1,9 +1,9 @@
 /**
- * @REVISAO: REV-COLUNAS-BANCO-20261104-02 — a trilha de auditoria do produto consultava company_id/entity e uma coluna 'module' inexistente em erp_audit_logs; contrato oficial é empresa_id/entity_type. Leitura corrigida e campo não usado removido da seleção.
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e folha de impressão limitada à largura imprimível; dados de produto preservados.
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-04
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
  * @REVISAO: REV-PRODUTOS-PAGINACAO-REAL-20261104-01 — o cadastro sai do teto silencioso de 2000 linhas e le todas as paginas com fetchAllPages (produtos, fornecedores, grupos e localizacoes); lista paginada de 25 em 25 com Anterior/Próxima, contador e selecao de linha por Enter/Espaco; removido o estado de operador que era gravado e nunca lido
- * @STATUS_APROVACAO: CORRECAO DE DEFEITO DE LEITURA PARCIAL APLICADA POR ORDEM DO PROPRIETARIO EM 2026-11-04 ("verificar todas as pendencias e arrumar")
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  * @DATA_REVISAO_ANTERIOR: 2026-10-30
  * @REVISAO_ANTERIOR: REV-PRODUTOS-MIGRACAO-20261030-01 — migracao para a origem unica; rotas proprias e links internos remapeados
  * @STATUS_ANTERIOR: MIGRACAO AUTORIZADA PELO PROPRIETARIO EM 2026-10-30 (opcao "migrar para a origem unica")
@@ -345,7 +345,7 @@ export default function ProdutosVendasIndustrial(){
   if(printMode&&selectedId){
     return (
       <main className="product-print-sheet" style={{maxWidth:1120,margin:'0 auto',padding:32,color:'#111827',fontFamily:'Arial,sans-serif',background:'#fff'}}>
-        <style>{'@page{size:A4;margin:12mm}.product-print-sheet{min-height:260mm}.product-print-sheet table{width:100%;border-collapse:collapse;margin:12px 0 18px}.product-print-sheet th,.product-print-sheet td{border:1px solid #9ca3af;padding:6px 8px;text-align:left;font-size:10px}.product-print-sheet th{font-size:9px;text-transform:uppercase;background:#f3f4f6}.print-hide{display:flex;gap:8px;margin-bottom:18px}@media print{.print-hide{display:none!important}.product-print-sheet{padding:0;max-width:none}}'}</style>
+        <style>{'@page{size:A4 portrait;margin:12mm 14mm}.product-print-sheet{box-sizing:border-box;width:100%;max-width:182mm;min-height:273mm;margin:0 auto}.product-print-sheet table{width:100%;border-collapse:collapse;margin:12px 0 18px}.product-print-sheet th,.product-print-sheet td{border:1px solid #9ca3af;padding:6px 8px;text-align:left;font-size:10px}.product-print-sheet th{font-size:9px;text-transform:uppercase;background:#f3f4f6}.print-hide{display:flex;gap:8px;margin-bottom:18px}@media print{.print-hide{display:none!important}.product-print-sheet{padding:0;width:100%;max-width:182mm;margin:0 auto;box-sizing:border-box}}'}</style>
         <div className="print-hide">
           <button type="button" onClick={()=>window.print()} style={btn('primary')}><Printer size={15}/>IMPRIMIR FICHA TÉCNICA</button>
           <button type="button" onClick={()=>window.close()} style={btn('normal')}>FECHAR</button>

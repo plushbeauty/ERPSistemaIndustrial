@@ -1,6 +1,6 @@
 /**
  * @AUTOR: SYSNQRA
- * @REVISAO: COMPRAS-PEDIDO-RPC-SCHEMA-REAL-20261110
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e largura imprimível de 182mm; pedido e validações preservados.
  * Pedido de compra gravado por RPC transacional e campos limitados ao contrato PostgreSQL real.
  */
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
@@ -133,10 +133,10 @@ export default function ComprasPedidoForm({ onCancel, onSaved, pedidoId }: { onC
     <style>{`
       .compras-order-print{display:none}
       @media print{
-        @page{size:A4 portrait;margin:12mm}
+        @page{size:A4 portrait;margin:12mm 14mm}
         body *{visibility:hidden!important}
         .compras-order-print,.compras-order-print *{visibility:visible!important}
-        .compras-order-print{display:block!important;position:absolute;inset:0;width:100%;font:11px Arial,sans-serif;color:#172b3a;background:#fff}
+        .compras-order-print{display:block!important;position:absolute;inset:0;width:100%;max-width:182mm;margin:0 auto;box-sizing:border-box;font:11px Arial,sans-serif;color:#172b3a;background:#fff}
         .compras-order-print h1{font-size:20px;margin:4px 0}.compras-order-print h2{font-size:13px;margin:16px 0 6px}
         .compras-order-print .print-head{display:flex;justify-content:space-between;border-bottom:2px solid #123b50;padding-bottom:10px}
         .compras-order-print .print-brand{font-size:22px;font-weight:800;color:#123b50}

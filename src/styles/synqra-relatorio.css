@@ -1,3 +1,5 @@
+@page { size: A4 portrait; margin: 12mm 14mm; }
+
 /*
  * SYSNQRA ERP INDUSTRIAL — folha A4 dos relatórios profissionais
  * Ordem geral do proprietário (2026-11-05, item 5): "Quero relatórios completos, com layout
@@ -94,10 +96,15 @@
 .sr-sheet {
   display: flex;
   justify-content: center;
+  width: 100%;
+  max-width: 182mm;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .sr-page {
-  width: 186mm;
+  width: 100%;
+  max-width: 182mm;
   min-height: 273mm;
   box-sizing: border-box;
   background: #fff;
@@ -105,7 +112,7 @@
   padding: 0 0 6mm;
   display: flex;
   flex-direction: column;
-  margin-bottom: 10mm;
+  margin: 0 auto 10mm;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
   font-size: 9.5pt;
 }
@@ -309,8 +316,10 @@
 /* Tabelas de documento: nunca cortadas no meio da linha. */
 .sr-table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+  word-wrap: break-word;
   font-size: 8pt;
 }
 
@@ -462,10 +471,11 @@
   }
 
   .sr-page {
-    width: 186mm !important;
+    width: 100% !important;
+    max-width: 182mm !important;
     min-height: 273mm !important;
     box-shadow: none !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 0 0 4mm !important;
     break-after: page;
     page-break-after: always;

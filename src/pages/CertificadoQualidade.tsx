@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch (tela recebida do proprietario em 2026-11-01 em C:\\Users\\Dri\\Documents\\Qoder\\integracao-sgq-certificado-6006a807)
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-CERTIFICADO-A4-20261108-01 — impressão migrada para o relatório A4 compartilhado; dados e fluxo do certificado preservados
- * @STATUS_APROVACAO: INCREMENTO DE IMPRESSÃO AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual e fluxo operacional preservados
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e contêiner de certificado limitado à largura imprimível; medições preservadas.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
@@ -395,7 +395,7 @@ export default function CertificadoQualidade() {
   return (
     <main className="cq-page min-h-[calc(100vh-74px)] bg-[#f4f8fa] p-3 text-slate-800 sm:p-5">
       <style>{`
-        @page{size:A4;margin:12mm}
+        @page{size:A4 portrait;margin:12mm 14mm}
         @media print{
           body *{visibility:hidden!important}
           .cq-print,.cq-print *{visibility:visible!important}

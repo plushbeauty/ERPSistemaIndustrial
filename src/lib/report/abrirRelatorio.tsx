@@ -113,6 +113,10 @@ export async function abrirRelatorio(documento: Documento): Promise<void> {
 
   container = document.createElement('div')
   container.id = 'synqra-report-root'
+  container.style.width = '100%'
+  container.style.maxWidth = '182mm'
+  container.style.margin = '0 auto'
+  container.style.boxSizing = 'border-box'
   document.body.appendChild(container)
   document.body.classList.add(CLASSE_IMPRESSAO)
 

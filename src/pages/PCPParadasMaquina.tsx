@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e folha de impressão limitada à largura imprimível; consulta de paradas preservada.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 /**
  * SYSNQRA — PCP / APONTAMENTO DE PARADAS DE MÁQUINA
@@ -254,7 +254,7 @@ export default function PCPParadasMaquina() {
       .pcp-paradas-page .paradas-print{display:none}
       @media(max-width:1050px){.pcp-paradas-page .paradas-workspace{grid-template-columns:minmax(0,1fr)}}
       @media(max-width:650px){.pcp-paradas-page .paradas-grid>*{grid-column:span 12}.pcp-paradas-page .paradas-workspace{gap:8px}.pcp-paradas-page .paradas-table th,.pcp-paradas-page .paradas-table td{padding:4px;font-size:9px}}
-      @media print{body *{visibility:hidden!important}.pcp-paradas-page .paradas-print,.pcp-paradas-page .paradas-print *{visibility:visible!important}.pcp-paradas-page .paradas-print{display:block!important;position:absolute!important;left:0;top:0;width:100%;padding:10mm;background:#fff!important;color:#0f172a!important;font-family:Arial,sans-serif!important}.pcp-paradas-page .paradas-screen{display:none!important}@page{size:A4 portrait;margin:10mm}}
+      @media print{body *{visibility:hidden!important}.pcp-paradas-page .paradas-print,.pcp-paradas-page .paradas-print *{visibility:visible!important}.pcp-paradas-page .paradas-print{display:block!important;position:absolute!important;left:0;top:0;width:100%;max-width:182mm;margin:0 auto;box-sizing:border-box;padding:0;background:#fff!important;color:#0f172a!important;font-family:Arial,sans-serif!important}.pcp-paradas-page .paradas-print table{width:100%;max-width:100%;table-layout:fixed;word-wrap:break-word}.pcp-paradas-page .paradas-screen{display:none!important}@page{size:A4 portrait;margin:12mm 14mm}}
     `}</style>
     <div className="paradas-screen mx-auto max-w-[1500px]">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E1E8] pb-3">

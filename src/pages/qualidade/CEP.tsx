@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o laudo A4 de CEP com as medições reais gravadas no banco
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e contêiner paisagem com largura imprimível; dados e cálculos preservados.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Activity, Gauge, RefreshCw, Save, Sigma } from 'lucide-react'
@@ -311,6 +311,6 @@ export default function QualidadeCEP() {
         <p className="cep-print-note">Este laudo reproduz as medições persistidas no sistema para o filtro selecionado. A liberação formal do lote deve respeitar o plano de controle e as regras de qualidade aplicáveis.</p>
         <div className="cep-print-signatures"><div>Inspetor responsável</div><div>Garantia da Qualidade / SGQ</div></div>
       </section>
-      <style>{'.cep-print-sheet{display:none}@media print{@page{size:A4 landscape;margin:10mm}body *{visibility:hidden!important}.cep-print-sheet,.cep-print-sheet *{visibility:visible!important}.cep-print-sheet{display:block!important;position:absolute!important;inset:0 auto auto 0;width:100%;background:#fff!important;color:#111827!important;font:9pt Arial,sans-serif!important}.cep-print-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #123B50;padding-bottom:8px}.cep-print-header h1{margin:0;font-size:15pt;font-weight:700}.cep-print-header p{margin:3px 0 0;font-size:8pt;color:#475569}.cep-print-meta{text-align:right;font-size:8pt}.cep-print-summary{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:14px 0}.cep-print-summary p{margin:0}.cep-print-table{width:100%;border-collapse:collapse;font-size:7.5pt}.cep-print-table th,.cep-print-table td{border:1px solid #94a3b8;padding:5px;text-align:left}.cep-print-table th{background:#eaf2f6!important;color:#123B50}.cep-print-note{margin-top:12px;font-size:8pt}.cep-print-signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:42px;text-align:center}.cep-print-signatures div{border-top:1px solid #111827;padding-top:5px}}'}</style>
+      <style>{'.cep-print-sheet{display:none}@media print{@page{size:A4 landscape;margin:12mm 14mm}body *{visibility:hidden!important}.cep-print-sheet,.cep-print-sheet *{visibility:visible!important}.cep-print-sheet{display:block!important;position:absolute!important;inset:0 auto auto 0;width:100%;max-width:269mm;margin:0 auto;box-sizing:border-box;background:#fff!important;color:#111827!important;font:9pt Arial,sans-serif!important}.cep-print-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #123B50;padding-bottom:8px}.cep-print-header h1{margin:0;font-size:15pt;font-weight:700}.cep-print-header p{margin:3px 0 0;font-size:8pt;color:#475569}.cep-print-meta{text-align:right;font-size:8pt}.cep-print-summary{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:14px 0}.cep-print-summary p{margin:0}.cep-print-table{width:100%;border-collapse:collapse;font-size:7.5pt}.cep-print-table th,.cep-print-table td{border:1px solid #94a3b8;padding:5px;text-align:left}.cep-print-table th{background:#eaf2f6!important;color:#123B50}.cep-print-note{margin-top:12px;font-size:8pt}.cep-print-signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:42px;text-align:center}.cep-print-signatures div{border-top:1px solid #111827;padding-top:5px}}'}</style>
     </div></main>
 }

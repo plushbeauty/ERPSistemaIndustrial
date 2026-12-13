@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-13
- * @REVISAO: REV-BOOTSTRAP-SGQ-NAVY-20261213-01 — telas de carregamento e falha no padrão visual azul-marinho SGQ, responsivo para celular
- * @STATUS_APROVACAO: SUBSTITUIÇÃO VISUAL AUTORIZADA; contrato de bootstrap, sessão e regras de acesso MASTER/empresa preservados
+ * @REVISAO: REV-BOOTSTRAP-ROTAS-SEGURAS-20261213-02 — telas de carregamento e falha no padrão visual azul-marinho SGQ, responsivo para celular
+ * @STATUS_APROVACAO: ROTAS /, /home, login, operador e área autenticada restauradas; AccessGate, sessão e regras MASTER/empresa preservados
  */
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -14,6 +14,8 @@ import './styles/public-industrial.css'
 import './styles/public-home-v2.css'
 import './styles/industrial-public-restoration.css'
 import './styles/visual-showcase-2026.css'
+import './styles/global-help.css'
+import './styles/erp-shell-bottom-taskbar-20261213.css'
 
 type LazyModule = { default?: ComponentType<unknown>; [key: string]: unknown }
 
@@ -198,49 +200,59 @@ function AccessGate({ children }: { children: ReactNode }) {
   if (state === 'checking') return <Loading label="Validando empresa, perfil e permissões…" />
   if (state === 'denied') {
     const returnTo = `${window.location.pathname}${window.location.search}`
-Use o código com cuidado.
-window.location.replace(/login?returnTo=${encodeURIComponent(returnTo)})
-return 
+    window.location.replace(`/login?returnTo=${encodeURIComponent(returnTo)}`)
+    return null
+  }
+  return <>{children}</>
 }
-return <>{children}</>
-}
+
 export default function AppBootstrap() {
-const path = window.location.pathname
-if (path === '/login') return 
-if (path === '/login-operador') {
-return (
+  const path = window.location.pathname
 
-<Suspense fallback={}>
+  if (path === '/login') {
+    return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
+  }
 
+  if (path === '/login-operador') {
+    return (
+      <BootstrapBoundary>
+        <Suspense fallback={<Loading label="Preparando acesso do operador…" />}>
+          <StaffOperatorLogin />
+        </Suspense>
+      </BootstrapBoundary>
+    )
+  }
 
+  if (path === '/cadastro-master') {
+    return (
+      <BootstrapBoundary>
+        <Suspense fallback={<Loading label="Preparando configuração Master…" />}>
+          <SetupADMInicial />
+        </Suspense>
+      </BootstrapBoundary>
+    )
+  }
 
-)
-}
-if (path === '/cadastro-master') {
-return (
+  if (path === '/' || path === '/home') {
+    return (
+      <BootstrapBoundary>
+        <Suspense fallback={<Loading label="Carregando página inicial…" />}>
+          <PublicIndustrialHome />
+        </Suspense>
+      </BootstrapBoundary>
+    )
+  }
 
-<Suspense fallback={}>
+  const app = (
+    <Suspense fallback={<Loading />}>
+      <AppEntryV2 />
+    </Suspense>
+  )
+  const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
 
-
-
-)
-}
-if (path === '/' || path === '/home') {
-return (
-
-<Suspense fallback={}>
-
-
-
-)
-}
-const app = (
-
-<Suspense fallback={}>
-
-
-
-)
-const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
-return isPublic ? app : {app}
+  return (
+    <BootstrapBoundary>
+      {isPublic ? app : <AccessGate>{app}</AccessGate>}
+    </BootstrapBoundary>
+  )
 }

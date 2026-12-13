@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code
- * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO EM 2026-11-08 — "veja o FMEA para vc fazer FMEA E Plano de Controle juntos ok e Mapa de Processo ... ai vc junta e elemina os outros"
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-ABAS-AZUIS-FMEA-20261213-01 — Aba ativa FMEA em azul SGQ com texto branco; matriz, plano e mapa preservados.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  * Modelo de dados: FMEA e CPP em 20261106120000_erp_fmea_plano_controle_aiag_v1.sql (que reproduz a pasta
  * FMEA.xlsm enviada pelo proprietário); o mapa do processo em 20261108120000_erp_mapa_processo_v1.sql.
  * Esta tela substitui src/pages/qualidade/FMEA.tsx e PlanoControle.tsx — as três rotas continuam válidas e
@@ -1389,7 +1389,7 @@ export default function FmeaPlanoControle() {
       <nav aria-label="Documentos do APQP" className="mb-2 flex flex-wrap gap-1">
         {abas.map((item) => (
           <button key={item.valor} type="button" aria-pressed={aba === item.valor}
-            className={`inline-flex h-[30px] items-center gap-1.5 rounded-[2px] border px-3 text-[10px] font-semibold ${aba === item.valor ? 'border-[#C9961C] bg-[#FDF6E3] text-[#8A6512]' : 'border-slate-300 bg-white text-slate-600 hover:border-[#2D8DB8]'}`}
+            className={`inline-flex h-[30px] items-center gap-1.5 rounded-[2px] border px-3 text-[10px] font-semibold ${aba === item.valor ? 'border-[#0B6C86] bg-[#087F9D] text-white font-bold' : 'border-slate-300 bg-white text-slate-600 hover:border-[#2D8DB8]'}`}
             onClick={() => setAba(item.valor)}>
             {item.icone} {item.rotulo}
           </button>

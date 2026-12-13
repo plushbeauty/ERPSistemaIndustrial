@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-04
- * @REVISAO: REV-RH-SEM-CARD-REPETIDO-20261104-01 — a fileira superior de indicadores saiu da tela (repetia a Visão geral e mostrava traço no que não era da aba aberta); as abas passaram ao topo e viram trilho de rolagem no celular
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-ABAS-AZUIS-RH-20261213-01 — estado ativo de abas padronizado em #087F9D, hover #0B6C86 e texto branco; layout, consultas e operações preservados
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-04 ("a primeira fileira de cards superiores exibe exatamente as mesmas métricas da fileira que está abaixo do menu de abas. O ideal é remover a primeira fileira de cima" + "exibir o número 0, exatamente como foi feito nos cards da fileira de baixo")
  */
 /**
@@ -19,7 +19,7 @@
  * (1) O header azul-marinho proprio da tela foi removido: o card de abertura do shell (PageIntroCard) ja
  * e o card de cima, e a tela ficava com DOIS cards. O botao Atualizar passou para a barra de abas.
  * (2) As abas ganharam role=tablist/role=tab + aria-selected, que e o gancho do contrato de aba ativa
- * dourada (erp-active-gold-20261101.css). (3) Grelha do formulario de 16px para 10px de respiro; a altura
+ * azul SGQ (#087F9D; erp-active-gold-20261101.css). (3) Grelha do formulario de 16px para 10px de respiro; a altura
  * dos campos vem do contrato de campo (30px), que faz dois campos caberem na linha que antes ocupava um.
  */
 /**

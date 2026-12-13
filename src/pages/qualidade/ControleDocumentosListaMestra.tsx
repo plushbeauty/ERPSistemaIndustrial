@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-11
- * @REVISAO: REV-SGQ-LISTA-MESTRA-20261211-03 — layout da referência visual com árvore GED, filtros, ações e impressão
- * @STATUS_APROVACAO: SUBSTITUIÇÃO VISUAL AUTORIZADA; consultas e dados reais por empresa preservados
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-SGQ-LISTA-MESTRA-20261213-02 — Empresa ativa via RPC, paginação integral do GED, ações de edição alinhadas e rodapé elevado.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import DocumentosQualidadeControle from '../DocumentosQualidadeControle'
 import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
 import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
 
 type Aba = 'lista' | 'arvore' | 'anexos' | 'revisao' | 'indices'
@@ -74,21 +75,27 @@ export default function ControleDocumentosListaMestra() {
     setCarregando(true)
     setErro('')
     try {
-      const session = await supabase.auth.getSession()
-      if (!session.data.session) throw new Error('Sessão não autenticada.')
-      const usuario = await supabase.from('erp_usuarios').select('empresa_id')
-        .eq('auth_user_id', session.data.session.user.id).eq('ativo', true).is('deleted_at', null).maybeSingle()
-      if (usuario.error || !usuario.data?.empresa_id) throw usuario.error ?? new Error('Empresa ativa não identificada.')
-      const [result, anexosResult] = await Promise.all([
-        supabase.from('erp_documentos_qualidade').select('id,codigo,titulo,tipo,area,setor,revisao,status,data_emissao,validade_ate').eq('empresa_id', usuario.data.empresa_id).order('codigo').limit(2000),
-        supabase.from('erp_documentos_qualidade_anexos').select('documento_id,status').eq('empresa_id', usuario.data.empresa_id),
+      const tenant = await supabase.rpc('erp_current_empresa_id')
+      if (tenant.error || typeof tenant.data !== 'string' || !tenant.data) {
+        throw tenant.error ?? new Error('Empresa da sessão não identificada.')
+      }
+      const empresaId = tenant.data
+      const [documentos, anexos] = await Promise.all([
+        fetchAllPages<Doc>((from, to) => supabase
+          .from('erp_documentos_qualidade')
+          .select('id,codigo,titulo,tipo,area,setor,revisao,status,data_emissao,validade_ate', { count: 'exact' })
+          .eq('empresa_id', empresaId)
+          .order('codigo')
+          .range(from, to)),
+        fetchAllPages<{ documento_id: string; status: string | null }>((from, to) => supabase
+          .from('erp_documentos_qualidade_anexos')
+          .select('documento_id,status', { count: 'exact' })
+          .eq('empresa_id', empresaId)
+          .range(from, to)),
       ])
-      if (result.error) throw result.error
-      if (anexosResult.error) throw anexosResult.error
-      const documentos = (result.data ?? []) as Doc[]
       setDocs(documentos)
       const counts: Record<string, number> = {}
-      for (const item of anexosResult.data ?? []) {
+      for (const item of anexos) {
         if (item.status === 'vigente') counts[item.documento_id] = (counts[item.documento_id] ?? 0) + 1
       }
       setAnexosPorDoc(counts)
@@ -220,7 +227,7 @@ export default function ControleDocumentosListaMestra() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-emerald-50 px-3 text-[10px] font-bold text-emerald-700"><ShieldCheck size={14}/>ISO 9001:2015 Homologado</span>
+            <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-sky-50 px-3 text-[10px] font-bold text-[#123B50]"><ShieldCheck size={14}/>Controle documental SGQ</span>
             <span className="inline-flex h-[28px] items-center rounded-full border border-slate-300 bg-white px-3 text-[10px] font-semibold text-slate-600">Total: {docs.length} Documentos Controlados</span>
             <button type="button" title="Atualizar documentos" aria-label="Atualizar documentos" onClick={() => void carregar()} className={btn + ' w-[30px] px-0'}><RefreshCw size={14} className={carregando ? 'animate-spin' : ''}/></button>
           </div>
@@ -301,9 +308,9 @@ export default function ControleDocumentosListaMestra() {
                     <td className={cell + ' whitespace-nowrap text-center'}><span className="inline-flex items-center gap-1"><Paperclip size={12}/>{anexosPorDoc[doc.id] ?? 0}</span></td>
                     <td className={cell}><span className={'inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-[9px] font-bold ' + classeStatus(doc.status)}>{nomeStatus(doc.status)}</span></td>
                     <td className={cell + ' no-print whitespace-nowrap'}><div className="flex gap-1">
-                      <button type="button" title="Visualizar documento" aria-label={`Visualizar ${doc.codigo}`} onClick={() => setDocumentoVisualizado(doc)} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Eye size={14}/></button>
-                      <button type="button" title="Imprimir documento" aria-label={`Imprimir ${doc.codigo}`} onClick={() => void imprimirDocumento(doc)} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Printer size={14}/></button>
-                      <Link title="Editar documento" aria-label={`Editar ${doc.codigo}`} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(doc.codigo)}`} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Pencil size={14}/></Link>
+                      <button type="button" title="Visualizar documento" aria-label={`Visualizar ${doc.codigo}`} onClick={() => setDocumentoVisualizado(doc)} className="erp-row-action grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Eye size={14}/></button>
+                      <button type="button" title="Imprimir documento" aria-label={`Imprimir ${doc.codigo}`} onClick={() => void imprimirDocumento(doc)} className="erp-row-action grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Printer size={14}/></button>
+                      <Link title="Editar documento" aria-label={`Editar ${doc.codigo}`} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(doc.codigo)}`} className="erp-edit-button erp-row-action grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Pencil size={14}/></Link>
                     </div></td>
                   </tr>)}{!documentosVisiveis.length && <tr><td colSpan={9} className="p-8 text-center text-xs text-slate-500">{carregando ? 'Carregando documentos…' : 'Nenhum documento corresponde ao filtro.'}</td></tr>}</tbody>
                 </table>
@@ -314,7 +321,7 @@ export default function ControleDocumentosListaMestra() {
         </> : <section className="min-w-0"><DocumentosQualidadeControle initialTab={irAbaInterna}/></section>}
       </div>
 
-      <footer className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
+      <footer className="no-print fixed inset-x-0 bottom-[42px] z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
           <button type="button" onClick={() => navigate(-1)} className={btn + ' rounded-full bg-slate-100 px-4'}><ArrowLeft size={14}/>Voltar</button>
           <div className="flex flex-wrap gap-1.5">
@@ -329,7 +336,7 @@ export default function ControleDocumentosListaMestra() {
         <section className="w-full max-w-lg rounded-[3px] border border-slate-300 bg-white shadow-xl" onClick={event => event.stopPropagation()}>
           <header className="flex items-center justify-between border-b border-slate-200 bg-[#123B50] px-4 py-3 text-white"><div className="flex items-center gap-2"><FileCheck2 size={18}/><h2 id="titulo-documento-visualizado" className="text-sm font-bold">Documento controlado</h2></div><button type="button" aria-label="Fechar visualização" onClick={() => setDocumentoVisualizado(null)}><X size={17}/></button></header>
           <div className="space-y-3 p-4"><div><p className="text-xs font-bold text-[#087F9D]">{documentoVisualizado.codigo}</p><h3 className="text-lg font-bold">{documentoVisualizado.titulo}</h3></div><dl className="grid grid-cols-2 gap-3 text-xs">{[['Setor',documentoVisualizado.setor || documentoVisualizado.area || '—'],['Tipo',documentoVisualizado.tipo || '—'],['Revisão',String(documentoVisualizado.revisao ?? 0).padStart(2,'0')],['Status',nomeStatus(documentoVisualizado.status)],['Data da revisão',dataBr(documentoVisualizado.data_emissao)],['Validade',dataBr(documentoVisualizado.validade_ate)],['Anexos',String(anexosPorDoc[documentoVisualizado.id] ?? 0)]].map(([rotulo,valor]) => <div key={rotulo}><dt className="font-bold text-slate-500">{rotulo}</dt><dd className="mt-0.5 text-slate-800">{valor}</dd></div>)}</dl></div>
-          <footer className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 p-3"><button type="button" className={btn} onClick={() => void imprimirDocumento(documentoVisualizado)}><Printer size={14}/>Imprimir</button><Link className={primary} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(documentoVisualizado.codigo)}`}><Pencil size={14}/>Editar documento</Link></footer>
+          <footer className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 p-3"><button type="button" className={btn} onClick={() => void imprimirDocumento(documentoVisualizado)}><Printer size={14}/>Imprimir</button><Link className={primary + " erp-edit-button erp-row-action"} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(documentoVisualizado.codigo)}`}><Pencil size={14}/>Editar documento</Link></footer>
         </section>
       </div>}
 
