@@ -103,6 +103,8 @@ function desmontar() {
  * Abre o relatório profissional do documento. Nada aqui desenha a tela do sistema: a folha A4 é
  * montada num raiz React separada, fora do #root, e o CSS de impressão esconde o resto.
  * Empresa, unidade e responsável vêm do banco; se a leitura falhar, o relatório não é emitido.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-ABRIR-RELATORIO-A4-ORIENTACAO-20261213-01
  */
 export async function abrirRelatorio(documento: Documento): Promise<void> {
   if (raiz) desmontar()
