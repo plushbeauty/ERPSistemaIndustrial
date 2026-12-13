@@ -17,9 +17,9 @@ for (const ref of branchRefs) {
   }
 }
 
+const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
 // Varre todas as pastas e arquivos textuais da raiz; node_modules, dist, .git e .vercel ficam fora.
 const scanRoots = fs.readdirSync(root).filter((entry) => !ignored.has(entry))
-const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
 const guardFiles = new Set(['scripts/verify-public-naming.mjs'])
 const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.yml', '.yaml', '.html', '.md'])
 
