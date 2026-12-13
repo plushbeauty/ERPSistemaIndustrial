@@ -196,6 +196,11 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const unreadNotifications = notifications.filter(item => !item.lida).length
   const ref = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+
   // Nível administrativo e perfil da sessão: restringem itens do menu (ex.: Configurações de Usuário, nível 8/9;
   // OPERADOR_FABRIL vê apenas o Chão de Fábrica). É apenas sinalização visual; a concessão real continua no RLS
   // e nas RPCs security definer — esconder o atalho nunca autoriza nem bloqueia dados.
