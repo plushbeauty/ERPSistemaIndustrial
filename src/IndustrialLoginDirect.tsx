@@ -9,6 +9,7 @@ import { motion } from 'motion/react'
 import { BadgeCheck, Building2, Eye, EyeOff, Gauge, Handshake, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react'
 import { supabase, supabaseConfigurado } from './lib/supabaseClient'
 import './styles/industrial-login.css'
+import { getPublicSiteUrl } from './lib/siteUrl'
 
 // Production marker: native Supabase Auth login.
 
@@ -289,7 +290,7 @@ export default function IndustrialLoginDirect({ returnTo, masterMode = false, on
     try {
       const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(
         normalizedEmail,
-        { redirectTo: `${window.location.origin}/recuperar-senha` },
+        { redirectTo: `${getPublicSiteUrl()}/recuperar-senha` },
       )
 
       if (recoveryError) throw recoveryError
