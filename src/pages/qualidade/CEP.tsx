@@ -198,6 +198,7 @@ export default function QualidadeCEP() {
 
       await abrirRelatorio({
         modulo: 'Qualidade',
+        orientacao: 'landscape',
         tipo: 'Carta de Controle Estatístico',
         titulo: `Laudo de CEP — ${parameter || 'Todos os parâmetros'}`,
         codigo: produto?.codigo || parameter || companyId,
