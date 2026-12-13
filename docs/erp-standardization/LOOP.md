@@ -159,3 +159,7 @@ Aplicar o contrato completo de `docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md
 - **Estado posterior:** aguardando nova execução do pipeline no SHA atualizado. Os comandos `npm run type-check`, `npm run lint:check`, `npm run audit:all`, `npm run verify:lazy-imports`, `npm run verify-routes` e `npm run build` permanecem **PENDENTES** até aparecer uma execução concluída no CI.
 - **Vercel:** preview sinalizou limite de builds da conta; não considerar READY nem publicação de produção.
 - **Merge:** proibido sem autorização expressa.
+
+
+- **Segunda execução remota (SHA `030cd91c`):** `verify:official-screens-lock` e todos os contratos anteriores passaram; `npm run type-check` identificou `TS2304` por import ausente de `CircleHelp` em `ERPHorizontalShell.tsx`. O ícone é usado pela entrada canônica da Central de Ajuda no menu; import restaurado em `REV-SHELL-HELP-ICON-20261213-01` e hash oficial sincronizado.
+- **Validação do SHA final:** solicitada nova execução completa após a correção. ESLint, auditorias, lazy imports, rotas e build ainda não foram executados com sucesso no SHA final.
