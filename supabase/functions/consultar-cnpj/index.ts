@@ -8,7 +8,7 @@ Deno.serve(async(req:Request)=>{
  try{
   const body=await req.json();const cnpj=String(body?.cnpj??"").replace(/\D/g,"");if(cnpj.length!==14)return json(req,{error:"CNPJ inválido."},400)
   const response=await fetch("https://brasilapi.com.br/api/cnpj/v1/"+cnpj,{headers:{accept:"application/json"}})
-  const data=await response.json(req,).catch(()=>({}));if(!response.ok)return json(req,{error:"CNPJ não localizado na consulta pública.",details:data},response.status)
+  const data=await response.json().catch(()=>({}));if(!response.ok)return json(req,{error:"CNPJ não localizado na consulta pública.",details:data},response.status)
   return json(req,{razao_social:data.razao_social??data.nome_fantasia??"",nome_fantasia:data.nome_fantasia??"",cnpj:data.cnpj??cnpj,logradouro:data.logradouro??"",municipio:data.municipio??"",uf:data.uf??""})
  }catch(error){return json(req,{error:error instanceof Error?error.message:"Falha na consulta de CNPJ."},500)}
 })
