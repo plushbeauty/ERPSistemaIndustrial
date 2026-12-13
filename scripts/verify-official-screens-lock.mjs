@@ -151,8 +151,8 @@ const oficiais = [
   { path: 'src/components/tablet/manutencao.ts', sha: '2d4ce92c5bc52b71a5cffa80804faf04be1afbe8', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/rh-diretoria.ts', sha: 'bc82677e5a00d1796d8b1844e935ee1ecf8de289', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
-  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: '52463a87eb7608be14b484634b8b4fb8fd1a345b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
-  { path: 'src/styles/sector-tablet.css', sha: 'b4a3f593a496f99989df107fc65fec949f293fcf', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/tablet/SectorTabletModal.tsx', sha: '4d63f40d05b77957e56ccd95bb72c69bcf3c7b02', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
+  { path: 'src/styles/sector-tablet.css', sha: 'ee4ed83880dc3a6fcde4d547afd8b4875167ba43', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.
