@@ -429,7 +429,7 @@
     },
     {
       "path": "src/pages/CertificadoQualidade.tsx",
-      "sha": "2c4378ada92c31c7242f7b0dc3a59003efc43551",
+      "sha": "40a8b87427c1e972a04fb7d27d69ad99a51839f1",
       "autor": "FernandoSch (tela recebida do proprietario em 2026-11-01 em C:\\\\Users\\\\Dri\\\\Documents\\\\Qoder\\\\integracao-sgq-certificado-6006a807)",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -477,7 +477,7 @@
     },
     {
       "path": "src/pages/ComprasPedidoForm.tsx",
-      "sha": "2557f73937090c65d279257b72ca0fbeee4b841a",
+      "sha": "67bb9d52f83e43718b5246512821e9414ea119d3",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -661,7 +661,7 @@
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
-      "sha": "6886ad72482404582dc56a40bea3abb2b8264e51",
+      "sha": "fc3fee8005ee52ed074dcc4e2bf0033b3a73cace",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -677,7 +677,7 @@
     },
     {
       "path": "src/pages/DocumentosQualidadeControle.tsx",
-      "sha": "841acdcf5e5f23e9982b5d99098c3ada4637081b",
+      "sha": "0daa07d71725fd1d7251cd2736168b9f53f99390",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -773,7 +773,7 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "b44622dc9fcc84169283e18d72542701583734e3",
+      "sha": "2f04ad3364cbb0b99ed1767945886a386c5bde51",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1101,7 +1101,7 @@
     },
     {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
-      "sha": "64f153cec1b57d580f54ec53a4305d0348e411af",
+      "sha": "1d9216ed94c84ee2d0e00ba1539c97c8e155ad96",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "42f94eca9a9ec2ef82b9aa13616e0259fed88b56",
+      "sha": "15b6e060bca0cc73a91e2b69885f80bfac721947",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1261,7 +1261,7 @@
     },
     {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
-      "sha": "899acc22e084b965c1dbbae77ef5f0a8f1f498ff",
+      "sha": "094106133e9c4a0718081ecc7dd63a95bd8d866a",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1269,7 +1269,7 @@
     },
     {
       "path": "src/pages/qualidade/CEP.tsx",
-      "sha": "0c7b7703a0145eb4d21ec03f392f51696dc8aa0b",
+      "sha": "de95e7917d45bbf798712d59de56d1079813fdd2",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1277,7 +1277,7 @@
     },
     {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
-      "sha": "363f55244b016cfbff95c326770191605da15d2a",
+      "sha": "d44a8c46a4f5f1f459f59a041bef3352834866b1",
       "autor": "FernandoSch",
       "revisao": "REV-ABAS-AZUIS-FMEA-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1317,7 +1317,7 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeEditorIT.tsx",
-      "sha": "f65f1552bbc22d0d69ed5609b55d90bd0fc00bc7",
+      "sha": "ec0eca4ae27d7b27429ce580c5f7df0860654686",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-EDITOR-IT-20261213-02",
       "aprovadaEm": "2026-12-13",
@@ -1373,7 +1373,7 @@
     },
     {
       "path": "src/pages/qualidade/sala-rnc.tsx",
-      "sha": "0a7cdce4e4eadee07b9fcb65c6e9c7fe2512e8e6",
+      "sha": "35179473bceca02fadb762b7f8c5a5265d2063d2",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1501,7 +1501,7 @@
     },
     {
       "path": "src/pages/QualidadeRNC.tsx",
-      "sha": "902631015d87fc01424dc32ffdc60e9f990c9ff2",
+      "sha": "fc5dd86744531a4ef94a2e78da7e785cb42e3dab",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1741,7 +1741,7 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "3cf310730b6bfaaacf5dcbfde680082afa587be8",
+      "sha": "60b4ef2b5a7a1513da3783eedf1785414350199c",
       "autor": "FernandoSch",
       "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1805,7 +1805,7 @@
     },
     {
       "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
-      "sha": "9f93f33956ed63e12d849590e17cb46cd8234f84",
+      "sha": "fad30c11dc29ec256b4230e33b7dd09dc11b83e6",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-LISTA-MESTRA-20261213-02",
       "aprovadaEm": "2026-12-13",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "af03c570daf86312179410c5a7ddc6bd3b066dae",
+      "sha": "9e715f706bbd915118525aa140d083fe73381c21",
       "autor": "FernandoSch",
       "revisao": "REV-SHELL-TASKBAR-AJUDA-NOTIFICACOES-20261213-01",
       "aprovadaEm": "2026-12-13",
