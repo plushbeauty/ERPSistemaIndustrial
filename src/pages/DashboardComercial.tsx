@@ -234,7 +234,7 @@ export default function DashboardComercial() {
       <div className="space-y-2 text-[11px]">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Kpi label="Faturamento no ano" value={brl(totals.faturamento)} icon={TrendingUp} tone="blue" />
-          <Kpi label="Meta anual" value={brl(totals.meta)} icon={Target} tone="orange" />
+          <Kpi label="Meta anual" value={brl(totals.meta)} icon={Target} tone="blue" />
           <Kpi label="Pedidos" value={totals.pedidos} icon={ShoppingCart} tone="green" />
                   </div>
 
@@ -347,10 +347,9 @@ export default function DashboardComercial() {
   )
 }
 
-function Kpi({ label, value, icon: Icon, tone }: { label: string; value: string | number; icon: typeof TrendingUp; tone: 'blue' | 'orange' | 'green' }) {
+function Kpi({ label, value, icon: Icon, tone }: { label: string; value: string | number; icon: typeof TrendingUp; tone: 'blue' | 'green' }) {
   const palette = {
     blue: { start: '#F0FAFF', end: '#D6F0FA', icon: 'from-[#2D8DB8] to-[#123B50]', text: '#123B50', edge: '#2D8DB8' },
-    orange: { start: '#FFF8E8', end: '#FFE5B4', icon: 'from-[#F59E0B] to-[#C2410C]', text: '#7C2D12', edge: '#E6A34A' },
     green: { start: '#E9FBF2', end: '#C5F0DA', icon: 'from-[#3A9D78] to-[#17634B]', text: '#14532D', edge: '#3A9D78' },
   }[tone]
   return <div className="relative flex min-h-[76px] items-center justify-between gap-3 overflow-hidden rounded-[3px] border p-3 shadow-[0_3px_0_rgba(18,59,80,0.16),0_6px_12px_rgba(18,59,80,0.08)]" style={{ borderColor: palette.edge, backgroundImage: `linear-gradient(135deg,${palette.start},${palette.end})` }}>
