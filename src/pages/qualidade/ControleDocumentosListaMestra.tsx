@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-13
- * @REVISAO: REV-SGQ-LISTA-MESTRA-20261213-01 — escopo por empresa via RPC e leitura integral paginada do GED
- * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA; rotas, dados, abas, ações e impressão preservados
+ * @REVISAO: REV-SGQ-LISTA-MESTRA-20261213-02 — Empresa ativa via RPC, paginação integral do GED, ações de edição alinhadas e rodapé elevado.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
