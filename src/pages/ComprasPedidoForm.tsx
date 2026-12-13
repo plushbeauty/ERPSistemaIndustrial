@@ -1,6 +1,6 @@
 /**
  * @AUTOR: SYSNQRA
- * @REVISAO: COMPRAS-PEDIDO-RPC-SCHEMA-REAL-20261110
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e largura imprimível de 182mm; pedido e validações preservados.
  * Pedido de compra gravado por RPC transacional e campos limitados ao contrato PostgreSQL real.
  */
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
