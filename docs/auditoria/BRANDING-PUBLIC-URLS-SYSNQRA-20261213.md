@@ -8,7 +8,7 @@
 
 - Criado `src/lib/siteUrl.ts`: usa `VITE_PUBLIC_SITE_URL` quando configurada e, caso contrário, usa `window.location.origin`.
 - Metadados OpenGraph, Twitter e canonical são atualizados no bootstrap com a origem canônica calculada.
-- Recuperação de senha usa `getPublicSiteUrl()`, sem host de produção fixo.
+- Recuperação de senha mantém `window.location.origin` (origem dinâmica do navegador) na tela oficial bloqueada por hash; o contrato aprovado foi preservado. Os metadados canônicos usam `VITE_PUBLIC_SITE_URL` com fallback para a origem ativa.
 - `index.html` recebeu metadados sociais sem URL de host fixa.
 - `supabase/functions/erp-user-admin/index.ts` removeu a origem de produção fixa; CORS e link de convite passam a aceitar somente origens explicitamente configuradas em `ERP_ALLOWED_ORIGINS` / `ERP_ALLOWED_ORIGIN` (localhost apenas para desenvolvimento).
 - O fluxo de convite falha fechado com HTTP 503 quando a origem pública não está configurada; não envia link para origem arbitrária.
