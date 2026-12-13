@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useMemo, useState } from 'react'
+import { FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,
   BarChart3,
@@ -153,7 +153,7 @@ export default function ComprasIndustrial({ initialTab = 'dashboard' }: { initia
   const [report, setReport] = useState<ReportKey>('abertos')
   const [form, setForm] = useState(emptyForm)
 
-  async function load() {
+  const load = useCallback(async () => {
     setBusy(true)
     setNotice(null)
     try {
@@ -192,9 +192,9 @@ export default function ComprasIndustrial({ initialTab = 'dashboard' }: { initia
     } finally {
       setBusy(false)
     }
-  }
+  }, [hostedBySynqra])
 
-  useEffect(() => { void load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void load() }, [load])
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setSelected(null); setShowForm(false) }
