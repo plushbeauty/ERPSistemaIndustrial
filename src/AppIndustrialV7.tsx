@@ -59,7 +59,7 @@ export default function AppIndustrialV7() {
       </header>
 
       <section className="sgq-opening-principal-art" aria-label="Imagem principal do SYSNQRA ERP Industrial">
-        <img src="/images/principal.png" alt="SYSNQRA ERP Industrial — imagem principal do sistema" width={1920} height={720} loading="eager" decoding="async" />
+        <img src="/images/principal.png" alt="SYSNQRA ERP Industrial — imagem principal do sistema" loading="eager" decoding="async" />
       </section>
 
       <nav className="sgq-opening-shortcuts" aria-label="Acessos rápidos do painel industrial">
