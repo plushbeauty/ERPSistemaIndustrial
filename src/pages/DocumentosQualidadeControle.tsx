@@ -510,7 +510,7 @@ export default function DocumentosQualidadeControle({ initialTab = 'cadastro' }:
       <div class="assin"><div>Elaborado / Revisado</div><div>Aprovado / Liberado</div><div>Leitura obrigatória registrada no sistema</div></div>
       <p class="nota">A impressão em PDF não constitui assinatura digital certificada. Documento impresso é cópia não controlada conforme ISO 9001:2015 item 7.5.3.</p>`
     janela(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${doc.codigo} · ${doc.titulo}</title>
-      <style>@page{size:A4;margin:14mm}body{font:11px Arial;color:#203b49}h1{font-size:19px;color:#123B50;margin:0}
+      <style>@page{size:A4 portrait;margin:12mm 14mm}body{box-sizing:border-box;width:100%;max-width:182mm;margin:0 auto;font:11px Arial;color:#203b49}h1{font-size:19px;color:#123B50;margin:0}
       header{border-bottom:3px solid #2D8DB8;padding-bottom:10px;margin-bottom:12px}.mk{font-size:9px;font-weight:900;letter-spacing:.12em;color:#2D8DB8}
       table{width:100%;border-collapse:collapse;margin-bottom:12px}td{border:1px solid #cbd8de;padding:6px;vertical-align:top}
       td:nth-child(odd){width:16%;font-weight:bold;background:#f4f8fa}
@@ -528,8 +528,8 @@ export default function DocumentosQualidadeControle({ initialTab = 'cadastro' }:
       <td>${anexos.filter((a) => a.documento_id === d.id && a.status === 'vigente').length}</td>
       <td>${distribuiçõesContagem(d.id)}</td></tr>`).join('')
     janela(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Lista mestre de documentos</title>
-      <style>@page{size:A4 landscape;margin:10mm}body{font:10px Arial;color:#203b49}h1{font-size:17px;color:#123B50}
-      table{width:100%;border-collapse:collapse}th{background:#123B50;color:#fff;padding:5px;text-align:left}
+      <style>@page{size:A4 landscape;margin:12mm 14mm}body{box-sizing:border-box;width:100%;max-width:269mm;margin:0 auto;font:10px Arial;color:#203b49}h1{font-size:17px;color:#123B50}
+      table{width:100%;max-width:100%;table-layout:fixed;word-wrap:break-word;border-collapse:collapse}th{background:#123B50;color:#fff;padding:5px;text-align:left}
       td{border-bottom:1px solid #dbe3e8;padding:4px}tr:nth-child(even) td{background:#f7fafc}</style>
       <body><h1>Lista mestre de documentos da qualidade</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · ${documentosVisiveis.length} documento(s) da empresa ativa.</p>
       <table><thead><tr><th>Código</th><th>Título</th><th>Tipo</th><th>Área</th><th>Rev.</th><th>Status</th><th>Emissão</th><th>Validade</th><th>Anexos</th><th>Distribuições</th></tr></thead>
@@ -548,7 +548,7 @@ export default function DocumentosQualidadeControle({ initialTab = 'cadastro' }:
         <td>${doLeituras.length === lidas ? 'CONFORME' : 'PENDENTE'}</td></tr>`
     }).join('')
     janela(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Controle de distribuição e leitura</title>
-      <style>@page{size:A4 landscape;margin:10mm}body{font:10px Arial;color:#203b49}h1{font-size:17px;color:#123B50}
+      <style>@page{size:A4 landscape;margin:12mm 14mm}body{font:10px Arial;color:#203b49}h1{font-size:17px;color:#123B50}
       table{width:100%;border-collapse:collapse}th{background:#123B50;color:#fff;padding:5px;text-align:left}
       td{border-bottom:1px solid #dbe3e8;padding:4px}</style>
       <body><h1>Distribuição controlada e ciência de leitura</h1>
