@@ -2,7 +2,7 @@
 
 ## Base técnica verificada
 
-- Repositório: `plushbeauty/ERPSistemaIndustrial`, branch `main`.
+- Repositório: `SYSNQRA ERP & SGQ INDUSTRIAL`, branch `main`.
 - Produção Vercel: deployment `READY` confirmado no projeto `erp-sistema-industrial`.
 - Produção HTTP: `/` respondeu `200 OK` e carregou o bundle Vite atual.
 - Supabase: projeto ERP conectado ao backend e Edge Functions ativas.
