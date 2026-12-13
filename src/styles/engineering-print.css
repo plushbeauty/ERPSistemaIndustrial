@@ -1,4 +1,4 @@
-@page{size:A4 portrait;margin:12mm}
+@page{size:A4 portrait;margin:12mm 14mm}
 .engineering-print-page{box-sizing:border-box;width:210mm;min-height:297mm;margin:10px auto;padding:12mm;background:#fff;color:#111827;font-family:Arial,sans-serif}
 .engineering-print-page *{box-sizing:border-box}
 .print-toolbar{display:flex;gap:5px;margin-bottom:8px}
@@ -17,4 +17,4 @@
 .print-notes{margin-top:8px;border:1px solid #9ca3af;min-height:32px;padding:5px;font-size:8px}
 .print-footer{margin-top:16px;border-top:1px solid #9ca3af;padding-top:4px;font-size:7px;color:#64748b;display:flex;justify-content:space-between}
 .print-error{border:1px solid #ef4444;background:#fef2f2;color:#991b1b;padding:8px;font-size:10px}
-@media print{.print-toolbar{display:none!important}.engineering-print-page{margin:0!important;padding:0!important;box-shadow:none!important}.print-table{page-break-inside:auto}.print-table tr{page-break-inside:avoid;page-break-after:auto}.print-brand,.print-grid{page-break-inside:avoid}}
+@media print{.print-toolbar{display:none!important}.engineering-print-page{width:182mm!important;max-width:182mm!important;margin:0 auto!important;padding:0!important;box-shadow:none!important}.engineering-print-page table{width:100%!important;table-layout:fixed!important;word-wrap:break-word!important;overflow-wrap:anywhere!important}.print-table{page-break-inside:auto}.print-table tr{page-break-inside:avoid;page-break-after:auto}.print-brand,.print-grid{page-break-inside:avoid}}

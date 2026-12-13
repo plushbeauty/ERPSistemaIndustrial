@@ -1,5 +1,13 @@
 /// <reference types="vite/client" />
 
+interface ImportMetaEnv {
+  readonly VITE_PUBLIC_SITE_URL?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
+
 /**
  * Versao publicada em package.json, injetada pelo `define` do vite.config.ts.
  * Usada na barra de status da tela de acesso; evita versao digitada a mao.

@@ -4,7 +4,7 @@
  * @REVISAO: REV-CONTRATO-ACAO-20261101-01 — altura, raio e corpo unicos para todo botao de acao do ERP
  * @STATUS_APROVACAO: PADRONIZACAO DE TELAS AUTORIZADA PELO PROPRIETARIO EM 2026-11-01
  *
- * O pente fino de 2026-11-01 contou 15 alturas diferentes de botao em producao (24 a 50px) porque cada
+ * O revisão responsiva de 2026-11-01 contou 15 alturas diferentes de botao em producao (24 a 50px) porque cada
  * tela carregava a propria familia de classe. Este arquivo e importado por ultimo e define UM contrato:
  * 30px de altura, raio 2px, texto 11px para todo controle de acao da area operacional.
  * Os seletores [class~="h-7"] casam o token Tailwind exato, entao a normalizacao alcanca as telas que

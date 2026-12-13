@@ -7,9 +7,9 @@ const dashboard = read('src/AppIndustrialV7.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 
 const checks = [
-  ['Home/logo pública preservada', fs.existsSync('src/PublicIndustrialHome.tsx') && bootstrap.includes("import('./PublicIndustrialHome')")],
+  ['Home pública e imagem principal existentes preservadas', fs.existsSync('src/PublicIndustrialHome.tsx') && fs.existsSync('public/images/principal.png') && bootstrap.includes("import('./PublicIndustrialHome')") && read('src/PublicIndustrialHome.tsx').includes('/images/principal.png') && dashboard.includes('/images/principal.png')],
   ['Dashboard aprovado preservado', dashboard.includes("IndustrialCommandDashboard")],
-  ['Barra Windows 11 deletada e topbar do menu preservada', !shell.includes('BarraWindows11') && !fs.existsSync('src/components/layout/BarraWindows11.tsx') && shell.includes('erp-windows-topbar')],
+  ['Topbar única e taskbar inferior integradas sem componente duplicado', !shell.includes('BarraWindows11') && !fs.existsSync('src/components/layout/BarraWindows11.tsx') && shell.includes('erp-windows-topbar') && shell.includes('erp-windows-taskbar') && shell.includes('erp-taskbar-search') && shell.includes('erp-taskbar-help') && shell.includes('erp_notificacoes_setor')],
   ['Fiscal aprovada preservada como referência', fs.existsSync('src/pages/Fiscal.tsx') && app.includes('path="fiscal"') && app.includes('path="/fiscal"')],
   ['Page Principal é a área central única', fs.existsSync('src/pages/PagePrincipal.tsx') && app.includes('path="/pageprincipal"') && app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="*"')],
   ['Página administrativa Master preservada', fs.existsSync('src/pages/Master.tsx')],
@@ -23,4 +23,4 @@ const checks = [
 const failures = checks.filter(([, ok]) => !ok)
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} — ${label}`)
 if (failures.length) process.exit(1)
-console.log('RESET CONTRACT PASS — shell, logo, dashboard, Page Principal, Master, Fiscal, Paquímetro e autenticação mantidos.')
+console.log('RESET CONTRACT PASS — shell com taskbar, logo, dashboard, Page Principal, Master, Fiscal, Paquímetro e autenticação mantidos.')

@@ -850,21 +850,29 @@ export default function PCPPedidosPendentes() {
       {/* Folha de Impressão Oficial A4 — SYSNQRA SGQ IT-PCP-PEDIDOS-001 */}
       <style>{`
         @media print {
+          @page { size: A4 portrait; margin: 12mm 14mm; }
           body * { visibility: hidden !important; }
           .pedidos-print-sheet, .pedidos-print-sheet * { visibility: visible !important; }
           .pedidos-print-sheet {
             display: block !important;
             position: absolute !important;
             left: 0 !important;
+            right: 0 !important;
             top: 0 !important;
             width: 100% !important;
-            padding: 10mm !important;
+            max-width: 182mm !important;
+            box-sizing: border-box !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
             background: #fff !important;
             color: #0f172a !important;
             font-family: Arial, sans-serif !important;
           }
-          .pedidos-print-sheet table {
+           .pedidos-print-sheet table {
             width: 100%;
+            table-layout: fixed;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
             border-collapse: collapse;
             margin-top: 10px;
           }

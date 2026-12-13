@@ -784,23 +784,31 @@ export function FichasProcesso() {
       {/* Folha Oficial de Impressão A4 SYSNQRA — SGQ IT-PCP-001 */}
       <style>{`
         @media print {
+          @page { size: A4 portrait; margin: 12mm 14mm; }
           body * { visibility: hidden !important; }
           .ficha-print-sheet, .ficha-print-sheet * { visibility: visible !important; }
           .ficha-print-sheet {
             display: block !important;
             position: absolute !important;
             left: 0 !important;
+            right: 0 !important;
             top: 0 !important;
             width: 100% !important;
-            padding: 8mm !important;
+            max-width: 182mm !important;
+            box-sizing: border-box !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
             background: #fff !important;
             color: #0f172a !important;
             font-family: Arial, sans-serif !important;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
-          .ficha-print-sheet table {
+           .ficha-print-sheet table {
             width: 100%;
+            table-layout: fixed;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
             border-collapse: collapse;
             margin-top: 8px;
           }
@@ -1020,7 +1028,7 @@ export function FichasProcesso() {
             {/* Sidebar Esquerda: Fichas Cadastradas */}
             <aside className="rounded-[2px] border border-slate-200 bg-white shadow-xs h-fit">
               <div className="border-b border-slate-200 p-2.5">
-                <label htmlFor="seletor-ficha-processo" className="block text-[10px] font-black uppercase tracking-wide text-[#9A4600]">
+                <label htmlFor="seletor-ficha-processo" className="block text-[10px] font-black uppercase tracking-wide text-[#087F9D]">
                   Escolha sua Ficha de Processo
                 </label>
                 <select
@@ -1030,7 +1038,7 @@ export function FichasProcesso() {
                     const ficha = rows.find(x => x.id === e.target.value)
                     if (ficha) openFicha(ficha)
                   }}
-                  className="mt-1.5 h-[34px] w-full rounded-[2px] border border-[#9A4600] !bg-[#C65D00] px-2 text-[11px] font-black !text-white outline-none focus:ring-2 focus:ring-[#C65D00]/30"
+                  className="mt-1.5 h-[34px] w-full rounded-[2px] border border-[#9A4600] !bg-[#0B6C86] px-2 text-[11px] font-black !text-white outline-none focus:ring-2 focus:ring-[#C65D00]/30"
                 >
                   <option value="" className="bg-white text-slate-800">Selecione uma ficha cadastrada</option>
                   {rows.map(x => (

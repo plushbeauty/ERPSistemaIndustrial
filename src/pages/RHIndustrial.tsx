@@ -19,7 +19,7 @@
  * (1) O header azul-marinho proprio da tela foi removido: o card de abertura do shell (PageIntroCard) ja
  * e o card de cima, e a tela ficava com DOIS cards. O botao Atualizar passou para a barra de abas.
  * (2) As abas ganharam role=tablist/role=tab + aria-selected, que e o gancho do contrato de aba ativa
- * dourada (erp-active-gold-20261101.css). (3) Grelha do formulario de 16px para 10px de respiro; a altura
+ * azul SGQ (erp-active-gold-20261101.css). (3) Grelha do formulario de 16px para 10px de respiro; a altura
  * dos campos vem do contrato de campo (30px), que faz dois campos caberem na linha que antes ocupava um.
  */
 /**

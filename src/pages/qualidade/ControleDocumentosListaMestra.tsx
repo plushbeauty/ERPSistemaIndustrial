@@ -205,7 +205,7 @@ export default function ControleDocumentosListaMestra() {
   }
 
   return (
-    <main className="sgq-quality-screen min-h-full bg-[#F4F8FA] px-3 pb-20 pt-2 text-slate-900">
+    <main className="sgq-quality-screen min-h-full bg-[#F4F8FA] px-3 pb-24 pt-2 text-slate-900">
       <div className="mx-auto max-w-[1500px] space-y-2">
         <div className="no-print flex items-center gap-2 px-1 text-[10px] text-slate-500">
           <span>Qualidade</span><ChevronRight size={11}/><span>Controle de Documentos</span>
@@ -314,7 +314,7 @@ export default function ControleDocumentosListaMestra() {
         </> : <section className="min-w-0"><DocumentosQualidadeControle initialTab={irAbaInterna}/></section>}
       </div>
 
-      <footer className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
+      <footer className="no-print fixed inset-x-0 bottom-[42px] z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
           <button type="button" onClick={() => navigate(-1)} className={btn + ' rounded-full bg-slate-100 px-4'}><ArrowLeft size={14}/>Voltar</button>
           <div className="flex flex-wrap gap-1.5">

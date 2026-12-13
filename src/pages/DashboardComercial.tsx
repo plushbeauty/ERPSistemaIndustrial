@@ -210,7 +210,7 @@ export default function DashboardComercial() {
     <VendasLayout title="" onRefresh={() => void load()}>
       <style>{`
         @media print {
-          @page { size: A4 landscape; margin: 12mm; }
+          @page { size: A4 landscape; margin: 12mm 14mm; }
           body { background: #fff !important; }
           body * { visibility: hidden !important; }
           #dashboard-print-area, #dashboard-print-area * { visibility: visible !important; }
@@ -218,12 +218,15 @@ export default function DashboardComercial() {
             position: absolute !important;
             inset: 0 !important;
             width: 100% !important;
+            max-width: 269mm !important;
+            margin: 0 auto !important;
+            box-sizing: border-box !important;
             background: #fff !important;
             color: #111 !important;
             padding: 0 !important;
           }
           .no-print { display: none !important; }
-          .print-chart { width: 100% !important; height: 410px !important; }
+          .print-chart { width: 100% !important; height: 410px !important; } #dashboard-print-area table{width:100%!important;table-layout:fixed!important;word-wrap:break-word!important;overflow-wrap:anywhere!important}
           .recharts-wrapper, .recharts-surface { overflow: visible !important; }
         }
       `}</style>

@@ -3,9 +3,9 @@
 ## Escopo e método
 
 Fontes abertas nesta revisão:
-- [src/AppEntryV2.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/AppEntryV2.tsx)
-- [src/pages/IndustrialDataWorkspace.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/IndustrialDataWorkspace.tsx)
-- [src/pages/ProdutosVendasIndustrial.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/ProdutosVendasIndustrial.tsx)
+- src/AppEntryV2.tsx (`src/AppEntryV2.tsx`)
+- src/pages/IndustrialDataWorkspace.tsx (`src/pages/IndustrialDataWorkspace.tsx`)
+- src/pages/ProdutosVendasIndustrial.tsx (`src/pages/ProdutosVendasIndustrial.tsx`)
 - [Carbon JobProperties.tsx](https://github.com/crbnos/carbon/blob/main/apps/erp/app/modules/production/ui/Jobs/JobProperties.tsx)
 - [Carbon QuantityModal.tsx](https://github.com/crbnos/carbon/blob/main/apps/mes/app/components/JobOperation/components/QuantityModal.tsx)
 
@@ -76,16 +76,16 @@ O Carbon usa componentes de formulário tipados/validados e tamanhos semânticos
 ## Ciclo seguinte — telas do Cadastro Mestre de Produtos
 
 Arquivos abertos e ajustados:
-- [ListagemProdutos.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/cadastro-produtos/ListagemProdutos.tsx): controles dos filtros agora têm 30 px; cabeçalho da tabela foi reduzido de 36 para 32 px; pesquisa limitada a 50 caracteres. Commit `240ac72724a10099376cc7e5f63492ffc301a8f5`.
-- [FormFichaTecnica.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/cadastro-produtos/FormFichaTecnica.tsx): rótulos reduzidos para 9 px em caixa alta, espaçamento vertical entre campos reduzido, nome/categoria/cliente limitados a 50 caracteres, unidade a 3 caracteres e ícone do botão alinhado ao tamanho do controle. Commits `54be4c22916af344f5bed61586b0a214d3a09d1c` e `f85728be813bfbeeeae2fcda780d509ef9693c3b`.
-- [IndustrialDataWorkspace.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/IndustrialDataWorkspace.tsx): texto comum limitado a 50; URL de desenho mantém até 2048; áreas de texto JSON estruturado até 4000 para não truncar payload técnico; pesquisa limitada a 50. Commit `ffd5a39167989d7aa679a67fdb41ab0ecccca929`.
-- [ProdutosVendasIndustrial.tsx](https://github.com/plushbeauty/ERPSistemaIndustrial/blob/main/src/pages/ProdutosVendasIndustrial.tsx): quantidade/preço/custo e referências ajustados nos commits listados acima; observações limitadas a 50 no commit `bc88b13572777fdfcafdd1135609b7fc7d60876a`.
+- ListagemProdutos.tsx (`src/pages/cadastro-produtos/ListagemProdutos.tsx`): controles dos filtros agora têm 30 px; cabeçalho da tabela foi reduzido de 36 para 32 px; pesquisa limitada a 50 caracteres. Commit `240ac72724a10099376cc7e5f63492ffc301a8f5`.
+- FormFichaTecnica.tsx (`src/pages/cadastro-produtos/FormFichaTecnica.tsx`): rótulos reduzidos para 9 px em caixa alta, espaçamento vertical entre campos reduzido, nome/categoria/cliente limitados a 50 caracteres, unidade a 3 caracteres e ícone do botão alinhado ao tamanho do controle. Commits `54be4c22916af344f5bed61586b0a214d3a09d1c` e `f85728be813bfbeeeae2fcda780d509ef9693c3b`.
+- IndustrialDataWorkspace.tsx (`src/pages/IndustrialDataWorkspace.tsx`): texto comum limitado a 50; URL de desenho mantém até 2048; áreas de texto JSON estruturado até 4000 para não truncar payload técnico; pesquisa limitada a 50. Commit `ffd5a39167989d7aa679a67fdb41ab0ecccca929`.
+- ProdutosVendasIndustrial.tsx (`src/pages/ProdutosVendasIndustrial.tsx`): quantidade/preço/custo e referências ajustados nos commits listados acima; observações limitadas a 50 no commit `bc88b13572777fdfcafdd1135609b7fc7d60876a`.
 
 **Importante:** os commits foram gravados no GitHub, mas não há ainda prova de type-check, build nem inspeção visual renderizada. Nenhum desses módulos pode ser retirado do backlog até concluir essas verificações.
 
 ## Gate de entrega — status consultado após os commits
 
-O status de commit retornado pelo GitHub para os commits de correção mais recentes mostra o check `Vercel: failure` com destino `https://vercel.com/plushbeauty?upgradeToPro=build-rate-limit`. A consulta de deployments não encontrou deployment associado aos commits de correção verificados. Portanto:
+O status de commit retornado pelo GitHub para os commits de correção mais recentes mostra o check `Vercel: failure` com destino `https://vercel.com/SYSNQRA?upgradeToPro=build-rate-limit`. A consulta de deployments não encontrou deployment associado aos commits de correção verificados. Portanto:
 - as alterações estão gravadas no GitHub;
 - não há confirmação de build Vercel aprovado para elas;
 - não há confirmação de que foram publicadas em produção;
@@ -117,7 +117,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Achado:** `src/AppEntryV2.tsx` importava `ERPStatusLegend` e o renderizava no shell apenas quando a rota iniciava com `/pcp/agenda-maquinas`.
 - **Alteração isolada:** removido o import e o elemento condicional. Não foram alterados `PCPAgendaMaquinas.tsx`, `PCPCapacidade.tsx`, nem arquivos congelados.
 - **Revisão registrada no roteador:** 0.3 — 22/10/2026.
-- **Commit:** [11b05e404ce0377303c657b5eedea3a93e22cf62](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/11b05e404ce0377303c657b5eedea3a93e22cf62).
+- **Commit:** 11b05e404ce0377303c657b5eedea3a93e22cf62 — commit `11b05e404ce0377303c657b5eedea3a93e22cf62`.
 - **Validação feita nesta rodada:** confirmação estática antes do commit de que a importação e a renderização condicional existiam; confirmação do texto submetido de que ambas foram removidas.
 - **Validação pendente:** type-check, lint, `verify-routes`, `verify:approved-ui-lock`, auditorias e build não foram executados nesta sessão; teste visual no navegador não realizado. Estado: **CORRIGIDO AGUARDANDO VALIDAÇÃO**.
 
@@ -149,7 +149,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Arquivo:** `src/pages/PCPAreaFuncionario.tsx`.
 - **Achado:** a função de recarga mantinha na tela os dados já carregados enquanto validava novamente sessão, empresa e funcionário. Se a sessão mudasse ou a recarga falhasse, dados antigos podiam continuar visíveis no estado React.
 - **Correção:** no início de `load()`, limpar funcionário, tenant, usuário, programações, OPs, produtos, máquinas, receitas, materiais, apontamentos, seleção e mensagem anterior antes de buscar os dados novamente. Não altera o schema, as permissões nem a política de acesso; evita exibir estado de uma sessão anterior durante a revalidação.
-- **Commit:** [dc6559d033125a9371cbd76b14982d41faee6356](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/dc6559d033125a9371cbd76b14982d41faee6356).
+- **Commit:** dc6559d033125a9371cbd76b14982d41faee6356 — commit `dc6559d033125a9371cbd76b14982d41faee6356`.
 - **Revisão estática:** o diff foi revisado e está restrito ao reset de estado no início da recarga. Não foram executados type-check, lint, testes autenticados, validação remota de RLS nem teste visual.
 - **Estado:** **CORRIGIDO AGUARDANDO VALIDAÇÃO**. UI-040/QA-040 continuam abertos até os checks e teste ponta a ponta.
 
@@ -161,7 +161,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Achado estático:** `load()` iniciava nova consulta, mas mantinha na memória a empresa e as máquinas/OPs carregadas anteriormente até a resposta seguinte. Em troca de sessão/empresa ou falha da RPC, a interface poderia conservar dados anteriores enquanto revalidava.
 - **Correção:** limpar `empresaId`, máquinas e OPs no início da recarga; as consultas continuam exigindo `erp_current_empresa_id` e filtrando `empresa_id`, e a gravação continua verificando a linha atualizada.
 - **Diff revisado:** somente três resets de estado e comentário junto ao início de `load()`.
-- **Commit:** [cdacb3a3e30d105b561e31f3dda5979ea1276c2a](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/cdacb3a3e30d105b561e31f3dda5979ea1276c2a).
+- **Commit:** cdacb3a3e30d105b561e31f3dda5979ea1276c2a — commit `cdacb3a3e30d105b561e31f3dda5979ea1276c2a`.
 - **Estado:** CORRIGIDO AGUARDANDO VALIDAÇÃO. Não foram executados type-check/lint local, teste de sessão/RLS nem validação visual. UI-040/QA-040 permanecem abertos.
 
 
@@ -171,7 +171,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Arquivo:** `src/pages/PCPAgendaMaquinas.tsx`, revisão `REV-PCP-AGENDA-005`.
 - **Achado estático:** `load()` iniciava a consulta de empresa e agenda mantendo máquinas, OPs, moldes, programações, seleção e calendário anteriores. Se a empresa mudasse ou o calendário da nova empresa não tivesse registro, dados/horários anteriores poderiam continuar na tela.
 - **Correção:** limpar as coleções e seleção no início da recarga; redefinir calendário e rascunho para defaults antes da consulta; limpar também a mensagem anterior. Consultas, RPC de empresa, filtros `empresa_id`, regras de programação e layout foram preservados.
-- **Commits de código:** [da328fec2a70803f961c9c12857d9b9046964513](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/da328fec2a70803f961c9c12857d9b9046964513) e [faa69d41616addc62cc9c8b1ccd19515152d6ed9](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/faa69d41616addc62cc9c8b1ccd19515152d6ed9) (registro da revisão no cabeçalho).
+- **Commits de código:** da328fec2a70803f961c9c12857d9b9046964513 — commit `da328fec2a70803f961c9c12857d9b9046964513` e faa69d41616addc62cc9c8b1ccd19515152d6ed9 — commit `faa69d41616addc62cc9c8b1ccd19515152d6ed9` (registro da revisão no cabeçalho).
 - **Diff revisado:** reset de estado no início de `load()` e cabeçalho de revisão; nenhuma alteração em telas congeladas.
 - **Validação:** revisão estática do código/diff; type-check, lint, verify-routes, verify:approved-ui-lock, teste autenticado/RLS, navegador e build não foram executados nesta sessão. CI/Vercel está bloqueado pelo limite de builds reportado.
 - **Estado:** CORRIGIDO AGUARDANDO VALIDAÇÃO. UI-040 e QA-040 permanecem abertos.
@@ -182,7 +182,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Achado estático:** a ação “Apontar início” atualizava por `id` e `empresa_id`, mas tratava ausência de erro REST como confirmação suficiente. Uma atualização que afetasse zero linhas (por registro inexistente ou política de acesso) poderia mostrar sucesso falso.
 - **Correção:** a atualização agora solicita `id,status` com `.select(...).maybeSingle()` e só mostra sucesso se uma linha retornada confirmar `status === 'em_execucao'`; caso contrário, apresenta erro explícito. O filtro por empresa foi mantido.
 - **Diff revisado:** alteração isolada na ação `startSlot` e incremento do cabeçalho de revisão; não altera telas congeladas nem esquema/RPC.
-- **Commit de código:** [9322205ec24ee5f9228f146b0bc0f7bbbe345cca](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/9322205ec24ee5f9228f146b0bc0f7bbbe345cca).
+- **Commit de código:** 9322205ec24ee5f9228f146b0bc0f7bbbe345cca — commit `9322205ec24ee5f9228f146b0bc0f7bbbe345cca`.
 - **Validação:** revisão estática do trecho e confirmação do commit no GitHub. Não foi possível executar type-check, lint, verificações de rotas/imports, lock de UI, teste autenticado/RLS ou build neste ambiente. O status Vercel dos commits PCP consultados informa falha por limite de builds; deployment deste commit não confirmado.
 - **Estado:** CORRIGIDO AGUARDANDO VALIDAÇÃO. UI-040 e QA-040 permanecem abertos.
 
@@ -192,7 +192,7 @@ O título e as mensagens agora identificam a função como **registro de parecer
 - **Rota/arquivo:** `/pcp/agenda-maquinas` — `src/pages/PCPAgendaMaquinas.tsx`, revisão `REV-PCP-AGENDA-007`.
 - **Achado estático:** o `upsert` de `erp_pcp_calendario_trabalho` verificava apenas `error` e informava sucesso sem confirmar uma linha retornada.
 - **Correção:** o `upsert` agora seleciona `empresa_id` e só confirma sucesso se a linha retornada corresponder à empresa da sessão. Mantidos `onConflict: 'empresa_id'`, filtros e layout; nenhuma migração ou mudança de schema.
-- **Commit:** [ec542753c386ce50e951b45fdbba95905a78f128](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/ec542753c386ce50e951b45fdbba95905a78f128).
+- **Commit:** ec542753c386ce50e951b45fdbba95905a78f128 — commit `ec542753c386ce50e951b45fdbba95905a78f128`.
 - **Validação desta mudança:** alteração estática revisada e commit confirmado; testes locais e teste autenticado/Supabase ainda não executados.
 
 ### UI-002 / roteador e imports

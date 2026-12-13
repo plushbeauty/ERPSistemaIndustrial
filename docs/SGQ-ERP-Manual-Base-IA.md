@@ -1,5 +1,5 @@
 ORDEM DE EXECUÇÃO — PADRONIZAÇÃO E EVOLUÇÃO VISUAL E FUNCIONAL DO SYSNQRA ERP INDUSTRIAL
-Repositório: plushbeauty/ERPSistemaIndustrial
+Repositório: SYSNQRA ERP & SGQ INDUSTRIAL
 Produto: SYSNQRA ERP Industrial
 Referências: arquivos desenvolvidos pela IA Lovable, telas atuais do SYSNQRA, versões arquivadas e benchmarks de outros ERPs.
 1. ARQUIVOS DE REFERÊNCIA
@@ -74,7 +74,7 @@ Não declarar conclusão sem evidência. Não mesclar PRs sem autorização expr
 OBJETIVO FINAL: entregar um SYSNQRA ERP Industrial visualmente consistente, funcionalmente completo, seguro, organizado e comparável aos melhores padrões de ERP industrial, aproveitando as melhores soluções da Lovable sem perder as funcionalidades próprias do sistema.
 [MODO DE EXECUÇÃO AUTÔNOMA — REPLICAR PADRÃO HOMOLOGADO SGQ]
 ORDEM DE EXECUÇÃO — PADRONIZAÇÃO GLOBAL DO SYSNQRA ERP INDUSTRIAL
-Repositório: plushbeauty/ERPSistemaIndustrial | Projeto Supabase: zsklkydlawgvwgnvxwwx
+Repositório: SYSNQRA ERP & SGQ INDUSTRIAL | Projeto Supabase: zsklkydlawgvwgnvxwwx
 
 Aja exclusivamente como engenheiro executor. Não escreva introduções ou planos teóricos. Use os componentes recém-homologados `QualidadeEditorIT.tsx` e `ControleDocumentosListaMestra.tsx` como **molde oficial de UI, densidade e arquitetura** para todo o sistema.
 
@@ -111,3 +111,39 @@ Rode após cada módulo concluído:
 - Corrija qualquer falha imediatamente antes de avançar para o próximo módulo.
 - Registre cada entrega em `docs/erp-standardization/LOOP.md` e `docs/auditoria/`.
 - **NÃO** faça merge de PRs sem autorização expressa.
+
+
+---
+
+## ADENDO — SHELL WINDOWS 11 E IMPRESSÃO A4 (ORDEM EXPRESSA 2026-12-13)
+
+Este adendo prevalece sobre as descrições anteriores de barra superior, menu lateral e rodapé fixo que forem incompatíveis com a ordem do proprietário de 2026-12-13.
+
+### Shell global
+- Topbar única com 44px, fundo `#123B50` e texto branco.
+- Esquerda: somente `ERP & SGQ INDUSTRIAL`.
+- Centro: título dinâmico da rota atual, resolvido por `resolvePageIntro(pathname)?.title ?? menuLeafLabel ?? 'Central de Comando Industrial'`.
+- Direita: data/hora, usuário consultado em `erp_usuarios` e ação Sair.
+- Não renderizar `PageIntroCard` secundário, Menu ou busca no topo.
+- Taskbar fixa inferior de 42px, fundo `#123B50`, contendo Menu e pesquisa à esquerda; notificações, Ajuda, empresa ativa e relógio à direita.
+- Menu, pesquisa, notificações e Ajuda abrem seus painéis para cima da taskbar.
+- Notificações consultam `erp_notificacoes_setor` com a empresa ativa obtida por `erp_current_empresa_id()`; RLS/escopo setorial existentes permanecem obrigatórios.
+- Não usar botões flutuantes de Ajuda. Não criar uma segunda shell nem remover rotas ou modais dos tablets.
+
+### Abas e estados ativos
+- Ativo: fundo `#087F9D`, texto/ícones brancos e peso 700.
+- Hover: `#0B6C86`.
+- Proibido destaque laranja, amarelo ou dourado em abas, botões selecionados e links ativos.
+
+### Rodapés e impressão
+- Rodapés internos fixos ficam em `bottom-[42px]`; o conteúdo principal deve reservar espaço com `pb-24`.
+- A4 padrão: `@page { size: A4 portrait; margin: 12mm 14mm; }`.
+- A4 landscape somente quando a finalidade do relatório exigir e estiver explicitamente definida.
+- Área útil A4 portrait: 182mm de largura por 273mm de altura.
+- Contêineres de relatório usam `width:100%; max-width:182mm; margin:0 auto; box-sizing:border-box`; tabelas usam largura total, layout fixo e quebra de palavras.
+- Etiquetas térmicas e formatos que não sejam A4 permanecem com suas dimensões específicas.
+
+### Integridade
+- Preservar Supabase real, empresa ativa, RLS/RBAC, rotas, modais setoriais, locks e gates oficiais.
+- O componente legado duplicado `BarraWindows11` permanece aposentado; a taskbar é parte direta de `ERPHorizontalShell.tsx`.
+- A validação final de CI e Preview deve estar verde antes de declarar a revisão concluída.

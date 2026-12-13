@@ -3,7 +3,10 @@
   * Data Revisao 13/12/2026
  * SYSNQRA ERP INDUSTRIAL — abertura do painel principal.
  * Autoria original: FernandoSch.
- * Revisão visual: alinhamento com Lista Mestra SGQ e Editor de IT.
+ * Revisão visual: alinhamento com Lista Mestra SGQ, Editor de IT e imagem principal aprovada.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-APP-INDUSTRIAL-V7-IMAGEM-E-ROTAS-20261213-01
+ * @STATUS_APROVACAO: atualização solicitada pelo proprietário; rotas canônicas preservadas.
  * Instalação: substituir src/AppIndustrialV7.tsx no ERP original.
  * Mantém o DashboardPrincipal, suas consultas e a navegação original.
  */
@@ -22,7 +25,9 @@ export default function AppIndustrialV7() {
   const navigate = useNavigate()
   // Preserva o contrato de navegação do arquivo enviado.
   const handleNavigate = (route: string) => {
-    if (route === '/fiscal' || route.startsWith('/fiscal/')) {
+    if (route === '/pageprincipal' || route.startsWith('/pageprincipal/')) {
+      navigate(route)
+    } else if (route === '/fiscal' || route.startsWith('/fiscal/')) {
       navigate('/pageprincipal/fiscal')
     } else if (route === '/paquimetro' || route === '/qualidade/paquimetro') {
       navigate('/pageprincipal/paquimetro')
@@ -55,6 +60,10 @@ export default function AppIndustrialV7() {
           </Link>
         </div>
       </header>
+
+      <section className="sgq-opening-principal-art" aria-label="Imagem principal do SYSNQRA ERP Industrial">
+        <img src="/images/principal.png" alt="SYSNQRA ERP Industrial — imagem principal do sistema" loading="eager" decoding="async" />
+      </section>
 
       <nav className="sgq-opening-shortcuts" aria-label="Acessos rápidos do painel industrial">
         {shortcuts.map(({ title, description, path, Icon }) => (
@@ -97,6 +106,8 @@ const openingStyles = `
 .sgq-industrial-opening .sgq-opening-subtitle{margin:5px 0 0;color:var(--sgq-muted);font-size:12px;line-height:1.5}
 .sgq-industrial-opening .sgq-opening-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:8px 12px;border:1px solid var(--sgq-action);border-radius:3px;background:var(--sgq-action);color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
 .sgq-industrial-opening .sgq-opening-primary:hover{background:#0b6c86;border-color:#0b6c86}
+.sgq-industrial-opening .sgq-opening-principal-art{width:100%;margin:10px 0;overflow:hidden;border:1px solid var(--sgq-line);border-radius:3px;background:#fff}
+.sgq-industrial-opening .sgq-opening-principal-art img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;object-position:center}
 .sgq-industrial-opening .sgq-opening-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
 .sgq-industrial-opening .sgq-opening-shortcut{display:grid;grid-template-columns:32px minmax(0,1fr) 12px;align-items:center;gap:9px;min-height:66px;padding:10px 12px;background:#fff;border:1px solid var(--sgq-line);border-radius:3px;transition:border-color .15s,background-color .15s}
 .sgq-industrial-opening .sgq-opening-shortcut:hover{border-color:var(--sgq-action);background:#edf7fa}

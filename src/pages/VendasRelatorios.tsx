@@ -82,8 +82,8 @@ export default function VendasRelatorios() {
 
   return (
     <VendasLayout title="Relatórios de Vendas" subtitle="Pedidos, filtros e impressão" onRefresh={()=>void load()}>
-      <style>{`@media print { .print-hidden { display:none!important } body { background:white!important } }`}</style>
-      <section className="mx-auto max-w-[1600px] space-y-4 px-4 py-5 lg:px-6">
+      <style>{`@media print { @page{size:A4 portrait;margin:12mm 14mm} .print-hidden { display:none!important } body { background:white!important } .vendas-relatorios-page{width:100%!important;max-width:182mm!important;margin:0 auto!important;box-sizing:border-box!important} .vendas-relatorios-page table{width:100%!important;table-layout:fixed!important;word-wrap:break-word!important;overflow-wrap:anywhere!important} }`}</style>
+      <section className="vendas-relatorios-page mx-auto max-w-[1600px] space-y-4 px-4 py-5 lg:px-6">
         <div className="border border-slate-200 bg-white p-4 shadow-sm print-hidden">
           <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
             <label className="grid gap-1 text-[11px] font-medium">

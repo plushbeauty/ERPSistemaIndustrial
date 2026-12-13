@@ -1,8 +1,8 @@
 # ERP Industrial — Plano Geral de Correção e Finalização
 
-> **Para execução agentic:** executar por fases, com validação objetiva ao fim de cada fase. Não tocar no repositório Plush Beauty.
+> **Para execução agentic:** executar por fases, com validação objetiva ao fim de cada fase. Não tocar no repositório marca anterior.
 
-**Objetivo:** levar `plushbeauty/ERPSistemaIndustrial` do estado atual para um ERP industrial coerente, funcional, seguro, responsivo e verificável em produção, corrigindo código, rotas, UX/UI, Supabase/RLS, CI e Vercel sem apagar funcionalidades existentes.
+**Objetivo:** levar `SYSNQRA ERP & SGQ INDUSTRIAL` do estado atual para um ERP industrial coerente, funcional, seguro, responsivo e verificável em produção, corrigindo código, rotas, UX/UI, Supabase/RLS, CI e Vercel sem apagar funcionalidades existentes.
 
 **Arquitetura:** preservar Vite + React + TypeScript + React Router + Supabase. Primeiro estabilizar infraestrutura, autenticação e dados; depois consolidar shell/navegação por setor; em seguida corrigir módulos e CRUDs; por fim fazer QA visual/interativo e produção. Não migrar para Next.js.
 
@@ -10,8 +10,8 @@
 
 ## Restrições globais
 
-- Repositório exclusivo: `plushbeauty/ERPSistemaIndustrial`.
-- Não alterar Plush Beauty.
+- Repositório exclusivo: `SYSNQRA ERP & SGQ INDUSTRIAL`.
+- Não alterar marca anterior.
 - Supabase canônico do ERP: `zsklkydlawgvwgnvxwwx`.
 - URL canônica: `https://zsklkydlawgvwgnvxwwx.supabase.co`.
 - Frontend usa somente `VITE_SUPABASE_URL` + `VITE_SUPABASE_PUBLISHABLE_KEY`.

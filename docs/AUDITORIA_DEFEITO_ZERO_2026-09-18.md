@@ -13,7 +13,7 @@
 - O erro de build encontrado foi `src/components/InfrastructureTrust.tsx(9,378): TS17008`; corrigido fechando o container JSX.
 - RLS está habilitado nas tabelas ERP auditadas e as policies centrais usam o tenant atual/permissões.
 
-### Plush Beauty
+### marca anterior
 - Assets públicos verificados em produção: `/visual-fixes.css` HTTP 200 e `/images/showcase-pet.svg` HTTP 200.
 - Vite recomenda referências raiz absolutas para arquivos em `public/`; portanto `/visual-fixes.css` e `/images/...` são o formato correto.
 - Os deployments Vercel mais recentes permanecem ERROR; não declarar produção atual como READY.

@@ -1,4 +1,4 @@
-Atue como um engenheiro de software sênior executando correções diretas no repositório `plushbeauty/ERPSistemaIndustrial`.
+Atue como um engenheiro de software sênior executando correções diretas no repositório `SYSNQRA ERP & SGQ INDUSTRIAL`.
 Vá direto ao código, sem introduções, planos teóricos, pedidos de confirmação ou relatórios antes de aplicar e commitar as alterações reais. Execute em sequência contínua até concluir 100% do `BACKLOG.md`.
 
 ## 1. Baseline Local
@@ -48,7 +48,7 @@ Após corrigir cada tela individualmente, rode:
 
 ## 4. Regras Rígidas
 - Não modifique telas já aprovadas (**Novo Pedido** e **Compras**).
-- Não use `@ts-ignore`, `@ts-expect-error` ou `any` para mascarar erros de tipagem.Atue como um engenheiro de software sênior executando correções diretas no repositório `plushbeauty/ERPSistemaIndustrial`.
+- Não use `@ts-ignore`, `@ts-expect-error` ou `any` para mascarar erros de tipagem.Atue como um engenheiro de software sênior executando correções diretas no repositório `SYSNQRA ERP & SGQ INDUSTRIAL`.
 Vá direto ao código, sem introduções, planos teóricos, pedidos de confirmação ou relatórios antes de aplicar e commitar as alterações reais. Execute em sequência contínua até concluir 100% do `BACKLOG.md`.
 
 ## 1. Baseline Local
@@ -129,3 +129,23 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 
 - Não reescreva componentes inteiros do zero; faça ajustes cirúrgicos preservando toda a regra de negócio existente.
 - Se encontrar impedimento real de ambiente, registre como `[BLOQUEIO AMBIENTAL]` com o log exato e siga para a próxima tela possível.
+
+
+## LOOP-SHELL-A4-20261213 — Shell global, imagem principal e impressão
+
+**Status: CI P0 APROVADO no SHA `f6f4a66`; Preview Vercel pendente por limite de deploy da conta. Teste visual autenticado ainda pendente.**
+
+- [x] Topbar única 44px; título dinâmico; identidade do usuário por `erp_usuarios`; empresa por `erp_current_empresa_id()` e `erp_empresas`.
+- [x] Taskbar 42px integrada à shell, com Menu, pesquisa, notificações reais por `erp_notificacoes_setor`, Ajuda, empresa e relógio.
+- [x] Removidos os acionadores flutuantes de Ajuda da shell, do componente GlobalHelp e da Home pública.
+- [x] Imagem existente `public/images/principal.png` conectada à Home pública e ao painel `AppIndustrialV7`; carrossel com caminhos de imagens inexistentes substituído por imagem estática.
+- [x] Corrigido encaminhamento de atalhos canônicos `/pageprincipal/*` em `AppIndustrialV7`.
+- [x] Abas/links ativos em azul SGQ; removidas regras douradas da navegação.
+- [x] Rodapés SGQ elevados para `bottom-[42px]` e conteúdo com `pb-24`.
+- [x] Impressão A4 alinhada a 12mm verticais / 14mm horizontais; motor suporta portrait 182×273mm e landscape 269×186mm, com paginação própria e orientação explícita.
+- [x] Restaurados `AppBootstrap.tsx` e `main.tsx` que continham trechos incompletos/instruções coladas.
+- [x] Manifesto oficial atualizado com hashes Git reais das 30 telas homologadas afetadas.
+- [x] CI P0 `ERP Industrial CI` #13728 aprovado no SHA `f6f4a66` (31 etapas: TypeScript, ESLint, auditorias, lazy imports, build, output, rotas, contratos de shell/tablet, locks oficiais e segurança).
+- [ ] Confirmar Preview Vercel READY e testar login, Menu/pesquisa, notificações com RLS, Ajuda, tablets, imagem e impressão em portrait/landscape. A tentativa de criação direta do Preview foi bloqueada pelo limite Vercel Hobby: `api-deployments-free-per-day` (>100 deploys/24h); aguardar janela de 24h ou a integração Git criar o Preview.
+
+Nenhuma migration ou gravação de dados foi executada no Supabase nesta revisão.

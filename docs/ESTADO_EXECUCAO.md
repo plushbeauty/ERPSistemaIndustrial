@@ -8,7 +8,7 @@ PRÓXIMO ITEM: 02.02 — Validar cadastro público → empresa → setores → u
 STATUS DO BLOCO: EM ANDAMENTO
 
 ## Evidências atuais
-- Repositório: `plushbeauty/ERPSistemaIndustrial`, branch `main`.
+- Repositório: `SYSNQRA ERP & SGQ INDUSTRIAL`, branch `main`.
 - Supabase: projeto `zsklkydlawgvwgnvxwwx`, status ACTIVE_HEALTHY.
 - Banco: PostgreSQL 17.
 - `public.erp_empresas`: 1 empresa.

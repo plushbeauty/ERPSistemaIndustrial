@@ -103,3 +103,14 @@ A varredura do pacote encontrou 19 `create policy` sem o `drop policy if exists`
 - RLS por empresa: as policies são criadas pelo pacote, mas a prova só sai rodando a seção 3 e 4 do `VERIFICACAO-POS-MIGRATIONS.sql` no banco vivo.
 - RPCs do "Anexo A" (76 chamadas por telas sem migration neste repo) continuam pendentes de decisão: criar, trocar a chamada ou remover a tela. Não foram inventadas.
 - 4 rotas sem link de menu localizadas nesta varredura: `engenharia/bom-mestre`, `financeiro/grafico-desvios`, `compras/analise-precos`, `qualidade/auditorias`. Registradas para a Fase 4.
+
+
+## 6. Rechecagem real no Supabase — 2026-12-13
+
+Projeto `zsklkydlawgvwgnvxwwx` ativo e saudável. A consulta das 60 tabelas `erp_*` referenciadas nesta matriz encontrou 38 existentes e 22 ausentes:
+
+`erp_bom_revisoes`, `erp_clientes_dn_config`, `erp_crm_oportunidades`, `erp_documentos_qualidade_aprovacoes`, `erp_documentos_qualidade_distribuicoes`, `erp_documentos_qualidade_revisoes`, `erp_expedicao_nfe`, `erp_fiscal_bloco_k_estoque`, `erp_fiscal_liberacoes_pedido_item`, `erp_fmea_cabecalho`, `erp_log_etiquetas`, `erp_permissoes_modulos`, `erp_plano_controle`, `erp_plano_controle_linha`, `erp_qualidade_certificado_cotas`, `erp_qualidade_defeitos_motivos`, `erp_qualidade_refugos`, `erp_qualidade_rpnc_evidencias`, `erp_regras_fiscais`, `erp_sgq_auditorias`, `erp_sgq_capa_acoes`, `erp_sgq_contadores`.
+
+A presença de uma tabela não comprova CRUD, RLS ou fluxo funcional; a ausência confirma que as telas dependentes ainda não podem ser homologadas.
+
+**Não aplicar o pacote integral de 08/11:** o pacote declara 91 tabelas, das quais 66 já existem e 25 ainda faltam. O pacote também contém migrations antigas que podem substituir funções mais recentes. A reconciliação deve ser feita migration por migration, com revisão de dependências e RLS, antes de qualquer nova aplicação.

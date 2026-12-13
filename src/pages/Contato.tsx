@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-CONTATO-ORIGEM-DINAMICA-20261213-01 — retorno do formulário usa window.location.origin; layout e envio preservados
+ * @STATUS_APROVACAO: ALTERAÇÃO DE ORIGEM DINÂMICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; hash oficial recalculado.
  */
 import { FormEvent, useState } from 'react'
 import { ArrowLeft, Mail, Send, ShieldCheck } from 'lucide-react'
@@ -42,7 +42,7 @@ export default function Contato() {
             <input type="hidden" name="_subject" value="Novo contato — SYSNQRA ERP & SGQ INDUSTRIAL" />
             <input type="hidden" name="_captcha" value="true" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://erp-sistema-industrial.vercel.app/contato?enviado=1" />
+            <input type="hidden" name="_next" value={`${window.location.origin}/contato?enviado=1`} />
             <label>Nome<input name="nome" value={nome} onChange={e => setNome(e.target.value)} placeholder="Seu nome" required /></label>
             <label>Seu e-mail<input type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="voce@empresa.com.br" required /></label>
             <label>Assunto<input name="assunto" value={assunto} onChange={e => setAssunto(e.target.value)} placeholder="Como podemos ajudar?" required /></label>

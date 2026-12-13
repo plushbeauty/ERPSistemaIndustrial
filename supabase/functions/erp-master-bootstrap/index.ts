@@ -1,17 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
+import { getCorsHeaders } from "../_shared/cors.ts"
 import { createClient } from "npm:@supabase/supabase-js@2"
 
-const ORIGIN = "https://erp-sistema-industrial.vercel.app"
-const HEADERS = {
-  "Access-Control-Allow-Origin": ORIGIN,
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Cache-Control": "no-store",
-  "Content-Type": "application/json; charset=utf-8",
-}
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: HEADERS })
+const json = (req: Request, body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: getCorsHeaders(req) })
 
 const clean = (value: unknown) => String(value ?? "").trim()
 const normalizeEmail = (value: unknown) => clean(value).toLowerCase()
@@ -28,8 +20,8 @@ async function authUserExistsByEmail(admin: ReturnType<typeof createClient>, ema
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS })
-  if (req.method !== "POST") return json({ error: "MÉTODO_NÃO_PERMITIDO" }, 405)
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: getCorsHeaders(req) })
+  if (req.method !== "POST") return json(req,{ error: "MÉTODO_NÃO_PERMITIDO" }, 405)
 
   let admin: ReturnType<typeof createClient> | null = null
   let authUserId: string | null = null
@@ -54,7 +46,7 @@ Deno.serve(async (req) => {
     }
     const serviceRoleFallback = clean(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"))
     const adminKey = secretKey || secretFromDictionary || serviceRoleFallback
-    if (!url || !adminKey) return json({ error: "SERVER_AUTH_CONFIGURATION_ERROR", stage, has_url: Boolean(url), has_admin_key: Boolean(adminKey) }, 500)
+    if (!url || !adminKey) return json(req,{ error: "SERVER_AUTH_CONFIGURATION_ERROR", stage, has_url: Boolean(url), has_admin_key: Boolean(adminKey) }, 500)
 
     admin = createClient(url, adminKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -81,21 +73,21 @@ Deno.serve(async (req) => {
 
     if (action === "status") {
       stage = "status_ok"
-      return json({ ok: true, available: !masters?.length })
+      return json(req,{ ok: true, available: !masters?.length })
     }
 
-    if (action !== "bootstrap_master") return json({ error: "ACTION_INVALID" }, 400)
-    if (masters?.length) return json({ error: "MASTER_ALREADY_EXISTS", locked: true }, 409)
+    if (action !== "bootstrap_master") return json(req,{ error: "ACTION_INVALID" }, 400)
+    if (masters?.length) return json(req,{ error: "MASTER_ALREADY_EXISTS", locked: true }, 409)
 
     const nome = clean(body?.nome)
     const email = normalizeEmail(body?.email)
     const password = clean(body?.password)
 
-    if (nome.length < 3) return json({ error: "NOME_INVALIDO" }, 400)
-    if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: "EMAIL_INVALIDO" }, 400)
-    if (password.length < 8) return json({ error: "SENHA_MINIMA_8" }, 400)
+    if (nome.length < 3) return json(req,{ error: "NOME_INVALIDO" }, 400)
+    if (!/^\S+@\S+\.\S+$/.test(email)) return json(req,{ error: "EMAIL_INVALIDO" }, 400)
+    if (password.length < 8) return json(req,{ error: "SENHA_MINIMA_8" }, 400)
 
-    if (await authUserExistsByEmail(admin, email)) return json({ error: "EMAIL_AUTH_JA_EXISTE" }, 409)
+    if (await authUserExistsByEmail(admin, email)) return json(req,{ error: "EMAIL_AUTH_JA_EXISTE" }, 409)
 
     stage = "auth_create"
     const created = await admin.auth.admin.createUser({
@@ -145,10 +137,10 @@ Deno.serve(async (req) => {
       throw inserted.error ?? new Error("MASTER_PROFILE_CREATE_FAILED")
     }
 
-    return json({ ok: true, master: true, user_id: inserted.data.id, auth_user_id: authUserId, email, nome }, 201)
+    return json(req,{ ok: true, master: true, user_id: inserted.data.id, auth_user_id: authUserId, email, nome }, 201)
   } catch (error) {
     if (authUserId && admin) await admin.auth.admin.deleteUser(authUserId).catch(() => undefined)
     console.error("[erp-master-bootstrap]", error)
-    return json({ error: error instanceof Error ? error.message : "MASTER_BOOTSTRAP_FAILED", stage }, 500)
+    return json(req,{ error: error instanceof Error ? error.message : "MASTER_BOOTSTRAP_FAILED", stage }, 500)
   }
 })

@@ -1389,7 +1389,7 @@ export default function FmeaPlanoControle() {
       <nav aria-label="Documentos do APQP" className="mb-2 flex flex-wrap gap-1">
         {abas.map((item) => (
           <button key={item.valor} type="button" aria-pressed={aba === item.valor}
-            className={`inline-flex h-[30px] items-center gap-1.5 rounded-[2px] border px-3 text-[10px] font-semibold ${aba === item.valor ? 'border-[#C9961C] bg-[#FDF6E3] text-[#8A6512]' : 'border-slate-300 bg-white text-slate-600 hover:border-[#2D8DB8]'}`}
+            className={`inline-flex h-[30px] items-center gap-1.5 rounded-[2px] border px-3 text-[10px] font-semibold ${aba === item.valor ? 'border-[#0B6C86] bg-[#087F9D] text-white font-bold' : 'border-slate-300 bg-white text-slate-600 hover:border-[#2D8DB8]'}`}
             onClick={() => setAba(item.valor)}>
             {item.icone} {item.rotulo}
           </button>

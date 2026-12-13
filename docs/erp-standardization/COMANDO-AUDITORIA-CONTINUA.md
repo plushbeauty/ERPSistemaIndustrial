@@ -1,6 +1,6 @@
 # COMANDO CONTÍNUO — AUDITORIA E CONCLUSÃO DO ERP SYSNQRA
 
-**Repositório:** `plushbeauty/ERPSistemaIndustrial`  
+**Repositório:** `SYSNQRA ERP & SGQ INDUSTRIAL`  
 **Branch de trabalho padrão:** `main` (confirmar branch atual antes de escrever)  
 **Objetivo:** continuar a auditoria de todo o ERP a partir do estado real do repositório, consolidando diretrizes históricas, sem reiniciar auditorias já feitas e sem declarar conclusão sem evidências.
 

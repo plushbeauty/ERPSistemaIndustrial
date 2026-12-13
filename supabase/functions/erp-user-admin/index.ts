@@ -7,16 +7,37 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const productionOrigin = 'https://erp-sistema-industrial.vercel.app'
-const configuredOrigins = (Deno.env.get('ERP_ALLOWED_ORIGINS') || Deno.env.get('ERP_ALLOWED_ORIGIN') || '')
-  .split(',')
-  .map((value) => value.trim())
+const configuredOrigins = [Deno.env.get('ERP_ALLOWED_ORIGINS'), Deno.env.get('ERP_ALLOWED_ORIGIN')]
   .filter(Boolean)
-const previewOriginPattern = /^https:\/\/erp-sistema-industrial-[a-z0-9-]+\.vercel\.app$/
+  .flatMap((value) => (value || '').split(','))
+  .map((value) => normalizeOrigin(value.trim()))
+  .filter((value): value is string => Boolean(value))
+
+function normalizeOrigin(value: string): string | null {
+  try {
+    const parsed = new URL(value)
+    return parsed.origin === value.replace(/\/+$/, '') ? parsed.origin : null
+  } catch {
+    return null
+  }
+}
+
+function originValueAllowed(value: string): boolean {
+  const origin = normalizeOrigin(value)
+  if (!origin) return false
+  return configuredOrigins.includes(origin) || /^http:\/\/localhost(?::\d+)?$/.test(origin)
+}
 
 function originAllowed(req: Request) {
   const origin = req.headers.get('Origin')
-  return !origin || origin === productionOrigin || configuredOrigins.includes(origin) || previewOriginPattern.test(origin)
+  return !origin || originValueAllowed(origin)
+}
+
+function resolveEmailRedirectOrigin(req: Request): string | null {
+  const configured = Deno.env.get('ERP_ALLOWED_ORIGIN')?.trim()
+  if (configured && originValueAllowed(configured)) return normalizeOrigin(configured)
+  const requestOrigin = req.headers.get('Origin')?.trim()
+  return requestOrigin && originValueAllowed(requestOrigin) ? normalizeOrigin(requestOrigin) : null
 }
 function corsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get('Origin')
@@ -300,10 +321,18 @@ Deno.serve(async (req) => {
           return json(req,{ error: inviteError?.message || 'Não foi possível registrar o convite.' }, 400)
         }
 
+        const redirectOrigin = resolveEmailRedirectOrigin(req)
+        if (!redirectOrigin) {
+          await admin.from('erp_convites_acesso').update({ cancelado_em: new Date().toISOString() }).eq('id', invite.id)
+          await admin.from('erp_usuarios').delete().eq('id', authUserId)
+          await admin.auth.admin.deleteUser(authUserId)
+          return json(req, { error: 'Configure ERP_ALLOWED_ORIGIN com a origem pública oficial do SYSNQRA antes de enviar convites.' }, 503)
+        }
+
         const otpClient = createClient(supabaseUrl, anon, { auth: { persistSession: false, autoRefreshToken: false } })
         const { error: otpError } = await otpClient.auth.signInWithOtp({
           email,
-          options: { shouldCreateUser: false, emailRedirectTo: `${Deno.env.get('ERP_ALLOWED_ORIGIN') || 'https://erp-sistema-industrial.vercel.app'}/ativar-acesso` },
+          options: { shouldCreateUser: false, emailRedirectTo: new URL('/ativar-acesso', redirectOrigin).toString() },
         })
         if (otpError) {
           await admin.from('erp_convites_acesso').update({ cancelado_em: new Date().toISOString() }).eq('id', invite.id)

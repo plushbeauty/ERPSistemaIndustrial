@@ -220,9 +220,10 @@
 .v7-main .mw3-tabs button.active,
 .v7-main .industrial-tabs button.active,
 .v7-main [role="tab"][aria-selected="true"] {
-  border-color: var(--erp-ui-primary);
-  background: var(--erp-ui-surface);
-  color: var(--erp-ui-primary);
+  border-color: #0B6C86;
+  background: #087F9D;
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 /* Não alterar altura/cores de controles compactos de ícone, status, paginação e navegação. */

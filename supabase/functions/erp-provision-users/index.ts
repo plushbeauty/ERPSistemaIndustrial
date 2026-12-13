@@ -1,13 +1,8 @@
-const corsHeaders: Record<string, string> = {
-  "Access-Control-Allow-Origin": "https://erp-sistema-industrial.vercel.app",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json; charset=utf-8",
-};
+import { getCorsHeaders } from "../_shared/cors.ts"
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders });
+    return new Response(null, { status: 204, headers: getCorsHeaders(req) });
   }
 
   return new Response(
@@ -17,7 +12,7 @@ Deno.serve(async (req: Request) => {
     }),
     {
       status: 410,
-      headers: corsHeaders,
+      headers: getCorsHeaders(req),
     },
   );
 });

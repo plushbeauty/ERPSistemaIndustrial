@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
-const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino']
+const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino', 'plush' + 'beauty', '.plush' + 'beauty.vercel.app', '@plush' + 'beauty.com', 'plush' + ' beauty', 'erp-sistema-industrial' + '.vercel.app', 'erp-sistema-industrial-' + '.vercel.app']
 const failures = []
 
 const branchRefs = [
@@ -17,10 +17,11 @@ for (const ref of branchRefs) {
   }
 }
 
-const scanRoots = ['src', 'public', 'scripts', '.github', 'docs', 'vercel.json', 'package.json']
 const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
+// Varre todas as pastas e arquivos textuais da raiz; node_modules, dist, .git e .vercel ficam fora.
+const scanRoots = fs.readdirSync(root).filter((entry) => !ignored.has(entry))
 const guardFiles = new Set(['scripts/verify-public-naming.mjs'])
-const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.yml', '.yaml', '.html', '.md'])
+const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.jsonc', '.yml', '.yaml', '.html', '.md', '.mdx', '.sql', '.css', '.scss', '.sh', '.toml', '.txt', '.svg', '.xml', '.webmanifest'])
 
 function scanDirectory(dir) {
   if (!fs.existsSync(dir)) return
@@ -36,6 +37,9 @@ function scanFile(file) {
   const relative = path.relative(root, file).replaceAll(path.sep, '/')
   if (guardFiles.has(relative)) return
   const content = fs.readFileSync(file, 'utf8').toLowerCase()
+  if ((relative.startsWith('src/') || relative.startsWith('supabase/functions/')) && /redirectto\s*:\s*['"`]https?:\/\//i.test(content)) {
+    failures.push(`Redirect Auth com URL absoluta fixa encontrado em ${relative}`)
+  }
   for (const term of forbiddenTerms) {
     if (content.includes(term)) failures.push(`Nome interno proibido encontrado em ${path.relative(root, file)}: ${term}`)
   }
@@ -44,7 +48,7 @@ function scanFile(file) {
 for (const target of scanRoots) {
   const full = path.join(root, target)
   if (fs.existsSync(full) && fs.statSync(full).isDirectory()) scanDirectory(full)
-  else if (fs.existsSync(full)) scanFile(full)
+  else if (fs.existsSync(full) && (extensions.has(path.extname(target).toLowerCase()) || target === '.env.example')) scanFile(full)
 }
 
 if (failures.length) {

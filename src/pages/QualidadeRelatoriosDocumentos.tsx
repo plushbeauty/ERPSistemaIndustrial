@@ -72,12 +72,12 @@ export default function QualidadeRelatoriosDocumentos(){
 
  return <main data-quality-workspace className="min-h-screen bg-slate-100 text-slate-900">
   <style>{`
-   @media print{
+   @media print{@page{size:A4 portrait;margin:12mm 14mm}
     body{background:#fff!important;color:#000!important}
     .quality-report-screen,.quality-report-screen *{color:#000!important}
     .quality-report-no-print{display:none!important}
-    .quality-report-paper{box-shadow:none!important;border:0!important;padding:0!important}
-    .quality-report-paper table{font-size:10pt!important}
+    .quality-report-paper{width:100%!important;max-width:182mm!important;margin:0 auto!important;box-sizing:border-box!important;box-shadow:none!important;border:0!important;padding:0!important}
+    .quality-report-paper table{width:100%!important;table-layout:fixed!important;word-wrap:break-word!important;overflow-wrap:anywhere!important;font-size:10pt!important}
     .quality-report-paper th,.quality-report-paper td{border:1px solid #000!important}
     .quality-report-paper thead{background:#fff!important;color:#000!important}
     .quality-report-paper{background:#fff!important}

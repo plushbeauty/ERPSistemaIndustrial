@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-06
- * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-HOME-IMAGEM-PRINCIPAL-20261213-01 — imagem principal estática existente e remoção da ajuda flutuante
+ * @STATUS_APROVACAO: ORDEM EXPRESSA DO PROPRIETARIO EM 2026-12-13 — imagem principal e ajuda pela taskbar — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
  * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
  * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
  * DEIXANDO ESSA BARRA MAIS FINA"
@@ -56,9 +56,9 @@
  * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
  * a rota real na barra do navegador, em vez de arte desenhada à parte.
  */
-import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -92,19 +92,20 @@ const screens: Screen[] = [
   },
 ]
 
-type HeroSlide = {
-  key: string
-  art: string
-  titulo: string
+function PrincipalHero() {
+  return (
+    <section id="inicio" className="ph-hero ph-hero--principal" aria-label="SYSNQRA ERP Industrial">
+      <h1 className="sr-only">SYSNQRA ERP Industrial — gestão integrada da indústria.</h1>
+      <img
+        src="/images/principal.png"
+        alt="SYSNQRA ERP Industrial"
+        className="ph-principal-image"
+        loading="eager"
+        decoding="async"
+      />
+    </section>
+  )
 }
-
-const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
-]
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -192,55 +193,8 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-const INTERVALO_SLIDE_MS = 7000
-
-function HeroCarousel() {
-  const [indice, setIndice] = useState(0)
-  const total = heroSlides.length
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
-    return () => window.clearInterval(timer)
-  }, [total])
-
-  return (
-    <section
-      id="inicio"
-      className="ph-hero ph-hero--carousel ph-hero--artes"
-      aria-roledescription="carrossel"
-      aria-label="Módulos do SYSNQRA ERP & SGQ Industrial"
-    >
-      <h1 className="ph-sr-only">SYSNQRA ERP Industrial: PCP, qualidade com SGQ, estoque, compras, vendas, RH, manutenção e planos em uma única base, separada por empresa.</h1>
-      <div className="ph-carousel-bg">
-        {heroSlides.map((item, i) => (
-          <div key={item.key} className={i === indice ? 'ph-carousel-slide is-active' : 'ph-carousel-slide'}>
-            <img
-              src={item.art}
-              alt=""
-              aria-hidden="true"
-              className="ph-carousel-fill"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <img
-              src={item.art}
-              alt={i === indice ? item.titulo : ''}
-              aria-hidden={i === indice ? undefined : true}
-              className="ph-carousel-art"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </div>
-        ))}
-      </div>
-      <p className="ph-sr-only" aria-live="polite">{`Arte ${indice + 1} de ${total}: ${heroSlides[indice].titulo}`}</p>
-    </section>
-  )
-}
-
 export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
 
@@ -273,7 +227,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroCarousel />
+    <PrincipalHero />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -384,15 +338,6 @@ export default function PublicIndustrialHome() {
       <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
-    <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
-    {helpOpen && <div className="ph-help-panel">
-      <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
-      <h3>Como posso ajudar?</h3>
-      <p>Veja as telas do sistema e entenda cada módulo, ou fale com o atendimento.</p>
-      <a href="#telas">Ver as telas</a>
-      <a href="#modulos">Ver módulos</a>
-      <a href="#planos">Ver planos</a>
-      <a href="/contato">Falar com atendimento</a>
-    </div>}
+
   </main>
 }

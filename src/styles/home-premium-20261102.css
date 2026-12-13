@@ -4,7 +4,7 @@
  * do resto do sistema — raio 2px, superficie plana, filete de 1px, rotulo em caixa alta 10px.
  * Substitui o bloco <style> inline que tinha dois jogos de regras se sobrescrevendo (raios 14-18px,
  * gradientes e sombras) e que brigava com a fundacao.
- * NAO pinta estado ativo/dourado: o dourado pertence a erp-active-gold-20261101.css.
+ * NAO pinta estado ativo: o azul SGQ pertence ao contrato global erp-active-gold-20261101.css.
  */
 .hp-shell{min-height:100%;background:var(--color-background);color:var(--color-foreground);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .hp-main{width:100%;max-width:1560px;margin:0 auto;padding:clamp(14px,2vw,26px);display:grid;gap:14px}

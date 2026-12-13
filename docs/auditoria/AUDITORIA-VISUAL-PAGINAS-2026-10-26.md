@@ -1,7 +1,7 @@
 # Auditoria visual e de código — SYSNQRA ERP INDUSTRIAL
 
 - **Data da verificação estática:** 26/10/2026
-- **Repositório/branch:** `plushbeauty/ERPSistemaIndustrial` / `main`
+- **Repositório/branch:** `SYSNQRA ERP & SGQ INDUSTRIAL` / `main`
 - **Escopo inventariado:** 223 arquivos `.tsx/.jsx` sob `src/pages`; 277 declarações de rota em `src/AppEntryV2.tsx`; 19 entradas congeladas no contrato de UI aprovado.
 - **Tipo de verificação nesta revisão:** leitura do código-fonte via GitHub, comparação com o contrato de hashes e identificação de assinaturas de layout. Isso **não equivale** a uma inspeção visual de todas as 277 rotas no navegador.
 

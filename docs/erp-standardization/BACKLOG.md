@@ -185,16 +185,16 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 
 - **Rota:** `/pcp/agenda-maquinas`; arquivo `src/pages/PCPAgendaMaquinas.tsx`.
 - **Correção:** ação de início agora verifica a linha atualizada e o status retornado antes de exibir sucesso; mantém filtro `empresa_id` e exibe erro se nenhuma linha for confirmada.
-- **Código:** [9322205ec24ee5f9228f146b0bc0f7bbbe345cca](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/9322205ec24ee5f9228f146b0bc0f7bbbe345cca).
+- **Código:** 9322205ec24ee5f9228f146b0bc0f7bbbe345cca — commit `9322205ec24ee5f9228f146b0bc0f7bbbe345cca`.
 - **Relatório:** [ROUTE-AUDIT-2026-10-16.md](./ROUTE-AUDIT-2026-10-16.md), commit `d0970d2d752eb8cbcee70d9cf907e89bace25694`.
 - **Estado:** CORRIGIDO AGUARDANDO VALIDAÇÃO; sem evidência de testes locais, sessão/RLS ou deployment vinculado ao commit. UI-040 e QA-040 continuam pendentes.
 
 ## Evidência incremental — calendário PCP e varredura estática do roteador (2026-10-23)
 
-- **PCP:** `src/pages/PCPAgendaMaquinas.tsx`, revisão `REV-PCP-AGENDA-007`; o salvamento da jornada agora confirma `empresa_id` na linha retornada antes de mostrar sucesso. [Commit](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/ec542753c386ce50e951b45fdbba95905a78f128).
+- **PCP:** `src/pages/PCPAgendaMaquinas.tsx`, revisão `REV-PCP-AGENDA-007`; o salvamento da jornada agora confirma `empresa_id` na linha retornada antes de mostrar sucesso. Commit — commit `ec542753c386ce50e951b45fdbba95905a78f128`.
 - **UI-002 — resultado parcial:** `src/AppEntryV2.tsx` contém 274 declarações `Route` com `path` e 181 imports dinâmicos; 187 caminhos de import relativo únicos do roteador foram comparados à árvore versionada, sem ausências detectadas. Os 14 arquivos referenciados no contrato visual também existem.
 - **Limite:** não foram confirmados aliases/orfandade de todos os componentes, renderização real, nem executado `npm run audit:ui-standardization`. UI-001, UI-002 e QA-040 continuam pendentes; não retirar do backlog.
-- **Relatório:** commit [edb40a2241dc516f6d2300018d66588a0828b1ff](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/edb40a2241dc516f6d2300018d66588a0828b1ff).
+- **Relatório:** commit edb40a2241dc516f6d2300018d66588a0828b1ff — commit `edb40a2241dc516f6d2300018d66588a0828b1ff`.
 - **Deployment da nova correção:** aguarda consulta por SHA; o READY do commit anterior não conta como evidência desta mudança.
 
 
@@ -202,7 +202,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] Corrigir estrutura de grid e alinhamento de cards/KPIs em `src/pages/PCPIndustrial.tsx` (`REV-PCP-UI-003`).
 - [ ] Validar visualmente em desktop e tablet após deployment READY; confirmar ausência de overflow e altura consistente por linha.
 - [ ] Executar type-check, lint, auditorias UI/rotas/lazy imports e build no ambiente de CI; não considerar concluído antes das saídas reais.
-- **Código:** [bbfc20f382751e6cf7043239b0424cc2d5e76f64](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/bbfc20f382751e6cf7043239b0424cc2d5e76f64).
+- **Código:** bbfc20f382751e6cf7043239b0424cc2d5e76f64 — commit `bbfc20f382751e6cf7043239b0424cc2d5e76f64`.
 
 
 ### PCP — HTTP 400 em `erp_maquinas` na tela Capacidade (23/10/2026)
@@ -210,7 +210,7 @@ Próxima ação: UI-001 e UI-002. Não afirmar varredura completa antes de gerar
 - [x] Criar migração idempotente de sincronização de colunas e cache PostgREST: `supabase/migrations/20261023120000_pcp_capacidade_schema_sync.sql`.
 - [ ] Aplicar a migração no projeto Supabase remoto e confirmar que a chamada REST retorna 200.
 - [ ] Validar a tela autenticada com RLS, carregar máquinas e testar salvamento de capacidade; não preencher dados operacionais fictícios.
-- **Código:** [d7231a8](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/d7231a8ed5e11aebe2a23e0e4cd91cc878eaaf67). **Migração:** [9bde7b1](https://github.com/plushbeauty/ERPSistemaIndustrial/commit/9bde7b1bfb6046c676598da4042a181ba666c44e).
+- **Código:** d7231a8 — commit `d7231a8ed5e11aebe2a23e0e4cd91cc878eaaf67`. **Migração:** 9bde7b1 — commit `9bde7b1bfb6046c676598da4042a181ba666c44e`.
 
 
 ## Correção prioritária — Ficha de Processo / contraste dos cartões (2026-10-23)

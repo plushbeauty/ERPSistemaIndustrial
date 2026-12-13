@@ -16,8 +16,7 @@
  * Estoque/Almoxarifado — saldo e inventário, ajustes de avaria, separação, etiquetas, recebimento de
  * lotes, validade/PEPS, almoxarifado mestre, curva ABC, auditoria de saldos, balanço e depreciação.
  * Nenhuma tela de outro módulo usa o atributo, então nenhuma página já aprovada é alcançada. O estado
- * ativo das abas fica de fora de propósito — quem pinta a aba ativa é erp-active-gold-20261101.css
- * (dourado institucional).
+ * ativo das abas fica de fora de propósito — quem pinta a aba ativa é o contrato global azul SGQ em erp-active-gold-20261101.css.
  */
 
 [data-synqra-density='30px'] {

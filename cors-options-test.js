@@ -1,7 +1,9 @@
 const base = (process.env.SUPABASE_URL || '').replace(/\/$/, '')
 if (!base) throw new Error('Defina SUPABASE_URL antes de executar este teste.')
 const endpoint = `${base}/functions/v1/emitir-nfe`
-const cases = [['Produção','https://erp-sistema-industrial.vercel.app'],['Preview','https://erp-sistema-industrial-git-main-plushbeauty.vercel.app'],['Localhost','http://localhost:5173']]
+const publicOrigin = (process.env.VITE_PUBLIC_SITE_URL || process.env.ERP_ALLOWED_ORIGIN || '').replace(/\/$/, '')
+if (!publicOrigin) throw new Error('Defina VITE_PUBLIC_SITE_URL ou ERP_ALLOWED_ORIGIN para validar a origem pública oficial.')
+const cases = [['Produção', publicOrigin], ...(process.env.ERP_PREVIEW_ORIGIN ? [['Preview', process.env.ERP_PREVIEW_ORIGIN.replace(/\/$/, '')]] : []), ['Localhost', 'http://localhost:5173']]
 const expectedMethods = 'POST, OPTIONS'
 const expectedHeaders = 'authorization, x-client-info, apikey, content-type'
 let failures = 0
