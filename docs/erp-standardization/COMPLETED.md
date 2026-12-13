@@ -30,3 +30,10 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - PostgreSQL combina policies permissivas por OR; as policies amplas podem contornar verificações de ação.
 - Nenhuma policy foi alterada. Remediação será por tabela, com mapa de operações, testes por papel e migration aprovada.
 - Relatório: `docs/auditoria/RLS-RBAC-POLICIES-PERMISSIVAS-20261213.md`.
+
+## DRIFT-SGQ-FINANCEIRO-2026-12-13 — Custo Padrão
+
+- Em `erp_financeiro_custo_padrao`, policy `erp_financeiro_custo_padrao_isolamento` é PERMISSIVE FOR ALL e exige somente empresa ativa, coexistindo com policies RBAC `finance.*`; a policy ampla pode contornar as verificações por ação.
+- A migration version `20261110180000` existe no repositório, mas não consta no ledger remoto; o nome da policy no SQL versionado difere do estado remoto. Há drift a reconciliar.
+- Nenhuma policy foi alterada. Não aplicar migration existente sem reconciliar o estado remoto e testar os fluxos.
+- Detalhes em `docs/auditoria/RLS-RBAC-POLICIES-PERMISSIVAS-20261213.md`.
