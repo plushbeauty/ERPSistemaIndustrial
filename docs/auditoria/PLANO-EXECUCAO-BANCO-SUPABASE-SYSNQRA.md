@@ -51,3 +51,28 @@ Antes de qualquer DDL, conferir o schema ativo e a lista de migrations aplicadas
 - `supabase/migrations/` é a fonte versionada do histórico esperado.
 - `docs/auditoria/BENCHMARK-OPEN-SOURCE-2026-11-08.md` registra o benchmark funcional.
 - A skill Supabase recomenda RLS em schemas expostos e que grants e policies sejam avaliados em conjunto. Nenhuma migration foi aplicada nesta etapa.
+
+
+## Auditoria real executada — 2026-12-13
+
+**Projeto ativo:** `zsklkydlawgvwgnvxwwx`.
+
+### Correções versionadas e aplicadas
+
+- [x] Views financeiras/PCP convertidas para `security_invoker=true`.
+- [x] Acesso `anon` removido das seis views; leitura `authenticated` mantida.
+- [x] EXECUTE público revogado das RPCs internas `SECURITY DEFINER`; mantidas apenas três rotinas públicas protegidas por token (scanner e portal de fornecedores).
+- [x] `search_path` fixado em `erp_estoque_fechar_snapshot_k200` e `fn_enviar_nfe_para_romaneio`.
+- [x] Guardas de sessão, tenant e RBAC adicionadas a `erp_registrar_manutencao_molde` (`manutencao.editar`) e `erp_estoque_fechar_snapshot_k200` (`inventory.update`).
+- [x] Reconsulta pós-migração confirmou zero views com alerta Security Definer, zero alertas de search_path e apenas três funções anon por token.
+
+### Pendências que não podem ser aplicadas em bloco
+
+- [ ] Revisar individualmente as 117 funções SECURITY DEFINER ainda acessíveis a authenticated, preservando RPCs legítimas e confirmando tenant/RBAC.
+- [ ] Reconciliar as oito tabelas RLS sem políticas. As tabelas de operador e `rh.turnos` continuam fechadas; as tabelas legadas `pcp_*` usam `empresa_id bigint`, incompatível com o helper UUID atual.
+- [ ] Revisar dependências antes de mover `vector` e `pg_trgm` para outro schema.
+- [ ] Habilitar Leaked Password Protection em Supabase Dashboard → Authentication → Settings → Password Security.
+- [ ] Reconciliar o histórico: 392 migrations remotas versus 291 arquivos locais; correspondência exata limitada a cinco versões e 86 nomes normalizados. Não executar as 205 migrations com nome divergente sem identificar squash, renomeação ou dependência.
+- [ ] Do pacote legado de 91 tabelas, 66 existem e 25 ainda faltam. Mapear cada tabela ausente à tela atual, migration fonte, FK, tipo de `empresa_id`, índices, policies e grants antes de criar/aplicar.
+
+**Regra mantida:** não aplicar o pacote de 08/11 integralmente. O schema atual já contém parte das tabelas, e o histórico remoto não coincide integralmente com os arquivos locais.
