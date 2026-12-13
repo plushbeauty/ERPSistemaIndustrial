@@ -22,3 +22,11 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Artefato: `erp-ui-standardization-audit` (ID `13865828141`), gerado em 2026-11-11 15:01 UTC e inspecionado.
 - Métricas: 244 arquivos analisados; 334 declarações de rota; 3 arquivos importam tokens compartilhados; 94 apresentam estilos locais; 208 possuem controles sem altura estática detectada.
 - Limites: a análise é estática por regex; não comprova altura renderizada, responsividade, alinhamento, comportamento de negócio ou correspondência rota-componente. Essas verificações permanecem no backlog.
+
+## RLS-RBAC-2026-12-13 — auditoria de policies permissivas (remediação pendente)
+
+- Consulta somente-leitura ao Supabase identificou 139 policies permissivas em 117 tabelas sem chamada à função canônica `erp_has_permission`.
+- 100 tabelas não têm policy que chame essa função; 17 tabelas têm policies RBAC específicas coexistindo com policies amplas permissivas.
+- PostgreSQL combina policies permissivas por OR; as policies amplas podem contornar verificações de ação.
+- Nenhuma policy foi alterada. Remediação será por tabela, com mapa de operações, testes por papel e migration aprovada.
+- Relatório: `docs/auditoria/RLS-RBAC-POLICIES-PERMISSIVAS-20261213.md`.
