@@ -6,7 +6,7 @@
 **Auditoria total — bootstrap, login universal, banco compartilhado e deploy**
 
 ## EVIDÊNCIAS CONFIRMADAS
-- Repositório oficial: `plushbeauty/ERPSistemaIndustrial`, branch `main`.
+- Repositório oficial: `SYSNQRA ERP & SGQ INDUSTRIAL`, branch `main`.
 - Projeto Vercel: `erp-sistema-industrial`.
 - Produção atual consultada: HTTP 200.
 - Deployment mais recente observado: READY, commit `ffc173417b8b23eed1ed7fa90ab12ed5d4605824`.
