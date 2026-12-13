@@ -2,8 +2,8 @@
  * SYSNQRA ERP INDUSTRIAL — regras globais do shell inferior, estados ativos e impressão A4.
  * @REVISAO: REV-SHELL-TASKBAR-A4-20261213-01
  */
-.erp-global-surface .erp-windows-topbar{height:44px!important;min-height:44px!important;background:#123B50!important;border:0!important;box-shadow:none!important;color:#fff!important}
-.erp-global-surface .erp-windows-taskbar{height:42px;min-height:42px;background:#123B50;color:#fff}
+.erp-global-surface .erp-windows-topbar{height:44px!important;min-height:44px!important;background:#123B50!important;border:0!important;box-shadow:none!important;color:#fff!important;z-index:30!important}
+.erp-global-surface .erp-windows-taskbar{height:42px!important;min-height:42px!important;background:#123B50!important;color:#fff!important;z-index:40!important}
 .erp-global-surface .erp-windows-taskbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .erp-global-surface .erp-windows-start-button{background:#087F9D!important;color:#fff!important;font-weight:700!important}
 .erp-global-surface .erp-windows-start-button:hover,.erp-global-surface .erp-windows-start-button.is-open{background:#0B6C86!important;color:#fff!important}
