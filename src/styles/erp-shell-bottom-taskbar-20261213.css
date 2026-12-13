@@ -100,3 +100,52 @@
     word-wrap:break-word!important;
   }
 }
+
+/* Estado ativo transversal, inclusive páginas públicas que não montam a shell. */
+:is(
+  [role="tab"][aria-selected="true"],
+  button[data-state="active"],
+  button[aria-pressed="true"],
+  [role="tablist"] button[aria-current="page"],
+  [role="tablist"] a[aria-current="page"],
+  nav button[aria-selected="true"],
+  nav button.is-active,
+  nav a[aria-current="page"],
+  .erp-tab-active,
+  .mw3-tabs button.active,
+  .industrial-tabs button.active,
+  .quality-tabs button.active,
+  .sgq-adv-tabs button.active,
+  .rh-tab.active,
+  .fiscal-tab.active,
+  .fiscal-report-tab.active,
+  .utd-tab.active,
+  .compras-tab.is-active,
+  .rpnc-tab[aria-selected="true"]
+){
+  background:#087F9D!important;
+  border-color:#0B6C86!important;
+  color:#FFFFFF!important;
+  font-weight:700!important;
+}
+:is(
+  [role="tab"][aria-selected="true"],
+  button[data-state="active"],
+  button[aria-pressed="true"],
+  .erp-tab-active,
+  .mw3-tabs button.active,
+  .industrial-tabs button.active,
+  .quality-tabs button.active,
+  .sgq-adv-tabs button.active,
+  .rh-tab.active,
+  .fiscal-tab.active,
+  .compras-tab.is-active
+) *{color:#FFFFFF!important;opacity:1!important}
+:is(
+  [role="tab"][aria-selected="true"],
+  button[data-state="active"],
+  button[aria-pressed="true"],
+  nav button.is-active,
+  nav a[aria-current="page"],
+  .erp-tab-active
+):hover{background:#0B6C86!important;color:#FFFFFF!important}
