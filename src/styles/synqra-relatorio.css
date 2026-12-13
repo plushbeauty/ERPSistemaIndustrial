@@ -117,6 +117,11 @@
   margin-right: auto;
 }
 
+.sr-page--landscape {
+  width: 269mm;
+  max-width: 269mm;
+  min-height: 186mm;
+}
 .sr-page table {
   width: 100%;
   table-layout: fixed;
