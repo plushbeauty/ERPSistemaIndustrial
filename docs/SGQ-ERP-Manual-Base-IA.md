@@ -90,7 +90,7 @@ Toda tela do sistema e o shell principal devem seguir rigorosamente este padrão
   - **Painéis e Títulos de Seção:** `rounded-[2px] border border-slate-300 bg-white` com título contendo barra lateral azul (`border-l-4 border-[#2D8DB8] pl-2`).
   - **Controles e Formulários:** Altura padrão `h-[30px]` (`rounded-[2px] border-slate-300 text-xs`), labels superiores em `text-[9px] font-bold text-slate-700`, botão primário `bg-[#087F9D] text-white` e secundário `border-slate-300 bg-white text-[#123B50]`.
   - **Tabelas / Grids:** Cabeçalho `bg-[#123B50] text-white h-[32px] text-[10px] font-bold`, linhas hover `hover:bg-sky-50`, badges de status em pílula e coluna `Ações` à direita com botões de ícone `h-7 w-7`.
-  - **Rodapé Fixo de Ações (`footer.no-print`):** Fixo na base (`fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 backdrop-blur`), botão `Voltar` em pílula (`rounded-full bg-slate-100`) à esquerda e botões de ação/impressão/salvar à direita.
+  - **Rodapé Fixo de Ações (`footer.no-print`):** Fixo na base (`fixed inset-x-0 bottom-[42px] z-20 border-t border-slate-300 bg-white/95 backdrop-blur`), botão `Voltar` em pílula (`rounded-full bg-slate-100`) à esquerda e botões de ação/impressão/salvar à direita.
   - **Impressão (`@media print`):** Integração com `abrirRelatorio` (A4 controlado) e classes `.no-print` / `.print-only` sem cortes.
 
 ## 2. REGRA DE OURO PARA ARQUIVOS LOVABLE E DADOS REAIS
@@ -111,3 +111,16 @@ Rode após cada módulo concluído:
 - Corrija qualquer falha imediatamente antes de avançar para o próximo módulo.
 - Registre cada entrega em `docs/erp-standardization/LOOP.md` e `docs/auditoria/`.
 - **NÃO** faça merge de PRs sem autorização expressa.
+
+ 
+## Revisão 2026-12-13 — shell, ajuda, notificações e impressão
+
+Esta revisão substitui as referências anteriores de posicionamento da barra e do rodapé fixo:
+
+- Barra superior única: altura 44px, fundo `#123B50`; marca `ERP & SGQ INDUSTRIAL`, título dinâmico da página, data/hora, usuário de `erp_usuarios` e saída.
+- Barra inferior fixa: altura 42px; Menu e pesquisa de módulos à esquerda; notificações, Ajuda IA, empresa ativa e relógio à direita. Os painéis abrem para cima.
+- A Ajuda IA não possui botão flutuante. O painel mantém a base `erp_ajuda_documentos`, função `erp-ai-help`, envio de imagem e voz.
+- Notificações consultadas em `erp_notificacoes_setor`, filtradas pela empresa retornada por `erp_current_empresa_id()` e pelas políticas RLS/RBAC de setor.
+- Rodapés fixos internos devem usar `bottom-[42px]`; a área principal deve reservar `pb-24`.
+- Abas e controles selecionados usam fundo `#087F9D`, hover `#0B6C86`, texto branco e peso 700.
+- Impressão A4: `@page { size: A4 portrait; margin: 12mm 14mm; }`; contêiner de retrato `width:100%; max-width:182mm; margin:0 auto; box-sizing:border-box`; tabelas com `width:100%; table-layout:fixed; word-wrap:break-word`. A4 paisagem só onde o relatório já exige orientação horizontal. Etiquetas térmicas preservam dimensões próprias.
