@@ -56,6 +56,7 @@ import './styles/erp-premium-global-20261108.css'
 import './styles/erp-industrial-ds-20261108.css'
 import './styles/rh-employee-wireframe.css'
 import './styles/synqra-reference-topcard-menu.css'
+import './styles/global-help.css'
 import './styles/erp-shell-bottom-taskbar-20261213.css'
 
 
