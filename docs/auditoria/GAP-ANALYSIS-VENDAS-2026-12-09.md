@@ -35,7 +35,7 @@
 - [ERPNext — Sales Order](https://docs.frappe.io/erpnext/sales-order): cliente, itens por linha, datas, entrega, termos, impostos, frete, reserva e integração à produção/faturamento.
 - [ERPNext — Payment Terms](https://docs.frappe.io/erpnext/payment-terms): cronogramas de pagamento e parcelas.
 - [Carbon ERP — repositório](https://github.com/barbinbrad/carbon): referência de arquitetura open-source; sem copiar código ou inferir o schema local.
-- [Migrations versionadas do SYSNQRA](https://github.com/plushbeauty/ERPSistemaIndustrial/tree/feat/padrao-visual-e-completude-erp/supabase/migrations): contrato de banco usado para esta mudança.
+- Migrations versionadas do SYSNQRA (`supabase/migrations`): contrato de banco usado para esta mudança.
 
 ## Próximas verificações no banco
 
