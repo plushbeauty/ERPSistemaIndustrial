@@ -746,6 +746,7 @@ export default function PCPOrdens() {
             display: block !important;
             position: absolute !important;
             left: 0 !important;
+            right: 0 !important;
             top: 0 !important;
             width: 100% !important;
             max-width: 182mm !important;
