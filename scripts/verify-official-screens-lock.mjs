@@ -5,7 +5,7 @@ import path from 'node:path'
 /**
  * CONTRATO DAS TELAS OFICIAIS — branch de producao (2026-11-02, por ordem explicita do proprietario:
  * "trocar todas as pages pelas novas que vc fez travando para que o vercel nao recupere mais telas antigas").
- * 1. As telas novas da experiencia publica (home com carrossel, planos, cadastro, blog, contato) e o login
+ * 1. As telas novas da experiencia publica (home com imagem principal, planos, cadastro, blog, contato) e o login
  *    sobre a foto da planta estao travadas por hash: qualquer edicao reprova o build da Vercel ate que o
  *    proprietario ordene a revisao e este contrato seja atualizado.
  * 2. Toda tela em src/pages, src/features e src/modules precisa ser alcancavel a partir do entry
