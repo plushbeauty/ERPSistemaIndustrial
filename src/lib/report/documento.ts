@@ -46,7 +46,7 @@ export type Documento = {
 
 /*
  * alturas em milímetros da área útil. A folha é 182 x 273 mm (A4 com margens verticais de 12 mm e horizontais de 14 mm
- * definidas em src/styles/index.css). Cabeçalho do documento e rodapé são fixos em toda página,
+ * definidas em src/styles/index.css); landscape usa área útil 269 x 186 mm. Cabeçalho do documento e rodapé são fixos em toda página,
  * então o corpo disponível é sempre o mesmo — é isso que torna "Página X de Y" exato.
  */
 const ALTURA_FOLHA_PORTRAIT_MM = 273
