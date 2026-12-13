@@ -15,7 +15,7 @@ Deno.serve(async(req:Request)=>{
     if(error||!user) return json(req,{error:"Sessão inválida."},401)
     const upstream=Deno.env.get("VENDAS_EMAIL_IMPORT_URL")
     if(!upstream) return json(req,{error:"Importação de e-mail não configurada no projeto Supabase."},503)
-    const body=await req.json(req,).catch(()=>({}))
+    const body=await req.json().catch(()=>({}))
     const response=await fetch(upstream,{method:"POST",headers:{"content-type":"application/json","x-erp-user-id":user.id},body:JSON.stringify(body)})
     const raw=await response.text()
     let data:unknown
