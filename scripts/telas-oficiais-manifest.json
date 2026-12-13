@@ -429,11 +429,11 @@
     },
     {
       "path": "src/pages/CertificadoQualidade.tsx",
-      "sha": "a5a62d087c45f0bb62b25681b4062929b78c3251",
+      "sha": "2c4378ada92c31c7242f7b0dc3a59003efc43551",
       "autor": "FernandoSch (tela recebida do proprietario em 2026-11-01 em C:\\\\Users\\\\Dri\\\\Documents\\\\Qoder\\\\integracao-sgq-certificado-6006a807)",
-      "revisao": "REV-CERTIFICADO-A4-20261108-01 — impressão migrada para o relatório A4 compartilhado; dados e fluxo do certificado preservados",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO DE IMPRESSÃO AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual e fluxo operacional preservados"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/ChaoDeFabricaApontamento.tsx",
@@ -469,19 +469,19 @@
     },
     {
       "path": "src/pages/ComprasIndustrial.tsx",
-      "sha": "37c4192d93729c6bf50cd7658b256366e01e5c3e",
+      "sha": "f5cfbf74dc43e085b6fc930a202e8926d5559241",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-COMPRAS-PEDIDO-RPC-20261110-01 — salvamento por erp_compras_salvar_pedido(p_payload), alinhado às colunas remotas e retorno pedido_compra_id/numero_pedido. REV-COMPRAS-PEDIDO-FORM-COMPARTILHADO-20261110-02 — rota industrial reutiliza o formulário comum para criação, edição e impressão, removendo o modal simplificado duplicado. REV-COMPRAS-GRADE-40-48-PRINT-20261110-01 — campos/selects 40px, linhas 48px e impressão A4 institucional.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "ALTERAÇÃO VISUAL REGISTRADA; auditoria funcional, comparação completa e build ainda pendentes."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/ComprasPedidoForm.tsx",
-      "sha": "27ad66eab9a833089201001148bc298fb55cfbea",
+      "sha": "6d22f96aa3e0817598a47b7a5b7a332c1cca5aa6",
       "autor": "FernandoSch",
-      "revisao": "REV-COMPRAS-VALIDACAO-PEDIDO-20261108-01 — valida todas as linhas sem descarte silencioso, tenant e referências carregadas, NCM de 8 dígitos, valores não negativos e tributos apresentados sem somar ICMS em duplicidade REV-COMPRAS-PEDIDO-EDIT-PRINT-20261110-01 — edição por pedidoId com carregamento tenant-scoped, RPC atômica e impressão A4 Plastibor com número definitivo após gravação; validação funcional pendente.",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ALTERAÇÃO TÉCNICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; implementação registrada e ainda sujeita a type-check, teste funcional e validação visual antes de aprovação final."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/ComprasRelatorios.tsx",
@@ -661,11 +661,11 @@
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
-      "sha": "75a9335681276a0c858a1b7f26dacf04ea4875a5",
+      "sha": "70619a61392c98b3585a9276346b91c0bc03d610",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/DiretoriaDashboard.tsx",
@@ -677,11 +677,11 @@
     },
     {
       "path": "src/pages/DocumentosQualidadeControle.tsx",
-      "sha": "7ba749a28da0fdc142c7a8ecd302ed1fe76d0ed8",
+      "sha": "8397a750257f058280b0dfa2f6fdb12fd9568943",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/EngenhariaBOM.tsx",
@@ -773,11 +773,11 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "4cbe7cd77d321a3f51424477d26668addfc204e2",
+      "sha": "8e7c96d0e12a85f21ddb409d6bb82b611d5b699b",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual original de 2026-11-02 preservada"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/ExpedicaoPortaria.tsx",
@@ -805,11 +805,11 @@
     },
     {
       "path": "src/pages/FichasProcesso.tsx",
-      "sha": "ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7",
+      "sha": "800729d6ce7d2e00f80ec3e8f68a9544771e96d2",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-FICHA-ABAS-20261102-01 — ordem do proprietário: ficha em abas com aba própria de Matéria-prima",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "COLUNAS CONFERIDAS NAS MIGRATIONS (erp_produtos.foto_url/unidade,"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/FileTreeGED.tsx",
@@ -1101,11 +1101,11 @@
     },
     {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
-      "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
+      "sha": "da53a0c779e291a145bab9930a53da2d16766b69",
       "autor": "FernandoSch",
-      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1173,27 +1173,27 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "a4b57ba468a4b6beff40a67f4a2b0eb3ef473fe3",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
+      "sha": "c8c1e1d8ff439a34ed89cbb9cd43346973c6c50f",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
-      "sha": "069163168cef137d54a7a6b151574f91f528d291",
+      "sha": "b8294ce7c0fae740856f7505516eb0d528b32708",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir Ficha (A4) deixa de capturar a tela e passa a emitir a carteira de pedidos pendentes em A4 pelo motor de relatório, com itens, OPs, saldo e NF-e lidos do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/PCPPlanejamentoIndustrial.tsx",
@@ -1261,19 +1261,19 @@
     },
     {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
-      "sha": "e1675b1679a560e455ca63efa925c4f1d5c4c9fd",
+      "sha": "94e588637d140f75ce83e4b44a94201fcb101002",
       "autor": "FernandoSch",
-      "revisao": "REV-COLUNAS-BANCO-20261104-02 — a trilha de auditoria do produto consultava company_id/entity e uma coluna 'module' inexistente em erp_audit_logs; contrato oficial é empresa_id/entity_type. Leitura corrigida e campo não usado removido da seleção.",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "CORRECAO DE DEFEITO DE LEITURA PARCIAL APLICADA POR ORDEM DO PROPRIETARIO EM 2026-11-04 (\"verificar todas as pendencias e arrumar\")"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/qualidade/CEP.tsx",
-      "sha": "a4521f2871ccf2b286f1ccf85d1d06e406866abd",
+      "sha": "455ec0a5136424f07d6489d9684668f9b35b0ac3",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o laudo A4 de CEP com as medições reais gravadas no banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
@@ -1317,11 +1317,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeEditorIT.tsx",
-      "sha": "114eabd843835e5663f320957fc285f162031e55",
+      "sha": "085d45fd9cd807a8806b25d545fe961b925cb2a5",
       "autor": "FernandoSch",
-      "revisao": "REV-EDITOR-IT-WORD-HELPER-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "revisao": "REV-SGQ-EDITOR-IT-A4-RODAPE-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/qualidade/QualidadeGenealogiaLote.tsx",
@@ -1373,11 +1373,11 @@
     },
     {
       "path": "src/pages/qualidade/sala-rnc.tsx",
-      "sha": "317142432ccb310ef3047fcf7f3a46559e2de877",
+      "sha": "97ab439e9cab6ce4cc59cfb3c051fecb55b6be24",
       "autor": "FernandoSch",
-      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar, Registrar RPNC). O formulário, as consultas e o relatório A4 não mudaram.",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-SGQ-SALA-RNC-A4-RODAPE-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/QualidadeAuditoria5S.tsx",
@@ -1501,11 +1501,11 @@
     },
     {
       "path": "src/pages/QualidadeRNC.tsx",
-      "sha": "9a71905126a75c3c4a41d2fe716d2db99e731e8f",
+      "sha": "73e7118fcb08f5ab600098c929fa5c8a122d638c",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/QualidadeRPNC.tsx",
@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "a6de8acf7334dd7f33fd121f827afd13e1acefa8",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1805,19 +1805,19 @@
     },
     {
       "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
-      "sha": "96c34718a83a64dd2325d8bff6b34161efd54fd5",
+      "sha": "8b0e13f9a31947d5b7623fb2de5a4e6e849e7621",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-LISTA-MESTRA-20261209-03",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota canônica única para Lista Mestra GED; versão A4 homologada permanece acessível por rota secundária explícita."
+      "revisao": "REV-SGQ-LISTA-MESTRA-RODAPE-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "1d922448e580060afaffdacc838c71d8d83a66b1",
+      "sha": "20e71eaf49071df61c0630701d083fa4e365bc7b",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+      "revisao": "REV-SHELL-WINDOWS11-TASKBAR-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/components/tablet/types.ts",
