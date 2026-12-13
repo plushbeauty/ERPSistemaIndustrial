@@ -5,11 +5,12 @@ const catalog = readFileSync('src/help/contextualHelpCatalog.ts', 'utf8')
 const center = readFileSync('src/pages/CentralAjuda.tsx', 'utf8')
 const app = readFileSync('src/AppEntryV2.tsx', 'utf8')
 const login = readFileSync('src/IndustrialLoginDirect.tsx', 'utf8')
+const globalHelp = readFileSync('src/GlobalHelp.tsx', 'utf8')
 
 const checks = [
   [shell.includes('resolveContextualHelp(pathname)'), 'A ajuda global deve resolver o conteúdo pela rota ativa.'],
   [shell.includes('GlobalHelp') && shell.includes("erp:open-global-help") && !shell.includes('erp-help-floating-button'), 'A ajuda global deve ser aberta pelo botão da barra inferior e não pode ter gatilho flutuante.'],
-  [shell.includes("navigate('/pageprincipal/ajuda')"), 'O atalho deve abrir a rota real da Central de Ajuda.'],
+  [globalHelp.includes("from('erp_ajuda_documentos')") && globalHelp.includes("functions.invoke('erp-ai-help'") && globalHelp.includes('global-help-panel'), 'O drawer GlobalHelp deve preservar a base real de ajuda e a integração de IA.'],
   [catalog.includes('export function resolveContextualHelp') && (catalog.match(/verified: true/g) ?? []).length >= 15, 'O catálogo deve conter pelo menos 15 orientações de rotas identificadas.'],
   [catalog.includes('verified: false') && catalog.includes('validação técnica'), 'Rotas sem conteúdo validado devem ser identificadas como pendentes, sem inventar instruções.'],
   [center.includes('contextualHelpRoutes') && center.includes('Pesquisar ajuda por tela ou assunto'), 'A Central de Ajuda deve pesquisar o catálogo de rotas.'],
