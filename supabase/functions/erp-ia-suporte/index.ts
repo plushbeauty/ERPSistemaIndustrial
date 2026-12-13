@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     if (profileError || !profile) return json(req,{ ok: false, error: "ERP_PROFILE_REQUIRED" }, 403);
     if (!profile.empresa_id && Number(profile.nivel_admin) < 100) return json(req,{ ok: false, error: "ERP_COMPANY_REQUIRED" }, 403);
 
-    const body = await req.json(req,);
+    const body = await req.json();
     const pergunta = text(body?.pergunta ?? body?.question);
     const modulo = text(body?.modulo ?? body?.module);
     if (!pergunta) return json(req,{ ok: false, error: "PERGUNTA_REQUIRED" }, 400);
