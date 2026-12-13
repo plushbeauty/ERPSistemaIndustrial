@@ -310,9 +310,9 @@ export default function ControleDocumentosListaMestra() {
                     <td className={cell + ' whitespace-nowrap text-center'}><span className="inline-flex items-center gap-1"><Paperclip size={12}/>{anexosPorDoc[doc.id] ?? 0}</span></td>
                     <td className={cell}><span className={'inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-[9px] font-bold ' + classeStatus(doc.status)}>{nomeStatus(doc.status)}</span></td>
                     <td className={cell + ' no-print whitespace-nowrap'}><div className="flex gap-1">
-                      <button type="button" title="Visualizar documento" aria-label={`Visualizar ${doc.codigo}`} onClick={() => setDocumentoVisualizado(doc)} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Eye size={14}/></button>
-                      <button type="button" title="Imprimir documento" aria-label={`Imprimir ${doc.codigo}`} onClick={() => void imprimirDocumento(doc)} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Printer size={14}/></button>
-                      <Link title="Editar documento" aria-label={`Editar ${doc.codigo}`} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(doc.codigo)}`} className="grid h-7 w-7 place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Pencil size={14}/></Link>
+                      <button type="button" title="Visualizar documento" aria-label={`Visualizar ${doc.codigo}`} onClick={() => setDocumentoVisualizado(doc)} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Eye size={14}/></button>
+                      <button type="button" title="Imprimir documento" aria-label={`Imprimir ${doc.codigo}`} onClick={() => void imprimirDocumento(doc)} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Printer size={14}/></button>
+                      <Link title="Editar documento" aria-label={`Editar ${doc.codigo}`} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(doc.codigo)}`} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] text-[#123B50] hover:bg-sky-100"><Pencil size={14}/></Link>
                     </div></td>
                   </tr>)}{!documentosVisiveis.length && <tr><td colSpan={9} className="p-8 text-center text-xs text-slate-500">{carregando ? 'Carregando documentos…' : 'Nenhum documento corresponde ao filtro.'}</td></tr>}</tbody>
                 </table>
