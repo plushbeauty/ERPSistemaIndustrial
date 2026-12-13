@@ -1,6 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
+ * @DATA_REVISAO: 2026-12-13
+ * @FINALIDADE: Acompanhar pedidos de venda por status e etapas industriais vinculadas.
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 PRESERVADA; REV-VENDAS-MODULO-20261213-01 — realocacao estrutural sem alteracao de interface, consultas ou comportamento
  * @STATUS_APROVACAO: APROVACAO VISUAL ORIGINAL PRESERVADA; ORGANIZACAO ESTRUTURAL NO MODULO VENDAS AUTORIZADA EM 2026-12-13
  */

@@ -1669,7 +1669,7 @@
     },
     {
       "path": "src/modules/vendas/VendasCentral.tsx",
-      "sha": "1f9ef3820cbcb13a6165b4ddf956b3504ebbf92f",
+      "sha": "cbe6a7fe9c218d0d8c4e88b032d78e3be5b05253",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 preservada; REV-VENDAS-MODULO-20261213-01 — realocação estrutural sem alteração visual ou funcional.",
       "aprovadaEm": "2026-10-30",
