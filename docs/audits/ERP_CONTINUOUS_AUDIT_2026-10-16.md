@@ -2,7 +2,7 @@
 
 - **Data:** 2026-10-16
 - **Revisão:** AUDIT-2026-10-16-R1
-- **Repositório:** `plushbeauty/ERPSistemaIndustrial`
+- **Repositório:** `SYSNQRA ERP & SGQ INDUSTRIAL`
 - **Branch inspecionada:** `main`
 - **Referência arquitetural:** [Carbon ERP — arquitetura](https://docs.carbon.ms/docs/building/architecture) e [crbnos/carbon](https://github.com/crbnos/carbon)
 - **Status desta rodada:** inventário parcial concluído; integração e validação de build pendentes.
