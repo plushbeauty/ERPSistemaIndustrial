@@ -571,3 +571,14 @@ Os três `DELETE` encontrados não são executados ao colar o pacote: pertencem 
 **Conclusão estática:** o pacote de 32 migrations passou na checagem estrutural de idempotência de criação e cobertura RLS/grants. Isso não prova que as policies estão corretas no banco remoto nem que a execução completa não encontrará divergências de constraints, tipos ou dados existentes. O script `VERIFICACAO-POS-MIGRATIONS.sql` e os testes de duas empresas continuam obrigatórios após aplicação.
 
 **Não confundir:** essa conclusão refere-se somente às 32 migrations contidas no pacote. As migrations de templates e custo real listadas acima continuam fora do pacote; o conflito entre as duas versões de custo permanece bloqueado.
+
+
+## Rechecagem real e segurança — 2026-12-13
+
+- Projeto Supabase `zsklkydlawgvwgnvxwwx`: `ACTIVE_HEALTHY`.
+- Matriz atual: 60 tabelas `erp_*` referenciadas, 38 presentes e 22 ausentes (lista atualizada em `docs/banco/MATRIZ-DESBLOQUEIO-TELAS.md`).
+- Pacote legado de 08/11: 91 tabelas declaradas, 66 presentes e 25 ausentes. Não executar o pacote inteiro: ele inclui definições já existentes e funções antigas; revisar cada migration e dependência.
+- Histórico remoto: 392 entradas; repositório: 291 arquivos de migration. A comparação identificou 86 nomes normalizados e cinco versões exatas em comum. Não interpretar a diferença como lista automática de migrations faltantes: pode haver migrations renomeadas, agrupadas ou aplicadas por outro mecanismo.
+- Duas migrations de segurança foram aplicadas e verificadas em 13/12: `20261213210000_security_invoker_views_anon_rpc_hardening` e `20261213220000_security_definer_rbac_guards`.
+- Resultado pós-correção: seis views sem acesso anon e com `security_invoker`; funções internas sem EXECUTE anon; três funções por token mantidas; RBAC exigido no fechamento K200 e manutenção de moldes.
+- A aplicação do pacote antigo permanece condicionada a backup, revisão do SQL, conferência de schema e autorização do proprietário, conforme a regra deste documento.
