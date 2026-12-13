@@ -144,3 +144,27 @@ Enviar o componente principal da Lovable (normalmente `App.tsx`, `Layout.tsx`, `
 - Não foram feitas alterações em dados de produção.
 - CI, `verify:official-screens-lock`, `verify:approved-ui-lock`, `verify:production` e Preview Vercel ainda precisam passar no commit final desta branch.
 - Teste visual autenticado e fluxo real de salvar/aprovar documento permanecem pendentes; não declarar homologação funcional completa até esses testes.
+
+
+## 9. Verificação somente-leitura no Supabase conectado
+
+Projeto consultado: `ERPIndustrial-arch` (`zsklkydlawgvwgnvxwwx`), estado `ACTIVE_HEALTHY`. A introspecção foi somente leitura; nenhuma linha ou schema foi alterado.
+
+### Estado RLS observado no banco remoto
+| Tabela | RLS | FORCE RLS |
+|---|---:|---:|
+| `erp_documentos_qualidade` | Ativo | Ativo |
+| `erp_documentos_qualidade_anexos` | Ativo | Não |
+| `erp_qualidade_documentos_editor` | Ativo | Não |
+| `erp_qualidade_documentos_revisoes` | Ativo | Não |
+
+- As tabelas de Lista Mestra e anexos têm policies de SELECT/INSERT/UPDATE/DELETE que verificam empresa ativa e permissões `quality.read/create/update/approve`; a policy de DELETE usa `quality.update`, não uma permissão `quality.delete`. A Lista Mestra não expõe exclusão. Registrar essa divergência para revisão antes de criar qualquer função de exclusão.
+- As tabelas do editor e histórico têm policies de SELECT limitadas à empresa ativa (ou master). Não têm policies diretas de escrita no resultado consultado; a gravação/aprovação ocorre pelas RPCs públicas que encaminham às implementações privadas.
+- `public.erp_salvar_revisao_documento` tem oito argumentos e encaminha para `private.erp_salvar_revisao_documento_impl`. A implementação privada é `SECURITY DEFINER`, verifica `auth.uid()`, empresa ativa, usuário ERP ativo, perfil Qualidade/Admin e prefixo de empresa nos caminhos de logotipo/anexo; também serializa revisão por empresa/código.
+- `public.erp_ativar_revisao_documento` encaminha para `private.erp_ativar_revisao_documento_impl`, também `SECURITY DEFINER`; verifica empresa, usuário ativo, perfil Qualidade/Admin, revisão mais recente e arquivo original anexado antes de marcar a revisão como vigente.
+- As policies de Storage do bucket `erp-qualidade-anexos` limitam a pasta inicial à empresa ativa; INSERT/UPDATE/DELETE ainda exigem usuário ERP ativo e perfil Qualidade/Admin.
+- As colunas efetivas no banco confirmam `motivo_alteracao` no editor e no histórico, além dos campos usados pelas telas.
+
+**Condição operacional importante:** salvar cria uma revisão `EM_REVISAO`; não aprova automaticamente. A RPC de ativação exige que a revisão tenha um arquivo anexado. O usuário deve anexar o documento original antes de solicitar a aprovação no GED.
+
+A verificação de catálogo/RLS não substitui um teste autenticado de gravação com usuário autorizado. Esse teste permanece pendente no Preview, sem escrever dados em produção.
