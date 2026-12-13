@@ -56,7 +56,7 @@
  * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
  * a rota real na barra do navegador, em vez de arte desenhada à parte.
  */
-import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
@@ -92,19 +92,22 @@ const screens: Screen[] = [
   },
 ]
 
-type HeroSlide = {
-  key: string
-  art: string
-  titulo: string
+function HeroCarousel() {
+  return (
+    <section id="inicio" className="ph-hero ph-hero--principal" aria-label="SYSNQRA ERP Industrial">
+      <h1 className="ph-sr-only">SYSNQRA ERP Industrial — gestão integrada da indústria.</h1>
+      <img
+        src="/images/principal.png"
+        alt="SYSNQRA ERP Industrial"
+        className="ph-principal-image"
+        width={1920}
+        height={720}
+        loading="eager"
+        decoding="async"
+      />
+    </section>
+  )
 }
-
-const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
-]
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -240,7 +243,6 @@ function HeroCarousel() {
 
 export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
 
