@@ -3,9 +3,9 @@
   * Data Revisao 13/12/2026
  * SYSNQRA ERP INDUSTRIAL — abertura do painel principal.
  * Autoria original: FernandoSch.
- * Revisão visual: alinhamento com Lista Mestra SGQ e Editor de IT.
+ * Revisão: REV-HOME-ATALHOS-CANONICOS-20261213-01 — atalhos preservam rotas /pageprincipal sem redirecionar para a raiz.
  * Instalação: substituir src/AppIndustrialV7.tsx no ERP original.
- * Mantém o DashboardPrincipal, suas consultas e a navegação original.
+ * Mantém DashboardPrincipal, consultas reais, atalhos SGQ e navegação canônica.
  */
 import { Link, useNavigate } from 'react-router-dom'
 import { ClipboardList, Factory, FilePenLine, Gauge, Home, ShieldCheck } from 'lucide-react'
