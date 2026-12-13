@@ -459,7 +459,7 @@ export default function EstoqueSeparacao() {
         </section>
       )}
 
-      <style>{'@media print{body{margin:0}@page{size:A4 portrait;margin:12mm 14mm}body *{visibility:hidden}main,main *{visibility:visible}main{position:absolute;left:0;top:0;width:100%;min-height:0;padding:0}.print\\\\:hidden{display:none!important}}'}</style>
+      <style>{'@media print{body{margin:0}@page{size:A4 portrait;margin:12mm 14mm}body *{visibility:hidden}main,main *{visibility:visible}main{position:static;left:auto;top:auto;width:100%;max-width:182mm;box-sizing:border-box;margin:0 auto;min-height:0;padding:0}.print\\\\:hidden{display:none!important}}'}</style>
     </main>
   )
 }
