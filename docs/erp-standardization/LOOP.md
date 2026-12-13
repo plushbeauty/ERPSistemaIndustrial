@@ -129,3 +129,24 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 
 - Não reescreva componentes inteiros do zero; faça ajustes cirúrgicos preservando toda a regra de negócio existente.
 - Se encontrar impedimento real de ambiente, registre como `[BLOQUEIO AMBIENTAL]` com o log exato e siga para a próxima tela possível.
+
+
+---
+
+## ADENDO — PADRONIZAÇÃO GLOBAL DE ABAS, SHELL E IMPRESSÃO (2026-12-13)
+
+Aplicar o contrato completo de `docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md` como regra transversal, sem interromper o backlog funcional já existente.
+
+### Escopo de auditoria transversal
+1. Abas/seletores ativos: azul `#087F9D`, texto branco e peso 700; inativos brancos/navy com borda `#D3E3EA`; hover `#EDF7FA`. Âmbar/dourado somente em badges explícitos de alerta.
+2. Shell: uma barra superior institucional e uma taskbar inferior fixa de 40px com Menu, pesquisa, notificações reais, Ajuda, empresa ativa e relógio. O painel de módulos e o painel de notificações abrem para cima.
+3. Ajuda: nenhum FAB flutuante deve sobrepor tabelas ou rodapés; o drawer GlobalHelp é acionado pela taskbar.
+4. Rodapés de ação fixos: posicionar imediatamente acima da taskbar (`bottom:40px`) e reservar espaço no conteúdo.
+5. Impressão: A4 retrato com margens 12mm superior/inferior e 14mm laterais; folha útil 182mm; paisagem apenas para relatórios comprovadamente largos (até 269mm úteis). Etiquetas térmicas preservam seu formato não-A4.
+
+### Segurança e conclusão
+- Contadores de notificações devem vir de tabelas reais, filtrados pela empresa ativa e protegidos pelo RLS; não usar contadores simulados.
+- Não alterar contratos de dados, rotas, permissões, migrations ou locks como efeito colateral de CSS.
+- Alterações em telas oficiais devem manter manifesto/hash sincronizado por hash real e revisão autorizada.
+- Registrar resultados dos seis comandos de validação individualmente. Se a execução não ocorreu no ambiente de build, marcar como PENDENTE, nunca como PASS.
+- Não mesclar PRs sem autorização expressa.
