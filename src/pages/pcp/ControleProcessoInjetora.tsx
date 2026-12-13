@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Relatório A4 paisagem com margem 12mm/14mm e largura imprimível; processo e consultas preservados.
  * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o CCPP da injetora em A4 pelo motor de relatório, com perfil térmico, amostragem e diário de bordo lidos do banco
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 /**
  * HISTÓRICO: REV-COLUNAS-BANCO-20261104-01 — ordem do proprietário "telas travadas vc destrava": o seletor de OPs ordenava por 'criado_em', coluna que não existe em erp_ordens_producao; o Promise.all lançava e a tela não carregava. Leitura corrigida para 'created_at'.
