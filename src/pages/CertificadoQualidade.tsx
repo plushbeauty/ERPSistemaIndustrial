@@ -395,7 +395,7 @@ export default function CertificadoQualidade() {
   return (
     <main className="cq-page min-h-[calc(100vh-74px)] bg-[#f4f8fa] p-3 text-slate-800 sm:p-5">
       <style>{`
-        @page{size:A4;margin:12mm}
+        @page{size:A4 portrait;margin:12mm 14mm}
         @media print{
           body *{visibility:hidden!important}
           .cq-print,.cq-print *{visibility:visible!important}
