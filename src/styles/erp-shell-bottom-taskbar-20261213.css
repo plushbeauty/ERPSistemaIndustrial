@@ -2,10 +2,12 @@
  * SYSNQRA ERP INDUSTRIAL — regras globais do shell inferior, estados ativos e impressão A4.
  * @REVISAO: REV-SHELL-TASKBAR-A4-20261213-01
  */
+.erp-global-surface .erp-windows-topbar{height:44px!important;min-height:44px!important;background:#123B50!important;border:0!important;box-shadow:none!important;color:#fff!important}
 .erp-global-surface .erp-windows-taskbar{height:42px;min-height:42px;background:#123B50;color:#fff}
 .erp-global-surface .erp-windows-taskbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .erp-global-surface .erp-windows-start-button{background:#087F9D!important;color:#fff!important;font-weight:700!important}
 .erp-global-surface .erp-windows-start-button:hover,.erp-global-surface .erp-windows-start-button.is-open{background:#0B6C86!important;color:#fff!important}
+.erp-global-surface .erp-windows-start-button.is-open .erp-windows-start-label{color:#fff!important}
 .erp-global-surface .erp-horizontal-workspace{padding-bottom:96px!important}
 .erp-global-surface .erp-horizontal-workspace main{padding-bottom:6rem!important}
 
@@ -32,7 +34,11 @@
   .compras-tab.is-active,
   .rpnc-tab[aria-selected="true"],
   .synqra-sidebar-link.is-active,
-  .admin-global-nav.is-active
+  .admin-global-nav.is-active,
+  .erp-windows-menu-row.is-active,
+  .erp-windows-menu-children button.is-active,
+  .erp-windows-menu-children button.is-rfq-active,
+  .erp-windows-start-button.is-open
 ){
   background:#087F9D!important;
   border-color:#0B6C86!important;
@@ -51,7 +57,11 @@
   .sgq-adv-tabs button.active *,
   .rpnc-tab[aria-selected="true"] *,
   .synqra-sidebar-link.is-active *,
-  .admin-global-nav.is-active *
+  .admin-global-nav.is-active *,
+  .erp-windows-menu-row.is-active *,
+  .erp-windows-menu-children button.is-active *,
+  .erp-windows-menu-children button.is-rfq-active *,
+  .erp-windows-start-button.is-open .erp-windows-start-label
 ){color:#FFFFFF!important;opacity:1!important}
 .erp-global-surface :is([role="tab"],button[data-state="active"],nav button,nav a){transition:background-color .12s ease,color .12s ease}
 .erp-global-surface :is([role="tab"],button[data-state="active"],nav button,nav a):hover{background-color:#0B6C86!important;color:#fff!important}
@@ -61,7 +71,7 @@
 @media print{
   #synqra-report-root,.sr-overlay,.sr-sheet,.sr-page,
   .engineering-print-page,.compras-order-print,.product-print-sheet,
-  .rnc-print-document,.rnc-print-header,.print-area,.print-document{
+  .rnc-print-document,.rnc-print-header,.cq-print,.print-area,.print-document{
     box-sizing:border-box!important;
     width:100%!important;
     max-width:182mm!important;
@@ -70,7 +80,7 @@
   }
   #synqra-report-root table,.sr-page table,.engineering-print-page table,
   .compras-order-print table,.product-print-sheet table,.rnc-print-document table,
-  .print-area table,.print-document table{
+  .cq-print table,.print-area table,.print-document table{
     width:100%!important;
     max-width:100%!important;
     table-layout:fixed!important;
