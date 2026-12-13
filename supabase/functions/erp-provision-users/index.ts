@@ -12,7 +12,7 @@ Deno.serve(async (req: Request) => {
     }),
     {
       status: 410,
-      headers: corsHeaders,
+      headers: getCorsHeaders(req),
     },
   );
 });
