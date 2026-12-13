@@ -54,8 +54,8 @@
   --ds-info: #176487;
   --ds-info-soft: #eaf6fa;
   --ds-info-line: #bfe0e9;
-  --ds-gold: #c9961c;
-  --ds-gold-deep: #a87b12;
+  --ds-gold: #087f9d;
+  --ds-gold-deep: #0b6c86;
   --ds-radius: 2px;
   --ds-shadow-1: 0 1px 2px rgb(18 59 80 / 6%);
   --ds-shadow-2: 0 10px 28px rgb(18 59 80 / 16%);
@@ -63,7 +63,7 @@
 
 /* ---------------------------------------------------------------------------
    1. CHROME DO SHELL. Barra escura, conteudo do menu branco. O estado ativo
-   continua dourado, igual as abas; nada aqui usa laranja ou azul de link.
+   segue azul SGQ, igual às abas; nada aqui usa laranja ou dourado.
    ------------------------------------------------------------------------- */
 .erp-global-surface .erp-horizontal-shell {
   background: var(--ds-bg);
@@ -73,7 +73,7 @@
 .erp-global-surface .erp-windows-topbar {
   background: linear-gradient(90deg, #0a2233 0%, #123b50 58%, #164a63 100%) !important;
   border-bottom: 1px solid #08202f !important;
-  box-shadow: inset 0 -2px 0 rgb(201 150 28 / 45%), 0 2px 8px rgb(10 34 51 / 18%) !important;
+  box-shadow: inset 0 -2px 0 rgb(8 127 157 / 45%), 0 2px 8px rgb(10 34 51 / 18%) !important;
   color: #fff !important;
 }
 
@@ -167,7 +167,7 @@
   box-shadow: 0 0 0 2px rgb(72 183 199 / 26%) !important;
 }
 
-/* Menu de modulos: painel branco, cabecalho navy, filete dourado de estado ativo. */
+/* Menu de modulos: painel branco, cabecalho navy, filete azul de estado ativo. */
 .erp-global-surface .erp-windows-start-menu {
   border: 1px solid var(--ds-line-strong) !important;
   border-top: 3px solid var(--ds-gold) !important;
@@ -648,7 +648,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Sidebar da Administracao: mesmo navy do shell e estado ativo dourado. */
+/* Sidebar da Administracao: mesmo navy do shell e estado ativo azul. */
 .erp-global-surface .erp-horizontal-workspace .admin-global-sidebar {
   border-color: #0d2a3c !important;
   background: #0f2e42 !important;
