@@ -5,15 +5,6 @@ function cors(req: Request) {
   return getCorsHeaders(req)
 }
 
-  return {
-    'Access-Control-Allow-Origin': allowed ? origin : PRODUCTION_ORIGIN,
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, accept',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Max-Age': '86400',
-    'Vary': 'Origin',
-    'Content-Type': 'application/json; charset=utf-8',
-  }
-}
 
 function out(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: cors(req) })
