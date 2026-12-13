@@ -104,3 +104,39 @@ Não há terminal de checkout local nesta sessão; esses comandos não foram ale
 - PR #383 permanece aberta.
 - Nenhuma alteração foi feita na `main`.
 - Locks de telas oficiais, UI aprovada, RLS e contratos de tenant não foram desativados.
+
+
+## 8. Auditoria real do Supabase e correções aplicadas
+
+**Projeto:** `zsklkydlawgvwgnvxwwx` — `ACTIVE_HEALTHY`.
+
+Migrações aplicadas com sucesso e versionadas no repositório:
+
+- `20261213210000_security_invoker_views_anon_rpc_hardening.sql`
+- `20261213220000_security_definer_rbac_guards.sql`
+
+Verificação posterior no banco ativo:
+
+- As seis views financeiras/PCP passaram a `security_invoker=true`.
+- `anon` não possui mais `SELECT` nas seis views; `authenticated` manteve o acesso explícito.
+- As funções internas executáveis por `anon` caíram de 32 para 3. As três restantes usam tokens próprios com hash, validade/uso único e são necessárias ao scanner/portal de fornecedores.
+- Os avisos de `search_path` para `erp_estoque_fechar_snapshot_k200` e `fn_enviar_nfe_para_romaneio` foram resolvidos.
+- `erp_registrar_manutencao_molde` agora exige sessão, empresa ativa e `manutencao.editar`.
+- `erp_estoque_fechar_snapshot_k200` agora exige sessão, empresa ativa e `inventory.update`.
+
+Pendências de segurança que permanecem abertas:
+
+- O advisor ainda reporta 117 funções `SECURITY DEFINER` executáveis por `authenticated`. Muitas são RPCs transacionais usadas pelo ERP e já verificam tenant/RBAC; a revisão individual completa ainda precisa continuar. Não foram revogadas em bloco para não quebrar fluxos legítimos.
+- O advisor aponta oito tabelas RLS sem políticas. Duas tabelas `erp_operador_*` e `rh.turnos` continuam sem grants de leitura e permanecem fechadas. Quatro tabelas legadas `pcp_*` têm `empresa_id bigint`, enquanto `erp_current_empresa_id()` retorna UUID; não foi criada política com comparação incompatível. A view de capacidade agora respeita RLS e permanece sem dados até a reconciliação do tenant legado.
+- As extensões `vector` e `pg_trgm` permanecem no schema `public`; mover extensões requer revisar dependências e search paths.
+- O advisor ainda indica proteção contra senhas vazadas desativada. A conexão atual não expõe alteração desse parâmetro; habilitar no Supabase Dashboard → Authentication → Settings → Password Security → Leaked Password Protection.
+
+### Reconciliação de migrations e tabelas
+
+- O endpoint de migrations lista 392 entradas remotas; a branch contém 291 arquivos de migration. A comparação exata encontrou apenas cinco versões e 86 nomes normalizados coincidentes. Isso caracteriza divergência de histórico/nomes, não prova de que todas as demais migrations estejam ausentes.
+- O pacote legado `supabase/diagnosticos/20261104_pacote_aplicar_migrations_pendidas.sql` declara 91 tabelas; 66 existem hoje e 25 ainda não existem no schema ativo.
+- O pacote não foi aplicado em bloco: é de 08/11, inclui tabelas já existentes e nomes legados, e precisa de reconciliação por tela, migration de origem, dependências, colunas e RLS antes de qualquer aplicação.
+
+## 9. Continuidade das auditorias documentadas
+
+Foram revisados os documentos em `docs/auditoria/`, `docs/audits/` e `docs/erp-standardization/`, incluindo benchmark, CMP-002/003/004, gap comercial, checklist de recuperação, auditoria visual, auditoria contínua e plano de banco. Os itens de identidade/URL e os riscos de acesso público confirmados foram corrigidos. O backlog funcional completo permanece aberto onde depende de homologação visual, dois tenants reais, evidência de CRUD, validação fiscal ou reconciliação de migrations.
