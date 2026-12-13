@@ -406,7 +406,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         <div className="erp-taskbar-left">
           <div className="erp-windows-start-anchor">
           <button className={`erp-windows-start-button ${startMenuOpen ? 'is-open' : ''}`} type="button" aria-label="Abrir menu principal" aria-expanded={startMenuOpen} title="Menu principal" onClick={() => { setStartMenuOpen(value => !value); setOpenMenu(null) }}>
-            <span className="erp-windows-logo" aria-hidden="true"><i /><i /><i /><i /></span><span className="erp-windows-start-label">Menu</span>
+            <span className="erp-windows-start-label">Menu</span>
           </button>
           {startMenuOpen && <section className="erp-windows-start-menu" aria-label="Menu principal do ERP">
             <div className="erp-windows-start-heading">
