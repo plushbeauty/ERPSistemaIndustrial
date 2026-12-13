@@ -5,7 +5,7 @@
 **Branch de implementação:** `feat/shell-bottom-taskbar-a4-20261213`  
 **Branch da PR #377:** `fix/sgq-pages-tablet-db-mainline-20261213`  
 **Data:** 2026-12-13  
-**Status:** alterações aplicadas na branch; gates finais e Preview pendentes.
+**Status:** CI P0 Full Release Gate aprovado no commit `54c66c0d582df0666a14cad54f5ac15871db1683`; Preview Vercel pendente por limite de builds (`build-rate-limit`); teste visual pendente.
 
 ## 1. Shell global
 
@@ -70,6 +70,8 @@ Verificação executada no projeto Supabase `zsklkydlawgvwgnvxwwx`. Nenhuma tabe
 
 ## 7. Validação ainda necessária
 
-**Pendente até a execução da pipeline:** `type-check`, `lint:check`, `audit:all`, `verify:lazy-imports`, `verify-routes`, `build`, `verify:official-screens-lock`, `verify:approved-ui-lock`, Preview Vercel e teste visual/autenticado de navegação, notificações, Ajuda IA, tablets e impressão.
+**P0 Full Release Gate — PASS no commit `54c66c0d582df0666a14cad54f5ac15871db1683`:** TypeScript, ESLint, auditorias global/brutal/interações, lazy imports, build de produção, rotas, regressão do Tablet Qualidade, contrato da shell, logo/assets, lock oficial da UI e política sem bypass. O lock oficial registrou 43 telas travadas, 84 antigas banidas e 236 telas alcançáveis.
+
+**Pendente:** Preview Vercel não foi criado para esse SHA porque o check retornou `build-rate-limit`; a URL anterior não foi localizada pelo endpoint da equipe. Teste visual/autenticado de navegação, notificações, Ajuda IA, tablets e impressão ainda depende de um Preview válido.
 
 Esta auditoria não declara o sistema globalmente concluído nem substitui a auditoria funcional de todas as páginas e pastas. Nenhum arquivo antigo foi excluído sem comparação integral de funcionalidades, rotas e dependências.
