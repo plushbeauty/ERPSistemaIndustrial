@@ -7,12 +7,12 @@
 
 ## Regras de geometria
 
-1. Controles de formulário padrão: altura 32 px (h-8), salvo exceção funcional documentada.
+1. Controles operacionais padrão: alvo global de 34 px; a medida de 32 px (h-8) registrada nesta referência é histórica e fica subordinada a `PADRAO-VISUAL-GLOBAL.md`, salvo exceção aprovada por tela.
 2. Rótulos consistentes: 9–11 px, preferencialmente uppercase, alinhados e com espaçamento uniforme.
 3. Largura definida pela função: código/quantidade estreitos; descrição/nome flexíveis; datas, unidades, valores e identificadores com larguras coerentes entre campos equivalentes. Não forçar a mesma largura para campos diferentes.
 4. Grid responsivo explícito, filhos flexíveis com min-w-0, sem largura fixa que provoque corte ou sobreposição; manter alinhamento das colunas.
 5. Lupa/lookup acoplada ao campo correspondente, na mesma linha e com altura alinhada.
-6. Botões operacionais alinhados, 32 px por padrão, radius 2 px, hierarquia visual consistente; ação principal azul #2D8DB8, texto legível e foco/disabled visíveis.
+6. Botões operacionais alinhados, alvo global de 34 px, radius e geometria conforme padrão da tela aprovada; ação principal azul #2D8DB8, texto legível e foco/disabled visíveis.
 7. Cards, abas, grids, tabelas, mensagens, modais e impressão devem seguir o padrão do módulo aprovado sem blocos decorativos que desloquem campos.
 8. Obrigatoriedade, erro de validação e foco devem ser consistentes; não remover validações para resolver geometria.
 9. Não alterar schema, RPC, RLS, autenticação, persistência, regras fiscais ou aprovações numa correção exclusivamente visual.
@@ -86,6 +86,6 @@ A partir desta revisão, as grades de dados devem ser avaliadas também pelo pad
 - Cards de status: três colunas em desktop e duas em telas estreitas, com altura mínima de 58 px e contagem legível.
 - Cards do PDV: quatro por linha no máximo em telas grandes, com altura mínima de 148 px.
 - Catálogo Digital: menos colunas, fotos maiores e texto/preço legíveis; imagens continuam usando `erp_produtos.foto_url`.
-- Ações de Vendas seguem azul institucional `#2D8DB8`, texto branco, altura de 30 px e cantos de 2 px.
+- Ações de Vendas descritas com 30 px nesta referência são exceção histórica específica; novas alterações devem seguir o alvo global de 34 px sem modificar telas congeladas sem autorização.
 - O status do pedido acompanha registros reais de pedido, OP/produção, inspeções de qualidade, expedição e liberação fiscal. Quando não existe registro, a etapa é indicada como aguardando, sem fabricar status.
 - As consultas do acompanhamento industrial filtram pelo `empresa_id` retornado por `erp_current_empresa_id()`.
