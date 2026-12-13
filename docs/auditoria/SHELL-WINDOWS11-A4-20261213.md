@@ -1,7 +1,7 @@
 # Auditoria de execução — Shell Windows 11, Home e A4
 
 **Data:** 2026-12-13  
-**Repositório:** `plushbeauty/ERPSistemaIndustrial`  
+**Repositório:** `SYSNQRA ERP & SGQ INDUSTRIAL`  
 **Branch:** `feat/shell-windows11-a4-20261213`  
 **Status:** alterações implementadas; validação final de CI/Preview pendente.
 
