@@ -142,9 +142,9 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 - [x] Corrigido encaminhamento de atalhos canônicos `/pageprincipal/*` em `AppIndustrialV7`.
 - [x] Abas/links ativos em azul SGQ; removidas regras douradas da navegação.
 - [x] Rodapés SGQ elevados para `bottom-[42px]` e conteúdo com `pb-24`.
-- [x] Impressão A4 alinhada a 12mm verticais / 14mm horizontais; área útil portrait 182mm × 273mm; tabelas com layout fixo e quebra de palavras.
+- [x] Impressão A4 alinhada a 12mm verticais / 14mm horizontais; motor suporta portrait 182×273mm e landscape 269×186mm, com paginação própria e orientação explícita.
 - [x] Restaurados `AppBootstrap.tsx` e `main.tsx` que continham trechos incompletos/instruções coladas.
-- [x] Manifesto oficial atualizado com hashes Git reais das 22 telas homologadas afetadas.
+- [x] Manifesto oficial atualizado com hashes Git reais das 30 telas homologadas afetadas.
 - [ ] Executar type-check, lint, audit:all, lazy imports, rotas e build no SHA final.
 - [ ] Confirmar Preview Vercel READY e testar login, Menu/pesquisa, notificações com RLS, Ajuda, tablets, imagem e impressão em portrait/landscape.
 
