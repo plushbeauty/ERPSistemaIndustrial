@@ -108,3 +108,15 @@
     box-shadow: none !important;
   }
 }
+
+/* Navegação ativa legada: mesmos tokens do contrato global, sem acentos dourados. */
+.erp-global-surface :is(.synqra-sidebar-link.is-active, .admin-global-nav.is-active, .synqra-quick-item.is-active, .erp-module-sidebar-item.is-active, .erp-module-sidebar-subitem.is-active) {
+  background: #087F9D !important;
+  border-color: #087F9D !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.erp-global-surface :is(.synqra-sidebar-link.is-active, .admin-global-nav.is-active, .synqra-quick-item.is-active, .erp-module-sidebar-item.is-active)::before {
+  border-color: #123B50 !important;
+  background-color: #123B50 !important;
+}
