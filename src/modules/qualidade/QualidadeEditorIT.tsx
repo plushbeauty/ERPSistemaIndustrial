@@ -418,8 +418,8 @@ export default function QualidadeEditorIT() {
           <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Cabeçalho Controlado do Documento (Atualizado no Salvamento)</span></h2>
           <div className="space-y-2 p-3">
             <div className="grid gap-2 lg:grid-cols-[160px_minmax(260px,1.6fr)_170px_130px_190px]">
-              <label className={label}>Código IT *<input className={input} required maxLength={50} value={codigo} onChange={event => setCodigo(event.target.value)} placeholder="IT-IJ-001"/></label>
-              <label className={label}>Título do Documento *<input className={input} required maxLength={255} value={titulo} onChange={event => setTitulo(event.target.value)} placeholder="Separação e expedição de pedidos"/></label>
+              <label className={label}>Código IT *<input className={input} required value={codigo} onChange={event => setCodigo(event.target.value)} placeholder="IT-IJ-001"/></label>
+              <label className={label}>Título do Documento *<input className={input} required value={titulo} onChange={event => setTitulo(event.target.value)} placeholder="Separação e expedição de pedidos"/></label>
               <label className={label}>Departamento *<select className={input} required value={departamento} onChange={event => setDepartamento(event.target.value)}>{['QUALIDADE','INJETADOS','EXPEDIÇÃO','ENGENHARIA','PRODUÇÃO','PCP','COMERCIAL','MANUTENÇÃO'].map(item => <option key={item} value={item}>{item}</option>)}</select></label>
               <div className={label}>Status<span className="inline-flex h-[34px] items-center justify-center gap-2 rounded-full bg-emerald-100 px-2 text-[10px] font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{statusLabel}</span></div>
               <label className={label}>Unidade<input className={input} value={empresaNome} readOnly/></label>
@@ -431,7 +431,7 @@ export default function QualidadeEditorIT() {
               <label className={label}>Próxima Revisão / Validade (Auto)<input className={input} readOnly value="Definida na homologação"/></label>
               <label className={label}>Frequência de Treinamento<input className={input} readOnly value="Definida pelo procedimento vigente" title="Consultar o procedimento vigente"/></label>
             </div>
-            <label className={label}>Motivo da alteração<textarea maxLength={1000} value={motivoAlteracao} onChange={event => setMotivoAlteracao(event.target.value)} className="min-h-[68px] w-full rounded-[2px] border border-slate-300 bg-white p-2 text-xs font-normal normal-case outline-none focus:border-[#2D8DB8]" placeholder="Descreva o motivo desta emissão ou revisão."/></label>
+            <label className={label}>Motivo da alteração<textarea value={motivoAlteracao} onChange={event => setMotivoAlteracao(event.target.value)} className="min-h-[68px] w-full rounded-[2px] border border-slate-300 bg-white p-2 text-xs font-normal normal-case outline-none focus:border-[#2D8DB8]" placeholder="Descreva o motivo desta emissão ou revisão."/></label>
             <div className="grid gap-2 md:grid-cols-3">
               <label className={label}>Elaborado por<input className={input} readOnly value={historico[0]?.responsavel || 'Usuário autenticado · Qualidade'}/></label>
               <label className={label}>Revisado por<input className={input} readOnly value="Definido no fluxo de aprovação SGQ"/></label>
