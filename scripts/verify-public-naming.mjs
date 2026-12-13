@@ -21,7 +21,7 @@ const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
 // Varre todas as pastas e arquivos textuais da raiz; node_modules, dist, .git e .vercel ficam fora.
 const scanRoots = fs.readdirSync(root).filter((entry) => !ignored.has(entry))
 const guardFiles = new Set(['scripts/verify-public-naming.mjs'])
-const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.yml', '.yaml', '.html', '.md'])
+const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.jsonc', '.yml', '.yaml', '.html', '.md', '.mdx', '.sql', '.css', '.scss', '.sh', '.toml', '.txt', '.svg', '.xml', '.webmanifest'])
 
 function scanDirectory(dir) {
   if (!fs.existsSync(dir)) return
