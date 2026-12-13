@@ -1796,12 +1796,12 @@
       "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
     },
     {
-      "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
-      "sha": "00552bc84859f23d329205898eea380d8b0cf46c",
+      "path": "src/modules/qualidade/EditorDocumentoSGQ.tsx",
+      "sha": "cebf387c6246fa642d1c5c8df5072631223e0b10",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "revisao": "REV-SGQ-EDITOR-IT-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "ADAPTADOR DE ROTA MIGRADO PARA O MÓDULO CANÔNICO COM ROTAS E FLUXOS PRESERVADOS; REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13."
     },
     {
       "path": "src/modules/qualidade/ControleDocumentosListaMestra.tsx",
