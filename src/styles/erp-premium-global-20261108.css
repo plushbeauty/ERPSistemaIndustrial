@@ -15,7 +15,7 @@
  *    32px — ou seja, o corpo da tela fica fora da régua de 30px usada em Vendas/Estoque.
  * 2) Cada família de página define seu próprio raio (3px, 4px, 18px, 20px), sombra e padding de
  *    célula (px-4 py-3 do Tailwind). O resultado é o desalinhamento entre módulos.
- * 3) O card navy de abertura (.erp-page-intro), as abas ativas douradas (erp-active-gold-20261101),
+ * 3) O card navy de abertura (.erp-page-intro), os estados ativos dourados (contrato anterior erp-active-gold-20261101),
  *    o painel flutuante do tablet, o Portal do Operador, as abas do RPNC e as folhas A4 de
  *    impressão têm contrato próprio e ficam FORA desta folha de propósito.
  *
@@ -427,7 +427,7 @@
   }
 
   /* 4 — o menu do shell não muda de cor por causa da tela aberta. O estado ativo continua
-     dourado (#C9961C), que é o contrato aprovado das abas ativas. */
+     azul institucional (#087F9D), conforme REV-ABAS-AZUIS-GLOBAL-20261213-01. */
   body:has(.rh-page) .erp-horizontal-menu button,
   body:has(.rh-page) button[aria-label*="Menu"],
   body:has(.rh-page) button[title*="Menu"] {
@@ -437,8 +437,8 @@
   }
 
   body:has(.rh-page) .synqra-sidebar-link.is-active {
-    background: #c9961c !important;
-    border-left-color: #a87b12 !important;
+    background: #087f9d !important;
+    border-left-color: #123b50 !important;
     color: #fff !important;
   }
 }
