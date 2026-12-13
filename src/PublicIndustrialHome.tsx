@@ -187,7 +187,7 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
 
 const INTERVALO_SLIDE_MS = 7000
 
-function HeroCarousel() {
+function HeroPrincipal() {
   return (
     <section id="inicio" className="ph-hero ph-hero--principal" aria-label="Imagem principal do SYSNQRA ERP Industrial">
       <img
@@ -237,7 +237,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroCarousel />
+    <HeroPrincipal />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
