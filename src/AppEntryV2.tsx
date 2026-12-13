@@ -288,7 +288,26 @@ const ControleProcessoInjetora = lazyPage(() => import('./pages/pcp/ControleProc
 const ProcessoIndustrialPage = lazyPage(() => import('./pages/ProcessoIndustrialPage'), 'ProcessoIndustrialPage')
 
 function LoadingWorkspace() {
-  return <main role="status" aria-live="polite" style={{ minHeight: '50vh', display: 'grid', placeItems: 'center', color: '#123b50', fontFamily: 'Inter,system-ui,sans-serif' }}>Carregando SYSNQRA ERP INDUSTRIAL…</main>
+  return (
+    <main
+      role="status"
+      aria-live="polite"
+      className="grid min-h-[60vh] place-items-center bg-[#F4F8FA] p-4 font-sans text-[#123B50]"
+    >
+      <div className="w-full max-w-sm rounded-[3px] border border-[#D6E0E7] border-t-4 border-t-[#123B50] bg-white p-6 text-center shadow-sm">
+        <div
+          className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-[3px] border-[#D6E0E7] border-t-[#087F9D]"
+          aria-hidden="true"
+        />
+        <span className="block text-[10px] font-extrabold uppercase tracking-widest text-[#587080]">
+          SYSNQRA ERP INDUSTRIAL
+        </span>
+        <strong className="mt-1 block text-xs font-bold text-[#123B50]">
+          Carregando módulo…
+        </strong>
+      </div>
+    </main>
+  )
 }
 
 // O espaco de trabalho de Compras usa densidade propria; as telas transplantadas do preview vem com essa classe.
