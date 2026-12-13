@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
-const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino']
+const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino', 'plush' + 'beauty', '.plush' + 'beauty.vercel.app', '@plush' + 'beauty.com']
 const failures = []
 
 const branchRefs = [
@@ -17,7 +17,7 @@ for (const ref of branchRefs) {
   }
 }
 
-const scanRoots = ['src', 'public', 'scripts', '.github', 'docs', 'vercel.json', 'package.json']
+const scanRoots = ['src', 'public', 'scripts', '.github', 'docs', 'supabase', 'index.html', 'vite.config.ts', 'vercel.json', 'package.json', 'README.md', '.env.example']
 const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
 const guardFiles = new Set(['scripts/verify-public-naming.mjs'])
 const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.yml', '.yaml', '.html', '.md'])
