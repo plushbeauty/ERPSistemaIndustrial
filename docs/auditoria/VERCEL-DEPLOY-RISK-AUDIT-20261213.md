@@ -1,11 +1,11 @@
 # Auditoria de risco de deploy — SYSNQRA ERP Industrial
 
 **Data:** 2026-12-13  
-**Repositório:** `plushbeauty/ERPSistemaIndustrial`  
+**Repositório:** `SYSNQRA ERP & SGQ INDUSTRIAL`  
 **Projeto Vercel:** `erp-sistema-industrial`  
 **Branch auditada:** `feat/shell-windows11-a4-20261213`  
 **SHA auditado:** `f6f4a66dd5254bf77a0f69b1b79f7d90c7f71043`  
-**PR:** [#383](https://github.com/plushbeauty/ERPSistemaIndustrial/pull/383) — aberta, não mesclada.
+**PR:** #383 — PR #383 — aberta, não mesclada.
 
 ## 1. Falha observada na Vercel
 
@@ -24,7 +24,7 @@ O manifesto oficial de telas também foi sincronizado no commit `f6f4a66` (`chor
 
 ## 3. CI e comandos
 
-GitHub Actions: [ERP Industrial CI #13728](https://github.com/plushbeauty/ERPSistemaIndustrial/actions/runs/49128625477) — **SUCCESS**, SHA `f6f4a66dd5254bf77a0f69b1b79f7d90c7f71043`, job `P0 — Full Release Gate`, 31 etapas concluídas com sucesso.
+GitHub Actions: ERP Industrial CI #13728 — execução CI #49128625477 — **SUCCESS**, SHA `f6f4a66dd5254bf77a0f69b1b79f7d90c7f71043`, job `P0 — Full Release Gate`, 31 etapas concluídas com sucesso.
 
 Etapas aprovadas: instalação determinística Node 24/npm ci, lockfile, configuração Vercel, política CI, linhagem de release, contratos tenant/reset, lock de telas oficiais, SQL migrations, autenticação Master, nomenclatura pública, ambiente e guard Supabase, integridade do deploy, TypeScript, ESLint, auditorias global/brutal/interações, lazy imports, build de produção, saída do build, rotas, regressões do tablet Qualidade e shell horizontal, assets de logo, lock UI aprovado e política de segurança.
 
