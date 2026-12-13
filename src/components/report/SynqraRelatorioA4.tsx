@@ -1,3 +1,8 @@
+/**
+ * SYSNQRA ERP INDUSTRIAL — renderizador de relatórios A4 com orientação explícita.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-SYNQRA-RELATORIO-A4-LANDSCAPE-20261213-01
+ */
 /*
  * SYSNQRA ERP INDUSTRIAL — folha A4 do relatório profissional
  * @AUTOR: FernandoSch
