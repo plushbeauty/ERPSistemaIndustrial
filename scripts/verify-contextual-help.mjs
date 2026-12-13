@@ -1,14 +1,17 @@
 import { readFileSync } from 'node:fs'
 
 const shell = readFileSync('src/components/layout/ERPHorizontalShell.tsx', 'utf8')
+const globalHelp = readFileSync('src/GlobalHelp.tsx', 'utf8')
+const helpCss = readFileSync('src/styles/global-help.css', 'utf8')
 const catalog = readFileSync('src/help/contextualHelpCatalog.ts', 'utf8')
 const center = readFileSync('src/pages/CentralAjuda.tsx', 'utf8')
 const app = readFileSync('src/AppEntryV2.tsx', 'utf8')
 const login = readFileSync('src/IndustrialLoginDirect.tsx', 'utf8')
 
 const checks = [
-  [shell.includes('resolveContextualHelp(pathname)'), 'A ajuda global deve resolver o conteúdo pela rota ativa.'],
-  [shell.includes('aria-label={`Ajuda contextual:') && shell.includes('erp-help-floating-button') && shell.includes('Campos e preenchimento') && shell.includes('Botões e ações'), 'O painel global deve explicar finalidade, passos, campos e ações.'],
+  [shell.includes('erp-taskbar-help-button') && shell.includes('GlobalHelp open={helpOpen}'), 'O botão Ajuda integrado à barra inferior deve abrir o painel global.'],
+  [globalHelp.includes('global-help-panel') && globalHelp.includes('erp-ai-help') && globalHelp.includes('onOpenChange(false)') && !globalHelp.includes('global-help-button'), 'A Ajuda IA preserva o painel, a função de assistência e o fechamento sem botão flutuante.'],
+  [helpCss.includes('bottom:42px') && helpCss.includes('z-index:50') && !helpCss.includes('.global-help-button'), 'O painel abre para cima da taskbar e não possui CSS de botão flutuante.'],
   [shell.includes("navigate('/pageprincipal/ajuda')"), 'O atalho deve abrir a rota real da Central de Ajuda.'],
   [catalog.includes('export function resolveContextualHelp') && (catalog.match(/verified: true/g) ?? []).length >= 15, 'O catálogo deve conter pelo menos 15 orientações de rotas identificadas.'],
   [catalog.includes('verified: false') && catalog.includes('validação técnica'), 'Rotas sem conteúdo validado devem ser identificadas como pendentes, sem inventar instruções.'],
@@ -22,4 +25,4 @@ const checks = [
 const failures = checks.filter(([ok]) => !ok)
 for (const [ok, message] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} — ${message}`)
 if (failures.length) process.exit(1)
-console.log('Contextual help contract passed.')
+console.log('Help contract passed — Ajuda IA integrada à taskbar, sem gatilho flutuante.')
