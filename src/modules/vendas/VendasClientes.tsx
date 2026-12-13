@@ -1,15 +1,18 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
+ * @DATA_REVISAO: 2026-12-13
+ * @FINALIDADE: Gerenciar clientes, dados fiscais/comerciais, De/Para de produtos e transportadoras vinculadas.
+ * @REVISAO: REV-VENDAS-CLIENTES-PAGINACAO-20261213-01 — paginação de consultas, filtros e organização canônica do módulo.
  * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Building2, Check, MapPin, Pencil, Plus, RefreshCw, Search, Trash2, Truck, UserRound } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import EntityCodeLookup, { type LookupRecord } from '../components/industrial/EntityCodeLookup'
-import VendasLayout from './VendasLayout'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import EntityCodeLookup, { type LookupRecord } from '../../components/industrial/EntityCodeLookup'
+import VendasLayout from '../../pages/VendasLayout'
 
 type Client = {
   id: string
@@ -99,7 +102,7 @@ const empty = (): Form => ({
   ativo: true,
 })
 
-const baseInput = 'h-[28px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-[10px] font-normal text-slate-900 outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-100'
+const baseInput = 'h-[34px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-[10px] font-normal text-slate-900 outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-100'
 const shortInput = baseInput + ' max-w-[110px]'
 function HelpTip({ text }: { text: string }) {
   const [open, setOpen] = useState(false)
@@ -169,6 +172,8 @@ export default function VendasClientes() {
   const [transportadoraForm, setTransportadoraForm] = useState({ codigo: '', razao_social: '', cnpj: '', ie: '', telefone: '', cidade: '', uf: '' })
   const [mappings, setMappings] = useState<DePara[]>([])
   const [query, setQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'TODOS' | 'ATIVO' | 'INATIVO'>('TODOS')
+  const [currentPage, setCurrentPage] = useState(1)
   const [selected, setSelected] = useState<string | null>(null)
   const [form, setForm] = useState<Form>(empty())
   const [open, setOpen] = useState(false)
@@ -193,22 +198,19 @@ export default function VendasClientes() {
       setEmpresa(empresaId)
 
       const [clients, productsResult, mappingsResult, priceTablesResult, transportadorasResult, clientTransportResult] = await Promise.all([
-        supabase.from('erp_clientes').select('id,codigo,nome,nome_fantasia,documento,inscricao_estadual,inscricao_municipal,tipo_pessoa,regime_tributario,contato_nome,email,email_nfe,telefone,whatsapp,cep,endereco,numero,complemento,bairro,cidade,estado,tipo_cliente,tabela_preco_id,desconto_padrao_percentual,ativo').eq('empresa_id', empresaId).order('nome'),
+        fetchAllPages<Client>((from,to)=>supabase.from('erp_clientes').select('id,codigo,nome,nome_fantasia,documento,inscricao_estadual,inscricao_municipal,tipo_pessoa,regime_tributario,contato_nome,email,email_nfe,telefone,whatsapp,cep,endereco,numero,complemento,bairro,cidade,estado,tipo_cliente,tabela_preco_id,desconto_padrao_percentual,ativo',{count:'exact'}).eq('empresa_id', empresaId).order('nome').range(from,to)),
         fetchAllPages<Product>((from,to)=>supabase.from('erp_produtos').select('id,codigo,nome,descricao,estoque_atual',{count:'exact'}).eq('empresa_id', empresaId).eq('ativo', true).order('codigo').range(from,to)),
-        supabase.from('erp_vendas_depara_produtos').select('id,cliente_id,produto_id,codigo_interno,codigo_cliente,dimensoes,canal,molde,ativo').eq('empresa_id', empresaId).eq('ativo', true).order('codigo_cliente'),
-        supabase.from('erp_tabelas_preco').select('id,codigo,nome').eq('empresa_id', empresaId).eq('ativo', true).order('nome'),
-        supabase.from('erp_transportadoras').select('id,codigo,razao_social,cnpj,ie,telefone,cidade,uf,ativo').eq('empresa_id', empresaId).eq('ativo', true).order('razao_social'),
-        supabase.from('erp_cliente_transportadoras').select('id,cliente_id,transportadora_id').eq('empresa_id', empresaId),
+        fetchAllPages<DePara>((from,to)=>supabase.from('erp_vendas_depara_produtos').select('id,cliente_id,produto_id,codigo_interno,codigo_cliente,dimensoes,canal,molde,ativo',{count:'exact'}).eq('empresa_id', empresaId).eq('ativo', true).order('codigo_cliente').range(from,to)),
+        fetchAllPages<PriceTable>((from,to)=>supabase.from('erp_tabelas_preco').select('id,codigo,nome',{count:'exact'}).eq('empresa_id', empresaId).eq('ativo', true).order('nome').range(from,to)),
+        fetchAllPages<Transportadora>((from,to)=>supabase.from('erp_transportadoras').select('id,codigo,razao_social,cnpj,ie,telefone,cidade,uf,ativo',{count:'exact'}).eq('empresa_id', empresaId).eq('ativo', true).order('razao_social').range(from,to)),
+        fetchAllPages<ClientTransportLink>((from,to)=>supabase.from('erp_cliente_transportadoras').select('id,cliente_id,transportadora_id',{count:'exact'}).eq('empresa_id', empresaId).order('cliente_id').range(from,to)),
       ])
-      if (clients.error) throw clients.error
-      setRows((clients.data ?? []) as Client[])
+      setRows(clients)
       setProducts(productsResult)
-      setMappings((mappingsResult.data ?? []) as DePara[])
-      setPriceTables((priceTablesResult.data ?? []) as PriceTable[])
-      if (transportadorasResult.error) throw transportadorasResult.error
-      if (clientTransportResult.error) throw clientTransportResult.error
-      setTransportadoras((transportadorasResult.data ?? []) as Transportadora[])
-      setClientTransportLinks((clientTransportResult.data ?? []) as ClientTransportLink[])
+      setMappings(mappingsResult)
+      setPriceTables(priceTablesResult)
+      setTransportadoras(transportadorasResult)
+      setClientTransportLinks(clientTransportResult)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Falha ao carregar clientes.')
     } finally {
@@ -220,8 +222,17 @@ export default function VendasClientes() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return rows.filter(row => !q || [row.codigo, row.nome, row.nome_fantasia, row.documento, row.email].filter(Boolean).join(' ').toLowerCase().includes(q))
-  }, [rows, query])
+    return rows.filter(row => {
+      const matchesQuery = !q || [row.codigo, row.nome, row.nome_fantasia, row.documento, row.email].filter(Boolean).join(' ').toLowerCase().includes(q)
+      const matchesStatus = statusFilter === 'TODOS' || (statusFilter === 'ATIVO' ? row.ativo : !row.ativo)
+      return matchesQuery && matchesStatus
+    })
+  }, [rows, query, statusFilter])
+
+  const pageSize = 25
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const visiblePage = Math.min(currentPage, pageCount)
+  const pageRows = filtered.slice((visiblePage - 1) * pageSize, visiblePage * pageSize)
 
   const selectedClient = rows.find(row => row.id === selected) ?? null
   const productRecords = products.map(product => ({ id: product.id, codigo: product.codigo, nome: product.nome, descricao: product.descricao ?? undefined }))
@@ -489,7 +500,7 @@ export default function VendasClientes() {
   ] as const
 
   return (
-    <VendasLayout title="" subtitle="" onRefresh={() => void load()} showStatusCards={false}>
+    <VendasLayout title="Clientes" subtitle="Cadastro comercial, fiscal, de preços e transportadoras vinculadas à empresa atual." onRefresh={() => void load()} showStatusCards={false}>
       <main className="sales-workspace sales-detail">
         <div className="mx-auto max-w-[1700px] space-y-3">
           <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
@@ -597,16 +608,24 @@ export default function VendasClientes() {
           <section className="border border-slate-200 bg-white">
             <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-2 py-1">
               <Search size={13} className="text-sky-700"/>
-              <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Pesquisar por código, razão social, CNPJ ou e-mail" className="h-[28px] min-w-0 flex-1 border-0 bg-transparent px-1 text-[10px] outline-none"/>
+              <input value={query} onChange={event => { setQuery(event.target.value); setCurrentPage(1) }} placeholder="Pesquisar por código, razão social, CNPJ ou e-mail" aria-label="Pesquisar clientes" className="h-[34px] min-w-0 flex-1 border-0 bg-transparent px-1 text-[10px] outline-none"/><select aria-label="Filtrar clientes por status" value={statusFilter} onChange={event => { setStatusFilter(event.target.value as typeof statusFilter); setCurrentPage(1) }} className="h-[34px] border border-slate-300 bg-white px-2 text-[10px] text-slate-700"><option value="TODOS">Todos os status</option><option value="ATIVO">Ativos</option><option value="INATIVO">Inativos</option></select>
               <HelpTip text="Digite parte do código, razão social, CNPJ ou e-mail. A grade abaixo filtra os clientes já cadastrados na empresa atual." />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-[10px]">
                 <thead className="bg-slate-100"><tr className="h-7 text-left font-semibold"><th className="px-2">Código</th><th className="px-2">Razão Social / Nome</th><th className="px-2">CNPJ / CPF</th><th className="px-2">Contato</th><th className="px-2">Cidade/UF</th><th className="px-2">Status</th></tr></thead>
-                <tbody>{filtered.map(row => <tr key={row.id} onClick={() => { setSelected(row.id); if (!open) edit(row) }} className={'h-7 cursor-pointer border-t border-slate-200 ' + (selected === row.id ? 'bg-sky-50' : 'hover:bg-slate-50')}><td className="px-2 font-mono">{row.codigo ?? '—'}</td><td className="px-2">{row.nome}<span className="ml-2 text-slate-500">{row.nome_fantasia ?? ''}</span></td><td className="px-2">{row.documento ?? '—'}</td><td className="px-2">{row.contato_nome ?? '—'}</td><td className="px-2">{[row.cidade, row.estado].filter(Boolean).join(' / ') || '—'}</td><td className={row.ativo ? 'px-2 text-emerald-700' : 'px-2 text-rose-700'}>{row.ativo ? 'ATIVO' : 'INATIVO'}</td></tr>)}</tbody>
+                <tbody>{pageRows.map(row => <tr key={row.id} onClick={() => { setSelected(row.id); if (!open) edit(row) }} className={'h-7 cursor-pointer border-t border-slate-200 ' + (selected === row.id ? 'bg-sky-50' : 'hover:bg-slate-50')}><td className="px-2 font-mono">{row.codigo ?? '—'}</td><td className="px-2">{row.nome}<span className="ml-2 text-slate-500">{row.nome_fantasia ?? ''}</span></td><td className="px-2">{row.documento ?? '—'}</td><td className="px-2">{row.contato_nome ?? '—'}</td><td className="px-2">{[row.cidade, row.estado].filter(Boolean).join(' / ') || '—'}</td><td className={row.ativo ? 'px-2 text-emerald-700' : 'px-2 text-rose-700'}>{row.ativo ? 'ATIVO' : 'INATIVO'}</td></tr>)}</tbody>
               </table>
             </div>
             {!busy && !filtered.length && <p className="p-6 text-center text-[10px] text-slate-500">Nenhum cliente encontrado.</p>}
+            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-2 py-2 text-[10px] text-slate-600">
+              <span>{filtered.length ? `Exibindo ${(visiblePage - 1) * pageSize + 1}–${Math.min(visiblePage * pageSize, filtered.length)} de ${filtered.length} clientes` : '0 clientes'}</span>
+              <div className="flex items-center gap-2">
+                <button type="button" disabled={visiblePage <= 1 || busy} onClick={() => setCurrentPage(Math.max(1, visiblePage - 1))} className="erp-standard-button disabled:opacity-40">ANTERIOR</button>
+                <span>Página {visiblePage} de {pageCount}</span>
+                <button type="button" disabled={visiblePage >= pageCount || busy} onClick={() => setCurrentPage(Math.min(pageCount, visiblePage + 1))} className="erp-standard-button disabled:opacity-40">PRÓXIMA</button>
+              </div>
+            </footer>
           </section>
         </div>
       </main>

@@ -48,3 +48,39 @@
 - Validar type-check, lint, auditorias, imports lazy, rotas, build, CI e Vercel Preview.
 - Testar visualmente a rota no Preview autenticado.
 - Continuar Vendas tela por tela. Não marcar UI-010 nem o módulo como concluídos até fechar toda a fila.
+
+
+## 5. Segunda tela auditada: VendasClientes
+
+**Rota principal:** `/pageprincipal/vendas/clientes`  
+**Alias preservado:** `/pageprincipal/cadastros/clientes`  
+**Origem:** `src/pages/VendasClientes.tsx`  
+**Destino:** `src/modules/vendas/VendasClientes.tsx`  
+**Revisão:** `REV-VENDAS-CLIENTES-PAGINACAO-20261213-01`
+
+### Comparação funcional
+- Cadastro com dados fiscais, contato, endereço, condição comercial/tabela de preço, De/Para de produto e transportadoras é uma tela de cadastro mestre; não deve ser confundida com CRM de leads/oportunidades nem com pedidos.
+- Foram mantidas as seis abas e as integrações públicas de consulta CNPJ/CEP; elas apenas preenchem sugestões e exigem conferência humana.
+- A listagem agora filtra por texto e status e apresenta paginação de 25 registros.
+- As seis fontes consultadas (clientes, produtos, De/Para, tabelas de preço, transportadoras e vínculos) usam `fetchAllPages`, com escopo da empresa ativa e ordenação estável, eliminando a dependência de uma única página REST.
+
+### Segurança e banco
+- `erp_current_empresa_id()` é obtido antes das consultas; todas as leituras e gravações mantêm `empresa_id`.
+- A migration `20260916174000_harden_erp_operational_rbac_permissions.sql` define RLS de clientes com permissões separadas de visualizar, criar, editar e excluir.
+- A migration `20261002160000_vendas_transportadoras_pedido_padrao.sql` define RLS de transportadoras e vínculos com permissões `sales.read`, `sales.create`, `sales.update` e `sales.cancel`.
+- A migration `20260927083000_vendas_order_reservation_flow.sql` registra policies de De/Para com isolamento por empresa. Não foi identificada nessa migration uma permissão granular por ação para De/Para; revalidar todas as migrations e o banco remoto antes de considerar esse controle suficiente.
+- A exclusão de cliente permanece uma operação física protegida por RLS. Antes de recomendar uso operacional, verificar FKs/histórico no banco remoto; não transformar em exclusão lógica sem confirmar permissão e contrato.
+
+### Lacunas encontradas e não mascaradas
+1. O cadastro de transportadora e a criação do vínculo são duas gravações separadas; se a segunda falhar, pode permanecer transportadora sem vínculo. Exige RPC transacional antes de ser considerado fluxo atômico.
+2. As permissões de ação não são pré-consultadas para ocultar/desabilitar botões; o banco/RLS é a barreira efetiva. Melhorar feedback de permissão sem duplicar a regra de autorização no cliente.
+3. Conferir no banco remoto as FKs que impedem exclusão de cliente já utilizado em pedido, nota, RNC ou outra transação.
+4. Validar limites de caracteres de todos os campos com o schema ativo; esta migração não alterou colunas.
+5. Inspecionar a rota no Preview autenticado para validar cabeçalho, responsividade e as seis abas.
+
+### Alterações realizadas
+- Migração estrutural para `src/modules/vendas/VendasClientes.tsx`.
+- Rotas e aliases preservados em `src/AppEntryV2.tsx`.
+- Manifesto oficial atualizado com SHA Git real do arquivo movido.
+- Controles de formulário e pesquisa alinhados ao alvo de 34px; adicionados filtro de status e paginação.
+- Nenhuma migration, policy, RPC ou tabela foi alterada.
