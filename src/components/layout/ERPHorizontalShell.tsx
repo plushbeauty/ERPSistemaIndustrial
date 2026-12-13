@@ -8,7 +8,7 @@ import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuM
 import SectorTabletModal from '../tablet/SectorTabletModal'
 import type { SectorTabletKey } from '../tablet'
 import { resolvePageIntro } from './pageIntroCatalog'
-import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
+import GlobalHelp from '../../GlobalHelp'
 
 type SectorNotification = { id: string; titulo: string; mensagem: string; rota_destino: string | null; lida: boolean; created_at: string }
 
@@ -355,8 +355,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     go(item.route)
   }
 
-  const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
+  const introModule = current?.label === 'Sistema SGQ' ? 'Qualidade' : current?.label
   const tituloDaTela = resolvePageIntro(pathname)?.title ?? menuLeafLabel ?? 'Central de Comando Industrial'
   useEffect(() => {
     document.title = ['SYSNQRA ERP', sessionEmpresa, introModule, tituloDaTela].filter(Boolean).join(' · ')
@@ -450,27 +450,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             </section>}
             <button type="button" className="erp-taskbar-icon-button" aria-label="Notificações" title="Notificações da empresa ativa" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen(value => !value); setStartMenuOpen(false); setHelpOpen(false) }}><Bell size={16} /><span className="erp-taskbar-unread">{notifications.filter(item => !item.lida).length || ''}</span></button>
           </div>
-          <button type="button" className="erp-taskbar-help-button" title="Ajuda da tela atual" aria-label="Abrir ajuda da tela atual" aria-expanded={helpOpen} onClick={() => { setHelpOpen(value => !value); setStartMenuOpen(false); setNotificationsOpen(false) }}><CircleHelp size={16} /><span>Ajuda</span></button>
+          <button type="button" className="erp-taskbar-help-button" title="Ajuda IA e documentação" aria-label="Abrir Ajuda IA" aria-expanded={helpOpen} onClick={() => { setHelpOpen(value => !value); setStartMenuOpen(false); setNotificationsOpen(false) }}><Bot size={16} /><span>Ajuda</span></button>
           <span className="erp-taskbar-company" title={sessionEmpresa || 'Empresa ativa'}>{sessionEmpresa || 'Empresa ativa'}</span>
           <time className="erp-taskbar-clock" dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
         </div>
       </footer>
 
-      <div className="erp-help-assistant">
-        {helpOpen && <section className="erp-help-assistant-panel" role="dialog" aria-label={`Ajuda contextual: ${contextualHelp.title}`} aria-modal="false">
-          <header><div className="erp-help-avatar"><Bot size={17}/></div><div><strong>Assistente SYSNQRA</strong><small>Ajuda desta tela</small></div><button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)}><X size={16}/></button></header>
-          <div className="erp-help-assistant-content">
-            <h2>{contextualHelp.title}</h2><p>{contextualHelp.purpose}</p>
-            <strong>Como usar</strong><ol>{contextualHelp.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-            <strong>Campos e preenchimento</strong><ul>{contextualHelp.fields.map((field, index) => <li key={index}>{field}</li>)}</ul>
-            {contextualHelp.buttons?.length ? <><strong>Botões e ações</strong><ul>{contextualHelp.buttons.map((button, index) => <li key={index}>{button}</li>)}</ul></> : null}
-            {contextualHelp.tips?.length ? <><strong>Cuidados importantes</strong><ul>{contextualHelp.tips.map((tip, index) => <li key={index}>{tip}</li>)}</ul></> : null}
-            <small className="erp-help-status">{contextualHelp.verified ? 'Orientação cadastrada para esta rotina' : 'Orientação pendente de validação específica'} · {pathname}</small>
-            <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
-          </div>
-        </section>}
-
-      </div>
+      <GlobalHelp open={helpOpen} onOpenChange={setHelpOpen} />
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
       <SectorTabletModal sectorKey={sectorTabletKey} onClose={() => setSectorTabletKey(null)} onNavigate={(route) => { setSectorTabletKey(null); go(route) }} />
@@ -547,7 +533,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-horizontal-workspace input:focus,.erp-horizontal-workspace select:focus,.erp-horizontal-workspace textarea:focus{border-color:#2d8db8;outline-color:#2d8db8;box-shadow:0 0 0 2px rgba(45,141,184,.12)}
         .erp-horizontal-workspace-compact h1{font-size:18px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact h2{font-size:15px!important;line-height:1.25!important;font-weight:500!important}.erp-horizontal-workspace-compact h3{font-size:13px!important;line-height:1.3!important;font-weight:500!important}
         .erp-horizontal-workspace-compact p{font-size:10px!important;line-height:1.4!important}.erp-horizontal-workspace-compact table{font-size:10px!important}.erp-horizontal-workspace-compact tbody td{font-size:10px!important;line-height:1.25!important}.erp-horizontal-workspace-compact thead th{font-size:9px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact button{font-size:10px}.erp-horizontal-workspace-compact label{font-size:9px}.erp-horizontal-workspace-compact input,.erp-horizontal-workspace-compact select,.erp-horizontal-workspace-compact textarea{font-size:10px}
-        @media print{@page{size:A4;margin:12mm}.erp-windows-topbar,.print-hidden{display:none!important}.erp-horizontal-shell,.erp-horizontal-workspace{min-height:0!important;background:#fff!important;padding:0!important}.erp-horizontal-workspace *{box-shadow:none!important;backdrop-filter:none!important}thead{display:table-header-group}tr{break-inside:avoid}}
+        @media print{@page{size:A4 portrait;margin:12mm 14mm}.erp-windows-topbar,.print-hidden{display:none!important}.erp-horizontal-shell,.erp-horizontal-workspace{min-height:0!important;background:#fff!important;padding:0!important}.erp-horizontal-workspace *{box-shadow:none!important;backdrop-filter:none!important}thead{display:table-header-group}tr{break-inside:avoid}}
         @media(max-width:900px){.erp-windows-topbar{grid-template-columns:auto minmax(110px,170px) minmax(140px,1fr) auto;gap:6px;padding:0 6px}.erp-windows-session{gap:5px}.erp-windows-session time{font-size:9px}.erp-windows-user{max-width:120px;padding-left:5px}.erp-windows-system-title strong{font-size:11px}}
         @media(max-width:650px){.erp-windows-topbar{height:48px;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.erp-windows-quick-search{display:none}.erp-windows-system-title{align-items:flex-start;text-align:left}.erp-windows-system-title strong{font-size:10px;letter-spacing:0}.erp-windows-system-title span{font-size:8px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px}.erp-windows-user span{display:none}}
         @media(prefers-reduced-motion:reduce){.erp-windows-start-menu{transition:none!important}}
