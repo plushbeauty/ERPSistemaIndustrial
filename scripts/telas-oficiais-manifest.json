@@ -1173,11 +1173,11 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "c0589564d47db802fd0ad5949400bdf80fe5b8c0",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco; REV-ABAS-AZUIS-GLOBAL-20261213-01 — estado ativo azul e texto branco.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; regras de dados e rotas preservadas."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
@@ -1277,11 +1277,11 @@
     },
     {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
-      "sha": "5033eee99311a5b03b19aeb6ff5d6dcf77d810f5",
+      "sha": "030dcb763b0f502958e13805b4d0c3e89dcdd970",
       "autor": "FernandoSch",
-      "revisao": "REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ORDEM EXPLICITA DO PROPRIETARIO EM 2026-11-08 — \"veja o FMEA para vc fazer FMEA E Plano de Controle juntos ok e Mapa de Processo ... ai vc junta e elemina os outros\""
+      "revisao": "REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code; REV-ABAS-AZUIS-GLOBAL-20261213-01 — estado ativo azul e texto branco.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; regras de dados e rotas preservadas."
     },
     {
       "path": "src/pages/qualidade/GEDDocumentos.tsx",
