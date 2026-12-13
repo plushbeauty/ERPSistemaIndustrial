@@ -399,9 +399,9 @@ export default function CertificadoQualidade() {
         @media print{
           body *{visibility:hidden!important}
           .cq-print,.cq-print *{visibility:visible!important}
-          .cq-print{display:block!important;position:absolute!important;inset:0!important;width:100%!important;padding:0!important;background:#fff!important}
+          .cq-print{display:block!important;position:absolute!important;inset:0!important;width:100%!important;max-width:182mm!important;margin:0 auto!important;box-sizing:border-box!important;padding:0!important;background:#fff!important}
           .cq-no-print{display:none!important}
-          .cq-print table{width:100%;border-collapse:collapse}
+          .cq-print table{width:100%;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;border-collapse:collapse}
           .cq-print th,.cq-print td{border:1px solid #94a3b8;padding:6px;text-align:left;font-size:10px}
         }
       `}</style>
