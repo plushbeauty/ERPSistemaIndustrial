@@ -17,7 +17,8 @@ for (const ref of branchRefs) {
   }
 }
 
-const scanRoots = ['src', 'public', 'scripts', '.github', 'docs', 'supabase', 'index.html', 'vite.config.ts', 'vercel.json', 'package.json', 'README.md', '.env.example', 'cors-options-test.js']
+// Varre todas as pastas e arquivos textuais da raiz; node_modules, dist, .git e .vercel ficam fora.
+const scanRoots = fs.readdirSync(root).filter((entry) => !ignored.has(entry))
 const ignored = new Set(['node_modules', 'dist', '.git', '.vercel'])
 const guardFiles = new Set(['scripts/verify-public-naming.mjs'])
 const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.yml', '.yaml', '.html', '.md'])
@@ -44,7 +45,7 @@ function scanFile(file) {
 for (const target of scanRoots) {
   const full = path.join(root, target)
   if (fs.existsSync(full) && fs.statSync(full).isDirectory()) scanDirectory(full)
-  else if (fs.existsSync(full)) scanFile(full)
+  else if (fs.existsSync(full) && (extensions.has(path.extname(target).toLowerCase()) || target === '.env.example')) scanFile(full)
 }
 
 if (failures.length) {
