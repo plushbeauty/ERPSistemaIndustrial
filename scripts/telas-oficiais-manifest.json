@@ -1181,7 +1181,7 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "c8c1e1d8ff439a34ed89cbb9cd43346973c6c50f",
+      "sha": "ecf6479fcb1ad0d627d3c3175d6976e2964384ea",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1573,11 +1573,11 @@
     },
     {
       "path": "src/pages/RHIndustrial.tsx",
-      "sha": "4e8bcbea25e53102911025fc3f150c8104554462",
+      "sha": "49bca67d8b0cdd18d105b941ea607dadd3197e37",
       "autor": "FernandoSch",
-      "revisao": "REV-RH-ROTAS-FUNCIONARIOS-20261110-02 — abertura da aba Funcionários pela rota dedicada, campos e grid alinhados ao wireframe de 40px/48px; rotas de RH operacional preservadas.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "REVISÃO EXPLICITAMENTE SOLICITADA PELO PROPRIETÁRIO EM 2026-11-10; não restaurar interface legada. Validação CI/E2E pendente."
+      "revisao": "REV-ABAS-AZUIS-RH-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/RHSubmodules.tsx",
@@ -1741,7 +1741,7 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "a6de8acf7334dd7f33fd121f827afd13e1acefa8",
+      "sha": "1cea403fbb0a70ae2c919907826708a15cfb6841",
       "autor": "FernandoSch",
       "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "20e71eaf49071df61c0630701d083fa4e365bc7b",
+      "sha": "8429c0038c522b0eb02816b1abfbbb401effa91d",
       "autor": "FernandoSch",
       "revisao": "REV-SHELL-WINDOWS11-TASKBAR-20261213-01",
       "aprovadaEm": "2026-12-13",
