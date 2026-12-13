@@ -5808,7 +5808,7 @@ select s.empresa_id, s.codigo, s.titulo, s.descricao, s.setor, s.modulo, s.tipo,
      'Nenhuma',
      'docs/ERP-CENTRAL-ERROS-PENDENCIAS.md, item ERP-2026-003 (paginação feita; concorrência e estado de conexão ainda sem prova autenticada).',360),
 
-    (null,'AGR-006','Pente fino responsivo mobile-first em todas as telas',
+    (null,'AGR-006','revisão responsiva responsivo mobile-first em todas as telas',
      'Ordem dele: o sistema é usado em tablet de chão de fábrica e em painel; nenhum módulo pode quebrar em 768px.',
      'interface','Global','melhoria','media','pendente',
      'SYSNQRA','Tarefa #140',

@@ -1565,11 +1565,11 @@
     },
     {
       "path": "src/pages/RecuperarSenha.tsx",
-      "sha": "835dfa3f7725fff1e35d930a33e4141085e53df4",
+      "sha": "862bcd5628abfa0186fc28db21b65a4febd5b26e",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-RECUPERACAO-URL-DINAMICA-20261213-01 — redirectTo usa origem canônica dinâmica, sem host fixo",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "ALTERAÇÃO DE REDIRECT DINÂMICO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; hash Git blob SHA real recalculado."
     },
     {
       "path": "src/pages/RHIndustrial.tsx",
