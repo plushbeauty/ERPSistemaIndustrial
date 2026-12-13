@@ -661,11 +661,11 @@
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
-      "sha": "0b096bf561089163f67b5c25df70fe5ce33e49b3",
+      "sha": "7136b969c243e480fe99071a8b1470dd35e7cfbe",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.; REV-ABAS-AZUIS-GLOBAL-20261213-01 — remove ênfase laranja não semântica.",
       "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; consultas e regras de negócio preservadas."
     },
     {
       "path": "src/pages/DiretoriaDashboard.tsx",
@@ -749,11 +749,11 @@
     },
     {
       "path": "src/pages/EstoqueCurvaABC.tsx",
-      "sha": "118aab132182a86a97bf274324785a89175e8e51",
+      "sha": "487f9cc2bb6754488d22b2278275292ccd8d6892",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+      "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).; REV-ABAS-AZUIS-GLOBAL-20261213-01 — remove ênfase laranja não semântica.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; consultas e regras de negócio preservadas."
     },
     {
       "path": "src/pages/EstoqueEtiquetas.tsx",
