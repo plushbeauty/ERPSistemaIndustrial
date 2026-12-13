@@ -523,7 +523,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-menu-search{margin:9px 10px 7px;flex:0 0 30px}
         .erp-windows-menu-list{padding:0 6px 8px;overflow:auto;min-height:0}
         .erp-windows-menu-row{min-height:34px;display:flex;align-items:center;border:1px solid transparent}
-        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}
+        .erp-windows-menu-row.is-active{background:#087F9D;border-color:#0B6C86;color:#fff}.erp-windows-menu-row.is-active .erp-windows-menu-main,.erp-windows-menu-row.is-active .erp-windows-menu-expand{color:#fff}
         .erp-windows-menu-main{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:9px;padding:0 8px;border:0;background:transparent;text-align:left;color:#1e293b;font-size:11px;cursor:pointer}
         .erp-windows-menu-main span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .erp-windows-menu-main:hover,.erp-windows-menu-expand:hover{background:#f1f5f9}
@@ -531,7 +531,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-menu-children{margin:0 0 4px 24px;padding:2px 0 2px 8px;border-left:1px solid #cbd5e1}
         .erp-windows-menu-children button{display:flex;align-items:center;gap:8px;width:100%;min-height:29px;padding:5px 8px;border:0;background:#fff;text-align:left;color:#334155;font-size:10px;cursor:pointer}
         .erp-windows-menu-children button>svg{flex:0 0 auto}.erp-windows-menu-children button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .erp-windows-menu-children button:hover,.erp-windows-menu-children button.is-active{background:#eaf5f8;color:#123b50}
+        .erp-windows-menu-children button:hover{background:#eaf5f8;color:#123b50}.erp-windows-menu-children button.is-active{background:#087F9D;color:#fff;font-weight:700}.erp-windows-menu-children button.is-active *{color:#fff}
         .erp-windows-menu-children button.is-rfq-active{background:#1d5fd1!important;border-color:#1d5fd1!important;color:#fff!important;font-weight:800;box-shadow:inset 3px 0 #0b2545}
         .erp-windows-no-results{margin:12px 8px;font-size:10px;color:#64748b}
         .erp-windows-start-footer{min-height:38px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:10px;color:#334155}
