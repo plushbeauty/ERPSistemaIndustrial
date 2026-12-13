@@ -108,6 +108,8 @@ import path from 'node:path'
  * Revisao 2026-12-09 (recuperacao de telas arquivadas): por ordem do proprietario, foram restaurados
  * Ano Fiscal, Auditoria Documental, Roteiro/BOM, Retificacao Financeira e Cadastro de Moldes; o catalogo
  * Financeiro ganhou a rota de retificacao auditavel. Hashes atualizados somente para os arquivos autorizados.
+ * Revisao 2026-12-13 (origem dinamica do formulario de contato): ordem explicita para remover hosts publicos fixos.
+ * Contato usa window.location.origin no retorno _next; hash real recalculado e registrado no manifesto.
  * Revisao 2026-12-13 (shell Windows 11, imagem principal e A4): ordem expressa do proprietario para
  * topbar 44px, taskbar inferior 42px, notificacoes reais, Ajuda pela taskbar, estados ativos azuis e
  * impressao A4 com margens 12mm/14mm; portrait por padrao e landscape somente quando o relatorio declara
@@ -127,7 +129,7 @@ const oficiais = [
   { path: 'src/styles/planos-industrial-20261106.css', sha: '8a423e0192a414234bc95a580db80191c9ed2e82', label: 'Publica / estilos da tela /planos refeita nas cores do sistema (REV-PLANOS-SISTEMA-20261106-01)' },
   { path: 'src/pages/CadastroEmpresa.tsx', sha: '817720a7fc7383b1407ee474ec2f2db4c61620a8', label: 'Publica / Cadastro da empresa' },
   { path: 'src/pages/Blog.tsx', sha: '229522390ca8e3ea52e3609fea681cd1a7396221', label: 'Publica / Blog' },
-  { path: 'src/pages/Contato.tsx', sha: '9f3db9706b956a21d884ce581e3f397cc1fd2775', label: 'Publica / Contato' },
+  { path: 'src/pages/Contato.tsx', sha: '9d7c2e9e4c31863ad9223406c5352f7676ec49dd', label: 'Publica / Contato — retorno dinâmico por window.location.origin (REV-CONTATO-ORIGEM-DINAMICA-20261213-01)' },
   { path: 'src/IndustrialLoginDirect.tsx', sha: '7a7e866839eea90522108173468efb350fb54f13', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados)' },
   { path: 'src/styles/industrial-login.css', sha: '2c03b7bd62fac429e15cc33fb4c67d674532f818', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais)' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: '40b12dffd2a0e81222ca7ae7d1d85be711920806', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01; área útil A4 182mm, tabela fixa)' },

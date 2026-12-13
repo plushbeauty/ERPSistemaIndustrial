@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-CONTATO-ORIGEM-DINAMICA-20261213-01 — retorno do formulário usa window.location.origin; layout e envio preservados
+ * @STATUS_APROVACAO: ALTERAÇÃO DE ORIGEM DINÂMICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; hash oficial recalculado.
  */
 import { FormEvent, useState } from 'react'
 import { ArrowLeft, Mail, Send, ShieldCheck } from 'lucide-react'
