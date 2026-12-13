@@ -353,7 +353,7 @@ export default function SalaRNC() {
           </>}
         </div>
 
-        <footer className="fixed bottom-0 left-0 right-0 z-40 grid h-8 grid-cols-2 items-center border-t border-slate-300 bg-[#123B50] px-3 text-[9px] text-white md:grid-cols-4 print:static print:mt-4 print:grid print:bg-white print:text-slate-800">
+        <footer className="fixed bottom-[42px] left-0 right-0 z-40 grid h-8 grid-cols-2 items-center border-t border-slate-300 bg-[#123B50] px-3 text-[9px] text-white md:grid-cols-4 print:static print:mt-4 print:grid print:bg-white print:text-slate-800">
           <span><strong>SGQ-RNC</strong> · ISO 9001:2015</span>
           <span className="hidden text-center md:block">Revisão automática · RPNC / 5W2H</span>
           <span className="text-right md:text-center">{deployStatus}</span>
