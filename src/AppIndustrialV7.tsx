@@ -3,7 +3,10 @@
   * Data Revisao 13/12/2026
  * SYSNQRA ERP INDUSTRIAL — abertura do painel principal.
  * Autoria original: FernandoSch.
- * Revisão visual: alinhamento com Lista Mestra SGQ e Editor de IT.
+ * Revisão visual: alinhamento com Lista Mestra SGQ, Editor de IT e imagem principal aprovada.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-APP-INDUSTRIAL-V7-IMAGEM-E-ROTAS-20261213-01
+ * @STATUS_APROVACAO: atualização solicitada pelo proprietário; rotas canônicas preservadas.
  * Instalação: substituir src/AppIndustrialV7.tsx no ERP original.
  * Mantém o DashboardPrincipal, suas consultas e a navegação original.
  */
