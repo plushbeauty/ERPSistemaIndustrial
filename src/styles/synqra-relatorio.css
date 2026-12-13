@@ -491,6 +491,12 @@
     page-break-after: always;
   }
 
+  .sr-page--landscape {
+    width: 269mm !important;
+    max-width: 269mm !important;
+    min-height: 186mm !important;
+  }
+
   .sr-page:last-child {
     break-after: auto;
     page-break-after: auto;
