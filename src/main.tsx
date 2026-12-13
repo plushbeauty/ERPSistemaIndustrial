@@ -11,6 +11,7 @@ import { MotionConfig } from 'motion/react'
 import { PontoProvider } from './context/PontoContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { SidebarProvider } from './context/SidebarContext'
+import { applyPublicSiteMetadata } from './lib/siteUrl'
 
 import './styles/index.css'
 import './styles/sysnqra-premium-tokens.css'
@@ -104,6 +105,8 @@ class BootstrapBoundary extends Component<{ children: ReactNode }, { error: Erro
     return this.props.children
   }
 }
+
+applyPublicSiteMetadata()
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento raiz #root não encontrado.')
