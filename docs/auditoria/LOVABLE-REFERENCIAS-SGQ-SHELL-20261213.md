@@ -129,7 +129,7 @@ O shell ativo é `src/components/layout/ERPHorizontalShell.tsx`, aplicado a part
 - A barra superior está definida com 48px.
 - O nome da empresa é carregado, mas é usado no título do navegador e não aparece como identificação visível na barra principal.
 - Em telas estreitas, o nome do usuário e o relógio são ocultados.
-- Não há uma barra de tarefas inferior persistente no JSX do shell atual.
+- Não há uma barra de tarefas inferior persistente no JSX. Isso é intencional no contrato aprovado atual: a antiga barra Windows 11 inferior foi removida e não deve ser restaurada sem uma nova autorização específica.
 - A referência visual Lovable do menu/cabeçalho/usuário não foi enviada; portanto, não se deve redesenhar o shell antes de comparar com o arquivo ou screenshot correto.
 
 ### Arquivo que falta para concluir a comparação
@@ -168,3 +168,6 @@ Projeto consultado: `ERPIndustrial-arch` (`zsklkydlawgvwgnvxwwx`), estado `ACTIV
 **Condição operacional importante:** salvar cria uma revisão `EM_REVISAO`; não aprova automaticamente. A RPC de ativação exige que a revisão tenha um arquivo anexado. O usuário deve anexar o documento original antes de solicitar a aprovação no GED.
 
 A verificação de catálogo/RLS não substitui um teste autenticado de gravação com usuário autorizado. Esse teste permanece pendente no Preview, sem escrever dados em produção.
+
+
+O componente separado `src/components/layout/ERPHeader.tsx` exibe nome da empresa e usuário, mas não é importado pelo shell ativo. Antes de reutilizá-lo, revisar sua consulta direta a `erp_usuarios` para alinhá-la ao contrato atual de sessão/empresa ativa e usuário ERP ativo. O candidato principal para comparação visual com a Lovable é `src/components/layout/ERPHorizontalShell.tsx`; o arquivo de rotas que o envolve é `src/AppEntryV2.tsx`.
