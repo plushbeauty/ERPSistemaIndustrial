@@ -77,6 +77,7 @@ function Viewer({ documento, contexto, emissao, avisoEmissao, onFechar }: Viewer
       )}
 
       <div className="sr-sheet">
+        <style>{`@page { size: A4 ${documento.orientacao ?? 'portrait'}; margin: 12mm 14mm; }`}</style>
         <SynqraRelatorioA4 documento={documento} contexto={contexto} emissao={emissao} avisoEmissao={avisoEmissao} />
       </div>
     </div>
