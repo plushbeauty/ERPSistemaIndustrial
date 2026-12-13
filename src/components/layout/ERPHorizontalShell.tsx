@@ -27,6 +27,7 @@ type MenuItem = {
  * Carimbo embutido no bundle pelo vite.config.ts no instante do build. Ordem do proprietario em
  * 2026-11-03: "o vercel voltou com versao antiga do sistema" — sem este selo, um deploy velho e um
  * deploy novo sao visualmente identicos e ninguem percebe a troca.
+ * @REVISAO: REV-SHELL-TASKBAR-AJUDA-NOTIFICACOES-20261213-01 — Topbar 44px, taskbar 42px, notificações reais por empresa e Ajuda IA integradas; modais setoriais preservados.
  */
 const carimboBuild = `${__SYNQRA_CARIMBO__.branch}/${__SYNQRA_CARIMBO__.commit.slice(0, 7)}`
 const dataDoCommit = __SYNQRA_CARIMBO__.quando.slice(0, 10)
