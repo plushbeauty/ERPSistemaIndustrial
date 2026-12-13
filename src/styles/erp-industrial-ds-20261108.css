@@ -703,3 +703,12 @@
     display: none !important;
   }
 }
+
+
+/* Última camada: navegação ativa azul prevalece sobre classes legadas de cor utilitária. */
+.erp-global-surface .erp-horizontal-workspace :is(nav a[aria-current="page"], nav button[aria-current="page"], nav button[aria-pressed="true"], [role="tab"][aria-selected="true"], button[data-state="active"], .synqra-sidebar-link.is-active, .admin-global-nav.is-active, .erp-module-sidebar-item.is-active, .erp-module-sidebar-subitem.is-active) {
+  background: #087F9D !important;
+  border-color: #087F9D !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
