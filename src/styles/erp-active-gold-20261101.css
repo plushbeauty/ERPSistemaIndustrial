@@ -41,6 +41,21 @@
   font-weight: 700 !important;
 }
 
+/* Links ativos do menu e abas SGQ com classe local. */
+.erp-global-surface .sgq-tabs button.active,
+.erp-horizontal-workspace .sgq-tabs button.active,
+.erp-horizontal-menu-button.is-active,
+.erp-windows-menu-children button.is-active {
+  background: #087F9D !important;
+  border-color: #0B6C86 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.erp-horizontal-menu-button.is-active,
+.erp-windows-menu-children button.is-active {
+  box-shadow: inset 0 -2px 0 #0B6C86 !important;
+}
+
 /* Conteúdo interno da aba ativa também permanece branco e legível. */
 :is(.erp-global-surface,.erp-horizontal-workspace) [role="tab"][aria-selected="true"] *,
 :is(.erp-global-surface,.erp-horizontal-workspace) button[data-state="active"] *,
