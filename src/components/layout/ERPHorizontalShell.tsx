@@ -8,6 +8,7 @@ import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuM
 import SectorTabletModal from '../tablet/SectorTabletModal'
 import type { SectorTabletKey } from '../tablet'
 import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
+import { resolvePageIntro } from './pageIntroCatalog'
 
 type MenuItem = {
   label: string
@@ -200,12 +201,14 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       if (!data.user) return
       const usuario = await supabase
         .from('erp_usuarios')
-        .select('nivel_admin,perfil')
+        .select('nome,email,nivel_admin,perfil')
         .eq('auth_user_id', data.user.id)
         .eq('ativo', true)
         .is('deleted_at', null)
-        .maybeSingle<{ nivel_admin: number; perfil: string | null }>()
+        .maybeSingle<{ nome: string | null; email: string | null; nivel_admin: number; perfil: string | null }>()
       if (!ativo) return
+      const nomeUsuario = usuario.data?.nome?.trim() || usuario.data?.email?.trim()
+      if (nomeUsuario) setSessionOperator(nomeUsuario)
       setSessionNivel(Number(usuario.data?.nivel_admin ?? 0))
       setSessionPerfil(String(usuario.data?.perfil ?? '').trim().toUpperCase())
     })()
@@ -331,9 +334,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
   // O título da rota ativa ocupa o cabeçalho global; não há banner secundário por tela.
-  const tituloDaTela = contextualHelp.title === 'Ajuda da tela atual'
-    ? (menuLeafLabel ?? current?.label ?? 'Área de trabalho')
-    : contextualHelp.title
+  const tituloDaTela = resolvePageIntro(pathname)?.title
+    ?? (contextualHelp.title === 'Ajuda da tela atual' ? (menuLeafLabel ?? current?.label ?? 'Área de trabalho') : contextualHelp.title)
   useEffect(() => {
     document.title = ['ERP & SGQ INDUSTRIAL', sessionEmpresa, tituloDaTela].filter(Boolean).join(' · ')
   }, [sessionEmpresa, introModule, tituloDaTela])
