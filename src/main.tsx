@@ -1,8 +1,8 @@
 /*
-  @AUDIT_REVISION: #AUDIT-ERP-20261213-02
-  @STATUS: VERIFIED_GREEN
+  @AUDIT_REVISION: #AUDIT-ERP-20261213-03
+  @STATUS: IN_REVALIDATION
   @SCOPE: src/main.tsx
-  @CHECKLIST: No-Duplicate-Actions | Valid-Canonical-Links | Active-Noop-Callbacks
+  @CHECKLIST: EntryPoint limpo | BrowserRouter | Bootstrap lazy | sem conteúdo estranho após bootstrap
 */
 import { Component, StrictMode, Suspense, lazy, type ComponentType, type ErrorInfo, type ReactNode } from 'react'
 import { BrowserRouter } from 'react-router-dom'
