@@ -213,30 +213,12 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       setSessionPerfil(String(usuario.data?.perfil ?? '').trim().toUpperCase())
     })()
     return () => { ativo = false }
-  }, [])
+  }, [operatorName])
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000)
     return () => window.clearInterval(timer)
   }, [])
-
-  // Identidade da empresa autenticada (nome padrão do link/aba): vem do cadastro, nunca de texto fixo.
-  useEffect(() => {
-    let ativo = true
-    void (async () => {
-      const tenant = await supabase.rpc('erp_current_empresa_id')
-      if (typeof tenant.data !== 'string' || !tenant.data) return
-      const empresa = await supabase
-        .from('erp_empresas')
-        .select('nome_fantasia,razao_social')
-        .eq('id', tenant.data)
-        .maybeSingle<{ nome_fantasia: string | null; razao_social: string | null }>()
-      if (!ativo) return
-      const nome = empresa.data?.nome_fantasia?.trim() || empresa.data?.razao_social?.trim() || ''
-      if (nome) setSessionEmpresa(nome)
-    })()
-    return () => { ativo = false }
-  }, [operatorName])
 
   useEffect(() => {
     let ativo = true
