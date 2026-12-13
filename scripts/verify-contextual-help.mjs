@@ -12,7 +12,7 @@ const checks = [
   [shell.includes('erp-taskbar-help-button') && shell.includes('GlobalHelp open={helpOpen}'), 'O botão Ajuda integrado à barra inferior deve abrir o painel global.'],
   [globalHelp.includes('global-help-panel') && globalHelp.includes('erp-ai-help') && globalHelp.includes('onOpenChange(false)') && !globalHelp.includes('global-help-button'), 'A Ajuda IA preserva o painel, a função de assistência e o fechamento sem botão flutuante.'],
   [helpCss.includes('bottom:42px') && helpCss.includes('z-index:50') && !helpCss.includes('.global-help-button'), 'O painel abre para cima da taskbar e não possui CSS de botão flutuante.'],
-  [shell.includes("navigate('/pageprincipal/ajuda')"), 'O atalho deve abrir a rota real da Central de Ajuda.'],
+  [shell.includes("route: '/pageprincipal/ajuda'"), 'O atalho deve abrir a rota real da Central de Ajuda.'],
   [catalog.includes('export function resolveContextualHelp') && (catalog.match(/verified: true/g) ?? []).length >= 15, 'O catálogo deve conter pelo menos 15 orientações de rotas identificadas.'],
   [catalog.includes('verified: false') && catalog.includes('validação técnica'), 'Rotas sem conteúdo validado devem ser identificadas como pendentes, sem inventar instruções.'],
   [center.includes('contextualHelpRoutes') && center.includes('Pesquisar ajuda por tela ou assunto'), 'A Central de Ajuda deve pesquisar o catálogo de rotas.'],
