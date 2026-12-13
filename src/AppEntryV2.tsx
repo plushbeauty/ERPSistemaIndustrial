@@ -177,7 +177,7 @@ const FinanceiroFluxoCaixa = lazyPage(() => import('./pages/Financeiro/fluxo-cai
 const FinanceiroContasPagar = lazyPage(() => import('./pages/Financeiro/titulos-pagar/FinancasContasPagar'), 'FinanceiroContasPagar')
 const FinanceiroContasReceber = lazyPage(() => import('./pages/FinanceiroTitulos'), 'FinanceiroContasReceber')
 const FinanceiroDashboardCaixa = lazyPage(() => import('./pages/FinanceiroDashboardCaixa'), 'FinanceiroDashboardCaixa')
-const VendasCentral = lazyPage(() => import('./pages/VendasCentral'), 'VendasCentral')
+const VendasCentral = lazyPage(() => import('./modules/vendas/VendasCentral'), 'VendasCentral')
 const VendasPedidoStatus = lazyPage(() => import('./pages/VendasPedidoStatus'), 'VendasPedidoStatus')
 const VendasCatalogoDigitalGestao = lazyPage(() => import('./pages/VendasCatalogoDigitalGestao'), 'VendasCatalogoDigitalGestao')
 const VendasClientesPage = lazyPage(() => import('./pages/VendasClientes'), 'VendasClientesPage')

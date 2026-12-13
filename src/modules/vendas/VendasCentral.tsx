@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @REVISAO: REV-PADRAO-TELAS-20261030-02 PRESERVADA; REV-VENDAS-MODULO-20261213-01 — realocacao estrutural sem alteracao de interface, consultas ou comportamento
+ * @STATUS_APROVACAO: APROVACAO VISUAL ORIGINAL PRESERVADA; ORGANIZACAO ESTRUTURAL NO MODULO VENDAS AUTORIZADA EM 2026-12-13
  */
 /**
  * @DATA_REVISAO_ANTERIOR: 2026-10-18
@@ -24,9 +24,9 @@ import {
   Search,
   XCircle,
 } from 'lucide-react'
-import { supabase } from '../lib/supabaseClient'
-import { fetchAllPages } from '../lib/supabasePagination'
-import VendasLayout from './VendasLayout'
+import { supabase } from '../../lib/supabaseClient'
+import { fetchAllPages } from '../../lib/supabasePagination'
+import VendasLayout from '../../pages/VendasLayout'
 
 type Order = {
   id: string
