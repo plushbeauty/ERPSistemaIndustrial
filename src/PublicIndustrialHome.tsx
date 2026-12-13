@@ -1,5 +1,12 @@
 /**
  * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-HOME-IMAGEM-PRINCIPAL-20261213-01
+ * @STATUS: Imagem única aprovada em /images/principal.png; carrossel e ajuda flutuante removidos.
+ * Histórico de versões anteriores permanece abaixo apenas como referência de decisões passadas.
+ */
+/**
+ * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-11-06
  * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
