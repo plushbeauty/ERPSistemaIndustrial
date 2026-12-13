@@ -41,7 +41,7 @@ const abas: Array<[Aba, string, typeof FileText]> = [
 
 const btn = 'inline-flex h-[34px] items-center justify-center gap-1.5 rounded-[2px] border border-slate-300 bg-white px-2.5 text-[11px] font-bold text-[#123B50] hover:border-[#2D8DB8] hover:bg-sky-50 disabled:opacity-50'
 const primary = 'inline-flex h-[34px] items-center justify-center gap-1.5 rounded-[2px] bg-[#2D8DB8] px-3 text-[11px] font-bold text-white hover:bg-[#0B6C86] disabled:opacity-50'
-const input = 'h-[34px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-xs text-slate-800 outline-none focus:border-[#1386A8]'
+const input = 'h-[34px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-xs text-slate-800 outline-none focus:border-[#2D8DB8]'
 const cell = 'border-b border-slate-200 px-2 py-1.5 text-xs'
 
 const dataBr = (valor: string | null) => {
@@ -236,7 +236,7 @@ export default function ControleDocumentosListaMestra() {
         </header>
 
         <nav className="no-print flex flex-wrap rounded-[2px] border border-slate-300 bg-slate-100 p-0.5" role="tablist" aria-label="Abas da Lista Mestra SGQ">
-          {abas.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 text-xs font-bold transition-colors ' + (aba === value ? 'bg-[#087F9D] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14}/>{title}</button>)}
+          {abas.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 text-xs font-bold transition-colors ' + (aba === value ? 'bg-[#2D8DB8] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14}/>{title}</button>)}
         </nav>
 
         {erro && <div role="alert" className="no-print flex items-center justify-between rounded-[2px] border border-rose-200 bg-rose-50 p-2 text-xs font-semibold text-rose-800"><span>{erro}</span><button type="button" aria-label="Fechar aviso" onClick={() => setErro('')}><X size={14}/></button></div>}
@@ -280,11 +280,11 @@ export default function ControleDocumentosListaMestra() {
                   const aberta = pastasAbertas[nome] ?? index === 0
                   const tipos = [...new Set(itens.map(item => item.tipo || 'Documentos'))].sort()
                   return <div key={nome}>
-                    <button type="button" onClick={() => selecionarSetor(nome)} className={'flex min-h-[34px] w-full items-center justify-between px-2 py-1 text-left text-[11px] ' + (setor === nome ? 'bg-sky-50 font-bold text-[#087F9D]' : 'hover:bg-slate-50')}>
+                    <button type="button" onClick={() => selecionarSetor(nome)} className={'flex min-h-[34px] w-full items-center justify-between px-2 py-1 text-left text-[11px] ' + (setor === nome ? 'bg-sky-50 font-bold text-[#2D8DB8]' : 'hover:bg-slate-50')}>
                       <span className="flex min-w-0 items-center gap-1.5">{aberta ? <ChevronDown size={13}/> : <ChevronRight size={13}/>}<Folder size={14} className="shrink-0 text-[#123B50]"/><span className="truncate">{String(index + 1).padStart(2, '0')} - {nome.toUpperCase()}</span></span><span className="ml-1">{itens.length}</span>
                     </button>
                     {aberta && <div className="border-t border-slate-100 bg-slate-50/60 py-1">
-                      {tipos.map(tipo => <button type="button" key={tipo} onClick={() => { setSetor(nome); setBusca(tipo); setPagina(1); setAba('lista') }} className="flex w-full items-center justify-between py-1 pl-10 pr-3 text-left text-[10px] text-slate-600 hover:text-[#087F9D]"><span>▪ {tipo}</span><span>{itens.filter(item => (item.tipo || 'Documentos') === tipo).length}</span></button>)}
+                      {tipos.map(tipo => <button type="button" key={tipo} onClick={() => { setSetor(nome); setBusca(tipo); setPagina(1); setAba('lista') }} className="flex w-full items-center justify-between py-1 pl-10 pr-3 text-left text-[10px] text-slate-600 hover:text-[#2D8DB8]"><span>▪ {tipo}</span><span>{itens.filter(item => (item.tipo || 'Documentos') === tipo).length}</span></button>)}
                     </div>}
                   </div>
                 })}
@@ -336,7 +336,7 @@ export default function ControleDocumentosListaMestra() {
           <div className="flex flex-wrap gap-1.5">
             <button type="button" className={btn} onClick={() => void imprimirListaMestra()}><FileText size={14}/>Exportar Lista Mestra (PDF/A4)</button>
             <button type="button" className={btn} onClick={() => void imprimirIndicePastas()}><Printer size={14}/>Imprimir Índice da Pasta</button>
-            <button type="button" className={primary} onClick={() => { setAba('lista'); setSetor(''); setBusca(''); setStatus(''); setPagina(1) }}><List size={14}/>Visualizar Lista Completa</button>
+            <button type="button" className={primary} onClick={() => { setAba('lista'); setSetor(''); setBusca(''); setStatus(''); setPagina(1) }}><List size={14}/>Limpar filtros</button>
           </div>
         </div>
       </footer>
@@ -344,7 +344,7 @@ export default function ControleDocumentosListaMestra() {
       {documentoVisualizado && <div className="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="titulo-documento-visualizado" onClick={() => setDocumentoVisualizado(null)}>
         <section className="w-full max-w-lg rounded-[3px] border border-slate-300 bg-white shadow-xl" onClick={event => event.stopPropagation()}>
           <header className="flex items-center justify-between border-b border-slate-200 bg-[#123B50] px-4 py-3 text-white"><div className="flex items-center gap-2"><FileCheck2 size={18}/><h2 id="titulo-documento-visualizado" className="text-sm font-bold">Documento controlado</h2></div><button type="button" aria-label="Fechar visualização" onClick={() => setDocumentoVisualizado(null)}><X size={17}/></button></header>
-          <div className="space-y-3 p-4"><div><p className="text-xs font-bold text-[#087F9D]">{documentoVisualizado.codigo}</p><h3 className="text-lg font-bold">{documentoVisualizado.titulo}</h3></div><dl className="grid grid-cols-2 gap-3 text-xs">{[['Setor',documentoVisualizado.setor || documentoVisualizado.area || '—'],['Tipo',documentoVisualizado.tipo || '—'],['Revisão',String(documentoVisualizado.revisao ?? 0).padStart(2,'0')],['Status',nomeStatus(documentoVisualizado.status)],['Data da revisão',dataBr(documentoVisualizado.data_emissao)],['Validade',dataBr(documentoVisualizado.validade_ate)],['Anexos',String(anexosPorDoc[documentoVisualizado.id] ?? 0)]].map(([rotulo,valor]) => <div key={rotulo}><dt className="font-bold text-slate-500">{rotulo}</dt><dd className="mt-0.5 text-slate-800">{valor}</dd></div>)}</dl></div>
+          <div className="space-y-3 p-4"><div><p className="text-xs font-bold text-[#2D8DB8]">{documentoVisualizado.codigo}</p><h3 className="text-lg font-bold">{documentoVisualizado.titulo}</h3></div><dl className="grid grid-cols-2 gap-3 text-xs">{[['Setor',documentoVisualizado.setor || documentoVisualizado.area || '—'],['Tipo',documentoVisualizado.tipo || '—'],['Revisão',String(documentoVisualizado.revisao ?? 0).padStart(2,'0')],['Status',nomeStatus(documentoVisualizado.status)],['Data da revisão',dataBr(documentoVisualizado.data_emissao)],['Validade',dataBr(documentoVisualizado.validade_ate)],['Anexos',String(anexosPorDoc[documentoVisualizado.id] ?? 0)]].map(([rotulo,valor]) => <div key={rotulo}><dt className="font-bold text-slate-500">{rotulo}</dt><dd className="mt-0.5 text-slate-800">{valor}</dd></div>)}</dl></div>
           <footer className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 p-3"><button type="button" className={btn} onClick={() => void imprimirDocumento(documentoVisualizado)}><Printer size={14}/>Imprimir</button><Link className={primary} to={`/pageprincipal/qualidade/editor-it?codigo=${encodeURIComponent(documentoVisualizado.codigo)}`}><Pencil size={14}/>Editar documento</Link></footer>
         </section>
       </div>}
