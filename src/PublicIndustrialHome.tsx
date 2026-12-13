@@ -95,7 +95,7 @@ const screens: Screen[] = [
 function HeroCarousel() {
   return (
     <section id="inicio" className="ph-hero ph-hero--principal" aria-label="SYSNQRA ERP Industrial">
-      <h1 className="ph-sr-only">SYSNQRA ERP Industrial — gestão integrada da indústria.</h1>
+      <h1 className="sr-only">SYSNQRA ERP Industrial — gestão integrada da indústria.</h1>
       <img
         src="/images/principal.png"
         alt="SYSNQRA ERP Industrial"
