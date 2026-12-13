@@ -1165,11 +1165,11 @@
     },
     {
       "path": "src/pages/PCPIndustrial.tsx",
-      "sha": "e4b15dbf6e6141b5ea094c813287312345717311",
+      "sha": "8d2675b62da57aeb73c556793ab2516ca35cff05",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-CHIPE-DE-BANCO-REAL-20261105-01 — o selo fixo 'DADOS SUPABASE' passou a refletir sessao, empresa e retorno da consulta",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
+      "revisao": "REV-ABAS-AZUIS-PCP-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
@@ -1277,11 +1277,11 @@
     },
     {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
-      "sha": "5033eee99311a5b03b19aeb6ff5d6dcf77d810f5",
+      "sha": "363f55244b016cfbff95c326770191605da15d2a",
       "autor": "FernandoSch",
-      "revisao": "REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ORDEM EXPLICITA DO PROPRIETARIO EM 2026-11-08 — \"veja o FMEA para vc fazer FMEA E Plano de Controle juntos ok e Mapa de Processo ... ai vc junta e elemina os outros\""
+      "revisao": "REV-ABAS-AZUIS-FMEA-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/qualidade/GEDDocumentos.tsx",
