@@ -183,7 +183,7 @@ type Props = {
 }
 
 export function SynqraRelatorioA4({ documento, contexto, emissao, avisoEmissao }: Props) {
-  const paginas = paginar(documento.blocos)
+  const paginas = paginar(documento.blocos, documento.orientacao)
   const total = paginas.length
   const linhaEmpresa = [contexto.empresaEndereco, contexto.empresaCidadeUf].filter(Boolean).join(' — ')
   const emitente = `${contexto.emitenteNome}${contexto.emitentePerfil ? ` (${contexto.emitentePerfil})` : ''}`
@@ -191,7 +191,7 @@ export function SynqraRelatorioA4({ documento, contexto, emissao, avisoEmissao }
   return (
     <>
       {paginas.map((blocos, index) => (
-        <section className="sr-page" key={index} aria-label={`Página ${index + 1} de ${total}`}>
+        <section className={documento.orientacao === 'landscape' ? "sr-page sr-page--landscape" : "sr-page"} key={index} aria-label={`Página ${index + 1} de ${total}`}>
           <header className="sr-head">
             <div className="sr-head-top">
               <div className="sr-brand">
