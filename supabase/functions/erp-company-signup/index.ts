@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
   let authUserId: string | null = null
 
   try {
-    const body = await req.json(req,)
+    const body = await req.json()
     const razao = clean(body.razao_social)
     const fantasia = clean(body.nome_fantasia)
     const documento = normalize(body.documento ?? body.cnpj)
