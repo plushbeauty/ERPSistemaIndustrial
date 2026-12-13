@@ -42,7 +42,7 @@ export default function Contato() {
             <input type="hidden" name="_subject" value="Novo contato — SYSNQRA ERP & SGQ INDUSTRIAL" />
             <input type="hidden" name="_captcha" value="true" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://erp-sistema-industrial.vercel.app/contato?enviado=1" />
+            <input type="hidden" name="_next" value={`${window.location.origin}/contato?enviado=1`} />
             <label>Nome<input name="nome" value={nome} onChange={e => setNome(e.target.value)} placeholder="Seu nome" required /></label>
             <label>Seu e-mail<input type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="voce@empresa.com.br" required /></label>
             <label>Assunto<input name="assunto" value={assunto} onChange={e => setAssunto(e.target.value)} placeholder="Como podemos ajudar?" required /></label>
