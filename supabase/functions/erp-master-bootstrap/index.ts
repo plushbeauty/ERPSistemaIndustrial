@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
     })
 
     stage = "request"
-    const body = await req.json(req,)
+    const body = await req.json()
     const action = clean(body?.action || "status")
 
     stage = "master_lookup"
