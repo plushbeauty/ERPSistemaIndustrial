@@ -1,7 +1,7 @@
 # Relatório de todas as páginas — medido no banco vivo e no código publicado
 
 **Quando:** 2026-11-05 · **Branch:** `prod-telas-novas` · **SHA auditado:** `9305a777fb16949e3aece0f074650a45a42fdcfe`
-**Deployment correspondente:** Vercel Preview `7582483202` → `https://erp-sistema-industrial-7txrj11dv-plushbeauty.vercel.app` (estado `success`, CI GitHub run `42088485143` `success`)
+**Deployment correspondente:** Vercel Preview `7582483202` → `rota ` (URL histórica de Preview removida) (estado `success`, CI GitHub run `42088485143` `success`)
 
 ## Como este relatório foi produzido (reproduzível por qualquer um)
 
