@@ -1,6 +1,6 @@
 # ERP Industrial — Plano Geral de Correção e Finalização
 
-> **Para execução agentic:** executar por fases, com validação objetiva ao fim de cada fase. Não tocar no repositório Plush Beauty.
+> **Para execução agentic:** executar por fases, com validação objetiva ao fim de cada fase. Não tocar no repositório marca anterior.
 
 **Objetivo:** levar `SYSNQRA ERP & SGQ INDUSTRIAL` do estado atual para um ERP industrial coerente, funcional, seguro, responsivo e verificável em produção, corrigindo código, rotas, UX/UI, Supabase/RLS, CI e Vercel sem apagar funcionalidades existentes.
 
@@ -11,7 +11,7 @@
 ## Restrições globais
 
 - Repositório exclusivo: `SYSNQRA ERP & SGQ INDUSTRIAL`.
-- Não alterar Plush Beauty.
+- Não alterar marca anterior.
 - Supabase canônico do ERP: `zsklkydlawgvwgnvxwwx`.
 - URL canônica: `https://zsklkydlawgvwgnvxwwx.supabase.co`.
 - Frontend usa somente `VITE_SUPABASE_URL` + `VITE_SUPABASE_PUBLISHABLE_KEY`.

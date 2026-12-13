@@ -57,7 +57,7 @@ Bloqueios atuais:
 3. RLS A/B com sessão JWT real ainda precisa de execução autenticada real.
 4. CRUD completo dos dois produtos ainda não foi homologado item a item.
 
-## PLUSH BEAUTY
+## marca anterior
 - Produção/Vercel está com histórico recente de deployments ERROR.
 - A causa do build foi confirmada no nível do deployment: `npm run build` saiu com código 2 e `lint_or_type_error`.
 - O commit que introduziu a exigência de type-check foi `dcb5ae93adc4729032671833ff39cd00a84da88b`; a falha atual é compatível com erros TypeScript que antes não bloqueavam o build.
@@ -65,7 +65,7 @@ Bloqueios atuais:
 - Não declarar Build/Deploy PASS até identificar e corrigir os erros TypeScript reais.
 
 ## PRÓXIMAS AÇÕES OBRIGATÓRIAS
-1. Corrigir os erros TypeScript reais do Plush Beauty e repetir GitHub Actions + Vercel.
+1. Corrigir os erros TypeScript reais do marca anterior e repetir GitHub Actions + Vercel.
 2. Validar assets HTTP 200 no deployment READY final.
 3. Executar sessão Master universal real no ERP.
 4. Executar RLS A/B com JWT real.
