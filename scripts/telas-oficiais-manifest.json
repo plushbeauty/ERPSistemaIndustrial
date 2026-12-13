@@ -1676,8 +1676,8 @@
       "statusAprovacao": "APROVAÇÃO VISUAL ORIGINAL PRESERVADA; implementação realocada para src/modules/vendas/VendasCentral.tsx; rota oficial /pageprincipal/vendas/status preservada; validação CI/Vercel pendente."
     },
     {
-      "path": "src/pages/VendasClientes.tsx",
-      "sha": "127a545bb3e56ad929d572154bc4b268e4829060",
+      "path": "src/modules/vendas/VendasClientes.tsx",
+      "sha": "d4eff31f296b6ed8148f115c201e589e18cd65da",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
