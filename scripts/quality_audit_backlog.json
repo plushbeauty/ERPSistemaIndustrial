@@ -91,7 +91,7 @@
       "command": "local repository verification",
       "file": "/tmp/erpcheck",
       "line": null,
-      "error": "git clone failed: fatal: unable to access 'https://github.com/plushbeauty/ERPSistemaIndustrial.git/': Could not resolve host: github.com"
+      "error": "git clone failed: fatal: unable to access 'https://github.com/SYSNQRA ERP & SGQ INDUSTRIAL.git/': Could not resolve host: github.com"
     }
   ]
 }
