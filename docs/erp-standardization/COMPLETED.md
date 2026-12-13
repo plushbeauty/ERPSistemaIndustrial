@@ -22,3 +22,12 @@ Nenhuma tela foi marcada como integralmente concluída por esta nova fila. Token
 - Artefato: `erp-ui-standardization-audit` (ID `13865828141`), gerado em 2026-11-11 15:01 UTC e inspecionado.
 - Métricas: 244 arquivos analisados; 334 declarações de rota; 3 arquivos importam tokens compartilhados; 94 apresentam estilos locais; 208 possuem controles sem altura estática detectada.
 - Limites: a análise é estática por regex; não comprova altura renderizada, responsividade, alinhamento, comportamento de negócio ou correspondência rota-componente. Essas verificações permanecem no backlog.
+
+## BOOTSTRAP-SGQ-2026-12-13 — recuperação dos entrypoints
+
+- Corrigidos os textos/instruções gravados indevidamente em `src/main.tsx` e o trecho incompleto de roteamento em `src/AppBootstrap.tsx`.
+- Mantidos os estilos navy SGQ, a autenticação Supabase, o gate de empresa ativa e a regra MASTER estrita.
+- Atualizados LoadingWorkspace e GlobalHelp no padrão SGQ; GlobalHelp permanece sem importador ativo para não duplicar o assistente contextual já existente no shell.
+- Manifesto sincronizado com os hashes reais das páginas SGQ que já estavam atualizadas na main.
+- CI P0 passou no commit de código anterior; revalidar após este registro documental e confirmar Vercel Preview READY.
+- Registro detalhado: `docs/auditoria/BOOTSTRAP-ENTRYPOINTS-SGQ-20261213.md`.
