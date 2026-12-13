@@ -1,8 +1,8 @@
 /*
  * SYSNQRA ERP INDUSTRIAL — modelo e paginação dos relatórios profissionais (A4)
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — estrutura própria de relatório; os botões Imprimir
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-RELATORIO-A4-12X14-LANDSCAPE-20261213-01 — orientação portrait/landscape explícita; os botões Imprimir
  * deixam de ser captura da tela do sistema
  * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Quero relatórios
  * completos, com layout próprio, e não uma captura da tela do sistema" / "Não basta adicionar CSS
@@ -41,6 +41,7 @@ export type Documento = {
    * papel impresso é lido na planta e conferido contra o banco.
    */
   qrcode?: { valor: string; legenda?: string }
+  orientacao?: 'portrait' | 'landscape'
 }
 
 /*
@@ -48,10 +49,12 @@ export type Documento = {
  * definidas em src/styles/index.css). Cabeçalho do documento e rodapé são fixos em toda página,
  * então o corpo disponível é sempre o mesmo — é isso que torna "Página X de Y" exato.
  */
-const ALTURA_FOLHA_MM = 273
+const ALTURA_FOLHA_PORTRAIT_MM = 273
+const ALTURA_FOLHA_LANDSCAPE_MM = 186
 const ALTURA_CABECALHO_MM = 38
 const ALTURA_RODAPE_MM = 12
-const CORPO_POR_PAGINA_MM = ALTURA_FOLHA_MM - ALTURA_CABECALHO_MM - ALTURA_RODAPE_MM
+const CORPO_POR_PAGINA_MM = ALTURA_FOLHA_PORTRAIT_MM - ALTURA_CABECALHO_MM - ALTURA_RODAPE_MM
+const CORPO_POR_PAGINA_LANDSCAPE_MM = ALTURA_FOLHA_LANDSCAPE_MM - ALTURA_CABECALHO_MM - ALTURA_RODAPE_MM
 
 const TITULO_MM = 8
 const CAMPO_MM = 7
@@ -105,7 +108,8 @@ function linhasCabem(bloco: Extract<Bloco, { tipo: 'tabela' }>, espacoMm: number
  * página seguinte, exceto tabela: essa é fatiada com o cabeçalho repetido, porque o dono exigiu
  * "tabelas que não sejam cortadas" — corte é sempre entre linhas, nunca dentro de uma linha.
  */
-export function paginar(blocos: Bloco[]): Bloco[][] {
+export function paginar(blocos: Bloco[], orientacao: 'portrait' | 'landscape' = 'portrait'): Bloco[][] {
+  const corpoPorPaginaMm = orientacao === 'landscape' ? CORPO_POR_PAGINA_LANDSCAPE_MM : CORPO_POR_PAGINA_MM
   const paginas: Bloco[][] = []
   let atual: Bloco[] = []
   let usado = 0
@@ -120,7 +124,7 @@ export function paginar(blocos: Bloco[]): Bloco[][] {
     let pendente = blocoOriginal
 
     for (;;) {
-      const espaco = CORPO_POR_PAGINA_MM - usado
+      const espaco = corpoPorPaginaMm - usado
       const altura = alturaBloco(pendente)
 
       if (altura <= espaco) {
@@ -151,7 +155,7 @@ export function paginar(blocos: Bloco[]): Bloco[][] {
 
       // Bloco isolado maior que uma página. Só tabela é divisível; o resto ocupa a página sozinho.
       if (pendente.tipo === 'tabela') {
-        const quantas = Math.max(3, linhasCabem(pendente, CORPO_POR_PAGINA_MM))
+        const quantas = Math.max(3, linhasCabem(pendente, corpoPorPaginaMm))
         const partes = dividirTabela(pendente, quantas)
         for (const parte of partes.slice(0, -1)) {
           atual.push(parte)
