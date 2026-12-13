@@ -168,7 +168,7 @@ const MODULOS_DO_OPERADOR = new Set(['Chão de Fábrica', 'Sistema SGQ'])
 const TITULOS_DE_ROTA: Record<string, string> = {
   '/pageprincipal': 'Central de Comando Industrial',
   '/pageprincipal/qualidade/lista-mestre': 'Lista Mestra SGQ',
-  '/pageprincipal/qualidade/editor-it': 'Editor de IT',
+  '/pageprincipal/qualidade/editor-it': 'Editor de Instrução de Trabalho (IT)',
 }
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
@@ -517,7 +517,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         @media(max-width:650px){.erp-help-assistant{right:8px;top:54px}.erp-help-assistant-panel{max-height:68vh}}
         .erp-horizontal-workspace :is(footer.fixed.inset-x-0.bottom-0, footer[class*="bottom-0"].fixed, .no-print.fixed.inset-x-0.bottom-0){bottom:40px!important}
         .erp-horizontal-workspace :is(footer.fixed.inset-x-0.bottom-0, footer[class*="bottom-0"].fixed, .no-print.fixed.inset-x-0.bottom-0){z-index:39}
-        .global-help-panel{position:fixed!important;right:12px!important;bottom:50px!important;top:auto!important;z-index:2201!important;width:min(430px,calc(100vw - 24px))!important;max-height:calc(100vh - 112px)!important;overflow:auto!important}
+        .global-help-panel{position:fixed!important;right:12px!important;bottom:50px!important;top:auto!important;z-index:2201!important;display:flex!important;flex-direction:column!important;width:min(430px,calc(100vw - 24px))!important;max-height:calc(100vh - 112px)!important;overflow:auto!important;padding:0!important;border:1px solid #b9d4df!important;border-radius:8px!important;background:#fff!important;color:#173b4a!important;box-shadow:0 12px 36px rgba(18,59,80,.24)!important;font-size:11px!important}
+        .global-help-head{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#123b50;color:#fff}
+        .global-help-head>div{display:flex;flex:1;flex-direction:column;gap:2px}.global-help-head strong{font-size:12px}.global-help-head small{font-size:10px;color:#d5eaf0}.global-help-head button{min-width:28px;height:28px;border:0;background:transparent;color:#fff}
+        .global-help-panel :is(p,h3){margin:9px 12px;color:#334155}.global-help-answer{margin:10px;padding:10px;border:1px solid #d3e3ea;background:#f4fbfd;white-space:pre-wrap;line-height:1.5}
+        .global-help-search{display:flex;align-items:center;gap:7px;margin:10px;padding:7px;border:1px solid #d3e3ea}.global-help-search input{flex:1;min-width:0;border:0;outline:0}
+        .global-help-chat{display:grid;gap:7px;margin:10px}.global-help-chat textarea{min-height:74px;padding:8px;border:1px solid #d3e3ea;resize:vertical}.global-help-chat>div{display:flex;flex-wrap:wrap;gap:6px}.global-help-chat button,.global-help-panel .global-help-action{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #087f9d;border-radius:4px;background:#087f9d;color:#fff;font-weight:700}
+        .global-help-results{display:grid;gap:4px;margin:10px}.global-help-results button,.global-help-actions a{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #d3e3ea;background:#fff;color:#123b50;text-align:left}.global-help-results small{display:block;color:#64748b}.global-help-image{margin:10px}.global-help-image img{max-width:100%;max-height:180px;object-fit:contain}.global-help-tips{display:grid;gap:3px;margin:10px;padding:8px;background:#f4fbfd;color:#536b76;font-size:10px}
         .global-help-button,.ph-help-fab,.ph-help-panel{display:none!important}
         @media print{.erp-windows-taskbar,.erp-windows-notification-panel,.global-help-panel{display:none!important}}
         .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px 8px 58px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
