@@ -22,7 +22,10 @@ export default function AppIndustrialV7() {
   const navigate = useNavigate()
   // Preserva o contrato de navegação do arquivo enviado.
   const handleNavigate = (route: string) => {
-    if (route === '/fiscal' || route.startsWith('/fiscal/')) {
+    // Destinos já canônicos precisam ser preservados, inclusive rotas profundas do painel.
+    if (route === '/pageprincipal' || route.startsWith('/pageprincipal/')) {
+      navigate(route)
+    } else if (route === '/fiscal' || route.startsWith('/fiscal/')) {
       navigate('/pageprincipal/fiscal')
     } else if (route === '/paquimetro' || route === '/qualidade/paquimetro') {
       navigate('/pageprincipal/paquimetro')
