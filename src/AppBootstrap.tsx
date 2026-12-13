@@ -198,49 +198,19 @@ function AccessGate({ children }: { children: ReactNode }) {
   if (state === 'checking') return <Loading label="Validando empresa, perfil e permissões…" />
   if (state === 'denied') {
     const returnTo = `${window.location.pathname}${window.location.search}`
-Use o código com cuidado.
-window.location.replace(/login?returnTo=${encodeURIComponent(returnTo)})
-return 
+    window.location.replace(`/login?returnTo=${encodeURIComponent(returnTo)}`)
+    return <Loading label="Redirecionando para o login…" />
+  }
+  return <>{children}</>
 }
-return <>{children}</>
-}
+
 export default function AppBootstrap() {
-const path = window.location.pathname
-if (path === '/login') return 
-if (path === '/login-operador') {
-return (
-
-<Suspense fallback={}>
-
-
-
-)
-}
-if (path === '/cadastro-master') {
-return (
-
-<Suspense fallback={}>
-
-
-
-)
-}
-if (path === '/' || path === '/home') {
-return (
-
-<Suspense fallback={}>
-
-
-
-)
-}
-const app = (
-
-<Suspense fallback={}>
-
-
-
-)
-const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
-return isPublic ? app : {app}
+  const path = window.location.pathname
+  if (path === '/login') return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
+  if (path === '/login-operador') return <BootstrapBoundary><Suspense fallback={<Loading label="Preparando acesso do operador…" />}><StaffOperatorLogin /></Suspense></BootstrapBoundary>
+  if (path === '/cadastro-master') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo cadastro Master…" />}><SetupADMInicial /></Suspense></BootstrapBoundary>
+  if (path === '/' || path === '/home') return <BootstrapBoundary><Suspense fallback={<Loading label="Abrindo SYSNQRA ERP & SGQ INDUSTRIAL…" />}><PublicIndustrialHome /></Suspense></BootstrapBoundary>
+  const app = <BootstrapBoundary><Suspense fallback={<Loading />}><AppEntryV2 /></Suspense></BootstrapBoundary>
+  const isPublic = publicPaths.has(path) || path.startsWith('/modulos/')
+  return isPublic ? app : <AccessGate>{app}</AccessGate>
 }
