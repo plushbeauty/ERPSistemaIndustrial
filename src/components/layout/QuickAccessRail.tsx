@@ -126,7 +126,7 @@ export default function QuickAccessRail({ items, activeLabel, hidden = false, on
           border:1px solid transparent;border-radius:2px;background:transparent;color:#123b50;cursor:pointer;
           font:inherit;text-align:left;box-sizing:border-box;width:100%}
         .synqra-quick-item:hover{background:#eaf5f8;border-color:#b9d4df}
-        .synqra-quick-item.is-active{background:var(--erp-active-gold,#C9961C);border-color:var(--erp-active-gold-deep,#A87B12);color:var(--erp-active-ink,#123B50);font-weight:800}
+        .synqra-quick-item.is-active{background:#087F9D;border-color:#0B6C86;color:#FFFFFF;font-weight:700}
         .synqra-quick-label{font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
         .synqra-quick-rail.is-collapsed{padding:5px}
         .synqra-quick-rail.is-collapsed .synqra-quick-item{width:48px;min-width:48px;padding:0;justify-content:center}
