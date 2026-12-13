@@ -43,7 +43,7 @@ Foram removidos identificadores internos e links de Preview antigos dos registro
 
 ## 3. Vercel — estado e ação manual necessária
 
-A consulta do projeto confirmou o domínio `sysnqra-erp-industrial.vercel.app` como verificado e associado ao projeto atual. O projeto ainda se chama `erp-sistema-industrial`.
+A consulta do projeto confirmou um alias de produção com nome SYSNQRA, sem o identificador da conta, como verificado e associado ao projeto atual. O projeto ainda se chama `erp-sistema-industrial`.
 
 Não há terminal/CLI Vercel disponível neste ambiente para executar `npx vercel whoami`; portanto, o CLI não foi declarado autenticado e não foi feita renomeação por API fora da condição solicitada.
 
@@ -51,7 +51,7 @@ Para adotar o nome curto solicitado:
 
 1. Vercel Dashboard → projeto `erp-sistema-industrial` → **Settings → General → Project Name** → informar `sysnqra-erp` → Save.
 2. **Settings → Domains** → adicionar `sysnqra.vercel.app`, confirmar disponibilidade/verificação e atribuir ao ambiente Production.
-3. Manter `sysnqra-erp-industrial.vercel.app` ativo até confirmar que o novo domínio responde corretamente; só então decidir se o alias antigo deve ser removido.
+3. Manter o alias de produção atualmente verificado até confirmar que o novo domínio responde corretamente; só então decidir se o alias anterior deve ser removido.
 
 A disponibilidade de `sysnqra.vercel.app` não foi presumida nem reservada.
 
@@ -61,9 +61,9 @@ O projeto Supabase `zsklkydlawgvwgnvxwwx` está `ACTIVE_HEALTHY`. A Edge Functio
 
 A versão versionada agora exige allowlist explícita. Antes de implantar essa função:
 
-- Definir o secret `ERP_ALLOWED_ORIGIN` com a origem pública canônica verificada.
+- Definir o secret `ERP_ALLOWED_ORIGIN` com a origem pública canônica escolhida no painel Vercel.
 - Definir `ERP_ALLOWED_ORIGINS` com a lista exata de origens de produção e Preview que devem ser aceitas.
-- Em Supabase Dashboard → Authentication → URL Configuration, atualizar **Site URL** e **Redirect URLs** para a origem oficial e as rotas `/ativar-acesso` e `/recuperar-senha`.
+- Em Supabase Dashboard → Authentication → URL Configuration, atualizar **Site URL** e **Redirect URLs** para a origem oficial configurada e as rotas `/ativar-acesso` e `/recuperar-senha`.
 - Depois, implantar `erp-user-admin` a partir do código versionado e testar convite, ativação e recuperação de senha.
 
 A Edge Function não foi implantada nesta rodada: as credenciais/configurações de secrets não são legíveis por esta conexão, e implantar sem confirmar a allowlist poderia interromper o envio de convites. A versão remota antiga permanece um item de implantação pendente.
@@ -140,3 +140,14 @@ Pendências de segurança que permanecem abertas:
 ## 9. Continuidade das auditorias documentadas
 
 Foram revisados os documentos em `docs/auditoria/`, `docs/audits/` e `docs/erp-standardization/`, incluindo benchmark, CMP-002/003/004, gap comercial, checklist de recuperação, auditoria visual, auditoria contínua e plano de banco. Os itens de identidade/URL e os riscos de acesso público confirmados foram corrigidos. O backlog funcional completo permanece aberto onde depende de homologação visual, dois tenants reais, evidência de CRUD, validação fiscal ou reconciliação de migrations.
+
+
+## 10. Varredura complementar de URLs fixas e CORS das Edge Functions
+
+- Criado `supabase/functions/_shared/cors.ts`: CORS por allowlist explícita `ERP_ALLOWED_ORIGIN(S)`, sem host de produção embutido; origens não listadas não recebem `Access-Control-Allow-Origin`.
+- Migradas para o helper as funções `consultar-cnpj`, `erp-provision-users`, `vendas-importar-email`, `erp-ia-suporte`, `erp-login`, `importar-lista-precos-cliente`, `erp-master-bootstrap` e `erp-company-signup`; `erp-user-admin` mantém allowlist equivalente e redirect de convite configurável.
+- O retorno do formulário público de contato agora usa `window.location.origin`.
+- Removidos hosts antigos dos registros `docs/CONSULTA-TELAS-APLICADAS`, `docs/ERP-CENTRAL-ERROS-PENDENCIAS`, da migration `erp_central_evolucao` e do pacote diagnóstico antigo.
+- O verificador agora reprova o identificador antigo e os hosts de produção/Preview do projeto anterior em toda a árvore de arquivos solicitada.
+
+**Importante:** as Edge Functions foram atualizadas no repositório, mas não implantadas nesta rodada. Antes do deploy, configurar no Supabase Edge Function secrets `ERP_ALLOWED_ORIGIN` e `ERP_ALLOWED_ORIGINS` com a origem pública escolhida e as origens Preview autorizadas. Sem essa allowlist, as funções falham fechado por CORS.
