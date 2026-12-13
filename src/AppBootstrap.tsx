@@ -14,6 +14,8 @@ import './styles/public-industrial.css'
 import './styles/public-home-v2.css'
 import './styles/industrial-public-restoration.css'
 import './styles/visual-showcase-2026.css'
+import './styles/global-help.css'
+import './styles/erp-shell-bottom-taskbar-20261213.css'
 
 type LazyModule = { default?: ComponentType<unknown>; [key: string]: unknown }
 
