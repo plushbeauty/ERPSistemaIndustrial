@@ -231,10 +231,8 @@ export default function VendasClientes() {
 
   const pageSize = 25
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
-  const pageRows = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-
-  useEffect(() => { setCurrentPage(1) }, [query, statusFilter])
-  useEffect(() => { if (currentPage > pageCount) setCurrentPage(pageCount) }, [currentPage, pageCount])
+  const visiblePage = Math.min(currentPage, pageCount)
+  const pageRows = filtered.slice((visiblePage - 1) * pageSize, visiblePage * pageSize)
 
   const selectedClient = rows.find(row => row.id === selected) ?? null
   const productRecords = products.map(product => ({ id: product.id, codigo: product.codigo, nome: product.nome, descricao: product.descricao ?? undefined }))
@@ -610,7 +608,7 @@ export default function VendasClientes() {
           <section className="border border-slate-200 bg-white">
             <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-2 py-1">
               <Search size={13} className="text-sky-700"/>
-              <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Pesquisar por código, razão social, CNPJ ou e-mail" aria-label="Pesquisar clientes" className="h-[34px] min-w-0 flex-1 border-0 bg-transparent px-1 text-[10px] outline-none"/><select aria-label="Filtrar clientes por status" value={statusFilter} onChange={event => setStatusFilter(event.target.value as typeof statusFilter)} className="h-[34px] border border-slate-300 bg-white px-2 text-[10px] text-slate-700"><option value="TODOS">Todos os status</option><option value="ATIVO">Ativos</option><option value="INATIVO">Inativos</option></select>
+              <input value={query} onChange={event => { setQuery(event.target.value); setCurrentPage(1) }} placeholder="Pesquisar por código, razão social, CNPJ ou e-mail" aria-label="Pesquisar clientes" className="h-[34px] min-w-0 flex-1 border-0 bg-transparent px-1 text-[10px] outline-none"/><select aria-label="Filtrar clientes por status" value={statusFilter} onChange={event => { setStatusFilter(event.target.value as typeof statusFilter); setCurrentPage(1) }} className="h-[34px] border border-slate-300 bg-white px-2 text-[10px] text-slate-700"><option value="TODOS">Todos os status</option><option value="ATIVO">Ativos</option><option value="INATIVO">Inativos</option></select>
               <HelpTip text="Digite parte do código, razão social, CNPJ ou e-mail. A grade abaixo filtra os clientes já cadastrados na empresa atual." />
             </div>
             <div className="overflow-x-auto">
@@ -621,11 +619,11 @@ export default function VendasClientes() {
             </div>
             {!busy && !filtered.length && <p className="p-6 text-center text-[10px] text-slate-500">Nenhum cliente encontrado.</p>}
             <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-2 py-2 text-[10px] text-slate-600">
-              <span>{filtered.length ? `Exibindo ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)} de ${filtered.length} clientes` : '0 clientes'}</span>
+              <span>{filtered.length ? `Exibindo ${(visiblePage - 1) * pageSize + 1}–${Math.min(visiblePage * pageSize, filtered.length)} de ${filtered.length} clientes` : '0 clientes'}</span>
               <div className="flex items-center gap-2">
-                <button type="button" disabled={currentPage <= 1 || busy} onClick={() => setCurrentPage(page => Math.max(1, page - 1))} className="erp-standard-button disabled:opacity-40">ANTERIOR</button>
-                <span>Página {currentPage} de {pageCount}</span>
-                <button type="button" disabled={currentPage >= pageCount || busy} onClick={() => setCurrentPage(page => Math.min(pageCount, page + 1))} className="erp-standard-button disabled:opacity-40">PRÓXIMA</button>
+                <button type="button" disabled={visiblePage <= 1 || busy} onClick={() => setCurrentPage(Math.max(1, visiblePage - 1))} className="erp-standard-button disabled:opacity-40">ANTERIOR</button>
+                <span>Página {visiblePage} de {pageCount}</span>
+                <button type="button" disabled={visiblePage >= pageCount || busy} onClick={() => setCurrentPage(Math.min(pageCount, visiblePage + 1))} className="erp-standard-button disabled:opacity-40">PRÓXIMA</button>
               </div>
             </footer>
           </section>
