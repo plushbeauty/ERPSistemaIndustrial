@@ -170,7 +170,7 @@
 /* Menu de modulos: painel branco, cabecalho navy, filete azul de estado ativo. */
 .erp-global-surface .erp-windows-start-menu {
   border: 1px solid var(--ds-line-strong) !important;
-  border-top: 3px solid var(--ds-gold) !important;
+  border-top: 3px solid var(--ds-active) !important;
   border-radius: 0 0 var(--ds-radius) var(--ds-radius) !important;
   box-shadow: var(--ds-shadow-2) !important;
 }
@@ -197,9 +197,10 @@
 }
 
 .erp-global-surface .erp-windows-menu-row.is-active {
-  border-color: #dbe9ef !important;
-  background: #f2f8fa !important;
-  box-shadow: inset 3px 0 var(--ds-gold);
+  border-color: var(--ds-active) !important;
+  background: var(--ds-active) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 var(--ds-active-deep);
 }
 
 .erp-global-surface .erp-windows-menu-main {
@@ -231,10 +232,10 @@
 .erp-global-surface .erp-windows-menu-children button.is-active,
 .erp-global-surface .erp-windows-menu-children button.is-rfq-active {
   border-color: var(--ds-line) !important;
-  background: var(--ds-brand-soft) !important;
-  color: var(--ds-ink) !important;
-  box-shadow: inset 3px 0 var(--ds-gold) !important;
-  font-weight: 800;
+  background: var(--ds-active) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 var(--ds-active-deep) !important;
+  font-weight: 700;
 }
 
 .erp-global-surface .erp-windows-start-footer {
@@ -536,7 +537,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   6. ABAS. O dourado de estado ativo e intocado (erp-active-gold-20261101).
+   6. ABAS. O azul de estado ativo e padronizado (erp-active-gold-20261101).
    Aqui so entra o raio e a transicao das inativas.
    ------------------------------------------------------------------------- */
 .erp-global-surface .erp-horizontal-workspace :is([role='tab'], [role='tablist'] button, .compras-tab, .fiscal-tab, .rh-tab, .industrial-tabs button, .mw3-tabs button) {
@@ -659,9 +660,9 @@
 }
 
 .erp-global-surface .erp-horizontal-workspace .admin-global-nav.is-active {
-  border-color: var(--ds-gold-deep) !important;
-  background: var(--ds-gold) !important;
-  color: var(--ds-navy) !important;
+  border-color: var(--ds-active-deep) !important;
+  background: var(--ds-active) !important;
+  color: #fff !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace .admin-global-nav.is-active small {
