@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-05
- * @REVISAO: REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o laudo A4 de CEP com as medições reais gravadas no banco
- * @STATUS_APROVACAO: ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — "Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório."
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e contêiner paisagem com largura imprimível; dados e cálculos preservados.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Activity, Gauge, RefreshCw, Save, Sigma } from 'lucide-react'
