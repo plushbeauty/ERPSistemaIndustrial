@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-08
- * @REVISAO: REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code
- * @STATUS_APROVACAO: ORDEM EXPLICITA DO PROPRIETARIO EM 2026-11-08 — "veja o FMEA para vc fazer FMEA E Plano de Controle juntos ok e Mapa de Processo ... ai vc junta e elemina os outros"
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-ABAS-AZUIS-FMEA-20261213-01 — Aba ativa FMEA em azul SGQ com texto branco; matriz, plano e mapa preservados.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  * Modelo de dados: FMEA e CPP em 20261106120000_erp_fmea_plano_controle_aiag_v1.sql (que reproduz a pasta
  * FMEA.xlsm enviada pelo proprietário); o mapa do processo em 20261108120000_erp_mapa_processo_v1.sql.
  * Esta tela substitui src/pages/qualidade/FMEA.tsx e PlanoControle.tsx — as três rotas continuam válidas e
