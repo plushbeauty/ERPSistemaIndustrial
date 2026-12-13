@@ -163,6 +163,11 @@ const menus: MenuItem[] = [
 /** Módulos que o perfil OPERADOR_FABRIL enxerga no menu e na barra de acesso rápido.
  *  O SGQ entra porque o paquímetro e a liberação de lote são rotinas de bancada, não de escritório. */
 const MODULOS_DO_OPERADOR = new Set(['Chão de Fábrica', 'Sistema SGQ'])
+const TITULOS_DE_ROTA: Record<string, string> = {
+  '/pageprincipal': 'Central de Comando Industrial',
+  '/pageprincipal/qualidade/lista-mestre': 'Lista Mestra SGQ',
+  '/pageprincipal/qualidade/editor-it': 'Editor de IT',
+}
 
 export default function ERPHorizontalShell({ children, operatorName = 'Usuário ERP' }: { children: ReactNode; operatorName?: string }) {
   const navigate = useNavigate()
@@ -334,7 +339,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
   // O título da rota ativa ocupa o cabeçalho global; não há banner secundário por tela.
-  const tituloDaTela = resolvePageIntro(pathname)?.title
+  const tituloDaTela = TITULOS_DE_ROTA[pathname] ?? resolvePageIntro(pathname)?.title
     ?? (contextualHelp.title === 'Ajuda da tela atual' ? (menuLeafLabel ?? current?.label ?? 'Área de trabalho') : contextualHelp.title)
   useEffect(() => {
     document.title = ['ERP & SGQ INDUSTRIAL', sessionEmpresa, tituloDaTela].filter(Boolean).join(' · ')
