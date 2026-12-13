@@ -91,7 +91,7 @@ table td{color:#17333F!important;border-color:#dceaf0!important;font-size:16px!i
 
 /* ERP print baseline: preserve document titles/content and hide only ERP chrome/actions. */
 @media print {
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4 portrait; margin: 12mm 14mm 12mm 14mm; }
   .erp-windows-topbar, .erp-horizontal-header, .erp-horizontal-menu,
   .erp-global-status-row, .v7-topbar, .v7-sidebar,
   .v7-launcher-backdrop, .floating-tablet-shell, .global-help-button,
@@ -102,7 +102,12 @@ table td{color:#17333F!important;border-color:#dceaf0!important;font-size:16px!i
   body, main { background:#fff !important; color:#000 !important; width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
   .erp-horizontal-shell, .erp-horizontal-workspace { min-height:0 !important; background:#fff !important; padding:0 !important; }
   .erp-horizontal-workspace * { box-shadow:none !important; backdrop-filter:none !important; }
-  table { max-width:100% !important; }
+  :is(.sr-page, .erp-print-sheet, .print-sheet, .print-area, .report-sheet, .document-sheet) { width:100% !important; max-width:182mm !important; margin:0 auto !important; box-sizing:border-box !important; }
+  table { width:100% !important; max-width:100% !important; table-layout:fixed; word-wrap:break-word; overflow-wrap:anywhere; }
+  th, td, header, footer, .sr-block, .sr-signs { break-inside:avoid; page-break-inside:avoid; }
+  thead { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .erp-windows-taskbar, .erp-windows-topbar, .erp-windows-start-menu, .erp-windows-notification-panel, .global-help-button, .global-help-panel, .ph-help-fab, .ph-help-panel, .fixed, .sticky { display:none !important; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   thead { display:table-header-group; }
   tr, img, svg { break-inside:avoid; }
   a { color:inherit !important; text-decoration:none !important; }
