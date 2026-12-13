@@ -451,7 +451,7 @@
  * 2) Compras mantinha uma faixa laranja de 3px no topo do editor de pedido (#f97316) herdada do
  *    layout antigo. Passa a navy, igual às demais superfícies.
  * 3) A barra de categorias da ficha de processo (Injetados, Prensados, Acabamento, Montagem) usa
- *    aria-current na aba ativa; o dourado continua vindo de erp-active-gold-20261101.css.
+ *    aria-current na aba ativa; o azul ativo vem de REV-ABAS-AZUIS-GLOBAL-20261213-01.
  */
 @media screen {
   .erp-global-surface .erp-horizontal-workspace label:not(.module-tablet-panel label):not(.operator-demo label):not(.ficha-print-sheet label):not(.cep-print-sheet label):not(.op-print-sheet label):not(.print-area label) {
