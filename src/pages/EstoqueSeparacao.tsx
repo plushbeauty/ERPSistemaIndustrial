@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-02
- * @REVISAO: REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.
- * @STATUS_APROVACAO: INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual original de 2026-11-02 preservada
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-IMPRESSAO-A4-20261213-01 — Margens A4 12mm/14mm e folha limitada à largura imprimível; consumo transacional preservado.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ChevronLeft, ChevronRight, Printer, ScanLine } from 'lucide-react'
