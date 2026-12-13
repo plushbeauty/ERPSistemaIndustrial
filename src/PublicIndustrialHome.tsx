@@ -56,9 +56,9 @@
  * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
  * a rota real na barra do navegador, em vez de arte desenhada à parte.
  */
-import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -386,15 +386,6 @@ export default function PublicIndustrialHome() {
       <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
-    <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
-    {helpOpen && <div className="ph-help-panel">
-      <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
-      <h3>Como posso ajudar?</h3>
-      <p>Veja as telas do sistema e entenda cada módulo, ou fale com o atendimento.</p>
-      <a href="#telas">Ver as telas</a>
-      <a href="#modulos">Ver módulos</a>
-      <a href="#planos">Ver planos</a>
-      <a href="/contato">Falar com atendimento</a>
-    </div>}
+
   </main>
 }
