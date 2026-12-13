@@ -1,3 +1,9 @@
+/**
+ * SYSNQRA ERP INDUSTRIAL — shell global de navegação e sessão.
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-SHELL-WINDOWS11-TASKBAR-20261213-01
+ * @STATUS_APROVACAO: ordem expressa do proprietário; topbar 44px e taskbar inferior 42px, com rotas e tablets preservados.
+ */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Bot, Bell, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
