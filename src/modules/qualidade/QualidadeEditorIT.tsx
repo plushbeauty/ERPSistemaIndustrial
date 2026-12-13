@@ -362,16 +362,16 @@ export default function QualidadeEditorIT() {
     <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Conteúdo Editável do Procedimento (Seções I a V)</span></h2>
     <div className="no-print flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-3 py-1.5" aria-label="Ferramentas de formatação">
       <button type="button" title="Negrito" aria-label="Negrito" onClick={() => formatarSecao('**')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Bold size={15}/></button>
-      <button type="button" title="Itálico" aria-label="Itálico" onClick={() => formatarSecao('*')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Italic size={15}/></button>
-      <button type="button" title="Sublinhado" aria-label="Sublinhado" onClick={() => formatarSecao('__')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Underline size={15}/></button>
+      <button type="button" title="Itálico" aria-label="Itálico" onClick={() => formatarSecao('*')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Italic size={15}/></button>
+      <button type="button" title="Sublinhado" aria-label="Sublinhado" onClick={() => formatarSecao('__')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Underline size={15}/></button>
       <span className="mx-1 h-5 border-l border-slate-300"/>
-      <button type="button" title="Lista com marcadores" aria-label="Lista com marcadores" onClick={() => formatarSecao('• ', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><List size={15}/></button>
-      <button type="button" title="Lista numerada" aria-label="Lista numerada" onClick={() => formatarSecao('1. ', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><ListOrdered size={15}/></button>
-      <button type="button" title="Inserir tabela" aria-label="Inserir tabela" onClick={() => formatarSecao('| Coluna 1 | Coluna 2 |\n| --- | --- |\n| Valor | Valor |', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Table2 size={15}/></button>
+      <button type="button" title="Lista com marcadores" aria-label="Lista com marcadores" onClick={() => formatarSecao('• ', '')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><List size={15}/></button>
+      <button type="button" title="Lista numerada" aria-label="Lista numerada" onClick={() => formatarSecao('1. ', '')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><ListOrdered size={15}/></button>
+      <button type="button" title="Inserir tabela" aria-label="Inserir tabela" onClick={() => formatarSecao('| Coluna 1 | Coluna 2 |\n| --- | --- |\n| Valor | Valor |', '')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Table2 size={15}/></button>
       <span className="mx-1 h-5 border-l border-slate-300"/>
-      <button type="button" title="Anexar imagem" aria-label="Anexar imagem" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Image size={15}/></button>
-      <button type="button" title="Anexar fluxograma" aria-label="Anexar fluxograma" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Workflow size={15}/></button>
-      <button type="button" title="Anexar arquivo" aria-label="Anexar arquivo" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><FileUp size={15}/></button>
+      <button type="button" title="Anexar imagem" aria-label="Anexar imagem" onClick={() => setAba('anexos')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Image size={15}/></button>
+      <button type="button" title="Anexar fluxograma" aria-label="Anexar fluxograma" onClick={() => setAba('anexos')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Workflow size={15}/></button>
+      <button type="button" title="Anexar arquivo" aria-label="Anexar arquivo" onClick={() => setAba('anexos')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><FileUp size={15}/></button>
       <span className="ml-auto text-[9px] text-slate-500">Selecione o texto na seção ativa para formatar</span>
     </div>
     <div className="space-y-3 px-3 py-3">
@@ -379,7 +379,7 @@ export default function QualidadeEditorIT() {
         <label htmlFor={`secao-${key}`} className="mb-1 block text-[11px] font-bold uppercase text-slate-800">{title}</label>
         <textarea id={`secao-${key}`} value={secoes[key]} onFocus={() => setSecaoAtiva(key)} onClick={() => setSecaoAtiva(key)} onChange={event => updateSecao(key, event.target.value)} className="min-h-[74px] w-full resize-y rounded-[2px] border border-transparent bg-white p-1 text-xs leading-5 text-slate-800 outline-none hover:border-slate-200 focus:border-[#2D8DB8]" placeholder="Descreva o conteúdo desta seção."/>
         {key === 'fluxograma' && <div className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-300 bg-slate-50 px-3 py-2">
-          <div className="flex min-w-0 items-center gap-2 text-xs"><Workflow size={22} className="shrink-0 text-[#087F9D]"/><span className="truncate font-semibold">{nomeAnexo || 'Nenhum fluxograma anexado'}</span>{anexo && <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700"><CheckCircle2 size={13}/>Válido</span>}</div>
+          <div className="flex min-w-0 items-center gap-2 text-xs"><Workflow size={22} className="shrink-0 text-[#2D8DB8]"/><span className="truncate font-semibold">{nomeAnexo || 'Nenhum fluxograma anexado'}</span>{anexo && <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700"><CheckCircle2 size={13}/>Válido</span>}</div>
           <div className="flex gap-1"><label className={btn + ' cursor-pointer'}><FileUp size={13}/>Anexar Fluxograma / Arquivo<input hidden type="file" accept=".pdf,image/*" onChange={event => void upload(event, 'fluxograma')}/></label>{anexoUrl && <a className={btn} href={anexoUrl} target="_blank" rel="noreferrer">Abrir anexo</a>}</div>
         </div>}
       </div>)}
@@ -411,7 +411,7 @@ export default function QualidadeEditorIT() {
         {(err || erroLocal || copiaLocal) && <div className={'no-print rounded-[2px] border p-2 text-xs font-semibold ' + (err || erroLocal ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800')}>{err || erroLocal || ('Cópia local gravada em ' + copiaLocal)}</div>}
 
         <nav className="no-print flex flex-wrap rounded-[2px] border border-slate-300 bg-slate-100 p-0.5" role="tablist" aria-label="Seções do editor IT">
-          {tabs.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 text-xs font-bold ' + (aba === value ? 'bg-[#087F9D] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14}/>{title}</button>)}
+          {tabs.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 text-xs font-bold ' + (aba === value ? 'bg-[#2D8DB8] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14}/>{title}</button>)}
         </nav>
 
         {aba === 'cabecalho' && <section className={panel}>
@@ -421,7 +421,7 @@ export default function QualidadeEditorIT() {
               <label className={label}>Código IT *<input className={input} required maxLength={50} value={codigo} onChange={event => setCodigo(event.target.value)} placeholder="IT-IJ-001"/></label>
               <label className={label}>Título do Documento *<input className={input} required maxLength={255} value={titulo} onChange={event => setTitulo(event.target.value)} placeholder="Separação e expedição de pedidos"/></label>
               <label className={label}>Departamento *<select className={input} required value={departamento} onChange={event => setDepartamento(event.target.value)}>{['QUALIDADE','INJETADOS','EXPEDIÇÃO','ENGENHARIA','PRODUÇÃO','PCP','COMERCIAL','MANUTENÇÃO'].map(item => <option key={item} value={item}>{item}</option>)}</select></label>
-              <div className={label}>Status<span className="inline-flex h-[30px] items-center justify-center gap-2 rounded-full bg-emerald-100 px-2 text-[10px] font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{statusLabel}</span></div>
+              <div className={label}>Status<span className="inline-flex h-[34px] items-center justify-center gap-2 rounded-full bg-emerald-100 px-2 text-[10px] font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{statusLabel}</span></div>
               <label className={label}>Unidade<input className={input} value={empresaNome} readOnly/></label>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
