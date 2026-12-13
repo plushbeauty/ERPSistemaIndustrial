@@ -35,13 +35,13 @@
 - Rodapés fixos de `QualidadeEditorIT.tsx`, `ControleDocumentosListaMestra.tsx` e `sala-rnc.tsx` ajustados para `bottom-[42px]`; áreas principais reservam `pb-24`.
 - Padrão A4 portrait: margem 12mm vertical e 14mm horizontal.
 - Relatórios landscape mantêm orientação explicitamente definida, com as mesmas margens.
-- `SynqraRelatorioA4` e `engineering-print-page` usam área útil de 182mm; tabelas com `table-layout:fixed` e quebra de palavras.
+- `SynqraRelatorioA4` suporta `orientacao: 'portrait' | 'landscape'`, pagina por área útil 182×273mm ou 269×186mm e aplica `@page` 12mm/14mm; PCP Injetora e CEP declaram landscape. Tabelas usam `table-layout:fixed` e quebra de palavras.
 - Folhas A4 próprias de PCP e Fichas de Processo receberam limites de largura, box-sizing e tabelas fixas.
 - Impressão térmica/etiquetas permanece fora do padrão A4.
 
 ## 5. Integridade e validação
 
-- 22 entradas do manifesto oficial foram sincronizadas com os blobs SHA reais da branch.
+- 30 entradas do manifesto oficial foram sincronizadas com os blobs SHA reais da branch.
 - Nenhuma rota, tabela, RPC, migration, policy RLS, bucket ou dado de produção foi alterado.
 - Nenhum arquivo foi excluído.
 - Nenhuma pasta local de referência Lovable foi criada.
