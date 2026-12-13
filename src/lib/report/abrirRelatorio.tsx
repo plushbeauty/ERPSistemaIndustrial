@@ -15,6 +15,7 @@ import { SynqraRelatorioA4 } from '../../components/report/SynqraRelatorioA4'
 import type { Documento } from '../../lib/report/documento'
 import { carregarContextoRelatorio, type ContextoRelatorio } from './relatorioContexto'
 import { relogioDoServidor } from '../serverClock'
+import '../../styles/synqra-relatorio.css'
 
 const CLASSE_IMPRESSAO = 'sr-printing'
 

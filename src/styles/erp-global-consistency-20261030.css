@@ -220,9 +220,10 @@
 .v7-main .mw3-tabs button.active,
 .v7-main .industrial-tabs button.active,
 .v7-main [role="tab"][aria-selected="true"] {
-  border-color: var(--erp-ui-primary);
-  background: var(--erp-ui-surface);
-  color: var(--erp-ui-primary);
+  border-color: #087F9D;
+  background: #087F9D;
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 /* Não alterar altura/cores de controles compactos de ícone, status, paginação e navegação. */
@@ -357,4 +358,21 @@
   .erp-horizontal-workspace input,
   .erp-horizontal-workspace select,
   .erp-horizontal-workspace button { max-width: 100%; }
+}
+
+
+/* REV-ABAS-AZUIS-GLOBAL-20261213-01 — estado ativo uniforme também fora de .v7-main. */
+.erp-global-surface :is([role="tab"][aria-selected="true"], button[data-state="active"], .erp-tab-active, .mw3-tabs button.active, .industrial-tabs button.active, .quality-tabs button.active, .sgq-adv-tabs button.active, .rh-tab.active, .fiscal-tab.active, .compras-tab.is-active) {
+  background: #087F9D !important;
+  border-color: #087F9D !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.erp-global-surface :is([role="tab"]:not([aria-selected="true"]), .mw3-tabs button:not(.active), .industrial-tabs button:not(.active), .quality-tabs button:not(.active), .sgq-adv-tabs button:not(.active), .rh-tab:not(.active), .fiscal-tab:not(.active), .compras-tab:not(.is-active)) {
+  background: #FFFFFF;
+  color: #123B50;
+  border-color: #D3E3EA;
+}
+.erp-global-surface :is([role="tab"]:not([aria-selected="true"]), .mw3-tabs button:not(.active), .industrial-tabs button:not(.active), .quality-tabs button:not(.active), .sgq-adv-tabs button:not(.active), .rh-tab:not(.active), .fiscal-tab:not(.active), .compras-tab:not(.is-active)):hover {
+  background: #EDF7FA;
 }

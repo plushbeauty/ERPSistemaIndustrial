@@ -18,7 +18,7 @@
  * 3) Sobraram familias com paleta propria: .industrial-primary (gradiente azul), .mw3-btn.primary e
  *    .erp-premium-button (#2563EB), .primary (#2D8DB8), .admin-global-nav.is-active (#1D5FD1). Todas
  *    convergem para a acao primaria navy. Verde, ambar e vermelho continuam reservados a semantica.
- * 4) O dourado #C9961C continua sendo o unico estado ATIVO (abas, item de menu, item de sidebar).
+ * 4) O estado ativo global usa azul #087F9D e texto branco; avisos semanticos mantem sua paleta.
  * 5) As telas A4 de impressao, o card navy de abertura (.erp-page-intro), o painel de tablet, o Portal
  *    do Operador, as abas RPNC e os cards SGQ mantem contrato proprio e ficam FORA desta folha.
  *
@@ -54,8 +54,8 @@
   --ds-info: #176487;
   --ds-info-soft: #eaf6fa;
   --ds-info-line: #bfe0e9;
-  --ds-gold: #c9961c;
-  --ds-gold-deep: #a87b12;
+  --ds-active: #087f9d;
+  --ds-active-deep: #123b50;
   --ds-radius: 2px;
   --ds-shadow-1: 0 1px 2px rgb(18 59 80 / 6%);
   --ds-shadow-2: 0 10px 28px rgb(18 59 80 / 16%);
@@ -63,7 +63,7 @@
 
 /* ---------------------------------------------------------------------------
    1. CHROME DO SHELL. Barra escura, conteudo do menu branco. O estado ativo
-   continua dourado, igual as abas; nada aqui usa laranja ou azul de link.
+   segue o azul ativo #087F9D, com texto branco.
    ------------------------------------------------------------------------- */
 .erp-global-surface .erp-horizontal-shell {
   background: var(--ds-bg);
@@ -89,8 +89,8 @@
 }
 
 .erp-global-surface .erp-windows-start-button.is-open {
-  border-color: var(--ds-gold-deep) !important;
-  background: var(--ds-gold) !important;
+  border-color: var(--ds-active-deep) !important;
+  background: var(--ds-active) !important;
 }
 
 .erp-global-surface .erp-windows-start-label {
@@ -98,7 +98,7 @@
 }
 
 .erp-global-surface .erp-windows-start-button.is-open .erp-windows-start-label {
-  color: var(--ds-navy) !important;
+  color: #fff !important;
 }
 
 .erp-global-surface .erp-windows-system-title strong {
@@ -167,10 +167,10 @@
   box-shadow: 0 0 0 2px rgb(72 183 199 / 26%) !important;
 }
 
-/* Menu de modulos: painel branco, cabecalho navy, filete dourado de estado ativo. */
+/* Menu de modulos: painel branco, cabecalho navy, filete azul de estado ativo. */
 .erp-global-surface .erp-windows-start-menu {
   border: 1px solid var(--ds-line-strong) !important;
-  border-top: 3px solid var(--ds-gold) !important;
+  border-top: 3px solid var(--ds-active) !important;
   border-radius: 0 0 var(--ds-radius) var(--ds-radius) !important;
   box-shadow: var(--ds-shadow-2) !important;
 }
@@ -197,13 +197,18 @@
 }
 
 .erp-global-surface .erp-windows-menu-row.is-active {
-  border-color: #dbe9ef !important;
-  background: #f2f8fa !important;
-  box-shadow: inset 3px 0 var(--ds-gold);
+  border-color: var(--ds-active) !important;
+  background: var(--ds-active) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 var(--ds-active-deep);
 }
 
 .erp-global-surface .erp-windows-menu-main {
   color: var(--ds-ink-2) !important;
+}
+.erp-global-surface .erp-windows-menu-row.is-active .erp-windows-menu-main {
+  color: #fff !important;
+  font-weight: 700 !important;
 }
 
 .erp-global-surface .erp-windows-menu-main:hover,
@@ -227,10 +232,10 @@
 .erp-global-surface .erp-windows-menu-children button.is-active,
 .erp-global-surface .erp-windows-menu-children button.is-rfq-active {
   border-color: var(--ds-line) !important;
-  background: var(--ds-brand-soft) !important;
-  color: var(--ds-ink) !important;
-  box-shadow: inset 3px 0 var(--ds-gold) !important;
-  font-weight: 800;
+  background: var(--ds-active) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 var(--ds-active-deep) !important;
+  font-weight: 700;
 }
 
 .erp-global-surface .erp-windows-start-footer {
@@ -532,7 +537,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   6. ABAS. O dourado de estado ativo e intocado (erp-active-gold-20261101).
+   6. ABAS. O azul de estado ativo e padronizado (erp-active-gold-20261101).
    Aqui so entra o raio e a transicao das inativas.
    ------------------------------------------------------------------------- */
 .erp-global-surface .erp-horizontal-workspace :is([role='tab'], [role='tablist'] button, .compras-tab, .fiscal-tab, .rh-tab, .industrial-tabs button, .mw3-tabs button) {
@@ -648,20 +653,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Sidebar da Administracao: mesmo navy do shell e estado ativo dourado. */
+/* Sidebar da Administracao: mesmo navy do shell e estado ativo azul. */
 .erp-global-surface .erp-horizontal-workspace .admin-global-sidebar {
   border-color: #0d2a3c !important;
   background: #0f2e42 !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace .admin-global-nav.is-active {
-  border-color: var(--ds-gold-deep) !important;
-  background: var(--ds-gold) !important;
-  color: var(--ds-navy) !important;
+  border-color: var(--ds-active-deep) !important;
+  background: var(--ds-active) !important;
+  color: #fff !important;
 }
 
 .erp-global-surface .erp-horizontal-workspace .admin-global-nav.is-active small {
-  color: #4a3a12 !important;
+  color: #fff !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -697,4 +702,13 @@
   .erp-global-surface .erp-windows-help-panel {
     display: none !important;
   }
+}
+
+
+/* Última camada: navegação ativa azul prevalece sobre classes legadas de cor utilitária. */
+.erp-global-surface .erp-horizontal-workspace :is(nav a[aria-current="page"], nav button[aria-current="page"], nav button[aria-pressed="true"], [role="tab"][aria-selected="true"], button[data-state="active"], .synqra-sidebar-link.is-active, .admin-global-nav.is-active, .erp-module-sidebar-item.is-active, .erp-module-sidebar-subitem.is-active) {
+  background: #087F9D !important;
+  border-color: #087F9D !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
 }

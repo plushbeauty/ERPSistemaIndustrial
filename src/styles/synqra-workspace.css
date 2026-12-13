@@ -11,7 +11,7 @@
 .synqra-workspace-brand span{display:flex;flex-direction:column;min-width:0;border-left:1px solid #176487;padding-left:8px}
 .synqra-workspace-brand strong{font-size:10px;line-height:12px;letter-spacing:.04em;font-weight:600;white-space:nowrap}
 .synqra-workspace-brand small{font-size:8px;line-height:10px;color:#BDECF3;letter-spacing:.1em}
-.synqra-master-menu{height:30px;min-width:190px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;background:#f97316;border:1px solid #ea580c;border-radius:2px;color:#fff;font-size:15px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+.synqra-master-menu{height:30px;min-width:190px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;background:#123B50;border:1px solid #123B50;border-radius:2px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
 .synqra-master-menu:hover{background:#ea580c}
 .synqra-header-title{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:#dbeafe;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}.synqra-header-title small{font-size:9px;font-weight:500;color:#bfe5f2;max-width:260px;overflow:hidden;text-overflow:ellipsis}.synqra-session{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .synqra-session>div{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
@@ -49,13 +49,13 @@
 .synqra-shell-body{display:flex;min-height:calc(100vh - 48px);min-width:0}
 .synqra-sidebar{flex:0 0 218px;width:218px;background:#0f4f73;color:#f8fafc;border-right:1px solid #0b3d58;transition:flex-basis .18s ease,width .18s ease;overflow-y:auto;overflow-x:hidden}
 .synqra-sidebar.is-collapsed{flex-basis:58px;width:58px}
-.synqra-sidebar-toggle{display:flex;align-items:center;justify-content:center;width:34px;height:30px;margin:7px auto 9px;border:1px solid #f59e0b;border-radius:2px;background:#f59e0b;color:#fff;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
-.synqra-sidebar-toggle:hover{background:#f97316;border-color:#f97316}
+.synqra-sidebar-toggle{display:flex;align-items:center;justify-content:center;width:34px;height:30px;margin:7px auto 9px;border:1px solid #087F9D;border-radius:2px;background:#087F9D;color:#fff;font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+.synqra-sidebar-toggle:hover{background:#123B50;border-color:#123B50}
 .synqra-sidebar-nav{padding:0 6px 12px}
 .synqra-sidebar-group{margin-bottom:2px}
 .synqra-sidebar-item{width:100%;height:38px;display:flex;align-items:center;gap:10px;padding:0 9px;border:0;border-radius:2px;background:transparent;color:#e0f2fe;text-align:left;font-size:11px;font-weight:500;cursor:pointer}
 .synqra-sidebar-item:hover{background:#17688f;color:#fff}
-.synqra-sidebar-item.is-active{background:#1d789f;color:#fff;box-shadow:inset 3px 0 0 #f59e0b}
+.synqra-sidebar-item.is-active{background:#087F9D;color:#fff;font-weight:700;box-shadow:inset 3px 0 0 #123B50}
 .synqra-sidebar-item span:nth-child(2){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .synqra-sidebar-chevron{flex:0 0 auto;font-size:18px;line-height:1;color:#fbbf24}
 .synqra-sidebar-submenu{margin:0 0 4px 19px;padding-left:10px;border-left:1px solid #3b86a5}

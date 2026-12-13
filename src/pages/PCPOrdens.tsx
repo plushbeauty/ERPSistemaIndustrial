@@ -1207,7 +1207,7 @@ export default function PCPOrdens() {
                         <button
                           type="button"
                           onClick={() => void updateOpStatus(selectedOp.id, 'pausada')}
-                          className="h-[26px] px-2 text-[9px] font-bold uppercase rounded bg-amber-500 text-white hover:bg-amber-600"
+                          className="h-[26px] px-2 text-[9px] font-bold uppercase rounded bg-[#123B50] text-white hover:bg-[#087F9D]"
                         >
                           <Pause size={10} className="inline mr-1" /> Pausar
                         </button>

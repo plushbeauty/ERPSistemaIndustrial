@@ -429,11 +429,11 @@
     },
     {
       "path": "src/pages/CertificadoQualidade.tsx",
-      "sha": "a5a62d087c45f0bb62b25681b4062929b78c3251",
+      "sha": "42a0edbb19fe70a880dd2b528a68c96f861bbc63",
       "autor": "FernandoSch (tela recebida do proprietario em 2026-11-01 em C:\\\\Users\\\\Dri\\\\Documents\\\\Qoder\\\\integracao-sgq-certificado-6006a807)",
-      "revisao": "REV-CERTIFICADO-A4-20261108-01 — impressão migrada para o relatório A4 compartilhado; dados e fluxo do certificado preservados",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "INCREMENTO DE IMPRESSÃO AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual e fluxo operacional preservados"
+      "revisao": "REV-CERTIFICADO-A4-20261108-01 — impressão migrada para o relatório A4 compartilhado; dados e fluxo do certificado preservados; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/ChaoDeFabricaApontamento.tsx",
@@ -477,11 +477,11 @@
     },
     {
       "path": "src/pages/ComprasPedidoForm.tsx",
-      "sha": "27ad66eab9a833089201001148bc298fb55cfbea",
+      "sha": "f84358e3c81873bd8b945bb79e39b9a2aa144b89",
       "autor": "FernandoSch",
-      "revisao": "REV-COMPRAS-VALIDACAO-PEDIDO-20261108-01 — valida todas as linhas sem descarte silencioso, tenant e referências carregadas, NCM de 8 dígitos, valores não negativos e tributos apresentados sem somar ICMS em duplicidade REV-COMPRAS-PEDIDO-EDIT-PRINT-20261110-01 — edição por pedidoId com carregamento tenant-scoped, RPC atômica e impressão A4 Plastibor com número definitivo após gravação; validação funcional pendente.",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ALTERAÇÃO TÉCNICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-10; implementação registrada e ainda sujeita a type-check, teste funcional e validação visual antes de aprovação final."
+      "revisao": "REV-COMPRAS-VALIDACAO-PEDIDO-20261108-01 — valida todas as linhas sem descarte silencioso, tenant e referências carregadas, NCM de 8 dígitos, valores não negativos e tributos apresentados sem somar ICMS em duplicidade REV-COMPRAS-PEDIDO-EDIT-PRINT-20261110-01 — edição por pedidoId com carregamento tenant-scoped, RPC atômica e impressão A4 Plastibor com número definitivo após gravação; validação funcional pendente.; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/ComprasRelatorios.tsx",
@@ -661,11 +661,11 @@
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
-      "sha": "75a9335681276a0c858a1b7f26dacf04ea4875a5",
+      "sha": "7136b969c243e480fe99071a8b1470dd35e7cfbe",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.; REV-ABAS-AZUIS-GLOBAL-20261213-01 — remove ênfase laranja não semântica.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; consultas e regras de negócio preservadas."
     },
     {
       "path": "src/pages/DiretoriaDashboard.tsx",
@@ -677,11 +677,11 @@
     },
     {
       "path": "src/pages/DocumentosQualidadeControle.tsx",
-      "sha": "7ba749a28da0fdc142c7a8ecd302ed1fe76d0ed8",
+      "sha": "b3117bbffcf0a31c1d027112a6fb125fe6d669ac",
       "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+      "revisao": "REV-SGQ-TELAS-20261209-03; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/EngenhariaBOM.tsx",
@@ -749,11 +749,11 @@
     },
     {
       "path": "src/pages/EstoqueCurvaABC.tsx",
-      "sha": "118aab132182a86a97bf274324785a89175e8e51",
+      "sha": "487f9cc2bb6754488d22b2278275292ccd8d6892",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+      "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).; REV-ABAS-AZUIS-GLOBAL-20261213-01 — remove ênfase laranja não semântica.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; consultas e regras de negócio preservadas."
     },
     {
       "path": "src/pages/EstoqueEtiquetas.tsx",
@@ -773,11 +773,11 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "4cbe7cd77d321a3f51424477d26668addfc204e2",
+      "sha": "41df4552c647e20c9cedd29b182b72fd4d05ee43",
       "autor": "FernandoSch",
-      "revisao": "REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.",
-      "aprovadaEm": "2026-11-02",
-      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM DE EXECUÇÃO DE 2026-11-08; aprovação visual original de 2026-11-02 preservada"
+      "revisao": "REV-ESTOQUE-CONSUMO-OP-20261108-01 — confirmação transacional do consumo, baixa de saldo e snapshot de custo médio por OP.; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/ExpedicaoPortaria.tsx",
@@ -1101,11 +1101,11 @@
     },
     {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
-      "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
+      "sha": "92ef480688ccc171d5e7a36e117f995dfcb9d0ae",
       "autor": "FernandoSch",
-      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1173,19 +1173,19 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
+      "sha": "c0589564d47db802fd0ad5949400bdf80fe5b8c0",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco; REV-ABAS-AZUIS-GLOBAL-20261213-01 — estado ativo azul e texto branco.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; regras de dados e rotas preservadas."
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
+      "sha": "4bda9e75c5805a1f2a8c9820ffaa0d982ad797e2",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir A4 deixa de capturar a tela e passa a emitir o diário de paradas de máquina em A4 pelo motor de relatório, com as ocorrências lidas de erp_producao_paradas; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
@@ -1269,19 +1269,19 @@
     },
     {
       "path": "src/pages/qualidade/CEP.tsx",
-      "sha": "a4521f2871ccf2b286f1ccf85d1d06e406866abd",
+      "sha": "59625cae634f04ca23e1f64bdbcedbaef0a32d5f",
       "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o laudo A4 de CEP com as medições reais gravadas no banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o laudo A4 de CEP com as medições reais gravadas no banco; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
-      "sha": "5033eee99311a5b03b19aeb6ff5d6dcf77d810f5",
+      "sha": "030dcb763b0f502958e13805b4d0c3e89dcdd970",
       "autor": "FernandoSch",
-      "revisao": "REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "ORDEM EXPLICITA DO PROPRIETARIO EM 2026-11-08 — \"veja o FMEA para vc fazer FMEA E Plano de Controle juntos ok e Mapa de Processo ... ai vc junta e elemina os outros\""
+      "revisao": "REV-FMEA-CPP-MAPA-20261108-01 — página única do trio APQP: FMEA (cabeçalho + matriz AIAG), Plano de Controle (CPP) e Mapa de Processo, com geração de um documento a partir do outro e impressão A4 com QR Code; REV-ABAS-AZUIS-GLOBAL-20261213-01 — estado ativo azul e texto branco.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; regras de dados e rotas preservadas."
     },
     {
       "path": "src/pages/qualidade/GEDDocumentos.tsx",
@@ -1317,11 +1317,11 @@
     },
     {
       "path": "src/pages/qualidade/QualidadeEditorIT.tsx",
-      "sha": "114eabd843835e5663f320957fc285f162031e55",
+      "sha": "bb3f03ff8e873c14c9af6ffd48ed9a06e185da14",
       "autor": "FernandoSch",
-      "revisao": "REV-EDITOR-IT-WORD-HELPER-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+      "revisao": "REV-EDITOR-IT-WORD-HELPER-20261209-01; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/qualidade/QualidadeGenealogiaLote.tsx",
@@ -1373,11 +1373,11 @@
     },
     {
       "path": "src/pages/qualidade/sala-rnc.tsx",
-      "sha": "317142432ccb310ef3047fcf7f3a46559e2de877",
+      "sha": "b24b856140963fb02b63f75ecc4b75939e7c13be",
       "autor": "FernandoSch",
-      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar, Registrar RPNC). O formulário, as consultas e o relatório A4 não mudaram.",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+      "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar, Registrar RPNC). O formulário, as consultas e o relatório A4 não mudaram.; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/QualidadeAuditoria5S.tsx",
@@ -1501,11 +1501,11 @@
     },
     {
       "path": "src/pages/QualidadeRNC.tsx",
-      "sha": "9a71905126a75c3c4a41d2fe716d2db99e731e8f",
+      "sha": "18aabf02767ae5cdf90ccaa225cc2bb368b2c59e",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria; REV-IMPRESSAO-A4-GLOBAL-20261213-01 — margens padronizadas e folha útil limitada, sem alteração de dados ou rotas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "REVISÃO VISUAL/IMPRESSÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-13; contratos de dados, permissões e rotas preservados."
     },
     {
       "path": "src/pages/QualidadeRPNC.tsx",

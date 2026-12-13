@@ -97,7 +97,10 @@
 }
 
 .sr-page {
-  width: 186mm;
+  width: 100%;
+  max-width: 182mm;
+  margin-left: auto;
+  margin-right: auto;
   min-height: 273mm;
   box-sizing: border-box;
   background: #fff;
@@ -423,6 +426,8 @@
 }
 
 @media print {
+  @page { size: A4 portrait; margin: 12mm 14mm 12mm 14mm; }
+
   html,
   body {
     background: #fff !important;
@@ -462,7 +467,11 @@
   }
 
   .sr-page {
-    width: 186mm !important;
+    width: 100% !important;
+    max-width: 182mm !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     min-height: 273mm !important;
     box-shadow: none !important;
     margin: 0 !important;
@@ -476,13 +485,14 @@
     page-break-after: auto;
   }
 
+  .sr-table { width:100% !important; table-layout:fixed !important; word-wrap:break-word; overflow-wrap:anywhere; }
   .sr-table th {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .sr-block-title,
-  .sr-table tbody tr:nth-child(even) td {
+  .sr-head, .sr-foot, .sr-signs, .sr-block { break-inside:avoid; page-break-inside:avoid; }
+  .sr-head, .sr-table th, .sr-block-title, .sr-table tbody tr:nth-child(even) td {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
