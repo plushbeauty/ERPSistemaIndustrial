@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-13
- * @REVISAO: REV-SGQ-EDITOR-IT-20261213-01 — empresa ativa por RPC, nova IT em branco, histórico integral e motivo real de revisão
- * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA; rotas, abas, Storage, RPC e fluxo SGQ preservados
+ * @REVISAO: REV-SGQ-EDITOR-IT-20261213-02 — Empresa ativa via RPC, histórico integral, motivo real da revisão, rodapé elevado e exportação A4 padronizada.
+ * @STATUS_APROVACAO: EVOLUÇÃO ADITIVA AUTORIZADA PELO PROPRIETÁRIO; validação de CI e Preview pendente.
  */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
