@@ -45,7 +45,7 @@
 
 ---ORDEM EXPLÍCITA DO PROPRIETÁRIO PARA ATUALIZAÇÃO DE CONTRATO E LIMPEZA DE DUPLICATAS (EXECUÇÃO DIRETA SEM RODEIOS).
 
-Eu, como proprietário do projeto (`plushbeauty/ERPSistemaIndustrial`), **AUTORIZO EXPLICITAMENTE** a nova revisão contratual e a atualização dos hashes oficiais no manifesto para as duas telas abaixo, preservando as melhorias funcionais já validadas nelas:
+Eu, como proprietário do projeto (`SYSNQRA ERP & SGQ INDUSTRIAL`), **AUTORIZO EXPLICITAMENTE** a nova revisão contratual e a atualização dos hashes oficiais no manifesto para as duas telas abaixo, preservando as melhorias funcionais já validadas nelas:
 1. `src/pages/cadastro-produtos/FormFichaTecnica.tsx` -> novo hash aprovado: `d55af9e1217d7feff50861a669bf4baa26bda355`
 2. `src/pages/cadastro-produtos/ModuloCadastroProdutos.tsx` -> novo hash aprovado: `e5ed70a7e2a8d4e30e1bab86b1e9f8de43c2d05f`
 
