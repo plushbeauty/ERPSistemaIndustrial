@@ -29,6 +29,7 @@ export function getCorsHeaders(req: Request): Record<string, string> {
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version, x-requested-with",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
+    "Content-Type": "application/json; charset=utf-8",
   }
   if (allowed) headers["Access-Control-Allow-Origin"] = origin
   return headers
