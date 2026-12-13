@@ -512,7 +512,7 @@ export default function DocumentosQualidadeControle({ initialTab = 'cadastro' }:
     janela(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${doc.codigo} · ${doc.titulo}</title>
       <style>@page{size:A4 portrait;margin:12mm 14mm}body{font:11px Arial;color:#203b49}h1{font-size:19px;color:#123B50;margin:0}
       header{border-bottom:3px solid #2D8DB8;padding-bottom:10px;margin-bottom:12px}.mk{font-size:9px;font-weight:900;letter-spacing:.12em;color:#2D8DB8}
-      table{width:100%;border-collapse:collapse;margin-bottom:12px}td{border:1px solid #cbd8de;padding:6px;vertical-align:top}
+      table{width:100%;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;border-collapse:collapse;margin-bottom:12px}td{border:1px solid #cbd8de;padding:6px;vertical-align:top}
       td:nth-child(odd){width:16%;font-weight:bold;background:#f4f8fa}
       pre{white-space:pre-wrap;font:11px Arial;border:1px solid #cbd8de;padding:10px;background:#fff}
       .carimbo{margin-top:18px;border:2px dashed #b4443c;color:#b4443c;padding:8px;text-align:center;font-weight:900;font-size:12px}
