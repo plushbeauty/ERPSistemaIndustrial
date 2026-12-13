@@ -27,7 +27,7 @@
 
 - Removido o botão flutuante da shell, do componente `GlobalHelp.tsx` e da Home pública.
 - Ajuda contextual passa a ser acionada pela taskbar.
-- Estados ativos de abas, botões e links padronizados para `#087F9D`, hover `#0B6C86`, texto branco e peso 700.
+- Estados ativos de abas, botões e links padronizados para `#087F9D`, hover `#0B6C86`, texto branco e peso 700; FMEA, PCP, RH, navegação de workspace e menu do shell alinhados.
 - Regra dourada da sidebar ativa no CSS premium substituída por azul SGQ.
 
 ## 4. Rodapés e impressão
@@ -41,7 +41,7 @@
 
 ## 5. Integridade e validação
 
-- 19 entradas do manifesto oficial foram sincronizadas com os blobs SHA reais da branch.
+- 22 entradas do manifesto oficial foram sincronizadas com os blobs SHA reais da branch.
 - Nenhuma rota, tabela, RPC, migration, policy RLS, bucket ou dado de produção foi alterado.
 - Nenhum arquivo foi excluído.
 - Nenhuma pasta local de referência Lovable foi criada.
