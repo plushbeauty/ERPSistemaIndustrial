@@ -739,6 +739,7 @@ export default function PCPOrdens() {
       {/* Folha de Impressão A4 Oficial da OP — Padrão SYSNQRA */}
       <style>{`
         @media print {
+          @page { size: A4 portrait; margin: 12mm 14mm; }
           body * { visibility: hidden !important; }
           .op-print-sheet, .op-print-sheet * { visibility: visible !important; }
           .op-print-sheet {
@@ -747,13 +748,19 @@ export default function PCPOrdens() {
             left: 0 !important;
             top: 0 !important;
             width: 100% !important;
-            padding: 15mm !important;
+            max-width: 182mm !important;
+            box-sizing: border-box !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
             background: #fff !important;
             color: #0f172a !important;
             font-family: Arial, sans-serif !important;
           }
           .op-print-sheet table {
             width: 100%;
+            table-layout: fixed;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
             border-collapse: collapse;
             margin-top: 10px;
           }
