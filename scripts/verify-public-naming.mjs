@@ -37,6 +37,9 @@ function scanFile(file) {
   const relative = path.relative(root, file).replaceAll(path.sep, '/')
   if (guardFiles.has(relative)) return
   const content = fs.readFileSync(file, 'utf8').toLowerCase()
+  if ((relative.startsWith('src/') || relative.startsWith('supabase/functions/')) && /redirectto\\s*:\\s*['\"`]https?:\\/\\//i.test(content)) {
+    failures.push(`Redirect Auth com URL absoluta fixa encontrado em ${relative}`)
+  }
   for (const term of forbiddenTerms) {
     if (content.includes(term)) failures.push(`Nome interno proibido encontrado em ${path.relative(root, file)}: ${term}`)
   }
