@@ -133,7 +133,7 @@ Para cada conta:
 
 ## Situação de homologação em 17/09/2026
 
-O projeto Supabase atualmente possui uma conta Auth existente para `admin@plushbeauty.com`. Os demais e-mails de homologação listados pelo cliente não aparecem em `auth.users` neste momento. Portanto, não é correto declarar que esses logins já funcionam.
+O projeto Supabase atualmente possui uma conta Auth existente para `conta Auth administrativa histórica (endereço omitido)`. Os demais e-mails de homologação listados pelo cliente não aparecem em `auth.users` neste momento. Portanto, não é correto declarar que esses logins já funcionam.
 
 A criação das contas deve ser feita pelo fluxo administrativo seguro de Supabase Auth/Edge Function, sem inserir senhas diretamente em tabelas do banco.
 
