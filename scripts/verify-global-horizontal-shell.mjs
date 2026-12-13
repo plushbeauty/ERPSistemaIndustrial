@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 const app = readFileSync('src/AppEntryV2.tsx', 'utf8').replace(/\r\n/g, '\n')
 const shell = readFileSync('src/components/layout/ERPHorizontalShell.tsx', 'utf8')
 const bootstrap = readFileSync('src/AppBootstrap.tsx', 'utf8')
+const alerts = readFileSync('src/hooks/useRealtimeAlerts.ts', 'utf8')
 const checks = [
   [app.includes("import ERPHorizontalShell from './components/layout/ERPHorizontalShell'"), 'A shell horizontal compartilhada deve permanecer importada.'],
   [/<ERPHorizontalShell>[\s\S]*?<Routes>[\s\S]*?<\/Routes>[\s\S]*?<\/ERPHorizontalShell>/.test(app), 'As rotas operacionais mantidas devem estar dentro da shell compartilhada.'],
@@ -12,7 +13,7 @@ const checks = [
   [shell.includes('erp-windows-taskbar') && shell.includes('bottom:0') && shell.includes('bottom:calc(100% + 8px)'), 'Menu e busca devem ficar na barra inferior fixa e o painel de módulos deve abrir para cima.'],
   [shell.includes('ERP &amp; SGQ INDUSTRIAL') && shell.includes('erp-windows-page-title') && shell.includes('background:#123b50'), 'O cabeçalho deve conter marca única, título dinâmico e fundo azul institucional.'],
   [!shell.includes("import PageIntroCard") && !shell.includes('{pageIntro &&') && !shell.includes('pageIntro={'), 'A shell não deve importar nem renderizar o segundo card azul de abertura.'],
-  [shell.includes('useRealtimeAlerts(sessionEmpresaId)') && shell.includes('<Bell size={16}/>') && shell.includes('erp_alertas_sistema'), 'O sino deve mostrar contadores reais de alertas filtrados pela empresa ativa.'],
+  [shell.includes('useRealtimeAlerts(sessionEmpresaId)') && shell.includes('<Bell size={16}/>') && alerts.includes('.from("erp_alertas_sistema")'), 'O sino deve mostrar contadores reais de alertas filtrados pela empresa ativa.'],
   [shell.includes("erp:open-global-help") && shell.includes('<GlobalHelp />') && !shell.includes('erp-help-floating-button'), 'A Ajuda deve ser acionada pela taskbar e renderizada como drawer, sem botão flutuante.'],
   [shell.includes('footer.fixed.inset-x-0.bottom-0') && shell.includes('bottom:40px!important'), 'Rodapés de ação devem ficar acima da barra de tarefas inferior.'],
   [bootstrap.includes('function AccessGate') && bootstrap.includes('supabase.auth.getSession()'), 'O gate de autenticação real deve permanecer no bootstrap.'],
