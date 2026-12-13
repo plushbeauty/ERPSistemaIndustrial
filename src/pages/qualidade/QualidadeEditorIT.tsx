@@ -457,7 +457,7 @@ export default function QualidadeEditorIT() {
         {(aba === 'cabecalho' || aba === 'revisao' || aba === 'historico') && tabelaRevisoes}
       </form>
 
-      <footer className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
+      <footer className="no-print fixed inset-x-0 bottom-[42px] z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
           <Link to="/pageprincipal/qualidade/lista-mestre" className={btn + ' rounded-full bg-slate-100 px-4'}><ArrowLeft size={14}/>Voltar à Lista Mestra</Link>
           <div className="flex flex-wrap gap-1.5">
