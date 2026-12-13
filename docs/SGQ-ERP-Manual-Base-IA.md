@@ -1,5 +1,5 @@
 ORDEM DE EXECUÇÃO — PADRONIZAÇÃO E EVOLUÇÃO VISUAL E FUNCIONAL DO SYSNQRA ERP INDUSTRIAL
-Repositório: plushbeauty/ERPSistemaIndustrial
+Repositório: SYSNQRA ERP & SGQ INDUSTRIAL
 Produto: SYSNQRA ERP Industrial
 Referências: arquivos desenvolvidos pela IA Lovable, telas atuais do SYSNQRA, versões arquivadas e benchmarks de outros ERPs.
 1. ARQUIVOS DE REFERÊNCIA
@@ -74,7 +74,7 @@ Não declarar conclusão sem evidência. Não mesclar PRs sem autorização expr
 OBJETIVO FINAL: entregar um SYSNQRA ERP Industrial visualmente consistente, funcionalmente completo, seguro, organizado e comparável aos melhores padrões de ERP industrial, aproveitando as melhores soluções da Lovable sem perder as funcionalidades próprias do sistema.
 [MODO DE EXECUÇÃO AUTÔNOMA — REPLICAR PADRÃO HOMOLOGADO SGQ]
 ORDEM DE EXECUÇÃO — PADRONIZAÇÃO GLOBAL DO SYSNQRA ERP INDUSTRIAL
-Repositório: plushbeauty/ERPSistemaIndustrial | Projeto Supabase: zsklkydlawgvwgnvxwwx
+Repositório: SYSNQRA ERP & SGQ INDUSTRIAL | Projeto Supabase: zsklkydlawgvwgnvxwwx
 
 Aja exclusivamente como engenheiro executor. Não escreva introduções ou planos teóricos. Use os componentes recém-homologados `QualidadeEditorIT.tsx` e `ControleDocumentosListaMestra.tsx` como **molde oficial de UI, densidade e arquitetura** para todo o sistema.
 
