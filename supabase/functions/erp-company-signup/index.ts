@@ -1,11 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
+import { getCorsHeaders } from '../_shared/cors.ts'
 
-const cors = {
-  'Access-Control-Allow-Origin': 'https://erp-sistema-industrial.vercel.app',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-}
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
+const json = (req: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' } })
 const clean = (v: unknown) => String(v ?? '').trim()
 const normalize = (v: unknown) => clean(v).replace(/\D/g, '')
 const emailNorm = (v: unknown) => clean(v).toLowerCase()
@@ -22,8 +18,8 @@ async function authUserExistsByEmail(admin: ReturnType<typeof createClient>, ema
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
-  if (req.method !== 'POST') return json({ error: 'Método não permitido.' }, 405)
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: getCorsHeaders(req) })
+  if (req.method !== 'POST') return json(req,{ error: 'Método não permitido.' }, 405)
 
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
@@ -35,7 +31,7 @@ Deno.serve(async (req) => {
   let authUserId: string | null = null
 
   try {
-    const body = await req.json()
+    const body = await req.json(req,)
     const razao = clean(body.razao_social)
     const fantasia = clean(body.nome_fantasia)
     const documento = normalize(body.documento ?? body.cnpj)
@@ -45,18 +41,18 @@ Deno.serve(async (req) => {
     const senha = clean(body.senha)
     const nomeAcesso = clean(body.nome_acesso) || fantasia.split(/\s+/)[0]
 
-    if (!razao || !fantasia || !documento || !email || !nomeAdmin || !senha || !nomeAcesso) return json({ error: 'Preencha todos os campos obrigatórios.' }, 400)
-    if (!['CPF','CNPJ'].includes(tipoDocumento.toUpperCase())) return json({ error: 'Informe se o documento é CPF ou CNPJ.' }, 400)
-    if (tipoDocumento.toUpperCase() === 'CNPJ' && documento.length !== 14) return json({ error: 'Informe um CNPJ válido com 14 dígitos.' }, 400)
-    if (tipoDocumento.toUpperCase() === 'CPF' && documento.length !== 11) return json({ error: 'Informe um CPF válido com 11 dígitos.' }, 400)
-    if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: 'Informe um e-mail válido.' }, 400)
-    if (senha.length < 8) return json({ error: 'A senha deve possuir pelo menos 8 caracteres.' }, 400)
+    if (!razao || !fantasia || !documento || !email || !nomeAdmin || !senha || !nomeAcesso) return json(req,{ error: 'Preencha todos os campos obrigatórios.' }, 400)
+    if (!['CPF','CNPJ'].includes(tipoDocumento.toUpperCase())) return json(req,{ error: 'Informe se o documento é CPF ou CNPJ.' }, 400)
+    if (tipoDocumento.toUpperCase() === 'CNPJ' && documento.length !== 14) return json(req,{ error: 'Informe um CNPJ válido com 14 dígitos.' }, 400)
+    if (tipoDocumento.toUpperCase() === 'CPF' && documento.length !== 11) return json(req,{ error: 'Informe um CPF válido com 11 dígitos.' }, 400)
+    if (!/^\S+@\S+\.\S+$/.test(email)) return json(req,{ error: 'Informe um e-mail válido.' }, 400)
+    if (senha.length < 8) return json(req,{ error: 'A senha deve possuir pelo menos 8 caracteres.' }, 400)
 
     const { data: duplicate, error:duplicateError } = await admin.from('erp_empresas').select('id').eq('cnpj', documento).limit(1)
     if (duplicateError) throw duplicateError
-    if (duplicate?.length) return json({ error: 'Já existe uma empresa cadastrada com este documento.' }, 409)
+    if (duplicate?.length) return json(req,{ error: 'Já existe uma empresa cadastrada com este documento.' }, 409)
 
-    if (await authUserExistsByEmail(admin, email)) return json({ error: 'Este e-mail já possui um acesso de autenticação.' }, 409)
+    if (await authUserExistsByEmail(admin, email)) return json(req,{ error: 'Este e-mail já possui um acesso de autenticação.' }, 409)
 
     const trialStart = new Date()
     const trialEnd = new Date(trialStart.getTime() + 15 * 86400000)
@@ -103,7 +99,7 @@ Deno.serve(async (req) => {
 
     if (userError || !erpUser) throw userError ?? new Error('ERP_USER_CREATE_FAILED')
 
-    return json({ ok:true, empresa:{id:empresa.id,nome_fantasia:empresa.nome_fantasia,razao_social:empresa.razao_social}, login_nome:nomeAcesso, email, tipo_documento:tipoDocumento.toUpperCase(), trial_ends_at:trialEnd.toISOString() }, 201)
+    return json(req,{ ok:true, empresa:{id:empresa.id,nome_fantasia:empresa.nome_fantasia,razao_social:empresa.razao_social}, login_nome:nomeAcesso, email, tipo_documento:tipoDocumento.toUpperCase(), trial_ends_at:trialEnd.toISOString() }, 201)
   } catch (error) {
     if (authUserId) await admin.auth.admin.deleteUser(authUserId).catch(()=>undefined)
     if (empresaId) {
@@ -111,6 +107,6 @@ Deno.serve(async (req) => {
       await admin.from('erp_empresas').delete().eq('id',empresaId).catch(()=>undefined)
     }
     console.error('[erp-company-signup]',error)
-    return json({ error:error instanceof Error ? error.message : 'Não foi possível concluir o cadastro da empresa.' }, 500)
+    return json(req,{ error:error instanceof Error ? error.message : 'Não foi possível concluir o cadastro da empresa.' }, 500)
   }
 })
