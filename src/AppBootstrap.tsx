@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-13
- * @REVISAO: REV-BOOTSTRAP-SGQ-NAVY-20261213-01 — telas de carregamento e falha no padrão visual azul-marinho SGQ, responsivo para celular
- * @STATUS_APROVACAO: SUBSTITUIÇÃO VISUAL AUTORIZADA; contrato de bootstrap, sessão e regras de acesso MASTER/empresa preservados
+ * @REVISAO: REV-BOOTSTRAP-ROTAS-SEGURAS-20261213-02 — telas de carregamento e falha no padrão visual azul-marinho SGQ, responsivo para celular
+ * @STATUS_APROVACAO: ROTAS /, /home, login, operador e área autenticada restauradas; AccessGate, sessão e regras MASTER/empresa preservados
  */
 import { Component, type ComponentType, lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
