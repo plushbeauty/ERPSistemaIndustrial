@@ -245,7 +245,6 @@
 .ph-footer-brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; object-position: top center; background: #fff; }
 .ph-footer-brand strong { color: #fff; font-size: 15px; letter-spacing: .4px; }
 
-.ph-help-fab { position: fixed; right: 18px; bottom: 18px; z-index: 1000; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--ph-navy); color: #fff; box-shadow: 0 12px 28px rgba(18, 59, 80, .28); cursor: pointer; }
 
 /* ---------- comparação de planos (/planos) ---------- */
 .ph-compare-wrap { overflow-x: auto; border: 1px solid var(--ph-line); border-radius: 14px; background: #fff; }
@@ -272,11 +271,6 @@
 .ph-spin { animation: ph-spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .ph-spin { animation: none; } }
 
-.ph-help-fab:hover { background: #0B2837; }
-.ph-help-panel { position: fixed; right: 20px; bottom: 76px; z-index: 1001; width: 320px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 100px); overflow: auto; padding: 18px; border: 1px solid var(--ph-line); border-radius: 14px; background: #fff; box-shadow: 0 22px 55px rgba(18, 59, 80, .2); }
-.ph-help-panel h3 { font-size: 15px; }
-.ph-help-panel p { margin: 8px 0 10px; color: var(--ph-muted); font-size: 12px; line-height: 1.6; }
-.ph-help-panel a { display: block; padding: 8px 0; color: var(--ph-blue); font-size: 12px; font-weight: 900; }
 
 @media (max-width: 1080px) {
   .ph-hero-grid { grid-template-columns: minmax(0, 1fr); }
