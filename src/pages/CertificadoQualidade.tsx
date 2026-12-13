@@ -395,11 +395,11 @@ export default function CertificadoQualidade() {
   return (
     <main className="cq-page min-h-[calc(100vh-74px)] bg-[#f4f8fa] p-3 text-slate-800 sm:p-5">
       <style>{`
-        @page{size:A4;margin:12mm}
+        @page{size:A4 portrait;margin:12mm 14mm 12mm 14mm}
         @media print{
           body *{visibility:hidden!important}
           .cq-print,.cq-print *{visibility:visible!important}
-          .cq-print{display:block!important;position:absolute!important;inset:0!important;width:100%!important;padding:0!important;background:#fff!important}
+          .cq-print{display:block!important;position:absolute!important;inset:0!important;width:100%!important;max-width:182mm!important;margin:0 auto!important;box-sizing:border-box!important;padding:0!important;background:#fff!important}
           .cq-no-print{display:none!important}
           .cq-print table{width:100%;border-collapse:collapse}
           .cq-print th,.cq-print td{border:1px solid #94a3b8;padding:6px;text-align:left;font-size:10px}
