@@ -1677,7 +1677,7 @@
     },
     {
       "path": "src/modules/vendas/VendasClientes.tsx",
-      "sha": "d4eff31f296b6ed8148f115c201e589e18cd65da",
+      "sha": "a3f5ed0a1334bca5a24a774f5dd1987ad261ca98",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
