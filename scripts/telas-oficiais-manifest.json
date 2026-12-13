@@ -773,7 +773,7 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "2f04ad3364cbb0b99ed1767945886a386c5bde51",
+      "sha": "c8a6026df0aafa2db2d4a4b59c0533ff2d80c719",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1101,7 +1101,7 @@
     },
     {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
-      "sha": "1d9216ed94c84ee2d0e00ba1539c97c8e155ad96",
+      "sha": "9931d34dc06d6b71f2972a76eba83ec2bc233062",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "15b6e060bca0cc73a91e2b69885f80bfac721947",
+      "sha": "7898262fb965a725509a08aa851c4721ad12298c",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-20261213-01",
       "aprovadaEm": "2026-12-13",
