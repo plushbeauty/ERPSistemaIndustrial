@@ -468,7 +468,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-user{display:flex;align-items:center;gap:5px;max-width:190px;min-width:0;padding-left:9px;border-left:1px solid rgba(255,255,255,.28)}
         .erp-windows-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
         .erp-windows-logout{width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:3px;cursor:pointer}
-        .erp-windows-help:hover,.erp-windows-logout:hover{background:rgba(255,255,255,.2);border-color:#fff}
+        .erp-windows-logout:hover{background:rgba(255,255,255,.2);border-color:#fff}
         .erp-windows-start-menu{position:absolute;bottom:calc(100% + 8px);top:auto;left:0;width:min(340px,calc(100vw - 16px));max-height:min(72vh,620px);display:flex;flex-direction:column;background:#fff;border:1px solid #cbd5e1;box-shadow:0 12px 32px rgba(15,23,42,.2);z-index:1800}
         .erp-windows-start-heading{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
         .erp-windows-start-heading div{display:flex;flex-direction:column;gap:2px}.erp-windows-start-heading strong{font-size:11px;color:#123b50}.erp-windows-start-heading small{font-size:9px;color:#64748b}
@@ -476,16 +476,16 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-menu-search{margin:9px 10px 7px;flex:0 0 30px}
         .erp-windows-menu-list{padding:0 6px 8px;overflow:auto;min-height:0}
         .erp-windows-menu-row{min-height:34px;display:flex;align-items:center;border:1px solid transparent}
-        .erp-windows-menu-row.is-active{background:#edf6fa;border-color:#d5e8ef}
-        .erp-windows-menu-main{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:9px;padding:0 8px;border:0;background:transparent;text-align:left;color:#1e293b;font-size:11px;cursor:pointer}
+        .erp-windows-menu-row.is-active{background:#087F9D;border-color:#087F9D;color:#fff}
+        .erp-windows-menu-main{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:9px;padding:0 8px;border:0;background:transparent;text-align:left;color:#123B50;font-size:11px;cursor:pointer}.erp-windows-menu-row.is-active .erp-windows-menu-main{color:#fff;font-weight:700}
         .erp-windows-menu-main span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .erp-windows-menu-main:hover,.erp-windows-menu-expand:hover{background:#f1f5f9}
         .erp-windows-menu-expand{width:30px;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;color:#475569}
         .erp-windows-menu-children{margin:0 0 4px 24px;padding:2px 0 2px 8px;border-left:1px solid #cbd5e1}
         .erp-windows-menu-children button{display:flex;align-items:center;gap:8px;width:100%;min-height:29px;padding:5px 8px;border:0;background:#fff;text-align:left;color:#334155;font-size:10px;cursor:pointer}
         .erp-windows-menu-children button>svg{flex:0 0 auto}.erp-windows-menu-children button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .erp-windows-menu-children button:hover,.erp-windows-menu-children button.is-active{background:#eaf5f8;color:#123b50}
-        .erp-windows-menu-children button.is-rfq-active{background:#1d5fd1!important;border-color:#1d5fd1!important;color:#fff!important;font-weight:800;box-shadow:inset 3px 0 #0b2545}
+        .erp-windows-menu-children button:hover:not(.is-active){background:#EDF7FA;color:#123B50}.erp-windows-menu-children button.is-active{background:#087F9D!important;color:#fff!important;font-weight:700}
+        .erp-windows-menu-children button.is-rfq-active{background:#087F9D!important;border-color:#087F9D!important;color:#fff!important;font-weight:700;box-shadow:inset 3px 0 #123B50}
         .erp-windows-no-results{margin:12px 8px;font-size:10px;color:#64748b}
         .erp-windows-start-footer{min-height:38px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:10px;color:#334155}
         .erp-windows-start-footer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -515,7 +515,11 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-help-assistant-content .erp-help-status{display:block;margin-top:10px;padding-top:9px;border-top:1px solid #e2e8f0;color:#64748b;font-size:9px}
         .erp-help-center-link{margin-top:10px;padding:7px 10px;border:1px solid #2d8db8;border-radius:5px;background:#2d8db8;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
         @media(max-width:650px){.erp-help-assistant{right:8px;top:54px}.erp-help-assistant-panel{max-height:68vh}}
-        @media print{.erp-windows-taskbar,.erp-windows-notification-panel{display:none!important}}
+        .erp-horizontal-workspace :is(footer.fixed.inset-x-0.bottom-0, footer[class*="bottom-0"].fixed, .no-print.fixed.inset-x-0.bottom-0){bottom:40px!important}
+        .erp-horizontal-workspace :is(footer.fixed.inset-x-0.bottom-0, footer[class*="bottom-0"].fixed, .no-print.fixed.inset-x-0.bottom-0){z-index:39}
+        .global-help-panel{position:fixed!important;right:12px!important;bottom:50px!important;top:auto!important;z-index:2201!important;width:min(430px,calc(100vw - 24px))!important;max-height:calc(100vh - 112px)!important;overflow:auto!important}
+        .global-help-button,.ph-help-fab,.ph-help-panel{display:none!important}
+        @media print{.erp-windows-taskbar,.erp-windows-notification-panel,.global-help-panel{display:none!important}}
         .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px 8px 58px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
         .erp-horizontal-workspace .bg-white{background-color:#f8fcfe!important}.erp-horizontal-workspace .bg-slate-50{background-color:#edf6fa!important}.erp-horizontal-workspace .bg-slate-100{background-color:#e7f1f6!important}
         .erp-horizontal-workspace .border-slate-200{border-color:#c9dde5!important}.erp-horizontal-workspace .border-slate-300{border-color:#b9d0dc!important}.erp-horizontal-workspace .text-slate-900{color:#123b50!important}.erp-horizontal-workspace .text-slate-700{color:#315466!important}
