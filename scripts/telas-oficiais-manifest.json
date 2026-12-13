@@ -429,7 +429,7 @@
     },
     {
       "path": "src/pages/CertificadoQualidade.tsx",
-      "sha": "2c4378ada92c31c7242f7b0dc3a59003efc43551",
+      "sha": "40b12dffd2a0e81222ca7ae7d1d85be711920806",
       "autor": "FernandoSch (tela recebida do proprietario em 2026-11-01 em C:\\\\Users\\\\Dri\\\\Documents\\\\Qoder\\\\integracao-sgq-certificado-6006a807)",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -453,11 +453,11 @@
     },
     {
       "path": "src/pages/ComprasAjuda.tsx",
-      "sha": "269f5001a1f74e76f983e858d67f279761ab62d9",
+      "sha": "6926beaee6e55baab625cea110932b96fd9996e3",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/ComprasAnalisePrecos.tsx",
@@ -469,7 +469,7 @@
     },
     {
       "path": "src/pages/ComprasIndustrial.tsx",
-      "sha": "f5cfbf74dc43e085b6fc930a202e8926d5559241",
+      "sha": "a88416b035ccf9f9cac2e4100f0c12cfebc7f532",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -661,7 +661,7 @@
     },
     {
       "path": "src/pages/DashboardComercial.tsx",
-      "sha": "70619a61392c98b3585a9276346b91c0bc03d610",
+      "sha": "6155ff6e53b7a93fce704652ee37e5f8e8c58ba0",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -773,7 +773,7 @@
     },
     {
       "path": "src/pages/EstoqueSeparacao.tsx",
-      "sha": "8e7c96d0e12a85f21ddb409d6bb82b611d5b699b",
+      "sha": "77c990ede1fa022857491516b964b3a7a6f3b6f4",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -797,15 +797,15 @@
     },
     {
       "path": "src/pages/FichaEngenharia.tsx",
-      "sha": "0a4f31c31a4b3365a9b60f21fd815d15aef4555c",
+      "sha": "1ae456cfc84477016ded7048f8b1f24941954f95",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/FichasProcesso.tsx",
-      "sha": "800729d6ce7d2e00f80ec3e8f68a9544771e96d2",
+      "sha": "710724da5f8376dcd8bb848c7213e91169cad07d",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1101,7 +1101,7 @@
     },
     {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
-      "sha": "da53a0c779e291a145bab9930a53da2d16766b69",
+      "sha": "2866e49c6355908a327f5ecfe12c849a95c126f4",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1157,11 +1157,11 @@
     },
     {
       "path": "src/pages/PCPFichasProcesso.tsx",
-      "sha": "a81980579381c38f444f153ddad5c64ad047b2bd",
+      "sha": "38674f899915d3d5a0f06f90c75c879dba4c60b9",
       "autor": "FernandoSch",
-      "revisao": "REV-PCP-FICHA-ABAS-CATEGORIA-20261108-01 — ordem do proprietário: \"fichas de processo",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "CORREÇÃO FUNCIONAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-06; alteração restrita ao nome da coluna de atualização, sem mudança visual."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/PCPIndustrial.tsx",
@@ -1173,7 +1173,7 @@
     },
     {
       "path": "src/pages/PCPOrdens.tsx",
-      "sha": "a4b57ba468a4b6beff40a67f4a2b0eb3ef473fe3",
+      "sha": "411c5c7bd8bfe3b099cbb756a34afd59d99ee2f9",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "src/pages/PCPParadasMaquina.tsx",
-      "sha": "ecf6479fcb1ad0d627d3c3175d6976e2964384ea",
+      "sha": "38d488b9a3bd8c14cd9269450fd1786892a1e773",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1189,7 +1189,7 @@
     },
     {
       "path": "src/pages/PCPPedidosPendentes.tsx",
-      "sha": "b8294ce7c0fae740856f7505516eb0d528b32708",
+      "sha": "422ec3be662e211a498a5175030532d34597db26",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1269,7 +1269,7 @@
     },
     {
       "path": "src/pages/qualidade/CEP.tsx",
-      "sha": "455ec0a5136424f07d6489d9684668f9b35b0ac3",
+      "sha": "843a6485915f4d30145108a0002e26b090e766c7",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1373,7 +1373,7 @@
     },
     {
       "path": "src/pages/qualidade/sala-rnc.tsx",
-      "sha": "97ab439e9cab6ce4cc59cfb3c051fecb55b6be24",
+      "sha": "2ec01fe92e6763f1637116ec8cfad17e1124205b",
       "autor": "FernandoSch",
       "revisao": "REV-SGQ-SALA-RNC-A4-RODAPE-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1485,23 +1485,23 @@
     },
     {
       "path": "src/pages/QualidadeRefugos.tsx",
-      "sha": "0a125eba3e09dde3e7348786a21ac3365614ee66",
+      "sha": "ad576454b3122fa12a736ee25699d3fe0f7647a1",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-COR-CLARO-20261104-01 — tela convertida do tema escuro para o padrao industrial claro (fundo #F4FBFD, paineis brancos, texto #123B50); nenhuma alteracao de logica ou de consulta",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "PADRAO UNICO DE COR APLICADO POR ORDEM DO PROPRIETARIO EM 2026-11-04"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/QualidadeRelatoriosDocumentos.tsx",
-      "sha": "827b232eaef2d58101b78be7e8fc94320d143e99",
+      "sha": "c9e38c8c406dc1f461e013a4653ea6a51b48b73a",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/QualidadeRNC.tsx",
-      "sha": "73e7118fcb08f5ab600098c929fa5c8a122d638c",
+      "sha": "1ce5afb1803d3247cf36eeb3d5ee3a8f67226f78",
       "autor": "FernandoSch",
       "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1581,11 +1581,11 @@
     },
     {
       "path": "src/pages/RHSubmodules.tsx",
-      "sha": "c76c4dc5298bdc720b0453f18776abadc85db6a7",
+      "sha": "1f94e1a58fbd05ead4927bf05c3d05cc8fe6b764",
       "autor": "FernandoSch",
-      "revisao": "REV-RH-TURNOS-EPIS-WIREFRAME-20261110-03 — tela de Turnos e Escalas e Controle/Entrega de EPIs, histórico compatível com erp_funcionario_id/funcionario_id, IDs opcionais normalizados e impressão individual protegida.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "REVISÃO EXPLICITAMENTE SOLICITADA PELO PROPRIETÁRIO EM 2026-11-10; schema e RLS remotos verificados; E2E autenticado pendente."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/SetupADMInicial.tsx",
@@ -1725,11 +1725,11 @@
     },
     {
       "path": "src/pages/VendasRelatorios.tsx",
-      "sha": "ce342411d419dbb1a7949eb14679cc41b532bb35",
+      "sha": "7512d8d93d314246d7ff643778395f266bda80e3",
       "autor": "FernandoSch",
-      "revisao": "REV-LIMITE-DE-LISTAGEM-VISIVEL-20261104-03 — o faturamento do relatório somava apenas os últimos 2000 pedidos; empresa acima disso via o total menor que o real, sem aviso. A leitura passou a cobrir todos os pedidos da empresa por paginação.",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/VendasTablet.tsx",
@@ -1741,7 +1741,7 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "1cea403fbb0a70ae2c919907826708a15cfb6841",
+      "sha": "ce44dd69ad53da1b875462009a3e1a520c398589",
       "autor": "FernandoSch",
       "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
       "aprovadaEm": "2026-12-13",
@@ -1789,11 +1789,11 @@
     },
     {
       "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "46b742bcba4fb8ccd3fc2a38cf726b53ad4d53f3",
+      "sha": "39f6c4f2f1acc4a0327f566599da903f4e6687c8",
       "autor": "FernandoSch",
-      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
+      "revisao": "REV-IMPRESSAO-A4-MARGEM-12X14-20261213-01",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "Atualização autorizada pelo proprietário em 2026-12-13; hash Git real sincronizado; contratos funcionais preservados; validação final desta PR pendente."
     },
     {
       "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "8429c0038c522b0eb02816b1abfbbb401effa91d",
+      "sha": "b040b683606b823c0c6617256a9c6e696bcf3c48",
       "autor": "FernandoSch",
       "revisao": "REV-SHELL-WINDOWS11-TASKBAR-20261213-01",
       "aprovadaEm": "2026-12-13",
