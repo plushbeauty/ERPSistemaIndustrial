@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-10-30
- * @REVISAO: REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria
- * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
+ * @DATA_REVISAO_APROVACAO: 2026-12-13
+ * @REVISAO: REV-AJUDA-TASKBAR-20261213-01 — painel Ajuda IA controlado pela taskbar; gatilho flutuante removido
+ * @STATUS_APROVACAO: PAINEL IA PRESERVADO; abertura controlada pela barra inferior do shell, sem botão flutuante
  */
 /**
  * =========================================================================
