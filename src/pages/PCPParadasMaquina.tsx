@@ -254,7 +254,7 @@ export default function PCPParadasMaquina() {
       .pcp-paradas-page .paradas-print{display:none}
       @media(max-width:1050px){.pcp-paradas-page .paradas-workspace{grid-template-columns:minmax(0,1fr)}}
       @media(max-width:650px){.pcp-paradas-page .paradas-grid>*{grid-column:span 12}.pcp-paradas-page .paradas-workspace{gap:8px}.pcp-paradas-page .paradas-table th,.pcp-paradas-page .paradas-table td{padding:4px;font-size:9px}}
-      @media print{body *{visibility:hidden!important}.pcp-paradas-page .paradas-print,.pcp-paradas-page .paradas-print *{visibility:visible!important}.pcp-paradas-page .paradas-print{display:block!important;position:absolute!important;left:0;top:0;width:100%;padding:10mm;background:#fff!important;color:#0f172a!important;font-family:Arial,sans-serif!important}.pcp-paradas-page .paradas-screen{display:none!important}@page{size:A4 portrait;margin:12mm 14mm}}
+      @media print{body *{visibility:hidden!important}.pcp-paradas-page .paradas-print,.pcp-paradas-page .paradas-print *{visibility:visible!important} .pcp-paradas-page .paradas-print{display:block!important;position:absolute!important;left:0;top:0;width:100%;max-width:182mm;box-sizing:border-box;margin:0 auto;padding:0;background:#fff!important;color:#0f172a!important;font-family:Arial,sans-serif!important}.pcp-paradas-page .paradas-screen{display:none!important}@page{size:A4 portrait;margin:12mm 14mm}}
     `}</style>
     <div className="paradas-screen mx-auto max-w-[1500px]">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E1E8] pb-3">
