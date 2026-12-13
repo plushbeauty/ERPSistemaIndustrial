@@ -7,8 +7,9 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const configuredOrigins = (Deno.env.get('ERP_ALLOWED_ORIGINS') || Deno.env.get('ERP_ALLOWED_ORIGIN') || '')
-  .split(',')
+const configuredOrigins = [Deno.env.get('ERP_ALLOWED_ORIGINS'), Deno.env.get('ERP_ALLOWED_ORIGIN')]
+  .filter(Boolean)
+  .flatMap((value) => (value || '').split(','))
   .map((value) => normalizeOrigin(value.trim()))
   .filter((value): value is string => Boolean(value))
 
