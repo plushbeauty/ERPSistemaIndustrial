@@ -107,6 +107,7 @@ export default function QualidadeEditorIT() {
   const [empresaNome, setEmpresaNome] = useState('Empresa ativa')
   const [codigo, setCodigo] = useState('')
   const [titulo, setTitulo] = useState('')
+  const [motivoAlteracao, setMotivoAlteracao] = useState('')
   const [departamento, setDepartamento] = useState('QUALIDADE')
   const [revisao, setRevisao] = useState(0)
   const [data, setData] = useState('')
@@ -159,6 +160,7 @@ export default function QualidadeEditorIT() {
         if (current?.data) {
           setCodigo(current.data.codigo_documento)
           setTitulo(current.data.titulo_documento)
+          setMotivoAlteracao(current.data.motivo_alteracao ?? '')
           setDepartamento(current.data.setor_responsavel || 'QUALIDADE')
           setRevisao(current.data.revisao)
           setData(current.data.data_homologacao ?? '')
@@ -294,7 +296,7 @@ export default function QualidadeEditorIT() {
         p_titulo: titulo.trim(),
         p_departamento: departamento,
         p_conteudo: texto,
-        p_motivo: null,
+        p_motivo: motivoAlteracao.trim() || null,
         p_logo_path: logo || null,
         p_url_anexo: anexo || null,
         p_nome_arquivo: nomeAnexo || null,
@@ -359,7 +361,7 @@ export default function QualidadeEditorIT() {
   const editorConteudo = <section className={panel + ' overflow-hidden'}>
     <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Conteúdo Editável do Procedimento (Seções I a V)</span></h2>
     <div className="no-print flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-3 py-1.5" aria-label="Ferramentas de formatação">
-      <button type="button" title="Negrito" aria-label="Negrito" onClick={() => formatarSecao('**')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Bold size={15}/></button>
+      <button type="button" title="Negrito" aria-label="Negrito" onClick={() => formatarSecao('**')} className="grid h-[34px] w-[34px] place-items-center rounded-[2px] hover:bg-slate-200"><Bold size={15}/></button>
       <button type="button" title="Itálico" aria-label="Itálico" onClick={() => formatarSecao('*')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Italic size={15}/></button>
       <button type="button" title="Sublinhado" aria-label="Sublinhado" onClick={() => formatarSecao('__')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Underline size={15}/></button>
       <span className="mx-1 h-5 border-l border-slate-300"/>
@@ -429,6 +431,7 @@ export default function QualidadeEditorIT() {
               <label className={label}>Próxima Revisão / Validade (Auto)<input className={input} readOnly value="Definida na homologação"/></label>
               <label className={label}>Frequência de Treinamento<input className={input} readOnly value="Definida pelo procedimento vigente" title="Consultar o procedimento vigente"/></label>
             </div>
+            <label className={label}>Motivo da alteração<textarea maxLength={1000} value={motivoAlteracao} onChange={event => setMotivoAlteracao(event.target.value)} className="min-h-[68px] w-full rounded-[2px] border border-slate-300 bg-white p-2 text-xs font-normal normal-case outline-none focus:border-[#2D8DB8]" placeholder="Descreva o motivo desta emissão ou revisão."/></label>
             <div className="grid gap-2 md:grid-cols-3">
               <label className={label}>Elaborado por<input className={input} readOnly value={historico[0]?.responsavel || 'Usuário autenticado · Qualidade'}/></label>
               <label className={label}>Revisado por<input className={input} readOnly value="Definido no fluxo de aprovação SGQ"/></label>
@@ -478,16 +481,16 @@ export default function QualidadeEditorIT() {
 
       <section className="print-only hidden bg-white p-8 text-slate-900">
         <table className="w-full border-collapse border-2 border-slate-900 text-xs"><tbody>
-          <tr><th className="bg-slate-100 p-3">SYSNQRA ERP INDUSTRIAL · PLASTIBOR</th><th className="p-3">Documento controlado ISO 9001</th></tr>
+          <tr><th className="bg-slate-100 p-3">SYSNQRA ERP INDUSTRIAL · {empresaNome}</th><th className="p-3">Documento controlado ISO 9001</th></tr>
           <tr><td className="border p-2">Código IT: {codigo}</td><td className="border p-2">Revisão: {revisao || 'Nova'}</td></tr>
           <tr><td className="border p-2">Título: {titulo}</td><td className="border p-2">Departamento: {departamento}</td></tr>
-          <tr><td className="border p-2">Data de revisão: {dataBr(data)}</td><td className="border p-2">Status / vigência: {statusLabel} / {proximaRevisao(data)}</td></tr>
+          <tr><td className="border p-2">Data de revisão: {dataBr(data)}</td><td className="border p-2">Status / vigência: {statusLabel} / {status === 'VIGENTE' ? dataBr(data) : 'Após aprovação do SGQ'}</td></tr>
         </tbody></table>
         {secaoLabels.map(([key, title]) => <section key={key} className="mt-4 break-inside-avoid"><h2 className="border-b-2 border-[#123B50] pb-1 text-sm font-bold">{title}</h2><p className="whitespace-pre-wrap text-sm">{secoes[key] || 'Não preenchido'}</p></section>)}
         {anexoUrl && <p className="mt-4 text-xs">Fluxograma/anexo: {nomeAnexo}</p>}
         <table className="mt-12 w-full text-center text-xs"><tbody><tr><td className="border-t border-black p-4">Elaborado por</td><td className="border-t border-black p-4">Revisado por</td><td className="border-t border-black p-4">Aprovado por</td></tr></tbody></table>
       </section>
-      <style>{`.sgq-quality-screen button{min-height:34px}.sgq-quality-screen input,.sgq-quality-screen select,.sgq-quality-screen textarea{font-size:12px}.sgq-quality-screen input,.sgq-quality-screen select{min-height:30px}.sgq-revision-table thead th{background:#123B50!important;color:#fff!important;font-size:10px!important}.sgq-revision-table td{font-size:11px!important}@media print{.no-print,nav,aside,button,input{display:none!important}.print-only{display:block!important}.print-only section{break-inside:avoid}.print-only table{break-inside:avoid}main{padding:0!important}}`}</style>
+      <style>{`.sgq-quality-screen button{min-height:34px}.sgq-quality-screen input,.sgq-quality-screen select,.sgq-quality-screen textarea{font-size:12px}.sgq-quality-screen input,.sgq-quality-screen select{min-height:34px}.sgq-revision-table thead th{background:#123B50!important;color:#fff!important;font-size:10px!important}.sgq-revision-table td{font-size:11px!important}@media print{.no-print,nav,aside,button,input{display:none!important}.print-only{display:block!important}.print-only section{break-inside:avoid}.print-only table{break-inside:avoid}main{padding:0!important}}`}</style>
     </main>
   )
 }
