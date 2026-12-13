@@ -5,6 +5,8 @@
 .erp-global-surface .erp-windows-topbar{height:44px!important;min-height:44px!important;background:#123B50!important;border:0!important;box-shadow:none!important;color:#fff!important;z-index:30!important}
 .erp-global-surface .erp-windows-taskbar{height:42px!important;min-height:42px!important;background:#123B50!important;color:#fff!important;z-index:40!important}
 .erp-global-surface .erp-windows-taskbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.erp-global-surface .erp-windows-start-menu{position:fixed!important;top:auto!important;bottom:42px!important;left:0!important;right:auto!important;z-index:50!important}
+.erp-global-surface .erp-taskbar-notification-panel{position:fixed!important;top:auto!important;bottom:42px!important;right:8px!important;left:auto!important;z-index:50!important}
 .erp-global-surface .erp-windows-start-button{background:#087F9D!important;color:#fff!important;font-weight:700!important}
 .erp-global-surface .erp-windows-start-button:hover,.erp-global-surface .erp-windows-start-button.is-open{background:#0B6C86!important;color:#fff!important}
 .erp-global-surface .erp-windows-start-button.is-open .erp-windows-start-label{color:#fff!important}
