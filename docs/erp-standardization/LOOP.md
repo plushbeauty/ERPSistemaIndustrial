@@ -150,3 +150,12 @@ Aplicar o contrato completo de `docs/erp-standardization/PADRAO-VISUAL-GLOBAL.md
 - Alterações em telas oficiais devem manter manifesto/hash sincronizado por hash real e revisão autorizada.
 - Registrar resultados dos seis comandos de validação individualmente. Se a execução não ocorreu no ambiente de build, marcar como PENDENTE, nunca como PASS.
 - Não mesclar PRs sem autorização expressa.
+
+
+### Registro de validação — 2026-12-13
+
+- **Primeira execução remota do P0 CI:** falhou em `verify:official-screens-lock`, antes de TypeScript/ESLint/auditorias/build. O log apontou divergência entre três hashes manuais e os arquivos de tablet já registrados como aprovados no manifesto: `src/components/tablet/financeiro.ts`, `src/components/tablet/SectorTabletModal.tsx` e `src/styles/sector-tablet.css`.
+- **Correção aplicada:** os hashes manuais foram alinhados aos SHA-1 reais dos conteúdos existentes e às revisões registradas no manifesto; nenhum arquivo de tela de tablet foi alterado nesta correção e nenhum gate foi removido.
+- **Estado posterior:** aguardando nova execução do pipeline no SHA atualizado. Os comandos `npm run type-check`, `npm run lint:check`, `npm run audit:all`, `npm run verify:lazy-imports`, `npm run verify-routes` e `npm run build` permanecem **PENDENTES** até aparecer uma execução concluída no CI.
+- **Vercel:** preview sinalizou limite de builds da conta; não considerar READY nem publicação de produção.
+- **Merge:** proibido sem autorização expressa.
