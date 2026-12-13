@@ -1,17 +1,38 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-09
- * @REVISAO: REV-SGQ-EDITOR-IT-20261209-03 — editor ISO com seções estruturadas, revisão vigente e fluxograma em anexo controlado
- * @STATUS_APROVACAO: ALTERAÇÃO AUTORIZADA PELO PROPRIETÁRIO; usa RPC, colunas e Storage já existentes nas migrations SGQ
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-SGQ-EDITOR-IT-20261211-04 — layout da referência visual, seleção pela Lista Mestra e ações consolidadas
+ * @STATUS_APROVACAO: SUBSTITUIÇÃO VISUAL AUTORIZADA; RPC, colunas, Storage e fluxo de aprovação preservados
  */
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
-import { FileEdit, FileText, FolderSync, History, ImageUp, Paperclip, Printer, Save, ShieldCheck, Upload } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import {
+  ArrowLeft, Bold, Check, CheckCircle2, Copy, FileEdit, FileText, FileUp,
+  FolderSync, History, Image, ImageUp, Italic, List, ListOrdered, Paperclip,
+  PenLine, Printer, Table2, Underline, Upload, Workflow,
+} from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { writeCompanyDocument, windowsSafeName } from '../../lib/companyDocumentFolder'
 import { abrirRelatorio } from '../../lib/report/abrirRelatorio'
 import type { Bloco } from '../../lib/report/documento'
 
-const escaparHtml = (valor: string) => valor.replace(/[&<>]/g, (caractere) => caractere === '&' ? '&amp;' : caractere === '<' ? '&lt;' : '&gt;')
+const escaparHtml = (valor: string) => valor.replace(/[&<>]/g, caractere => caractere === '&' ? '&amp;' : caractere === '<' ? '&lt;' : '&gt;')
+const formatarTextoHtml = (valor: string) => escaparHtml(valor)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/__([^_]+)__/g, '<u>$1</u>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+
+const dataBr = (valor: string) => {
+  if (!valor) return '—'
+  const [ano, mes, dia] = valor.slice(0, 10).split('-')
+  return ano && mes && dia ? `${dia}/${mes}/${ano}` : valor
+}
+const proximaRevisao = (valor: string) => {
+  if (!valor) return 'Definida após a homologação'
+  const [ano, mes, dia] = valor.slice(0, 10).split('-').map(Number)
+  if (!ano || !mes || !dia) return '—'
+  return dataBr(`${ano + 2}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`)
+}
 
 type CabecalhoDocumento = {
   codigo: string
@@ -25,7 +46,7 @@ type CabecalhoDocumento = {
 
 /** Gera uma cópia HTML compatível com Word (.doc), sem substituir o relatório A4 controlado. */
 function documentoWord({ codigo, titulo, departamento, revisao, data, texto, logoDataUrl }: CabecalhoDocumento): string {
-  const linhas = escaparHtml(texto).replace(/\r\n/g, '\n').split('\n').map(linha => `<p style="margin:0 0 6pt">${linha || '&nbsp;'}</p>`).join('')
+  const linhas = texto.replace(/\r\n/g, '\n').split('\n').map(linha => `<p style="margin:0 0 6pt">${formatarTextoHtml(linha) || '&nbsp;'}</p>`).join('')
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">`
     + `<head><meta charset="utf-8" /><title>${escaparHtml(codigo)} ${escaparHtml(titulo)}</title>`
     + `<style>@page{size:A4;margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}table{border-collapse:collapse;width:100%}`
@@ -44,12 +65,12 @@ function documentoWord({ codigo, titulo, departamento, revisao, data, texto, log
 
 type SecoesIT = { objetivo: string; alcance: string; fluxograma: string; diretrizes: string; registros: string }
 type RevisaoIT = { id: string; revisao: number; status: string; criado_em: string; responsavel: string | null; motivo_alteracao: string | null; data_vigencia: string | null }
-type AbaIT = 'cabecalho' | 'conteudo' | 'anexos' | 'aprovacao' | 'revisoes'
+type AbaIT = 'cabecalho' | 'conteudo' | 'anexos' | 'revisao' | 'aprovacao' | 'historico'
 const vazias: SecoesIT = { objetivo: '', alcance: '', fluxograma: '', diretrizes: '', registros: '' }
 const secaoLabels: Array<[keyof SecoesIT, string]> = [
   ['objetivo', 'I. Objetivo'],
   ['alcance', 'II. Alcance'],
-  ['fluxograma', 'III. Fluxograma do Processo'],
+  ['fluxograma', 'III. Fluxograma do Processo & Anexos'],
   ['diretrizes', 'IV. Diretrizes Operacionais (Passo a Passo)'],
   ['registros', 'V. Registros da Qualidade'],
 ]
@@ -70,20 +91,24 @@ function lerSecoes(texto: string): SecoesIT {
 function serializarSecoes(secoes: SecoesIT): string {
   return secaoLabels.map(([key, label]) => marcador(label) + '\n' + secoes[key].trim()).join('\n\n')
 }
-const input = 'h-[30px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-xs outline-none focus:border-[#2D8DB8]'
-const label = 'grid min-w-0 gap-1 text-[9px] font-bold uppercase tracking-wide text-slate-600'
-const btn = 'inline-flex h-[30px] items-center justify-center gap-1.5 rounded-[2px] border border-slate-300 bg-white px-2.5 text-[11px] font-bold text-[#123B50] hover:border-[#2D8DB8] disabled:opacity-50'
-const primary = 'inline-flex h-[30px] items-center justify-center gap-1.5 rounded-[2px] bg-[#123B50] px-3 text-[11px] font-bold text-white hover:bg-[#1D5F7A] disabled:opacity-50'
-const panel = 'rounded-[2px] border border-slate-200 bg-white p-3'
+
+const input = 'h-[30px] w-full rounded-[2px] border border-slate-300 bg-white px-2 text-xs text-slate-800 outline-none read-only:bg-slate-100 read-only:text-slate-600 focus:border-[#2D8DB8]'
+const label = 'grid min-w-0 gap-1 text-[9px] font-bold text-slate-700'
+const btn = 'inline-flex h-[30px] items-center justify-center gap-1.5 rounded-[2px] border border-slate-300 bg-white px-2.5 text-[11px] font-bold text-[#123B50] hover:border-[#2D8DB8] hover:bg-sky-50 disabled:opacity-50'
+const primary = 'inline-flex h-[30px] items-center justify-center gap-1.5 rounded-[2px] bg-[#087F9D] px-3 text-[11px] font-bold text-white hover:bg-[#0B6C86] disabled:opacity-50'
+const panel = 'rounded-[2px] border border-slate-300 bg-white'
 const tabs: Array<[AbaIT, string, typeof FileText]> = [
   ['cabecalho', 'Dados & Cabeçalho IT', FileText],
   ['conteudo', 'Corpo do Procedimento', FileEdit],
-  ['anexos', 'Fluxograma & Anexos', Paperclip],
-  ['aprovacao', 'Assinaturas & Aprovação', ShieldCheck],
-  ['revisoes', 'Histórico', History],
+  ['anexos', 'Fluxograma & Anexos', Workflow],
+  ['revisao', 'Controle de Revisão', History],
+  ['aprovacao', 'Assinaturas & Aprovação', PenLine],
+  ['historico', 'Histórico', History],
 ]
 
 export default function QualidadeEditorIT() {
+  const [searchParams] = useSearchParams()
+  const codigoRota = searchParams.get('codigo')?.trim() ?? ''
   const [empresa, setEmpresa] = useState('')
   const [codigo, setCodigo] = useState('')
   const [titulo, setTitulo] = useState('')
@@ -99,6 +124,7 @@ export default function QualidadeEditorIT() {
   const [anexoUrl, setAnexoUrl] = useState('')
   const [historico, setHistorico] = useState<RevisaoIT[]>([])
   const [aba, setAba] = useState<AbaIT>('cabecalho')
+  const [secaoAtiva, setSecaoAtiva] = useState<keyof SecoesIT>('objetivo')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
@@ -106,6 +132,7 @@ export default function QualidadeEditorIT() {
   const [erroLocal, setErroLocal] = useState('')
   const [gerando, setGerando] = useState(false)
   const texto = serializarSecoes(secoes)
+  const statusLabel = status.replaceAll('_', ' ').replace(/\b\w/g, letra => letra.toUpperCase())
 
   const carregarHistorico = async (empresaId: string, codigoDocumento: string) => {
     const result = await supabase.from('erp_qualidade_documentos_revisoes')
@@ -126,8 +153,10 @@ export default function QualidadeEditorIT() {
           .eq('auth_user_id', session.data.session.user.id).eq('ativo', true).is('deleted_at', null).maybeSingle()
         if (user.error || !user.data?.empresa_id) throw user.error ?? new Error('Empresa não identificada.')
         const empresaId = user.data.empresa_id
-        const current = await supabase.from('erp_qualidade_documentos_editor').select('*')
-          .eq('empresa_id', empresaId).order('atualizado_em', { ascending: false }).limit(1).maybeSingle()
+        const consulta = supabase.from('erp_qualidade_documentos_editor').select('*').eq('empresa_id', empresaId)
+        const current = codigoRota
+          ? await consulta.eq('codigo_documento', codigoRota).maybeSingle()
+          : await consulta.order('atualizado_em', { ascending: false }).limit(1).maybeSingle()
         if (current.error) throw current.error
         if (!mounted) return
         setEmpresa(empresaId)
@@ -154,15 +183,34 @@ export default function QualidadeEditorIT() {
             const file = await supabase.storage.from('erp-qualidade-anexos').createSignedUrl(latest.data.url_anexo, 3600)
             if (!file.error && mounted) setAnexoUrl(file.data.signedUrl)
           }
-        } else setEmpresa(empresaId)
+        } else if (codigoRota) {
+          setCodigo(codigoRota)
+          setErr('O documento selecionado ainda não possui conteúdo no editor IT. Preencha os campos e salve a primeira revisão.')
+        }
       } catch (cause) {
         if (mounted) setErr(cause instanceof Error ? cause.message : 'Não foi possível carregar a instrução.')
       }
     })()
     return () => { mounted = false }
-  }, [])
+  }, [codigoRota])
 
   const updateSecao = (key: keyof SecoesIT, value: string) => setSecoes(old => ({ ...old, [key]: value }))
+
+  const formatarSecao = (antes: string, depois = antes) => {
+    const campo = document.getElementById(`secao-${secaoAtiva}`) as HTMLTextAreaElement | null
+    if (!campo) return
+    const inicio = campo.selectionStart
+    const fim = campo.selectionEnd
+    const atual = secoes[secaoAtiva]
+    const selecionado = atual.slice(inicio, fim) || 'Texto'
+    const proximo = atual.slice(0, inicio) + antes + selecionado + depois + atual.slice(fim)
+    updateSecao(secaoAtiva, proximo)
+    requestAnimationFrame(() => {
+      campo.focus()
+      campo.setSelectionRange(inicio + antes.length, inicio + antes.length + selecionado.length)
+    })
+  }
+
   const upload = async (event: ChangeEvent<HTMLInputElement>, kind: 'logo' | 'fluxograma') => {
     const file = event.target.files?.[0]
     if (!file || !empresa) return
@@ -182,6 +230,7 @@ export default function QualidadeEditorIT() {
       if (kind === 'logo') {
         setLogo(path)
         setLogoUrl(signed.data.signedUrl)
+        setMsg('Logotipo carregado. Salve a revisão para vinculá-lo ao documento.')
       } else {
         setAnexo(path)
         setNomeAnexo(file.name)
@@ -252,7 +301,7 @@ export default function QualidadeEditorIT() {
       setStatus(saved.status)
       setData(saved.criado_em ? saved.criado_em.slice(0, 10) : new Date().toISOString().slice(0, 10))
       await carregarHistorico(empresa, codigo.trim())
-      setMsg('Revisão ' + saved.revisao + ' salva em análise. A revisão vigente permanece ativa até aprovação.')
+      setMsg(`Documento salvo com sucesso! Código: ${codigo.trim()} · Revisão ${String(saved.revisao).padStart(2, '0')} em análise.`)
       await gravarCopia(saved.revisao)
     } catch (cause) {
       setErr(cause instanceof Error ? cause.message : 'Falha ao salvar revisão.')
@@ -266,10 +315,11 @@ export default function QualidadeEditorIT() {
       const blocos: Bloco[] = [
         { tipo: 'campos', titulo: 'Cabeçalho controlado do documento', colunas: 2, itens: [
           { rotulo: 'Código IT', valor: codigo }, { rotulo: 'Título', valor: titulo },
-          { rotulo: 'Departamento', valor: departamento }, { rotulo: 'Status', valor: status },
-          { rotulo: 'Revisão', valor: revisao ? String(revisao) : 'Nova revisão' },
-          { rotulo: 'Data da revisão', valor: data || new Date().toLocaleDateString('pt-BR') },
-          { rotulo: 'Vigência', valor: status === 'VIGENTE' ? data : 'Definida após aprovação' },
+          { rotulo: 'Departamento', valor: departamento }, { rotulo: 'Status', valor: statusLabel },
+          { rotulo: 'Revisão', valor: revisao ? String(revisao).padStart(2, '0') : 'Nova revisão' },
+          { rotulo: 'Data da revisão', valor: dataBr(data) },
+          { rotulo: 'Vigência', valor: '2 anos' },
+          { rotulo: 'Próxima revisão', valor: proximaRevisao(data) },
           { rotulo: 'Fluxograma / anexo', valor: nomeAnexo || 'Sem anexo' },
         ] },
         ...secaoLabels.map(([key, title]) => ({ tipo: 'texto' as const, titulo: title, texto: secoes[key] || 'Não preenchido' })),
@@ -279,7 +329,7 @@ export default function QualidadeEditorIT() {
       ]
       await abrirRelatorio({
         modulo: 'Qualidade', tipo: 'Instrução de Trabalho ISO 9001', titulo, codigo,
-        subtitulo: departamento + ' · Revisão ' + String(revisao || 0),
+        subtitulo: departamento + ' · Revisão ' + String(revisao || 0).padStart(2, '0'),
         blocos, observacoes: 'Documento controlado. A revisão vigente, aprovação e data de vigência são as registradas no SYSNQRA.',
       })
     } catch (cause) {
@@ -287,87 +337,151 @@ export default function QualidadeEditorIT() {
     }
   }
 
+  const duplicarDocumento = () => {
+    if (!codigo.trim()) { setErr('Informe um código antes de duplicar.'); return }
+    setCodigo(codigo.trim() + '-COPIA')
+    setRevisao(0)
+    setData('')
+    setStatus('NOVO')
+    setHistorico([])
+    setAnexo('')
+    setAnexoUrl('')
+    setNomeAnexo('')
+    setMsg('Cópia preparada. Revise o código e salve para criar a primeira revisão do novo documento.')
+  }
+
+  const editorConteudo = <section className={panel + ' overflow-hidden'}>
+    <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Conteúdo Editável do Procedimento (Seções I a V)</span></h2>
+    <div className="no-print flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-3 py-1.5" aria-label="Ferramentas de formatação">
+      <button type="button" title="Negrito" aria-label="Negrito" onClick={() => formatarSecao('**')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Bold size={15}/></button>
+      <button type="button" title="Itálico" aria-label="Itálico" onClick={() => formatarSecao('*')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Italic size={15}/></button>
+      <button type="button" title="Sublinhado" aria-label="Sublinhado" onClick={() => formatarSecao('__')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Underline size={15}/></button>
+      <span className="mx-1 h-5 border-l border-slate-300"/>
+      <button type="button" title="Lista com marcadores" aria-label="Lista com marcadores" onClick={() => formatarSecao('• ', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><List size={15}/></button>
+      <button type="button" title="Lista numerada" aria-label="Lista numerada" onClick={() => formatarSecao('1. ', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><ListOrdered size={15}/></button>
+      <button type="button" title="Inserir tabela" aria-label="Inserir tabela" onClick={() => formatarSecao('| Coluna 1 | Coluna 2 |\n| --- | --- |\n| Valor | Valor |', '')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Table2 size={15}/></button>
+      <span className="mx-1 h-5 border-l border-slate-300"/>
+      <button type="button" title="Anexar imagem" aria-label="Anexar imagem" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Image size={15}/></button>
+      <button type="button" title="Anexar fluxograma" aria-label="Anexar fluxograma" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><Workflow size={15}/></button>
+      <button type="button" title="Anexar arquivo" aria-label="Anexar arquivo" onClick={() => setAba('anexos')} className="grid h-7 w-7 place-items-center rounded-[2px] hover:bg-slate-200"><FileUp size={15}/></button>
+      <span className="ml-auto text-[9px] text-slate-500">Selecione o texto na seção ativa para formatar</span>
+    </div>
+    <div className="space-y-3 px-3 py-3">
+      {secaoLabels.map(([key, title]) => <div key={key}>
+        <label htmlFor={`secao-${key}`} className="mb-1 block text-[11px] font-bold uppercase text-slate-800">{title}</label>
+        <textarea id={`secao-${key}`} value={secoes[key]} onFocus={() => setSecaoAtiva(key)} onClick={() => setSecaoAtiva(key)} onChange={event => updateSecao(key, event.target.value)} className="min-h-[58px] w-full resize-y rounded-[2px] border border-transparent bg-white p-1 text-xs leading-5 text-slate-800 outline-none hover:border-slate-200 focus:border-[#2D8DB8]" placeholder="Descreva o conteúdo desta seção."/>
+        {key === 'fluxograma' && <div className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-300 bg-slate-50 px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2 text-xs"><Workflow size={22} className="shrink-0 text-[#087F9D]"/><span className="truncate font-semibold">{nomeAnexo || 'Nenhum fluxograma anexado'}</span>{anexo && <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700"><CheckCircle2 size={13}/>Válido</span>}</div>
+          <div className="flex gap-1"><label className={btn + ' cursor-pointer'}><FileUp size={13}/>Anexar Fluxograma / Arquivo<input hidden type="file" accept=".pdf,image/*" onChange={event => void upload(event, 'fluxograma')}/></label>{anexoUrl && <a className={btn} href={anexoUrl} target="_blank" rel="noreferrer">Abrir anexo</a>}</div>
+        </div>}
+      </div>)}
+    </div>
+  </section>
+
+  const tabelaRevisoes = <section className={panel + ' overflow-hidden'}>
+    <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Controle de Revisão (Histórico Automático)</span></h2>
+    <div className="overflow-x-auto"><table className="sgq-revision-table w-full min-w-[760px] border-collapse text-xs">
+      <thead className="bg-[#123B50] text-white"><tr className="h-[30px]">{['Revisão','Data','Descrição da Alteração','Responsável','Aprovador','Status','Vigência'].map(tituloColuna => <th key={tituloColuna} className="px-2 text-left text-[10px]">{tituloColuna}</th>)}</tr></thead>
+      <tbody>{historico.map(item => <tr className="h-[32px] border-b border-slate-200" key={item.id}><td className="px-2 font-bold">{String(item.revisao).padStart(2, '0')}</td><td className="px-2">{dataBr(item.criado_em)}</td><td className="px-2">{item.motivo_alteracao || 'Emissão / revisão controlada do documento'}</td><td className="px-2">{item.responsavel || '—'}</td><td className="px-2">{item.status === 'VIGENTE' ? 'Fluxo SGQ homologado' : 'Pendente'}</td><td className="px-2">{item.status}</td><td className="px-2">{dataBr(item.data_vigencia || '')}</td></tr>)}{!historico.length && <tr><td className="p-4 text-center text-slate-500" colSpan={7}>Nenhuma revisão carregada para o documento.</td></tr>}</tbody>
+    </table></div>
+  </section>
+
   return (
-    <main className="min-h-full bg-[#F4F8FA] p-3 text-slate-900 print:bg-white print:p-0">
-      <form onSubmit={save} className="mx-auto max-w-[1500px] space-y-2">
-        <header className="no-print flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-200 bg-white p-2">
-          <div className="flex items-center gap-2">
-            <FileEdit className="text-[#1386A8]" size={28} />
-            <div><p className="text-[9px] font-bold uppercase tracking-wide text-slate-500">Qualidade · Controle Documental ISO 9001</p><h1 className="text-lg font-extrabold">Editor de Instrução de Trabalho</h1><p className="text-xs text-slate-600">Cabeçalho controlado, procedimento editável, revisão e evidências.</p></div>
+    <main className="sgq-quality-screen min-h-full bg-[#F4F8FA] px-3 pb-20 pt-2 text-slate-900 print:bg-white print:p-0">
+      <form id="editor-it-form" onSubmit={save} className="mx-auto max-w-[1500px] space-y-2">
+        <header className="no-print flex flex-wrap items-center justify-between gap-2 px-1 py-1">
+          <div className="flex items-center gap-3">
+            <FileEdit className="rounded-[3px] border border-slate-300 bg-white p-1.5 text-[#123B50]" size={40}/>
+            <div><h1 className="text-xl font-extrabold tracking-tight text-[#102E3E]">Editor de Instrução de Trabalho (IT) e Documentos SGQ</h1><p className="text-xs text-slate-600">Qualidade · Controle Documental ISO 9001</p></div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex h-[30px] items-center gap-1 rounded-[2px] border border-emerald-200 bg-emerald-50 px-2 text-[10px] font-bold text-emerald-800"><ShieldCheck size={13} />{status}</span>
-            <label className={btn + ' cursor-pointer'}><ImageUp size={13} /> Logotipo<input hidden type="file" accept="image/png,image/jpeg,image/svg+xml" onChange={e => void upload(e, 'logo')} /></label>
-            <button type="button" onClick={() => void gravarCopia()} disabled={busy || gerando} className={btn}><FolderSync size={13} /> Cópia local</button>
-            <button type="button" onClick={() => void emitirRelatorioIT()} className={btn}><Printer size={13} /> Imprimir A4</button>
-            <button disabled={busy} className={primary}><Save size={13} />{busy ? 'Salvando…' : 'Salvar revisão'}</button>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex h-[28px] items-center gap-1 rounded-full bg-emerald-50 px-3 text-[10px] font-bold text-emerald-700">Revisão {String(revisao).padStart(2, '0')} · {statusLabel}</span>
+            {msg && <span role="status" className="inline-flex min-h-[36px] items-center gap-2 rounded-[3px] border border-emerald-200 bg-emerald-50 px-3 text-[10px] font-semibold text-emerald-800"><CheckCircle2 size={18}/>{msg}</span>}
           </div>
         </header>
-        {(err || msg || erroLocal || copiaLocal) && <div className={'no-print rounded-[2px] border p-2 text-xs font-semibold ' + (err || erroLocal ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800')}>{err || msg || erroLocal || ('Cópia local gravada em ' + copiaLocal)}</div>}
 
-        <section className={panel}>
-          <div className="grid gap-2 lg:grid-cols-[1fr_1.5fr_1fr_1fr]">
-            <label className={label}>Código IT *<input className={input} required value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="IT-IJ-001" /></label>
-            <label className={label}>Título do Documento *<input className={input} required value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Separação e expedição de pedidos" /></label>
-            <label className={label}>Departamento *<input className={input} required value={departamento} onChange={e => setDepartamento(e.target.value)} /></label>
-            <label className={label}>Unidade<input className={input} value="Plastibor · Matriz" readOnly /></label>
-          </div>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[2px] bg-slate-50 p-2 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Revisão atual / próxima</span><strong>{revisao ? String(revisao).padStart(2, '0') : 'Nova'} → será incrementada ao salvar</strong></div>
-            <div className="rounded-[2px] bg-slate-50 p-2 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Data da revisão</span><strong>{data || 'Atribuída ao salvar'}</strong></div>
-            <div className="rounded-[2px] bg-slate-50 p-2 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Vigência</span><strong>{status === 'VIGENTE' ? data : 'Após aprovação da revisão'}</strong></div>
-            <div className="rounded-[2px] bg-slate-50 p-2 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Status</span><strong>{status}</strong></div>
-          </div>
-        </section>
+        {(err || erroLocal || copiaLocal) && <div className={'no-print rounded-[2px] border p-2 text-xs font-semibold ' + (err || erroLocal ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800')}>{err || erroLocal || ('Cópia local gravada em ' + copiaLocal)}</div>}
 
-        <nav className="no-print flex flex-wrap gap-1 rounded-[2px] border border-slate-200 bg-slate-100 p-1" role="tablist" aria-label="Seções do editor IT">
-          {tabs.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex h-[34px] items-center gap-1.5 rounded-[2px] px-3 text-xs font-bold ' + (aba === value ? 'bg-[#087F9D] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14} />{title}</button>)}
+        <nav className="no-print flex flex-wrap rounded-[2px] border border-slate-300 bg-slate-100 p-0.5" role="tablist" aria-label="Seções do editor IT">
+          {tabs.map(([value, title, Icon]) => <button key={value} type="button" role="tab" aria-selected={aba === value} onClick={() => setAba(value)} className={'inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 text-xs font-bold ' + (aba === value ? 'bg-[#087F9D] text-white' : 'bg-white text-[#123B50] hover:bg-sky-50')}><Icon size={14}/>{title}</button>)}
         </nav>
 
-        {aba === 'cabecalho' && <section className={panel + ' grid gap-2 sm:grid-cols-2 xl:grid-cols-4'}>
-          <label className={label}>Revisão Atual (automática)<input className={input} readOnly value={revisao ? String(revisao).padStart(2, '0') : '00 → 01 ao salvar'} /></label>
-          <label className={label}>Data da Revisão<input className={input} readOnly value={data || 'Gerada pelo servidor ao salvar'} /></label>
-          <label className={label}>Vigência<input className={input} readOnly value={status === 'VIGENTE' ? data : 'Aguardando aprovação'}/></label>
-          <label className={label}>Próxima Revisão<input className={input} readOnly value="Definida conforme aprovação do SGQ" /></label>
-          <label className={label + ' sm:col-span-2'}>Elaborado por<input className={input} readOnly value="Usuário autenticado · Qualidade" /></label>
-          <label className={label + ' sm:col-span-2'}>Revisado / Aprovado por<input className={input} readOnly value="Registrado no fluxo de aprovação do SGQ" /></label>
-        </section>}
-
-        {aba === 'conteudo' && <section className={panel + ' space-y-2'}>
-          <h2 className="border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">Conteúdo Editável do Procedimento (Seções I a V)</h2>
-          {secaoLabels.filter(([key]) => key !== 'fluxograma').map(([key, title]) => <label key={key} className={label}>{title}<textarea value={secoes[key]} onChange={e => updateSecao(key, e.target.value)} className="min-h-[74px] w-full rounded-[2px] border border-slate-300 p-2 text-xs font-normal normal-case outline-none focus:border-[#2D8DB8]" placeholder="Descreva o conteúdo desta seção." /></label>)}
-          <p className="text-[10px] text-slate-500">A seção III recebe o fluxograma e o arquivo controlado na aba “Fluxograma & Anexos”. O conteúdo textual é armazenado na coluna existente de conteúdo da revisão.</p>
-        </section>}
-
-        {aba === 'anexos' && <section className={panel + ' space-y-2'}>
-          <h2 className="border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">III. Fluxograma do Processo & Anexos</h2>
-          <label className={label}>Descrição / passos do fluxograma<textarea value={secoes.fluxograma} onChange={e => updateSecao('fluxograma', e.target.value)} className="min-h-[70px] w-full rounded-[2px] border border-slate-300 p-2 text-xs font-normal normal-case outline-none focus:border-[#2D8DB8]" placeholder="Descreva as etapas e os pontos de decisão do processo." /></label>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-200 bg-slate-50 p-2">
-            <div className="flex min-w-0 items-center gap-2 text-xs"><Paperclip size={14} className="shrink-0 text-[#087F9D]" /><span className="truncate">{nomeAnexo || 'Nenhum fluxograma anexado'}</span>{anexo && <span className="font-bold text-emerald-700">Vinculado à revisão</span>}</div>
-            <div className="flex gap-1"><label className={btn + ' cursor-pointer'}><Upload size={13} /> Anexar fluxograma<input hidden type="file" accept=".pdf,image/*" onChange={e => void upload(e, 'fluxograma')} /></label>{anexoUrl && <a className={btn} href={anexoUrl} target="_blank" rel="noreferrer">Abrir anexo</a>}</div>
+        {aba === 'cabecalho' && <section className={panel}>
+          <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-bold"><span className="mr-2 border-l-4 border-[#2D8DB8] pl-2">Cabeçalho Controlado do Documento (Atualizado no Salvamento)</span></h2>
+          <div className="space-y-2 p-3">
+            <div className="grid gap-2 lg:grid-cols-[160px_minmax(260px,1.6fr)_170px_130px_190px]">
+              <label className={label}>Código IT *<input className={input} required value={codigo} onChange={event => setCodigo(event.target.value)} placeholder="IT-IJ-001"/></label>
+              <label className={label}>Título do Documento *<input className={input} required value={titulo} onChange={event => setTitulo(event.target.value)} placeholder="Separação e expedição de pedidos"/></label>
+              <label className={label}>Departamento *<select className={input} required value={departamento} onChange={event => setDepartamento(event.target.value)}>{['QUALIDADE','INJETADOS','EXPEDIÇÃO','ENGENHARIA','PRODUÇÃO','PCP','COMERCIAL','MANUTENÇÃO'].map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+              <div className={label}>Status<span className="inline-flex h-[30px] items-center justify-center gap-2 rounded-full bg-emerald-100 px-2 text-[10px] font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{statusLabel}</span></div>
+              <label className={label}>Unidade<input className={input} value="Plastibor · Matriz" readOnly/></label>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+              <label className={label}>Revisão Atual (Auto)<input className={input} readOnly value={revisao ? `${String(revisao).padStart(2, '0')} → ${String(revisao + 1).padStart(2, '0')} ao salvar` : '00 → 01 ao salvar'}/></label>
+              <label className={label}>Data da Revisão (Auto)<input className={input} readOnly value={data ? dataBr(data) : 'Gerada ao salvar'}/></label>
+              <label className={label}>Vigência *<input className={input} readOnly value="2 Anos"/></label>
+              <label className={label}>Próxima Revisão / Validade (Auto)<input className={input} readOnly value={proximaRevisao(data)}/></label>
+              <label className={label}>Frequência de Treinamento<input className={input} readOnly value="Anual" title="Frequência definida pelo SGQ"/></label>
+            </div>
+            <div className="grid gap-2 md:grid-cols-3">
+              <label className={label}>Elaborado por<input className={input} readOnly value={historico[0]?.responsavel || 'Usuário autenticado · Qualidade'}/></label>
+              <label className={label}>Revisado por<input className={input} readOnly value="Definido no fluxo de aprovação SGQ"/></label>
+              <label className={label}>Aprovado por<input className={input} readOnly value={status === 'VIGENTE' ? 'Homologado no fluxo SGQ' : 'Pendente de aprovação'}/></label>
+            </div>
           </div>
-          <p className="text-[10px] text-slate-500">O caminho é salvo em \`erp_qualidade_documentos_revisoes.url_anexo\`; o objeto fica no bucket privado e na pasta da empresa.</p>
         </section>}
 
-        {aba === 'aprovacao' && <section className={panel + ' space-y-2'}><h2 className="border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">Assinaturas & Aprovação</h2><div className="grid gap-2 md:grid-cols-3"><div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Elaborado por</span><strong>{historico[0]?.responsavel || 'Registrado pelo fluxo de revisão ao salvar'}</strong></div><div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Revisão</span><strong>{status === 'VIGENTE' ? 'Revisão vigente ' + revisao : 'Em análise · aguardando revisão'}</strong></div><div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Aprovação</span><strong>{status === 'VIGENTE' ? 'Liberada no fluxo SGQ' : 'Pendente no fluxo de aprovação SGQ'}</strong></div></div><p className="text-xs text-slate-600">A aprovação e a vigência são controladas pela trilha oficial do GED. Salvar cria revisão em análise e preserva a vigente anterior até a aprovação.</p><button type="button" className={btn} onClick={() => setAba('revisoes')}><History size={13}/>Ver histórico de revisão</button></section>}
+        {(aba === 'cabecalho' || aba === 'conteudo') && editorConteudo}
 
-        {aba === 'revisoes' && <section className={panel}>
-          <h2 className="mb-2 border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">Controle de Revisão (Histórico Automático)</h2>
-          <div className="overflow-x-auto"><table className="w-full border-collapse text-xs"><thead className="bg-[#123B50] text-white"><tr className="h-[30px]"><th className="p-2 text-left">Revisão</th><th className="p-2 text-left">Data</th><th className="p-2 text-left">Responsável</th><th className="p-2 text-left">Descrição da Alteração</th><th className="p-2 text-left">Status</th><th className="p-2 text-left">Vigência</th></tr></thead><tbody>{historico.map(item => <tr className="h-[30px] border-b border-slate-200" key={item.id}><td className="p-2 font-bold">{String(item.revisao).padStart(2, '0')}</td><td className="p-2">{item.criado_em ? new Date(item.criado_em).toLocaleDateString('pt-BR') : '—'}</td><td className="p-2">{item.responsavel || '—'}</td><td className="p-2">{item.motivo_alteracao || 'Revisão registrada'}</td><td className="p-2">{item.status}</td><td className="p-2">{item.data_vigencia || 'Após aprovação'}</td></tr>)}{!historico.length && <tr><td className="p-3 text-center text-slate-500" colSpan={6}>Nenhuma revisão carregada para o documento.</td></tr>}</tbody></table></div>
+        {aba === 'anexos' && <section className={panel + ' space-y-3 p-3'}>
+          <h2 className="border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">Fluxograma, logotipo e evidências controladas</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-[2px] border border-slate-200 p-3"><h3 className="text-xs font-bold">Logotipo do documento</h3><div className="mt-2 flex items-center gap-3">{logoUrl ? <img src={logoUrl} alt="Logotipo do documento" className="h-14 max-w-36 object-contain"/> : <span className="grid h-14 w-24 place-items-center bg-slate-100 text-[10px] text-slate-500">Sem logotipo</span>}<label className={btn + ' cursor-pointer'}><ImageUp size={13}/>Enviar logotipo<input hidden type="file" accept="image/png,image/jpeg,image/svg+xml" onChange={event => void upload(event, 'logo')}/></label></div></div>
+            <div className="rounded-[2px] border border-slate-200 p-3"><h3 className="text-xs font-bold">Fluxograma / evidência</h3><p className="mt-2 truncate text-xs">{nomeAnexo || 'Nenhum arquivo anexado'}</p><div className="mt-2 flex gap-2"><label className={btn + ' cursor-pointer'}><Upload size={13}/>Anexar arquivo<input hidden type="file" accept=".pdf,image/*" onChange={event => void upload(event, 'fluxograma')}/></label>{anexoUrl && <a className={btn} href={anexoUrl} target="_blank" rel="noreferrer">Abrir anexo</a>}</div></div>
+          </div>
+          <p className="text-[10px] text-slate-500">Arquivos de até 20 MB. O objeto fica no bucket privado, na pasta da empresa, e é vinculado à revisão ao salvar.</p>
+          <button type="button" className={btn} onClick={() => void gravarCopia()} disabled={busy || gerando}><FolderSync size={13}/>{gerando ? 'Gerando cópia…' : 'Gerar cópia local em Word'}</button>
         </section>}
+
+        {aba === 'aprovacao' && <section className={panel + ' space-y-3 p-3'}>
+          <h2 className="border-l-4 border-[#2D8DB8] pl-2 text-sm font-bold">Assinaturas & Aprovação</h2>
+          <div className="grid gap-2 md:grid-cols-3">
+            <div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Elaborado por</span><strong>{historico[0]?.responsavel || 'Registrado pelo fluxo de revisão ao salvar'}</strong></div>
+            <div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Revisão</span><strong>{status === 'VIGENTE' ? 'Revisão vigente ' + revisao : 'Em análise · aguardando revisão'}</strong></div>
+            <div className="rounded-[2px] border border-slate-200 p-3 text-xs"><span className="block text-[9px] font-bold uppercase text-slate-500">Aprovação</span><strong>{status === 'VIGENTE' ? 'Liberada no fluxo SGQ' : 'Pendente no fluxo de aprovação SGQ'}</strong></div>
+          </div>
+          <p className="text-xs text-slate-600">A aprovação e a vigência são controladas pela trilha oficial do GED. Salvar cria uma revisão em análise e preserva a vigente anterior até a aprovação.</p>
+          <button type="button" className={btn} onClick={() => setAba('historico')}><History size={13}/>Ver histórico de revisão</button>
+        </section>}
+
+        {(aba === 'cabecalho' || aba === 'revisao' || aba === 'historico') && tabelaRevisoes}
       </form>
+
+      <footer className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-slate-300 bg-white/95 px-4 py-2 shadow-[0_-2px_8px_rgba(15,23,42,0.05)] backdrop-blur">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
+          <Link to="/pageprincipal/qualidade/lista-mestre" className={btn + ' rounded-full bg-slate-100 px-4'}><ArrowLeft size={14}/>Voltar à Lista Mestra</Link>
+          <div className="flex flex-wrap gap-1.5">
+            <button type="button" className={btn} onClick={() => void emitirRelatorioIT()}><Printer size={14}/>Imprimir IT (A4 Padrão ISO)</button>
+            <label className={btn + ' cursor-pointer'}><Paperclip size={14}/>Anexar Evidência<input hidden type="file" accept=".pdf,image/*" onChange={event => void upload(event, 'fluxograma')}/></label>
+            <button type="button" className={btn} onClick={duplicarDocumento}><Copy size={14}/>Duplicar</button>
+            <button type="button" className={btn} onClick={() => void gravarCopia()} disabled={busy || gerando}><FolderSync size={14}/>Cópia local</button>
+            <button type="submit" form="editor-it-form" className={primary} disabled={busy}><Check size={14}/>{busy ? 'Salvando…' : 'Salvar e Gerar Nova Revisão'}</button>
+          </div>
+        </div>
+      </footer>
+
       <section className="print-only hidden bg-white p-8 text-slate-900">
         <table className="w-full border-collapse border-2 border-slate-900 text-xs"><tbody>
           <tr><th className="bg-slate-100 p-3">SYSNQRA ERP INDUSTRIAL · PLASTIBOR</th><th className="p-3">Documento controlado ISO 9001</th></tr>
           <tr><td className="border p-2">Código IT: {codigo}</td><td className="border p-2">Revisão: {revisao || 'Nova'}</td></tr>
           <tr><td className="border p-2">Título: {titulo}</td><td className="border p-2">Departamento: {departamento}</td></tr>
-          <tr><td className="border p-2">Data de revisão: {data || 'Emitida no salvamento'}</td><td className="border p-2">Status / vigência: {status} / {status === 'VIGENTE' ? data : 'Após aprovação'}</td></tr>
+          <tr><td className="border p-2">Data de revisão: {dataBr(data)}</td><td className="border p-2">Status / vigência: {statusLabel} / {proximaRevisao(data)}</td></tr>
         </tbody></table>
         {secaoLabels.map(([key, title]) => <section key={key} className="mt-4 break-inside-avoid"><h2 className="border-b-2 border-[#123B50] pb-1 text-sm font-bold">{title}</h2><p className="whitespace-pre-wrap text-sm">{secoes[key] || 'Não preenchido'}</p></section>)}
         {anexoUrl && <p className="mt-4 text-xs">Fluxograma/anexo: {nomeAnexo}</p>}
         <table className="mt-12 w-full text-center text-xs"><tbody><tr><td className="border-t border-black p-4">Elaborado por</td><td className="border-t border-black p-4">Revisado por</td><td className="border-t border-black p-4">Aprovado por</td></tr></tbody></table>
       </section>
-      <style>{'@media print{body{background:#fff!important}.no-print,nav,aside,button,input{display:none!important}.print-only{display:block!important}.print-only section{break-inside:avoid}.print-only table{break-inside:avoid}main{padding:0!important}}'}</style>
+      <style>{`.sgq-quality-screen button{min-height:30px}.sgq-quality-screen input,.sgq-quality-screen select,.sgq-quality-screen textarea{font-size:12px}.sgq-quality-screen input,.sgq-quality-screen select{min-height:30px}.sgq-revision-table thead th{background:#123B50!important;color:#fff!important;font-size:10px!important}.sgq-revision-table td{font-size:11px!important}@media print{.no-print,nav,aside,button,input{display:none!important}.print-only{display:block!important}.print-only section{break-inside:avoid}.print-only table{break-inside:avoid}main{padding:0!important}}`}</style>
     </main>
   )
 }
