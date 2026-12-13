@@ -2,7 +2,8 @@
 
 **Produto:** SYSNQRA ERP Industrial  
 **Repositório:** `plushbeauty/ERPSistemaIndustrial`  
-**Branch:** `feat/shell-bottom-taskbar-a4-20261213`  
+**Branch de implementação:** `feat/shell-bottom-taskbar-a4-20261213`  
+**Branch da PR #377:** `fix/sgq-pages-tablet-db-mainline-20261213`  
 **Data:** 2026-12-13  
 **Status:** alterações aplicadas na branch; gates finais e Preview pendentes.
 
