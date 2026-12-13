@@ -1,4 +1,4 @@
-Atue como um engenheiro de software sênior executando correções diretas no repositório `plushbeauty/ERPSistemaIndustrial`.
+Atue como um engenheiro de software sênior executando correções diretas no repositório `SYSNQRA ERP & SGQ INDUSTRIAL`.
 Vá direto ao código, sem introduções, planos teóricos, pedidos de confirmação ou relatórios antes de aplicar e commitar as alterações reais. Execute em sequência contínua até concluir 100% do `BACKLOG.md`.
 
 ## 1. Baseline Local
@@ -48,7 +48,7 @@ Após corrigir cada tela individualmente, rode:
 
 ## 4. Regras Rígidas
 - Não modifique telas já aprovadas (**Novo Pedido** e **Compras**).
-- Não use `@ts-ignore`, `@ts-expect-error` ou `any` para mascarar erros de tipagem.Atue como um engenheiro de software sênior executando correções diretas no repositório `plushbeauty/ERPSistemaIndustrial`.
+- Não use `@ts-ignore`, `@ts-expect-error` ou `any` para mascarar erros de tipagem.Atue como um engenheiro de software sênior executando correções diretas no repositório `SYSNQRA ERP & SGQ INDUSTRIAL`.
 Vá direto ao código, sem introduções, planos teóricos, pedidos de confirmação ou relatórios antes de aplicar e commitar as alterações reais. Execute em sequência contínua até concluir 100% do `BACKLOG.md`.
 
 ## 1. Baseline Local
