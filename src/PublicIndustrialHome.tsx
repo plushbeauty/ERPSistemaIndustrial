@@ -58,7 +58,7 @@
  */
 import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -92,7 +92,7 @@ const screens: Screen[] = [
   },
 ]
 
-function HeroCarousel() {
+function PrincipalHero() {
   return (
     <section id="inicio" className="ph-hero ph-hero--principal" aria-label="SYSNQRA ERP Industrial">
       <h1 className="sr-only">SYSNQRA ERP Industrial — gestão integrada da indústria.</h1>
@@ -193,52 +193,6 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-const INTERVALO_SLIDE_MS = 7000
-
-function HeroCarousel() {
-  const [indice, setIndice] = useState(0)
-  const total = heroSlides.length
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
-    return () => window.clearInterval(timer)
-  }, [total])
-
-  return (
-    <section
-      id="inicio"
-      className="ph-hero ph-hero--carousel ph-hero--artes"
-      aria-roledescription="carrossel"
-      aria-label="Módulos do SYSNQRA ERP & SGQ Industrial"
-    >
-      <h1 className="ph-sr-only">SYSNQRA ERP Industrial: PCP, qualidade com SGQ, estoque, compras, vendas, RH, manutenção e planos em uma única base, separada por empresa.</h1>
-      <div className="ph-carousel-bg">
-        {heroSlides.map((item, i) => (
-          <div key={item.key} className={i === indice ? 'ph-carousel-slide is-active' : 'ph-carousel-slide'}>
-            <img
-              src={item.art}
-              alt=""
-              aria-hidden="true"
-              className="ph-carousel-fill"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <img
-              src={item.art}
-              alt={i === indice ? item.titulo : ''}
-              aria-hidden={i === indice ? undefined : true}
-              className="ph-carousel-art"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </div>
-        ))}
-      </div>
-      <p className="ph-sr-only" aria-live="polite">{`Arte ${indice + 1} de ${total}: ${heroSlides[indice].titulo}`}</p>
-    </section>
-  )
-}
-
 export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
@@ -273,7 +227,7 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroCarousel />
+    <PrincipalHero />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
