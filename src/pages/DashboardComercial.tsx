@@ -210,10 +210,11 @@ export default function DashboardComercial() {
     <VendasLayout title="" onRefresh={() => void load()}>
       <style>{`
         @media print {
-          @page { size: A4 landscape; margin: 12mm; }
+          @page { size: A4 landscape; margin: 12mm 14mm; }
           body { background: #fff !important; }
           body * { visibility: hidden !important; }
           #dashboard-print-area, #dashboard-print-area * { visibility: visible !important; }
+          #dashboard-print-area { width:100%!important;max-width:269mm!important;margin:0 auto!important;box-sizing:border-box!important; }
           #dashboard-print-area {
             position: absolute !important;
             inset: 0 !important;
