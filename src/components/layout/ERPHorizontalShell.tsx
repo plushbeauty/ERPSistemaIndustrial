@@ -542,10 +542,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-windows-help-panel>button{margin-top:7px;height:28px;padding:0 9px;border:1px solid #2d8db8;background:#2d8db8;color:#fff;border-radius:2px;cursor:pointer}
         .erp-windows-release-alert{margin:0;padding:7px 12px;background:#7f1d1d;color:#fff;font-size:11px;font-weight:700;line-height:1.35}
         .erp-help-assistant{position:fixed;right:18px;bottom:82px;z-index:2200;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-        .erp-help-floating-button{display:flex;align-items:center;gap:7px;height:42px;padding:0 12px 0 6px;border:1px solid #1d6688;border-radius:24px;background:#123b50;color:#fff;box-shadow:0 4px 14px rgba(18,59,80,.25);cursor:pointer;transition:transform .15s,box-shadow .15s}
-        .erp-help-floating-button:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(18,59,80,.3)}
-        .erp-help-floating-avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#48b7c7;color:#123b50}
-        .erp-help-floating-label{font-size:11px;font-weight:800;letter-spacing:.02em}
         .erp-help-assistant-panel{width:min(390px,calc(100vw - 28px));max-height:min(72vh,680px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #b9d4df;border-radius:12px;background:#fff;box-shadow:0 12px 36px rgba(18,59,80,.24);color:#173b4a}
         .erp-help-assistant-panel>header{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#123b50;color:#fff}
         .erp-help-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#48b7c7;color:#123b50}
@@ -561,7 +557,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-help-assistant-content li{margin-bottom:4px;color:#334155}
         .erp-help-assistant-content .erp-help-status{display:block;margin-top:10px;padding-top:9px;border-top:1px solid #e2e8f0;color:#64748b;font-size:9px}
         .erp-help-center-link{margin-top:10px;padding:7px 10px;border:1px solid #2d8db8;border-radius:5px;background:#2d8db8;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
-        @media(max-width:650px){.erp-help-assistant{right:12px;bottom:76px}.erp-help-floating-button{height:40px}.erp-help-assistant-panel{max-height:68vh}}
+        @media(max-width:650px){.erp-help-assistant{right:12px;bottom:76px}.erp-help-assistant-panel{max-height:68vh}}
         @media print{.erp-help-assistant{display:none!important}}
         .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 48px);padding:8px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
         .erp-horizontal-workspace .bg-white{background-color:#f8fcfe!important}.erp-horizontal-workspace .bg-slate-50{background-color:#edf6fa!important}.erp-horizontal-workspace .bg-slate-100{background-color:#e7f1f6!important}
@@ -623,7 +619,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-taskbar-notice-error{color:#b42318}
         .erp-help-assistant{position:fixed;right:10px;bottom:42px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
         .erp-help-assistant-panel{pointer-events:auto;max-height:min(72vh,680px);margin-bottom:0;border-radius:3px}
-        .erp-help-floating-button{display:none!important}
         .erp-horizontal-workspace{min-height:calc(100vh - 86px);padding-bottom:96px!important}
         .erp-horizontal-workspace table{max-width:100%}
         @media(max-width:900px){.erp-windows-topbar{grid-template-columns:minmax(140px,1fr) minmax(110px,1fr) minmax(220px,auto);gap:6px;padding:0 8px}.erp-windows-session{gap:6px}.erp-taskbar-company{max-width:150px}}
