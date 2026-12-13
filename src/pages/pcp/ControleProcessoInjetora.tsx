@@ -418,6 +418,7 @@ export default function ControleProcessoInjetora() {
       })
       await abrirRelatorio({
         modulo: 'PCP',
+        orientacao: 'landscape',
         tipo: 'Controle de Processo',
         titulo: `Controle de processo da injetora — ${maquina?.codigo ?? 'máquina não identificada'}`,
         codigo,
