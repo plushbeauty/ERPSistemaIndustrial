@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck } from 'lucide-react'
+import { Bell, Bot, CircleHelp, ChevronDown, RefreshCw, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
@@ -7,9 +7,10 @@ import PCPTabletMenuModal from '../PCPTabletMenuModal'
 import ModuleTabletMenuModal, { type ModuleTabletKey } from './ModuleTabletMenuModal'
 import SectorTabletModal from '../tablet/SectorTabletModal'
 import type { SectorTabletKey } from '../tablet'
-import PageIntroCard from './PageIntroCard'
-import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
+import { resolvePageIntro } from './pageIntroCatalog'
 import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
+
+type SectorNotification = { id: string; titulo: string; mensagem: string; rota_destino: string | null; lida: boolean; created_at: string }
 
 type MenuItem = {
   label: string
@@ -172,6 +173,9 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const [startMenuOpen, setStartMenuOpen] = useState(false)
   const [moduleSearch, setModuleSearch] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [notifications, setNotifications] = useState<SectorNotification[]>([])
+  const [sessionEmpresaId, setSessionEmpresaId] = useState('')
   const [pcpTabletOpen, setPcpTabletOpen] = useState(false)
   const [sgqTabletKey, setSgqTabletKey] = useState<ModuleTabletKey | null>(null)
   const [sectorTabletKey, setSectorTabletKey] = useState<SectorTabletKey | null>(null)
@@ -202,12 +206,13 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       if (!data.user) return
       const usuario = await supabase
         .from('erp_usuarios')
-        .select('nivel_admin,perfil')
+        .select('nome,nivel_admin,perfil')
         .eq('auth_user_id', data.user.id)
         .eq('ativo', true)
         .is('deleted_at', null)
         .maybeSingle<{ nivel_admin: number; perfil: string | null }>()
       if (!ativo) return
+      if (usuario.data?.nome?.trim()) setSessionOperator(usuario.data.nome.trim())
       setSessionNivel(Number(usuario.data?.nivel_admin ?? 0))
       setSessionPerfil(String(usuario.data?.perfil ?? '').trim().toUpperCase())
     })()
@@ -225,6 +230,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
     void (async () => {
       const tenant = await supabase.rpc('erp_current_empresa_id')
       if (typeof tenant.data !== 'string' || !tenant.data) return
+      setSessionEmpresaId(tenant.data)
       const empresa = await supabase
         .from('erp_empresas')
         .select('nome_fantasia,razao_social')
@@ -238,8 +244,27 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   }, [])
 
   useEffect(() => {
+    if (!sessionEmpresaId) {
+      setNotifications([])
+      return
+    }
+    let ativo = true
+    void supabase
+      .from('erp_notificacoes_setor')
+      .select('id,titulo,mensagem,rota_destino,lida,created_at')
+      .eq('empresa_id', sessionEmpresaId)
+      .order('created_at', { ascending: false })
+      .limit(20)
+      .then(({ data, error }) => {
+        if (!ativo || error) return
+        setNotifications((data ?? []) as SectorNotification[])
+      })
+    return () => { ativo = false }
+  }, [sessionEmpresaId])
+
+  useEffect(() => {
     const close = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) { setOpenMenu(null); setStartMenuOpen(false);  }
+      if (ref.current && !ref.current.contains(event.target as Node)) { setOpenMenu(null); setStartMenuOpen(false); setNotificationsOpen(false); setHelpOpen(false) }
     }
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
@@ -333,15 +358,8 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
   const contextualPurpose = contextualHelp.title === 'Ajuda da tela atual' ? undefined : contextualHelp.purpose
-  // O grupo do menu é 'Sistema SGQ' desde a ordem do proprietário (#108); no card de abertura o módulo é Qualidade.
   const introModule = current?.label === 'Sistema SGQ' ? 'Qualidade' : current?.label
-  const pageIntro = hasNativeIntroCard(pathname)
-    ? null
-    : resolvePageIntro(pathname) ?? fallbackPageIntro({ module: introModule, label: menuLeafLabel, purpose: contextualPurpose })
-
-  // Padrão de nome do link/aba, ordem do proprietário em 2026-11-04: sistema · empresa · módulo · tela.
-  // O hostname da Vercel não muda pelo código — renaming do projeto é decisão do painel dele.
-  const tituloDaTela = pageIntro?.title ?? menuLeafLabel ?? (contextualHelp.title === 'Ajuda da tela atual' ? '' : contextualHelp.title)
+  const tituloDaTela = resolvePageIntro(pathname)?.title ?? menuLeafLabel ?? 'Central de Comando Industrial'
   useEffect(() => {
     document.title = ['SYSNQRA ERP', sessionEmpresa, introModule, tituloDaTela].filter(Boolean).join(' · ')
   }, [sessionEmpresa, introModule, tituloDaTela])
@@ -361,71 +379,85 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
   return (
     <div className="erp-horizontal-shell" ref={ref}>
       <header className="erp-windows-topbar">
-        <div className="erp-windows-start-anchor">
-          <button className={`erp-windows-start-button ${startMenuOpen ? 'is-open' : ''}`} type="button" aria-label="Abrir menu principal" aria-expanded={startMenuOpen} title="Menu principal" onClick={() => { setStartMenuOpen(value => !value); setOpenMenu(null) }}>
-            <span className="erp-windows-logo" aria-hidden="true"><i /><i /><i /><i /></span><span className="erp-windows-start-label">Menu</span>
-          </button>
-          {startMenuOpen && <section className="erp-windows-start-menu" aria-label="Menu principal do ERP">
-            <div className="erp-windows-start-heading">
-              <div><strong>SYSNQRA ERP & SGQ INDUSTRIAL</strong><small>Menu de módulos</small></div>
-              <button type="button" aria-label="Fechar menu" onClick={() => setStartMenuOpen(false)}><X size={14} /></button>
-            </div>
-            <label className="erp-windows-menu-search">
-              <Search size={14} />
-              <input value={moduleSearch} onChange={event => setModuleSearch(event.target.value)} placeholder="Pesquisar módulo ou rotina..." aria-label="Pesquisar módulo ou rotina" />
-              {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
-            </label>
-            <div className="erp-windows-menu-list">
-              {searchedMenus.map(menu => {
-                const Icon = menu.icon ?? Home
-                const hasChildren = Boolean(menu.children?.length)
-                const expanded = openMenu === menu.label || Boolean(normalizedSearch && menu.children?.length)
-                return <div className="erp-windows-menu-group" key={menu.label}>
-                  <div className={`erp-windows-menu-row ${current?.label === menu.label ? 'is-active' : ''}`}>
-                    <button type="button" className="erp-windows-menu-main" onClick={() => {
-                      if (menu.action) { setStartMenuOpen(false); openMenuItem(menu) }
-                      else if (hasChildren) { setOpenMenu(value => value === menu.label ? null : menu.label);  }
-                      else { setStartMenuOpen(false); openMenuItem(menu) }
-                    }}>
-                      <Icon size={16} /><span>{menu.label}</span>
-                    </button>
-                    {hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => { setOpenMenu(value => value === menu.label ? null : menu.label);  }}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
-                  </div>
-                  {hasChildren && expanded && <div className="erp-windows-menu-children">
-                    {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={`${active ? (child.route === '/pageprincipal/compras/rfq' ? 'is-active is-rfq-active' : 'is-active') : ''}`} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span></button> })}
-                  </div>}
-                </div>
-              })}
-              {searchedMenus.length === 0 && <p className="erp-windows-no-results">Nenhum módulo ou rotina encontrado.</p>}
-            </div>
-            <div className="erp-windows-start-footer"><UserRound size={13} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span><button type="button" title="Sair da sessão" onClick={() => void logout()}><LogOut size={13} /> Sair</button></div>
-          </section>}
-        </div>
-        <label className="erp-windows-quick-search">
-          <Search size={14} />
-          <input value={moduleSearch} onChange={event => { setModuleSearch(event.target.value); setStartMenuOpen(true) }} onFocus={() => { if (moduleSearch) setStartMenuOpen(true) }} placeholder="Pesquisar módulo..." aria-label="Pesquisar módulo" />
-          {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
-        </label>
-        <div className="erp-windows-system-title" aria-live="polite">
-          <strong>SYSNQRA ERP & SGQ INDUSTRIAL</strong><span title={`Contrato ${__SYNQRA_CARIMBO__.contrato} · commit de ${dataDoCommit}`}>GESTÃO INTEGRADA · v{__APP_VERSION__} · {carimboBuild}</span>
-        </div>
+        <div className="erp-windows-brand">ERP &amp; SGQ INDUSTRIAL</div>
+        <div className="erp-windows-page-title" aria-live="polite">{tituloDaTela}</div>
         <div className="erp-windows-session">
-          <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(now)} <span>·</span> {new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
+          <time dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(now)} · {new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
           <div className="erp-windows-user"><UserRound size={14} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span></div>
-          <button type="button" className="erp-windows-help" title="Ajuda da tela atual" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><CircleHelp size={15} /></button>
-          <button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão"><LogOut size={13} /></button>
+          <button type="button" className="erp-windows-logout" onClick={() => void logout()} title="Sair da sessão" aria-label="Sair da sessão"><LogOut size={14} /></button>
         </div>
-
       </header>
       {(buildForaDaLinhagem || __SYNQRA_CARIMBO__.commit === 'desconhecido') && <p className="erp-windows-release-alert" role="alert">
         {buildForaDaLinhagem
           ? `PRODUÇÃO SERVINDO BUILD FORA DA LINHAGEM OFICIAL: este bundle veio da branch "${__SYNQRA_CARIMBO__.branch}" (${carimboBuild}), e a produção oficial é ${__SYNQRA_CARIMBO__.branchOficial}. As telas abaixo são ANTIGAS — não lance pedido, nota ou apontamento aqui.`
           : 'BUILD SEM CARIMBO DE GIT: não é possível provar de qual commit este deploy saiu. Trate esta tela como não oficialmente publicada.'}
       </p>}
-      <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
-        {pageIntro && <PageIntroCard {...pageIntro} />}
+      <main key={`erp-workspace-${dataEpoch}`} className={`erp-horizontal-workspace pb-24${pathname.startsWith('/fiscal') || pathname.includes('/nfe') || pathname.startsWith('/vendas/fiscal') || pathname.includes('nota-fiscal') ? ' erp-horizontal-workspace-fiscal' : ' erp-horizontal-workspace-compact'}`}>
+        
         {children}
       </main>
+      <footer className="erp-windows-taskbar no-print" aria-label="Barra de tarefas do SYSNQRA">
+        <div className="erp-taskbar-left">
+          <div className="erp-windows-start-anchor">
+            <button className={`erp-windows-start-button ${startMenuOpen ? 'is-open' : ''}`} type="button" aria-label="Abrir menu de módulos" aria-expanded={startMenuOpen} onClick={() => { setStartMenuOpen(value => !value); setOpenMenu(null); setNotificationsOpen(false); setHelpOpen(false) }}>
+              <span className="erp-windows-start-label">Menu</span>
+            </button>
+            {startMenuOpen && <section className="erp-windows-start-menu" aria-label="Menu de módulos e rotinas">
+              <div className="erp-windows-start-heading">
+                <div><strong>Módulos e rotinas</strong><small>Selecione uma área ou rotina</small></div>
+                <button type="button" aria-label="Fechar menu" onClick={() => setStartMenuOpen(false)}><X size={14} /></button>
+              </div>
+              <div className="erp-windows-menu-list">
+                {searchedMenus.map(menu => {
+                  const Icon = menu.icon ?? Home
+                  const hasChildren = Boolean(menu.children?.length)
+                  const expanded = openMenu === menu.label || Boolean(normalizedSearch && menu.children?.length)
+                  return <div className="erp-windows-menu-group" key={menu.label}>
+                    <div className={`erp-windows-menu-row ${current?.label === menu.label ? 'is-active' : ''}`}>
+                      <button type="button" className="erp-windows-menu-main" onClick={() => {
+                        if (menu.action) { setStartMenuOpen(false); openMenuItem(menu) }
+                        else if (hasChildren) setOpenMenu(value => value === menu.label ? null : menu.label)
+                        else { setStartMenuOpen(false); openMenuItem(menu) }
+                      }}>
+                        <Icon size={16} /><span>{menu.label}</span>
+                      </button>
+                      {hasChildren && <button type="button" className="erp-windows-menu-expand" aria-label={`Expandir ${menu.label}`} aria-expanded={expanded} onClick={() => setOpenMenu(value => value === menu.label ? null : menu.label)}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
+                    </div>
+                    {hasChildren && expanded && <div className="erp-windows-menu-children">
+                      {menu.children?.filter(child => !normalizedSearch || child.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch) || menu.label.toLocaleLowerCase('pt-BR').includes(normalizedSearch)).map(child => { const ChildIcon = child.icon; const active = pathname === child.route; return <button type="button" key={child.label + child.route} className={active ? 'is-active' : ''} onClick={() => { setStartMenuOpen(false); if (child.action) openMenuItem(child); else go(child.route) }}>{ChildIcon && <ChildIcon size={14} />}<span>{child.label}</span></button> })}
+                    </div>}
+                  </div>
+                })}
+                {searchedMenus.length === 0 && <p className="erp-windows-no-results">Nenhum módulo ou rotina encontrado.</p>}
+              </div>
+              <div className="erp-windows-start-footer"><UserRound size={13} /><span>{operatorName === 'Usuário ERP' ? sessionOperator : operatorName}</span><button type="button" title="Sair da sessão" onClick={() => void logout()}><LogOut size={13} /> Sair</button></div>
+            </section>}
+          </div>
+          <label className="erp-windows-quick-search">
+            <Search size={14} />
+            <input value={moduleSearch} onChange={event => { setModuleSearch(event.target.value); setStartMenuOpen(true) }} onFocus={() => setStartMenuOpen(true)} placeholder="Pesquisar módulo..." aria-label="Pesquisar módulo" />
+            {moduleSearch && <button type="button" aria-label="Limpar pesquisa" onClick={() => setModuleSearch('')}><X size={12} /></button>}
+          </label>
+        </div>
+        <div className="erp-taskbar-right">
+          <div className="erp-taskbar-notifications">
+            {notificationsOpen && <section className="erp-taskbar-notification-panel" role="dialog" aria-label="Notificações da empresa">
+              <header><strong>Notificações</strong><span>{notifications.filter(item => !item.lida).length} não lida(s)</span><button type="button" aria-label="Atualizar notificações" onClick={() => { if (sessionEmpresaId) void supabase.from('erp_notificacoes_setor').select('id,titulo,mensagem,rota_destino,lida,created_at').eq('empresa_id', sessionEmpresaId).order('created_at', { ascending: false }).limit(20).then(({ data, error }) => { if (!error) setNotifications((data ?? []) as SectorNotification[]) }) }}><RefreshCw size={12} /></button></header>
+              <div className="erp-taskbar-notification-list">
+                {notifications.map(item => <button type="button" key={item.id} className={item.lida ? 'is-read' : 'is-unread'} onClick={() => { setNotificationsOpen(false); if (item.rota_destino) navigate(item.rota_destino) }}>
+                  <strong>{item.titulo}</strong><span>{item.mensagem}</span><small>{new Date(item.created_at).toLocaleString('pt-BR')}</small>
+                </button>)}
+                {!notifications.length && <p>Nenhuma notificação para a empresa ativa.</p>}
+              </div>
+            </section>}
+            <button type="button" className="erp-taskbar-icon-button" aria-label="Notificações" title="Notificações da empresa ativa" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen(value => !value); setStartMenuOpen(false); setHelpOpen(false) }}><Bell size={16} /><span className="erp-taskbar-unread">{notifications.filter(item => !item.lida).length || ''}</span></button>
+          </div>
+          <button type="button" className="erp-taskbar-help-button" title="Ajuda da tela atual" aria-label="Abrir ajuda da tela atual" aria-expanded={helpOpen} onClick={() => { setHelpOpen(value => !value); setStartMenuOpen(false); setNotificationsOpen(false) }}><CircleHelp size={16} /><span>Ajuda</span></button>
+          <span className="erp-taskbar-company" title={sessionEmpresa || 'Empresa ativa'}>{sessionEmpresa || 'Empresa ativa'}</span>
+          <time className="erp-taskbar-clock" dateTime={now.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(now)}</time>
+        </div>
+      </footer>
+
       <div className="erp-help-assistant">
         {helpOpen && <section className="erp-help-assistant-panel" role="dialog" aria-label={`Ajuda contextual: ${contextualHelp.title}`} aria-modal="false">
           <header><div className="erp-help-avatar"><Bot size={17}/></div><div><strong>Assistente SYSNQRA</strong><small>Ajuda desta tela</small></div><button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)}><X size={16}/></button></header>
@@ -439,9 +471,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
             <button className="erp-help-center-link" type="button" onClick={() => { setHelpOpen(false); navigate('/pageprincipal/ajuda') }}>Abrir Central de Ajuda</button>
           </div>
         </section>}
-        <button type="button" className="erp-help-floating-button" title="Ajuda desta tela" aria-label="Abrir assistente de ajuda desta tela" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}>
-          <span className="erp-help-floating-avatar"><Bot size={20}/></span><span className="erp-help-floating-label">Ajuda</span>
-        </button>
+
       </div>
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
@@ -527,6 +557,52 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         @media(max-width:900px){.erp-windows-topbar{grid-template-columns:auto minmax(110px,170px) minmax(140px,1fr) auto;gap:6px;padding:0 6px}.erp-windows-session{gap:5px}.erp-windows-session time{font-size:9px}.erp-windows-user{max-width:120px;padding-left:5px}.erp-windows-system-title strong{font-size:11px}}
         @media(max-width:650px){.erp-windows-topbar{height:48px;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.erp-windows-quick-search{display:none}.erp-windows-system-title{align-items:flex-start;text-align:left}.erp-windows-system-title strong{font-size:10px;letter-spacing:0}.erp-windows-system-title span{font-size:8px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px}.erp-windows-user span{display:none}}
         @media(prefers-reduced-motion:reduce){.erp-windows-start-menu{transition:none!important}}
+        .erp-windows-topbar{height:44px;min-height:44px;display:grid;grid-template-columns:minmax(180px,auto) minmax(0,1fr) auto;gap:12px;padding:0 12px;background:#123B50;color:#fff;border:0;position:sticky;top:0;z-index:1600}
+        .erp-windows-brand{font-size:12px;font-weight:800;letter-spacing:.04em;white-space:nowrap;color:#fff}
+        .erp-windows-page-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;font-weight:700;color:#fff}
+        .erp-windows-session{gap:10px;color:#fff;font-size:10px}
+        .erp-windows-session time{color:#fff}
+        .erp-windows-user{border-left-color:rgba(255,255,255,.25)}
+        .erp-windows-user span{color:#fff}
+        .erp-windows-logout{width:28px;height:28px;border-color:rgba(255,255,255,.35);background:transparent;color:#fff}
+        .erp-windows-logout:hover{background:#0B6C86;border-color:#0B6C86}
+        .erp-windows-taskbar{position:fixed;inset-inline:0;bottom:0;z-index:1900;height:42px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px;background:#123B50;color:#fff;border-top:1px solid rgba(255,255,255,.18);box-sizing:border-box}
+        .erp-taskbar-left,.erp-taskbar-right{display:flex;align-items:center;gap:8px;min-width:0;height:100%}
+        .erp-windows-start-anchor{height:100%;align-items:center}
+        .erp-windows-start-button{min-width:72px;height:32px;border:0;border-radius:2px;background:#087F9D;color:#fff;font-weight:800}
+        .erp-windows-start-button:hover,.erp-windows-start-button.is-open{background:#0B6C86;border-color:#0B6C86}
+        .erp-windows-start-label{font-size:11px;color:#fff}
+        .erp-windows-start-menu{position:absolute;top:auto;bottom:42px;left:0;width:min(380px,calc(100vw - 16px));max-height:min(76vh,680px);z-index:2100}
+        .erp-windows-quick-search{width:min(220px,32vw);height:30px;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.96);color:#123B50}
+        .erp-windows-quick-search input{font-size:11px!important}
+        .erp-taskbar-right{margin-left:auto;justify-content:flex-end}
+        .erp-taskbar-company{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:700;color:#fff}
+        .erp-taskbar-clock{white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums;color:#fff}
+        .erp-taskbar-icon-button,.erp-taskbar-help-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;min-width:32px;padding:0 7px;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:transparent;color:#fff;cursor:pointer}
+        .erp-taskbar-icon-button:hover,.erp-taskbar-help-button:hover,.erp-taskbar-help-button[aria-expanded=true]{background:#0B6C86;border-color:#0B6C86}
+        .erp-taskbar-help-button span{font-size:10px;font-weight:700}
+        .erp-taskbar-unread{position:absolute;top:-5px;right:-4px;min-width:14px;height:14px;padding:0 3px;border-radius:8px;background:#EAF4F8;color:#123B50;font-size:9px;font-weight:800;line-height:14px}
+        .erp-taskbar-notifications{position:relative;height:100%;display:flex;align-items:center}
+        .erp-taskbar-notification-panel{position:absolute;right:0;bottom:42px;width:min(390px,calc(100vw - 16px));max-height:min(70vh,560px);overflow:hidden;display:flex;flex-direction:column;border:1px solid #b9d4df;background:#fff;color:#123B50;box-shadow:0 10px 30px rgba(18,59,80,.22);z-index:2200}
+        .erp-taskbar-notification-panel>header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#123B50;color:#fff}
+        .erp-taskbar-notification-panel>header strong{font-size:12px}
+        .erp-taskbar-notification-panel>header span{margin-left:auto;font-size:10px;color:#d9edf3}
+        .erp-taskbar-notification-panel>header button{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff}
+        .erp-taskbar-notification-list{overflow:auto;padding:5px}
+        .erp-taskbar-notification-list>button{display:grid;width:100%;min-height:0;gap:4px;padding:9px 10px;border:0;border-bottom:1px solid #e2edf1;background:#fff;text-align:left;color:#123B50}
+        .erp-taskbar-notification-list>button:hover{background:#F4FBFD}
+        .erp-taskbar-notification-list>button.is-unread{border-left:3px solid #087F9D;background:#f0f8fa}
+        .erp-taskbar-notification-list>button strong{font-size:11px}
+        .erp-taskbar-notification-list>button span{font-size:10px;line-height:1.4;white-space:normal}
+        .erp-taskbar-notification-list>button small{font-size:9px;color:#647b85}
+        .erp-taskbar-notification-list>p{padding:16px;text-align:center;font-size:11px;color:#647b85}
+        .erp-help-assistant{right:10px;bottom:42px;z-index:2200}
+        .erp-help-assistant-panel{max-height:min(70vh,620px);border-radius:3px}
+        .erp-horizontal-workspace{min-height:calc(100vh - 86px);padding-bottom:96px!important}
+        @media print{.erp-windows-topbar,.erp-windows-taskbar,.erp-help-assistant,.print-hidden{display:none!important}.erp-horizontal-shell,.erp-horizontal-workspace{min-height:0!important;background:#fff!important;padding:0!important}.erp-horizontal-workspace *{box-shadow:none!important;backdrop-filter:none!important}thead{display:table-header-group}tr{break-inside:avoid}}
+        @media(max-width:900px){.erp-windows-topbar{grid-template-columns:minmax(150px,auto) minmax(0,1fr) auto;gap:7px;padding:0 8px}.erp-windows-session{gap:6px}.erp-windows-session time{font-size:9px}.erp-windows-user{max-width:130px}.erp-taskbar-company{max-width:150px}}
+        @media(max-width:650px){.erp-windows-topbar{height:44px;min-height:44px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:5px;padding:0 7px}.erp-windows-brand{font-size:9px;letter-spacing:0}.erp-windows-page-title{font-size:10px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px;padding-left:5px}.erp-windows-user span{max-width:62px}.erp-windows-taskbar{gap:5px;padding:0 5px}.erp-windows-quick-search{width:min(150px,36vw)}.erp-taskbar-company{display:none}.erp-taskbar-clock{font-size:9px}.erp-taskbar-help-button{padding:0 5px}.erp-taskbar-help-button span{font-size:9px}.erp-taskbar-right{gap:4px}}
+
       `}</style>
     </div>
   )
