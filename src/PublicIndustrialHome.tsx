@@ -100,8 +100,6 @@ function HeroCarousel() {
         src="/images/principal.png"
         alt="SYSNQRA ERP Industrial"
         className="ph-principal-image"
-        width={1920}
-        height={720}
         loading="eager"
         decoding="async"
       />
