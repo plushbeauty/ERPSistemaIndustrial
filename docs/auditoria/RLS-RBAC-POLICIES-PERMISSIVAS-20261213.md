@@ -62,3 +62,16 @@ Não remover policies em massa. A correção precisa ser por tabela:
 - Nenhum dado foi gravado.
 - Não foi usado `service_role` no navegador.
 - O achado é um risco de autorização no banco que exige remediação controlada; não declarar a segurança RBAC integralmente concluída até fechar a auditoria por tabela.
+
+
+## 7. Drift confirmado em Custo Padrão
+
+A tabela `erp_financeiro_custo_padrao` existe no banco remoto, com RLS ativo e cinco policies permissivas:
+- `erp_financeiro_custo_padrao_isolamento` — `ALL`, `USING` e `WITH CHECK` somente `empresa_id = erp_current_empresa_id()`;
+- `erp_rbac_select`, `erp_rbac_insert`, `erp_rbac_update` e `erp_rbac_delete` — verificam `finance.read/create/update/approve` e Master.
+
+Como a policy de isolamento é permissiva e `FOR ALL`, ela pode autorizar SELECT/INSERT/UPDATE/DELETE só pelo tenant, sem exigir as permissões específicas.
+
+Também foi verificado que a migration version `20261110180000` não consta no ledger remoto `supabase_migrations.schema_migrations`, embora o arquivo `supabase/migrations/20261110180000_erp_financeiro_custo_padrao.sql` exista no repositório. Esse arquivo cria uma policy de nome diferente (`erp_financeiro_custo_padrao_tenant`), enquanto o banco remoto apresenta `erp_financeiro_custo_padrao_isolamento`. Isso confirma divergência entre o histórico versionado e o estado remoto.
+
+**Não aplicar a migration existente às cegas:** a tabela já existe, a policy remota tem outro nome e a versão não consta no ledger. Primeiro reconciliar a migration, o estado remoto e os fluxos da tela; depois criar uma migration corretiva idempotente e testar usuários sem permissões e com cada ação.
