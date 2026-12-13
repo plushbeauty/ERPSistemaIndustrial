@@ -133,7 +133,7 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 
 ## LOOP-SHELL-A4-20261213 — Shell global, imagem principal e impressão
 
-**Status: EM EXECUÇÃO — CI/Preview e teste visual ainda pendentes.**
+**Status: CI P0 APROVADO no SHA `f6f4a66`; Preview Vercel pendente por limite de deploy da conta. Teste visual autenticado ainda pendente.**
 
 - [x] Topbar única 44px; título dinâmico; identidade do usuário por `erp_usuarios`; empresa por `erp_current_empresa_id()` e `erp_empresas`.
 - [x] Taskbar 42px integrada à shell, com Menu, pesquisa, notificações reais por `erp_notificacoes_setor`, Ajuda, empresa e relógio.
@@ -145,7 +145,7 @@ Certifique-se de que o arquivo Markdown gerado siga estritamente esta estrutura:
 - [x] Impressão A4 alinhada a 12mm verticais / 14mm horizontais; motor suporta portrait 182×273mm e landscape 269×186mm, com paginação própria e orientação explícita.
 - [x] Restaurados `AppBootstrap.tsx` e `main.tsx` que continham trechos incompletos/instruções coladas.
 - [x] Manifesto oficial atualizado com hashes Git reais das 30 telas homologadas afetadas.
-- [ ] Executar type-check, lint, audit:all, lazy imports, rotas e build no SHA final.
-- [ ] Confirmar Preview Vercel READY e testar login, Menu/pesquisa, notificações com RLS, Ajuda, tablets, imagem e impressão em portrait/landscape.
+- [x] CI P0 `ERP Industrial CI` #13728 aprovado no SHA `f6f4a66` (31 etapas: TypeScript, ESLint, auditorias, lazy imports, build, output, rotas, contratos de shell/tablet, locks oficiais e segurança).
+- [ ] Confirmar Preview Vercel READY e testar login, Menu/pesquisa, notificações com RLS, Ajuda, tablets, imagem e impressão em portrait/landscape. A tentativa de criação direta do Preview foi bloqueada pelo limite Vercel Hobby: `api-deployments-free-per-day` (>100 deploys/24h); aguardar janela de 24h ou a integração Git criar o Preview.
 
 Nenhuma migration ou gravação de dados foi executada no Supabase nesta revisão.
