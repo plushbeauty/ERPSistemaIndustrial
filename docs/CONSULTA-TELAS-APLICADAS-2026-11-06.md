@@ -7,7 +7,7 @@
 > **Antes de abrir qualquer link:** os previews da Vercel estão atrás da Vercel Authentication. Quem
 > não estiver logado na Vercel recebe 302 para o login da Vercel — isso NÃO é falha do sistema. Entre
 > primeiro nesse link base, depois abra as telas. O domínio de produção
-> (`erp-sistema-industrial.vercel.app`) hoje builda `main`, não esta branch: as telas desta branch
+> (domínio de produção histórico (host removido)) hoje builda `main`, não esta branch: as telas desta branch
 > só são vistas pelos links abaixo.
 
 ## 1. Resposta direta: todas as telas foram aplicadas?

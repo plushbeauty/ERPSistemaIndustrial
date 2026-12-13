@@ -5568,7 +5568,7 @@ select s.empresa_id, s.codigo, s.titulo, s.descricao, s.setor, s.modulo, s.tipo,
      'Cada incremento vai para a branch e para o preview da Vercel. Produção só com ordem dele.',
      'publicacao','Vercel','pendencia_proprietario','critica','bloqueado',
      'Proprietário','Ordem permanente: produção só com ordem dele',
-     '','https://erp-sistema-industrial.vercel.app',
+     '','',
      'Ordem dele',
      'Branch viva prod-telas-novas; preview da branch publicado em cada incremento.',70),
 

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
-const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino', 'plush' + 'beauty', '.plush' + 'beauty.vercel.app', '@plush' + 'beauty.com', 'plush' + ' beauty']
+const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino', 'plush' + 'beauty', '.plush' + 'beauty.vercel.app', '@plush' + 'beauty.com', 'plush' + ' beauty', 'erp-sistema-industrial' + '.vercel.app']
 const failures = []
 
 const branchRefs = [
