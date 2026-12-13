@@ -357,7 +357,6 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
 
   const contextualHelp = resolveContextualHelp(pathname)
   const menuLeafLabel = current?.children?.find(child => child.route === pathname)?.label ?? current?.label
-  const introModule = current?.label === 'Sistema SGQ' ? 'Qualidade' : current?.label
   const tituloDaTela = resolvePageIntro(pathname)?.title ?? menuLeafLabel ?? 'Central de Comando Industrial'
   useEffect(() => {
     document.title = ['SYSNQRA ERP', sessionEmpresa, introModule, tituloDaTela].filter(Boolean).join(' · ')
