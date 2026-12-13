@@ -2,7 +2,7 @@
 
 ERP web para gestão integrada de operações industriais, desenvolvido para centralizar processos administrativos, comerciais, produtivos, logísticos, fiscais e de qualidade em uma aplicação única, com foco em rastreabilidade, segurança por empresa e padronização dos fluxos de trabalho.
 
-- **Repositório:** [plushbeauty/ERPSistemaIndustrial](https://github.com/plushbeauty/ERPSistemaIndustrial)
+- **Repositório:** [SYSNQRA ERP & SGQ INDUSTRIAL](https://github.com/SYSNQRA ERP & SGQ INDUSTRIAL)
 - **Aplicação publicada:** [erp-sistema-industrial.vercel.app](https://erp-sistema-industrial.vercel.app/)
 - **Branch principal:** `main`
 - **Stack:** React 18, TypeScript, Vite, Tailwind CSS, React Router, Supabase e Vercel.
@@ -200,7 +200,7 @@ A padronização visual não deve alterar cálculos fiscais, permissões, regras
 ### Instalação
 
 ```bash
-git clone https://github.com/plushbeauty/ERPSistemaIndustrial.git
+git clone https://github.com/SYSNQRA ERP & SGQ INDUSTRIAL.git
 cd ERPSistemaIndustrial
 npm ci --legacy-peer-deps --no-audit --no-fund
 ```
