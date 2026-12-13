@@ -1,13 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-
-const PRODUCTION_ORIGIN = 'https://erp-sistema-industrial.vercel.app'
+import { getCorsHeaders } from '../_shared/cors.ts'
 
 function cors(req: Request) {
-  const origin = req.headers.get('Origin') ?? ''
-  const allowed = origin === PRODUCTION_ORIGIN ||
-    origin.startsWith('http://localhost:') ||
-    origin.startsWith('http://127.0.0.1:') ||
-    /^https:\/\/erp-sistema-industrial-[a-z0-9-]+\.vercel\.app$/.test(origin)
+  return getCorsHeaders(req)
+}
 
   return {
     'Access-Control-Allow-Origin': allowed ? origin : PRODUCTION_ORIGIN,
