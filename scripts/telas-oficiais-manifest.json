@@ -1717,11 +1717,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "ad3cdab0dd522295810df2f9b7228e5bf2e86c23",
+      "sha": "c2d85dddf31d36ada669ff710cf32f793afc2c1b",
       "autor": "FernandoSch",
-      "revisao": "REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 · REV-RECUPERACAO-UI-20261214-02",
+      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-LOCK-20261214-01 — imagem principal restaurada em /images/principal.png e validada no contrato oficial.",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "Modal informativo com descrição completa e páginas reais por módulo; login somente ao abrir rota interna."
+      "statusAprovacao": "Ordem do proprietário em 2026-12-14: restaurar a imagem principal e impedir regressão do caminho/arquivo no CI."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -2085,5 +2085,5 @@
     }
   ],
   "dataAtualizacao": "2026-12-14",
-  "revisaoLote": "LOTE-1-20261214-01"
+  "revisaoLote": "LOTE-HOME-IMAGEM-20261214-01"
 }

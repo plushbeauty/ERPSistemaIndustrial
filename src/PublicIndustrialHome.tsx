@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-14
- * @REVISAO: REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 — modal flutuante com descrições, catálogo de páginas reais, ícones e status
+ * @REVISAO: REV-HOME-IMAGEM-PRINCIPAL-LOCK-20261214-01 · REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 — modal flutuante com descrições, catálogo de páginas reais, ícones e status
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
  * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
  * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
@@ -100,11 +100,7 @@ type HeroSlide = {
 }
 
 const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
+  { key: 'principal', art: '/images/principal.png', titulo: 'SYSNQRA ERP Industrial — gestão integrada da operação industrial' },
 ]
 
 const modules: Module[] = [
@@ -223,6 +219,7 @@ function HeroCarousel() {
   const total = heroSlides.length
 
   useEffect(() => {
+    if (total < 2) return
     const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
     return () => window.clearInterval(timer)
   }, [total])
