@@ -1813,11 +1813,11 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "9e715f706bbd915118525aa140d083fe73381c21",
+      "sha": "fafbebb3af26a8d8da4c3ae70315bf92f7dcfba7",
       "autor": "FernandoSch",
-      "revisao": "REV-SHELL-TASKBAR-AJUDA-NOTIFICACOES-20261213-01",
-      "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "Revisão aditiva autorizada pelo proprietário: shell/taskbar, imagem principal, estados ativos azuis e impressão A4; rotas, dados, permissões e fluxos preservados."
+      "revisao": "REV-SHELL-TASKBAR-AJUDA-NOTIFICACOES-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Nova revisão formal autorizada pelo proprietário em 2026-12-14; importação de CircleHelp, menus operacionais e correções de compilação; estrutura, segurança, permissões e fluxos preservados."
     },
     {
       "path": "src/components/tablet/types.ts",
@@ -2005,11 +2005,11 @@
     },
     {
       "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
-      "sha": "a79072e515c455736bfa11e19812997d7401de90",
+      "sha": "f239be9ae2ff08fb102e52d5ba2e9ee8d6c940cc",
       "autor": "FernandoSch",
-      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Todos os imports locais corrigidos para os caminhos reais em src; integração de e-mail e tratamento XML preservados."
+      "revisao": "REV-OUTLOOK-EXPORT-COMPAT-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Correção de compatibilidade de exportação nomeada e default para consumidores existentes; interface, consultas e regras preservadas."
     },
     {
       "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
