@@ -1081,11 +1081,7 @@
       "autor": "FernandoSch",
       "revisao": "REV-OUTLOOK-CONSOLIDACAO-20261214-01 — wrapper de compatibilidade para implementação canônica em src/pages/Outlook/OutlookCaixaEntrada.tsx.",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "Consolidação de implementação duplicada autorizada pelo proprietário; rotas legadas preservadas.",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "Consolidação de implementação duplicada autorizada pelo proprietário; rotas legadas preservadas."
     },
     {
       "path": "src/pages/OutlookConfiguracao.tsx",
