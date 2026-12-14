@@ -1,36 +1,37 @@
 /*
  * @AUTOR: FernandoSch
  * @AUTORIDADE: Proprietário do SYSNQRA ERP INDUSTRIAL
- * @DATA_REVISAO: 2026-12-09
+ * @DATA_REVISAO: 2026-12-11
  * @REVISAO_BASE: REV-REGISTRO-MESTRE-ENGENHARIA-20261204-01
- * @REVISAO: REV-TABLET-SETORIAL-VISUAL-20261209-01
- * Grade alinhada ao Tablet PCP: painel escuro, cartões táteis compactos e paleta SYSNQRA.
+ * @REVISAO: REV-QUALIDADE-TABLET-INSTITUCIONAL-20261211-01
+ * Tablet setorial alinhado à paleta institucional clara: fundo #F4FBFD, painéis brancos,
+ * bordas #D3E3EA, texto #123B50 e ações em azul #2D8DB8; sem tema escuro ou botões laranja.
  */
-.sector-tablet-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.72);backdrop-filter:blur(5px)}
-.sector-tablet-dialog{display:flex;flex-direction:column;width:min(1440px,100%);max-height:calc(100vh - 32px);overflow:hidden;border:1px solid #405363;border-radius:3px;background:#1e222b;color:#fff;box-shadow:0 32px 100px rgba(2,6,23,.62)}
-.sector-tablet-header{display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:12px 16px;border-bottom:1px solid #405363;background:#1e222b}
-.sector-tablet-brand-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #2d8db8;background:#2d8db8;color:#fff}
+.sector-tablet-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(18,59,80,.38);backdrop-filter:blur(4px)}
+.sector-tablet-dialog{display:flex;flex-direction:column;width:min(1440px,100%);max-height:calc(100vh - 32px);overflow:hidden;border:1px solid #D3E3EA;border-radius:3px;background:#F4FBFD;color:#123B50;box-shadow:0 24px 72px rgba(18,59,80,.22)}
+.sector-tablet-header{display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:12px 16px;border-bottom:1px solid #D3E3EA;background:#fff}
+.sector-tablet-brand-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #2D8DB8;background:#2D8DB8;color:#fff}
 .sector-tablet-heading{min-width:0;flex:1}
-.sector-tablet-header strong{display:block;font-size:14px;font-weight:800;line-height:1.2;letter-spacing:.08em;color:#fff}
-.sector-tablet-header p{margin:4px 0 0;font-size:11px;line-height:1.35;color:#cbd5e1}
-.sector-tablet-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #64748b;border-radius:2px;background:#f1f5f9;color:#123b50;cursor:pointer}
-.sector-tablet-close:hover{background:#fff}
-.sector-tablet-content{display:flex;min-height:0;flex:1;flex-direction:column;overflow-y:auto;padding:12px}
+.sector-tablet-header strong{display:block;font-size:14px;font-weight:800;line-height:1.2;letter-spacing:.08em;color:#123B50}
+.sector-tablet-header p{margin:4px 0 0;font-size:11px;line-height:1.35;color:#52637A}
+.sector-tablet-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #D3E3EA;border-radius:2px;background:#F4FBFD;color:#123B50;cursor:pointer}
+.sector-tablet-close:hover{border-color:#2D8DB8;background:#EAF6FA}
+.sector-tablet-content{display:flex;min-height:0;flex:1;flex-direction:column;overflow-y:auto;padding:12px;background:#F4FBFD}
 .sector-tablet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px}
-.sector-tablet-card{display:flex;min-height:106px;min-width:0;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border:1px solid #3a4654;border-radius:2px;background:#272d38;color:#fff;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
-.sector-tablet-card:hover:not(:disabled){border-color:#48b7c7;background:#303947}
-.sector-tablet-card:focus-visible,.sector-tablet-close:focus-visible{outline:2px solid #48b7c7;outline-offset:2px}
-.sector-tablet-card:disabled{cursor:not-allowed;opacity:.72}
+.sector-tablet-card{display:flex;min-height:104px;min-width:0;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border:1px solid #D3E3EA;border-radius:2px;background:#fff;color:#123B50;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.sector-tablet-card:hover:not(:disabled){border-color:#2D8DB8;background:#F4FBFD;box-shadow:0 2px 8px rgba(18,59,80,.08)}
+.sector-tablet-card:focus-visible,.sector-tablet-close:focus-visible{outline:2px solid #2D8DB8;outline-offset:2px}
+.sector-tablet-card:disabled{cursor:not-allowed;opacity:.58}
 .sector-tablet-card-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px}
-.sector-tablet-card-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(45,141,184,.7);border-radius:2px;background:#123b50;color:#9be4ef}
-.sector-tablet-card-number{font-size:9px;font-weight:700;letter-spacing:.08em;color:#94a3b8}
-.sector-tablet-card strong{font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:#fff}
-.sector-tablet-card-description{font-size:10px;line-height:1.35;color:#cbd5e1}
-.sector-tablet-badge{margin-top:auto;padding:3px 6px;border:1px solid #526170;border-radius:2px;background:#202630;color:#cbd5e1;font-size:9px;font-weight:700}
-.sector-tablet-card.is-highlighted{border-color:#2d8db8}
-.sector-tablet-card.is-highlighted .sector-tablet-card-icon{border-color:#2d8db8;background:#123b50;color:#ffffff}
-.sector-tablet-badge.is-new{border-color:#2d8db8;background:#123b50;color:#ffffff}
-.sector-tablet-footer{display:flex;align-items:center;gap:6px;padding:9px 14px;border-top:1px solid #405363;background:#1e222b;color:#cbd5e1;font-size:9px;font-weight:700;letter-spacing:.06em}
+.sector-tablet-card-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid #D3E3EA;border-radius:2px;background:#EAF6FA;color:#2D8DB8}
+.sector-tablet-card-number{font-size:9px;font-weight:700;letter-spacing:.08em;color:#64748B}
+.sector-tablet-card strong{font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:#123B50}
+.sector-tablet-card-description{font-size:10px;line-height:1.35;color:#52637A}
+.sector-tablet-badge{margin-top:auto;padding:3px 6px;border:1px solid #D3E3EA;border-radius:2px;background:#EAF6FA;color:#176487;font-size:9px;font-weight:700}
+.sector-tablet-card.is-highlighted{border-color:#2D8DB8}
+.sector-tablet-card.is-highlighted .sector-tablet-card-icon{border-color:#2D8DB8;background:#123B50;color:#fff}
+.sector-tablet-badge.is-new{border-color:#2D8DB8;background:#123B50;color:#fff}
+.sector-tablet-footer{display:flex;align-items:center;gap:6px;padding:9px 14px;border-top:1px solid #D3E3EA;background:#fff;color:#52637A;font-size:9px;font-weight:700;letter-spacing:.06em}
 @media(max-width:1050px){.sector-tablet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.sector-tablet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sector-tablet-content{padding:9px}.sector-tablet-header{padding:10px}}
 @media(max-width:420px){.sector-tablet-grid{grid-template-columns:1fr}.sector-tablet-card{min-height:96px}}

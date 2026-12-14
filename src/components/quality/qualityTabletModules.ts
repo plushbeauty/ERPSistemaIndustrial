@@ -1,6 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-TABLET-SGQ-COBERTURA-COMPLETA-20261211-01 — inclusão dos fluxos oficiais Sala RNC (retenção/8D/CAPA) e Controle de Desenhos; aliases substituídos continuam sem cards duplicados.
+ * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-11; todos os cards anteriores e rotas canônicas preservados.
  * @REVISAO: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 — novo card de templates versionados, autorizado na ordem de execução de 2026-11-08
  * @STATUS_APROVACAO: INCREMENTO ADITIVO AUTORIZADO; rotas e cards aprovados preservados
  */
@@ -47,6 +49,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Visão geral do SGQ', description: 'Painel consolidado do Sistema de Gestão da Qualidade.', route: '/pageprincipal/qualidade', icon: Gauge },
   { label: 'Certificado de Qualidade', description: 'Inspeção dimensional, rastreabilidade e impressão de certificados.', route: '/pageprincipal/qualidade/certificados', icon: Award },
   { label: 'RPNC · formulário único por abas', description: 'Não conformidades, investigação, evidências e ações CAPA.', route: '/pageprincipal/qualidade/rpnc', icon: ClipboardList },
+  { label: 'Sala RNC · retenção e 8D', description: 'Registro de RPNC com retenção de lote, análise 8D e ações CAPA/5W2H em transação única.', route: '/pageprincipal/qualidade/sala-rnc', icon: ShieldAlert },
   { label: 'Painel de não conformidades', description: 'Indicador consolidado das RNCs abertas, em tratamento e encerradas.', route: '/pageprincipal/qualidade/dashboard-rnc', icon: BarChart3 },
   { label: 'Acompanhamento de RNC', description: 'Seguimento das não conformidades com responsável, prazo e eficácia.', route: '/pageprincipal/qualidade/acompanhamento-rnc', icon: ClipboardCheck },
   { label: 'Metodologia 8D', description: 'Investigação e tratamento estruturado de problemas.', route: '/pageprincipal/qualidade/metodologia-8d', icon: Target },
@@ -62,6 +65,7 @@ export const qualityTabletModules: QualityTabletModule[] = [
   { label: 'Quarentena de lotes', description: 'Identificação e acompanhamento de lotes em quarentena.', route: '/pageprincipal/qualidade/quarentena', icon: ShieldAlert },
   { label: 'Genealogia de lotes', description: 'Rastreabilidade e genealogia dos lotes.', route: '/pageprincipal/qualidade/genealogia-lote', icon: GitBranch },
   { label: 'Fichas de processo', description: 'Fichas de processo conferidas pelo setor de Qualidade.', route: '/pageprincipal/qualidade/fichas-processo', icon: FileText },
+  { label: 'Controle de desenhos técnicos', description: 'Cadastro e rastreabilidade dos desenhos técnicos aprovados.', route: '/pageprincipal/qualidade/controle-desenhos', icon: FileCheck2 },
   { label: 'Controle de Alteração de Documentos', description: 'Cadastro, anexos versionados, revisões, aprovações, distribuição e ciência de leitura.', route: '/pageprincipal/qualidade/documentos', icon: FolderOpen },
   { label: 'GED · Documentos da Qualidade', description: 'Repositório controlado de procedimentos, instruções e registros.', route: '/pageprincipal/qualidade/ged', icon: Archive },
   { label: 'Editor de Documentos do SGQ', description: 'Emissão e revisão do corpo textual do procedimento.', route: '/pageprincipal/qualidade/ged-documentos', icon: PenTool },

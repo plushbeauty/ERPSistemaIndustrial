@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-SGQ-INSPECAO-PROCESSO-REVISAO-20261211-01 — conferência individual de escopo por empresa, permissão de edição, seleção de OP/máquina e gravação de medições reais.
+ * @STATUS_APROVACAO: REVISÃO TÉCNICA AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-11; fluxo operacional preservado.
+ */
 import { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 
