@@ -204,7 +204,7 @@ export default function CadastroEmpresa() {
               
               <button className="signup-primary" disabled={loading}>{loading ? 'Criando ambiente…' : 'Criar empresa e acesso'}</button>
             </form>
-            <small className="signup-watermark">FernandoSch_System • 2026</small>
+            <small className="signup-watermark">SYSNQRA ERP INDUSTRIAL</small>
           </section>
         </div>
       </section>

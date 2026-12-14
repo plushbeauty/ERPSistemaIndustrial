@@ -381,11 +381,11 @@
     },
     {
       "path": "src/pages/CadastroEmpresa.tsx",
-      "sha": "817720a7fc7383b1407ee474ec2f2db4c61620a8",
+      "sha": "8c952a27cb78a8f53c8841430cfd01a5eb73bd2f",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
+      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-MARCA-PUBLICA-SYSNQRA-20261214-01 — remoção de marca administrativa antiga da interface.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "statusAprovacao": "ALTERAÇÃO DE IDENTIDADE VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14; fluxos, consultas e permissões preservados."
     },
     {
       "path": "src/pages/CalibracaoIndustrial.tsx",
@@ -1261,11 +1261,11 @@
     },
     {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
-      "sha": "e1675b1679a560e455ca63efa925c4f1d5c4c9fd",
+      "sha": "c96dc01683963ef020a9ac2b472d44211b1f5e93",
       "autor": "FernandoSch",
-      "revisao": "REV-COLUNAS-BANCO-20261104-02 — a trilha de auditoria do produto consultava company_id/entity e uma coluna 'module' inexistente em erp_audit_logs; contrato oficial é empresa_id/entity_type. Leitura corrigida e campo não usado removido da seleção.",
+      "revisao": "REV-COLUNAS-BANCO-20261104-02 — a trilha de auditoria do produto consultava company_id/entity e uma coluna 'module' inexistente em erp_audit_logs; contrato oficial é empresa_id/entity_type. Leitura corrigida e campo não usado removido da seleção. REV-MARCA-PUBLICA-SYSNQRA-20261214-01 — remoção de marca administrativa antiga da interface.",
       "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "CORRECAO DE DEFEITO DE LEITURA PARCIAL APLICADA POR ORDEM DO PROPRIETARIO EM 2026-11-04 (\"verificar todas as pendencias e arrumar\")"
+      "statusAprovacao": "ALTERAÇÃO DE IDENTIDADE VISUAL AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14; fluxos, consultas e permissões preservados."
     },
     {
       "path": "src/pages/qualidade/CEP.tsx",

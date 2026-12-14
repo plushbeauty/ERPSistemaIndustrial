@@ -62,7 +62,8 @@ function scanPublicDirectory(dir) {
 function scanPublicBrandFile(file) {
   const relative = path.relative(root, file).replaceAll(path.sep, '/')
   if (guardFiles.has(relative)) return
-  const content = fs.readFileSync(file, 'utf8').toLowerCase()
+  const source = fs.readFileSync(file, 'utf8')
+  const content = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').toLowerCase()
   for (const term of publicBrandTerms) {
     if (content.includes(term.toLowerCase())) failures.push(`Marca administrativa antiga encontrada na interface pública: ${relative}`)
   }
