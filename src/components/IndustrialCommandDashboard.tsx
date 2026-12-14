@@ -11,7 +11,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  Activity, CheckCircle, AlertTriangle, BarChart3, ClipboardCheck, ClipboardList, Bell, RefreshCw, ShieldCheck, Wrench
+  Activity, CheckCircle, AlertTriangle, BarChart3, ClipboardCheck, Bell, RefreshCw, ShieldCheck, Wrench
 } from 'lucide-react'
 import {
   Bar, BarChart, CartesianGrid, Legend, Line, LineChart,
@@ -21,7 +21,6 @@ import { supabase } from '../lib/supabaseClient'
 import { relogioDoServidor } from '../lib/serverClock'
 import '../styles/home-premium-20261102.css'
 
-type Props = { onNavigate: (route: string) => void }
 type Machine = { id: string; codigo: string; nome: string; status: string }
 type OP = { id: string; numero_op: string | number; produto_id: string | null; maquina_id: string | null; status: string; quantidade_planejada: number | null; quantidade: number | null; created_at: string | null }
 type Product = { id: string; codigo: string | null; nome: string | null }
@@ -62,7 +61,7 @@ function statusTone(value: string) {
   return ''
 }
 
-export default function DashboardPrincipal({ onNavigate }: Props) {
+export default function DashboardPrincipal() {
   const [data, setData] = useState<Snapshot>(emptySnapshot)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -518,14 +517,7 @@ export default function DashboardPrincipal({ onNavigate }: Props) {
           ))}</tbody></table></div> : <div className="hp-empty">Nenhuma ordem de produção em andamento.</div>}
         </article>
 
-        <button type="button" className="hp-portal" onClick={() => onNavigate('/pageprincipal/chao-de-fabrica/portal-operador')}>
-          <img src="/icons/portal-operador-industrial.png" alt="" />
-          <span>
-            <strong>Portal do Operador</strong>
-            <small>Chão de fábrica · programação, ordens e apontamentos</small>
-          </span>
-          <span className="hp-go hp-chip"><ClipboardList size={11} /> Acessar portal</span>
-        </button>
+
       </main>
     </div>
   )

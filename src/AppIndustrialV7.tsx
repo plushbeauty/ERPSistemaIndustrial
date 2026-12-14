@@ -3,11 +3,11 @@
   * Data Revisao 13/12/2026
  * SYSNQRA ERP INDUSTRIAL — abertura do painel principal.
  * Autoria original: FernandoSch.
- * Revisão: REV-HOME-ATALHOS-CANONICOS-20261213-01 — atalhos preservam rotas /pageprincipal sem redirecionar para a raiz.
+ * Revisão: REV-HOME-BANNER-INSTITUCIONAL-20261214-01 — imagem institucional existente na abertura autenticada; atalhos duplicados removidos.
  * Instalação: substituir src/AppIndustrialV7.tsx no ERP original.
  * Mantém DashboardPrincipal, consultas reais, atalhos SGQ e navegação canônica.
  */
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ClipboardList, Factory, FilePenLine, Gauge, Home, ShieldCheck } from 'lucide-react'
 import DashboardPrincipal from './components/IndustrialCommandDashboard'
 
@@ -19,26 +19,17 @@ const shortcuts = [
 ] as const
 
 export default function AppIndustrialV7() {
-  const navigate = useNavigate()
-  // Preserva o contrato de navegação do arquivo enviado.
-  const handleNavigate = (route: string) => {
-    // Destinos já canônicos precisam ser preservados, inclusive rotas profundas do painel.
-    if (route === '/pageprincipal' || route.startsWith('/pageprincipal/')) {
-      navigate(route)
-    } else if (route === '/fiscal' || route.startsWith('/fiscal/')) {
-      navigate('/pageprincipal/fiscal')
-    } else if (route === '/paquimetro' || route === '/qualidade/paquimetro') {
-      navigate('/pageprincipal/paquimetro')
-    } else if (route.startsWith('/pcp')) {
-      navigate('/pageprincipal/pcp')
-    } else {
-      navigate('/pageprincipal')
-    }
-  }
-
   return (
     <div className="sgq-industrial-opening">
       <style>{openingStyles}</style>
+      <div className="sgq-opening-banner">
+        <img
+          src="/images/principal.png"
+          alt="SYSNQRA ERP Industrial — imagem institucional da operação"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
       <header className="sgq-opening-header">
         <nav className="sgq-opening-breadcrumb" aria-label="Localização no sistema">
           <Link to="/pageprincipal"><Home size={12} aria-hidden="true" /> Início</Link>
@@ -53,9 +44,6 @@ export default function AppIndustrialV7() {
               <p className="sgq-opening-subtitle">Produção, qualidade e documentos em um único ambiente de trabalho.</p>
             </div>
           </div>
-          <Link className="sgq-opening-primary" to="/pageprincipal/qualidade/lista-mestre">
-            <ClipboardList size={15} aria-hidden="true" /> Abrir Lista Mestra
-          </Link>
         </div>
       </header>
 
@@ -74,7 +62,7 @@ export default function AppIndustrialV7() {
           <span><Gauge size={14} aria-hidden="true" /> Visão geral da operação</span>
           <span className="sgq-opening-section-caption">Indicadores do painel existente</span>
         </div>
-        <DashboardPrincipal onNavigate={handleNavigate} />
+        <DashboardPrincipal />
       </section>
       <footer className="sgq-opening-footer">SYSNQRA ERP INDUSTRIAL · Gestão integrada de produção e qualidade</footer>
     </div>
@@ -87,6 +75,8 @@ const openingStyles = `
 .sgq-industrial-opening *{box-sizing:border-box}
 .sgq-industrial-opening a{color:inherit;text-decoration:none}
 .sgq-industrial-opening a:focus-visible{outline:3px solid var(--sgq-action);outline-offset:3px}
+ .sgq-industrial-opening .sgq-opening-banner{width:100%;max-height:220px;margin-bottom:10px;overflow:hidden;border:1px solid var(--sgq-line);border-radius:3px;background:#123b50}
+.sgq-industrial-opening .sgq-opening-banner img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;object-position:center}
 .sgq-industrial-opening .sgq-opening-header{background:#fff;border:1px solid var(--sgq-line);border-radius:3px;border-top:3px solid var(--sgq-ink);padding:12px 16px}
 .sgq-industrial-opening .sgq-opening-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:11px;color:var(--sgq-muted)}
 .sgq-industrial-opening .sgq-opening-breadcrumb a{display:inline-flex;align-items:center;gap:5px}
