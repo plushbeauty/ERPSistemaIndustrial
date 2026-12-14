@@ -1,8 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-12-13
- * @REVISAO: REV-HOME-IMAGEM-PRINCIPAL-20261213-01
- * @STATUS: Imagem única aprovada em /images/principal.png; carrossel e ajuda flutuante removidos.
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-HOME-MODULOS-CLICAVEIS-20261214-01
+ * @STATUS: Imagem principal preservada; oito áreas clicáveis abrem painéis flutuantes com recursos, fluxo e resultados.
  * Histórico de versões anteriores permanece abaixo apenas como referência de decisões passadas.
  */
 /**
@@ -65,7 +65,7 @@
  */
 import { ArrowRight, BarChart3, Boxes, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -108,6 +108,7 @@ const modules: Module[] = [
   { key: 'fiscal', title: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
   { key: 'financeiro', title: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
   { key: 'compras', title: 'Compras e Fornecedores', description: 'Solicitações, requisições, cotações e pedidos.', Icon: Truck },
+  { key: 'vendas', title: 'Vendas e Comercial', description: 'Clientes, pedidos, preços, faturamento e acompanhamento comercial.', Icon: BarChart3 },
   { key: 'comissoes', title: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
   { key: 'rh', title: 'RH e Departamento Pessoal', description: 'Colaboradores, jornada, custo de hora e competências.', Icon: Users },
   { key: 'engenharia', title: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
@@ -144,6 +145,7 @@ const moduleDetails: Record<string, ModuleDetail> = {
   documentos: { items: ['Repositório controlado de documentos do SGQ', 'Procedimentos, instruções de trabalho e registros', 'Revisões, vigência e obsoletos', 'Trilha de acesso por empresa'], flow: ['Elaborar', 'Aprovar', 'Publicar', 'Revisar', 'Tornar obsoleto'], results: ['Documentos vigentes', 'Revisões pendentes', 'Obsoletos arquivados', 'Acessos e evidências'] },
   expedicao: { items: ['Separação e conferência de pedidos', 'Embalagem, romaneio e etiquetagem', 'Roteirização de carga e entrega', 'Comprovante de entrega (POD)'], flow: ['Separar', 'Conferir', 'Embalhar', 'Carregar', 'Entregar'], results: ['Pedidos prontos', 'Cargas e rotas', 'Volumes e cubagem', 'Entregas confirmadas'] },
   indicadores: { items: ['Índices de produção, qualidade e estoque', 'Custo, margem e resultado por período', 'Painéis por setor, máquina e produto', 'Base para a reunião de resultados'], flow: ['Coletar', 'Consolidar', 'Comparar', 'Decidir'], results: ['Eficiência e OEE', 'Refugo e retrabalho', 'Acurácia de estoque', 'Margem industrial'] },
+  vendas: { items: ['Cadastro e relacionamento com clientes', 'Pedidos, itens, preços e condições comerciais', 'Carteira, metas e acompanhamento de pedidos', 'Integração com estoque, expedição e faturamento'], flow: ['Cadastrar cliente', 'Montar proposta', 'Registrar pedido', 'Acompanhar', 'Faturar'], results: ['Pedidos em aberto', 'Carteira e histórico de clientes', 'Margens e preços praticados', 'Pedidos liberados para expedição'] },
   comissoes: { items: ['Regras por vendedor, produto e período', 'Cálculo sobre faturamento e metas', 'Perfil do vendedor e custo de hora', 'Auditoria antes do pagamento'], flow: ['Regra', 'Faturar', 'Calcular', 'Auditar', 'Pagar'], results: ['Base de cálculo', 'Comissão apurada', 'Divergências', 'Histórico de pagamento'] },
 }
 
@@ -187,18 +189,42 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
 
 const INTERVALO_SLIDE_MS = 7000
 
-function HeroPrincipal() {
+const imagemModulos = [
+  { key: 'pcp', label: 'Produção e PCP', left: '1.8%', top: '49.1%', width: '23.2%', height: '13.8%' },
+  { key: 'qualidade', label: 'Qualidade', left: '26.2%', top: '49.1%', width: '23.2%', height: '13.8%' },
+  { key: 'estoque', label: 'Estoque e Almoxarifado', left: '50.5%', top: '49.1%', width: '23.2%', height: '13.8%' },
+  { key: 'compras', label: 'Compras', left: '74.8%', top: '49.1%', width: '23.2%', height: '13.8%' },
+  { key: 'vendas', label: 'Vendas', left: '1.8%', top: '63.5%', width: '23.2%', height: '13.8%' },
+  { key: 'expedicao', label: 'Expedição', left: '26.2%', top: '63.5%', width: '23.2%', height: '13.8%' },
+  { key: 'rh', label: 'RH', left: '50.5%', top: '63.5%', width: '23.2%', height: '13.8%' },
+  { key: 'indicadores', label: 'Relatórios e BI', left: '74.8%', top: '63.5%', width: '23.2%', height: '13.8%' },
+] as const
+
+function HeroPrincipal({ onSelectModule }: { onSelectModule: (key: string) => void }) {
   return (
-    <section id="inicio" className="ph-hero ph-hero--principal" aria-label="Imagem principal do SYSNQRA ERP Industrial">
-      <img
-        src="/images/principal.png"
-        alt="SYSNQRA ERP & SGQ Industrial — imagem principal do sistema"
-        className="ph-principal-image"
-        width={1920}
-        height={1080}
-        loading="eager"
-        decoding="async"
-      />
+    <section id="inicio" className="ph-hero ph-hero--principal" aria-label="Imagem principal e módulos do SYSNQRA ERP Industrial">
+      <div className="ph-principal-stage">
+        <img
+          src="/images/principal.png"
+          alt="SYSNQRA ERP Industrial. Selecione um dos oito módulos ilustrados para conhecer os recursos."
+          className="ph-principal-image"
+          width={1365}
+          height={900}
+          loading="eager"
+          decoding="async"
+        />
+        {imagemModulos.map(area => (
+          <button
+            key={area.key}
+            type="button"
+            className="ph-principal-hotspot"
+            style={{ left: area.left, top: area.top, width: area.width, height: area.height }}
+            aria-label={'Abrir apresentação do módulo ' + area.label}
+            title={'Conheça o módulo ' + area.label}
+            onClick={() => onSelectModule(area.key)}
+          />
+        ))}
+      </div>
     </section>
   )
 }
@@ -206,12 +232,33 @@ function HeroPrincipal() {
 export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
+  const [moduleDialogOpen, setModuleDialogOpen] = useState(false)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
+
+  useEffect(() => {
+    if (!moduleDialogOpen) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setModuleDialogOpen(false) }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [moduleDialogOpen])
 
   const openModule = (m: Module) => {
     setSelectedModule(m)
+    setModuleDialogOpen(false)
     setMenuOpen(false)
     window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  const openImageModule = (key: string) => {
+    const module = modules.find(item => item.key === key)
+    if (!module) return
+    setSelectedModule(module)
+    setModuleDialogOpen(true)
   }
 
   return <main className="sgq-public-home">
@@ -237,7 +284,34 @@ export default function PublicIndustrialHome() {
       </div>
     </header>
 
-    <HeroPrincipal />
+    <HeroPrincipal onSelectModule={openImageModule} />
+
+    {moduleDialogOpen && selectedModule && (() => {
+      const m = selectedModule
+      const Icon = m.Icon
+      const d = moduleDetails[m.key] ?? genericDetail(m)
+      return (
+        <div className="ph-module-dialog-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setModuleDialogOpen(false) }}>
+          <section className="ph-module-dialog" role="dialog" aria-modal="true" aria-labelledby="ph-module-dialog-title">
+            <button type="button" className="ph-module-dialog-close" onClick={() => setModuleDialogOpen(false)} aria-label="Fechar apresentação do módulo">×</button>
+            <header className="ph-module-dialog-head">
+              <span className="ph-module-icon"><Icon size={24} /></span>
+              <div>
+                <span>CONHEÇA O SYSNQRA</span>
+                <h2 id="ph-module-dialog-title">{m.title}</h2>
+                <p>{m.description}</p>
+              </div>
+            </header>
+            <div className="ph-module-dialog-grid">
+              <article><h3>O que você encontrará</h3><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
+              <article><h3>Como funciona</h3><ol>{d.flow.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
+              <article><h3>O que sua empresa acompanha</h3><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
+            </div>
+            <p className="ph-module-dialog-note">Apresentação das funcionalidades do módulo. Os dados e as operações da sua empresa ficam disponíveis após entrar no SYSNQRA, conforme o plano e as permissões contratadas.</p>
+          </section>
+        </div>
+      )
+    })()}
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">

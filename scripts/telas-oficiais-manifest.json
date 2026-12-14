@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "60b4ef2b5a7a1513da3783eedf1785414350199c",
+      "sha": "cfa6b356d2a34ad83018d6108ef0886a4470d11a",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
-      "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "Revisão aditiva autorizada pelo proprietário: shell/taskbar, imagem principal, estados ativos azuis e impressão A4; rotas, dados, permissões e fluxos preservados."
+      "revisao": "REV-HOME-MODULOS-CLICAVEIS-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "ORDEM EXPLÍCITA DO PROPRIETÁRIO EM 2026-12-14: oito cards da imagem principal abrem painéis flutuantes individuais com recursos, fluxo e resultados."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "89e88d14a5a05bda5b291b13ba166cb317692f9a",
+      "sha": "be9e43bc355f54245c8fae8b42a4d372583428ac",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
-      "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "Revisão aditiva autorizada pelo proprietário: shell/taskbar, imagem principal, estados ativos azuis e impressão A4; rotas, dados, permissões e fluxos preservados."
+      "revisao": "REV-HOME-MODULOS-CLICAVEIS-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Estilos dos hotspots responsivos da imagem principal e do painel flutuante de apresentação dos módulos; ordem autorizada em 2026-12-14."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",

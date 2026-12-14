@@ -440,3 +440,38 @@
   .sgq-public-home .ph-hero--principal{height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
   .sgq-public-home .ph-principal-image{height:auto;aspect-ratio:16/9;object-fit:contain}
 }
+
+/* REV-HOME-MODULOS-CLICAVEIS-20261214-01 — hotspots alinhados aos oito cards da arte aprovada. */
+.sgq-public-home .ph-hero--principal { position:relative; }
+.sgq-public-home .ph-principal-stage { position:relative; width:min(100%, calc((100dvh - 52px) * 1.5166667)); max-height:100%; aspect-ratio:1365 / 900; flex:0 1 auto; margin:0 auto; }
+.sgq-public-home .ph-principal-image { width:100%; height:100%; object-fit:contain; }
+.sgq-public-home .ph-principal-hotspot { position:absolute; z-index:2; display:block; min-width:0; min-height:0; padding:0; border:2px solid transparent; border-radius:clamp(7px, .8vw, 13px); background:transparent; cursor:pointer; transition:border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+.sgq-public-home .ph-principal-hotspot:hover,.sgq-public-home .ph-principal-hotspot:focus-visible { border-color:#2D8DB8; background:rgba(45,141,184,.10); box-shadow:0 0 0 3px rgba(18,59,80,.16); outline:none; }
+.ph-module-dialog-backdrop { position:fixed; inset:0; z-index:12000; display:grid; place-items:center; padding:20px; overflow-y:auto; background:rgba(7,27,42,.68); backdrop-filter:blur(3px); }
+.ph-module-dialog { position:relative; width:min(980px,100%); max-height:min(88dvh,820px); overflow:auto; padding:clamp(20px,3vw,34px); border:1px solid #c7e0ea; border-radius:18px; background:linear-gradient(180deg,#fff 0%,#f4f8fa 100%); color:#123B50; box-shadow:0 28px 90px rgba(3,25,40,.34); }
+.ph-module-dialog-close { position:absolute; top:14px; right:14px; display:grid; width:36px; height:36px; place-items:center; border:1px solid #c7e0ea; border-radius:10px; background:#fff; color:#123B50; font-size:25px; line-height:1; cursor:pointer; }
+.ph-module-dialog-close:hover { border-color:#2D8DB8; background:#edf7fb; }
+.ph-module-dialog-head { display:flex; align-items:center; gap:14px; padding:0 42px 18px 0; border-bottom:1px solid #d3e3ea; }
+.ph-module-dialog-head .ph-module-icon { width:48px; height:48px; flex:0 0 auto; border-radius:12px; }
+.ph-module-dialog-head > div > span { color:#087F9D; font-size:10px; font-weight:900; letter-spacing:.14em; }
+.ph-module-dialog-head h2 { margin:4px 0; color:#123B50; font-size:clamp(20px,2.5vw,28px); line-height:1.2; }
+.ph-module-dialog-head p { margin:0; color:#58717f; font-size:13px; line-height:1.5; }
+.ph-module-dialog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.ph-module-dialog-grid article { min-width:0; padding:16px; border:1px solid #d3e3ea; border-radius:12px; background:#fff; }
+.ph-module-dialog-grid h3 { margin:0 0 10px; color:#123B50; font-size:13px; font-weight:900; }
+.ph-module-dialog-grid ul,.ph-module-dialog-grid ol { margin:0; padding-left:18px; color:#496371; font-size:12px; line-height:1.8; }
+.ph-module-dialog-grid ol { padding:0; list-style:none; }
+.ph-module-dialog-grid ol li { display:flex; align-items:center; gap:9px; margin:5px 0; }
+.ph-module-dialog-grid ol b { color:#087F9D; font-size:11px; }
+.ph-module-dialog-note { margin:16px 0 0; color:#617986; font-size:11px; line-height:1.6; }
+@media(max-width:700px) {
+  .sgq-public-home .ph-hero--principal { height:auto; min-height:0; max-height:none; aspect-ratio:1365 / 900; }
+  .sgq-public-home .ph-principal-stage { width:100%; max-height:none; }
+  .ph-module-dialog-backdrop { padding:10px; }
+  .ph-module-dialog { max-height:92dvh; padding:18px 14px; border-radius:13px; }
+  .ph-module-dialog-head { align-items:flex-start; gap:10px; }
+  .ph-module-dialog-head .ph-module-icon { width:40px; height:40px; }
+  .ph-module-dialog-grid { grid-template-columns:1fr; gap:8px; }
+  .ph-module-dialog-grid article { padding:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .sgq-public-home .ph-principal-hotspot { transition:none; } }
