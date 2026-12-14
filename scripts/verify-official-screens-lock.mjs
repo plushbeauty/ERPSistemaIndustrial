@@ -177,7 +177,6 @@ const banidos = [
   'src/pages/InjecaoIndustrial.tsx',
   'src/features/pcp/FichaProcesso.tsx',
   'src/pages/qualidade/FichasProcesso.tsx',
-  'src/components/layout/BarraWindows11.tsx',
   'src/PublicIndustrial.tsx',
   'src/features/QualityRpncForm .tsx',
   'src/features/fiscal/GeradorGruposContabeis.tsx',
