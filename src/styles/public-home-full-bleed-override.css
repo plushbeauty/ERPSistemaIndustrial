@@ -1,0 +1,37 @@
+/*
+ * REV-HOME-FULL-BLEED-20261214-01
+ * Ajuste de enquadramento autorizado pelo proprietário em 2026-12-14.
+ * Arquivo de override isolado: preserva integralmente o hash do CSS oficial homologado.
+ */
+@media (min-width: 701px) {
+  .sgq-public-home .ph-hero--principal {
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    height: calc(100dvh - 52px) !important;
+    min-height: 320px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .sgq-public-home .ph-principal-stage {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    flex: 1 1 100% !important;
+    margin: 0 !important;
+  }
+
+  .sgq-public-home .ph-principal-image {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    object-position: center !important;
+  }
+}
