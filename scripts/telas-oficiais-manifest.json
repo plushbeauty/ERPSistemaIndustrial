@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "4d6933bf135b9b829d82d926274ded390bd402c9",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-UNICA-FULLBLEED-20261214-01 — carrossel aposentado; arte principal única em tela cheia com hotspots dos módulos",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "ALTERAÇÃO EXPRESSAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14 — remover definitivamente o carrossel descontinuado e usar public/images/principal.png em largura total, com acesso clicável aos módulos."
     },
     {
       "path": "src/styles/industrial-login.css",
