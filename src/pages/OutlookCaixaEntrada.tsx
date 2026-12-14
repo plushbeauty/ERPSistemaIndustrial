@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-14
- * @REVISAO: REV-OUTLOOK-CONSOLIDACAO-20261214-01 — rota legada preservada como compatibilidade; implementação única reutilizada de src/pages/Outlook/OutlookCaixaEntrada.tsx.
- * @STATUS_APROVACAO: CONSOLIDAÇÃO DE DUPLICIDADE AUTORIZADA PELO PROPRIETÁRIO; rotas /outlook e /outlook/caixa-entrada preservadas.
+ * @REVISAO: REV-OUTLOOK-CONSOLIDACAO-20261214-02 — wrapper de compatibilidade; implementação canônica reutilizada sem duplicação.
+ * @STATUS_APROVACAO: CONSOLIDAÇÃO AUTORIZADA PELO PROPRIETÁRIO; exports default e nomeado preservados.
  */
-export { OutlookCaixaEntrada } from './Outlook/OutlookCaixaEntrada'
+export { default, default as OutlookCaixaEntrada } from './Outlook/OutlookCaixaEntrada'
