@@ -229,11 +229,11 @@
     },
     {
       "path": "src/IndustrialLoginDirect.tsx",
-      "sha": "7a7e866839eea90522108173468efb350fb54f13",
+      "sha": "24b657378091b1f6cb170b0d2ddff89c59757d46",
       "autor": "FernandoSch",
-      "revisao": "REV-LOGIN-FOTO-INDUSTRIAL-20261101-01 — tela de acesso sobre a foto da planta, com cartão flutuante à direita",
-      "aprovadaEm": "2026-11-01",
-      "statusAprovacao": "LAYOUT APROVADO PELO PROPRIETÁRIO EM 2026-11-01 · contrato de autenticação inalterado"
+      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Revisão do formulário visual; autenticação Supabase, validação de perfil, empresa e Master preservadas."
     },
     {
       "path": "src/modules/financeiro/pages/FinanceiroWorkspace.tsx",
@@ -1717,19 +1717,19 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "63b27a926203a6a9382a2c1b80ad0083b3a3c53b",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Modal informativo com descrição completa e páginas reais por módulo; login somente ao abrir rota interna."
     },
     {
       "path": "src/styles/industrial-login.css",
-      "sha": "2c03b7bd62fac429e15cc33fb4c67d674532f818",
+      "sha": "0ea3252e3ea137a79d471c939c6f517958eb7a4e",
       "autor": "FernandoSch",
-      "revisao": "REV-LOGIN-FOTO-INDUSTRIAL-20261101-01 — tela de acesso sobre foto da planta com cartão flutuante à direita",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "LAYOUT APROVADO PELO PROPRIETÁRIO EM 2026-11-01; AJUSTES DE 2026-11-02 ORDENADOS PELO PROPRIETÁRIO"
+      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Contraste integral de textos, links, botões, pilares e selos; CTAs azul institucional."
     },
     {
       "path": "src/styles/module-tablet-panel.css",
@@ -1749,11 +1749,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
+      "sha": "da67ca4a88734d1d0b4b1f9c6c2581d888fdbfb4",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 (\"TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO\", \"ARRUMAR TAMANHO PADRAO 13PX\" NO MENU DO TOPO)"
+      "revisao": "REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Modal flutuante de módulos com contraste, diretório de páginas, ícones e status."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
@@ -1909,19 +1909,19 @@
     },
     {
       "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "52463a87eb7608be14b484634b8b4fb8fd1a345b",
+      "sha": "e9ba581f4e9745326e87882356f15028a5336ef3",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
+      "revisao": "REV-TABLET-SETORIAL-CONTRASTE-PAGINAS-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Descrições, rotas e status visíveis nos cards; navegação preservada."
     },
     {
       "path": "src/styles/sector-tablet.css",
-      "sha": "452e0754940598503036471ab24c4a9442b92666",
+      "sha": "90633ca03b3382ab3a0866f74a367ad8f18e4027",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-GLOBAL-SGQ-AZUL-20261214-01 — Padrão global dos tablets setoriais baseado no Tablet da Qualidade.",
+      "revisao": "REV-TABLET-SETORIAL-CONTRASTE-PAGINAS-20261214-01",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "Atualização e consolidação autorizadas pelo proprietário em 2026-12-14; lógica, isolamento por empresa e permissões preservados."
+      "statusAprovacao": "Contraste integral, status legíveis e remoção do destaque laranja."
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
