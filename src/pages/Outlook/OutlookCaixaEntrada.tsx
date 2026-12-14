@@ -50,7 +50,7 @@ async function fetchMessages(mailbox: string): Promise<IOutlookMessage[]> {
   })
 }
 
-export default function OutlookCaixaEntrada() {
+export function OutlookCaixaEntrada() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [mailbox, setMailbox] = useState('vendas@empresa.com')
   const [messages, setMessages] = useState<IOutlookMessage[]>([])
@@ -176,3 +176,5 @@ export default function OutlookCaixaEntrada() {
     </div>
   </div>
 }
+
+export default OutlookCaixaEntrada
