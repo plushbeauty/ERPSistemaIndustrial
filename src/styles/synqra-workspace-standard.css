@@ -162,3 +162,27 @@
     padding: 11px 12px;
   }
 }
+
+
+/*
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-BOTOES-AZUL-SEM-LARANJA-20261214-01 — CTAs laranja/âmbar das telas operacionais passam ao azul institucional SYSNQRA.
+ * @STATUS_APROVACAO: PADRONIZAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14; regra global protegida por hash oficial.
+ */
+.erp-horizontal-workspace button[class*="bg-orange-"],
+.erp-horizontal-workspace button[class*="bg-amber-"],
+.erp-horizontal-workspace [role="button"][class*="bg-orange-"],
+.erp-horizontal-workspace [role="button"][class*="bg-amber-"] {
+  border-color: #2D8DB8 !important;
+  background-color: #123B50 !important;
+  color: #fff !important;
+}
+.erp-horizontal-workspace button[class*="bg-orange-"]:hover,
+.erp-horizontal-workspace button[class*="bg-amber-"]:hover,
+.erp-horizontal-workspace [role="button"][class*="bg-orange-"]:hover,
+.erp-horizontal-workspace [role="button"][class*="bg-amber-"]:hover {
+  border-color: #2D8DB8 !important;
+  background-color: #0B6C86 !important;
+  color: #fff !important;
+}
