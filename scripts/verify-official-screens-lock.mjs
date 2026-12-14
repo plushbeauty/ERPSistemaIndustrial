@@ -115,7 +115,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
-  { path: 'src/PublicIndustrialHome.tsx', sha: '63b27a926203a6a9382a2c1b80ad0083b3a3c53b', label: 'Publica / Home com o carrossel das 5 artes enviadas pelo proprietario (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — "A IMAGEM FICOU GRANDE DE MAIS ... ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO" e "A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM DEIXANDO ESSA BARRA MAIS FINA"; o logo saiu do header e a faixa do carrossel ganhou teto de 780px. Mantem REV-CARROSSEL-ARTES-20261105-01: "MANDEI TROCAR AS IMAGENS DO FUNDO COM AQUELAS IMAGENS QUE MANDEI PARA VC"; contrato das artes em scripts/verify-carousel-artes.mjs) · hash autorizado REV-20261214' },
+  { path: 'src/PublicIndustrialHome.tsx', sha: 'c2d85dddf31d36ada669ff710cf32f793afc2c1b', label: 'Publica / Home com imagem principal travada em public/images/principal.png (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — "A IMAGEM FICOU GRANDE DE MAIS ... ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO" e "A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM DEIXANDO ESSA BARRA MAIS FINA"; o logo saiu do header e a faixa do carrossel ganhou teto de 780px. Mantem REV-CARROSSEL-ARTES-20261105-01: "MANDEI TROCAR AS IMAGENS DO FUNDO COM AQUELAS IMAGENS QUE MANDEI PARA VC"; contrato das artes em scripts/verify-carousel-artes.mjs) · hash autorizado REV-20261214' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
   { path: 'src/styles/public-home-premium-20261101.css', sha: 'da67ca4a88734d1d0b4b1f9c6c2581d888fdbfb4', label: 'Publica / estilos do carrossel e vitrine (REV-HOME-ALTURA-E-TOPO-20261106-01: ordem do proprietario — barra do topo afinada em --ph-nav-h:52px e faixa do carrossel limitada a clamp(340px, 100svh-52px, 780px) com arte em contain sobre copia desfocada, porque "ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO". Antes REV-CARROSSEL-FULL-BLEED-20261105-01 — "ELA TEM QUE SER MAIS LARGA PEGANDO DO LADO ESQUERDO AO LADO DIREITO TODO" — e REV-CARROSSEL-ARTES-20261105-01 — folha 16:9 das artes do proprietario, sem scrim e sem texto do DOM sobre a imagem) · hash autorizado REV-20261214' },
   { path: 'src/pages/PlanosIndustrial.tsx', sha: '76e09e54e07c903020d12665361782bfb344a476', label: 'Publica / Planos (REV-PLANOS-SISTEMA-20261106-01: ordem do proprietario — "TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA ACHAR EM OUTROS SISTEMA PARA MELHORAR O VISUAL DELA BASEADO NO NOSSO SISTEMA VER AS OUTRAS TELAS DO SISTEMA E VERIFICAR SE TEMOS TODOS ESSES ITENS NO SISTEMA QUE CONSTA NOS PLANOS"; visual nas cores do ERP, matriz comercial dele com 31 linhas e leitura real de erp_planos_catalogo + erp_plano_modulos, sem preco inventado durante o carregamento) e o CSS propio src/styles/planos-industrial-20261106.css' },
@@ -124,7 +124,7 @@ const oficiais = [
   { path: 'src/pages/Blog.tsx', sha: '229522390ca8e3ea52e3609fea681cd1a7396221', label: 'Publica / Blog' },
   { path: 'src/pages/Contato.tsx', sha: '9f3db9706b956a21d884ce581e3f397cc1fd2775', label: 'Publica / Contato' },
   { path: 'src/IndustrialLoginDirect.tsx', sha: '24b657378091b1f6cb170b0d2ddff89c59757d46', label: 'Login / tela sobre a foto da planta com cartao flutuante (REV-INTEGRACAO-MAIN-20261108-01: ordem de integracao main x prod-telas-novas — Master passa a abrir /pageprincipal/master, rota canonica do contrato de ajuda contextual; cartao, foto e login individual por Supabase Auth inalterados) · hash autorizado REV-20261214' },
-  { path: 'src/styles/industrial-login.css', sha: '0ea3252e3ea137a79d471c939c6f517958eb7a4e', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais) · hash autorizado REV-20261214' },
+  { path: 'src/styles/industrial-login.css', sha: '855f3dee35aaaf15a1a8bdcbc0dbdb0092d96f41', label: 'Login / estilos da tela sobre a foto da planta (REV-LOGIN-FOTO-MAIOR-20261104-01: ordem do proprietario — faixa da foto aumentada de 74vw/116vh para 80vw/128vh porque ficou pequena demais) · hash autorizado REV-20261214' },
   { path: 'src/pages/CertificadoQualidade.tsx', sha: 'a5a62d087c45f0bb62b25681b4062929b78c3251', label: 'Qualidade / Certificado de Qualidade com cotas dimensionais e desenho anexado (recebido em 2026-11-01; REV-CERTIFICADO-A4-20261108-01: botão Imprimir passou a emitir a folha A4 compartilhada em vez de capturar a tela, cumprindo o item 5 da ordem de 2026-11-05 — cotas e desenho anexado preservados)' },
   { path: 'src/components/layout/ModuleTabletMenuModal.tsx', sha: '9866f2f8e4d240ab5dc0a37977e285d39c72c6e5', label: 'Tablet / painel flutuante de módulos (entrada única do Sistema SGQ)' },
   { path: 'src/components/quality/qualityTabletModules.ts', sha: 'd33cd4fb7efd551d85eae10db9269a175937de75', label: 'Tablet / catálogo SGQ — incrementos aditivos autorizados em 2026-11-08: REV-TABLET-TEMPLATE-INSPECAO-20261108-01 (templates versionados) e REV-APQP-TRIO-20261108-01 (FMEA, Plano de Controle e Mapa de Processo em abas de uma página única, com o card do Mapa adicionado e as três rotas mantidas para não quebrar QR Codes impressos)' },
@@ -141,7 +141,7 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
-  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '1d922448e580060afaffdacc838c71d8d83a66b1', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '386f0b08b2184d7077aae55f562935ee5a5a1a65', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/types.ts', sha: 'c2e6cbc186e92d85c201f6ffbe18d6cb14302500', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
   { path: 'src/components/tablet/qualidade.ts', sha: 'f43d334f162762a2c51eaa8de3c07f584fc2d3e0', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/pcp.ts', sha: '28be88384df85fbbd8a7cfeaef38b513c5af0142', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
@@ -300,6 +300,17 @@ while (fila.length) {
 }
 
 const falhas = []
+
+// ATIVO CRITICO DA HOME: o deploy deve falhar se a imagem principal for removida
+// ou se o componente voltar a apontar para um caminho inexistente.
+const HOME_HERO_ASSET = 'public/images/principal.png'
+const HOME_HERO_REFERENCE = '/images/principal.png'
+if (!existsSync(path.join(ROOT, HOME_HERO_ASSET))) {
+  falhas.push(`imagem principal obrigatoria ausente: ${HOME_HERO_ASSET}`)
+}
+if (!read('src/PublicIndustrialHome.tsx').includes(HOME_HERO_REFERENCE)) {
+  falhas.push(`a Home deve referenciar o caminho oficial ${HOME_HERO_REFERENCE}`)
+}
 
 for (const f of arquivosSrc) {
   const rel = relOf(f)

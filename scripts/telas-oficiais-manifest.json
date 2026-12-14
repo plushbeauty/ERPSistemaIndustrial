@@ -231,7 +231,7 @@
       "path": "src/IndustrialLoginDirect.tsx",
       "sha": "24b657378091b1f6cb170b0d2ddff89c59757d46",
       "autor": "FernandoSch",
-      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01",
+      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01 · REV-RECUPERACAO-UI-20261214-02",
       "aprovadaEm": "2026-12-14",
       "statusAprovacao": "Revisão do formulário visual; autenticação Supabase, validação de perfil, empresa e Master preservadas."
     },
@@ -1717,17 +1717,17 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "63b27a926203a6a9382a2c1b80ad0083b3a3c53b",
+      "sha": "c2d85dddf31d36ada669ff710cf32f793afc2c1b",
       "autor": "FernandoSch",
-      "revisao": "REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01",
+      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-LOCK-20261214-01 — imagem principal restaurada em /images/principal.png e validada no contrato oficial.",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "Modal informativo com descrição completa e páginas reais por módulo; login somente ao abrir rota interna."
+      "statusAprovacao": "Ordem do proprietário em 2026-12-14: restaurar a imagem principal e impedir regressão do caminho/arquivo no CI."
     },
     {
       "path": "src/styles/industrial-login.css",
-      "sha": "0ea3252e3ea137a79d471c939c6f517958eb7a4e",
+      "sha": "855f3dee35aaaf15a1a8bdcbc0dbdb0092d96f41",
       "autor": "FernandoSch",
-      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01",
+      "revisao": "REV-LOGIN-CONTRASTE-MODAL-20261214-01 · REV-RECUPERACAO-UI-20261214-02",
       "aprovadaEm": "2026-12-14",
       "statusAprovacao": "Contraste integral de textos, links, botões, pilares e selos; CTAs azul institucional."
     },
@@ -1789,9 +1789,9 @@
     },
     {
       "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "1d922448e580060afaffdacc838c71d8d83a66b1",
+      "sha": "386f0b08b2184d7077aae55f562935ee5a5a1a65",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01 · REV-RECUPERACAO-UI-20261214-02",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
     },
@@ -2085,5 +2085,5 @@
     }
   ],
   "dataAtualizacao": "2026-12-14",
-  "revisaoLote": "LOTE-1-20261214-01"
+  "revisaoLote": "LOTE-HOME-IMAGEM-20261214-01"
 }

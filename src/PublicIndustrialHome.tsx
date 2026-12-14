@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
  * @DATA_REVISAO_APROVACAO: 2026-12-14
- * @REVISAO: REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 — modal flutuante com descrições, catálogo de páginas reais, ícones e status
+ * @REVISAO: REV-HOME-IMAGEM-PRINCIPAL-LOCK-20261214-01 · REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 — modal flutuante com descrições, catálogo de páginas reais, ícones e status
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
  * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
  * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
@@ -63,7 +63,7 @@ import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components
 import './styles/public-home-premium-20261101.css'
 import { sectorTabletCatalogs, type SectorTabletKey } from './components/tablet'
 
-type Module = { key: string; title: string; description: string; Icon: LucideIcon }
+type Module = { key: string; moduleKey: string; title: string; tooltip: string; description: string; Icon: LucideIcon }
 type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
 
 const screens: Screen[] = [
@@ -100,31 +100,27 @@ type HeroSlide = {
 }
 
 const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
+  { key: 'principal', art: '/images/principal.png', titulo: 'SYSNQRA ERP Industrial — gestão integrada da operação industrial' },
 ]
 
 const modules: Module[] = [
-  { key: 'pcp', title: 'Produção e PCP', description: 'Planejamento, ordens, sequenciamento, capacidade e acompanhamento do chão de fábrica.', Icon: Factory },
-  { key: 'estoque', title: 'Estoque e Almoxarifado', description: 'Saldos, movimentações, lotes, endereços, inventário e rastreabilidade.', Icon: Boxes },
-  { key: 'recebimento', title: 'Recebimento de Materiais', description: 'NF-e XML, conferência, lotes e entrada rastreável.', Icon: PackageCheck },
-  { key: 'qualidade', title: 'Qualidade', description: 'RPNC, auditorias, CAPA, inspeções, metrologia, documentos e evidências.', Icon: ClipboardCheck },
-  { key: 'manutencao', title: 'Manutenção', description: 'Máquinas, planos preventivos, corretivas e histórico.', Icon: Wrench },
-  { key: 'fiscal', title: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
-  { key: 'financeiro', title: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
-  { key: 'compras', title: 'Compras', description: 'Solicitações, requisições, cotações, pedidos, fornecedores e recebimentos.', Icon: Truck },
-  { key: 'vendas', title: 'Vendas', description: 'Clientes, pedidos, faturamento, PDV, CRM, orçamentos e relatórios comerciais.', Icon: ShoppingCart },
-  { key: 'comissoes', title: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
-  { key: 'rh', title: 'RH', description: 'Colaboradores, jornada, treinamentos, competências, usuários e permissões.', Icon: Users },
-  { key: 'engenharia', title: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
-  { key: 'chao-fabrica', title: 'Chão de Fábrica', description: 'Apontamentos, paradas, refugo e rastreabilidade por lote.', Icon: Factory },
-  { key: 'metrologia', title: 'Metrologia', description: 'Paquímetro digital, instrumentos, calibração e validade.', Icon: ShieldCheck },
-  { key: 'documentos', title: 'Documentos Controlados', description: 'GED do SGQ: procedimentos, instruções e revisões.', Icon: FileText },
-  { key: 'expedicao', title: 'Expedição', description: 'Separação, conferência, embalagem, NF-e, romaneio, roteirização e entrega.', Icon: Truck },
-  { key: 'indicadores', title: 'Relatórios e BI', description: 'Indicadores de produção, qualidade, estoque, vendas, custos e performance.', Icon: BarChart3 },
+  { key: 'pcp', moduleKey: 'pcp', title: 'Produção e PCP', tooltip: 'Produção e PCP', description: 'Planejamento, ordens, sequenciamento, capacidade e acompanhamento do chão de fábrica.', Icon: Factory },
+  { key: 'estoque', moduleKey: 'estoque', title: 'Estoque e Almoxarifado', tooltip: 'Estoque e Almoxarifado', description: 'Saldos, movimentações, lotes, endereços, inventário e rastreabilidade.', Icon: Boxes },
+  { key: 'recebimento', moduleKey: 'recebimento', title: 'Recebimento de Materiais', tooltip: 'Recebimento de Materiais', description: 'NF-e XML, conferência, lotes e entrada rastreável.', Icon: PackageCheck },
+  { key: 'qualidade', moduleKey: 'qualidade', title: 'Qualidade', tooltip: 'Qualidade', description: 'RPNC, auditorias, CAPA, inspeções, metrologia, documentos e evidências.', Icon: ClipboardCheck },
+  { key: 'manutencao', moduleKey: 'manutencao', title: 'Manutenção', tooltip: 'Manutenção', description: 'Máquinas, planos preventivos, corretivas e histórico.', Icon: Wrench },
+  { key: 'fiscal', moduleKey: 'fiscal', title: 'Fiscal', tooltip: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
+  { key: 'financeiro', moduleKey: 'financeiro', title: 'Financeiro e Controladoria', tooltip: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
+  { key: 'compras', moduleKey: 'compras', title: 'Compras', tooltip: 'Compras', description: 'Solicitações, requisições, cotações, pedidos, fornecedores e recebimentos.', Icon: Truck },
+  { key: 'vendas', moduleKey: 'vendas', title: 'Vendas', tooltip: 'Vendas', description: 'Clientes, pedidos, faturamento, PDV, CRM, orçamentos e relatórios comerciais.', Icon: ShoppingCart },
+  { key: 'comissoes', moduleKey: 'comissoes', title: 'Comissões', tooltip: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
+  { key: 'rh', moduleKey: 'rh', title: 'RH', tooltip: 'RH', description: 'Colaboradores, jornada, treinamentos, competências, usuários e permissões.', Icon: Users },
+  { key: 'engenharia', moduleKey: 'engenharia', title: 'Engenharia e BOM', tooltip: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
+  { key: 'chao-fabrica', moduleKey: 'chao-fabrica', title: 'Chão de Fábrica', tooltip: 'Chão de Fábrica', description: 'Apontamentos, paradas, refugo e rastreabilidade por lote.', Icon: Factory },
+  { key: 'metrologia', moduleKey: 'metrologia', title: 'Metrologia', tooltip: 'Metrologia', description: 'Paquímetro digital, instrumentos, calibração e validade.', Icon: ShieldCheck },
+  { key: 'documentos', moduleKey: 'documentos', title: 'Documentos Controlados', tooltip: 'Documentos Controlados', description: 'GED do SGQ: procedimentos, instruções e revisões.', Icon: FileText },
+  { key: 'expedicao', moduleKey: 'expedicao', title: 'Expedição', tooltip: 'Expedição', description: 'Separação, conferência, embalagem, NF-e, romaneio, roteirização e entrega.', Icon: Truck },
+  { key: 'indicadores', moduleKey: 'indicadores', title: 'Relatórios e BI', tooltip: 'Relatórios e BI', description: 'Indicadores de produção, qualidade, estoque, vendas, custos e performance.', Icon: BarChart3 },
 ]
 
 const plans = [
@@ -133,7 +129,14 @@ const plans = [
   { key: 'enterprise', name: 'Enterprise', monthly: null, tag: 'Operação avançada', description: 'Escopo personalizado, múltiplas unidades, integrações e governança conforme a sua operação.' },
 ] as const
 
-const productMenuModules: Module[] = modules.slice(0, 9)
+const primaryModuleKeys = ['pcp', 'qualidade', 'estoque', 'compras', 'vendas', 'expedicao', 'rh', 'indicadores'] as const
+const primaryModules: Module[] = primaryModuleKeys.flatMap(moduleKey => {
+  const module = modules.find(item => item.moduleKey === moduleKey)
+  return module ? [module] : []
+})
+const secondaryModules = modules.filter(item => !primaryModuleKeys.includes(item.moduleKey as typeof primaryModuleKeys[number]))
+const orderedModules = [...primaryModules, ...secondaryModules]
+const productMenuModules: Module[] = orderedModules.slice(0, 9)
 
 type ModuleDetail = { items: string[]; flow: string[]; results: string[] }
 
@@ -216,6 +219,7 @@ function HeroCarousel() {
   const total = heroSlides.length
 
   useEffect(() => {
+    if (total < 2) return
     const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
     return () => window.clearInterval(timer)
   }, [total])
@@ -328,7 +332,7 @@ export default function PublicIndustrialHome() {
           <h2>Cada módulo tem uma função clara dentro da operação.</h2>
           <p>Clique em um módulo para ver o que ele contempla, como trabalha e o que você acompanha.</p>
         </div>
-        <div className="ph-modules">{modules.map(m => { const Icon = m.Icon; return <button key={m.key} type="button" className="ph-module" aria-pressed={selectedModule?.key === m.key} onClick={() => openModule(m)}>
+        <div className="ph-modules">{orderedModules.map(m => { const Icon = m.Icon; const isPrimary = primaryModuleKeys.includes(m.moduleKey as typeof primaryModuleKeys[number]); return <button key={m.moduleKey} type="button" className={isPrimary ? 'ph-module ph-module--primary' : 'ph-module'} data-module-key={m.moduleKey} title={m.tooltip} aria-label={m.tooltip + '. ' + m.description} aria-pressed={selectedModule?.moduleKey === m.moduleKey} onClick={() => openModule(m)} style={isPrimary ? { borderColor: '#2D8DB8', backgroundColor: '#F4F8FA', boxShadow: '0 8px 22px rgba(18,59,80,.12)' } : undefined}>
           <span className="ph-module-icon"><Icon size={20} /></span>
           <h3>{m.title}</h3>
           <p>{m.description}</p>
@@ -336,8 +340,8 @@ export default function PublicIndustrialHome() {
         {selectedModule && (() => {
           const m = selectedModule
           const Icon = m.Icon
-          const d = moduleDetails[m.key] ?? genericDetail(m)
-          const pages = getModulePages(m.key)
+          const d = moduleDetails[m.moduleKey] ?? genericDetail(m)
+          const pages = getModulePages(m.moduleKey)
           return <div className="ph-module-modal-overlay" role="presentation" onMouseDown={closeModule}>
             <section id="modulo-detalhe" className="ph-module-detail ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title" onMouseDown={event => event.stopPropagation()}>
               <header className="ph-detail-head">
@@ -359,7 +363,8 @@ export default function PublicIndustrialHome() {
                   return item.route ? <a key={item.route} className="ph-module-page" href={item.route}>{content}</a> : <div key={item.label + index} className="ph-module-page is-pending" aria-disabled="true">{content}</div>
                 })}</div> : <p className="ph-detail-security">Este módulo não possui páginas adicionais cadastradas no catálogo setorial.</p>}
               </section>
-              <p className="ph-detail-security">O painel informativo não exige autenticação. O login só será solicitado quando você abrir uma página interna específica.</p>
+              <p className="ph-detail-security">O painel informativo não exige autenticação. O acesso às rotinas internas respeita a sessão Supabase e as permissões do usuário.</p>
+              <a className="ph-module-access" href={pages.find(item => item.route)?.route ?? '/login'}>Acessar {m.title} <ArrowRight size={16} /></a>
             </section>
           </div>
         })()}
