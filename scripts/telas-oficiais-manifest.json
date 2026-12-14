@@ -1,7 +1,7 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 263,
+  "totalTelas": 260,
   "telas": [
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
@@ -836,14 +836,6 @@
       "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO NA ORDEM ORDEM-EXECUCAO-SYSNQRA-20261108-01; depende da aplicação da migration no Supabase"
     },
     {
-      "path": "src/pages/FinanceiroCustoPadrao.tsx",
-      "sha": "6b8114eee8b53a8cd96bce70eff55e3af10756ab",
-      "autor": "FernandoSch",
-      "revisao": "REV-FIN-CUSTO-PADRAO-CSV-20261110-02 — corrigido fechamento excedente que impedia o type-check; exportação CSV preservada.",
-      "aprovadaEm": "2026-11-10",
-      "statusAprovacao": "TELA OFICIAL PRESERVADA; exportação CSV corrigida e hash sincronizado."
-    },
-    {
       "path": "src/pages/FinanceiroDashboardCaixa.tsx",
       "sha": "16ccde58a2d645c263719d9121eabfe30769da3f",
       "autor": "FernandoSch",
@@ -1076,14 +1068,6 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
-      "path": "src/pages/OutlookCaixaEntrada.tsx",
-      "sha": "a42bac7f77a317043e4aa34b8522cd866b1c914a",
-      "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
-      "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
-    },
-    {
       "path": "src/pages/OutlookConfiguracao.tsx",
       "sha": "d2f29f1f66eef94d4fa17056b74ce66d8ebdac93",
       "autor": "FernandoSch",
@@ -1172,14 +1156,6 @@
       "statusAprovacao": "REVISAO TECNICA DO PROPRIETARIO EM 2026-11-05, ITEM 4 — \"NAO EXIBIR SUPABASE CONNECTED COMO TEXTO FIXO SEM COMPROVAR A CONEXAO\""
     },
     {
-      "path": "src/pages/PCPOrdens.tsx",
-      "sha": "3d48fbdde05fc6a65a3cbb2c361fdc9314278bf3",
-      "autor": "FernandoSch",
-      "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir a ficha operacional A4 montada do documento com dados do banco",
-      "aprovadaEm": "2026-11-05",
-      "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
-    },
-    {
       "path": "src/pages/PCPParadasMaquina.tsx",
       "sha": "fe659adac66a4f370e3dcd51f3698d5968f3abe0",
       "autor": "FernandoSch",
@@ -1221,11 +1197,11 @@
     },
     {
       "path": "src/pages/PCPTabletOperador.tsx",
-      "sha": "038bf91034b8317d2ce0e23f92a74d5933a2726a",
+      "sha": "1c5f9a6ce4397a2802cdd80c5f52db6d57791d77",
       "autor": "FernandoSch",
-      "revisao": "REV-CONTRATO-BANCO-20261103-01 — o vencimento da calibração passou a ser conferido contra o relógio do servidor",
-      "aprovadaEm": "2026-11-03",
-      "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+      "revisao": "REV-TABLET-PCP-PADRAO-SGQ-20261214-01 — Interface alinhada ao padrão global do Tablet SGQ; validação de TAG, fila offline e Supabase preservados.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Atualização e consolidação autorizadas pelo proprietário em 2026-12-14; lógica, isolamento por empresa e permissões preservados."
     },
     {
       "path": "src/pages/PCPValidaFluxo.tsx",
@@ -1941,11 +1917,11 @@
     },
     {
       "path": "src/styles/sector-tablet.css",
-      "sha": "e0097e929c643a136d004cc9d9bcaf34e57904cb",
+      "sha": "452e0754940598503036471ab24c4a9442b92666",
       "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SETORIAL-VISUAL-AZUL-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Revisão visual azul institucional autorizada pelo proprietário; sem destaques laranja."
+      "revisao": "REV-TABLET-GLOBAL-SGQ-AZUL-20261214-01 — Padrão global dos tablets setoriais baseado no Tablet da Qualidade.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Atualização e consolidação autorizadas pelo proprietário em 2026-12-14; lógica, isolamento por empresa e permissões preservados."
     },
     {
       "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
@@ -1973,11 +1949,11 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "44fcb210c016e832109c4c103280420c47d4bfbd",
+      "sha": "2c2311d5ec3325b713157794ee29f85fdbcce673",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-CUSTO-PADRAO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando cálculo BOM, custo hora, formação de preço, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+      "revisao": "REV-FIN-CUSTO-PADRAO-CONSOLIDADO-20261214-01 — Unificados BOM cadastrada e MRP com histórico em uma tela canônica.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Atualização e consolidação autorizadas pelo proprietário em 2026-12-14; lógica, isolamento por empresa e permissões preservados."
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
@@ -2053,11 +2029,11 @@
     },
     {
       "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "2288fd828887bc64c5cac5c1774f27e84b28fae1",
+      "sha": "07d8c21aa93354570fb38f10cf021dd10bad95ad",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
+      "revisao": "REV-PCP-ORDENS-CONSOLIDACAO-20261214-01 — Versão operacional completa incorporada da implementação anterior, incluindo relatório A4, consultas, ações e reservas.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Atualização e consolidação autorizadas pelo proprietário em 2026-12-14; lógica, isolamento por empresa e permissões preservados."
     },
     {
       "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
@@ -2107,5 +2083,7 @@
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "TELA RECUPERADA E ROTA REGISTRADA POR ORDEM DO PROPRIETÁRIO; CI E VERCEL EM VALIDAÇÃO."
     }
-  ]
+  ],
+  "dataAtualizacao": "2026-12-14",
+  "revisaoLote": "LOTE-1-20261214-01"
 }

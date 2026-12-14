@@ -1,7 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-03
- * @REVISAO: REV-CONTRATO-BANCO-20261103-01 — o vencimento da calibração passou a ser conferido contra o relógio do servidor
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO_ANTERIOR: REV-CONTRATO-BANCO-20261103-01 — relógio do servidor mantido.
+ * @REVISAO: REV-TABLET-PCP-PADRAO-SGQ-20261214-01 — interface touch alinhada à paleta global do Tablet SGQ; lógica de apontamento, TAG, fila offline e validação mantidas.
  * @STATUS_APROVACAO: PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO
  */
 import { useCallback, useEffect, useState } from 'react'
@@ -406,7 +407,7 @@ export default function PCPTabletOperador() {
   }
 
   const statePanel = loadState === 'loading'
-    ? <div className="rounded-xl border border-slate-200 bg-white p-5 text-slate-800">LOADING · Carregando OPs reais do Supabase…</div>
+    ? <div className="rounded-xl border border-[#D3E3EA] bg-white p-5 text-[#123B50]">LOADING · Carregando OPs reais do Supabase…</div>
     : loadState === 'error'
       ? (
         <div className="rounded-xl border border-rose-500/40 bg-rose-50 p-5 text-rose-800">
@@ -422,28 +423,28 @@ export default function PCPTabletOperador() {
         : <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 p-5 text-emerald-800">SUCCESS · OPs carregadas do banco e isoladas pelo contexto da empresa.</div>
 
   return (
-    <main className="min-h-screen bg-[#F5F7FB] p-3 text-slate-900 md:p-5">
+    <main className="min-h-screen bg-[#F4FBFD] p-3 text-[#123B50] md:p-5">
       <div className="mx-auto max-w-[1600px]">
-        <header className="flex flex-col gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-start md:justify-between">
+        <header className="flex flex-col gap-4 border-b border-[#D3E3EA] pb-4 md:flex-row md:items-start md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <span className={cn(
                 'inline-flex min-h-[54px] items-center gap-2 rounded-xl border px-4 text-sm font-black',
                 online
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700'
                   : 'border-amber-500/40 bg-amber-500/10 text-amber-300',
               )}>
                 {online ? <Wifi size={18} /> : <CloudOff size={18} />}
                 {statusText}
               </span>
               {pendingCount > 0 && (
-                <span className="inline-flex min-h-[54px] items-center rounded-xl border border-sky-500/40 bg-[#EEF4FF] px-4 text-sm font-black text-[#1D5FD1]">
+                <span className="inline-flex min-h-[54px] items-center rounded-xl border border-sky-500/40 bg-[#EEF4FF] px-4 text-sm font-black text-[#2D8DB8]">
                   {pendingCount} pendente{pendingCount === 1 ? '' : 's'}
                 </span>
               )}
             </div>
-            <p className="mt-3 text-xs font-black uppercase tracking-[0.16em] text-slate-500">CHÃO DE FÁBRICA · TERMINAL TOUCH</p>
-            <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 md:text-4xl">Terminal Touch do Operador</h1>
+            <p className="mt-3 text-xs font-black uppercase tracking-[0.16em] text-[#587080]">CHÃO DE FÁBRICA · TERMINAL TOUCH</p>
+            <h1 className="mt-1 text-2xl font-black tracking-tight text-[#123B50] md:text-4xl">Terminal Touch do Operador</h1>
           </div>
 
           <button
@@ -460,14 +461,14 @@ export default function PCPTabletOperador() {
 
         <div className="my-5">{statePanel}</div>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
-          <label className="block text-sm font-black uppercase tracking-wide text-slate-600">
+        <section className="rounded-2xl border border-[#D3E3EA] bg-white p-4 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
+          <label className="block text-sm font-black uppercase tracking-wide text-[#123B50]">
             Ordem de produção
             <select
               value={opId}
               onChange={(event) => setOpId(event.target.value)}
               disabled={busy || loadState !== 'success'}
-              className="mt-2 min-h-[60px] w-full rounded-xl border border-slate-200 bg-[#F5F7FB] px-4 text-lg font-black text-slate-900 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-2 min-h-[60px] w-full rounded-xl border border-[#D3E3EA] bg-[#F4FBFD] px-4 text-lg font-black text-[#123B50] outline-none focus:border-[#2D8DB8] focus:ring-2 focus:ring-[#2D8DB8]/20 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="">Selecione uma OP real</option>
               {ops.map((entry) => (
@@ -478,31 +479,31 @@ export default function PCPTabletOperador() {
         </section>
 
         <div className="my-5 grid gap-5 lg:grid-cols-2">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1D5FD1]">APONTAMENTO REAL</p>
-            <h2 className="mt-1 text-2xl font-black text-slate-900">Produção e refugo</h2>
+          <section className="rounded-2xl border border-[#D3E3EA] bg-white p-5 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#2D8DB8]">APONTAMENTO REAL</p>
+            <h2 className="mt-1 text-2xl font-black text-[#123B50]">Produção e refugo</h2>
 
             <div className="mt-7 space-y-7">
               <div>
-                <h3 className="text-sm font-black uppercase tracking-wide text-slate-600">Peças encontradas</h3>
+                <h3 className="text-sm font-black uppercase tracking-wide text-[#123B50]">Peças encontradas</h3>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {[-10, -1].map((delta) => (
-                    <button key={delta} type="button" disabled={busy} onClick={() => step(setFound, delta)} className="min-h-[64px] rounded-xl bg-slate-100 text-xl font-black text-slate-900 hover:bg-slate-200 disabled:opacity-40">{delta}</button>
+                    <button key={delta} type="button" disabled={busy} onClick={() => step(setFound, delta)} className="min-h-[64px] rounded-xl bg-[#EAF4F8] text-xl font-black text-[#123B50] hover:bg-slate-200 disabled:opacity-40">{delta}</button>
                   ))}
-                  <strong className="grid min-h-[64px] place-items-center rounded-xl border border-slate-200 bg-[#F5F7FB] text-4xl tabular-nums text-slate-900">{found}</strong>
+                  <strong className="grid min-h-[64px] place-items-center rounded-xl border border-[#D3E3EA] bg-[#F4FBFD] text-4xl tabular-nums text-[#123B50]">{found}</strong>
                   {[1, 10].map((delta) => (
-                    <button key={delta} type="button" disabled={busy} onClick={() => step(setFound, delta)} className="min-h-[64px] rounded-xl bg-[#1D5FD1] text-xl font-black text-white hover:bg-[#174FB3] disabled:opacity-40">+{delta}</button>
+                    <button key={delta} type="button" disabled={busy} onClick={() => step(setFound, delta)} className="min-h-[64px] rounded-xl bg-[#087F9D] text-xl font-black text-white hover:bg-[#06677F] disabled:opacity-40">+{delta}</button>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h3 className="text-sm font-black uppercase tracking-wide text-slate-600">Refugo</h3>
+                <h3 className="text-sm font-black uppercase tracking-wide text-[#123B50]">Refugo</h3>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {[-10, -1].map((delta) => (
-                    <button key={delta} type="button" disabled={busy} onClick={() => step(setDefects, delta, found)} className="min-h-[64px] rounded-xl bg-slate-100 text-xl font-black text-slate-900 hover:bg-slate-200 disabled:opacity-40">{delta}</button>
+                    <button key={delta} type="button" disabled={busy} onClick={() => step(setDefects, delta, found)} className="min-h-[64px] rounded-xl bg-[#EAF4F8] text-xl font-black text-[#123B50] hover:bg-slate-200 disabled:opacity-40">{delta}</button>
                   ))}
-                  <strong className="grid min-h-[64px] place-items-center rounded-xl border border-slate-200 bg-[#F5F7FB] text-4xl tabular-nums text-slate-900">{defects}</strong>
+                  <strong className="grid min-h-[64px] place-items-center rounded-xl border border-[#D3E3EA] bg-[#F4FBFD] text-4xl tabular-nums text-[#123B50]">{defects}</strong>
                   {[1, 10].map((delta) => (
                     <button key={delta} type="button" disabled={busy} onClick={() => step(setDefects, delta, found)} className="min-h-[64px] rounded-xl bg-red-700 text-xl font-black text-white hover:bg-red-600 disabled:opacity-40">+{delta}</button>
                   ))}
@@ -511,18 +512,18 @@ export default function PCPTabletOperador() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 {defects > 0 && (
-                  <label className="text-sm font-black uppercase tracking-wide text-slate-600">
+                  <label className="text-sm font-black uppercase tracking-wide text-[#123B50]">
                     Motivo do refugo · obrigatório
                     <input
                       required
                       value={reason}
                       onChange={(event) => setReason(event.target.value)}
                       disabled={busy}
-                      className="mt-2 min-h-[60px] w-full rounded-xl border border-red-500/50 bg-[#F5F7FB] px-3 text-base font-bold normal-case text-slate-900 outline-none focus:border-red-400 disabled:opacity-50"
+                      className="mt-2 min-h-[60px] w-full rounded-xl border border-red-500/50 bg-[#F4FBFD] px-3 text-base font-bold normal-case text-[#123B50] outline-none focus:border-red-400 disabled:opacity-50"
                     />
                   </label>
                 )}
-                <label className="text-sm font-black uppercase tracking-wide text-slate-600">
+                <label className="text-sm font-black uppercase tracking-wide text-[#123B50]">
                   TAG do paquímetro / instrumento
                   <input
                     value={instrument}
@@ -534,13 +535,13 @@ export default function PCPTabletOperador() {
                     onBlur={() => void check()}
                     disabled={busy}
                     placeholder="BIPAR / DIGITAR TAG"
-                    className="mt-2 min-h-[60px] w-full rounded-xl border border-slate-300 bg-[#F5F7FB] px-3 text-base font-black uppercase text-slate-900 outline-none focus:border-sky-400 disabled:opacity-50"
+                    className="mt-2 min-h-[60px] w-full rounded-xl border border-[#C3D7E0] bg-[#F4FBFD] px-3 text-base font-black uppercase text-[#123B50] outline-none focus:border-[#2D8DB8] disabled:opacity-50"
                   />
                   <span className={cn(
                     'mt-2 flex min-h-[44px] items-center rounded-lg px-3 text-xs font-black',
                     instrumentValid
-                      ? 'bg-emerald-500/10 text-emerald-300'
-                      : 'bg-rose-500/10 text-rose-300',
+                      ? 'bg-emerald-500/10 text-emerald-700'
+                      : 'bg-rose-500/10 text-rose-700',
                   )}>
                     {instrumentValid ? 'CALIBRAÇÃO VÁLIDA · APONTAMENTO LIBERADO' : 'TAG NÃO VALIDADA · BOTÃO MESTRE BLOQUEADO'}
                   </span>
@@ -556,9 +557,9 @@ export default function PCPTabletOperador() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
+          <section className="rounded-2xl border border-[#D3E3EA] bg-white p-5 shadow-[0_8px_30px_rgba(11,37,69,0.08)] md:p-6">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">CONFERÊNCIA</p>
-            <h2 className="mt-1 text-2xl font-black text-slate-900">Resultado em tempo real</h2>
+            <h2 className="mt-1 text-2xl font-black text-[#123B50]">Resultado em tempo real</h2>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               {[
@@ -568,17 +569,17 @@ export default function PCPTabletOperador() {
                 ['REFUGO', defects],
                 ['QUALIDADE', quality.toFixed(1) + '%'],
               ].map(([label, value]) => (
-                <article key={String(label)} className="rounded-xl border border-slate-200 bg-[#F5F7FB] p-4">
-                  <span className="text-xs font-black uppercase tracking-wide text-slate-500">{label}</span>
-                  <strong className="mt-2 block text-2xl tabular-nums text-slate-900 md:text-3xl">{value}</strong>
+                <article key={String(label)} className="rounded-xl border border-[#D3E3EA] bg-[#F4FBFD] p-4">
+                  <span className="text-xs font-black uppercase tracking-wide text-[#587080]">{label}</span>
+                  <strong className="mt-2 block text-2xl tabular-nums text-[#123B50] md:text-3xl">{value}</strong>
                 </article>
               ))}
             </div>
 
-            <div className="mt-4 rounded-xl border border-sky-500/30 bg-[#F5F8FF] p-4">
-              <p className="text-xs font-black uppercase tracking-wide text-[#1D5FD1]">Equação operacional</p>
-              <p className="mt-1 text-xl font-black tabular-nums text-slate-900">Peças Boas = Peças Encontradas − Peças Defeituosas</p>
-              <p className="mt-1 text-2xl font-black tabular-nums text-[#1D5FD1]">{found} − {defects} = {good}</p>
+            <div className="mt-4 rounded-xl border border-sky-500/30 bg-[#EAF6FA] p-4">
+              <p className="text-xs font-black uppercase tracking-wide text-[#2D8DB8]">Equação operacional</p>
+              <p className="mt-1 text-xl font-black tabular-nums text-[#123B50]">Peças Boas = Peças Encontradas − Peças Defeituosas</p>
+              <p className="mt-1 text-2xl font-black tabular-nums text-[#2D8DB8]">{found} − {defects} = {good}</p>
             </div>
 
             {pendingCount > 0 && (
@@ -586,9 +587,9 @@ export default function PCPTabletOperador() {
                 type="button"
                 disabled={busy || !online}
                 onClick={() => void syncQueue()}
-                className="mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 font-black text-slate-900 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2 rounded-xl border border-[#C3D7E0] bg-white px-4 font-black text-[#123B50] hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <RefreshCw size={18} /> Sincronizar fila
+                <RefreshCw size={18} className="text-orange-500" /> Sincronizar fila
               </button>
             )}
 
@@ -596,20 +597,20 @@ export default function PCPTabletOperador() {
               type="button"
               onClick={() => void save()}
               disabled={!canSave}
-              className="mt-5 min-h-[68px] w-full rounded-xl bg-emerald-600 px-5 text-lg font-black text-white shadow-[0_4px_16px_rgba(11,37,69,0.06)] shadow-emerald-950/40 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+              className="mt-5 min-h-[68px] w-full rounded-xl bg-emerald-600 px-5 text-lg font-black text-white shadow-[0_4px_16px_rgba(11,37,69,0.06)] shadow-emerald-950/40 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-[#78909C]"
             >
               <CheckCircle className="mr-2 inline" size={22} />
               {busy ? 'GRAVANDO / SINCRONIZANDO…' : 'CONFERIR E GRAVAR APONTAMENTO'}
             </button>
 
-            <p className="mt-3 text-center text-xs font-bold text-slate-500">
+            <p className="mt-3 text-center text-xs font-bold text-[#587080]">
               {busy ? 'DISABLED · Operação protegida contra cliques duplicados.' : 'O botão mestre só libera após OP + quantidade + TAG calibrada válida.'}
             </p>
           </section>
         </div>
 
         {message && (
-          <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-bold text-slate-800" role="status">
+          <div className="rounded-xl border border-[#D3E3EA] bg-white p-4 text-sm font-bold text-[#123B50]" role="status">
             {message}
           </div>
         )}

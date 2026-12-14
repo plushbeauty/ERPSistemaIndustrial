@@ -204,7 +204,6 @@ const GEDDocumentos = lazyPage(() => import('./pages/qualidade/GEDDocumentos'), 
 const CertificadoQualidade = lazyPage(() => import('./pages/CertificadoQualidade'), 'CertificadoQualidade')
 const PCPExecucaoIndustrial = lazyPage(() => import('./pages/PCPExecucaoIndustrial'), 'PCPExecucaoIndustrial')
 const CentralCustosIndustrial = lazyPage(() => import('./pages/CentralCustosIndustrial'), 'CentralCustosIndustrial')
-const PCPOrdens = lazyPage(() => import('./pages/PCPOrdens'), 'PCPOrdens')
 const PCPPedidosPendentes = lazyPage(() => import('./pages/PCPPedidosPendentes'), 'PCPPedidosPendentes')
 const PCPValidaFluxo = lazyPage(() => import('./pages/PCPValidaFluxo'), 'PCPValidaFluxo')
 const PCPParadas = lazyPage(() => import('./pages/PCPParadasMaquina'), 'PCPParadas')
@@ -258,12 +257,10 @@ const ImpressaoEtiquetas = lazyPage(() => import('./pages/logistica/ImpressaoEti
 const EngenhariaRevisoesBOM = lazyPage(() => import('./pages/EngenhariaRevisoesBOM'), 'EngenhariaRevisoesBOM')
 const FichasProcesso = lazyPage(() => import('./pages/FichasProcesso'), 'FichasProcesso')
 const FinanceiroGraficoDesvios = lazyPage(() => import('./pages/FinanceiroGraficoDesvios'), 'FinanceiroGraficoDesvios')
-const FinanceiroCustoPadrao = lazyPage(() => import('./pages/FinanceiroCustoPadrao'), 'FinanceiroCustoPadrao')
 const FinanceiroCustoOP = lazyPage(() => import('./pages/FinanceiroCustoOP'), 'FinanceiroCustoOP')
 const AdminLogs = lazyPage(() => import('./pages/AdminLogs'), 'AdminLogs')
 const CentralEvolucao = lazyPage(() => import('./pages/CentralEvolucao'), 'CentralEvolucao')
 const OutlookConfiguracao = lazyPage(() => import('./pages/OutlookConfiguracao'), 'OutlookConfiguracao')
-const OutlookCaixaEntrada = lazyPage(() => import('./pages/OutlookCaixaEntrada'), 'OutlookCaixaEntrada')
 const DiretoriaDashboard = lazyPage(() => import('./pages/DiretoriaDashboard'), 'DiretoriaDashboard')
 const FiscalPrevisaoCaixa = lazyPage(() => import('./pages/FiscalPrevisaoCaixa'), 'FiscalPrevisaoCaixa')
 const FiscalCarteiraNFe = lazyPage(() => import('./pages/FiscalCarteiraNFe'), 'FiscalCarteiraNFe')
@@ -474,7 +471,7 @@ export default function AppEntryV2() {
               <Route path="fiscal/parametros" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/nfe-entradas" element={<QualityPlanGate><IndustrialDataWorkspace /></QualityPlanGate>} />
               <Route path="fiscal/custos-industriais" element={<QualityPlanGate><CentralCustosIndustrial /></QualityPlanGate>} />
-              <Route path="pcp/ordens" element={<QualityPlanGate><PCPOrdens /></QualityPlanGate>} />
+              <Route path="pcp/ordens" element={<Navigate to="/pageprincipal/pcp/ordens-producao" replace />} />
               <Route path="pcp/pedidos-pendentes" element={<QualityPlanGate><PCPPedidosPendentes /></QualityPlanGate>} />
               <Route path="pcp/valida-fluxo" element={<QualityPlanGate><PCPValidaFluxo /></QualityPlanGate>} />
               <Route path="pcp/paradas" element={<QualityPlanGate><PCPParadas /></QualityPlanGate>} />
@@ -550,7 +547,7 @@ export default function AppEntryV2() {
               <Route path="admin/logs" element={<AdminLogs />} />
               <Route path="administracao/central-evolucao" element={<CentralEvolucao />} />
               <Route path="outlook/configuracao" element={<OutlookConfiguracao />} />
-              <Route path="outlook/caixa-entrada" element={<OutlookCaixaEntrada />} />
+              <Route path="outlook/caixa-entrada" element={<Navigate to="/pageprincipal/outlook" replace />} />
               <Route path="fornecedores" element={<FornecedoresIndustrial />} />
               <Route path="clientes" element={<Navigate to="/pageprincipal/vendas/clientes" replace />} />
               <Route path="tabela-precos" element={<Navigate to="/pageprincipal/vendas/reajuste" replace />} />
@@ -622,7 +619,7 @@ export default function AppEntryV2() {
               <Route path="estoque/movimentacao-saldo" element={<EstoqueMovimentacaoSaldoPage />} />
               <Route path="pcp/controle-moagem-mistura" element={<ControleMoagemMisturaPage />} />
               <Route path="pcp/explosao-mrp" element={<PCPExplosaoMRPPage />} />
-              <Route path="pcp/ordens-producao" element={<PCPOrdensProducaoPage />} />
+              <Route path="pcp/ordens-producao" element={<QualityPlanGate><PCPOrdensProducaoPage /></QualityPlanGate>} />
               <Route path="producao/chao-fabrica-mes" element={<ChaoFabricaMESPage />} />
               <Route path="producao/moldes" element={<CadastroMoldesFerramentariaPage />} />
               <Route path="producao/troca-molde" element={<TrocaMoldeSetupPage />} />
