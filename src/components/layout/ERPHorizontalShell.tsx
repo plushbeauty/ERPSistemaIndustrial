@@ -141,7 +141,7 @@ const menus: MenuItem[] = [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
-    { label: 'Movimentação e Saldo', route: '/pageprincipal/estoque/movimentacao-saldo', icon: ClipboardList }
+    { label: 'Movimentação e Saldo', route: '/pageprincipal/estoque/movimentacao-saldo', icon: ClipboardList },
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
     { label: 'Separação', route: '/pageprincipal/estoque/separacao' },
     { label: 'Recebimento de lotes', route: '/pageprincipal/estoque/recebimento-lotes' },
