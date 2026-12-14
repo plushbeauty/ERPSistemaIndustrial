@@ -67,10 +67,6 @@ export default function AppIndustrialV7() {
       </nav>
 
       <section className="sgq-opening-workspace" aria-label="Indicadores e operação industrial">
-        <div className="sgq-opening-section-title">
-          <span><Gauge size={14} aria-hidden="true" /> Visão geral da operação</span>
-          <span className="sgq-opening-section-caption">Indicadores do painel existente</span>
-        </div>
         <DashboardPrincipal onNavigate={handleNavigate} />
       </section>
       <footer className="sgq-opening-footer">SYSNQRA ERP INDUSTRIAL · Gestão integrada de produção e qualidade</footer>
@@ -106,11 +102,8 @@ const openingStyles = `
 .sgq-industrial-opening .sgq-opening-shortcut-text>span{font-size:10px;line-height:1.4;color:var(--sgq-muted)}
 .sgq-industrial-opening .sgq-opening-arrow{color:var(--sgq-action);font-size:16px}
 .sgq-industrial-opening .sgq-opening-workspace{min-width:0;border:1px solid var(--sgq-line);border-radius:3px;background:#fff}
-.sgq-industrial-opening .sgq-opening-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--sgq-ink);color:#fff;font-size:11px;font-weight:700}
-.sgq-industrial-opening .sgq-opening-section-title>span:first-child{display:inline-flex;align-items:center;gap:7px}
-.sgq-industrial-opening .sgq-opening-section-caption{font-size:10px;font-weight:400;color:#dce9ef}
 .sgq-industrial-opening .sgq-opening-footer{padding:12px 4px 2px;font-size:10px;color:var(--sgq-muted);text-align:right;line-height:1.5}
 @media(max-width:1000px){.sgq-industrial-opening .sgq-opening-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.sgq-industrial-opening{padding:8px}.sgq-industrial-opening .sgq-opening-header{padding:12px}.sgq-industrial-opening .sgq-opening-title-row{flex-direction:column;align-items:stretch;gap:12px}.sgq-industrial-opening .sgq-opening-title-group{align-items:flex-start;gap:9px}.sgq-industrial-opening .sgq-opening-header h1{font-size:19px}.sgq-industrial-opening .sgq-opening-shortcuts{grid-template-columns:minmax(0,1fr)}.sgq-industrial-opening .sgq-opening-primary{min-height:42px}.sgq-industrial-opening .sgq-opening-shortcut{min-height:60px}.sgq-industrial-opening .sgq-opening-section-title{flex-wrap:wrap}.sgq-industrial-opening .sgq-opening-footer{text-align:left}}
+@media(max-width:600px){.sgq-industrial-opening{padding:8px}.sgq-industrial-opening .sgq-opening-header{padding:12px}.sgq-industrial-opening .sgq-opening-title-row{flex-direction:column;align-items:stretch;gap:12px}.sgq-industrial-opening .sgq-opening-title-group{align-items:flex-start;gap:9px}.sgq-industrial-opening .sgq-opening-header h1{font-size:19px}.sgq-industrial-opening .sgq-opening-shortcuts{grid-template-columns:minmax(0,1fr)}.sgq-industrial-opening .sgq-opening-primary{min-height:42px}.sgq-industrial-opening .sgq-opening-shortcut{min-height:60px}.sgq-industrial-opening .sgq-opening-footer{text-align:left}}
 @media(prefers-reduced-motion:reduce){.sgq-industrial-opening .sgq-opening-shortcut{transition:none}}
 `
