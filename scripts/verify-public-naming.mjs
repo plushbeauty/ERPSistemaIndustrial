@@ -3,6 +3,7 @@ import path from 'node:path'
 
 const root = process.cwd()
 const forbiddenTerms = ['pente' + '-fino', 'pente' + '_' + 'fino', 'pente' + ' ' + 'fino']
+const publicBrandTerms = ['plush' + 'beauty', 'FernandoSch' + '_System']
 const failures = []
 
 const branchRefs = [
@@ -45,6 +46,31 @@ for (const target of scanRoots) {
   const full = path.join(root, target)
   if (fs.existsSync(full) && fs.statSync(full).isDirectory()) scanDirectory(full)
   else if (fs.existsSync(full)) scanFile(full)
+}
+
+// A marca exibida ao navegador deve ser exclusivamente SYSNQRA.
+const publicRoots = ['src', 'public', 'index.html']
+function scanPublicDirectory(dir) {
+  if (!fs.existsSync(dir)) return
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ignored.has(entry.name)) continue
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) scanPublicDirectory(full)
+    else if (extensions.has(path.extname(entry.name).toLowerCase())) scanPublicBrandFile(full)
+  }
+}
+function scanPublicBrandFile(file) {
+  const relative = path.relative(root, file).replaceAll(path.sep, '/')
+  if (guardFiles.has(relative)) return
+  const content = fs.readFileSync(file, 'utf8').toLowerCase()
+  for (const term of publicBrandTerms) {
+    if (content.includes(term.toLowerCase())) failures.push(`Marca administrativa antiga encontrada na interface pública: ${relative}`)
+  }
+}
+for (const target of publicRoots) {
+  const full = path.join(root, target)
+  if (fs.existsSync(full) && fs.statSync(full).isDirectory()) scanPublicDirectory(full)
+  else if (fs.existsSync(full)) scanPublicBrandFile(full)
 }
 
 if (failures.length) {

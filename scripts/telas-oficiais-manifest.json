@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "4d6933bf135b9b829d82d926274ded390bd402c9",
+      "sha": "db6b39c45bfdf005dc2d0538e873e8b6ddad2247",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-UNICA-FULLBLEED-20261214-01 — carrossel aposentado; arte principal única em tela cheia com hotspots dos módulos",
+      "revisao": "REV-HOME-MODULOS-E-LOGIN-MODAL-20261214-02 — imagem única em tela cheia, hotspots e painéis flutuantes com rotas reais; removidas réplicas de telas.",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "ALTERAÇÃO EXPRESSAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14 — remover definitivamente o carrossel descontinuado e usar public/images/principal.png em largura total, com acesso clicável aos módulos."
+      "statusAprovacao": "ALTERAÇÃO EXPRESSAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14 — retirar galerias demonstrativas, abrir detalhes de cada módulo em painel flutuante e integrar login como modal."
     },
     {
       "path": "src/styles/industrial-login.css",

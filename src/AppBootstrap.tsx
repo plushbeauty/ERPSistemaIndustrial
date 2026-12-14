@@ -208,7 +208,13 @@ export default function AppBootstrap() {
   const path = window.location.pathname
 
   if (path === '/login') {
-    return <BootstrapBoundary><LoginBootstrap /></BootstrapBoundary>
+    return (
+      <BootstrapBoundary>
+        <Suspense fallback={<Loading label="Carregando página inicial…" />}>
+          <PublicIndustrialHome initialLoginOpen loginContent={<LoginBootstrap />} />
+        </Suspense>
+      </BootstrapBoundary>
+    )
   }
 
   if (path === '/login-operador') {
@@ -235,7 +241,7 @@ export default function AppBootstrap() {
     return (
       <BootstrapBoundary>
         <Suspense fallback={<Loading label="Carregando página inicial…" />}>
-          <PublicIndustrialHome />
+          <PublicIndustrialHome loginContent={<LoginBootstrap />} />
         </Suspense>
       </BootstrapBoundary>
     )

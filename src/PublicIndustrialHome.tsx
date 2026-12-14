@@ -8,40 +8,11 @@
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
-import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
+import { useEffect, useState, type ReactNode } from 'react'
 import './styles/public-home-premium-20261101.css'
 import './styles/public-home-full-bleed-override.css'
 
 type Module = { key: string; title: string; description: string; Icon: LucideIcon }
-type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
-
-const screens: Screen[] = [
-  {
-    key: 'pcp', eyebrow: 'PCP E PRODUÇÃO',
-    title: 'Dashboard do PCP: a fábrica programada em uma tela só',
-    description: 'A programação por máquina no calendário, as ordens abertas com avanço real e a carga de cada equipamento juntos. O planejador vê o dia, a semana e o mês sem abrir cinco relatórios, e clica na ordem para ver as peças boas, o refugo e as paradas daquele lote.',
-    highlights: ['Gantt por máquina', 'Ordens e avanço', 'Eficiência e refugo', 'Carga de capacidade'],
-  },
-  {
-    key: 'qualidade', eyebrow: 'QUALIDADE E SGQ',
-    title: 'Qualidade com evidência: da não conformidade ao plano de ação',
-    description: 'A abertura da RPNC registra a ocorrência, a causa raiz com Ishikawa e 5 Porquês, e o plano de ação CAPA com responsável e prazo. O sistema alerta quando a mesma peça ou lote volta a falhar e o relatório sai pronto para a auditoria.',
-    highlights: ['RPNC e triagem', 'Causa raiz', 'CAPA com prazo', 'Auditorias e evidências'],
-  },
-  {
-    key: 'estoque', eyebrow: 'ESTOQUE E ALMOXARIFADO',
-    title: 'Almoxarifado: saldo, lote e endereço no mesmo lançamento',
-    description: 'Cada item aparece com o lote, o endereço de armazenagem, o que está reservado e o que está realmente disponível. O mapa de endereços mostra onde o material está, e o leitor de código de barras registra a movimentação sem digitar nada.',
-    highlights: ['Posição de estoque', 'Reservado × disponível', 'Mapa de endereços', 'Coleta por código'],
-  },
-  {
-    key: 'chao-de-fabrica', eyebrow: 'CHÃO DE FÁBRICA',
-    title: 'Posto de apontamento que o operador usa com luva',
-    description: 'Botão grande, contador de peças e status da máquina na tela do tablet ao lado do equipamento. O operador inicia a produção, registra parada com motivo, marca refugo e setup — e o apontamento entra na ordem na hora, com usuário e turno.',
-    highlights: ['Contador de produção', 'Parada com motivo', 'Refugo e setup', 'Turno e operador'],
-  },
-]
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -73,6 +44,26 @@ const heroHotspots = [
   { key: 'indicadores', title: 'Relatórios e BI', module: modules.find(m => m.key === 'indicadores')!, left: '74.8%', top: '63.7%', width: '23.2%', height: '12.4%' },
 ] as const
 
+const moduleRoutes: Record<string, { label: string; path: string }[]> = {
+  recebimento: [{ label: 'Recebimento de materiais', path: '/pageprincipal/recebimento-materiais' }, { label: 'Recebimento e lotes', path: '/pageprincipal/estoque/recebimento' }, { label: 'Pedidos recebidos', path: '/pageprincipal/compras/pedidos-recebimento' }],
+  manutencao: [{ label: 'Central de Manutenção', path: '/pageprincipal/manutencao' }, { label: 'Cronograma preventivo', path: '/pageprincipal/manutencao/cronograma' }, { label: 'Ordens', path: '/pageprincipal/manutencao/ordens' }, { label: 'Indicadores', path: '/pageprincipal/manutencao/indicadores' }],
+  fiscal: [{ label: 'Central Fiscal', path: '/pageprincipal/fiscal' }, { label: 'Emissão', path: '/pageprincipal/fiscal/emissao' }, { label: 'IBS e CBS', path: '/pageprincipal/fiscal/ibs-cbs' }, { label: 'Ano fiscal', path: '/pageprincipal/fiscal/ano' }, { label: 'Classificação', path: '/pageprincipal/fiscal/classificacao' }, { label: 'Auditoria documental', path: '/pageprincipal/fiscal/auditoria-documental' }, { label: 'Razão fiscal', path: '/pageprincipal/fiscal/razao' }],
+  financeiro: [{ label: 'Central Financeira', path: '/pageprincipal/financeiro' }, { label: 'Fluxo de caixa', path: '/pageprincipal/financeiro/fluxo-caixa' }, { label: 'Contas a pagar', path: '/pageprincipal/financeiro/contas-pagar' }, { label: 'Contas a receber', path: '/pageprincipal/financeiro/contas-receber' }, { label: 'Conciliação', path: '/pageprincipal/financeiro/conciliacao-bancaria' }, { label: 'DRE gerencial', path: '/pageprincipal/financeiro/dre-gerencial' }, { label: 'Centro de custos', path: '/pageprincipal/financeiro/centro-custos' }, { label: 'Lucratividade', path: '/pageprincipal/controladoria/lucratividade' }],
+  comissoes: [{ label: 'Central de Comissões', path: '/pageprincipal/comissoes' }, { label: 'Regras', path: '/pageprincipal/comissoes/regras' }, { label: 'Apuração', path: '/pageprincipal/comissoes/calculo' }, { label: 'Perfil', path: '/pageprincipal/comissoes/perfil' }, { label: 'Auditoria', path: '/pageprincipal/comissoes/auditoria' }],
+  engenharia: [{ label: 'Engenharia', path: '/pageprincipal/engenharia' }, { label: 'Produtos', path: '/pageprincipal/engenharia/produtos' }, { label: 'BOM', path: '/pageprincipal/engenharia/bom' }, { label: 'Roteiros', path: '/pageprincipal/engenharia/roteiros' }, { label: 'Fichas de processo', path: '/pageprincipal/engenharia/fichas-processo' }, { label: 'Revisões BOM', path: '/pageprincipal/engenharia/revisoes-bom' }],
+  'chao-fabrica': [{ label: 'Postos de trabalho', path: '/pageprincipal/chao-de-fabrica/postos' }, { label: 'Portal do operador', path: '/pageprincipal/chao-de-fabrica/portal-operador' }, { label: 'Apontamento', path: '/pageprincipal/chao-de-fabrica/apontamento-operador' }, { label: 'MES', path: '/pageprincipal/producao/chao-fabrica-mes' }, { label: 'Terminal de máquina', path: '/pageprincipal/producao/terminal-maquina' }, { label: 'Ordens de produção', path: '/pageprincipal/pcp/ordens-producao' }],
+  metrologia: [{ label: 'Paquímetro digital', path: '/pageprincipal/paquimetro' }, { label: 'Metrologia', path: '/pageprincipal/qualidade/metrologia' }, { label: 'Instrumentos', path: '/pageprincipal/qualidade/instrumentos' }, { label: 'Calibração', path: '/pageprincipal/qualidade/calibracao' }],
+  documentos: [{ label: 'GED', path: '/pageprincipal/qualidade/ged' }, { label: 'Documentos controlados', path: '/pageprincipal/qualidade/ged-documentos' }, { label: 'Lista Mestra', path: '/pageprincipal/qualidade/lista-mestre' }, { label: 'Editor de IT', path: '/pageprincipal/qualidade/editor-it' }, { label: 'Documentos da Qualidade', path: '/pageprincipal/qualidade/documentos' }],
+  pcp: [{ label: 'Central PCP', path: '/pageprincipal/pcp' }, { label: 'Planejamento', path: '/pageprincipal/pcp/planejamento' }, { label: 'Programação Gantt', path: '/pageprincipal/pcp/programacao-gantt' }, { label: 'Agenda de máquinas', path: '/pageprincipal/pcp/agenda-maquinas' }, { label: 'Ordens', path: '/pageprincipal/pcp/ordens' }, { label: 'Fichas de processo', path: '/pageprincipal/pcp/fichas-processo' }, { label: 'Roteiros e capacidade', path: '/pageprincipal/pcp/roteiros' }, { label: 'Apontamentos e paradas', path: '/pageprincipal/pcp/apontamentos' }, { label: 'MRP II e OEE', path: '/pageprincipal/pcp/mrp-ii' }],
+  qualidade: [{ label: 'Painel da Qualidade', path: '/pageprincipal/qualidade' }, { label: 'RPNC', path: '/pageprincipal/qualidade/rpnc' }, { label: 'Auditorias', path: '/pageprincipal/qualidade/auditorias' }, { label: 'Ishikawa e CAPA', path: '/pageprincipal/qualidade/ishikawa' }, { label: 'FMEA e Plano de Controle', path: '/pageprincipal/qualidade/fmea' }, { label: 'Inspeções', path: '/pageprincipal/qualidade/inspecoes' }, { label: 'GED', path: '/pageprincipal/qualidade/ged-documentos' }, { label: 'Lista Mestra e IT', path: '/pageprincipal/qualidade/lista-mestre' }, { label: 'Metrologia', path: '/pageprincipal/qualidade/metrologia' }, { label: 'Tablet', path: '/pageprincipal/qualidade/tablet' }],
+  estoque: [{ label: 'Estoque e saldos', path: '/pageprincipal/estoque' }, { label: 'Movimentações', path: '/pageprincipal/estoque/movimentacoes' }, { label: 'Endereços', path: '/pageprincipal/estoque/enderecos' }, { label: 'Auditoria de saldos', path: '/pageprincipal/estoque/auditoria-saldos' }, { label: 'Balanço', path: '/pageprincipal/estoque/balanco' }, { label: 'Recebimento', path: '/pageprincipal/estoque/recebimento' }, { label: 'Rastreabilidade', path: '/pageprincipal/estoque/rastreabilidade' }, { label: 'Curva ABC', path: '/pageprincipal/estoque/curva-abc' }, { label: 'Saída de material', path: '/pageprincipal/almoxarifado/saida-material' }],
+  compras: [{ label: 'Central de Compras', path: '/pageprincipal/compras' }, { label: 'Solicitações', path: '/pageprincipal/compras/solicitacao' }, { label: 'Requisições', path: '/pageprincipal/compras/requisicoes' }, { label: 'Cotações RFQ', path: '/pageprincipal/compras/rfq' }, { label: 'Pedidos e recebimentos', path: '/pageprincipal/compras/pedidos-recebimento' }, { label: 'Análise de preços', path: '/pageprincipal/compras/analise-precos' }, { label: 'Fornecedores', path: '/pageprincipal/fornecedores' }],
+  vendas: [{ label: 'Painel de Vendas', path: '/pageprincipal/vendas' }, { label: 'Dashboard', path: '/pageprincipal/vendas/dashboard' }, { label: 'Novo pedido', path: '/pageprincipal/vendas/novo-pedido' }, { label: 'Orçamentos', path: '/pageprincipal/vendas/orcamentos' }, { label: 'Clientes', path: '/pageprincipal/vendas/clientes' }, { label: 'Pedidos e faturamento', path: '/pageprincipal/vendas/pedidos-faturamento' }, { label: 'Catálogo digital', path: '/pageprincipal/vendas/catalogo-digital' }, { label: 'Metas', path: '/pageprincipal/vendas/metas' }, { label: 'Análise de custos', path: '/pageprincipal/vendas/analise-custos' }],
+  expedicao: [{ label: 'Expedição de pedidos', path: '/pageprincipal/vendas/expedicao' }, { label: 'Roteirização', path: '/pageprincipal/expedicao/roteirizacao' }, { label: 'Portaria', path: '/pageprincipal/expedicao/portaria' }, { label: 'NF-e de expedição', path: '/pageprincipal/logistica/expedicao-nfe' }, { label: 'Romaneio de carga', path: '/pageprincipal/logistica/romaneio-carga' }, { label: 'Etiquetas de volumes', path: '/pageprincipal/logistica/impressao-etiquetas' }],
+  rh: [{ label: 'Gestão de pessoas', path: '/pageprincipal/rh' }, { label: 'Funcionários', path: '/pageprincipal/rh/funcionarios' }, { label: 'Ponto e presença', path: '/pageprincipal/rh/ponto-presenca' }, { label: 'Turnos e escalas', path: '/pageprincipal/rh/turnos' }, { label: 'Treinamentos', path: '/pageprincipal/rh/treinamentos' }, { label: 'EPIs', path: '/pageprincipal/rh/epis' }, { label: 'Ausências e acidentes', path: '/pageprincipal/rh/ausencias' }, { label: 'Documentos RH', path: '/pageprincipal/rh/documentos' }],
+  indicadores: [{ label: 'Painel executivo', path: '/pageprincipal/diretoria/painel-executivo' }, { label: 'Relatórios', path: '/pageprincipal/relatorios' }, { label: 'OEE', path: '/pageprincipal/pcp/dashboard-oee' }, { label: 'DRE', path: '/pageprincipal/financeiro/dre-gerencial' }, { label: 'Lucratividade', path: '/pageprincipal/controladoria/lucratividade' }, { label: 'Desvios financeiros', path: '/pageprincipal/financeiro/grafico-desvios' }, { label: 'Curva ABC', path: '/pageprincipal/estoque/curva-abc' }, { label: 'Indicadores RNC', path: '/pageprincipal/qualidade/dashboard-rnc' }],
+}
+
 const plans = [
   { key: 'start', name: 'Start', monthly: 199, tag: 'Plano de entrada', description: 'Cadastros, materiais e rotinas essenciais para organizar a operação e sair da planilha.' },
   { key: 'industrial', name: 'Industrial', monthly: 349, tag: 'Mais escolhido', description: 'PCP, chão de fábrica, qualidade com SGQ, estoque e indicadores integrados na mesma base.' },
@@ -84,6 +75,8 @@ const productMenuModules: Module[] = modules.slice(0, 9)
 type ModuleDetail = { items: string[]; flow: string[]; results: string[] }
 
 const moduleDetails: Record<string, ModuleDetail> = {
+  vendas: { items: ['Cadastro e relacionamento com clientes', 'Orçamentos, pedidos e condições comerciais', 'Catálogo digital, metas e análise de custos', 'Acompanhamento de faturamento e carteira'], flow: ['Cadastrar cliente', 'Orçar', 'Aprovar pedido', 'Acompanhar', 'Faturar'], results: ['Pedidos em aberto', 'Carteira e faturamento', 'Metas comerciais', 'Margem e custos'] },
+  expedicao: { items: ['Separação e conferência dos pedidos', 'Roteirização e portaria de expedição', 'Romaneio, volumes e etiquetas', 'Emissão e conferência de documentos de saída'], flow: ['Liberar pedido', 'Separar', 'Conferir', 'Embalar', 'Expedir'], results: ['Pedidos para expedir', 'Volumes e cargas', 'Rotas e entregas', 'Documentos de saída'] },
   pcp: { items: ['Planejamento e programação das ordens de produção', 'Capacidade de máquinas, turnos e recursos', 'Apontamentos, paradas, setup e perdas', 'Rastreabilidade e fechamento da produção'], flow: ['Planejar', 'Programar', 'Produzir', 'Apontar', 'Inspecionar', 'Fechar'], results: ['Ordens e quantidades produzidas', 'Eficiência e paradas', 'Perdas e refugo', 'Integração com estoque e qualidade'] },
   estoque: { items: ['Consulta de saldo por item, lote e localização', 'Entradas, saídas e ajustes controlados', 'Inventário e acurácia de saldos', 'Materiais críticos e necessidade de reposição'], flow: ['Necessidade', 'Receber', 'Armazenar', 'Consumir', 'Inventariar'], results: ['Saldos disponíveis', 'Movimentações', 'Itens críticos', 'Histórico por lote'] },
   qualidade: { items: ['Registro de não conformidade (RPNC) e triagem', 'Causa raiz com Ishikawa e plano de ação CAPA', 'Auditorias internas com evidências', 'Documentos controlados e revisões'], flow: ['Registrar', 'Triar', 'Analisar causa', 'Agir', 'Verificar eficácia'], results: ['Não conformidades abertas', 'Ações com prazo e responsável', 'Recorrência por peça e lote', 'Documentos vigentes'] },
@@ -108,48 +101,28 @@ const genericDetail = (m: Module): ModuleDetail => ({
   results: ['Status do processo', 'Pendências', 'Histórico', 'Integrações relacionadas'],
 })
 
-/**
- * Capturas reais do sistema publicado. Enquanto a foto não existe, a moldura do navegador
- * mostra a réplica DOM montada com o vocabulário visual do próprio ERP (TelaVitrine), que e a
- * unica tela que de fato existe hoje. Quando o proprietario enviar o print do sistema, o arquivo
- * entra em public/images/telas/<chave>.png e e registrado abaixo: a replica dessa tela para de ser
- * desenhada e a foto ocupa o mesmo lugar dentro da mesma moldura.
- */
-const capturasReais: Partial<Record<TelaVitrine['key'], string>> = {}
-
-function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: boolean }) {
-  const tela = telasVitrine[screen.key]
-  const captura = capturasReais[screen.key]
-  return (
-    <div className="ph-shot ph-shot--hero">
-      <div className="ph-shot-bar" aria-hidden="true"><i /><i /><i /><span>sysnqra.app{tela.rota}</span></div>
-      {captura ? (
-        <img
-          src={captura}
-          alt={`Tela real do SYSNQRA — ${screen.title}`}
-          className="ph-shot-foto"
-          width={1280}
-          height={720}
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <TelaVitrineReplica tela={tela} compacta={compacta} />
-      )}
-    </div>
-  )
-}
-
-export default function PublicIndustrialHome() {
+export default function PublicIndustrialHome({ loginContent, initialLoginOpen = false }: { loginContent?: ReactNode; initialLoginOpen?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [helpOpen, setHelpOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
+  const [moduleDialogOpen, setModuleDialogOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(initialLoginOpen)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
 
-  const openModule = (m: Module) => {
-    setSelectedModule(m)
+  useEffect(() => {
+    if (!moduleDialogOpen && !loginOpen) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setModuleDialogOpen(false); setLoginOpen(false) }
+    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', closeOnEscape) }
+  }, [moduleDialogOpen, loginOpen])
+
+  const openModule = (module: Module) => {
+    setSelectedModule(module)
+    setModuleDialogOpen(true)
     setMenuOpen(false)
-    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 
   return <main className="sgq-public-home">
@@ -163,14 +136,13 @@ export default function PublicIndustrialHome() {
           <button className="ph-product-button" type="button" aria-expanded={menuOpen} aria-haspopup="true" onClick={() => setMenuOpen(value => !value)}>Produtos do sistema <ChevronDown size={15} /></button>
           {menuOpen && <div className="ph-product-menu">{productMenuModules.map(m => { const Icon = m.Icon; return <a key={m.key} href="#modulo-detalhe" onClick={() => openModule(m)}><Icon size={17} /><span><strong>{m.title}</strong><small>{m.description}</small></span></a> })}</div>}
         </div>
-        <a className="ph-nav-link" href="#telas">Telas</a>
         <a className="ph-nav-link" href="#planos">Planos</a>
         <a className="ph-nav-link" href="/blog">Blog</a>
         <a className="ph-nav-link" href="/contato">Contato</a>
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <a className="ph-ghost" href="/login">Entrar</a>
+        <button className="ph-ghost" type="button" aria-haspopup="dialog" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
@@ -200,61 +172,37 @@ export default function PublicIndustrialHome() {
       </div>
     </section>
 
-    <section id="telas" className="ph-section ph-section--tint">
-      <div className="ph-wrap">
-        <div className="ph-head">
-          <span>As telas do sistema</span>
-          <h2>Não é promessa de brochure: é a tela que o seu time abre na segunda-feira.</h2>
-          <p>Cada rotina abaixo é uma tela real do SYSNQRA, com o que ela resolve no dia a dia da indústria.</p>
-        </div>
-        <div className="ph-screens">
-          {screens.map(screen => <article key={screen.key} className="ph-screen">
-            <ScreenShot screen={screen} compacta />
-            <div className="ph-screen-copy">
-              <span>{screen.eyebrow}</span>
-              <h3>{screen.title}</h3>
-              <p>{screen.description}</p>
-              <ul className="ph-screen-list">{screen.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+    {moduleDialogOpen && selectedModule && (() => {
+      const module = selectedModule
+      const Icon = module.Icon
+      const detail = moduleDetails[module.key] ?? genericDetail(module)
+      const routes = moduleRoutes[module.key] ?? []
+      return (
+        <div className="ph-module-dialog-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setModuleDialogOpen(false) }}>
+          <section className="ph-module-dialog" role="dialog" aria-modal="true" aria-labelledby="ph-module-dialog-title">
+            <button type="button" className="ph-module-dialog-close" onClick={() => setModuleDialogOpen(false)} aria-label="Fechar apresentação do módulo">×</button>
+            <header className="ph-module-dialog-head"><span className="ph-module-icon"><Icon size={24} /></span><div><span>SYSNQRA ERP INDUSTRIAL</span><h2 id="ph-module-dialog-title">{module.title}</h2><p>{module.description}</p></div></header>
+            <div className="ph-module-dialog-grid">
+              <article><h3>Funcionalidades do módulo</h3><ul>{detail.items.map(item => <li key={item}>{item}</li>)}</ul></article>
+              <article><h3>Fluxo de trabalho</h3><ol>{detail.flow.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
+              <article><h3>O que a gestão acompanha</h3><ul>{detail.results.map(item => <li key={item}>{item}</li>)}</ul></article>
             </div>
-          </article>)}
+            {routes.length > 0 && <section className="ph-module-routes" aria-label="Telas disponíveis neste módulo"><h3>Telas e rotinas disponíveis no sistema</h3><div>{routes.map(route => <a key={route.path} href={route.path}>{route.label}<ArrowRight size={13} /></a>)}</div></section>}
+            <p className="ph-module-dialog-note">Os dados e as operações são carregados no ambiente autenticado da sua empresa, respeitando os perfis de acesso e as permissões configuradas.</p>
+          </section>
         </div>
-      </div>
-    </section>
+      )
+    })()}
 
-    <section id="modulos" className="ph-section">
-      <div className="ph-wrap">
-        <div className="ph-head">
-          <span>Módulos do ERP</span>
-          <h2>Cada módulo tem uma função clara dentro da operação.</h2>
-          <p>Clique em um módulo para ver o que ele contempla, como trabalha e o que você acompanha.</p>
-        </div>
-        <div className="ph-modules">{modules.map(m => { const Icon = m.Icon; return <button key={m.key} type="button" className="ph-module" aria-pressed={selectedModule?.key === m.key} onClick={() => openModule(m)}>
-          <span className="ph-module-icon"><Icon size={20} /></span>
-          <h3>{m.title}</h3>
-          <p>{m.description}</p>
-        </button> })}</div>
-        <div id="modulo-detalhe" className="ph-module-detail" aria-live="polite">
-          {selectedModule ? (() => {
-            const m = selectedModule
-            const Icon = m.Icon
-            const d = moduleDetails[m.key] ?? genericDetail(m)
-            return <>
-              <div className="ph-detail-head">
-                <span className="ph-module-icon"><Icon size={22} /></span>
-                <div><h3>{m.title}</h3><p>{m.description}</p></div>
-                <a className="ph-detail-back" href="#inicio">Voltar ao início ↑</a>
-              </div>
-              <div className="ph-detail-grid">
-                <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
-                <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
-                <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
-              </div>
-              <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
-            </>
-          })() : <p className="ph-detail-security" style={{ marginTop: 0 }}>Escolha um módulo acima para abrir o detalhamento da rotina.</p>}
-        </div>
+    {loginOpen && loginContent && (
+      <div className="ph-login-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
+        <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
+          <button type="button" className="ph-login-modal-close" onClick={() => setLoginOpen(false)} aria-label="Fechar login">×</button>
+          {loginContent}
+        </section>
       </div>
-    </section>
+    )}
+
 
     <section id="planos" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -304,18 +252,16 @@ export default function PublicIndustrialHome() {
     <footer className="ph-footer">
       <div className="ph-footer-brand">
         <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
-        <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial · FernandoSch_System</div>
+        <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial</div>
       </div>
-      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
+      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <button type="button" onClick={() => setLoginOpen(true)}>Entrar</button></div>
     </footer>
 
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
     {helpOpen && <div className="ph-help-panel">
       <button type="button" aria-label="Fechar ajuda" onClick={() => setHelpOpen(false)} style={{ float: 'right', border: 0, background: 'transparent', cursor: 'pointer' }}><X size={16} /></button>
       <h3>Como posso ajudar?</h3>
-      <p>Veja as telas do sistema e entenda cada módulo, ou fale com o atendimento.</p>
-      <a href="#telas">Ver as telas</a>
-      <a href="#modulos">Ver módulos</a>
+      <p>Escolha um setor na imagem principal para abrir o detalhamento do módulo, ou fale com o atendimento.</p>
       <a href="#planos">Ver planos</a>
       <a href="/contato">Falar com atendimento</a>
     </div>}

@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 const read = (path) => readFileSync(path, 'utf8')
 const app = read('src/AppEntryV2.tsx')
 const bootstrap = read('src/AppBootstrap.tsx')
+const home = read('src/PublicIndustrialHome.tsx')
 const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
@@ -58,6 +59,9 @@ const checks = [
   ['PagePrincipal is a shared Outlet workspace, without a second shell', page.includes('Outlet') && !page.includes('ERPHorizontalShell')],
   ['Sector tablets are registered in the shared shell', shell.includes("action: 'sectorTablet'") && shell.includes('<SectorTabletModal')],
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
+  ['Home principal abre painéis flutuantes com links de módulos reais', home.includes('ph-module-dialog-backdrop') && home.includes('moduleRoutes') && home.includes('onClick={() => openModule(item.module)}')],
+  ['Login abre em modal sobre a Home e mantém o fluxo Supabase', bootstrap.includes('<PublicIndustrialHome initialLoginOpen loginContent={<LoginBootstrap />} />') && home.includes('ph-login-modal-backdrop') && home.includes('loginContent')],
+  ['Galerias demonstrativas e texto editorial foram retirados da Home', !home.includes('TelaVitrineReplica') && !home.includes('ph-screens') && !home.includes('Não é promessa de brochure')],
   ['Login and Supabase session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && bootstrap.includes('IndustrialLoginDirect') && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate')],
   ['Tenant isolation and Master identity contract remain present', bootstrap.includes("from('erp_usuarios')") && bootstrap.includes("from('erp_empresas')") && bootstrap.includes('empresa_id') && bootstrap.includes('nivel_admin') && bootstrap.includes('is_master')],
   ['PCP, Paquímetro, Fiscal, Compras and Configurações are nested under PagePrincipal', app.includes('path="pcp"') && app.includes('path="paquimetro"') && app.includes('path="fiscal"') && app.includes('path="compras"') && app.includes('path="administracao-configuracoes"')],
