@@ -1077,11 +1077,11 @@
     },
     {
       "path": "src/pages/OutlookCaixaEntrada.tsx",
-      "sha": "3ad5b441e477d5541724ef1d857a7a44c90c99e1",
+      "sha": "502090a6b6c7767ce6c925751580d291a5d9cb64",
       "autor": "FernandoSch",
-      "revisao": "REV-OUTLOOK-CONSOLIDACAO-20261214-01 — wrapper de compatibilidade para implementação canônica em src/pages/Outlook/OutlookCaixaEntrada.tsx.",
+      "revisao": "REV-OUTLOOK-CONSOLIDACAO-20261214-02 — wrapper de compatibilidade com exports default e nomeado para implementação canônica.",
       "aprovadaEm": "2026-12-14",
-      "statusAprovacao": "Consolidação de implementação duplicada autorizada pelo proprietário; rotas legadas preservadas."
+      "statusAprovacao": "Consolidação autorizada pelo proprietário; rotas legadas preservadas e exports compatíveis."
     },
     {
       "path": "src/pages/OutlookConfiguracao.tsx",
@@ -1973,9 +1973,9 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "a24774ef7e1827ce4de84ed0eafca8891f81cdee",
+      "sha": "afccbc3910c926be5742de86e93db1b2e3d68b23",
       "autor": "FernandoSch",
-      "revisao": "REV-FIN-CUSTO-PADRAO-CONSOLIDACAO-20261214-01 — wrapper de compatibilidade para a implementação canônica MRP.",
+      "revisao": "REV-FIN-CUSTO-PADRAO-CONSOLIDACAO-20261214-02 — wrapper de compatibilidade com exports default e nomeado para implementação canônica MRP.",
       "aprovadaEm": "2026-12-14",
       "statusAprovacao": "Consolidação autorizada pelo proprietário; rota preservada e implementação centralizada em src/pages/FinanceiroCustoPadrao.tsx."
     },
