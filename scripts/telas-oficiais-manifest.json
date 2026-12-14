@@ -1077,7 +1077,11 @@
     },
     {
       "path": "src/pages/OutlookCaixaEntrada.tsx",
-      "sha": "a42bac7f77a317043e4aa34b8522cd866b1c914a",
+      "sha": "3ad5b441e477d5541724ef1d857a7a44c90c99e1",
+      "autor": "FernandoSch",
+      "revisao": "REV-OUTLOOK-CONSOLIDACAO-20261214-01 — wrapper de compatibilidade para implementação canônica em src/pages/Outlook/OutlookCaixaEntrada.tsx.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Consolidação de implementação duplicada autorizada pelo proprietário; rotas legadas preservadas.",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
