@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "8ac9a1cb51527e8494c194c6ad0c52b60bf9a05f",
+      "sha": "85c08c6d2c2f703fd0e4236c6f1ca2339173fd9e",
       "autor": "FernandoSch",
-      "revisao": "REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca",
-      "aprovadaEm": "2026-11-06",
-      "statusAprovacao": "ORDEM DO PROPRIETARIO EM 2026-11-06 — \"A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO"
+      "revisao": "REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02 — imagem principal estática normal; oito hotspots independentes abrem painel flutuante com catálogo completo; login flutuante sobre a Home usando /login e returnTo original.",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Correção da interação autorizada pelo proprietário; imagem permanece estática na página e somente o módulo selecionado abre painel flutuante; login flutuante, Supabase Auth, rotas e redirecionamentos preservados."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "27e48f60406e5a9fa396a1a65d3584c3c00c01df",
+      "sha": "8f9686378c727021db81d6bc541d1c2e0c0add8f",
       "autor": "FernandoSch",
-      "revisao": "REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas",
-      "aprovadaEm": "2026-11-04",
-      "statusAprovacao": "REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 (\"TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO\", \"ARRUMAR TAMANHO PADRAO 13PX\" NO MENU DO TOPO)"
+      "revisao": "REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02 — imagem principal estática sem efeito flutuante; hotspots independentes e painel flutuante de módulos; modal de login flutuante.",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "Estilos da imagem estática, hotspots independentes, painel flutuante dos módulos e login flutuante registrados; hash real atualizado."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",

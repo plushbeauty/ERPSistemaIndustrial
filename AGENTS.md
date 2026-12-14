@@ -38,3 +38,8 @@ Só marque como concluído quando o código estiver revisado e preservado, os te
 ## ORDEM-MESTRE OBRIGATÓRIA — SYSNQRA ERP INDUSTRIAL
 
 Leia e cumpra integralmente [docs/ORDEM-MESTRE-SYSNQRA-ERP.md](docs/ORDEM-MESTRE-SYSNQRA-ERP.md) antes de qualquer alteração. Ela prevalece como procedimento operacional para IAs, Qoder, agentes e contribuidores: preservar telas aprovadas, corrigir a causa raiz, manter Supabase/RLS/tenant, executar gates completos, validar Preview real e nunca declarar sucesso sem evidência. Não atualizar hashes ou enfraquecer verificações para mascarar regressões. Não fazer merge/publicação em produção sem validar divergência da branch e obter autorização exigida.
+
+
+## LOCAL CORRETO DE CÓDIGO — LEITURA OBRIGATÓRIA
+
+Antes de criar, editar, transportar ou entregar qualquer página, componente, script, migration, imagem ou outro código, leia também [docs/engineering/REGRA-OBRIGATORIA-LOCAL-CORRETO-CODIGO.md](docs/engineering/REGRA-OBRIGATORIA-LOCAL-CORRETO-CODIGO.md). A regra exige confirmar o repositório `plushbeauty/ERPSistemaIndustrial`, branch/SHA, PRs e caminho canônico real antes de gravar; proíbe trabalhar em cópias ou pastas paralelas; exige reler o arquivo no GitHub após o commit e só declarar entrega com evidência dos gates e do Preview no SHA final. Em caso de dúvida sobre o destino, não inventar caminho nem gravar até auditar a estrutura existente.

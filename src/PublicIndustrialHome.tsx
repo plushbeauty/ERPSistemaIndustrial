@@ -1,64 +1,17 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-06
- * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
- * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
- * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
- * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
- * DEIXANDO ESSA BARRA MAIS FINA"
+ * @DATA_REVISAO_APROVACAO: 2026-12-11
+ * @REVISAO: REV-HOME-IMAGEM-ESTATICA-HOTSPOTS-MODAL-MODULOS-20261211-02
+ * @STATUS_APROVACAO: CORREÇÃO DA INTERAÇÃO DA HOME — imagem estática normal; somente hotspots dos módulos abrem painéis flutuantes com catálogo completo; login flutuante e autenticação original preservados.
  *
- * Ordem do proprietario em 2026-11-06: o slide 16:9 herdava a altura da largura inteira e, numa janela
- * de notebook, empurrava o conteudo para baixo da dobra. A folha agora tem altura propria (a janela menos
- * a barra do topo, com piso e teto) e a arte e exibida inteira sobre uma copia desfocada dela mesma,
- * porque as artes tem marca no topo e faixa de slogan embaixo e qualquer corte (object-fit: cover)
- * perderia justamente esses dois blocos. Na barra do topo saiu o quadrado da marca — as cinco artes ja
- * trazem o logo — e a régua caiu de 66px para 52px. O slot quadrado do topo saiu da trava de
- * scripts/verify-logo-assets.mjs junto; a marca continua travada no rodape desta mesma tela e nas demais.
- *
- * Ordem do proprietario em 2026-11-05: as fotos de fundo geradas por maquina (cena-*.webp) saem do
- * carrossel e entram as cinco artes que ele enviou, em public/images/carrossel/. Cada arte ja carrega
- * a marca, o titulo e a lista de itens, entao nao sobra texto do DOM por cima da imagem — o slide e a
- * propria arte, em 16:9, passando sozinha a cada 7s. O contrato das artes esta em
- * scripts/verify-carousel-artes.mjs: trocar uma das cinco, apontar o carrossel de volta para uma cena
- * gerada ou devolver a moldura de navegador para o hero reprova o build da Vercel.
- *
- * Ordem do proprietario em 2026-11-04: "mandei vc tirar botoes da tela principal de 15 dias gratis que
- * se repete e as imagens nao fica neles para vem passando como um carrossel". O botao de teste de 15 dias
- * fica somente no topo da pagina: saiu do slide do carrossel (que repetia o mesmo botao a cada volta) e
- * saiu da central de ajuda. A pausa por mouse, que antes era ligada no hero inteiro — uma area que cobre
- * a tela toda e congelava a rotacao com o ponteiro em cima — passou a valer so sobre o bloco de texto,
- * entao as fotos continuam passando enquanto o mouse esta sobre a imagem.
- *
- * Ordem do proprietario em 2026-11-04, print com seta no botão do topo ("MUDAR A COR DEIXAR AZUL QUE
- * NEM DO BOTÃO DO LOGIN AZUL") e caixa sobre os quadradinhos do carrossel ("TIRAR"): o .ph-solid passou
- * a usar o gradiente azul do botão do login e a barra de indicadores + contador saiu do JSX.
- *
- * Ordem do proprietario em 2026-11-04: "as letras do top nao estao do mesmo padrao, deixar elas no mesmo
- * tamanho; a imagem do fundo deixar um pouco mais clara; deixar elas como carrossel mudando automatico e
- * tirar os botoes de mudanca de pagina, ocultar elas". O carrossel ja trocava sozinho a cada 7s (continua);
- * as setas laterais saem do JSX e o tamanho do topo e corrigido no CSS da vitrine.
- *
- * Ordem do proprietario em 2026-11-03: "tirar do carrossel da tela principal aquelas das imagens
- * pequenas, so deixar as imagens grandes de traz". A moldura de navegador com a replica DOM sai do
- * slide e o texto passa a ocupar a largura inteira sobre a foto grande. A secao "Telas" do meio da
- * pagina permanece como estava.
- *
- * Ordem do proprietario em 2026-11-01: as fotos que vao entrar no carrossel sao capturas do proprio
- * sistema, tiradas por ele. O encaixe esta pronto em capturasReais — basta soltar o arquivo em
- * public/images/telas/<chave>.png (chaves: pcp, qualidade, estoque, chao-de-fabrica) e registrar o
- * caminho ali. Sem o arquivo, a moldura continua mostrando a replica DOM daquela rota.
- *
- * Ordem recebida em 2026-11-01: manter o fundo branco e a tipografia padrão do menu, mas
- * trazer de volta o carrossel do topo — imagem industrial de ponta a ponta, camada escura
- * para o texto branco ficar legível, setas discretas nas laterais, barras na base indicando
- * a quantidade de slides e um botão de ação em cada slide levando ao módulo correspondente.
- * Na mesma ordem: a vitrine só pode anunciar tela que existe. As quatro molduras abaixo são
- * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
- * a rota real na barra do navegador, em vez de arte desenhada à parte.
+ * A abertura usa exclusivamente /images/principal.png, asset existente em public/images/principal.png. Caminho validado para respeitar maiúsculas/minúsculas no deploy Linux.
+ * Não há rotação automática, temporizador, indicadores ou slides alternados.
+ * A navegação, os módulos, as telas demonstrativas, os planos e os fluxos abaixo
+ * permanecem preservados.
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
 
@@ -92,19 +45,6 @@ const screens: Screen[] = [
   },
 ]
 
-type HeroSlide = {
-  key: string
-  art: string
-  titulo: string
-}
-
-const heroSlides: HeroSlide[] = [
-  { key: 'pcp-chao-de-fabrica', art: '/images/carrossel/pcp-chao-de-fabrica.png', titulo: 'PCP e Chão de Fábrica — planejamento, controle e execução em tempo real' },
-  { key: 'qualidade-sgq', art: '/images/carrossel/qualidade-sgq.png', titulo: 'Qualidade e SGQ — controle total da qualidade do seu processo' },
-  { key: 'estoque-compras-vendas', art: '/images/carrossel/estoque-compras-vendas.png', titulo: 'Estoque, Compras e Vendas — gestão integrada da sua operação' },
-  { key: 'rh-manutencao-gestao', art: '/images/carrossel/rh-manutencao-gestao.png', titulo: 'RH, Manutenção e Gestão — tudo o que sua empresa precisa em um só sistema' },
-  { key: 'planos', art: '/images/carrossel/planos.png', titulo: 'Planos de funcionamento para todas as necessidades da sua indústria' },
-]
 
 const modules: Module[] = [
   { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
@@ -115,6 +55,7 @@ const modules: Module[] = [
   { key: 'fiscal', title: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
   { key: 'financeiro', title: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
   { key: 'compras', title: 'Compras e Fornecedores', description: 'Solicitações, requisições, cotações e pedidos.', Icon: Truck },
+  { key: 'vendas', title: 'Vendas', description: 'Clientes, pedidos, condições comerciais e integração com expedição.', Icon: BarChart3 },
   { key: 'comissoes', title: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
   { key: 'rh', title: 'RH e Departamento Pessoal', description: 'Colaboradores, jornada, custo de hora e competências.', Icon: Users },
   { key: 'engenharia', title: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
@@ -141,24 +82,19 @@ const moduleDetails: Record<string, ModuleDetail> = {
   qualidade: { items: ['Registro de não conformidade (RPNC) e triagem', 'Causa raiz com Ishikawa e plano de ação CAPA', 'Auditorias internas com evidências', 'Documentos controlados e revisões'], flow: ['Registrar', 'Triar', 'Analisar causa', 'Agir', 'Verificar eficácia'], results: ['Não conformidades abertas', 'Ações com prazo e responsável', 'Recorrência por peça e lote', 'Documentos vigentes'] },
   recebimento: { items: ['Conferência de NF-e XML e itens', 'Validação de quantidades recebidas', 'Identificação e controle de lotes', 'Encaminhamento rastreável ao estoque'], flow: ['NF-e', 'Conferir', 'Identificar lotes', 'Registrar', 'Armazenar'], results: ['Recebimentos pendentes', 'Divergências', 'Lotes recebidos', 'Entrada rastreável'] },
   compras: { items: ['Solicitações e requisições de compra', 'Cotação e acompanhamento de fornecedores', 'Pedidos, aprovações e prazos', 'Vínculo com recebimento e financeiro'], flow: ['Solicitar', 'Cotar', 'Aprovar', 'Comprar', 'Receber'], results: ['Pedidos abertos', 'Prazos de entrega', 'Fornecedores', 'Compras do período'] },
+  'chao-fabrica': { items: ['Terminal de apontamento por posto e máquina', 'Contador de peças boas, refugos e retrabalho', 'Registro de paradas, motivos e tempos', 'Identificação de lote, operador e turno'], flow: ['Selecionar máquina', 'Iniciar produção', 'Apontar quantidades', 'Registrar paradas', 'Encerrar e rastrear'], results: ['Produção por ordem e máquina', 'Paradas e respectivos motivos', 'Refugo por operação', 'Avanço e rastreabilidade do lote'] },
   manutencao: { items: ['Cadastro e histórico de equipamentos', 'Planos preventivos e ordens corretivas', 'Registro de intervenções e paradas', 'Integração com máquinas e produção'], flow: ['Ativo', 'Planejar', 'Abrir ordem', 'Executar', 'Registrar'], results: ['Ordens abertas', 'Preventivas pendentes', 'Paradas', 'Disponibilidade'] },
   fiscal: { items: ['Apuração e conferência de documentos fiscais', 'Classificação fiscal com base oficial', 'Emissão de NF-e e eventos', 'Obrigações acessórias por período'], flow: ['Operação', 'Documento', 'Validar', 'Apurar', 'Entregar'], results: ['Pendências fiscais', 'Documentos processados', 'Apuração do período', 'Razão e lançamentos'] },
   financeiro: { items: ['Contas a pagar e a receber por empresa', 'Conciliação bancária com extrato importado', 'Custo industrial, margem e lucratividade', 'Auditoria de comissões e estornos'], flow: ['Lançar', 'Conciliar', 'Apurar', 'Analisar', 'Decidir'], results: ['Saldo e previsões', 'Diferenças de conciliação', 'Margem por produto e cliente', 'Resultado do período'] },
   rh: { items: ['Colaboradores, cargos e jornada', 'Custo de hora por função e setor', 'Treinamentos e competências', 'Permissões por setor e posto de trabalho'], flow: ['Cadastrar', 'Escalar', 'Alocar', 'Apontar', 'Custear'], results: ['Quadro e turno', 'Custo de hora', 'Treinamentos válidos', 'Acessos por posto'] },
   engenharia: { items: ['Fichas de processo do injetado ao montado', 'Roteiro de operações com tempos padrão', 'Estrutura de produto (BOM) e versões', 'Parâmetros de código e part number'], flow: ['Projetar', 'Estruturar', 'Rotear', 'Padronizar', 'Revisar'], results: ['Tempo padrão por operação', 'Estruturas e versões', 'Ficha técnica imprimível', 'Histórico de revisão'] },
-  'chao-fabrica': { items: ['Terminal de apontamento por posto', 'Contador de peças boas e refugo', 'Parada com motivo e tempo', 'Lote, operador e turno registrados'], flow: ['Selecionar máquina', 'Iniciar', 'Apontar', 'Registrar parada', 'Encerrar turno'], results: ['Produção em tempo real', 'Paradas e motivos', 'Refugo por operação', 'Avanço da ordem'] },
   metrologia: { items: ['Medição dimensional com paquímetro digital', 'Tolerâncias e critérios de aceitação', 'Instrumentos, certificados e validade', 'Evidência vinculada ao lote'], flow: ['Medir', 'Comparar', 'Julgar', 'Registrar', 'Calibrar'], results: ['Medições e desvios', 'Instrumentos vencidos', 'Histórico por item', 'Evidência de inspeção'] },
   documentos: { items: ['Repositório controlado de documentos do SGQ', 'Procedimentos, instruções de trabalho e registros', 'Revisões, vigência e obsoletos', 'Trilha de acesso por empresa'], flow: ['Elaborar', 'Aprovar', 'Publicar', 'Revisar', 'Tornar obsoleto'], results: ['Documentos vigentes', 'Revisões pendentes', 'Obsoletos arquivados', 'Acessos e evidências'] },
   expedicao: { items: ['Separação e conferência de pedidos', 'Embalagem, romaneio e etiquetagem', 'Roteirização de carga e entrega', 'Comprovante de entrega (POD)'], flow: ['Separar', 'Conferir', 'Embalhar', 'Carregar', 'Entregar'], results: ['Pedidos prontos', 'Cargas e rotas', 'Volumes e cubagem', 'Entregas confirmadas'] },
   indicadores: { items: ['Índices de produção, qualidade e estoque', 'Custo, margem e resultado por período', 'Painéis por setor, máquina e produto', 'Base para a reunião de resultados'], flow: ['Coletar', 'Consolidar', 'Comparar', 'Decidir'], results: ['Eficiência e OEE', 'Refugo e retrabalho', 'Acurácia de estoque', 'Margem industrial'] },
   comissoes: { items: ['Regras por vendedor, produto e período', 'Cálculo sobre faturamento e metas', 'Perfil do vendedor e custo de hora', 'Auditoria antes do pagamento'], flow: ['Regra', 'Faturar', 'Calcular', 'Auditar', 'Pagar'], results: ['Base de cálculo', 'Comissão apurada', 'Divergências', 'Histórico de pagamento'] },
+  vendas: { items: ['Cadastro e consulta de clientes', 'Pedidos e status comercial', 'Catálogo, preços e condições de venda', 'Integração com estoque, PCP e expedição'], flow: ['Atender', 'Cadastrar', 'Formalizar pedido', 'Acompanhar', 'Expedir'], results: ['Pedidos em aberto', 'Carteira por cliente', 'Itens pendentes', 'Pedidos faturados e expedidos'] },
 }
-
-const genericDetail = (m: Module): ModuleDetail => ({
-  items: [m.description, 'Cadastros e consultas do processo', 'Acompanhamento de etapas e pendências', 'Integração com as áreas conectadas do ERP'],
-  flow: ['Cadastrar', 'Planejar', 'Executar', 'Conferir', 'Acompanhar'],
-  results: ['Status do processo', 'Pendências', 'Histórico', 'Integrações relacionadas'],
-})
 
 /**
  * Capturas reais do sistema publicado. Enquanto a foto não existe, a moldura do navegador
@@ -192,48 +128,46 @@ function ScreenShot({ screen, compacta = false }: { screen: Screen; compacta?: b
   )
 }
 
-const INTERVALO_SLIDE_MS = 7000
+const moduleHotspots = [
+  { key: 'pcp', left: 2, top: 57.7 },
+  { key: 'qualidade', left: 26.1, top: 57.7 },
+  { key: 'estoque', left: 50.4, top: 57.7 },
+  { key: 'compras', left: 74.7, top: 57.7 },
+  { key: 'vendas', left: 2, top: 74.3 },
+  { key: 'expedicao', left: 26.1, top: 74.3 },
+  { key: 'rh', left: 50.4, top: 74.3 },
+  { key: 'indicadores', left: 74.7, top: 74.3 },
+] as const
 
-function HeroCarousel() {
-  const [indice, setIndice] = useState(0)
-  const total = heroSlides.length
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndice(atual => (atual + 1) % total), INTERVALO_SLIDE_MS)
-    return () => window.clearInterval(timer)
-  }, [total])
-
+function StaticHeroImage({ onOpenModule }: { onOpenModule: (module: Module) => void }) {
   return (
-    <section
-      id="inicio"
-      className="ph-hero ph-hero--carousel ph-hero--artes"
-      aria-roledescription="carrossel"
-      aria-label="Módulos do SYSNQRA ERP & SGQ Industrial"
-    >
-      <h1 className="ph-sr-only">SYSNQRA ERP Industrial: PCP, qualidade com SGQ, estoque, compras, vendas, RH, manutenção e planos em uma única base, separada por empresa.</h1>
-      <div className="ph-carousel-bg">
-        {heroSlides.map((item, i) => (
-          <div key={item.key} className={i === indice ? 'ph-carousel-slide is-active' : 'ph-carousel-slide'}>
-            <img
-              src={item.art}
-              alt=""
-              aria-hidden="true"
-              className="ph-carousel-fill"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
+    <section id="inicio" className="ph-static-hero" aria-label="SYSNQRA ERP Industrial">
+      <img
+        src="/images/principal.png"
+        alt="SYSNQRA ERP Industrial — imagem principal com os módulos do sistema"
+        className="ph-static-hero-image"
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div className="ph-image-hotspots" aria-label="Selecionar módulo na imagem principal">
+        {moduleHotspots.map(hotspot => {
+          const module = modules.find(item => item.key === hotspot.key)
+          if (!module) return null
+          return (
+            <button
+              key={hotspot.key}
+              type="button"
+              className="ph-image-hotspot"
+              style={{ left: `${hotspot.left}%`, top: `${hotspot.top}%` }}
+              aria-label={`Abrir módulo ${module.title}`}
+              title={`Abrir ${module.title}`}
+              onClick={() => onOpenModule(module)}
             />
-            <img
-              src={item.art}
-              alt={i === indice ? item.titulo : ''}
-              aria-hidden={i === indice ? undefined : true}
-              className="ph-carousel-art"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </div>
-        ))}
+          )
+        })}
       </div>
-      <p className="ph-sr-only" aria-live="polite">{`Arte ${indice + 1} de ${total}: ${heroSlides[indice].titulo}`}</p>
     </section>
   )
 }
@@ -241,14 +175,30 @@ function HeroCarousel() {
 export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
+  const moduleCloseRef = useRef<HTMLButtonElement>(null)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
 
   const openModule = (m: Module) => {
     setSelectedModule(m)
     setMenuOpen(false)
-    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
+
+  useEffect(() => {
+    if (!selectedModule) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedModule(null)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    moduleCloseRef.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [selectedModule])
 
   return <main className="sgq-public-home">
     <header className="ph-nav">
@@ -268,12 +218,33 @@ export default function PublicIndustrialHome() {
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <a className="ph-ghost" href="/login">Entrar</a>
+        <button className="ph-ghost ph-login-trigger" type="button" onClick={() => setLoginOpen(true)}>Entrar</button>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
 
-    <HeroCarousel />
+    {loginOpen && <div className="ph-login-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
+      <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
+        <button className="ph-login-close" type="button" aria-label="Fechar login" onClick={() => setLoginOpen(false)}>×</button>
+        <iframe
+          title="Acesso ao SYSNQRA ERP Industrial"
+          src="/login?returnTo=%2Fpageprincipal"
+          className="ph-login-frame"
+          onLoad={event => {
+            try {
+              const destination = event.currentTarget.contentWindow?.location
+              if (destination && destination.pathname !== '/login' && !destination.pathname.startsWith('/login')) {
+                window.location.assign(destination.pathname + destination.search + destination.hash)
+              }
+            } catch {
+              // Mantém o fluxo original de autenticação isolado no modal se o navegador bloquear o frame.
+            }
+          }}
+        />
+      </section>
+    </div>}
+
+    <StaticHeroImage onOpenModule={openModule} />
 
     <section id="telas" className="ph-section ph-section--tint">
       <div className="ph-wrap">
@@ -308,28 +279,53 @@ export default function PublicIndustrialHome() {
           <h3>{m.title}</h3>
           <p>{m.description}</p>
         </button> })}</div>
-        <div id="modulo-detalhe" className="ph-module-detail" aria-live="polite">
-          {selectedModule ? (() => {
-            const m = selectedModule
-            const Icon = m.Icon
-            const d = moduleDetails[m.key] ?? genericDetail(m)
-            return <>
-              <div className="ph-detail-head">
-                <span className="ph-module-icon"><Icon size={22} /></span>
-                <div><h3>{m.title}</h3><p>{m.description}</p></div>
-                <a className="ph-detail-back" href="#inicio">Voltar ao início ↑</a>
-              </div>
-              <div className="ph-detail-grid">
-                <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
-                <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
-                <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
-              </div>
-              <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
-            </>
-          })() : <p className="ph-detail-security" style={{ marginTop: 0 }}>Escolha um módulo acima para abrir o detalhamento da rotina.</p>}
-        </div>
+
       </div>
     </section>
+
+    {selectedModule && (() => {
+      const Icon = selectedModule.Icon
+      const detail = moduleDetails[selectedModule.key]
+      return (
+        <div
+          className="ph-module-modal-backdrop"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) setSelectedModule(null)
+          }}
+        >
+          <section className="ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title">
+            <header className="ph-module-modal-header">
+              <span className="ph-module-icon"><Icon size={22} /></span>
+              <div>
+                <span className="ph-module-modal-eyebrow">MÓDULO DO SYSNQRA ERP INDUSTRIAL</span>
+                <h2 id="ph-module-modal-title">{selectedModule.title}</h2>
+                <p>{selectedModule.description}</p>
+              </div>
+              <button ref={moduleCloseRef} className="ph-module-modal-close" type="button" aria-label="Fechar módulo" onClick={() => setSelectedModule(null)}>×</button>
+            </header>
+            <div className="ph-module-modal-grid">
+              <article>
+                <h3>O que este módulo contempla</h3>
+                <ul>{detail.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+              <article>
+                <h3>Fluxo de trabalho</h3>
+                <ol>{detail.flow.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, '0')}</b>{item}</li>)}</ol>
+              </article>
+              <article>
+                <h3>O que você acompanha</h3>
+                <ul>{detail.results.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+            </div>
+            <footer className="ph-module-modal-footer">
+              <span>Apresentação das rotinas do módulo</span>
+              <a href="/login?returnTo=%2Fpageprincipal">Entrar no sistema <ArrowRight size={15} /></a>
+            </footer>
+          </section>
+        </div>
+      )
+    })()}
 
     <section id="planos" className="ph-section ph-section--tint">
       <div className="ph-wrap">
