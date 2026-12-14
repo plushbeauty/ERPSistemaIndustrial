@@ -38,3 +38,7 @@ Só marque como concluído quando o código estiver revisado e preservado, os te
 ## ORDEM-MESTRE OBRIGATÓRIA — SYSNQRA ERP INDUSTRIAL
 
 Leia e cumpra integralmente [docs/ORDEM-MESTRE-SYSNQRA-ERP.md](docs/ORDEM-MESTRE-SYSNQRA-ERP.md) antes de qualquer alteração. Ela prevalece como procedimento operacional para IAs, Qoder, agentes e contribuidores: preservar telas aprovadas, corrigir a causa raiz, manter Supabase/RLS/tenant, executar gates completos, validar Preview real e nunca declarar sucesso sem evidência. Não atualizar hashes ou enfraquecer verificações para mascarar regressões. Não fazer merge/publicação em produção sem validar divergência da branch e obter autorização exigida.
+
+## PROTOCOLO DE IDENTIDADE E GRAVAÇÃO — LEITURA OBRIGATÓRIA
+
+Antes de qualquer operação de escrita, commit, PR ou deploy, leia e cumpra integralmente [docs/PROTOCOLO-OBRIGATORIO-IDENTIDADE-REPOSITORIO.md](docs/PROTOCOLO-OBRIGATORIO-IDENTIDADE-REPOSITORIO.md). Sem comprovação do repositório `plushbeauty/ERPSistemaIndustrial`, raiz, branch, SHA e caminho canônico, é proibido gravar. A validação deve ser repetida antes de cada commit.

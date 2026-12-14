@@ -63,3 +63,7 @@ Uma tarefa só está concluída quando:
 - o relatório final apresenta evidências, não promessas.
 
 **Se não houver acesso, permissão, segredo ou ambiente para concluir uma etapa, não simular. Documentar exatamente o bloqueio, o que foi validado e a ação humana mínima necessária.**
+
+## 7. Protocolo obrigatório de identidade do repositório e gravação
+
+Antes de qualquer alteração, commit, PR ou deploy, cumprir integralmente [`docs/PROTOCOLO-OBRIGATORIO-IDENTIDADE-REPOSITORIO.md`](PROTOCOLO-OBRIGATORIO-IDENTIDADE-REPOSITORIO.md). Esse protocolo é um gate de escrita: confirma o repositório remoto `plushbeauty/ERPSistemaIndustrial`, a raiz real, remoto Git, branch, SHA, PRs relacionados e caminho canônico. Sem comprovação de todos os itens, é proibido gravar, mover, excluir, commitar ou publicar. Repetir a verificação antes de cada commit.
