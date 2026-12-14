@@ -16,6 +16,7 @@ const page = read('src/pages/PagePrincipal.tsx')
 const shell = read('src/components/layout/ERPHorizontalShell.tsx')
 const sgqTablet = read('src/components/quality/qualityTabletModules.ts')
 const planGate = read('src/components/quality/QualityPlanGate.tsx')
+const globalStyles = read('src/styles/synqra-workspace-standard.css')
 
 const requiredFiles = [
   'src/IndustrialLoginDirect.tsx',
@@ -37,6 +38,7 @@ const requiredFiles = [
   'src/pages/AdministracaoConfiguracoesGlobais.tsx',
   'src/styles/compras-workspace.css',
   'src/components/layout/ERPHorizontalShell.tsx',
+  'src/components/layout/BarraWindows11.tsx',
   'src/components/tablet/SectorTabletModal.tsx',
   'src/components/tablet/index.ts',
   'src/components/tablet/types.ts',
@@ -69,8 +71,9 @@ const checks = [
   // Ordem do proprietario (#108): a Qualidade saiu do dropdown do Iniciar e passou a abrir o painel
   // flutuante do SGQ, entao o RPNC e conferido no catalogo do tablet, nao mais no shell.
   ['Start menu exposes RH, PCP Fichas (including Acabamento and Montagem), RPNC and Compras entries', shell.includes("label: 'RH / Departamento Pessoal'") && shell.includes("route: '/pageprincipal/pcp/fichas-processo'") && shell.includes('Acabamento e Montagem') && sgqTablet.includes("route: '/pageprincipal/qualidade/rpnc'") && shell.includes("label: 'Solicitação de Compra'")],
-  ['Barra Windows 11 da base esta morta', !shell.includes('BarraWindows11') && !existsSync('src/components/layout/BarraWindows11.tsx')],
+  ['Barra Windows 11 inferior restaurada, integrada à shell e com logout real', shell.includes("import { BarraWindows11 } from './BarraWindows11'") && shell.includes('<BarraWindows11') && shell.includes('onDesligar={logout}') && existsSync('src/components/layout/BarraWindows11.tsx')],
   ['Sem destaque laranja no menu', !shell.includes('isUpdated') && !shell.includes('is-updated-orange') && !shell.includes('is-new-icon')],
+  ['Botões laranja/âmbar padronizados em azul institucional', globalStyles.includes('button[class*="bg-orange-"]') && globalStyles.includes('button[class*="bg-amber-"]')],
   ['Legacy URLs redirect into the shared workspace', app.includes('Navigate to="/pageprincipal"') && app.includes('Navigate to="/pageprincipal/pcp"') && app.includes('Navigate to="/pageprincipal/paquimetro"') && app.includes('Navigate to="/pageprincipal/fiscal"') && app.includes('Navigate to="/pageprincipal/compras"') && app.includes('Navigate to="/pageprincipal/administracao-configuracoes"')],
   ['Start menu preserves Principal, PCP, Qualidade, Fiscal, Compras and Configurações', shell.includes("label: 'Principal'") && shell.includes("label: 'Engenharia e PCP'") && shell.includes("label: 'Sistema SGQ'") && shell.includes("label: 'Fiscal'") && shell.includes("label: 'Compras'") && shell.includes("label: 'Configurações'")],
   ['Plan access checks normalize nested PagePrincipal routes', planGate.includes("path.startsWith('/pageprincipal/')") && planGate.includes("path === '/paquimetro'")],
