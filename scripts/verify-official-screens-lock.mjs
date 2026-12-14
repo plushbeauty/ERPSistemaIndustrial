@@ -145,7 +145,7 @@ const oficiais = [
   { path: 'src/pages/AlmoxarifadoSaidaMaterial.tsx', sha: '294ae04579807cdb4d712a0ade53f8b5e40ad22c', label: 'Almoxarifado / Controle e Saida de Material (RPC de movimento, saldo no servidor)' },
   { path: 'src/pages/FichasProcesso.tsx', sha: 'ef3d3b2a33a56104a52e33cb3aeefe7fd7c266f7', label: 'PCP / Ficha de processo com descrições por categoria e seletor laranja (REV-PCP-FICHA-CATEGORIA-20261102-01)' },
   { path: 'src/pages/AtivarAcesso.tsx', sha: 'bb3b2e264d6b08adac2198abb646441b4ee01de1', label: 'Acesso / Ativacao do convite por e-mail (REV-ATIVAR-ACESSO-OPERADOR-20261102-01)' },
-  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: '1d922448e580060afaffdacc838c71d8d83a66b1', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/layout/ERPHorizontalShell.tsx', sha: 'be6bf391aa2ef74114654d44dab52e6af5f65643', label: 'Shell global com barra Windows 11 inferior restaurada — REV-SHELL-WINDOWS11-TASKBAR-20261214-01' },
   { path: 'src/components/tablet/types.ts', sha: 'c2e6cbc186e92d85c201f6ffbe18d6cb14302500', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
   { path: 'src/components/tablet/qualidade.ts', sha: 'f43d334f162762a2c51eaa8de3c07f584fc2d3e0', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/pcp.ts', sha: '28be88384df85fbbd8a7cfeaef38b513c5af0142', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
@@ -162,6 +162,8 @@ const oficiais = [
   { path: 'src/components/tablet/index.ts', sha: '60f50d0001d454e5b7b80b9fc74339ae4df5e03b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
   { path: 'src/components/tablet/SectorTabletModal.tsx', sha: '52463a87eb7608be14b484634b8b4fb8fd1a345b', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-02' },
   { path: 'src/styles/sector-tablet.css', sha: 'e0097e929c643a136d004cc9d9bcaf34e57904cb', label: 'Tablets Setoriais Flutuantes — REV-TABLETS-SETORIAIS-20261209-01' },
+  { path: 'src/components/layout/BarraWindows11.tsx', sha: '1c123a09ab528c097795b1dbf1e88fbbef5b2ae9', label: 'Barra Windows 11 inferior restaurada — REV-WINDOWS11-TASKBAR-RESTORE-20261214-01' },
+  { path: 'src/styles/synqra-workspace-standard.css', sha: '75228d8c9930fd7e4b2f29f9d2f9b7804b1d76d9', label: 'Ações operacionais em azul institucional, sem CTAs laranja — REV-BOTOES-AZUL-SEM-LARANJA-20261214-01' },
 ]
 
 // Telas antigas deletadas do sistema. Recriar qualquer um destes caminhos reprova o build.
