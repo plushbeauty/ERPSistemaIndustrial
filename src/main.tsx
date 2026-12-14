@@ -19,6 +19,7 @@ import './styles/industrial-command-center-2026.css'
 import './styles/design-system-2026.css'
 import './styles/form-system-2026.css'
 import './styles/erp-mobile-first-20261104.css'
+import './styles/public-home-full-bleed-override.css'
 
 type LazyModule = { default?: ComponentType<unknown>; [key: string]: unknown }
 
