@@ -1741,9 +1741,9 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "db6b39c45bfdf005dc2d0538e873e8b6ddad2247",
+      "sha": "4e2773fbb72273536785b344fc78964c1e009f73",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-MODULOS-E-LOGIN-MODAL-20261214-02 — imagem única em tela cheia, hotspots e painéis flutuantes com rotas reais; removidas réplicas de telas.",
+      "revisao": "REV-HOME-MODULOS-E-LOGIN-MODAL-20261214-03 — oito painéis flutuantes com rotas reais; login modal sobre a Home com AuthFrame preservado; galerias demonstrativas removidas.",
       "aprovadaEm": "2026-12-14",
       "statusAprovacao": "ALTERAÇÃO EXPRESSAMENTE AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14 — retirar galerias demonstrativas, abrir detalhes de cada módulo em painel flutuante e integrar login como modal."
     },

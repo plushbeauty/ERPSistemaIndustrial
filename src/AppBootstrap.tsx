@@ -136,6 +136,26 @@ function LoginBootstrap() {
   return <IndustrialLoginDirect returnTo={returnTo || undefined} masterMode={params.get('mode') === 'master'} />
 }
 
+function LoginModalBootstrap() {
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [])
+  const close = () => window.location.replace('/')
+  return (
+    <>
+      <PublicIndustrialHome />
+      <div className="ph-login-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
+        <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
+          <button type="button" className="ph-login-modal-close" onClick={close} aria-label="Fechar login">×</button>
+          <LoginBootstrap />
+        </section>
+      </div>
+    </>
+  )
+}
+
 function AccessGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<'checking' | 'allowed' | 'denied'>('checking')
   useEffect(() => {
@@ -211,7 +231,7 @@ export default function AppBootstrap() {
     return (
       <BootstrapBoundary>
         <Suspense fallback={<Loading label="Carregando página inicial…" />}>
-          <PublicIndustrialHome initialLoginOpen loginContent={<LoginBootstrap />} />
+          <LoginModalBootstrap />
         </Suspense>
       </BootstrapBoundary>
     )
@@ -241,7 +261,7 @@ export default function AppBootstrap() {
     return (
       <BootstrapBoundary>
         <Suspense fallback={<Loading label="Carregando página inicial…" />}>
-          <PublicIndustrialHome loginContent={<LoginBootstrap />} />
+          <PublicIndustrialHome />
         </Suspense>
       </BootstrapBoundary>
     )

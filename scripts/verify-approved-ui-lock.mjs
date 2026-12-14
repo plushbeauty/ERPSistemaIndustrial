@@ -60,7 +60,7 @@ const checks = [
   ['Sector tablets are registered in the shared shell', shell.includes("action: 'sectorTablet'") && shell.includes('<SectorTabletModal')],
   ['Exactly one global shell wraps the routes', (app.match(/<ERPHorizontalShell>/g) ?? []).length === 1 && app.includes('<Routes>')],
   ['Home principal abre painéis flutuantes com links de módulos reais', home.includes('ph-module-dialog-backdrop') && home.includes('moduleRoutes') && home.includes('onClick={() => openModule(item.module)}')],
-  ['Login abre em modal sobre a Home e mantém o fluxo Supabase', bootstrap.includes('<PublicIndustrialHome initialLoginOpen loginContent={<LoginBootstrap />} />') && home.includes('ph-login-modal-backdrop') && home.includes('loginContent')],
+  ['Login abre em modal sobre a Home e mantém o fluxo Supabase', bootstrap.includes('<LoginModalBootstrap />') && bootstrap.includes('className="ph-login-modal-backdrop"') && bootstrap.includes('<LoginBootstrap />')],
   ['Galerias demonstrativas e texto editorial foram retirados da Home', !home.includes('TelaVitrineReplica') && !home.includes('ph-screens') && !home.includes('Não é promessa de brochure')],
   ['Login and Supabase session gate remain intact', existsSync('src/IndustrialLoginDirect.tsx') && bootstrap.includes('IndustrialLoginDirect') && bootstrap.includes('supabase.auth.getSession()') && bootstrap.includes('function AccessGate')],
   ['Tenant isolation and Master identity contract remain present', bootstrap.includes("from('erp_usuarios')") && bootstrap.includes("from('erp_empresas')") && bootstrap.includes('empresa_id') && bootstrap.includes('nivel_admin') && bootstrap.includes('is_master')],

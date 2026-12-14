@@ -8,7 +8,7 @@
  */
 import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import './styles/public-home-premium-20261101.css'
 import './styles/public-home-full-bleed-override.css'
 
@@ -90,7 +90,6 @@ const moduleDetails: Record<string, ModuleDetail> = {
   'chao-fabrica': { items: ['Terminal de apontamento por posto', 'Contador de peças boas e refugo', 'Parada com motivo e tempo', 'Lote, operador e turno registrados'], flow: ['Selecionar máquina', 'Iniciar', 'Apontar', 'Registrar parada', 'Encerrar turno'], results: ['Produção em tempo real', 'Paradas e motivos', 'Refugo por operação', 'Avanço da ordem'] },
   metrologia: { items: ['Medição dimensional com paquímetro digital', 'Tolerâncias e critérios de aceitação', 'Instrumentos, certificados e validade', 'Evidência vinculada ao lote'], flow: ['Medir', 'Comparar', 'Julgar', 'Registrar', 'Calibrar'], results: ['Medições e desvios', 'Instrumentos vencidos', 'Histórico por item', 'Evidência de inspeção'] },
   documentos: { items: ['Repositório controlado de documentos do SGQ', 'Procedimentos, instruções de trabalho e registros', 'Revisões, vigência e obsoletos', 'Trilha de acesso por empresa'], flow: ['Elaborar', 'Aprovar', 'Publicar', 'Revisar', 'Tornar obsoleto'], results: ['Documentos vigentes', 'Revisões pendentes', 'Obsoletos arquivados', 'Acessos e evidências'] },
-  expedicao: { items: ['Separação e conferência de pedidos', 'Embalagem, romaneio e etiquetagem', 'Roteirização de carga e entrega', 'Comprovante de entrega (POD)'], flow: ['Separar', 'Conferir', 'Embalhar', 'Carregar', 'Entregar'], results: ['Pedidos prontos', 'Cargas e rotas', 'Volumes e cubagem', 'Entregas confirmadas'] },
   indicadores: { items: ['Índices de produção, qualidade e estoque', 'Custo, margem e resultado por período', 'Painéis por setor, máquina e produto', 'Base para a reunião de resultados'], flow: ['Coletar', 'Consolidar', 'Comparar', 'Decidir'], results: ['Eficiência e OEE', 'Refugo e retrabalho', 'Acurácia de estoque', 'Margem industrial'] },
   comissoes: { items: ['Regras por vendedor, produto e período', 'Cálculo sobre faturamento e metas', 'Perfil do vendedor e custo de hora', 'Auditoria antes do pagamento'], flow: ['Regra', 'Faturar', 'Calcular', 'Auditar', 'Pagar'], results: ['Base de cálculo', 'Comissão apurada', 'Divergências', 'Histórico de pagamento'] },
 }
@@ -101,23 +100,23 @@ const genericDetail = (m: Module): ModuleDetail => ({
   results: ['Status do processo', 'Pendências', 'Histórico', 'Integrações relacionadas'],
 })
 
-export default function PublicIndustrialHome({ loginContent, initialLoginOpen = false }: { loginContent?: ReactNode; initialLoginOpen?: boolean }) {
+export default function PublicIndustrialHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedModule, setSelectedModule] = useState<Module | null>(null)
   const [moduleDialogOpen, setModuleDialogOpen] = useState(false)
-  const [loginOpen, setLoginOpen] = useState(initialLoginOpen)
+  const [helpOpen, setHelpOpen] = useState(false)
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
 
   useEffect(() => {
-    if (!moduleDialogOpen && !loginOpen) return
+    if (!moduleDialogOpen) return
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setModuleDialogOpen(false); setLoginOpen(false) }
+      if (event.key === 'Escape') setModuleDialogOpen(false)
     }
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', closeOnEscape)
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', closeOnEscape) }
-  }, [moduleDialogOpen, loginOpen])
+  }, [moduleDialogOpen])
 
   const openModule = (module: Module) => {
     setSelectedModule(module)
@@ -134,7 +133,7 @@ export default function PublicIndustrialHome({ loginContent, initialLoginOpen = 
         <a className="ph-nav-link" href="#inicio">Início</a>
         <div className="ph-product" onMouseEnter={() => setMenuOpen(true)} onMouseLeave={() => setMenuOpen(false)}>
           <button className="ph-product-button" type="button" aria-expanded={menuOpen} aria-haspopup="true" onClick={() => setMenuOpen(value => !value)}>Produtos do sistema <ChevronDown size={15} /></button>
-          {menuOpen && <div className="ph-product-menu">{productMenuModules.map(m => { const Icon = m.Icon; return <a key={m.key} href="#modulo-detalhe" onClick={() => openModule(m)}><Icon size={17} /><span><strong>{m.title}</strong><small>{m.description}</small></span></a> })}</div>}
+          {menuOpen && <div className="ph-product-menu">{productMenuModules.map(m => { const Icon = m.Icon; return <a key={m.key} href="#inicio" onClick={() => openModule(m)}><Icon size={17} /><span><strong>{m.title}</strong><small>{m.description}</small></span></a> })}</div>}
         </div>
         <a className="ph-nav-link" href="#planos">Planos</a>
         <a className="ph-nav-link" href="/blog">Blog</a>
@@ -142,7 +141,7 @@ export default function PublicIndustrialHome({ loginContent, initialLoginOpen = 
       </nav>
       <div className="ph-nav-actions">
         <a className="ph-icon-link" href="/cadastro-master" title="Cadastro do proprietário Master" aria-label="Cadastro do proprietário Master"><Settings size={17} /></a>
-        <button className="ph-ghost" type="button" aria-haspopup="dialog" onClick={() => setLoginOpen(true)}>Entrar</button>
+        <a className="ph-ghost" href="/login">Entrar</a>
         <a className="ph-solid" href="/cadastro-empresa">Teste grátis 15 dias</a>
       </div>
     </header>
@@ -194,14 +193,7 @@ export default function PublicIndustrialHome({ loginContent, initialLoginOpen = 
       )
     })()}
 
-    {loginOpen && loginContent && (
-      <div className="ph-login-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false) }}>
-        <section className="ph-login-modal" role="dialog" aria-modal="true" aria-label="Entrar no SYSNQRA ERP Industrial">
-          <button type="button" className="ph-login-modal-close" onClick={() => setLoginOpen(false)} aria-label="Fechar login">×</button>
-          {loginContent}
-        </section>
-      </div>
-    )}
+
 
 
     <section id="planos" className="ph-section ph-section--tint">
@@ -254,7 +246,7 @@ export default function PublicIndustrialHome({ loginContent, initialLoginOpen = 
         <img src="/logo/logo-marca.png" alt="" aria-hidden="true" />
         <div><strong>SYSNQRA</strong><br />ERP &amp; SGQ Industrial</div>
       </div>
-      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <button type="button" onClick={() => setLoginOpen(true)}>Entrar</button></div>
+      <div><a href="/contato">Contato</a> · <a href="/blog">Blog</a> · <a href="/planos">Planos</a> · <a href="/login">Entrar</a></div>
     </footer>
 
     <button className="ph-help-fab" type="button" aria-label="Abrir ajuda" title="Ajuda" aria-expanded={helpOpen} onClick={() => setHelpOpen(value => !value)}><Bot size={22} /></button>
