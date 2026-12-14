@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Bell, Bot, ChevronDown, RefreshCw, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck } from 'lucide-react'
+import { Bell, Bot, ChevronDown, RefreshCw, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck, CircleHelp } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
@@ -46,7 +46,11 @@ const menus: MenuItem[] = [
     { label: 'Desvios de custo', route: '/pageprincipal/financeiro/grafico-desvios', icon: BarChart3 },
     { label: 'Contas a pagar', route: '/pageprincipal/financeiro/contas-pagar' },
     { label: 'Contas a receber', route: '/pageprincipal/financeiro/contas-receber' },
-    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, action: 'sectorTablet', sectorKey: 'financeiro', children: [
+    { label: 'Caixa', route: '/pageprincipal/financeiro/caixa' },
+    { label: 'Centro de Custos', route: '/pageprincipal/financeiro/centro-custos', icon: Landmark },
+    { label: 'DRE Gerencial', route: '/pageprincipal/financeiro/dre-gerencial', icon: BarChart3 },
+    { label: 'Plano de Contas', route: '/pageprincipal/financeiro/plano-contas', icon: BookOpen },
+    { label: 'Baixa de Títulos', route: '/pageprincipal/financeiro/baixa-titulo', icon: Calculator }  ] },  { label: 'Comissões', route: '/pageprincipal/comissoes', icon: Calculator, action: 'sectorTablet', sectorKey: 'financeiro', children: [
     { label: 'Regras de Comissão', route: '/pageprincipal/comissoes/regras', icon: ClipboardList },
     { label: 'Cálculo de Comissão', route: '/pageprincipal/comissoes/calculo', icon: Calculator },
     { label: 'Perfil do Vendedor', route: '/pageprincipal/comissoes/perfil', icon: UserRound },
@@ -82,11 +86,18 @@ const menus: MenuItem[] = [
     { label: 'Apontamentos', route: '/pageprincipal/pcp/apontamentos', icon: Monitor },
     { label: 'Paradas / setup', route: '/pageprincipal/pcp/paradas', icon: PauseCircle },
     { label: 'Auditoria PCP', route: '/pageprincipal/pcp/auditoria', icon: ShieldCheck },
+    { label: 'Controle de Moagem e Mistura', route: '/pageprincipal/pcp/controle-moagem-mistura', icon: Factory },
+    { label: 'Explosão MRP', route: '/pageprincipal/pcp/explosao-mrp', icon: Boxes },
+    { label: 'Ordens de Produção', route: '/pageprincipal/pcp/ordens-producao', icon: ClipboardList },
   ] },  { label: 'Chão de Fábrica', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor, action: 'sectorTablet', sectorKey: 'producao', children: [
     { label: 'Apontamento de Produção', route: '/pageprincipal/operacao-industrial', icon: ClipboardList },
     { label: 'Portal do Operador', route: '/pageprincipal/chao-de-fabrica/portal-operador', icon: Monitor },
     { label: 'Apontamento · cartão de ponto', route: '/pageprincipal/chao-de-fabrica/apontamento-operador', icon: Clock },
     { label: 'Postos de Trabalho', route: '/pageprincipal/chao-de-fabrica/postos', icon: ClipboardList },
+    { label: 'Chão de Fábrica MES', route: '/pageprincipal/producao/chao-fabrica-mes', icon: Monitor },
+    { label: 'Cadastro de Moldes', route: '/pageprincipal/producao/moldes', icon: Wrench },
+    { label: 'Troca de Molde e Setup', route: '/pageprincipal/producao/troca-molde', icon: RotateCcw },
+    { label: 'Terminal de Máquina', route: '/pageprincipal/producao/terminal-maquina', icon: Factory },
   ] },  /* Ordem do proprietario em 2026-11-03 (#108): "todos os modulos qualidade do menu vc vai alterar
      para Sistema SGQ; quando clicar vai abrir o tablet com todos os icones referentes a qualidade".
      O dropdown de Qualidade foi substituido pelo painel flutuante do SGQ; a lista completa das rotinas
@@ -100,7 +111,8 @@ const menus: MenuItem[] = [
     { label: 'Solicitações internas', route: '/pageprincipal/compras-solicitacao' },
     { label: 'Recebimentos', route: '/pageprincipal/recebimento-materiais' },
     { label: 'Análise de preços', route: '/pageprincipal/compras/analise-precos', icon: BarChart3 },
-    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, action: 'sectorTablet', sectorKey: 'rh-diretoria' },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, action: 'sectorTablet', sectorKey: 'fiscal', children: [
+    { label: 'Relatórios', route: '/pageprincipal/compras/relatorios' },
+    { label: 'Pedidos e Recebimento', route: '/pageprincipal/compras/pedidos-recebimento', icon: Truck }  ] },  { label: 'Configurações', route: '/pageprincipal/administracao-configuracoes', icon: Settings, action: 'sectorTablet', sectorKey: 'rh-diretoria' },  { label: 'Configurações de Usuário', route: '/pageprincipal/configuracoes-usuario', icon: UserCog, minNivel: 8 },  { label: 'Central de Evolução', route: '/pageprincipal/administracao/central-evolucao', icon: ListChecks, minNivel: 8 },  { label: 'Fiscal', route: '/pageprincipal/fiscal', icon: FileText, action: 'sectorTablet', sectorKey: 'fiscal', children: [
     { label: 'Central Fiscal', route: '/pageprincipal/fiscal', icon: FileText },
     { label: 'Ano Fiscal', route: '/pageprincipal/fiscal/ano', icon: BookOpen },
     { label: 'Classificação Fiscal', route: '/pageprincipal/fiscal/classificacao', icon: Landmark },
@@ -129,6 +141,7 @@ const menus: MenuItem[] = [
     { label: 'Saldos de estoque', route: '/pageprincipal/estoque/saldos' },
     { label: 'Endereços físicos', route: '/pageprincipal/estoque/enderecos' },
     { label: 'Movimentações', route: '/pageprincipal/estoque/movimentacoes' },
+    { label: 'Movimentação e Saldo', route: '/pageprincipal/estoque/movimentacao-saldo', icon: ClipboardList }
     { label: 'Ajustes', route: '/pageprincipal/estoque/ajustes' },
     { label: 'Separação', route: '/pageprincipal/estoque/separacao' },
     { label: 'Recebimento de lotes', route: '/pageprincipal/estoque/recebimento-lotes' },
@@ -159,6 +172,7 @@ const menus: MenuItem[] = [
     { label: 'Painel da diretoria', route: '/pageprincipal/relatorios' },
     { label: 'Vendas · gráficos', route: '/pageprincipal/vendas/dashboard-graficos' },
     { label: 'PCP · dashboard OEE', route: '/pageprincipal/pcp/dashboard-oee' },
+    { label: 'Painel Executivo da Diretoria', route: '/pageprincipal/diretoria/painel-executivo', icon: BarChart3 },
     { label: 'Qualidade · RNC', route: '/pageprincipal/qualidade/dashboard-rnc' },
   ] }
 ]
