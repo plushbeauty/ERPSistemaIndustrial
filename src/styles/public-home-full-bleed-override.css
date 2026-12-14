@@ -1,0 +1,68 @@
+/*
+ * REV-HOME-FULL-BLEED-20261214-02
+ * Arte principal única aprovada; carrossel descontinuado por ordem do proprietário.
+ * Mantém o CSS homologado original sem alterar seu hash.
+ */
+.sgq-public-home .ph-hero--principal {
+  position: relative;
+  display: block;
+  width: 100%;
+  width: 100vw;
+  height: calc(100dvh - 52px);
+  min-height: 320px;
+  max-height: none;
+  margin: 0;
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+  overflow: hidden;
+  background: #123B50;
+}
+.sgq-public-home .ph-principal-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  object-position: center;
+}
+.sgq-public-home .ph-principal-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sgq-public-home .ph-principal-hotspot {
+  position: absolute;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.sgq-public-home .ph-principal-hotspot:hover,
+.sgq-public-home .ph-principal-hotspot:focus-visible {
+  outline: none;
+  border-color: rgba(45, 141, 184, .95);
+  background: rgba(45, 141, 184, .10);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.75);
+}
+@media (max-width: 700px) {
+  .sgq-public-home .ph-hero--principal {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1365 / 900;
+    margin-left: 0;
+  }
+  .sgq-public-home .ph-principal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+}
