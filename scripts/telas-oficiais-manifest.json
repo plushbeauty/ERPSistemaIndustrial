@@ -1,8 +1,24 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
   "geradoPor": "npm run telas:manifest",
-  "totalTelas": 263,
+  "totalTelas": 265,
   "telas": [
+    {
+      "path": "src/components/layout/BarraWindows11.tsx",
+      "sha": "1c123a09ab528c097795b1dbf1e88fbbef5b2ae9",
+      "autor": "FernandoSch",
+      "revisao": "REV-WINDOWS11-TASKBAR-RESTORE-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Restauração autorizada pelo proprietário; atalhos reais, pesquisa, bandeja do sistema, relógio e logout integrado; hash protegido."
+    },
+    {
+      "path": "src/components/layout/ERPHorizontalShell.tsx",
+      "sha": "be6bf391aa2ef74114654d44dab52e6af5f65643",
+      "autor": "FernandoSch",
+      "revisao": "REV-SHELL-WINDOWS11-TASKBAR-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Shell com taskbar Windows 11 inferior restaurada e atalhos ligados às rotas oficiais; hash protegido pelo contrato oficial; validação visual pendente."
+    },
     {
       "path": "src/components/layout/ModuleTabletMenuModal.tsx",
       "sha": "9866f2f8e4d240ab5dc0a37977e285d39c72c6e5",
@@ -26,6 +42,126 @@
       "revisao": "REV-TABLET-SGQ-CATALOGO-20261209-01",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "Incremento autorizado: editor IT e lista mestra vinculados às rotas reais do SGQ."
+    },
+    {
+      "path": "src/components/tablet/compras.ts",
+      "sha": "15ae5b65d6f2759dd89e03d5e9fdbc7d11dd4996",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/engenharia.ts",
+      "sha": "ebe37c0f71a1959114890c549d70733c769b895f",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/components/tablet/estoque.ts",
+      "sha": "5dbfc78b02d89232c5b9da7d017160cc34fb5b2c",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/financeiro.ts",
+      "sha": "50f279cba6ee7d62d9d0208e5e9902563be82aec",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones. REV-TABLET-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261209-01 — nova rota de retificação de títulos adicionada ao catálogo do módulo.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
+    },
+    {
+      "path": "src/components/tablet/fiscal.ts",
+      "sha": "095d3de64cec0a21c2f221d3542f524404c91eff",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/index.ts",
+      "sha": "60f50d0001d454e5b7b80b9fc74339ae4df5e03b",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/components/tablet/logistica.ts",
+      "sha": "2233304b2f1d52c01e2ad241e462950b8883920f",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/components/tablet/manutencao.ts",
+      "sha": "2d4ce92c5bc52b71a5cffa80804faf04be1afbe8",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/components/tablet/pcp.ts",
+      "sha": "28be88384df85fbbd8a7cfeaef38b513c5af0142",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/producao.ts",
+      "sha": "7b27933329bb585e7b3a20d2eac6b66e79849723",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/qualidade.ts",
+      "sha": "f43d334f162762a2c51eaa8de3c07f584fc2d3e0",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
+    },
+    {
+      "path": "src/components/tablet/rh-diretoria.ts",
+      "sha": "bc82677e5a00d1796d8b1844e935ee1ecf8de289",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
+    },
+    {
+      "path": "src/components/tablet/SectorTabletModal.tsx",
+      "sha": "52463a87eb7608be14b484634b8b4fb8fd1a345b",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
+    },
+    {
+      "path": "src/components/tablet/types.ts",
+      "sha": "c2e6cbc186e92d85c201f6ffbe18d6cb14302500",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-TYPES-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+    },
+    {
+      "path": "src/components/tablet/vendas.ts",
+      "sha": "09b6fb54b998c1155a47043e566181f618bfd19f",
+      "autor": "FernandoSch",
+      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
     },
     {
       "path": "src/features/banking/BankReconciliation.tsx",
@@ -444,12 +580,28 @@
       "statusAprovacao": "REVISÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-11-09 — commit individual registrado; build e validação em produção pendentes."
     },
     {
+      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
+      "sha": "46b742bcba4fb8ccd3fc2a38cf726b53ad4d53f3",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
+    },
+    {
       "path": "src/pages/ComercialSuprimentos.tsx",
       "sha": "f0ed6797e75e4fb30caf8009f2998d207c0f633c",
       "autor": "FernandoSch",
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
+      "sha": "df5dc2a146904720831d4adb6b26e484d9790f83",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/ComprasAjuda.tsx",
@@ -668,6 +820,14 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
+      "sha": "c35a21ee4d08ff3ef9f37e6dfb0f7b9a2a078ae4",
+      "autor": "FernandoSch",
+      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
+    },
+    {
       "path": "src/pages/DiretoriaDashboard.tsx",
       "sha": "87967dda3dea183adfdbd5520dac154fae8cc34a",
       "autor": "FernandoSch",
@@ -730,6 +890,14 @@
       "revisao": "REV-ESTOQUE-REGUA-30PX-20261102-01 — ordem do proprietário: \"todos os edits do módulo estoque estão desalinhados e fora de tamanho\". Campos, botões e tabelas na régua de 30px via [data-synqra-density='30px'] e um único card de abertura (PageIntroCard).",
       "aprovadaEm": "2026-11-02",
       "statusAprovacao": "CONSULTAS E RPCs REAIS PRESERVADAS; REV-PADRAO-TELAS-20261030-02 CONTINUA VALIDA — o card de abertura passa a ser o único cabeçalho da tela"
+    },
+    {
+      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
+      "sha": "c26833b93a708e819107de13667c47e500dea9e9",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/EstoqueAjustes.tsx",
@@ -820,6 +988,70 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
+      "sha": "113907a8988e64a9ebb2a1b8535b433f31fe61c4",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando liquidação, comprovante, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+    },
+    {
+      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
+      "sha": "130a178377f943496ff93ccc8e8dee810c90ca27",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-CENTRO-CUSTOS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
+    },
+    {
+      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
+      "sha": "89ae167ad957d281a7e9fee1eeddac38fd662df4",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-CONCILIACAO-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
+    },
+    {
+      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
+      "sha": "44fcb210c016e832109c4c103280420c47d4bfbd",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-CUSTO-PADRAO-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando cálculo BOM, custo hora, formação de preço, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+    },
+    {
+      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
+      "sha": "910aa1705d27fb19187eb66ca923b8c9f2ab5fa4",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-05",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Escopo do componente e retorno JSX restaurados a partir da referência aprovada, mantendo consultas, cálculos, permissões e isolamento empresarial."
+    },
+    {
+      "path": "src/pages/Financeiro/fluxo-caixa/FinanceiroFluxoCaixa.tsx",
+      "sha": "bd66c476fc46801de72841fa1b937873d3481320",
+      "autor": "FernandoSch",
+      "revisao": "REV-ORGANIZACAO-FINANCEIRO-FLUXO-20261209-01 — movida para a pasta oficial do módulo; consultas paginadas, gravação e isolamento por empresa preservados.",
+      "aprovadaEm": "2026-11-08",
+      "statusAprovacao": "Reorganização estrutural autorizada pelo proprietário; lógica funcional preservada e imports relativos ajustados."
+    },
+    {
+      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
+      "sha": "0b7cdc624d506f31c73e6d78472c0286e8b1cddb",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, gravações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+    },
+    {
+      "path": "src/pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao.tsx",
+      "sha": "2f03bec620ed6070ba811969b3463beba540e043",
+      "autor": "FernandoSch",
+      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01; REV-RECUPERACAO-FIN-RETIFICACAO-20261209-01 — tela recuperada do arquivo; retificação de títulos com histórico imutável separada da retificação de pedidos.",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "TELA RECUPERADA E ROTA REGISTRADA POR ORDEM DO PROPRIETÁRIO; CI E VERCEL EM VALIDAÇÃO."
+    },
+    {
       "path": "src/pages/Financeiro/titulos-pagar/FinancasContasPagar.tsx",
       "sha": "6df04c101e708f3f3a1259101eda676099d22cc6",
       "autor": "FernandoSch",
@@ -852,14 +1084,6 @@
       "statusAprovacao": "PADRÃO VISUAL ORIGINAL APROVADO EM 2026-10-30; incremento aditivo de navegação autorizado pela ORDEM-EXECUCAO-SYSNQRA-20261108-01"
     },
     {
-      "path": "src/pages/Financeiro/fluxo-caixa/FinanceiroFluxoCaixa.tsx",
-      "sha": "bd66c476fc46801de72841fa1b937873d3481320",
-      "autor": "FernandoSch",
-      "revisao": "REV-ORGANIZACAO-FINANCEIRO-FLUXO-20261209-01 — movida para a pasta oficial do módulo; consultas paginadas, gravação e isolamento por empresa preservados.",
-      "aprovadaEm": "2026-11-08",
-      "statusAprovacao": "Reorganização estrutural autorizada pelo proprietário; lógica funcional preservada e imports relativos ajustados."
-    },
-    {
       "path": "src/pages/FinanceiroGraficoDesvios.tsx",
       "sha": "b56ed6e3ef0fa0da64d3192b8d8fe6dae3b9f0d9",
       "autor": "FernandoSch",
@@ -882,6 +1106,14 @@
       "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria",
       "aprovadaEm": "2026-10-30",
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
+    },
+    {
+      "path": "src/pages/Fiscal/FiscalIbsCbsScreen.tsx",
+      "sha": "e24ebbd91f2aea1a9e53e1347eed50cf946f693c",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/FiscalCarteiraNFe.tsx",
@@ -1076,6 +1308,14 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
+      "sha": "a79072e515c455736bfa11e19812997d7401de90",
+      "autor": "FernandoSch",
+      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-02",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Todos os imports locais corrigidos para os caminhos reais em src; integração de e-mail e tratamento XML preservados."
+    },
+    {
       "path": "src/pages/OutlookCaixaEntrada.tsx",
       "sha": "a42bac7f77a317043e4aa34b8522cd866b1c914a",
       "autor": "FernandoSch",
@@ -1100,12 +1340,36 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
+      "sha": "3f5342c95193d5f0c246a3a2dd6a9aff682de0a9",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+    },
+    {
       "path": "src/pages/pcp/ControleProcessoInjetora.tsx",
       "sha": "450b34ce8909422a19a2453258848e4f2f8de173",
       "autor": "FernandoSch",
       "revisao": "REV-TELAS-CONSISTENTES-20261108-01 — ordem do proprietário em 2026-11-08: a tela deixou de renderizar um segundo ERPHorizontalShell e o cabeçalho próprio; a abertura é o card navy padrão do shell e resta a barra de ações (Imprimir A4, Atualizar). Formulário, consultas e relatório A4 inalterados.",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
+      "sha": "da27aae03649c30b5d3fa5fc0ab71374e383f638",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
+    },
+    {
+      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
+      "sha": "2288fd828887bc64c5cac5c1774f27e84b28fae1",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
     },
     {
       "path": "src/pages/pcp/PCPAuditoria.tsx",
@@ -1260,6 +1524,38 @@
       "statusAprovacao": "PADRAO DE ABERTURA APLICADO A TODAS AS TELAS EM 2026-10-30, AUTORIZADO PELO PROPRIETARIO"
     },
     {
+      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
+      "sha": "6f683c5d0b847ffd82df73826f920fd39169fe48",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-MES-JSX-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Estrutura JSX recuperada preservando monitoramento, apontamento de produção, parada e refugo; autorização do proprietário para recuperação do build."
+    },
+    {
+      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
+      "sha": "ac8fd5c72bc370cf96c4168c6e9c753f686851a7",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+    },
+    {
+      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
+      "sha": "0718252c643bc7cad50baf18f5d45ca7b114217f",
+      "autor": "FernandoSch",
+      "revisao": "REV-TROCA-MOLDE-IMPORT-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
+    },
+    {
+      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
+      "sha": "276f1e0b74fffd5f35ac7b14354664de589700c7",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
+    },
+    {
       "path": "src/pages/ProdutosVendasIndustrial.tsx",
       "sha": "c96dc01683963ef020a9ac2b472d44211b1f5e93",
       "autor": "FernandoSch",
@@ -1276,6 +1572,22 @@
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
     },
     {
+      "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
+      "sha": "60a8c2f29c050f5318df456e8e5133597c4da9fe",
+      "autor": "FernandoSch",
+      "revisao": "REV-SGQ-LISTA-MESTRA-20261211-03",
+      "aprovadaEm": "2026-12-11",
+      "statusAprovacao": "SUBSTITUIÇÃO VISUAL AUTORIZADA; consultas e dados reais por empresa preservados."
+    },
+    {
+      "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
+      "sha": "00552bc84859f23d329205898eea380d8b0cf46c",
+      "autor": "FernandoSch",
+      "revisao": "REV-SGQ-TELAS-20261209-03",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
+    },
+    {
       "path": "src/pages/qualidade/FmeaPlanoControle.tsx",
       "sha": "5033eee99311a5b03b19aeb6ff5d6dcf77d810f5",
       "autor": "FernandoSch",
@@ -1290,6 +1602,14 @@
       "revisao": "REV-RELATORIO-A4-20261105-01 — o botão Imprimir deixa de capturar a tela e passa a emitir o documento controlado A4 com a revisão, o conteúdo e a trilha de versões gravados no banco",
       "aprovadaEm": "2026-11-05",
       "statusAprovacao": "ORDEM GERAL DO PROPRIETÁRIO EM 2026-11-05, item 5 — \"Não basta adicionar CSS @media print para imprimir a tela atual. Quero uma estrutura própria de relatório.\""
+    },
+    {
+      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
+      "sha": "6be970a3dae77b9c8b8945b8020072e30c22427e",
+      "autor": "FernandoSch",
+      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
+      "aprovadaEm": "2026-12-09",
+      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
     },
     {
       "path": "src/pages/qualidade/MetrologiaIndustrial.tsx",
@@ -1788,158 +2108,6 @@
       "statusAprovacao": "APROVADO PELO PROPRIETARIO (ordem de 2026-11-03: \"todas as telas novas vao ter revisao, aprovacao e travamento para o vercel nao pegar mais telas antigas\")"
     },
     {
-      "path": "src/pages/comercial/pedidos-faturamento/ComercialPedidosFaturamento.tsx",
-      "sha": "46b742bcba4fb8ccd3fc2a38cf726b53ad4d53f3",
-      "autor": "FernandoSch",
-      "revisao": "REV-COMERCIAL-PEDIDOS-FATURAMENTO-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Campos e abas revisados conforme schema real erp_pedidos_venda; vínculo de transportadora por id e impressão A4 preservados."
-    },
-    {
-      "path": "src/pages/qualidade/EditorDocumentoSGQ.tsx",
-      "sha": "00552bc84859f23d329205898eea380d8b0cf46c",
-      "autor": "FernandoSch",
-      "revisao": "REV-SGQ-TELAS-20261209-03",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Autorizado pelo proprietário; campos/revisões integrados ao contrato real, com escopo de empresa."
-    },
-    {
-      "path": "src/pages/qualidade/ControleDocumentosListaMestra.tsx",
-      "sha": "60a8c2f29c050f5318df456e8e5133597c4da9fe",
-      "autor": "FernandoSch",
-      "revisao": "REV-SGQ-LISTA-MESTRA-20261211-03",
-      "aprovadaEm": "2026-12-11",
-      "statusAprovacao": "SUBSTITUIÇÃO VISUAL AUTORIZADA; consultas e dados reais por empresa preservados."
-    },
-    {
-      "path": "src/components/layout/ERPHorizontalShell.tsx",
-      "sha": "1d922448e580060afaffdacc838c71d8d83a66b1",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/types.ts",
-      "sha": "c2e6cbc186e92d85c201f6ffbe18d6cb14302500",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-TYPES-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
-    },
-    {
-      "path": "src/components/tablet/qualidade.ts",
-      "sha": "f43d334f162762a2c51eaa8de3c07f584fc2d3e0",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/pcp.ts",
-      "sha": "28be88384df85fbbd8a7cfeaef38b513c5af0142",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/producao.ts",
-      "sha": "7b27933329bb585e7b3a20d2eac6b66e79849723",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/engenharia.ts",
-      "sha": "ebe37c0f71a1959114890c549d70733c769b895f",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/compras.ts",
-      "sha": "15ae5b65d6f2759dd89e03d5e9fdbc7d11dd4996",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/estoque.ts",
-      "sha": "5dbfc78b02d89232c5b9da7d017160cc34fb5b2c",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/logistica.ts",
-      "sha": "2233304b2f1d52c01e2ad241e462950b8883920f",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/vendas.ts",
-      "sha": "09b6fb54b998c1155a47043e566181f618bfd19f",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/financeiro.ts",
-      "sha": "50f279cba6ee7d62d9d0208e5e9902563be82aec",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-FINANCEIRO-CATALOGO-20261209-03 — removido card obsoleto de Plano de Contas sem rota; preservados os atalhos canônicos e seus ícones. REV-TABLET-FINANCEIRO-RETIFICACAO-AUDITAVEL-20261209-01 — nova rota de retificação de títulos adicionada ao catálogo do módulo.",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "INCREMENTO FUNCIONAL AUTORIZADO PELO PROPRIETÁRIO EM 2026-12-09; CI E VERCEL EM VALIDAÇÃO."
-    },
-    {
-      "path": "src/components/tablet/fiscal.ts",
-      "sha": "095d3de64cec0a21c2f221d3542f524404c91eff",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/manutencao.ts",
-      "sha": "2d4ce92c5bc52b71a5cffa80804faf04be1afbe8",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/rh-diretoria.ts",
-      "sha": "bc82677e5a00d1796d8b1844e935ee1ecf8de289",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Atualização aditiva autorizada: rotas operacionais vinculadas aos catálogos setoriais; contratos de acesso e cores institucionais preservados."
-    },
-    {
-      "path": "src/components/tablet/index.ts",
-      "sha": "60f50d0001d454e5b7b80b9fc74339ae4df5e03b",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLETS-SETORIAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Arquitetura de tablets setoriais autorizada pelo proprietário; links vinculados às rotas registradas."
-    },
-    {
-      "path": "src/components/tablet/SectorTabletModal.tsx",
-      "sha": "52463a87eb7608be14b484634b8b4fb8fd1a345b",
-      "autor": "FernandoSch",
-      "revisao": "REV-TABLET-SETORIAL-VISUAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Modal e grade alinhados ao padrão visual e tátil do Tablet PCP/Qualidade; cards novos em laranja e rotas pendentes sinalizadas Aguardando Banco."
-    },
-    {
       "path": "src/styles/sector-tablet.css",
       "sha": "e0097e929c643a136d004cc9d9bcaf34e57904cb",
       "autor": "FernandoSch",
@@ -1948,164 +2116,12 @@
       "statusAprovacao": "Revisão visual azul institucional autorizada pelo proprietário; sem destaques laranja."
     },
     {
-      "path": "src/pages/Financeiro/baixa-titulo/FinanceiroBaixaTitulo.tsx",
-      "sha": "113907a8988e64a9ebb2a1b8535b433f31fe61c4",
+      "path": "src/styles/synqra-workspace-standard.css",
+      "sha": "75228d8c9930fd7e4b2f29f9d2f9b7804b1d76d9",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando liquidação, comprovante, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/Financeiro/centro-custos/FinanceiroCentroCustos.tsx",
-      "sha": "130a178377f943496ff93ccc8e8dee810c90ca27",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-CENTRO-CUSTOS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
-    },
-    {
-      "path": "src/pages/Financeiro/conciliacao-bancaria/FinanceiroConciliacaoBancaria.tsx",
-      "sha": "89ae167ad957d281a7e9fee1eeddac38fd662df4",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-CONCILIACAO-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Recuperação JSX autorizada pelo proprietário; consultas, regras, permissões e isolamento por empresa preservados."
-    },
-    {
-      "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "44fcb210c016e832109c4c103280420c47d4bfbd",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-CUSTO-PADRAO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando cálculo BOM, custo hora, formação de preço, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
-      "sha": "910aa1705d27fb19187eb66ca923b8c9f2ab5fa4",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-DRE-20261209-05",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Escopo do componente e retorno JSX restaurados a partir da referência aprovada, mantendo consultas, cálculos, permissões e isolamento empresarial."
-    },
-    {
-      "path": "src/pages/Financeiro/plano-contas/FinanceiroPlanoContas.tsx",
-      "sha": "0b7cdc624d506f31c73e6d78472c0286e8b1cddb",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FINANCEIRO-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, gravações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/Fiscal/FiscalIbsCbsScreen.tsx",
-      "sha": "e24ebbd91f2aea1a9e53e1347eed50cf946f693c",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-FISCAL-COMERCIAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/Outlook/OutlookCaixaEntrada.tsx",
-      "sha": "a79072e515c455736bfa11e19812997d7401de90",
-      "autor": "FernandoSch",
-      "revisao": "REV-OUTLOOK-IMPORT-PATHS-20261209-02",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Todos os imports locais corrigidos para os caminhos reais em src; integração de e-mail e tratamento XML preservados."
-    },
-    {
-      "path": "src/pages/compras/pedidos-recebimento/ComprasPedidosRecebimento.tsx",
-      "sha": "df5dc2a146904720831d4adb6b26e484d9790f83",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/diretoria/painel-executivo/DiretoriaPainelExecutivo.tsx",
-      "sha": "c35a21ee4d08ff3ef9f37e6dfb0f7b9a2a078ae4",
-      "autor": "FernandoSch",
-      "revisao": "REV-ROTAS-OPERACIONAIS-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Rota oficial restaurada por autorização do proprietário; implementação original preservada."
-    },
-    {
-      "path": "src/pages/estoque/movimentacao-saldo/EstoqueMovimentacaoSaldo.tsx",
-      "sha": "c26833b93a708e819107de13667c47e500dea9e9",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/pcp/controle-moagem-mistura/ControleMoagemMistura.tsx",
-      "sha": "3f5342c95193d5f0c246a3a2dd6a9aff682de0a9",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-OPERACIONAL-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando operações, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/pcp/explosao-mrp/PCPExplosaoMRP.tsx",
-      "sha": "da27aae03649c30b5d3fa5fc0ab71374e383f638",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/pcp/ordens-producao/PCPOrdensProducao.tsx",
-      "sha": "2288fd828887bc64c5cac5c1774f27e84b28fae1",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-PCP-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando consultas, isolamento por empresa, permissões e operações existentes; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/producao/chao-fabrica-mes/ChaoFabricaMES.tsx",
-      "sha": "6f683c5d0b847ffd82df73826f920fd39169fe48",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-MES-JSX-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando monitoramento, apontamento de produção, parada e refugo; autorização do proprietário para recuperação do build."
-    },
-    {
-      "path": "src/pages/producao/moldes/CadastroMoldesFerramentaria.tsx",
-      "sha": "ac8fd5c72bc370cf96c4168c6e9c753f686851a7",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
-    },
-    {
-      "path": "src/pages/producao/moldes/troca-molde/TrocaMoldeSetup.tsx",
-      "sha": "0718252c643bc7cad50baf18f5d45ca7b114217f",
-      "autor": "FernandoSch",
-      "revisao": "REV-TROCA-MOLDE-IMPORT-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de tipagem/importação/geração documental para compilação; regras de negócio, RLS, permissões e persistência preservadas."
-    },
-    {
-      "path": "src/pages/producao/terminal-maquina/TerminalMaquina.tsx",
-      "sha": "276f1e0b74fffd5f35ac7b14354664de589700c7",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
-    },
-    {
-      "path": "src/pages/qualidade/inspecao-processo/QualidadeInspecaoProcesso.tsx",
-      "sha": "6be970a3dae77b9c8b8945b8020072e30c22427e",
-      "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-BUILD-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Correção de sintaxe JSX para recuperação do build; contratos de empresa, permissões e persistência existentes preservados."
-    },
-    {
-      "path": "src/pages/Financeiro/retificacao-auditavel/FinanceiroRetificacao.tsx",
-      "sha": "2f03bec620ed6070ba811969b3463beba540e043",
-      "autor": "FernandoSch",
-      "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01; REV-RECUPERACAO-FIN-RETIFICACAO-20261209-01 — tela recuperada do arquivo; retificação de títulos com histórico imutável separada da retificação de pedidos.",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "TELA RECUPERADA E ROTA REGISTRADA POR ORDEM DO PROPRIETÁRIO; CI E VERCEL EM VALIDAÇÃO."
+      "revisao": "REV-BOTOES-AZUL-SEM-LARANJA-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "CTAs com classes de fundo laranja/âmbar padronizados para azul institucional; hash protegido pelo contrato oficial."
     }
   ]
 }
