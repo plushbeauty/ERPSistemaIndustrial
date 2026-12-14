@@ -1,12 +1,11 @@
 /**
  * @AUTOR: FernandoSch
  * @AUTORIDADE: Proprietário do SYSNQRA ERP INDUSTRIAL
- * @DATA_REVISAO: 2026-12-09
- * @REVISAO_BASE: REV-REGISTRO-MESTRE-ENGENHARIA-20261204-01
- * @REVISAO: REV-TABLET-SETORIAL-VISUAL-20261209-01
+ * @DATA_REVISAO: 2026-12-13
+ * @REVISAO: REV-TABLETS-ESPELHO-QUALIDADE-20261213-01
+ * @STATUS: Estrutura visual copiada do ModuleTabletMenuModal aprovado; conteúdo e rotas setoriais preservados.
  */
 import { useEffect } from 'react'
-import { X } from 'lucide-react'
 import { sectorTabletCatalogs, type SectorTabletKey } from './index'
 import '../../styles/sector-tablet.css'
 
@@ -17,72 +16,78 @@ type SectorTabletModalProps = {
 }
 
 export default function SectorTabletModal({ sectorKey, onClose, onNavigate }: SectorTabletModalProps) {
-  const catalog = sectorKey ? sectorTabletCatalogs[sectorKey] : null
+  const panel = sectorKey ? sectorTabletCatalogs[sectorKey] : null
 
   useEffect(() => {
-    if (!catalog) return
+    if (!panel) return
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', closeOnEscape)
     return () => document.removeEventListener('keydown', closeOnEscape)
-  }, [catalog, onClose])
+  }, [onClose, panel])
 
-  if (!catalog) return null
+  if (!panel) return null
 
-  const HeaderIcon = catalog.icon
+  const PanelIcon = panel.icon
+
   return (
-    <div className="sector-tablet-overlay" role="presentation" onMouseDown={onClose}>
-      <section
-        className="sector-tablet-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label={catalog.title}
-        onMouseDown={event => event.stopPropagation()}
-      >
-        <header className="sector-tablet-header">
-          <span className="sector-tablet-brand-icon"><HeaderIcon size={22} /></span>
-          <div className="sector-tablet-heading">
-            <strong>{catalog.title}</strong>
-            <p>{catalog.description}</p>
+    <div
+      className="module-tablet-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Painel setorial: ${panel.title}`}
+      onMouseDown={event => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <section className="module-tablet-panel">
+        <header className="module-tablet-header">
+          <img src="/logo/logo.png" alt="SYSNQRA ERP & SGQ INDUSTRIAL" className="module-tablet-logo" />
+          <div className="module-tablet-heading">
+            <span className="module-tablet-section-icon" aria-hidden="true"><PanelIcon size={24} /></span>
+            <div>
+              <p>PAINEL DE MÓDULOS</p>
+              <h1>{panel.title}</h1>
+              <span>{panel.description}</span>
+            </div>
           </div>
-          <button type="button" className="sector-tablet-close" onClick={onClose} aria-label="Fechar tablet">
-            <X size={20} />
-          </button>
+          <button type="button" className="module-tablet-close" onClick={onClose} aria-label="Fechar painel de módulos">×</button>
         </header>
 
-        <div className="sector-tablet-content">
-          <nav className="sector-tablet-grid" aria-label={`Rotinas de ${catalog.title}`}>
-            {catalog.items.map((item, index) => {
-              const Icon = item.icon
-              const pending = !item.route
-              const badge = item.badge ?? (item.status === 'updated' ? 'ATUALIZADO' : pending ? 'Aguardando Banco' : null)
-              const highlighted = item.badge === 'NOVO' || item.badge === 'ATUALIZADO' || item.status === 'updated'
+        {panel.items.length > 0 ? (
+          <nav className="module-tablet-grid" aria-label={`Rotinas de ${panel.title}`}>
+            {panel.items.map(({ label, description, route, icon: Icon, status, badge }) => {
+              const auditUpdated = status === 'updated' || badge === 'ATUALIZADO' || badge === 'NOVO'
               return (
                 <button
-                  key={item.label + index}
+                  key={label}
                   type="button"
-                  disabled={pending}
-                  className={`sector-tablet-card${highlighted ? ' is-highlighted' : ''}`}
-                  title={item.description}
-                  onClick={() => item.route && onNavigate(item.route)}
+                  disabled={!route}
+                  className={`module-tablet-card ${route ? '' : 'module-tablet-card-disabled'}`}
+                  title={route ? description : `${description} Rota operacional ainda não integrada.`}
+                  onClick={() => route && onNavigate(route)}
                 >
-                  <span className="sector-tablet-card-top">
-                    <span className="sector-tablet-card-icon"><Icon size={18} strokeWidth={1.9} /></span>
-                    <span className="sector-tablet-card-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span
+                    className={`module-tablet-card-icon${auditUpdated ? ' is-audit-updated' : ''}`}
+                    aria-label={auditUpdated ? 'Ícone temporariamente destacado: página atualizada nesta revisão' : undefined}
+                    title={auditUpdated ? 'Atualizado nesta revisão — destaque temporário de auditoria' : undefined}
+                  >
+                    <Icon size={34} strokeWidth={2} />
                   </span>
-                  <strong>{item.label}</strong>
-                  <span className="sector-tablet-card-description">{item.description}</span>
-                  {badge && <small className={`sector-tablet-badge${highlighted ? ' is-new' : ''}`}>{badge}</small>}
+                  <strong>{label}</strong>
+                  <span>{route ? description : 'Rota ainda não integrada'}</span>
                 </button>
               )
             })}
           </nav>
-        </div>
+        ) : (
+          <p className="module-tablet-empty" role="status">
+            Nenhuma rotina operacional está cadastrada para este setor no momento.
+          </p>
+        )}
 
-        <footer className="sector-tablet-footer">
-          SYSNQRA ERP INDUSTRIAL <span>·</span> Rotinas operacionais do setor
-        </footer>
+        <footer className="module-tablet-footer">SYSNQRA ERP INDUSTRIAL · Acesso conforme permissões da sessão</footer>
       </section>
     </div>
   )
