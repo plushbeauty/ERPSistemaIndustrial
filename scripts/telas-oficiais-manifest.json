@@ -1,6 +1,6 @@
 {
   "contrato": "SYNQRA-R-20261103-01",
-  "geradoPor": "npm run telas:manifest",
+  "geradoPor": "revisao manual validada por Git blob SHA — 2026-12-14",
   "totalTelas": 263,
   "telas": [
     {
@@ -1741,11 +1741,11 @@
     },
     {
       "path": "src/PublicIndustrialHome.tsx",
-      "sha": "60b4ef2b5a7a1513da3783eedf1785414350199c",
+      "sha": "e822d74edbe9d430f68728de05336bb9d0426d3d",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
-      "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "Revisão aditiva autorizada pelo proprietário: shell/taskbar, imagem principal, estados ativos azuis e impressão A4; rotas, dados, permissões e fluxos preservados."
+      "revisao": "REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Imagem principal full-bleed; mockups de telas removidos; detalhes dos módulos em modal flutuante."
     },
     {
       "path": "src/styles/industrial-login.css",
@@ -1773,11 +1773,11 @@
     },
     {
       "path": "src/styles/public-home-premium-20261101.css",
-      "sha": "89e88d14a5a05bda5b291b13ba166cb317692f9a",
+      "sha": "4c53bad6abbe97513bfa7bcee8956711e91b20dd",
       "autor": "FernandoSch",
-      "revisao": "REV-HOME-IMAGEM-PRINCIPAL-20261213-01",
-      "aprovadaEm": "2026-12-13",
-      "statusAprovacao": "Revisão aditiva autorizada pelo proprietário: shell/taskbar, imagem principal, estados ativos azuis e impressão A4; rotas, dados, permissões e fluxos preservados."
+      "revisao": "REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "CSS responsivo da imagem em largura integral e painel flutuante de módulos."
     },
     {
       "path": "src/styles/quality-rpnc-unified.css",
