@@ -115,7 +115,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(path.join(ROOT, rel), 'utf8')
 
 const oficiais = [
-  { path: 'src/PublicIndustrialHome.tsx', sha: 'e822d74edbe9d430f68728de05336bb9d0426d3d', label: 'Home pública — imagem principal em largura integral e painéis flutuantes de módulos (REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01)' },
+  { path: 'src/PublicIndustrialHome.tsx', sha: '4e26430dcde1d75d1f787c08ee44b9cfb787c5ea', label: 'Home pública — imagem full-bleed e modal flutuante por módulo — REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01' },
   { path: 'src/components/marketing/TelaVitrine.tsx', sha: '810640098487ae4a3e51b913113a776c3702d4c7', label: 'Publica / Replica de tela do sistema na vitrine' },
   { path: 'src/styles/public-home-premium-20261101.css', sha: '4c53bad6abbe97513bfa7bcee8956711e91b20dd', label: 'Home pública — CSS full-bleed e modal responsivo de módulos (REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01)' },
   { path: 'src/pages/PlanosIndustrial.tsx', sha: '76e09e54e07c903020d12665361782bfb344a476', label: 'Publica / Planos (REV-PLANOS-SISTEMA-20261106-01: ordem do proprietario — "TELA DE PLANOS ESTA FEIA DE MAIS ARRUMAR ELA ACHAR EM OUTROS SISTEMA PARA MELHORAR O VISUAL DELA BASEADO NO NOSSO SISTEMA VER AS OUTRAS TELAS DO SISTEMA E VERIFICAR SE TEMOS TODOS ESSES ITENS NO SISTEMA QUE CONSTA NOS PLANOS"; visual nas cores do ERP, matriz comercial dele com 31 linhas e leitura real de erp_planos_catalogo + erp_plano_modulos, sem preco inventado durante o carregamento) e o CSS propio src/styles/planos-industrial-20261106.css' },
