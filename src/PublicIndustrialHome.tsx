@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-06
- * @REVISAO: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — faixa do carrossel com altura própria e barra do topo sem o quadrado da marca
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-MODULOS-PAGINAS-REAIS-MODAL-20261214-01 — modal flutuante com descrições, catálogo de páginas reais, ícones e status
  * @STATUS_APROVACAO: ORDEM DO PROPRIETARIO EM 2026-11-06 — "A IMAGEM FICOU GRANDE DE MAIS ELE TA PEGANDO
  * A TELA TODA PERFEITO MAIS ELA FICOU MUITNA ALTA PEGANDO A TELA MUITO PARA BAIXO CONSEGUE ARRUA" e
  * "SABE A BARRA DO TOPO ACHO QUE PODEMOS TIRAR O LOGO DELA PORQUE JA TEM O LOGO NAS IMAGENS ASSIM
@@ -56,11 +56,12 @@
  * réplicas montadas com o vocabulário visual do próprio sistema (TelaVitrine), cada uma com
  * a rota real na barra do navegador, em vez de arte desenhada à parte.
  */
-import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, Truck, Users, Wrench, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Boxes, Bot, ChevronDown, ClipboardCheck, Factory, FileText, PackageCheck, Receipt, Settings, ShieldCheck, ShoppingCart, Truck, Users, Wrench, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { telasVitrine, TelaVitrineReplica, type TelaVitrine } from './components/marketing/TelaVitrine'
 import './styles/public-home-premium-20261101.css'
+import { sectorTabletCatalogs, type SectorTabletKey } from './components/tablet'
 
 type Module = { key: string; title: string; description: string; Icon: LucideIcon }
 type Screen = { key: TelaVitrine['key']; eyebrow: string; title: string; description: string; highlights: string[] }
@@ -107,22 +108,23 @@ const heroSlides: HeroSlide[] = [
 ]
 
 const modules: Module[] = [
-  { key: 'pcp', title: 'PCP e Produção', description: 'Planejamento, ordens, sequenciamento e acompanhamento do chão de fábrica.', Icon: Factory },
-  { key: 'estoque', title: 'Estoque e Materiais', description: 'Saldos, movimentações, lotes, endereços e rastreabilidade.', Icon: Boxes },
+  { key: 'pcp', title: 'Produção e PCP', description: 'Planejamento, ordens, sequenciamento, capacidade e acompanhamento do chão de fábrica.', Icon: Factory },
+  { key: 'estoque', title: 'Estoque e Almoxarifado', description: 'Saldos, movimentações, lotes, endereços, inventário e rastreabilidade.', Icon: Boxes },
   { key: 'recebimento', title: 'Recebimento de Materiais', description: 'NF-e XML, conferência, lotes e entrada rastreável.', Icon: PackageCheck },
-  { key: 'qualidade', title: 'Qualidade e SGQ', description: 'RPNC, auditorias, CAPA, documentos e evidências.', Icon: ClipboardCheck },
+  { key: 'qualidade', title: 'Qualidade', description: 'RPNC, auditorias, CAPA, inspeções, metrologia, documentos e evidências.', Icon: ClipboardCheck },
   { key: 'manutencao', title: 'Manutenção', description: 'Máquinas, planos preventivos, corretivas e histórico.', Icon: Wrench },
   { key: 'fiscal', title: 'Fiscal', description: 'Apuração, documentos fiscais e obrigações acessórias.', Icon: Receipt },
   { key: 'financeiro', title: 'Financeiro e Controladoria', description: 'Conciliação, contas, margens, custo industrial e resultado.', Icon: BarChart3 },
-  { key: 'compras', title: 'Compras e Fornecedores', description: 'Solicitações, requisições, cotações e pedidos.', Icon: Truck },
+  { key: 'compras', title: 'Compras', description: 'Solicitações, requisições, cotações, pedidos, fornecedores e recebimentos.', Icon: Truck },
+  { key: 'vendas', title: 'Vendas', description: 'Clientes, pedidos, faturamento, PDV, CRM, orçamentos e relatórios comerciais.', Icon: ShoppingCart },
   { key: 'comissoes', title: 'Comissões', description: 'Regras, cálculo, perfil do vendedor e auditoria.', Icon: ClipboardCheck },
-  { key: 'rh', title: 'RH e Departamento Pessoal', description: 'Colaboradores, jornada, custo de hora e competências.', Icon: Users },
+  { key: 'rh', title: 'RH', description: 'Colaboradores, jornada, treinamentos, competências, usuários e permissões.', Icon: Users },
   { key: 'engenharia', title: 'Engenharia e BOM', description: 'Fichas de processo, roteiros, estruturas e revisões.', Icon: FileText },
   { key: 'chao-fabrica', title: 'Chão de Fábrica', description: 'Apontamentos, paradas, refugo e rastreabilidade por lote.', Icon: Factory },
   { key: 'metrologia', title: 'Metrologia', description: 'Paquímetro digital, instrumentos, calibração e validade.', Icon: ShieldCheck },
   { key: 'documentos', title: 'Documentos Controlados', description: 'GED do SGQ: procedimentos, instruções e revisões.', Icon: FileText },
-  { key: 'expedicao', title: 'Expedição', description: 'Separação, conferência, embalagem, romaneio e entrega.', Icon: Truck },
-  { key: 'indicadores', title: 'Indicadores', description: 'Produção, qualidade, estoque, custos e performance.', Icon: BarChart3 },
+  { key: 'expedicao', title: 'Expedição', description: 'Separação, conferência, embalagem, NF-e, romaneio, roteirização e entrega.', Icon: Truck },
+  { key: 'indicadores', title: 'Relatórios e BI', description: 'Indicadores de produção, qualidade, estoque, vendas, custos e performance.', Icon: BarChart3 },
 ]
 
 const plans = [
@@ -134,6 +136,21 @@ const plans = [
 const productMenuModules: Module[] = modules.slice(0, 9)
 
 type ModuleDetail = { items: string[]; flow: string[]; results: string[] }
+
+const moduleSectorMap: Partial<Record<string, SectorTabletKey[]>> = {
+  pcp: ['pcp', 'producao'], qualidade: ['qualidade'], estoque: ['estoque'], compras: ['compras'],
+  vendas: ['vendas'], expedicao: ['logistica'], rh: ['rh-diretoria'], indicadores: ['rh-diretoria'],
+  'chao-fabrica': ['producao', 'pcp'], metrologia: ['qualidade'], documentos: ['qualidade'],
+  manutencao: ['manutencao'], fiscal: ['fiscal'], financeiro: ['financeiro'],
+}
+
+function getModulePages(moduleKey: string) {
+  const keys = moduleSectorMap[moduleKey] ?? []
+  const pages = keys.flatMap(key => sectorTabletCatalogs[key].items)
+  const unique = new Map(pages.map(item => [item.route ?? 'pending:' + item.label, item]))
+  const all = [...unique.values()]
+  return moduleKey === 'indicadores' ? all.filter(item => /relatorios|dashboard|painel-executivo/i.test(item.route ?? '')) : all
+}
 
 const moduleDetails: Record<string, ModuleDetail> = {
   pcp: { items: ['Planejamento e programação das ordens de produção', 'Capacidade de máquinas, turnos e recursos', 'Apontamentos, paradas, setup e perdas', 'Rastreabilidade e fechamento da produção'], flow: ['Planejar', 'Programar', 'Produzir', 'Apontar', 'Inspecionar', 'Fechar'], results: ['Ordens e quantidades produzidas', 'Eficiência e paradas', 'Perdas e refugo', 'Integração com estoque e qualidade'] },
@@ -247,8 +264,16 @@ export default function PublicIndustrialHome() {
   const openModule = (m: Module) => {
     setSelectedModule(m)
     setMenuOpen(false)
-    window.requestAnimationFrame(() => document.getElementById('modulo-detalhe')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
+  const closeModule = () => setSelectedModule(null)
+  useEffect(() => {
+    if (!selectedModule) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') closeModule() }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', closeOnEscape) }
+  }, [selectedModule])
 
   return <main className="sgq-public-home">
     <header className="ph-nav">
@@ -308,26 +333,36 @@ export default function PublicIndustrialHome() {
           <h3>{m.title}</h3>
           <p>{m.description}</p>
         </button> })}</div>
-        <div id="modulo-detalhe" className="ph-module-detail" aria-live="polite">
-          {selectedModule ? (() => {
-            const m = selectedModule
-            const Icon = m.Icon
-            const d = moduleDetails[m.key] ?? genericDetail(m)
-            return <>
-              <div className="ph-detail-head">
+        {selectedModule && (() => {
+          const m = selectedModule
+          const Icon = m.Icon
+          const d = moduleDetails[m.key] ?? genericDetail(m)
+          const pages = getModulePages(m.key)
+          return <div className="ph-module-modal-overlay" role="presentation" onMouseDown={closeModule}>
+            <section id="modulo-detalhe" className="ph-module-detail ph-module-modal" role="dialog" aria-modal="true" aria-labelledby="ph-module-modal-title" onMouseDown={event => event.stopPropagation()}>
+              <header className="ph-detail-head">
                 <span className="ph-module-icon"><Icon size={22} /></span>
-                <div><h3>{m.title}</h3><p>{m.description}</p></div>
-                <a className="ph-detail-back" href="#inicio">Voltar ao início ↑</a>
-              </div>
+                <div><h3 id="ph-module-modal-title">{m.title}</h3><p>{m.description}</p></div>
+                <button type="button" className="ph-detail-close" onClick={closeModule} aria-label="Fechar detalhes do módulo"><X size={20} /></button>
+              </header>
               <div className="ph-detail-grid">
                 <article><h4>O que este módulo contempla</h4><ul>{d.items.map(item => <li key={item}>{item}</li>)}</ul></article>
                 <article><h4>Fluxo de trabalho</h4><ol>{d.flow.map((item, i) => <li key={item}><b>{String(i + 1).padStart(2, '0')}</b>{item}</li>)}</ol></article>
                 <article><h4>O que você acompanha</h4><ul>{d.results.map(item => <li key={item}>{item}</li>)}</ul></article>
               </div>
-              <p className="ph-detail-security">Esta é a apresentação pública do módulo. Para ver dados e executar operações reais, entre no sistema com o usuário da sua empresa.</p>
-            </>
-          })() : <p className="ph-detail-security" style={{ marginTop: 0 }}>Escolha um módulo acima para abrir o detalhamento da rotina.</p>}
-        </div>
+              <section className="ph-module-pages" aria-label={`Páginas do módulo ${m.title}`}>
+                <h4>Páginas e rotinas do módulo</h4>
+                {pages.length ? <div className="ph-module-page-list">{pages.map((item, index) => {
+                  const PageIcon = item.icon
+                  const status = item.badge ?? (item.status === 'updated' ? 'ATUALIZADO' : item.route ? 'DISPONÍVEL' : 'AGUARDANDO BANCO')
+                  const content = <><span className="ph-module-page-icon"><PageIcon size={17} /></span><span className="ph-module-page-copy"><strong>{item.label}</strong><small>{item.description}</small>{item.route && <code>{item.route}</code>}</span><small className={`ph-module-page-status${item.status === 'updated' || item.badge === 'NOVO' ? ' is-updated' : ''}`}>{status}</small></>
+                  return item.route ? <a key={item.route} className="ph-module-page" href={item.route}>{content}</a> : <div key={item.label + index} className="ph-module-page is-pending" aria-disabled="true">{content}</div>
+                })}</div> : <p className="ph-detail-security">Este módulo não possui páginas adicionais cadastradas no catálogo setorial.</p>}
+              </section>
+              <p className="ph-detail-security">O painel informativo não exige autenticação. O login só será solicitado quando você abrir uma página interna específica.</p>
+            </section>
+          </div>
+        })()}
       </div>
     </section>
 

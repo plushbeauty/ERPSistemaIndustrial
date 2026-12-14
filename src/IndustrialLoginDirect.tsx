@@ -1,7 +1,7 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-01
- * @REVISAO: REV-LOGIN-FOTO-INDUSTRIAL-20261101-01 — tela de acesso sobre a foto da planta, com cartão flutuante à direita
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-LOGIN-CONTRASTE-MODAL-20261214-01 — contraste integral de textos, links, botões e selos sem alterar o fluxo Supabase
  * @STATUS_APROVACAO: LAYOUT APROVADO PELO PROPRIETÁRIO EM 2026-11-01 · contrato de autenticação inalterado
  */
 import { FormEvent, ReactNode, useEffect, useState } from 'react'

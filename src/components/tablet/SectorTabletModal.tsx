@@ -1,9 +1,9 @@
 /**
  * @AUTOR: FernandoSch
  * @AUTORIDADE: Proprietário do SYSNQRA ERP INDUSTRIAL
- * @DATA_REVISAO: 2026-12-09
+ * @DATA_REVISAO: 2026-12-14
  * @REVISAO_BASE: REV-REGISTRO-MESTRE-ENGENHARIA-20261204-01
- * @REVISAO: REV-TABLET-SETORIAL-VISUAL-20261209-01
+ * @REVISAO: REV-TABLET-SETORIAL-CONTRASTE-PAGINAS-20261214-01
  */
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
@@ -56,7 +56,7 @@ export default function SectorTabletModal({ sectorKey, onClose, onNavigate }: Se
             {catalog.items.map((item, index) => {
               const Icon = item.icon
               const pending = !item.route
-              const badge = item.badge ?? (item.status === 'updated' ? 'ATUALIZADO' : pending ? 'Aguardando Banco' : null)
+              const badge = item.badge ?? (item.status === 'updated' ? 'ATUALIZADO' : pending ? 'AGUARDANDO BANCO' : 'DISPONÍVEL')
               const highlighted = item.badge === 'NOVO' || item.badge === 'ATUALIZADO' || item.status === 'updated'
               return (
                 <button
@@ -74,6 +74,7 @@ export default function SectorTabletModal({ sectorKey, onClose, onNavigate }: Se
                   <strong>{item.label}</strong>
                   <span className="sector-tablet-card-description">{item.description}</span>
                   {badge && <small className={`sector-tablet-badge${highlighted ? ' is-new' : ''}`}>{badge}</small>}
+                  {item.route && <code className="sector-tablet-card-route">{item.route}</code>}
                 </button>
               )
             })}
