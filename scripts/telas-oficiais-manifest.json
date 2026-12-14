@@ -469,11 +469,11 @@
     },
     {
       "path": "src/pages/ComprasIndustrial.tsx",
-      "sha": "37c4192d93729c6bf50cd7658b256366e01e5c3e",
+      "sha": "9cf4a1efcf335292eed7d4bb6519ffc29c64b542",
       "autor": "FernandoSch",
-      "revisao": "REV-PADRAO-TELAS-20261030-02 — card de abertura padrao (PageIntroCard) e identificacao de autoria REV-COMPRAS-PEDIDO-RPC-20261110-01 — salvamento por erp_compras_salvar_pedido(p_payload), alinhado às colunas remotas e retorno pedido_compra_id/numero_pedido. REV-COMPRAS-PEDIDO-FORM-COMPARTILHADO-20261110-02 — rota industrial reutiliza o formulário comum para criação, edição e impressão, removendo o modal simplificado duplicado. REV-COMPRAS-GRADE-40-48-PRINT-20261110-01 — campos/selects 40px, linhas 48px e impressão A4 institucional.",
+      "revisao": "REV-PADRAO-TELAS-20261030-02; REV-COMPRAS-ORGANIZACAO-CANONICA-20261213-01 — entrada oficial mantida como wrapper para a implementação canônica em src/pages/compras/ComprasIndustrial.tsx.",
       "aprovadaEm": "2026-10-30",
-      "statusAprovacao": "ALTERAÇÃO VISUAL REGISTRADA; auditoria funcional, comparação completa e build ainda pendentes."
+      "statusAprovacao": "ORGANIZAÇÃO CANÔNICA AUTORIZADA PELO PROPRIETÁRIO; rota original preservada; implementação funcional encaminhada ao módulo compras; hash sincronizado com o conteúdo versionado."
     },
     {
       "path": "src/pages/ComprasPedidoForm.tsx",
@@ -2106,6 +2106,14 @@
       "revisao": "REV-FIN-RETIFICACAO-AUDITAVEL-20261130-01; REV-RECUPERACAO-FIN-RETIFICACAO-20261209-01 — tela recuperada do arquivo; retificação de títulos com histórico imutável separada da retificação de pedidos.",
       "aprovadaEm": "2026-12-09",
       "statusAprovacao": "TELA RECUPERADA E ROTA REGISTRADA POR ORDEM DO PROPRIETÁRIO; CI E VERCEL EM VALIDAÇÃO."
+    },
+    {
+      "path": "src/pages/compras/ComprasIndustrial.tsx",
+      "sha": "b45df4f88d6821225ec45fbefc8923eeee4af210",
+      "autor": "FernandoSch",
+      "revisao": "REV-COMPRAS-ORGANIZACAO-CANONICA-20261213-01 — implementação funcional organizada no módulo compras; carregamento estabilizado com useCallback; consultas Supabase tenant-scoped preservadas.",
+      "aprovadaEm": "2026-12-13",
+      "statusAprovacao": "ORGANIZAÇÃO CANÔNICA AUTORIZADA PELO PROPRIETÁRIO; implementação alcançável pela entrada oficial src/pages/ComprasIndustrial.tsx; validação final de CI/Vercel pendente."
     }
   ]
 }
