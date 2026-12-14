@@ -1,3 +1,9 @@
+/**
+ * @AUTOR: FernandoSch
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-SHELL-WINDOWS11-TASKBAR-20261214-01 — shell global com barra Windows 11 inferior restaurada e atalhos reais.
+ * @STATUS_APROVACAO: RESTAURAÇÃO AUTORIZADA PELO PROPRIETÁRIO EM 2026-12-14; hash protegido pelo contrato oficial; validação visual pendente.
+ */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Bot, CircleHelp, ChevronDown, UserRound, UserCog, ChevronRight, Home, FileText, Factory, LogOut, Search, X, ClipboardList, ShoppingCart, Settings, FilePlus2, Users, Wallet, Warehouse, Percent, Scale, ShieldCheck, BookOpen, Landmark, Calculator, RotateCcw, Archive, FileWarning, Route, Monitor, BarChart3, Boxes, Barcode, Database, Package, Wrench, Clock, Calendar, CalendarDays, ListOrdered, PauseCircle, ListChecks, Truck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -10,6 +16,7 @@ import type { SectorTabletKey } from '../tablet'
 import PageIntroCard from './PageIntroCard'
 import { fallbackPageIntro, hasNativeIntroCard, resolvePageIntro } from './pageIntroCatalog'
 import { resolveContextualHelp } from '../../help/contextualHelpCatalog'
+import { BarraWindows11 } from './BarraWindows11'
 
 type MenuItem = {
   label: string
@@ -446,9 +453,44 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
       <PCPTabletMenuModal isOpen={pcpTabletOpen} onClose={() => setPcpTabletOpen(false)} onNavigate={(route) => { setPcpTabletOpen(false); go(route) }} />
       <ModuleTabletMenuModal moduleKey={sgqTabletKey} sessionNivel={sessionNivel} onClose={() => setSgqTabletKey(null)} onNavigate={(route) => { setSgqTabletKey(null); go(route) }} />
       <SectorTabletModal sectorKey={sectorTabletKey} onClose={() => setSectorTabletKey(null)} onNavigate={(route) => { setSectorTabletKey(null); go(route) }} />
+      <BarraWindows11
+        ativo={
+          pathname.startsWith('/pageprincipal/qualidade/rpnc') ? 'rpnc'
+            : pathname.startsWith('/pageprincipal/compras/requisicoes') ? 'requisicoes'
+              : pathname.startsWith('/pageprincipal/compras/solicitacao') ? 'solicitacao'
+                : pathname.startsWith('/pageprincipal/compras') ? 'compras'
+                  : pathname.startsWith('/pageprincipal/pcp/fichas-processo') ? 'fichas'
+                    : pathname.startsWith('/pageprincipal/pcp') ? 'pcp'
+                      : pathname.startsWith('/pageprincipal/paquimetro') ? 'paq'
+                        : pathname.startsWith('/pageprincipal/fiscal') ? 'fiscal'
+                          : pathname.startsWith('/pageprincipal/rh') ? 'rh'
+                            : pathname.startsWith('/pageprincipal') ? 'home' : ''
+        }
+        usuario={operatorName === 'Usuário ERP' ? sessionOperator : operatorName}
+        onDesligar={logout}
+        onAbrir={(id) => {
+          const routes: Record<string, string> = {
+            home: '/pageprincipal',
+            rh: '/pageprincipal/rh',
+            fichas: '/pageprincipal/pcp/fichas-processo',
+            pcp: '/pageprincipal/pcp',
+            paq: '/pageprincipal/paquimetro',
+            fiscal: '/pageprincipal/fiscal',
+            compras: '/pageprincipal/compras',
+            solicitacao: '/pageprincipal/compras/solicitacao',
+            requisicoes: '/pageprincipal/compras/requisicoes',
+            rpnc: '/pageprincipal/qualidade/rpnc',
+            maquinas: '/pageprincipal/pcp/agenda-maquinas',
+            manutencao: '/pageprincipal/manutencao',
+            indicadores: '/pageprincipal/pcp/capacidade',
+            configuracoes: '/pageprincipal/administracao-configuracoes',
+          }
+          go(routes[id] ?? '/pageprincipal')
+        }}
+      />
 
       <style>{`
-        .erp-horizontal-shell{min-height:100vh;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%);color:#123b50}
+        .erp-horizontal-shell{min-height:100vh;padding-bottom:48px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%);color:#123b50}
         .erp-windows-topbar{height:48px;min-height:48px;display:grid;grid-template-columns:auto minmax(145px,210px) minmax(220px,1fr) auto;align-items:center;gap:10px;padding:0 10px;background:#fff;border-bottom:1px solid #cbd5e1;box-sizing:border-box;position:sticky;top:0;z-index:1600;color:#111827}
         .erp-windows-start-anchor{position:relative;height:100%;display:flex;align-items:center}
         .erp-windows-start-button{min-width:76px;height:34px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;border:1px solid #d1d5db;border-radius:2px;background:#fff;cursor:pointer}
@@ -515,7 +557,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-help-center-link{margin-top:10px;padding:7px 10px;border:1px solid #2d8db8;border-radius:5px;background:#2d8db8;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
         @media(max-width:650px){.erp-help-assistant{right:12px;bottom:76px}.erp-help-floating-button{height:40px}.erp-help-assistant-panel{max-height:68vh}}
         @media print{.erp-help-assistant{display:none!important}}
-        .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 48px);padding:8px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
+        .erp-horizontal-workspace{width:100%;max-width:100%;min-width:0;min-height:calc(100vh - 96px);padding:8px;box-sizing:border-box;background:linear-gradient(135deg,#eaf4f8 0%,#f4f8fb 48%,#eaf2f7 100%)}
         .erp-horizontal-workspace .bg-white{background-color:#f8fcfe!important}.erp-horizontal-workspace .bg-slate-50{background-color:#edf6fa!important}.erp-horizontal-workspace .bg-slate-100{background-color:#e7f1f6!important}
         .erp-horizontal-workspace .border-slate-200{border-color:#c9dde5!important}.erp-horizontal-workspace .border-slate-300{border-color:#b9d0dc!important}.erp-horizontal-workspace .text-slate-900{color:#123b50!important}.erp-horizontal-workspace .text-slate-700{color:#315466!important}
         .erp-horizontal-workspace .rounded-xl,.erp-horizontal-workspace .rounded-2xl{border-radius:4px!important}.erp-horizontal-workspace .rounded-lg{border-radius:3px!important}
@@ -525,7 +567,7 @@ export default function ERPHorizontalShell({ children, operatorName = 'Usuário 
         .erp-horizontal-workspace-compact p{font-size:10px!important;line-height:1.4!important}.erp-horizontal-workspace-compact table{font-size:10px!important}.erp-horizontal-workspace-compact tbody td{font-size:10px!important;line-height:1.25!important}.erp-horizontal-workspace-compact thead th{font-size:9px!important;line-height:1.2!important;font-weight:500!important}.erp-horizontal-workspace-compact button{font-size:10px}.erp-horizontal-workspace-compact label{font-size:9px}.erp-horizontal-workspace-compact input,.erp-horizontal-workspace-compact select,.erp-horizontal-workspace-compact textarea{font-size:10px}
         @media print{@page{size:A4;margin:12mm}.erp-windows-topbar,.print-hidden{display:none!important}.erp-horizontal-shell,.erp-horizontal-workspace{min-height:0!important;background:#fff!important;padding:0!important}.erp-horizontal-workspace *{box-shadow:none!important;backdrop-filter:none!important}thead{display:table-header-group}tr{break-inside:avoid}}
         @media(max-width:900px){.erp-windows-topbar{grid-template-columns:auto minmax(110px,170px) minmax(140px,1fr) auto;gap:6px;padding:0 6px}.erp-windows-session{gap:5px}.erp-windows-session time{font-size:9px}.erp-windows-user{max-width:120px;padding-left:5px}.erp-windows-system-title strong{font-size:11px}}
-        @media(max-width:650px){.erp-windows-topbar{height:48px;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.erp-windows-quick-search{display:none}.erp-windows-system-title{align-items:flex-start;text-align:left}.erp-windows-system-title strong{font-size:10px;letter-spacing:0}.erp-windows-system-title span{font-size:8px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px}.erp-windows-user span{display:none}}
+        @media(max-width:650px){.erp-horizontal-workspace{min-height:calc(100dvh - 96px)}.erp-windows-topbar{height:48px;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.erp-windows-quick-search{display:none}.erp-windows-system-title{align-items:flex-start;text-align:left}.erp-windows-system-title strong{font-size:10px;letter-spacing:0}.erp-windows-system-title span{font-size:8px}.erp-windows-session time{display:none}.erp-windows-user{max-width:90px}.erp-windows-user span{display:none}}
         @media(prefers-reduced-motion:reduce){.erp-windows-start-menu{transition:none!important}}
       `}</style>
     </div>
