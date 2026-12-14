@@ -1973,11 +1973,11 @@
     },
     {
       "path": "src/pages/Financeiro/custo-padrao/FinanceiroCustoPadrao.tsx",
-      "sha": "44fcb210c016e832109c4c103280420c47d4bfbd",
+      "sha": "a24774ef7e1827ce4de84ed0eafca8891f81cdee",
       "autor": "FernandoSch",
-      "revisao": "REV-RECUPERACAO-JSX-CUSTO-PADRAO-20261209-01",
-      "aprovadaEm": "2026-12-09",
-      "statusAprovacao": "Estrutura JSX recuperada preservando cálculo BOM, custo hora, formação de preço, permissões e isolamento por empresa; autorização do proprietário para recuperação do build."
+      "revisao": "REV-FIN-CUSTO-PADRAO-CONSOLIDACAO-20261214-01 — wrapper de compatibilidade para a implementação canônica MRP.",
+      "aprovadaEm": "2026-12-14",
+      "statusAprovacao": "Consolidação autorizada pelo proprietário; rota preservada e implementação centralizada em src/pages/FinanceiroCustoPadrao.tsx."
     },
     {
       "path": "src/pages/Financeiro/dre-gerencial/FinanceiroDREGerencial.tsx",
