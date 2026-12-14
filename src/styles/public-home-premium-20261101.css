@@ -1,24 +1,8 @@
 /**
  * @AUTOR: FernandoSch
- * @DATA_REVISAO_APROVACAO: 2026-11-04
- * @REVISAO: REV-VITRINE-PUBLICA-20261101-01 — home pública em fundo branco com vitrine de telas
- * @REVISAO_2: REV-VITRINE-PUBLICA-20261104-01 — ordem do proprietário ("as letras do top não estão do
- *             mesmo padrão, deixar elas no mesmo tamanho; a imagem do fundo deixar um pouco mais clara"):
- *             o index.css global impõe font-size:16px!important em todo <button>, então "Produtos do
- *             sistema" ficava maior que os links de 13px; a camada escura do carrossel caiu ~15 pontos.
- * @REVISAO_3: REV-CARROSSEL-FULL-BLEED-20261105-01 — ordem do proprietário ("DEU CERTO A IMAGEM ELA
- *             FICA TROCANDO MAIS SE VC VER ELA TEM QUE SER MAIS LARGA PEGANDO DO LADO ESQUERDO AO
- *             LADO DIREITO TODO"): o max-height:84vh do slide encolhia a largura junto com a altura
- *             e deixava faixa branca à direita. A folha agora é 100% da janela em qualquer altura.
- * @REVISAO_4: REV-CARROSSEL-BAIXO-E-BARRA-FINA-20261106-01 — ordem do proprietário ("ELA FICOU MUITNA
- *             ALTA PEGANDO A TELA MUITO PARA BAIXO" + "PODEMOS TIRAR O LOGO DELA [do topo] PORQUE JA
- *             TEM O LOGO NAS IMAGENS, ASSIM DEIXANDO ESSA BARRA MAIS FINA"): a barra do topo caiu de
- *             66px para 52px e perdeu o quadrado da marca; o carrossel passou a ter altura própria
- *             (a janela menos a barra, com teto) em vez de herdar 16:9 da largura inteira.
- * @STATUS_APROVACAO: REESCRITA AUTORIZADA PELO PROPRIETARIO EM 2026-11-01 ("TIRAR O FUNDO AZUL E DEIXAR FUNDO BRANCO", "ARRUMAR TAMANHO PADRAO 13PX" NO MENU DO TOPO)
- *
- * Mesma paleta do sistema (navy #123B50, azul #2D8DB8, ciano #48B7C7, verde #3A9D78,
- * âmbar #E6A34A, linha #D3E3EA): a vitrine pública e o ERP parecem o mesmo produto.
+ * @DATA_REVISAO_APROVACAO: 2026-12-14
+ * @REVISAO: REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01
+ * @STATUS: Home pública em largura integral; modal responsivo para detalhamento dos módulos.
  */
 
 .sgq-public-home {
@@ -411,32 +395,31 @@
   .ph-carousel-slide { transition: none; }
 }
 
-/* Home pública: a arte única aprovada substitui o carrossel anterior. */
+/* REV-HOME-FULLBLEED-MODAL-MODULOS-20261214-01 — arte integral e detalhes flutuantes. */
 .sgq-public-home .ph-hero--principal{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  height:calc(100dvh - 52px);
-  min-height:320px;
-  max-height:980px;
-  margin:0;
-  padding:0;
-  overflow:hidden;
-  background:#123B50;
+  position:relative;display:block;width:100vw;height:auto;min-height:0;max-height:none;
+  margin-inline:calc(50% - 50vw);padding:0;overflow:hidden;background:#123B50;
 }
 .sgq-public-home .ph-hero--principal::before{display:none}
 .sgq-public-home .ph-principal-image{
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  object-position:center;
-  background:#123B50;
+  display:block;width:100%;height:auto;max-width:none;max-height:none;
+  object-fit:cover;object-position:center;background:#123B50;
 }
-@media(max-width:700px){
-  .sgq-public-home .ph-hero--principal{height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
-  .sgq-public-home .ph-principal-image{height:auto;aspect-ratio:16/9;object-fit:contain}
-}
+.ph-module-modal-backdrop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:rgba(5,24,35,.68);backdrop-filter:blur(5px)}
+.ph-module-modal{width:min(980px,100%);max-height:min(86dvh,820px);overflow:auto;padding:clamp(20px,3vw,32px);border:1px solid #D3E3EA;border-radius:18px;background:#F8FCFD;box-shadow:0 28px 90px rgba(2,18,28,.38)}
+.ph-module-modal-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:16px;padding-bottom:22px;border-bottom:1px solid #D3E3EA}
+.ph-module-modal-header .ph-module-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#E6F4F8;color:#176D8B}
+.ph-module-modal-eyebrow{display:block;margin-bottom:5px;color:#2D8DB8;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.ph-module-modal-header h2{font-size:clamp(22px,3vw,30px);line-height:1.15}
+.ph-module-modal-header p{margin-top:7px;color:#526D79;line-height:1.55}
+.ph-module-modal-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid #D3E3EA;border-radius:10px;background:#fff;color:#123B50;cursor:pointer}
+.ph-module-modal-close:hover{background:#EAF6FA;border-color:#2D8DB8}
+.ph-module-modal .ph-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.ph-module-modal .ph-detail-grid article{padding:18px;border:1px solid #D3E3EA;border-radius:12px;background:#fff}
+.ph-module-modal .ph-detail-grid h3{margin:0 0 13px;color:#123B50;font-size:15px}
+.ph-module-modal .ph-detail-grid ul,.ph-module-modal .ph-detail-grid ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ph-module-modal .ph-detail-grid li{color:#365765;font-size:13px;line-height:1.5}
+.ph-module-modal .ph-detail-grid ol li{display:flex;align-items:center;gap:9px}
+.ph-module-modal .ph-detail-grid ol b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:#EAF6FA;color:#176D8B;font-size:11px}
+.ph-module-modal .ph-detail-security{margin-top:18px;padding:13px 15px;border-radius:10px;background:#EAF6FA;color:#315765;font-size:12px;line-height:1.55}
+@media(max-width:760px){.ph-module-modal-backdrop{padding:10px}.ph-module-modal{max-height:92dvh;padding:18px;border-radius:14px}.ph-module-modal .ph-detail-grid{grid-template-columns:1fr}.ph-module-modal-header{gap:10px}}
