@@ -38,3 +38,8 @@ Só marque como concluído quando o código estiver revisado e preservado, os te
 ## ORDEM-MESTRE OBRIGATÓRIA — SYSNQRA ERP INDUSTRIAL
 
 Leia e cumpra integralmente [docs/ORDEM-MESTRE-SYSNQRA-ERP.md](docs/ORDEM-MESTRE-SYSNQRA-ERP.md) antes de qualquer alteração. Ela prevalece como procedimento operacional para IAs, Qoder, agentes e contribuidores: preservar telas aprovadas, corrigir a causa raiz, manter Supabase/RLS/tenant, executar gates completos, validar Preview real e nunca declarar sucesso sem evidência. Não atualizar hashes ou enfraquecer verificações para mascarar regressões. Não fazer merge/publicação em produção sem validar divergência da branch e obter autorização exigida.
+
+
+## Manual permanente obrigatório — SYSNQRA
+
+Antes de toda criação, atualização, correção, integração ou publicação, leia integralmente [docs/engineering/SYSNQRA-ENGINEERING-PLAYBOOK.md](docs/engineering/SYSNQRA-ENGINEERING-PLAYBOOK.md). Ele define as fontes visuais oficiais, o checklist funcional, os contratos de segurança, o pipeline obrigatório, a política de branches/PRs e a Definition of Done. Não iniciar alteração sem consultá-lo; não declarar concluído sem evidências de Preview e deploy do SHA correto.
